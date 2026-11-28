@@ -10,7 +10,7 @@ The rest of this tutorial outlines the various ways of doing all this.
 
 ## Acquiring object references
 
-For all [Object](../../classes/class_object.md#class-object)s, the most basic way of referencing them
+For all Objects, the most basic way of referencing them
 is to get a reference to an existing object from another acquired instance.
 
 GDScript
@@ -27,9 +27,9 @@ GodotObject obj = node.Object; // Property access.
 GodotObject obj = node.GetObject(); // Method access.
 ```
 
-The same principle applies for [RefCounted](../../classes/class_refcounted.md#class-refcounted) objects.
-While users often access [Node](../../classes/class_node.md#class-node) and
-[Resource](../../classes/class_resource.md#class-resource) this way, alternative measures are available.
+The same principle applies for RefCounted objects.
+While users often access Node and
+Resource this way, alternative measures are available.
 
 Instead of property or method access, one can get Resources by load
 access.
@@ -126,7 +126,7 @@ Note the following:
    that one can pass resources around as references as well.
 3. Keep in mind that loading a resource fetches the cached resource
    instance maintained by the engine. To get a new object, one must
-   [duplicate](../../classes/class_resource.md#class-resource-method-duplicate) an existing reference
+   duplicate an existing reference
    or instantiate one from scratch with `new()`.
 
 Nodes likewise have an alternative access point: the SceneTree.
@@ -269,10 +269,10 @@ Godot's scripting API is duck-typed. This means that if a script executes an
 operation, Godot doesn't validate that it supports the operation by **type**.
 It instead checks that the object **implements** the individual method.
 
-For example, the [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) class has a `visible`
+For example, the CanvasItem class has a `visible`
 property. All properties exposed to the scripting API are in fact a setter and
 getter pair bound to a name. If one tried to access
-[CanvasItem.visible](../../classes/class_canvasitem.md#class-canvasitem-property-visible), then Godot would do the
+CanvasItem.visible, then Godot would do the
 following checks, in order:
 
 - If the object has a script attached, it will attempt to set the property
@@ -283,7 +283,7 @@ following checks, in order:
   the ClassDB for the "visible" property against the CanvasItem class and all
   of its inherited types. If found, it will call the bound setter or getter.
   For more information about HashMaps, see the
-  [data preferences](data_preferences.md#doc-data-preferences) docs.
+  [data preferences](data_preferences.md) docs.
 - If not found, it does an explicit check to see if the user wants to access
   the "script" or "meta" properties.
 - If not, it checks for a `_set`/`_get` implementation (depending on type
@@ -329,7 +329,7 @@ accesses:
   // `GetParent().Visible = false` won't work.
   ```
 - A method check. In the case of
-  [CanvasItem.visible](../../classes/class_canvasitem.md#class-canvasitem-property-visible), one can
+  CanvasItem.visible, one can
   access the methods, `set_visible` and `is_visible` like any other method.
 
   GDScript
@@ -466,7 +466,7 @@ accesses:
   // name or group can fill in for it. Also note that in C#, these methods
   // will be slower than static accesses with traditional interfaces.
   ```
-- Outsource the access to a [Callable](../../classes/class_callable.md#class-callable). These may be useful
+- Outsource the access to a Callable. These may be useful
   in cases where one needs the max level of freedom from dependencies. In
   this case, one relies on an external context to setup the method.
 

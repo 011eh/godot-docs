@@ -22,7 +22,7 @@ You can compare resolution scaling modes and factors in action using the
 
 #### NOTE
 Resolution scaling is currently not available for 2D rendering, but it can be
-simulated using the `viewport` stretch mode. See [Multiple resolutions](../rendering/multiple_resolutions.md#doc-multiple-resolutions)
+simulated using the `viewport` stretch mode. See [Multiple resolutions](../rendering/multiple_resolutions.md)
 for more information.
 
 ## Resolution scaling options
@@ -48,7 +48,7 @@ find several options for 3D resolution scaling:
 Here are comparison images between native resolution, bilinear scaling with 50%
 resolution scale, FSR1, and FSR2 scaling with 50% resolution scale:
 
-![image](img/resolution_scaling_bilinear_0.5.png)![image](img/resolution_scaling_fsr1_0.5.png)![image](img/resolution_scaling_fsr2_0.5.webp)
+![](img/resolution_scaling_bilinear_0.5.png)![](img/resolution_scaling_fsr1_0.5.png)![](img/resolution_scaling_fsr2_0.5.webp)
 
 FSR1 upscaling works best when coupled with another form of antialiasing.
 Temporal antialiasing (TAA) or multisample antialiasing (MSAA) should preferably
@@ -62,7 +62,7 @@ scaling method, since FSR2's temporal antialiasing takes priority.
 
 Here's the same comparison, but with 4× MSAA enabled on all images:
 
-![image](img/resolution_scaling_bilinear_msaa_4x_0.5.png)![image](img/resolution_scaling_fsr1_msaa_4x_0.5.png)![image](img/resolution_scaling_fsr2_msaa_4x_0.5.webp)
+![](img/resolution_scaling_bilinear_msaa_4x_0.5.png)![](img/resolution_scaling_fsr1_msaa_4x_0.5.png)![](img/resolution_scaling_fsr2_msaa_4x_0.5.webp)
 
 Notice how the edge upscaling of FSR1 becomes much more convincing once 4×
 MSAA is enabled. However, FSR2 doesn't benefit much from enabling MSAA since it
@@ -76,11 +76,11 @@ matching the 2D rendering resolution. Resolution scales *below* `1.0` can be
 used to speed up rendering, at the cost of a blurrier final image and more aliasing.
 
 The rendering scale can be adjusted at runtime by changing the `scaling_3d_scale`
-property on a [Viewport](../../classes/class_viewport.md#class-viewport) node.
+property on a Viewport node.
 
 Resolution scales *above* `1.0` can be used for supersample antialiasing
 (SSAA). This will provide antialiasing at a *very* high performance cost, and is
-**not recommended** for most use cases. See [3D antialiasing](3d_antialiasing.md#doc-3d-antialiasing) for more
+**not recommended** for most use cases. See [3D antialiasing](3d_antialiasing.md) for more
 information.
 
 The tables below list common screen resolutions, the resulting 3D rendering
@@ -97,42 +97,42 @@ than expected.
 
 **1920×1080 (Full HD)**
 
-| Resolution scale factor   | 3D rendering resolution   | Megapixels rendered per frame   |
-|---------------------------|---------------------------|---------------------------------|
-| `0.50`                    | 960×540                   | 0.52 MPix                       |
-| `0.67`                    | 1286×723                  | 0.93 MPix                       |
-| `0.75`                    | 1440×810                  | 1.17 MPix                       |
-| `0.85`                    | 1632×918                  | 1.50 MPix                       |
-| `1.00` **(native)**       | **1920×1080**             | **2.07 MPix**                   |
-| `1.33` (supersampling)    | 2553×1436                 | 3.67 MPix                       |
-| `1.50` (supersampling)    | 2880×1620                 | 4.67 MPix                       |
-| `2.00` (supersampling)    | 3840×2160                 | 8.29 MPix                       |
+| Resolution scale factor | 3D rendering resolution | Megapixels rendered per frame |
+|---|---|---|
+| `0.50` | 960×540 | 0.52 MPix |
+| `0.67` | 1286×723 | 0.93 MPix |
+| `0.75` | 1440×810 | 1.17 MPix |
+| `0.85` | 1632×918 | 1.50 MPix |
+| `1.00` **(native)** | **1920×1080** | **2.07 MPix** |
+| `1.33` (supersampling) | 2553×1436 | 3.67 MPix |
+| `1.50` (supersampling) | 2880×1620 | 4.67 MPix |
+| `2.00` (supersampling) | 3840×2160 | 8.29 MPix |
 
 **2560×1440 (QHD)**
 
-| Resolution scale factor   | 3D rendering resolution   | Megapixels rendered per frame   |
-|---------------------------|---------------------------|---------------------------------|
-| `0.50`                    | 1280×720                  | 0.92 MPix                       |
-| `0.67`                    | 1715×964                  | 1.65 MPix                       |
-| `0.75`                    | 1920×1080                 | 2.07 MPix                       |
-| `0.85`                    | 2176×1224                 | 2.66 MPix                       |
-| `1.00` **(native)**       | **2560×1440**             | **3.69 MPix**                   |
-| `1.33` (supersampling)    | 3404×1915                 | 6.52 MPix                       |
-| `1.50` (supersampling)    | 3840×2160                 | 8.29 MPix                       |
-| `2.00` (supersampling)    | 5120×2880                 | 14.75 MPix                      |
+| Resolution scale factor | 3D rendering resolution | Megapixels rendered per frame |
+|---|---|---|
+| `0.50` | 1280×720 | 0.92 MPix |
+| `0.67` | 1715×964 | 1.65 MPix |
+| `0.75` | 1920×1080 | 2.07 MPix |
+| `0.85` | 2176×1224 | 2.66 MPix |
+| `1.00` **(native)** | **2560×1440** | **3.69 MPix** |
+| `1.33` (supersampling) | 3404×1915 | 6.52 MPix |
+| `1.50` (supersampling) | 3840×2160 | 8.29 MPix |
+| `2.00` (supersampling) | 5120×2880 | 14.75 MPix |
 
 **3840×2160 (Ultra HD "4K")**
 
-| Resolution scale factor   | 3D rendering resolution   | Megapixels rendered per frame   |
-|---------------------------|---------------------------|---------------------------------|
-| `0.50`                    | 1920×1080                 | 2.07 MPix                       |
-| `0.67`                    | 2572×1447                 | 3.72 MPix                       |
-| `0.75`                    | 2880×1620                 | 4.67 MPix                       |
-| `0.85`                    | 3264×1836                 | 5.99 MPix                       |
-| `1.00` **(native)**       | **3840×2160**             | **8.29 MPix**                   |
-| `1.33` (supersampling)    | 5107×2872                 | 14.67 MPix                      |
-| `1.50` (supersampling)    | 5760×3240                 | 18.66 MPix                      |
-| `2.00` (supersampling)    | 7680×4320                 | 33.18 MPix                      |
+| Resolution scale factor | 3D rendering resolution | Megapixels rendered per frame |
+|---|---|---|
+| `0.50` | 1920×1080 | 2.07 MPix |
+| `0.67` | 2572×1447 | 3.72 MPix |
+| `0.75` | 2880×1620 | 4.67 MPix |
+| `0.85` | 3264×1836 | 5.99 MPix |
+| `1.00` **(native)** | **3840×2160** | **8.29 MPix** |
+| `1.33` (supersampling) | 5107×2872 | 14.67 MPix |
+| `1.50` (supersampling) | 5760×3240 | 18.66 MPix |
+| `2.00` (supersampling) | 7680×4320 | 33.18 MPix |
 
 ### FSR Sharpness
 
@@ -189,7 +189,7 @@ not change depending on resolution scale.
 
 The texture LOD bias can manually be changed by adjusting the **Rendering >
 Textures > Default Filters > Texture Mipmap Bias** advanced project setting. It
-can also be changed at runtime on [Viewports](../../classes/class_viewport.md#class-viewport) by
+can also be changed at runtime on Viewports by
 adjusting the `texture_mipmap_bias` property.
 
 #### WARNING
@@ -209,7 +209,7 @@ performance gain.
 The example below shows an extreme case, with a mipmap LOD bias of `-1.0` and
 anisotropic filtering disabled to make the difference more noticeable:
 
-![image](img/resolution_scaling_texture_mipmap_bias_comparison.png)
+![](img/resolution_scaling_texture_mipmap_bias_comparison.png)
 
 ## Troubleshooting
 
@@ -221,4 +221,4 @@ scene. For example, your scene could have too many draw calls, causing a CPU
 bottleneck to occur. Likewise, you may have too many graphics effects enabled
 for your GPU to handle (such as SDFGI, SSAO or SSR).
 
-See the [Performance](../performance/index.md#doc-performance) tutorials for more information.
+See the [Performance](../performance/index.md) tutorials for more information.

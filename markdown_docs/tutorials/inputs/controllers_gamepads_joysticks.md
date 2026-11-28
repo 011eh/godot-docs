@@ -35,7 +35,7 @@ Instead of hardcoding keys or controller buttons in your scripts, you should
 create *input actions* in the Project Settings which will then refer to
 specified key and controller inputs.
 
-Input actions are explained in detail on the [Using InputEvent](inputevent.md#doc-inputevent) page.
+Input actions are explained in detail on the [Using InputEvent](inputevent.md) page.
 
 #### NOTE
 Unlike keyboard input, supporting both mouse and controller input for an
@@ -157,13 +157,13 @@ game. For instance, in a racing game, you can convey the surface the car is
 currently driving on through vibration, or create a sudden vibration on a crash.
 
 Use the Input singleton's
-[start_joy_vibration](../../classes/class_input.md#class-input-method-start-joy-vibration) method to
+start_joy_vibration method to
 start vibrating a gamepad. Use
-[stop_joy_vibration](../../classes/class_input.md#class-input-method-stop-joy-vibration) to stop
+stop_joy_vibration to stop
 vibration early (useful if no duration was specified when starting).
 
 On mobile devices, you can also use
-[vibrate_handheld](../../classes/class_input.md#class-input-method-vibrate-handheld) to vibrate the
+vibrate_handheld to vibrate the
 device itself (independently from the gamepad). On Android, this requires the
 `VIBRATE` permission to be enabled in the Android export preset before
 exporting the project.
@@ -212,10 +212,10 @@ known as "echo" events). This is because the operating system never sends "echo"
 events for controller input in the first place.
 
 If you want controller buttons to send echo events, you will have to generate
-[InputEvent](../../classes/class_inputevent.md#class-inputevent) objects by code and parse them using
-[Input.parse_input_event()](../../classes/class_input.md#class-input-method-parse-input-event)
+InputEvent objects by code and parse them using
+Input.parse_input_event()
 at regular intervals. This can be accomplished
-with the help of a [Timer](../../classes/class_timer.md#class-timer) node.
+with the help of a Timer node.
 
 ### Window focus
 
@@ -228,8 +228,8 @@ it can also have adverse effects. Players may accidentally send controller input
 to the running project while interacting with another window.
 
 If you wish to ignore controller input events when the project isn't focused,
-set [ProjectSettings.input_devices/joypads/ignore_joypad_on_unfocused_application](../../classes/class_projectsettings.md#class-projectsettings-property-input-devices-joypads-ignore-joypad-on-unfocused-application) to `true`.
-Alternatively, you can also set [Input.ignore_joypad_on_unfocused_application](../../classes/class_input.md#class-input-property-ignore-joypad-on-unfocused-application) to `true`.
+set ProjectSettings.input_devices/joypads/ignore_joypad_on_unfocused_application to `true`.
+Alternatively, you can also set Input.ignore_joypad_on_unfocused_application to `true`.
 
 ### Power saving prevention
 

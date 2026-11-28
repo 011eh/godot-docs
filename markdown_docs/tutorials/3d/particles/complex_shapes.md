@@ -3,7 +3,7 @@
 ![Complex emission shapes](img/particle_complex_emission.webp)
 
 When it is not enough to emit particles from one of the simple shapes available
-in the [process material](process_material_properties.md#doc-process-material-properties-shapes), Godot provides
+in the [process material](process_material_properties.md), Godot provides
 a way to emit particles from arbitrary, complex shapes. The shapes are generated from
 meshes in the scene and stored as textures in the particle process material. This is a
 very versatile workflow that has allowed users to use particle systems for things that
@@ -16,7 +16,17 @@ emission source. If you want particles to emit from multiple shapes, you either
 have to create several particle systems or combine the meshes into one in an
 external DCC software.
 
-![Creating emission points](img/particle_create_emission_points.webp)![Select mesh for emission](img/particle_select_emission_mesh.webp)![Set emission density](img/particle_emission_density.webp)
+![Creating emission points](img/particle_create_emission_points.webp)
+
+*Create particle emission points...*
+
+![Select mesh for emission](img/particle_select_emission_mesh.webp)
+
+ *...from a mesh instance as the source*
+
+![Set emission density](img/particle_emission_density.webp)
+
+*More points = higher particle density*
 
 To make use of this feature, start by creating a particle system in the current scene.
 Add a mesh instance that serves as the source of the particle emission points. With the
@@ -48,6 +58,8 @@ the particle system or the source mesh.
 ## Emission shape textures
 
 ![Emission textures](img/particle_emission_textures.webp)
+
+*The available emission shape textures*
 
 All the data for complex particle emission shapes is stored in a set of textures. How
 many, depends on the type of emission shape you use. If you set the `Shape` property

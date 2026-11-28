@@ -1,6 +1,6 @@
 # VisualShaderNodeParticleAccelerator
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader node that accelerates particles.
 
@@ -10,8 +10,9 @@ Particle accelerator can be used in "process" step of particle shader. It will a
 
 ## Properties
 
-| Mode   | mode   | `0`   |
-|----------------------------------------------------------|--------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Mode | mode | `0` |
 
 ---
 
@@ -41,7 +42,7 @@ Represents the size of the Mode enum.
 
 Mode **mode** = `0`
 
--  **set_mode**(value: Mode)
+- void **set_mode**(value: Mode)
 - Mode **get_mode**()
 
 Defines in what manner the particles will be accelerated.

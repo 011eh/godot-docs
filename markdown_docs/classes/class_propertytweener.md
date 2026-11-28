@@ -1,27 +1,28 @@
 # PropertyTweener
 
-**Inherits:** [Tweener](class_tweener.md#class-tweener) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Tweener **<** RefCounted **<** Object
 
-Interpolates an [Object](class_object.md#class-object)'s property over time.
+Interpolates an Object's property over time.
 
 ## Description
 
-**PropertyTweener** is used to interpolate a property in an object. See [Tween.tween_property()](class_tween.md#class-tween-method-tween-property) for more usage information.
+**PropertyTweener** is used to interpolate a property in an object. See Tween.tween_property() for more usage information.
 
 The tweener will finish automatically if the target object is freed.
 
-**Note:** [Tween.tween_property()](class_tween.md#class-tween-method-tween-property) is the only correct way to create **PropertyTweener**. Any **PropertyTweener** created manually will not function correctly.
+**Note:** Tween.tween_property() is the only correct way to create **PropertyTweener**. Any **PropertyTweener** created manually will not function correctly.
 
 ## Methods
 
-| PropertyTweener   | as_relative()                                                                                          |
-|---------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| PropertyTweener   | from(value: [Variant](class_variant.md#class-variant))                                                        |
-| PropertyTweener   | from_current()                                                                                        |
-| PropertyTweener   | set_custom_interpolator(interpolator_method: [Callable](class_callable.md#class-callable)) |
-| PropertyTweener   | set_delay(delay: [float](class_float.md#class-float))                                                    |
-| PropertyTweener   | set_ease(ease: [EaseType](class_tween.md#enum-tween-easetype))                                            |
-| PropertyTweener   | set_trans(trans: [TransitionType](class_tween.md#enum-tween-transitiontype))                             |
+| | |
+|---|---|
+| PropertyTweener | as_relative() |
+| PropertyTweener | from(value: Variant) |
+| PropertyTweener | from_current() |
+| PropertyTweener | set_custom_interpolator(interpolator_method: Callable) |
+| PropertyTweener | set_delay(delay: float) |
+| PropertyTweener | set_ease(ease: EaseType) |
+| PropertyTweener | set_trans(trans: TransitionType) |
 
 ---
 
@@ -49,7 +50,7 @@ tween.TweenProperty(this, "position", Vector2.Right * 100.0f, 1.0f).AsRelative()
 
 ---
 
-PropertyTweener **from**(value: [Variant](class_variant.md#class-variant))
+PropertyTweener **from**(value: Variant)
 
 Sets a custom initial value to the **PropertyTweener**.
 
@@ -91,7 +92,7 @@ tween.TweenProperty(this, "position", new Vector2(200.0f, 100.0f), 1.0f).FromCur
 
 ---
 
-PropertyTweener **set_custom_interpolator**(interpolator_method: [Callable](class_callable.md#class-callable))
+PropertyTweener **set_custom_interpolator**(interpolator_method: Callable)
 
 Allows interpolating the value with a custom easing function. The provided `interpolator_method` will be called with a value ranging from `0.0` to `1.0` and is expected to return a value within the same range (values outside the range can be used for overshoot). The return value of the method is then used for interpolation between initial and final value. Note that the parameter passed to the method is still subject to the tweener's own easing.
 
@@ -131,18 +132,18 @@ private float TweenCurve(float value)
 
 ---
 
-PropertyTweener **set_delay**(delay: [float](class_float.md#class-float))
+PropertyTweener **set_delay**(delay: float)
 
 Sets the time in seconds after which the **PropertyTweener** will start interpolating. By default there's no delay.
 
 ---
 
-PropertyTweener **set_ease**(ease: [EaseType](class_tween.md#enum-tween-easetype))
+PropertyTweener **set_ease**(ease: EaseType)
 
-Sets the type of used easing from [EaseType](class_tween.md#enum-tween-easetype). If not set, the default easing is used from the [Tween](class_tween.md#class-tween) that contains this Tweener.
+Sets the type of used easing from EaseType. If not set, the default easing is used from the Tween that contains this Tweener.
 
 ---
 
-PropertyTweener **set_trans**(trans: [TransitionType](class_tween.md#enum-tween-transitiontype))
+PropertyTweener **set_trans**(trans: TransitionType)
 
-Sets the type of used transition from [TransitionType](class_tween.md#enum-tween-transitiontype). If not set, the default transition is used from the [Tween](class_tween.md#class-tween) that contains this Tweener.
+Sets the type of used transition from TransitionType. If not set, the default transition is used from the Tween that contains this Tweener.

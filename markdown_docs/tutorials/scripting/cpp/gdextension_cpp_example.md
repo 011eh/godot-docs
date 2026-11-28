@@ -2,11 +2,11 @@
 
 ## Workflow overview
 
-As a GDExtension, godot-cpp is more complicated to use than [GDScript](../gdscript/index.md#doc-gdscript) and [C#](../c_sharp/index.md#doc-c-sharp).
+As a GDExtension, godot-cpp is more complicated to use than [GDScript](../gdscript/index.md) and [C#](../c_sharp/index.md).
 If you decide to work with it, here's what to expect your workflow to look like:
 
 * Create a new godot-cpp project (from the [template](https://github.com/godotengine/godot-cpp-template), or from scratch, as explained below).
-* Develop your code with your [favorite IDE](../../../engine_details/development/configuring_an_ide/index.md#toc-devel-configuring-an-ide) locally.
+* Develop your code with your [favorite IDE](../../../engine_details/development/configuring_an_ide/index.md) locally.
 * Build and test your code with the earliest compatible Godot version.
 * Create builds for all platforms you want to support (e.g. using [GitHub Actions](https://github.com/godotengine/godot-cpp-template/blob/main/.github/workflows/make_build.yml)).
 * Optional: Publish on the [Godot Asset Library](https://godotengine.org/asset-library/asset).
@@ -28,8 +28,8 @@ There are a few prerequisites you'll need:
 - SCons as a build tool.
 - A copy of the [godot-cpp repository](https://github.com/godotengine/godot-cpp).
 
-See also [Configuring an IDE](../../../engine_details/development/configuring_an_ide/index.md#toc-devel-configuring-an-ide)
-and [Compiling](../../../engine_details/development/compiling/index.md#toc-devel-compiling) as the build tools are identical
+See also [Configuring an IDE](../../../engine_details/development/configuring_an_ide/index.md)
+and [Compiling](../../../engine_details/development/compiling/index.md) as the build tools are identical
 to the ones you need to compile Godot from source.
 
 You can download the [godot-cpp repository](https://github.com/godotengine/godot-cpp) from GitHub or let Git do the work for you.
@@ -52,7 +52,7 @@ minor versions, but not vice-versa. For example, a GDExtension targeting Godot 4
 should work just fine in Godot 4.3, but one targeting Godot 4.3 won't work in Godot 4.2.
 
 There is one exception to this: extensions targeting Godot 4.0 will **not** work with
-Godot 4.1 and later (see [Updating your GDExtension for 4.1](../../migrating/upgrading_to_godot_4.1.md#updating-your-gdextension-for-godot-4-1)).
+Godot 4.1 and later (see [Updating your GDExtension for 4.1](../../migrating/upgrading_to_godot_4.1.md)).
 
 If you are versioning your project using Git, it is recommended to add it as
 a Git submodule:
@@ -122,6 +122,8 @@ gdextension_cpp_example/
 In the `src` folder, we'll start with creating our header file for the
 GDExtension node we'll be creating. We will name it `gdexample.h`:
 
+*gdextension_cpp_example/src/gdexample.h*
+
 ```cpp
 #pragma once
 
@@ -172,6 +174,8 @@ as the `_process` function you're used to in GDScript.
 
 Let's implement our functions by creating our `gdexample.cpp` file:
 
+*gdextension_cpp_example/src/gdexample.cpp*
+
 ```cpp
 #include "gdexample.h"
 #include <godot_cpp/core/class_db.hpp>
@@ -210,6 +214,8 @@ GDExtension plugin can contain multiple classes, each with their own header
 and source file like we've implemented `GDExample` up above. What we need now
 is a small bit of code that tells Godot about all the classes in our
 GDExtension plugin.
+
+*gdextension_cpp_example/src/register_types.cpp*
 
 ```cpp
 #include "register_types.h"
@@ -257,7 +263,7 @@ initialize them, but you might have to set up more things depending on your
 needs. We call the `GDREGISTER_CLASS` macro for each of our classes in our library.
 
 #### NOTE
-You can find information about `GDREGISTER_CLASS` (and alternatives) at [Object class](../../../engine_details/architecture/object_class.md#doc-object-class).
+You can find information about `GDREGISTER_CLASS` (and alternatives) at [Object class](../../../engine_details/architecture/object_class.md).
 
 The important function is the third function called `example_library_init`.
 We first call a function in our bindings library that creates an initialization object.
@@ -266,6 +272,8 @@ Furthermore, it sets the level of initialization (core, servers, scene, editor, 
 
 At last, we need the header file for the `register_types.cpp` named
 `register_types.h`.
+
+*gdextension_cpp_example/src/register_types.h*
 
 ```cpp
 #pragma once
@@ -302,7 +310,7 @@ scons platform=<platform>
 You can omit the `platform` option if you are compiling for the platform you
 are currently using. The list of available `platform` options depends on which
 platform dependencies are set up (use `platform=list` to see all available platforms).
-See [Introduction to the buildsystem](../../../engine_details/development/compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem) for details.
+See [Introduction to the buildsystem](../../../engine_details/development/compiling/introduction_to_the_buildsystem.md) for details.
 
 You should now be able to find the compiled library in `project/bin/`.
 
@@ -354,7 +362,7 @@ also result in *just* that file being exported when you export the project,
 which means the data pack won't contain libraries that are incompatible with the
 target platform.
 
-You can learn more about `.gdextension` files at [The .gdextension file](../../../engine_details/engine_api/gdextension/gdextension_file.md#doc-gdextension-file).
+You can learn more about `.gdextension` files at [The .gdextension file](../../../engine_details/engine_api/gdextension/gdextension_file.md).
 
 Here is another overview to check the correct file structure:
 
@@ -382,14 +390,16 @@ gdextension_cpp_example/
 Time to jump back into Godot. We load up the main scene we created way back in
 the beginning and now add a newly available GDExample node to the scene:
 
-![image](img/gdextension_cpp_nodes.webp)
+![](img/gdextension_cpp_nodes.webp)
 
 We're going to assign the Godot logo to this node as our texture, disable the
 `centered` property:
 
-![image](img/gdextension_cpp_sprite.webp)
+![](img/gdextension_cpp_sprite.webp)
 
 We're finally ready to run the project:
+
+[Video: Screen recording of a game window, with Godot logo moving in the top-left corner](img/gdextension_cpp_animated.webm)
 
 ## Adding properties
 
@@ -522,7 +532,7 @@ The first two arguments are the minimum and maximum value and the third is the s
 For simplicity, we've only used the hint_range of the property method.
 There are a lot more options to choose from. These can be used to
 further configure how properties are displayed and set on the Godot side.
-You can find more information on property hints here [@GlobalScope](../../../classes/class_@globalscope.md#enum-globalscope-propertyhint).
+You can find more information on property hints here @GlobalScope.
 
 ## Signals
 
@@ -549,7 +559,7 @@ Note that you can only call `my_method` if you've previously registered it in
 your `_bind_methods` method. Otherwise Godot will not know about the existence
 of `my_method`.
 
-To learn more about `Callable`, check out the class reference here: [Callable](../../../classes/class_callable.md#class-callable).
+To learn more about `Callable`, check out the class reference here: Callable.
 
 Having your object sending out signals is more common. For our wobbling
 Godot icon, we'll do something silly just to show how it works. We're going to

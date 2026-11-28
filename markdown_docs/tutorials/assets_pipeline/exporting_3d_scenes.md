@@ -13,7 +13,7 @@ Only Blender 2.83 and newer can import glTF files exported by Godot.
 
 To export a scene in the editor go to **Scene > Export As... > glTF 2.0 Scene...**
 
-![image](img/gltf_godot_export.png)
+![](img/gltf_godot_export.png)
 
 ## Limitations
 
@@ -25,5 +25,5 @@ There are several limitations with glTF export.
 
 #### SEE ALSO
 3D scenes can be saved at runtime using
-[runtime file loading and saving](../io/runtime_file_loading_and_saving.md#doc-runtime-file-loading-and-saving-3d-scenes),
+[runtime file loading and saving](../io/runtime_file_loading_and_saving.md),
 including from an exported project.

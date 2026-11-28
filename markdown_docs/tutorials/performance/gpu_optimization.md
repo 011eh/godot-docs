@@ -65,12 +65,12 @@ joining static objects often outweigh other considerations, especially for large
 numbers of distant or low-poly objects.
 
 For more information on 3D specific optimizations, see
-[Optimizing 3D performance](optimizing_3d_performance.md#doc-optimizing-3d-performance).
+[Optimizing 3D performance](optimizing_3d_performance.md).
 
 ### Reuse shaders and materials
 
 The Godot renderer is a little different to what is out there. It's designed to
-minimize GPU state changes as much as possible. [StandardMaterial3D](../../classes/class_standardmaterial3d.md#class-standardmaterial3d) does a good job at reusing materials that need similar
+minimize GPU state changes as much as possible. StandardMaterial3D does a good job at reusing materials that need similar
 shaders. If custom shaders are used, make sure to reuse them as much as
 possible. Godot's priorities are:
 
@@ -163,12 +163,12 @@ elsewhere.
 
 You can increase performance in a fill rate-limited project by reducing the
 amount of work the GPU has to do. You can do this by simplifying the shader
-(perhaps turn off expensive options if you are using a [StandardMaterial3D](../../classes/class_standardmaterial3d.md#class-standardmaterial3d)), or reducing the number and size of textures used.
+(perhaps turn off expensive options if you are using a StandardMaterial3D), or reducing the number and size of textures used.
 Also, when using shaded particles, consider forcing vertex shading in
 their material to decrease the shading cost.
 
 #### SEE ALSO
-On supported hardware, [Variable rate shading](../3d/variable_rate_shading.md#doc-variable-rate-shading) can be used to
+On supported hardware, [Variable rate shading](../3d/variable_rate_shading.md) can be used to
 reduce shading processing costs without impacting the sharpness of edges on
 the final image.
 

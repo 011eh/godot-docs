@@ -7,7 +7,7 @@ using it with the command line.
 
 The following pages explain how to use the various windows, workspaces, and
 docks that make up the Godot editor. We cover some specific editors' interfaces
-in other sections where appropriate. For example, the [animation editor](../animation/introduction.md#doc-introduction-animation).
+in other sections where appropriate. For example, the [animation editor](../animation/introduction.md).
 
 * [Using the Project Manager](project_manager.md)
 * [Inspector Dock](inspector_dock.md)

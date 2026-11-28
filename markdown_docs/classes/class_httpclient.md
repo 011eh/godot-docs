@@ -1,6 +1,6 @@
 # HTTPClient
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Low-level hyper-text transfer protocol client.
 
@@ -8,7 +8,7 @@ Low-level hyper-text transfer protocol client.
 
 Hyper-text transfer protocol client (sometimes called "User Agent"). Used to make HTTP requests to download web content, upload files and other data or to communicate with various services, among other use cases.
 
-See the [HTTPRequest](class_httprequest.md#class-httprequest) node for a higher-level alternative.
+See the HTTPRequest node for a higher-level alternative.
 
 **Note:** This client only needs to connect to a host once (see connect_to_host()) to send multiple requests. Because of this, methods that take URLs usually take just the part after the host instead of the full URL, as the client is already connected to a host. See request() for a full example and to get started.
 
@@ -33,30 +33,32 @@ For more information on HTTP, see [MDN's documentation on HTTP](https://develope
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                   | blocking_mode_enabled   | `false`   |
-|----------------------------------------------------|-----------------------------------------------------------------------------|-----------|
-| [StreamPeer](class_streampeer.md#class-streampeer) | connection                         |           |
-| [int](class_int.md#class-int)                      | read_chunk_size               | `65536`   |
+| | | |
+|---|---|---|
+| bool | blocking_mode_enabled | `false` |
+| StreamPeer | connection | |
+| int | read_chunk_size | `65536` |
 
 ## Methods
 
-|                                                                         | close()                                                                                                                                                                                                                                                              |
-|-------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | connect_to_host(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int) = -1, tls_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions) = null)                                                                            |
-| [int](class_int.md#class-int)                                           | get_response_body_length()                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                           | get_response_code()                                                                                                                                                                                                                                      |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_response_headers()                                                                                                                                                                                                                                |
-| [Dictionary](class_dictionary.md#class-dictionary)                      | get_response_headers_as_dictionary()                                                                                                                                                                                                    |
-| Status                                       | get_status()                                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                        | has_response()                                                                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                        | is_response_chunked()                                                                                                                                                                                                                                  |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | poll()                                                                                                                                                                                                                                                                |
-| [String](class_string.md#class-string)                                  | query_string_from_dict(fields: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                                                                                  |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | read_response_body_chunk()                                                                                                                                                                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | request(method: Method, url: [String](class_string.md#class-string), headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), body: [String](class_string.md#class-string) = "")                               |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | request_raw(method: Method, url: [String](class_string.md#class-string), headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), body: [PackedByteArray](class_packedbytearray.md#class-packedbytearray)) |
-|                                                                         | set_http_proxy(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))                                                                                                                                                           |
-|                                                                         | set_https_proxy(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))                                                                                                                                                         |
+| | |
+|---|---|
+| void | close() |
+| Error | connect_to_host(host: String, port: int = -1, tls_options: TLSOptions = null) |
+| int | get_response_body_length() const |
+| int | get_response_code() const |
+| PackedStringArray | get_response_headers() |
+| Dictionary | get_response_headers_as_dictionary() |
+| Status | get_status() const |
+| bool | has_response() const |
+| bool | is_response_chunked() const |
+| Error | poll() |
+| String | query_string_from_dict(fields: Dictionary) |
+| PackedByteArray | read_response_body_chunk() |
+| Error | request(method: Method, url: String, headers: PackedStringArray, body: String = "") |
+| Error | request_raw(method: Method, url: String, headers: PackedStringArray, body: PackedByteArray) |
+| void | set_http_proxy(host: String, port: int) |
+| void | set_https_proxy(host: String, port: int) |
 
 ---
 
@@ -409,28 +411,28 @@ HTTP status code `511 Network Authentication Required`. The client needs to auth
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **blocking_mode_enabled** = `false`
+bool **blocking_mode_enabled** = `false`
 
--  **set_blocking_mode**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_blocking_mode_enabled**()
+- void **set_blocking_mode**(value: bool)
+- bool **is_blocking_mode_enabled**()
 
 If `true`, execution will block until all data is read from the response.
 
 ---
 
-[StreamPeer](class_streampeer.md#class-streampeer) **connection**
+StreamPeer **connection**
 
--  **set_connection**(value: [StreamPeer](class_streampeer.md#class-streampeer))
-- [StreamPeer](class_streampeer.md#class-streampeer) **get_connection**()
+- void **set_connection**(value: StreamPeer)
+- StreamPeer **get_connection**()
 
 The connection to use for this client.
 
 ---
 
-[int](class_int.md#class-int) **read_chunk_size** = `65536`
+int **read_chunk_size** = `65536`
 
--  **set_read_chunk_size**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_read_chunk_size**()
+- void **set_read_chunk_size**(value: int)
+- int **get_read_chunk_size**()
 
 The size of the buffer used and maximum bytes to read per iteration. See read_response_body_chunk().
 
@@ -438,21 +440,21 @@ The size of the buffer used and maximum bytes to read per iteration. See read_re
 
 ## Method Descriptions
 
- **close**()
+void **close**()
 
 Closes the current connection, allowing reuse of this **HTTPClient**.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **connect_to_host**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int) = -1, tls_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions) = null)
+Error **connect_to_host**(host: String, port: int = -1, tls_options: TLSOptions = null)
 
 Connects to a host. This needs to be done before any requests are sent.
 
-If no `port` is specified (or `-1` is used), it is automatically set to 80 for HTTP and 443 for HTTPS. You can pass the optional `tls_options` parameter to customize the trusted certification authorities, or the common name verification when using HTTPS. See [TLSOptions.client()](class_tlsoptions.md#class-tlsoptions-method-client) and [TLSOptions.client_unsafe()](class_tlsoptions.md#class-tlsoptions-method-client-unsafe).
+If no `port` is specified (or `-1` is used), it is automatically set to 80 for HTTP and 443 for HTTPS. You can pass the optional `tls_options` parameter to customize the trusted certification authorities, or the common name verification when using HTTPS. See TLSOptions.client() and TLSOptions.client_unsafe().
 
 ---
 
-[int](class_int.md#class-int) **get_response_body_length**()
+int **get_response_body_length**() const
 
 Returns the response's body length.
 
@@ -462,21 +464,21 @@ Returns the response's body length.
 
 ---
 
-[int](class_int.md#class-int) **get_response_code**()
+int **get_response_code**() const
 
 Returns the response's HTTP status code.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_response_headers**()
+PackedStringArray **get_response_headers**()
 
 Returns the response headers.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_response_headers_as_dictionary**()
+Dictionary **get_response_headers_as_dictionary**()
 
-Returns all response headers as a [Dictionary](class_dictionary.md#class-dictionary). Each entry is composed by the header name, and a [String](class_string.md#class-string) containing the values separated by `"; "`. The casing is kept the same as the headers were received.
+Returns all response headers as a Dictionary. Each entry is composed by the header name, and a String containing the values separated by `"; "`. The casing is kept the same as the headers were received.
 
 ```gdscript
 {
@@ -487,31 +489,31 @@ Returns all response headers as a [Dictionary](class_dictionary.md#class-diction
 
 ---
 
-Status **get_status**()
+Status **get_status**() const
 
 Returns a Status constant. Need to call poll() in order to get status updates.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_response**()
+bool **has_response**() const
 
 If `true`, this **HTTPClient** has a response available.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_response_chunked**()
+bool **is_response_chunked**() const
 
 If `true`, this **HTTPClient** has a response that is chunked.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **poll**()
+Error **poll**()
 
 This needs to be called in order to have any request processed. Check results with get_status().
 
 ---
 
-[String](class_string.md#class-string) **query_string_from_dict**(fields: [Dictionary](class_dictionary.md#class-dictionary))
+String **query_string_from_dict**(fields: Dictionary)
 
 Generates a GET/POST application/x-www-form-urlencoded style query string from a provided dictionary, e.g.:
 
@@ -556,13 +558,13 @@ string queryString = httpClient.QueryStringFromDict(fields);
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **read_response_body_chunk**()
+PackedByteArray **read_response_body_chunk**()
 
 Reads one chunk from the response.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **request**(method: Method, url: [String](class_string.md#class-string), headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), body: [String](class_string.md#class-string) = "")
+Error **request**(method: Method, url: String, headers: PackedStringArray, body: String = "")
 
 Sends an HTTP request to the connected host with the given `method`.
 
@@ -590,11 +592,11 @@ string[] headers = ["Content-Type: application/x-www-form-urlencoded", $"Content
 var result = new HttpClient().Request(HttpClient.Method.Post, "index.php", headers, queryString);
 ```
 
-**Note:** The `body` parameter is ignored if `method` is METHOD_GET. This is because GET methods can't contain request data. As a workaround, you can pass request data as a query string in the URL. See [String.uri_encode()](class_string.md#class-string-method-uri-encode) for an example.
+**Note:** The `body` parameter is ignored if `method` is METHOD_GET. This is because GET methods can't contain request data. As a workaround, you can pass request data as a query string in the URL. See String.uri_encode() for an example.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **request_raw**(method: Method, url: [String](class_string.md#class-string), headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), body: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **request_raw**(method: Method, url: String, headers: PackedStringArray, body: PackedByteArray)
 
 Sends a raw HTTP request to the connected host with the given `method`.
 
@@ -606,7 +608,7 @@ Sends the body data raw, as a byte array and does not encode it in any way.
 
 ---
 
- **set_http_proxy**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))
+void **set_http_proxy**(host: String, port: int)
 
 Sets the proxy server for HTTP requests.
 
@@ -614,7 +616,7 @@ The proxy server is unset if `host` is empty or `port` is -1.
 
 ---
 
- **set_https_proxy**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))
+void **set_https_proxy**(host: String, port: int)
 
 Sets the proxy server for HTTPS requests.
 

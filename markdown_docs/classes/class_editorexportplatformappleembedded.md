@@ -1,8 +1,8 @@
 # EditorExportPlatformAppleEmbedded
 
-**Inherits:** [EditorExportPlatform](class_editorexportplatform.md#class-editorexportplatform) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** EditorExportPlatform **<** RefCounted **<** Object
 
-**Inherited By:** [EditorExportPlatformIOS](class_editorexportplatformios.md#class-editorexportplatformios), [EditorExportPlatformVisionOS](class_editorexportplatformvisionos.md#class-editorexportplatformvisionos)
+**Inherited By:** EditorExportPlatformIOS, EditorExportPlatformVisionOS
 
 Base class for the Apple embedded platform exporters (iOS and visionOS).
 

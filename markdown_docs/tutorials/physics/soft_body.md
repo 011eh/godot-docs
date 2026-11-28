@@ -11,17 +11,17 @@ You can switch physics engines by changing **Physics > 3D > Physics Engine**
 in the Project Settings. Projects created in Godot 4.6 and later use Jolt Physics
 by default, but existing projects will have to be switched over manually.
 
-Additionally, [physics interpolation](interpolation/index.md#doc-physics-interpolation) currently
+Additionally, [physics interpolation](interpolation/index.md) currently
 does not affect soft bodies. If you want soft body simulation to look smoother at
 higher framerates, you'll have to increase the **Physics > Common > Physics Ticks per Second**
 project setting, which comes at a performance cost.
 
 ## Basic setup
 
-A [SoftBody3D](../../classes/class_softbody3d.md#class-softbody3d) node is used for soft body simulations.
-Unlike other physics body nodes like [RigidBody3D](../../classes/class_rigidbody3d.md#class-rigidbody3d)
-or [StaticBody3D](../../classes/class_staticbody3d.md#class-staticbody3d), it does **not** have a
-[CollisionShape3D](../../classes/class_collisionshape3d.md#class-collisionshape3d) or a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d)
+A SoftBody3D node is used for soft body simulations.
+Unlike other physics body nodes like RigidBody3D
+or StaticBody3D, it does **not** have a
+CollisionShape3D or a MeshInstance3D
 child node. Instead, the collision shape is derived from the mesh assigned to the node.
 This mesh is also directly used for rendering, which means you don't need to
 create any child nodes for a functional, visible setup.
@@ -38,11 +38,15 @@ at the cost of performance. In this example, we'll set it to 3 on each axis:
 
 ![Adjusting BoxMesh properties in the inspector](img/soft_body_box_mesh.webp)
 
+*Adjusting BoxMesh properties in the inspector*
+
 Now, set the parameters to obtain the type of soft body you aim for.
 Try to keep the **Simulation Precision** above 5; otherwise,
 the soft body may collapse.
 
 ![Adjusting SoftBody3D simulation properties in the inspector](img/soft_body_inspector.webp)
+
+*Adjusting SoftBody3D simulation properties in the inspector*
 
 #### NOTE
 Handle some parameters with care, as some values can lead to strange results.
@@ -51,6 +55,15 @@ to a value greater than `0.0`, the soft body will fly around like a plastic bag
 under strong wind.
 
 Run the scene to view the simulation. Here's an example of what it should look like:
+
+[Video: Soft body box simulation example](img/soft_body_box_simulation.webm)
+
+#### TIP
+To improve the simulation's result, increase the **Simulation Precision**.
+This can give a significant improvement at the cost of performance.
+
+Alternatively, you can increase the **Physics > Common > Physics Ticks per Second**
+project setting, which will also affect soft body simulation quality.
 
 ## Cloak simulation
 
@@ -71,7 +84,16 @@ the character's back. You should end up with something like this:
 
 ![Subdividing the PlaneMesh and placing it on the character's back](img/soft_body_cloak_subdivide.webp)
 
-Add a [BoneAttachment3D](../../classes/class_boneattachment3d.md#class-boneattachment3d) node under the skeleton
+*Subdividing the PlaneMesh and placing it on the character's back*
+
+#### TIP
+Subdivision generates a more tessellated mesh for better simulations.
+However, higher subdivision levels will impact performance. Try
+to find a balance between performance and quality. This depends on the number
+of soft body simulations that you expect to be active at a given time,
+as well as the distance between the camera and the soft body.
+
+Add a BoneAttachment3D node under the skeleton
 node and select the Neck bone to attach the cloak to the character skeleton.
 
 #### NOTE
@@ -84,29 +106,43 @@ Instead, we'll configure its *pinned points* to follow the BoneAttachment3D node
 
 ![Configuring the BoneAttachment3D node in the inspector](img/soft_body_cloak_bone_attach.webp)
 
+*Configuring the BoneAttachment3D node in the inspector*
+
 To create pinned points, select the upper vertices in the SoftBody3D node. A pinned
 point appears blue in the 3D editor viewport:
 
 ![Pinning the SoftBody3D's points in the inspector](img/soft_body_cloak_pinned.webp)
+
+*Pinning the SoftBody3D's points in the inspector*
 
 The pinned joints can be found in SoftBody3D's **Attachments** section,
 which is under the **Collision** section that must be expanded first.
 Choose the BoneAttachment3D node as the **Spatial Attachment Path** for each
 pinned joint. The pinned joints are now attached to the neck.
 
+#### TIP
+To assign the properties faster, you can drag-and-drop the BoneAttachment3D node
+from the scene tree dock to the **Spatial Attachment Path** property field.
+
 Note that you may have to deselect then reselect the SoftBody3D node for the
 **Attachments** section to appear.
 
 ![Configuring pinned points to be attached to the BoneAttachment3D node in the SoftBody3D inspector](img/soft_body_cloak_pinned_attach.webp)
+
+*Configuring pinned points to be attached to the BoneAttachment3D node in the SoftBody3D inspector*
 
 The last step is to avoid clipping by adding the CharacterBody3D `Player` (the scene's root node)
 to the **Parent Collision Ignore** property of the SoftBody3D.
 
 ![Setting up the collision exception in the SoftBody3D inspector](img/soft_body_cloak_ignore.webp)
 
+*Setting up the collision exception in the SoftBody3D inspector*
+
 Play the scene and the cloak should simulate correctly.
 
 ![Final result when running the project's main scene](img/soft_body_cloak_finish.webp)
+
+*Final result when running the project's main scene*
 
 This covers the basic settings of a soft body simulation. Experiment with the parameters
 to achieve the effect you are aiming for when making your game.
@@ -131,5 +167,5 @@ static meshes, but is often undesirable for use with SoftBody3D if you want
 these faces to be able to bend and move with respect to each other, instead of
 being rendered as a single plane.
 
-See [Import configuration](../assets_pipeline/importing_3d_scenes/import_configuration.md#doc-importing-3d-scenes-import-configuration) and [Mesh level of detail (LOD)](../3d/mesh_lod.md#doc-mesh-lod)
+See [Import configuration](../assets_pipeline/importing_3d_scenes/import_configuration.md) and [Mesh level of detail (LOD)](../3d/mesh_lod.md)
 for more details.

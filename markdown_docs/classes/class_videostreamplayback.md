@@ -1,113 +1,114 @@
 # VideoStreamPlayback
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Internal class used by [VideoStream](class_videostream.md#class-videostream) to manage playback state when played from a [VideoStreamPlayer](class_videostreamplayer.md#class-videostreamplayer).
+Internal class used by VideoStream to manage playback state when played from a VideoStreamPlayer.
 
 ## Description
 
-This class is intended to be overridden by video decoder extensions with custom implementations of [VideoStream](class_videostream.md#class-videostream).
+This class is intended to be overridden by video decoder extensions with custom implementations of VideoStream.
 
 ## Methods
 
-| [int](class_int.md#class-int)                   | \_get_channels()                                                                                                                                                                                |
-|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)             | \_get_length()                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                   | \_get_mix_rate()                                                                                                                                                                                |
-| [float](class_float.md#class-float)             | \_get_playback_position()                                                                                                                                                              |
-| [Texture2D](class_texture2d.md#class-texture2d) | \_get_texture()                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                | \_is_paused()                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                | \_is_playing()                                                                                                                                                                                    |
-|                                                 | \_play()                                                                                                                                                                                                |
-|                                                 | \_seek(time: [float](class_float.md#class-float))                                                                                                                                                       |
-|                                                 | \_set_audio_track(idx: [int](class_int.md#class-int))                                                                                                                                        |
-|                                                 | \_set_paused(paused: [bool](class_bool.md#class-bool))                                                                                                                                            |
-|                                                 | \_stop()                                                                                                                                                                                                |
-|                                                 | \_update(delta: [float](class_float.md#class-float))                                                                                                                                                  |
-| [int](class_int.md#class-int)                   | mix_audio(num_frames: [int](class_int.md#class-int), buffer: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) = PackedFloat32Array(), offset: [int](class_int.md#class-int) = 0) |
+| | |
+|---|---|
+| int | \_get_channels() virtual const |
+| float | \_get_length() virtual const |
+| int | \_get_mix_rate() virtual const |
+| float | \_get_playback_position() virtual const |
+| Texture2D | \_get_texture() virtual const |
+| bool | \_is_paused() virtual const |
+| bool | \_is_playing() virtual const |
+| void | \_play() virtual |
+| void | \_seek(time: float) virtual |
+| void | \_set_audio_track(idx: int) virtual |
+| void | \_set_paused(paused: bool) virtual |
+| void | \_stop() virtual |
+| void | \_update(delta: float) virtual required |
+| int | mix_audio(num_frames: int, buffer: PackedFloat32Array = PackedFloat32Array(), offset: int = 0) |
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **\_get_channels**()
+int **\_get_channels**() virtual const
 
 Returns the number of audio channels.
 
 ---
 
-[float](class_float.md#class-float) **\_get_length**()
+float **\_get_length**() virtual const
 
 Returns the video duration in seconds, if known, or 0 if unknown.
 
 ---
 
-[int](class_int.md#class-int) **\_get_mix_rate**()
+int **\_get_mix_rate**() virtual const
 
 Returns the audio sample rate used for mixing.
 
 ---
 
-[float](class_float.md#class-float) **\_get_playback_position**()
+float **\_get_playback_position**() virtual const
 
-Return the current playback timestamp. Called in response to the [VideoStreamPlayer.stream_position](class_videostreamplayer.md#class-videostreamplayer-property-stream-position) getter.
-
----
-
-[Texture2D](class_texture2d.md#class-texture2d) **\_get_texture**()
-
-Allocates a [Texture2D](class_texture2d.md#class-texture2d) in which decoded video frames will be drawn.
+Return the current playback timestamp. Called in response to the VideoStreamPlayer.stream_position getter.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_paused**()
+Texture2D **\_get_texture**() virtual const
+
+Allocates a Texture2D in which decoded video frames will be drawn.
+
+---
+
+bool **\_is_paused**() virtual const
 
 Returns the paused status, as set by \_set_paused().
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_playing**()
+bool **\_is_playing**() virtual const
 
 Returns the playback state, as determined by calls to \_play() and \_stop().
 
 ---
 
- **\_play**()
+void **\_play**() virtual
 
-Called in response to [VideoStreamPlayer.autoplay](class_videostreamplayer.md#class-videostreamplayer-property-autoplay) or [VideoStreamPlayer.play()](class_videostreamplayer.md#class-videostreamplayer-method-play). Note that manual playback may also invoke \_stop() multiple times before this method is called. \_is_playing() should return `true` once playing.
-
----
-
- **\_seek**(time: [float](class_float.md#class-float))
-
-Seeks to `time` seconds. Called in response to the [VideoStreamPlayer.stream_position](class_videostreamplayer.md#class-videostreamplayer-property-stream-position) setter.
+Called in response to VideoStreamPlayer.autoplay or VideoStreamPlayer.play(). Note that manual playback may also invoke \_stop() multiple times before this method is called. \_is_playing() should return `true` once playing.
 
 ---
 
- **\_set_audio_track**(idx: [int](class_int.md#class-int))
+void **\_seek**(time: float) virtual
 
-Select the audio track `idx`. Called when playback starts, and in response to the [VideoStreamPlayer.audio_track](class_videostreamplayer.md#class-videostreamplayer-property-audio-track) setter.
-
----
-
- **\_set_paused**(paused: [bool](class_bool.md#class-bool))
-
-Set the paused status of video playback. \_is_paused() must return `paused`. Called in response to the [VideoStreamPlayer.paused](class_videostreamplayer.md#class-videostreamplayer-property-paused) setter.
+Seeks to `time` seconds. Called in response to the VideoStreamPlayer.stream_position setter.
 
 ---
 
- **\_stop**()
+void **\_set_audio_track**(idx: int) virtual
 
-Stops playback. May be called multiple times before \_play(), or in response to [VideoStreamPlayer.stop()](class_videostreamplayer.md#class-videostreamplayer-method-stop). \_is_playing() should return `false` once stopped.
+Select the audio track `idx`. Called when playback starts, and in response to the VideoStreamPlayer.audio_track setter.
 
 ---
 
- **\_update**(delta: [float](class_float.md#class-float))
+void **\_set_paused**(paused: bool) virtual
+
+Set the paused status of video playback. \_is_paused() must return `paused`. Called in response to the VideoStreamPlayer.paused setter.
+
+---
+
+void **\_stop**() virtual
+
+Stops playback. May be called multiple times before \_play(), or in response to VideoStreamPlayer.stop(). \_is_playing() should return `false` once stopped.
+
+---
+
+void **\_update**(delta: float) virtual required
 
 Ticks video playback for `delta` seconds. Called every frame as long as both \_is_paused() and \_is_playing() return `true`.
 
 ---
 
-[int](class_int.md#class-int) **mix_audio**(num_frames: [int](class_int.md#class-int), buffer: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) = PackedFloat32Array(), offset: [int](class_int.md#class-int) = 0)
+int **mix_audio**(num_frames: int, buffer: PackedFloat32Array = PackedFloat32Array(), offset: int = 0)
 
 Render `num_frames` audio frames (of \_get_channels() floats each) from `buffer`, starting from index `offset` in the array. Returns the number of audio frames rendered, or -1 on error.

@@ -1,70 +1,72 @@
 # Curve2D
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 Describes a Bézier curve in 2D space.
 
 ## Description
 
-This class describes a Bézier curve in 2D space. It is mainly used to give a shape to a [Path2D](class_path2d.md#class-path2d), but can be manually sampled for other purposes.
+This class describes a Bézier curve in 2D space. It is mainly used to give a shape to a Path2D, but can be manually sampled for other purposes.
 
 It keeps a cache of precalculated points along the curve, to speed up further calculations.
 
 ## Properties
 
-| [float](class_float.md#class-float)       | bake_interval                 | `5.0`           |
-|-------------------------------------------|------------------------------------------------------------------------|-----------------|
-| [int](class_int.md#class-int)             | point_count                     | `0`             |
-| [Vector2](class_vector2.md#class-vector2) | point_{index}/in             | `Vector2(0, 0)` |
-| [Vector2](class_vector2.md#class-vector2) | point_{index}/out           | `Vector2(0, 0)` |
-| [Vector2](class_vector2.md#class-vector2) | point_{index}/position | `Vector2(0, 0)` |
+| | | |
+|---|---|---|
+| float | bake_interval | `5.0` |
+| int | point_count | `0` |
+| Vector2 | point_{index}/in | `Vector2(0, 0)` |
+| Vector2 | point_{index}/out | `Vector2(0, 0)` |
+| Vector2 | point_{index}/position | `Vector2(0, 0)` |
 
 ## Methods
 
-|                                                                            | add_point(position: [Vector2](class_vector2.md#class-vector2), in: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0), out: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0), index: [int](class_int.md#class-int) = -1)   |
-|----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                            | clear_points()                                                                                                                                                                                                                          |
-| [float](class_float.md#class-float)                                        | get_baked_length()                                                                                                                                                                                                                  |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | get_baked_points()                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                        | get_closest_offset(to_point: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                           |
-| [Vector2](class_vector2.md#class-vector2)                                  | get_closest_point(to_point: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                             |
-| [Vector2](class_vector2.md#class-vector2)                                  | get_point_in(idx: [int](class_int.md#class-int))                                                                                                                                                                                        |
-| [Vector2](class_vector2.md#class-vector2)                                  | get_point_out(idx: [int](class_int.md#class-int))                                                                                                                                                                                      |
-| [Vector2](class_vector2.md#class-vector2)                                  | get_point_position(idx: [int](class_int.md#class-int))                                                                                                                                                                            |
-|                                                                            | remove_point(idx: [int](class_int.md#class-int))                                                                                                                                                                                        |
-| [Vector2](class_vector2.md#class-vector2)                                  | sample(idx: [int](class_int.md#class-int), t: [float](class_float.md#class-float))                                                                                                                                                            |
-| [Vector2](class_vector2.md#class-vector2)                                  | sample_baked(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false)                                                                                                                        |
-| [Transform2D](class_transform2d.md#class-transform2d)                      | sample_baked_with_rotation(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false)                                                                                            |
-| [Vector2](class_vector2.md#class-vector2)                                  | samplef(fofs: [float](class_float.md#class-float))                                                                                                                                                                                           |
-|                                                                            | set_point_in(idx: [int](class_int.md#class-int), position: [Vector2](class_vector2.md#class-vector2))                                                                                                                                   |
-|                                                                            | set_point_out(idx: [int](class_int.md#class-int), position: [Vector2](class_vector2.md#class-vector2))                                                                                                                                 |
-|                                                                            | set_point_position(idx: [int](class_int.md#class-int), position: [Vector2](class_vector2.md#class-vector2))                                                                                                                       |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | tessellate(max_stages: [int](class_int.md#class-int) = 5, tolerance_degrees: [float](class_float.md#class-float) = 4)                                                                                                                     |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | tessellate_even_length(max_stages: [int](class_int.md#class-int) = 5, tolerance_length: [float](class_float.md#class-float) = 20.0)                                                                                           |
+| | |
+|---|---|
+| void | add_point(position: Vector2, in: Vector2 = Vector2(0, 0), out: Vector2 = Vector2(0, 0), index: int = -1) |
+| void | clear_points() |
+| float | get_baked_length() const |
+| PackedVector2Array | get_baked_points() const |
+| float | get_closest_offset(to_point: Vector2) const |
+| Vector2 | get_closest_point(to_point: Vector2) const |
+| Vector2 | get_point_in(idx: int) const |
+| Vector2 | get_point_out(idx: int) const |
+| Vector2 | get_point_position(idx: int) const |
+| void | remove_point(idx: int) |
+| Vector2 | sample(idx: int, t: float) const |
+| Vector2 | sample_baked(offset: float = 0.0, cubic: bool = false) const |
+| Transform2D | sample_baked_with_rotation(offset: float = 0.0, cubic: bool = false) const |
+| Vector2 | samplef(fofs: float) const |
+| void | set_point_in(idx: int, position: Vector2) |
+| void | set_point_out(idx: int, position: Vector2) |
+| void | set_point_position(idx: int, position: Vector2) |
+| PackedVector2Array | tessellate(max_stages: int = 5, tolerance_degrees: float = 4) const |
+| PackedVector2Array | tessellate_even_length(max_stages: int = 5, tolerance_length: float = 20.0) const |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **bake_interval** = `5.0`
+float **bake_interval** = `5.0`
 
--  **set_bake_interval**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_bake_interval**()
+- void **set_bake_interval**(value: float)
+- float **get_bake_interval**()
 
 The distance in pixels between two adjacent cached points. Changing it forces the cache to be recomputed the next time the get_baked_points() or get_baked_length() function is called. The smaller the distance, the more points in the cache and the more memory it will consume, so use with care.
 
 ---
 
-[int](class_int.md#class-int) **point_count** = `0`
+int **point_count** = `0`
 
--  **set_point_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_point_count**()
+- void **set_point_count**(value: int)
+- int **get_point_count**()
 
 The number of points describing the curve.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **point_{index}/in** = `Vector2(0, 0)`
+Vector2 **point_{index}/in** = `Vector2(0, 0)`
 
 The position of the control point leading to the vertex at `index`.
 
@@ -72,7 +74,7 @@ The position of the control point leading to the vertex at `index`.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **point_{index}/out** = `Vector2(0, 0)`
+Vector2 **point_{index}/out** = `Vector2(0, 0)`
 
 The position of the control point leading out of the vertex at `index`.
 
@@ -80,7 +82,7 @@ The position of the control point leading out of the vertex at `index`.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **point_{index}/position** = `Vector2(0, 0)`
+Vector2 **point_{index}/position** = `Vector2(0, 0)`
 
 The position of for the vertex at `index`.
 
@@ -90,7 +92,7 @@ The position of for the vertex at `index`.
 
 ## Method Descriptions
 
- **add_point**(position: [Vector2](class_vector2.md#class-vector2), in: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0), out: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0), index: [int](class_int.md#class-int) = -1)
+void **add_point**(position: Vector2, in: Vector2 = Vector2(0, 0), out: Vector2 = Vector2(0, 0), index: int = -1)
 
 Adds a point with the specified `position` relative to the curve's own position, with control points `in` and `out`. Appends the new point at the end of the point list.
 
@@ -98,25 +100,25 @@ If `index` is given, the new point is inserted before the existing point identif
 
 ---
 
- **clear_points**()
+void **clear_points**()
 
 Removes all points from the curve.
 
 ---
 
-[float](class_float.md#class-float) **get_baked_length**()
+float **get_baked_length**() const
 
 Returns the total length of the curve, based on the cached points. Given enough density (see bake_interval), it should be approximate enough.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **get_baked_points**()
+PackedVector2Array **get_baked_points**() const
 
-Returns the cache of points as a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array).
+Returns the cache of points as a PackedVector2Array.
 
 ---
 
-[float](class_float.md#class-float) **get_closest_offset**(to_point: [Vector2](class_vector2.md#class-vector2))
+float **get_closest_offset**(to_point: Vector2) const
 
 Returns the closest offset to `to_point`. This offset is meant to be used in sample_baked().
 
@@ -124,7 +126,7 @@ Returns the closest offset to `to_point`. This offset is meant to be used in sam
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_closest_point**(to_point: [Vector2](class_vector2.md#class-vector2))
+Vector2 **get_closest_point**(to_point: Vector2) const
 
 Returns the closest point on baked segments (in curve's local space) to `to_point`.
 
@@ -132,31 +134,31 @@ Returns the closest point on baked segments (in curve's local space) to `to_poin
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_point_in**(idx: [int](class_int.md#class-int))
+Vector2 **get_point_in**(idx: int) const
 
 Returns the position of the control point leading to the vertex `idx`. The returned position is relative to the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0)`.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_point_out**(idx: [int](class_int.md#class-int))
+Vector2 **get_point_out**(idx: int) const
 
 Returns the position of the control point leading out of the vertex `idx`. The returned position is relative to the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0)`.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_point_position**(idx: [int](class_int.md#class-int))
+Vector2 **get_point_position**(idx: int) const
 
 Returns the position of the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0)`.
 
 ---
 
- **remove_point**(idx: [int](class_int.md#class-int))
+void **remove_point**(idx: int)
 
 Deletes the point `idx` from the curve. Sends an error to the console if `idx` is out of bounds.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **sample**(idx: [int](class_int.md#class-int), t: [float](class_float.md#class-float))
+Vector2 **sample**(idx: int, t: float) const
 
 Returns the position between the vertex `idx` and the vertex `idx + 1`, where `t` controls if the point is the first vertex (`t = 0.0`), the last vertex (`t = 1.0`), or in between. Values of `t` outside the range (`0.0 <= t <= 1.0`) give strange, but predictable results.
 
@@ -164,7 +166,7 @@ If `idx` is out of bounds it is truncated to the first or last vertex, and `t` i
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **sample_baked**(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false)
+Vector2 **sample_baked**(offset: float = 0.0, cubic: bool = false) const
 
 Returns a point within the curve at position `offset`, where `offset` is measured as a pixel distance along the curve.
 
@@ -174,9 +176,9 @@ Cubic interpolation tends to follow the curves better, but linear is faster (and
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **sample_baked_with_rotation**(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false)
+Transform2D **sample_baked_with_rotation**(offset: float = 0.0, cubic: bool = false) const
 
-Similar to sample_baked(), but returns [Transform2D](class_transform2d.md#class-transform2d) that includes a rotation along the curve, with [Transform2D.origin](class_transform2d.md#class-transform2d-property-origin) as the point position and the [Transform2D.x](class_transform2d.md#class-transform2d-property-x) vector pointing in the direction of the path at that point. Returns an empty transform if the length of the curve is `0`.
+Similar to sample_baked(), but returns Transform2D that includes a rotation along the curve, with Transform2D.origin as the point position and the Transform2D.x vector pointing in the direction of the path at that point. Returns an empty transform if the length of the curve is `0`.
 
 ```gdscript
 var baked = curve.sample_baked_with_rotation(offset)
@@ -189,31 +191,31 @@ rotation = baked.get_rotation()
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **samplef**(fofs: [float](class_float.md#class-float))
+Vector2 **samplef**(fofs: float) const
 
 Returns the position at the vertex `fofs`. It calls sample() using the integer part of `fofs` as `idx`, and its fractional part as `t`.
 
 ---
 
- **set_point_in**(idx: [int](class_int.md#class-int), position: [Vector2](class_vector2.md#class-vector2))
+void **set_point_in**(idx: int, position: Vector2)
 
 Sets the position of the control point leading to the vertex `idx`. If the index is out of bounds, the function sends an error to the console. The position is relative to the vertex.
 
 ---
 
- **set_point_out**(idx: [int](class_int.md#class-int), position: [Vector2](class_vector2.md#class-vector2))
+void **set_point_out**(idx: int, position: Vector2)
 
 Sets the position of the control point leading out of the vertex `idx`. If the index is out of bounds, the function sends an error to the console. The position is relative to the vertex.
 
 ---
 
- **set_point_position**(idx: [int](class_int.md#class-int), position: [Vector2](class_vector2.md#class-vector2))
+void **set_point_position**(idx: int, position: Vector2)
 
 Sets the position for the vertex `idx`. If the index is out of bounds, the function sends an error to the console.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **tessellate**(max_stages: [int](class_int.md#class-int) = 5, tolerance_degrees: [float](class_float.md#class-float) = 4)
+PackedVector2Array **tessellate**(max_stages: int = 5, tolerance_degrees: float = 4) const
 
 Returns a list of points along the curve, with a curvature controlled point density. That is, the curvier parts will have more points than the straighter parts.
 
@@ -225,7 +227,7 @@ This approximation makes straight segments between each point, then subdivides t
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **tessellate_even_length**(max_stages: [int](class_int.md#class-int) = 5, tolerance_length: [float](class_float.md#class-float) = 20.0)
+PackedVector2Array **tessellate_even_length**(max_stages: int = 5, tolerance_length: float = 20.0) const
 
 Returns a list of points along the curve, with almost uniform density. `max_stages` controls how many subdivisions a curve segment may face before it is considered approximate enough. Each subdivision splits the segment in half, so the default 5 stages may mean up to 32 subdivisions per curve segment. Increase with care!
 

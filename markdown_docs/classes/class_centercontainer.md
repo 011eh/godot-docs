@@ -1,6 +1,6 @@
 # CenterContainer
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
 A container that keeps child controls in its center.
 
@@ -14,16 +14,17 @@ A container that keeps child controls in its center.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | use_top_left   | `false`   |
-|------------------------------------|----------------------------------------------------------------|-----------|
+| | | |
+|---|---|---|
+| bool | use_top_left | `false` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **use_top_left** = `false`
+bool **use_top_left** = `false`
 
--  **set_use_top_left**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_top_left**()
+- void **set_use_top_left**(value: bool)
+- bool **is_using_top_left**()
 
 If `true`, centers children relative to the **CenterContainer**'s top left corner.

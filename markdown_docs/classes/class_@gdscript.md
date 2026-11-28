@@ -6,7 +6,7 @@ Built-in GDScript constants, functions, and annotations.
 
 A list of utility functions and annotations accessible from any script written in GDScript.
 
-For the list of global functions and constants that can be accessed in any scripting language, see [@GlobalScope](class_@globalscope.md#class-globalscope).
+For the list of global functions and constants that can be accessed in any scripting language, see @GlobalScope.
 
 ## Tutorials
 
@@ -14,23 +14,24 @@ For the list of global functions and constants that can be accessed in any scrip
 
 ## Methods
 
-| [Color](class_color.md#class-color)                | Color8(r8: [int](class_int.md#class-int), g8: [int](class_int.md#class-int), b8: [int](class_int.md#class-int), a8: [int](class_int.md#class-int) = 255)   |
-|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                    | assert(condition: [bool](class_bool.md#class-bool), message: [String](class_string.md#class-string) = "")                                                  |
-| [String](class_string.md#class-string)             | char(code: [int](class_int.md#class-int))                                                                                                                    |
-| [Variant](class_variant.md#class-variant)          | convert(what: [Variant](class_variant.md#class-variant), type: [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type))                       |
-| [Object](class_object.md#class-object)             | dict_to_inst(dictionary: [Dictionary](class_dictionary.md#class-dictionary))                                                                         |
-| [Array](class_array.md#class-array)                | get_stack()                                                                                                                                             |
-| [Dictionary](class_dictionary.md#class-dictionary) | inst_to_dict(instance: [Object](class_object.md#class-object))                                                                                       |
-| [bool](class_bool.md#class-bool)                   | is_instance_of(value: [Variant](class_variant.md#class-variant), type: [Variant](class_variant.md#class-variant))                                  |
-| [int](class_int.md#class-int)                      | len(var: [Variant](class_variant.md#class-variant))                                                                                                           |
-| [Resource](class_resource.md#class-resource)       | load(path: [String](class_string.md#class-string))                                                                                                           |
-| [int](class_int.md#class-int)                      | ord(char: [String](class_string.md#class-string))                                                                                                             |
-| [Resource](class_resource.md#class-resource)       | preload(path: [String](class_string.md#class-string))                                                                                                     |
-|                                                    | print_debug(...)                                                                                                                                      |
-|                                                    | print_stack()                                                                                                                                         |
-| [Array](class_array.md#class-array)                | range(...)                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                   | type_exists(type: [StringName](class_stringname.md#class-stringname))                                                                                 |
+| | |
+|---|---|
+| Color | Color8(r8: int, g8: int, b8: int, a8: int = 255) |
+| void | assert(condition: bool, message: String = "") |
+| String | char(code: int) |
+| Variant | convert(what: Variant, type: Variant.Type) |
+| Object | dict_to_inst(dictionary: Dictionary) |
+| Array | get_stack() |
+| Dictionary | inst_to_dict(instance: Object) |
+| bool | is_instance_of(value: Variant, type: Variant) |
+| int | len(var: Variant) |
+| Resource | load(path: String) |
+| int | ord(char: String) |
+| Resource | preload(path: String) |
+| void | print_debug(...) vararg |
+| void | print_stack() |
+| Array | range(...) vararg |
+| bool | type_exists(type: StringName) |
 
 ---
 
@@ -54,7 +55,7 @@ Positive floating-point infinity. This is the result of floating-point division 
 
 "Not a Number", an invalid floating-point value. It is returned by some invalid operations, such as dividing floating-point `0.0` by `0.0`.
 
-NAN has special properties, including that `!=` always returns `true`, while other comparison operators always return `false`. This is true even when comparing with itself (`NAN == NAN` returns `false` and `NAN != NAN` returns `true`). Due to this, you must use [@GlobalScope.is_nan()](class_@globalscope.md#class-globalscope-method-is-nan) to check whether a number is equal to NAN.
+NAN has special properties, including that `!=` always returns `true`, while other comparison operators always return `false`. This is true even when comparing with itself (`NAN == NAN` returns `false` and `NAN != NAN` returns `true`). Due to this, you must use @GlobalScope.is_nan() to check whether a number is equal to NAN.
 
 **Warning:** "Not a Number" is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer `0` by `0` will not result in NAN and will result in a run-time error instead.
 
@@ -123,15 +124,15 @@ enum Direction {LEFT, RIGHT, UP, DOWN}
 
 **Note:** Custom resources and nodes should be registered as global classes using `class_name`, since the Inspector currently only supports global classes. Otherwise, a less specific type will be exported instead.
 
-**Note:** Node export is only supported in [Node](class_node.md#class-node)-derived classes and has a number of other limitations.
+**Note:** Node export is only supported in Node-derived classes and has a number of other limitations.
 
 ---
 
-**@export_category**(name: [String](class_string.md#class-string))
+**@export_category**(name: String)
 
 Define a new category for the following exported properties. This helps to organize properties in the Inspector dock.
 
-See also [@GlobalScope.PROPERTY_USAGE_CATEGORY](class_@globalscope.md#class-globalscope-constant-property-usage-category).
+See also @GlobalScope.PROPERTY_USAGE_CATEGORY.
 
 ```gdscript
 @export_category("Statistics")
@@ -145,9 +146,9 @@ See also [@GlobalScope.PROPERTY_USAGE_CATEGORY](class_@globalscope.md#class-glob
 
 **@export_color_no_alpha**()
 
-Export a [Color](class_color.md#class-color), [Array](class_array.md#class-array)[[Color](class_color.md#class-color)], or [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) property without allowing its transparency ([Color.a](class_color.md#class-color-property-a)) to be edited.
+Export a Color, Array[Color], or PackedColorArray property without allowing its transparency (Color.a) to be edited.
 
-See also [@GlobalScope.PROPERTY_HINT_COLOR_NO_ALPHA](class_@globalscope.md#class-globalscope-constant-property-hint-color-no-alpha).
+See also @GlobalScope.PROPERTY_HINT_COLOR_NO_ALPHA.
 
 ```gdscript
 @export_color_no_alpha var dye_color: Color
@@ -156,7 +157,7 @@ See also [@GlobalScope.PROPERTY_HINT_COLOR_NO_ALPHA](class_@globalscope.md#class
 
 ---
 
-**@export_custom**(hint: [PropertyHint](class_@globalscope.md#enum-globalscope-propertyhint), hint_string: [String](class_string.md#class-string), usage: [[PropertyUsageFlags](class_@globalscope.md#enum-globalscope-propertyusageflags)] = 6)
+**@export_custom**(hint: PropertyHint, hint_string: String, usage: BitField[PropertyUsageFlags] = 6)
 
 Allows you to set a custom hint, hint string, and usage flags for the exported property. Note that there's no validation done in GDScript, it will just pass the parameters to the editor.
 
@@ -164,15 +165,15 @@ Allows you to set a custom hint, hint string, and usage flags for the exported p
 @export_custom(PROPERTY_HINT_NONE, "suffix:m") var suffix: Vector3
 ```
 
-**Note:** Regardless of the `usage` value, the [@GlobalScope.PROPERTY_USAGE_SCRIPT_VARIABLE](class_@globalscope.md#class-globalscope-constant-property-usage-script-variable) flag is always added, as with any explicitly declared script variable.
+**Note:** Regardless of the `usage` value, the @GlobalScope.PROPERTY_USAGE_SCRIPT_VARIABLE flag is always added, as with any explicitly declared script variable.
 
 ---
 
 **@export_dir**()
 
-Export a [String](class_string.md#class-string), [Array](class_array.md#class-array)[[String](class_string.md#class-string)], or [PackedStringArray](class_packedstringarray.md#class-packedstringarray) property as a path to a directory. The path will be limited to the project folder and its subfolders. See @export_global_dir to allow picking from the entire filesystem.
+Export a String, Array[String], or PackedStringArray property as a path to a directory. The path will be limited to the project folder and its subfolders. See @export_global_dir to allow picking from the entire filesystem.
 
-See also [@GlobalScope.PROPERTY_HINT_DIR](class_@globalscope.md#class-globalscope-constant-property-hint-dir).
+See also @GlobalScope.PROPERTY_HINT_DIR.
 
 ```gdscript
 @export_dir var sprite_folder_path: String
@@ -181,11 +182,11 @@ See also [@GlobalScope.PROPERTY_HINT_DIR](class_@globalscope.md#class-globalscop
 
 ---
 
-**@export_enum**(names: [String](class_string.md#class-string), ...)
+**@export_enum**(names: String, ...) vararg
 
-Export an [int](class_int.md#class-int), [String](class_string.md#class-string), [Array](class_array.md#class-array)[[int](class_int.md#class-int)], [Array](class_array.md#class-array)[[String](class_string.md#class-string)], [PackedByteArray](class_packedbytearray.md#class-packedbytearray), [PackedInt32Array](class_packedint32array.md#class-packedint32array), [PackedInt64Array](class_packedint64array.md#class-packedint64array), or [PackedStringArray](class_packedstringarray.md#class-packedstringarray) property as an enumerated list of options (or an array of options). If the property is an [int](class_int.md#class-int), then the index of the value is stored, in the same order the values are provided. You can add explicit values using a colon. If the property is a [String](class_string.md#class-string), then the value is stored.
+Export an int, String, Array[int], Array[String], PackedByteArray, PackedInt32Array, PackedInt64Array, or PackedStringArray property as an enumerated list of options (or an array of options). If the property is an int, then the index of the value is stored, in the same order the values are provided. You can add explicit values using a colon. If the property is a String, then the value is stored.
 
-See also [@GlobalScope.PROPERTY_HINT_ENUM](class_@globalscope.md#class-globalscope-constant-property-hint-enum).
+See also @GlobalScope.PROPERTY_HINT_ENUM.
 
 ```gdscript
 @export_enum("Warrior", "Magician", "Thief") var character_class: int
@@ -214,11 +215,11 @@ enum CharacterItem {SWORD, SPEAR, MACE}
 
 ---
 
-**@export_exp_easing**(hints: [String](class_string.md#class-string) = "", ...)
+**@export_exp_easing**(hints: String = "", ...) vararg
 
 Export a floating-point property with an easing editor widget. Additional hints can be provided to adjust the behavior of the widget. `"attenuation"` flips the curve, which makes it more intuitive for editing attenuation properties. `"positive_only"` limits values to only be greater than or equal to zero.
 
-See also [@GlobalScope.PROPERTY_HINT_EXP_EASING](class_@globalscope.md#class-globalscope-constant-property-hint-exp-easing).
+See also @GlobalScope.PROPERTY_HINT_EXP_EASING.
 
 ```gdscript
 @export_exp_easing var transition_speed
@@ -229,13 +230,13 @@ See also [@GlobalScope.PROPERTY_HINT_EXP_EASING](class_@globalscope.md#class-glo
 
 ---
 
-**@export_file**(filter: [String](class_string.md#class-string) = "", ...)
+**@export_file**(filter: String = "", ...) vararg
 
-Export a [String](class_string.md#class-string), [Array](class_array.md#class-array)[[String](class_string.md#class-string)], or [PackedStringArray](class_packedstringarray.md#class-packedstringarray) property as a path to a file. The path will be limited to the project folder and its subfolders. See @export_global_file to allow picking from the entire filesystem.
+Export a String, Array[String], or PackedStringArray property as a path to a file. The path will be limited to the project folder and its subfolders. See @export_global_file to allow picking from the entire filesystem.
 
 If `filter` is provided, only matching files will be available for picking.
 
-See also [@GlobalScope.PROPERTY_HINT_FILE](class_@globalscope.md#class-globalscope-constant-property-hint-file).
+See also @GlobalScope.PROPERTY_HINT_FILE.
 
 ```gdscript
 @export_file var sound_effect_path: String
@@ -243,21 +244,21 @@ See also [@GlobalScope.PROPERTY_HINT_FILE](class_@globalscope.md#class-globalsco
 @export_file var level_paths: Array[String]
 ```
 
-**Note:** The file will be stored and referenced as UID, if available. This ensures that the reference is valid even when the file is moved. You can use [ResourceUID](class_resourceuid.md#class-resourceuid) methods to convert it to path.
+**Note:** The file will be stored and referenced as UID, if available. This ensures that the reference is valid even when the file is moved. You can use ResourceUID methods to convert it to path.
 
 ---
 
-**@export_file_path**(filter: [String](class_string.md#class-string) = "", ...)
+**@export_file_path**(filter: String = "", ...) vararg
 
-Same as @export_file, except the file will be stored as a raw path. This means that it may become invalid when the file is moved. If you are exporting a [Resource](class_resource.md#class-resource) path, consider using @export_file instead.
+Same as @export_file, except the file will be stored as a raw path. This means that it may become invalid when the file is moved. If you are exporting a Resource path, consider using @export_file instead.
 
 ---
 
-**@export_flags**(names: [String](class_string.md#class-string), ...)
+**@export_flags**(names: String, ...) vararg
 
 Export an integer property as a bit flag field. This allows to store several "checked" or `true` values with one property, and comfortably select them from the Inspector dock.
 
-See also [@GlobalScope.PROPERTY_HINT_FLAGS](class_@globalscope.md#class-globalscope-constant-property-hint-flags).
+See also @GlobalScope.PROPERTY_HINT_FLAGS.
 
 ```gdscript
 @export_flags("Fire", "Water", "Earth", "Wind") var spell_elements = 0
@@ -284,7 +285,7 @@ var spell_targets = 0
 @export_flags("A:16", "B", "C") var x
 ```
 
-You can also use the annotation on [Array](class_array.md#class-array)[[int](class_int.md#class-int)], [PackedByteArray](class_packedbytearray.md#class-packedbytearray), [PackedInt32Array](class_packedint32array.md#class-packedint32array), and [PackedInt64Array](class_packedint64array.md#class-packedint64array)
+You can also use the annotation on Array[int], PackedByteArray, PackedInt32Array, and PackedInt64Array
 
 ```gdscript
 @export_flags("Fire", "Water", "Earth", "Wind") var phase_elements: Array[int]
@@ -294,9 +295,9 @@ You can also use the annotation on [Array](class_array.md#class-array)[[int](cla
 
 **@export_flags_2d_navigation**()
 
-Export an integer property as a bit flag field for 2D navigation layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/2d_navigation/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-2d-navigation-layer-1).
+Export an integer property as a bit flag field for 2D navigation layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/2d_navigation/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_2D_NAVIGATION](class_@globalscope.md#class-globalscope-constant-property-hint-layers-2d-navigation).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_2D_NAVIGATION.
 
 ```gdscript
 @export_flags_2d_navigation var navigation_layers: int
@@ -307,9 +308,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_2D_NAVIGATION](class_@globalscope.md
 
 **@export_flags_2d_physics**()
 
-Export an integer property as a bit flag field for 2D physics layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/2d_physics/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-2d-physics-layer-1).
+Export an integer property as a bit flag field for 2D physics layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/2d_physics/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_2D_PHYSICS](class_@globalscope.md#class-globalscope-constant-property-hint-layers-2d-physics).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_2D_PHYSICS.
 
 ```gdscript
 @export_flags_2d_physics var physics_layers: int
@@ -320,9 +321,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_2D_PHYSICS](class_@globalscope.md#cl
 
 **@export_flags_2d_render**()
 
-Export an integer property as a bit flag field for 2D render layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/2d_render/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-2d-render-layer-1).
+Export an integer property as a bit flag field for 2D render layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/2d_render/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_2D_RENDER](class_@globalscope.md#class-globalscope-constant-property-hint-layers-2d-render).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_2D_RENDER.
 
 ```gdscript
 @export_flags_2d_render var render_layers: int
@@ -333,9 +334,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_2D_RENDER](class_@globalscope.md#cla
 
 **@export_flags_3d_navigation**()
 
-Export an integer property as a bit flag field for 3D navigation layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/3d_navigation/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-3d-navigation-layer-1).
+Export an integer property as a bit flag field for 3D navigation layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/3d_navigation/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_3D_NAVIGATION](class_@globalscope.md#class-globalscope-constant-property-hint-layers-3d-navigation).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_3D_NAVIGATION.
 
 ```gdscript
 @export_flags_3d_navigation var navigation_layers: int
@@ -346,9 +347,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_3D_NAVIGATION](class_@globalscope.md
 
 **@export_flags_3d_physics**()
 
-Export an integer property as a bit flag field for 3D physics layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/3d_physics/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-3d-physics-layer-1).
+Export an integer property as a bit flag field for 3D physics layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/3d_physics/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_3D_PHYSICS](class_@globalscope.md#class-globalscope-constant-property-hint-layers-3d-physics).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_3D_PHYSICS.
 
 ```gdscript
 @export_flags_3d_physics var physics_layers: int
@@ -359,9 +360,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_3D_PHYSICS](class_@globalscope.md#cl
 
 **@export_flags_3d_render**()
 
-Export an integer property as a bit flag field for 3D render layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/3d_render/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-3d-render-layer-1).
+Export an integer property as a bit flag field for 3D render layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/3d_render/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_3D_RENDER](class_@globalscope.md#class-globalscope-constant-property-hint-layers-3d-render).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_3D_RENDER.
 
 ```gdscript
 @export_flags_3d_render var render_layers: int
@@ -372,9 +373,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_3D_RENDER](class_@globalscope.md#cla
 
 **@export_flags_avoidance**()
 
-Export an integer property as a bit flag field for navigation avoidance layers. The widget in the Inspector dock will use the layer names defined in [ProjectSettings.layer_names/avoidance/layer_1](class_projectsettings.md#class-projectsettings-property-layer-names-avoidance-layer-1).
+Export an integer property as a bit flag field for navigation avoidance layers. The widget in the Inspector dock will use the layer names defined in ProjectSettings.layer_names/avoidance/layer_1.
 
-See also [@GlobalScope.PROPERTY_HINT_LAYERS_AVOIDANCE](class_@globalscope.md#class-globalscope-constant-property-hint-layers-avoidance).
+See also @GlobalScope.PROPERTY_HINT_LAYERS_AVOIDANCE.
 
 ```gdscript
 @export_flags_avoidance var avoidance_layers: int
@@ -385,9 +386,9 @@ See also [@GlobalScope.PROPERTY_HINT_LAYERS_AVOIDANCE](class_@globalscope.md#cla
 
 **@export_global_dir**()
 
-Export a [String](class_string.md#class-string), [Array](class_array.md#class-array)[[String](class_string.md#class-string)], or [PackedStringArray](class_packedstringarray.md#class-packedstringarray) property as an absolute path to a directory. The path can be picked from the entire filesystem. See @export_dir to limit it to the project folder and its subfolders.
+Export a String, Array[String], or PackedStringArray property as an absolute path to a directory. The path can be picked from the entire filesystem. See @export_dir to limit it to the project folder and its subfolders.
 
-See also [@GlobalScope.PROPERTY_HINT_GLOBAL_DIR](class_@globalscope.md#class-globalscope-constant-property-hint-global-dir).
+See also @GlobalScope.PROPERTY_HINT_GLOBAL_DIR.
 
 ```gdscript
 @export_global_dir var sprite_folder_path: String
@@ -396,13 +397,13 @@ See also [@GlobalScope.PROPERTY_HINT_GLOBAL_DIR](class_@globalscope.md#class-glo
 
 ---
 
-**@export_global_file**(filter: [String](class_string.md#class-string) = "", ...)
+**@export_global_file**(filter: String = "", ...) vararg
 
-Export a [String](class_string.md#class-string), [Array](class_array.md#class-array)[[String](class_string.md#class-string)], or [PackedStringArray](class_packedstringarray.md#class-packedstringarray) property as an absolute path to a file. The path can be picked from the entire filesystem. See @export_file to limit it to the project folder and its subfolders.
+Export a String, Array[String], or PackedStringArray property as an absolute path to a file. The path can be picked from the entire filesystem. See @export_file to limit it to the project folder and its subfolders.
 
 If `filter` is provided, only matching files will be available for picking.
 
-See also [@GlobalScope.PROPERTY_HINT_GLOBAL_FILE](class_@globalscope.md#class-globalscope-constant-property-hint-global-file).
+See also @GlobalScope.PROPERTY_HINT_GLOBAL_FILE.
 
 ```gdscript
 @export_global_file var sound_effect_path: String
@@ -412,7 +413,7 @@ See also [@GlobalScope.PROPERTY_HINT_GLOBAL_FILE](class_@globalscope.md#class-gl
 
 ---
 
-**@export_group**(name: [String](class_string.md#class-string), prefix: [String](class_string.md#class-string) = "")
+**@export_group**(name: String, prefix: String = "")
 
 Define a new group for the following exported properties. This helps to organize properties in the Inspector dock. Groups can be added with an optional `prefix`, which would make group to only consider properties that have this prefix. The grouping will break on the first property that doesn't have a prefix. The prefix is also removed from the property's name in the Inspector dock.
 
@@ -420,7 +421,7 @@ If no `prefix` is provided, then every following property will be added to the g
 
 Groups cannot be nested, use @export_subgroup to add subgroups within groups.
 
-See also [@GlobalScope.PROPERTY_USAGE_GROUP](class_@globalscope.md#class-globalscope-constant-property-usage-group).
+See also @GlobalScope.PROPERTY_USAGE_GROUP.
 
 ```gdscript
 @export_group("Racer Properties")
@@ -437,11 +438,11 @@ See also [@GlobalScope.PROPERTY_USAGE_GROUP](class_@globalscope.md#class-globals
 
 ---
 
-**@export_multiline**(hint: [String](class_string.md#class-string) = "", ...)
+**@export_multiline**(hint: String = "", ...) vararg
 
-Export a [String](class_string.md#class-string), [Array](class_array.md#class-array)[[String](class_string.md#class-string)], [PackedStringArray](class_packedstringarray.md#class-packedstringarray), [Dictionary](class_dictionary.md#class-dictionary) or [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] property with a large [TextEdit](class_textedit.md#class-textedit) widget instead of a [LineEdit](class_lineedit.md#class-lineedit). This adds support for multiline content and makes it easier to edit large amount of text stored in the property.
+Export a String, Array[String], PackedStringArray, Dictionary or Array[Dictionary] property with a large TextEdit widget instead of a LineEdit. This adds support for multiline content and makes it easier to edit large amount of text stored in the property.
 
-See also [@GlobalScope.PROPERTY_HINT_MULTILINE_TEXT](class_@globalscope.md#class-globalscope-constant-property-hint-multiline-text).
+See also @GlobalScope.PROPERTY_HINT_MULTILINE_TEXT.
 
 ```gdscript
 @export_multiline var character_biography
@@ -451,26 +452,26 @@ See also [@GlobalScope.PROPERTY_HINT_MULTILINE_TEXT](class_@globalscope.md#class
 
 ---
 
-**@export_node_path**(type: [String](class_string.md#class-string) = "", ...)
+**@export_node_path**(type: String = "", ...) vararg
 
-Export a [NodePath](class_nodepath.md#class-nodepath) or [Array](class_array.md#class-array)[[NodePath](class_nodepath.md#class-nodepath)] property with a filter for allowed node types.
+Export a NodePath or Array[NodePath] property with a filter for allowed node types.
 
-See also [@GlobalScope.PROPERTY_HINT_NODE_PATH_VALID_TYPES](class_@globalscope.md#class-globalscope-constant-property-hint-node-path-valid-types).
+See also @GlobalScope.PROPERTY_HINT_NODE_PATH_VALID_TYPES.
 
 ```gdscript
 @export_node_path("Button", "TouchScreenButton") var some_button
 @export_node_path("Button", "TouchScreenButton") var many_buttons: Array[NodePath]
 ```
 
-**Note:** The type must be a native class or a globally registered script (using the `class_name` keyword) that inherits [Node](class_node.md#class-node).
+**Note:** The type must be a native class or a globally registered script (using the `class_name` keyword) that inherits Node.
 
 ---
 
-**@export_placeholder**(placeholder: [String](class_string.md#class-string))
+**@export_placeholder**(placeholder: String)
 
-Export a [String](class_string.md#class-string), [Array](class_array.md#class-array)[[String](class_string.md#class-string)], or [PackedStringArray](class_packedstringarray.md#class-packedstringarray) property with a placeholder text displayed in the editor widget when no value is present.
+Export a String, Array[String], or PackedStringArray property with a placeholder text displayed in the editor widget when no value is present.
 
-See also [@GlobalScope.PROPERTY_HINT_PLACEHOLDER_TEXT](class_@globalscope.md#class-globalscope-constant-property-hint-placeholder-text).
+See also @GlobalScope.PROPERTY_HINT_PLACEHOLDER_TEXT.
 
 ```gdscript
 @export_placeholder("Name in lowercase") var character_id: String
@@ -479,15 +480,15 @@ See also [@GlobalScope.PROPERTY_HINT_PLACEHOLDER_TEXT](class_@globalscope.md#cla
 
 ---
 
-**@export_range**(min: [float](class_float.md#class-float), max: [float](class_float.md#class-float), step: [float](class_float.md#class-float) = 1.0, extra_hints: [String](class_string.md#class-string) = "", ...)
+**@export_range**(min: float, max: float, step: float = 1.0, extra_hints: String = "", ...) vararg
 
-Export an [int](class_int.md#class-int), [float](class_float.md#class-float), [Array](class_array.md#class-array)[[int](class_int.md#class-int)], [Array](class_array.md#class-array)[[float](class_float.md#class-float)], [PackedByteArray](class_packedbytearray.md#class-packedbytearray), [PackedInt32Array](class_packedint32array.md#class-packedint32array), [PackedInt64Array](class_packedint64array.md#class-packedint64array), [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array), or [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) property as a range value. The range must be defined by `min` and `max`, as well as an optional `step` and a variety of extra hints. The `step` defaults to `1` for integer properties. For floating-point numbers this value depends on your [EditorSettings.interface/inspector/default_float_step](class_editorsettings.md#class-editorsettings-property-interface-inspector-default-float-step) setting.
+Export an int, float, Array[int], Array[float], PackedByteArray, PackedInt32Array, PackedInt64Array, PackedFloat32Array, or PackedFloat64Array property as a range value. The range must be defined by `min` and `max`, as well as an optional `step` and a variety of extra hints. The `step` defaults to `1` for integer properties. For floating-point numbers this value depends on your EditorSettings.interface/inspector/default_float_step setting.
 
 If hints `"or_greater"` and `"or_less"` are provided, the editor widget will not cap the value at range boundaries. The `"exp"` hint will make the edited values on range to change exponentially. The `"prefer_slider"` hint will make integer values use the slider instead of arrows for editing, while `"hide_control"` will hide the element controlling the value of the editor widget.
 
 Hints also allow to indicate the units for the edited value. Using `"radians_as_degrees"` you can specify that the actual value is in radians, but should be displayed in degrees in the Inspector dock (the range values are also in degrees). `"degrees"` allows to add a degree sign as a unit suffix (the value is unchanged). Finally, a custom suffix can be provided using `"suffix:unit"`, where "unit" can be any string.
 
-See also [@GlobalScope.PROPERTY_HINT_RANGE](class_@globalscope.md#class-globalscope-constant-property-hint-range).
+See also @GlobalScope.PROPERTY_HINT_RANGE.
 
 ```gdscript
 @export_range(0, 20) var number
@@ -507,7 +508,7 @@ See also [@GlobalScope.PROPERTY_HINT_RANGE](class_@globalscope.md#class-globalsc
 
 **@export_storage**()
 
-Export a property with [@GlobalScope.PROPERTY_USAGE_STORAGE](class_@globalscope.md#class-globalscope-constant-property-usage-storage) flag. The property is not displayed in the editor, but it is serialized and stored in the scene or resource file. This can be useful for @tool scripts. Also the property value is copied when [Resource.duplicate()](class_resource.md#class-resource-method-duplicate) or [Node.duplicate()](class_node.md#class-node-method-duplicate) is called, unlike non-exported variables.
+Export a property with @GlobalScope.PROPERTY_USAGE_STORAGE flag. The property is not displayed in the editor, but it is serialized and stored in the scene or resource file. This can be useful for @tool scripts. Also the property value is copied when Resource.duplicate() or Node.duplicate() is called, unlike non-exported variables.
 
 ```gdscript
 var a # Not stored in the file, not displayed in the editor.
@@ -517,11 +518,11 @@ var a # Not stored in the file, not displayed in the editor.
 
 ---
 
-**@export_subgroup**(name: [String](class_string.md#class-string), prefix: [String](class_string.md#class-string) = "")
+**@export_subgroup**(name: String, prefix: String = "")
 
 Define a new subgroup for the following exported properties. This helps to organize properties in the Inspector dock. Subgroups work exactly like groups, except they need a parent group to exist. See @export_group.
 
-See also [@GlobalScope.PROPERTY_USAGE_SUBGROUP](class_@globalscope.md#class-globalscope-constant-property-usage-subgroup).
+See also @GlobalScope.PROPERTY_USAGE_SUBGROUP.
 
 ```gdscript
 @export_group("Racer Properties")
@@ -550,15 +551,15 @@ See also [@GlobalScope.PROPERTY_USAGE_SUBGROUP](class_@globalscope.md#class-glob
 
 ---
 
-**@export_tool_button**(text: [String](class_string.md#class-string), icon: [String](class_string.md#class-string) = "")
+**@export_tool_button**(text: String, icon: String = "")
 
-Export a [Callable](class_callable.md#class-callable) property as a clickable button with the label `text`. When the button is pressed, the callable is called.
+Export a Callable property as a clickable button with the label `text`. When the button is pressed, the callable is called.
 
-If `icon` is specified, it is used to fetch an icon for the button via [Control.get_theme_icon()](class_control.md#class-control-method-get-theme-icon), from the `"EditorIcons"` theme type. If `icon` is omitted, the default `"Callable"` icon is used instead.
+If `icon` is specified, it is used to fetch an icon for the button via Control.get_theme_icon(), from the `"EditorIcons"` theme type. If `icon` is omitted, the default `"Callable"` icon is used instead.
 
-Consider using the [EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager) to allow the action to be reverted safely.
+Consider using the EditorUndoRedoManager to allow the action to be reverted safely.
 
-See also [@GlobalScope.PROPERTY_HINT_TOOL_BUTTON](class_@globalscope.md#class-globalscope-constant-property-hint-tool-button).
+See also @GlobalScope.PROPERTY_HINT_TOOL_BUTTON.
 
 ```gdscript
 @tool
@@ -579,19 +580,19 @@ func randomize_color():
     undo_redo.commit_action()
 ```
 
-**Note:** The property is exported without the [@GlobalScope.PROPERTY_USAGE_STORAGE](class_@globalscope.md#class-globalscope-constant-property-usage-storage) flag because a [Callable](class_callable.md#class-callable) cannot be properly serialized and stored in a file.
+**Note:** The property is exported without the @GlobalScope.PROPERTY_USAGE_STORAGE flag because a Callable cannot be properly serialized and stored in a file.
 
-**Note:** In an exported project neither [EditorInterface](class_editorinterface.md#class-editorinterface) nor [EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager) exist, which may cause some scripts to break. To prevent this, you can use [Engine.get_singleton()](class_engine.md#class-engine-method-get-singleton) and omit the static type from the variable declaration:
+**Note:** In an exported project neither EditorInterface nor EditorUndoRedoManager exist, which may cause some scripts to break. To prevent this, you can use Engine.get_singleton() and omit the static type from the variable declaration:
 
 ```gdscript
 var undo_redo = Engine.get_singleton(&"EditorInterface").get_editor_undo_redo()
 ```
 
-**Note:** Avoid storing lambda callables in member variables of [RefCounted](class_refcounted.md#class-refcounted)-based classes (e.g. resources), as this can lead to memory leaks. Use only method callables and optionally [Callable.bind()](class_callable.md#class-callable-method-bind) or [Callable.unbind()](class_callable.md#class-callable-method-unbind).
+**Note:** Avoid storing lambda callables in member variables of RefCounted-based classes (e.g. resources), as this can lead to memory leaks. Use only method callables and optionally Callable.bind() or Callable.unbind().
 
 ---
 
-**@icon**(icon_path: [String](class_string.md#class-string))
+**@icon**(icon_path: String)
 
 Add a custom icon to the current script. The icon specified at `icon_path` is displayed in the Scene dock for every node of that class, as well as in various editor dialogs.
 
@@ -609,7 +610,7 @@ Add a custom icon to the current script. The icon specified at `icon_path` is di
 
 **@onready**()
 
-Mark the following property as assigned when the [Node](class_node.md#class-node) is ready. Values for these properties are not assigned immediately when the node is initialized ([Object._init()](class_object.md#class-object-private-method-init)), and instead are computed and stored right before [Node._ready()](class_node.md#class-node-private-method-ready).
+Mark the following property as assigned when the Node is ready. Values for these properties are not assigned immediately when the node is initialized (Object._init()), and instead are computed and stored right before Node._ready().
 
 ```gdscript
 @onready var character_name = $Label
@@ -617,17 +618,17 @@ Mark the following property as assigned when the [Node](class_node.md#class-node
 
 ---
 
-**@rpc**(mode: [String](class_string.md#class-string) = "authority", sync: [String](class_string.md#class-string) = "call_remote", transfer_mode: [String](class_string.md#class-string) = "reliable", transfer_channel: [int](class_int.md#class-int) = 0)
+**@rpc**(mode: String = "authority", sync: String = "call_remote", transfer_mode: String = "reliable", transfer_channel: int = 0)
 
 Mark the following method for remote procedure calls. See [High-level multiplayer](../tutorials/networking/high_level_multiplayer.md).
 
-If `mode` is set as `"any_peer"`, allows any peer to call this RPC function. Otherwise, only the authority peer is allowed to call it and `mode` should be kept as `"authority"`. When configuring functions as RPCs with [Node.rpc_config()](class_node.md#class-node-method-rpc-config), each of these modes respectively corresponds to the [MultiplayerAPI.RPC_MODE_AUTHORITY](class_multiplayerapi.md#class-multiplayerapi-constant-rpc-mode-authority) and [MultiplayerAPI.RPC_MODE_ANY_PEER](class_multiplayerapi.md#class-multiplayerapi-constant-rpc-mode-any-peer) RPC modes. See [RPCMode](class_multiplayerapi.md#enum-multiplayerapi-rpcmode). If a peer that is not the authority tries to call a function that is only allowed for the authority, the function will not be executed. If the error can be detected locally (when the RPC configuration is consistent between the local and the remote peer), an error message will be displayed on the sender peer. Otherwise, the remote peer will detect the error and print an error there.
+If `mode` is set as `"any_peer"`, allows any peer to call this RPC function. Otherwise, only the authority peer is allowed to call it and `mode` should be kept as `"authority"`. When configuring functions as RPCs with Node.rpc_config(), each of these modes respectively corresponds to the MultiplayerAPI.RPC_MODE_AUTHORITY and MultiplayerAPI.RPC_MODE_ANY_PEER RPC modes. See RPCMode. If a peer that is not the authority tries to call a function that is only allowed for the authority, the function will not be executed. If the error can be detected locally (when the RPC configuration is consistent between the local and the remote peer), an error message will be displayed on the sender peer. Otherwise, the remote peer will detect the error and print an error there.
 
-If `sync` is set as `"call_remote"`, the function will only be executed on the remote peer, but not locally. To run this function locally too, set `sync` to `"call_local"`. When configuring functions as RPCs with [Node.rpc_config()](class_node.md#class-node-method-rpc-config), this is equivalent to setting `call_local` to `true`.
+If `sync` is set as `"call_remote"`, the function will only be executed on the remote peer, but not locally. To run this function locally too, set `sync` to `"call_local"`. When configuring functions as RPCs with Node.rpc_config(), this is equivalent to setting `call_local` to `true`.
 
-The `transfer_mode` accepted values are `"unreliable"`, `"unreliable_ordered"`, or `"reliable"`. It sets the transfer mode of the underlying [MultiplayerPeer](class_multiplayerpeer.md#class-multiplayerpeer). See [MultiplayerPeer.transfer_mode](class_multiplayerpeer.md#class-multiplayerpeer-property-transfer-mode).
+The `transfer_mode` accepted values are `"unreliable"`, `"unreliable_ordered"`, or `"reliable"`. It sets the transfer mode of the underlying MultiplayerPeer. See MultiplayerPeer.transfer_mode.
 
-The `transfer_channel` defines the channel of the underlying [MultiplayerPeer](class_multiplayerpeer.md#class-multiplayerpeer). See [MultiplayerPeer.transfer_channel](class_multiplayerpeer.md#class-multiplayerpeer-property-transfer-channel).
+The `transfer_channel` defines the channel of the underlying MultiplayerPeer. See MultiplayerPeer.transfer_channel.
 
 The order of `mode`, `sync` and `transfer_mode` does not matter, but values related to the same argument must not be used more than once. `transfer_channel` always has to be the 4th argument (you must specify 3 preceding arguments).
 
@@ -642,7 +643,7 @@ func fn_update_pos(): pass
 func fn_default(): pass
 ```
 
-**Note:** Methods annotated with @rpc cannot receive objects which define required parameters in [Object._init()](class_object.md#class-object-private-method-init). See [Object._init()](class_object.md#class-object-private-method-init) for more details.
+**Note:** Methods annotated with @rpc cannot receive objects which define required parameters in Object._init(). See Object._init() for more details.
 
 ---
 
@@ -669,7 +670,7 @@ extends Node
 
 ---
 
-**@warning_ignore**(warning: [String](class_string.md#class-string), ...)
+**@warning_ignore**(warning: String, ...) vararg
 
 Mark the following statement to ignore the specified `warning`. See [GDScript warning system](../tutorials/scripting/gdscript/warning_system.md).
 
@@ -685,7 +686,7 @@ See also @warning_ignore_start and @warning_ignore_restore.
 
 ---
 
-**@warning_ignore_restore**(warning: [String](class_string.md#class-string), ...)
+**@warning_ignore_restore**(warning: String, ...) vararg
 
 Stops ignoring the listed warning types after @warning_ignore_start. Ignoring the specified warning types will be reset to Project Settings. This annotation can be omitted to ignore the warning types until the end of the file.
 
@@ -693,7 +694,7 @@ Stops ignoring the listed warning types after @warning_ignore_start. Ignoring th
 
 ---
 
-**@warning_ignore_start**(warning: [String](class_string.md#class-string), ...)
+**@warning_ignore_start**(warning: String, ...) vararg
 
 Starts ignoring the listed warning types until the end of the file or the @warning_ignore_restore annotation with the given warning type.
 
@@ -715,11 +716,11 @@ func test():
 
 ## Method Descriptions
 
-[Color](class_color.md#class-color) **Color8**(r8: [int](class_int.md#class-int), g8: [int](class_int.md#class-int), b8: [int](class_int.md#class-int), a8: [int](class_int.md#class-int) = 255)
+Color **Color8**(r8: int, g8: int, b8: int, a8: int = 255)
 
-**Deprecated:** Use [Color.from_rgba8()](class_color.md#class-color-method-from-rgba8) instead.
+**Deprecated:** Use Color.from_rgba8() instead.
 
-Returns a [Color](class_color.md#class-color) constructed from red (`r8`), green (`g8`), blue (`b8`), and optionally alpha (`a8`) integer channels, each divided by `255.0` for their final value. Using Color8() instead of the standard [Color](class_color.md#class-color) constructor is useful when you need to match exact color values in an [Image](class_image.md#class-image).
+Returns a Color constructed from red (`r8`), green (`g8`), blue (`b8`), and optionally alpha (`a8`) integer channels, each divided by `255.0` for their final value. Using Color8() instead of the standard Color constructor is useful when you need to match exact color values in an Image.
 
 ```gdscript
 var red = Color8(255, 0, 0)             # Same as Color(1, 0, 0).
@@ -727,13 +728,13 @@ var dark_blue = Color8(0, 0, 51)        # Same as Color(0, 0, 0.2).
 var my_color = Color8(306, 255, 0, 102) # Same as Color(1.2, 1, 0, 0.4).
 ```
 
-**Note:** Due to the lower precision of Color8() compared to the standard [Color](class_color.md#class-color) constructor, a color created with Color8() will generally not be equal to the same color created with the standard [Color](class_color.md#class-color) constructor. Use [Color.is_equal_approx()](class_color.md#class-color-method-is-equal-approx) for comparisons to avoid issues with floating-point precision error.
+**Note:** Due to the lower precision of Color8() compared to the standard Color constructor, a color created with Color8() will generally not be equal to the same color created with the standard Color constructor. Use Color.is_equal_approx() for comparisons to avoid issues with floating-point precision error.
 
 ---
 
- **assert**(condition: [bool](class_bool.md#class-bool), message: [String](class_string.md#class-string) = "")
+void **assert**(condition: bool, message: String = "")
 
-Asserts that the `condition` is `true`. If the `condition` is `false`, an error is generated and the current method returns a default value. When running from the editor, failed asserts also cause a debugger break. This can be used as a stronger form of [@GlobalScope.push_error()](class_@globalscope.md#class-globalscope-method-push-error) for reporting errors to project developers or add-on users.
+Asserts that the `condition` is `true`. If the `condition` is `false`, an error is generated and the current method returns a default value. When running from the editor, failed asserts also cause a debugger break. This can be used as a stronger form of @GlobalScope.push_error() for reporting errors to project developers or add-on users.
 
 An optional `message` can be shown in addition to the generic "Assertion failed" message. You can use this to provide additional details about why the assertion failed.
 
@@ -748,28 +749,28 @@ assert(speed >= 0 and speed < 20) # You can also combine the two conditional sta
 assert(speed < 20, "the speed limit is 20") # Show a message.
 ```
 
-**Note:** assert() is a keyword, not a function. So you cannot access it as a [Callable](class_callable.md#class-callable) or use it inside expressions.
+**Note:** assert() is a keyword, not a function. So you cannot access it as a Callable or use it inside expressions.
 
 ---
 
-[String](class_string.md#class-string) **char**(code: [int](class_int.md#class-int))
+String **char**(code: int)
 
-Returns a single character (as a [String](class_string.md#class-string) of length 1) of the given Unicode code point `code`.
+Returns a single character (as a String of length 1) of the given Unicode code point `code`.
 
 ```gdscript
 print(char(65))     # Prints "A"
 print(char(129302)) # Prints "🤖" (robot face emoji)
 ```
 
-This is the inverse of ord(). See also [String.chr()](class_string.md#class-string-method-chr) and [String.unicode_at()](class_string.md#class-string-method-unicode-at).
+This is the inverse of ord(). See also String.chr() and String.unicode_at().
 
 ---
 
-[Variant](class_variant.md#class-variant) **convert**(what: [Variant](class_variant.md#class-variant), type: [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type))
+Variant **convert**(what: Variant, type: Variant.Type)
 
-**Deprecated:** Use [@GlobalScope.type_convert()](class_@globalscope.md#class-globalscope-method-type-convert) instead.
+**Deprecated:** Use @GlobalScope.type_convert() instead.
 
-Converts `what` to `type` in the best way possible. The `type` uses the [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) values.
+Converts `what` to `type` in the best way possible. The `type` uses the Variant.Type values.
 
 ```gdscript
 var a = [4, 2.5, 1.2]
@@ -782,15 +783,15 @@ print(b is Array) # Prints false
 
 ---
 
-[Object](class_object.md#class-object) **dict_to_inst**(dictionary: [Dictionary](class_dictionary.md#class-dictionary))
+Object **dict_to_inst**(dictionary: Dictionary)
 
-**Deprecated:** Consider using [JSON.to_native()](class_json.md#class-json-method-to-native) or [Object.get_property_list()](class_object.md#class-object-method-get-property-list) instead.
+**Deprecated:** Consider using JSON.to_native() or Object.get_property_list() instead.
 
 Converts a `dictionary` (created with inst_to_dict()) back to an Object instance. Can be useful for deserializing.
 
 ---
 
-[Array](class_array.md#class-array) **get_stack**()
+Array **get_stack**()
 
 Returns an array of dictionaries representing the current call stack.
 
@@ -811,17 +812,17 @@ Starting from `_ready()`, `bar()` would print:
 [{function:bar, line:12, source:res://script.gd}, {function:foo, line:9, source:res://script.gd}, {function:_ready, line:6, source:res://script.gd}]
 ```
 
-See also print_debug(), print_stack(), and [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+See also print_debug(), print_stack(), and Engine.capture_script_backtraces().
 
-**Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable [ProjectSettings.debug/settings/gdscript/always_track_call_stacks](class_projectsettings.md#class-projectsettings-property-debug-settings-gdscript-always-track-call-stacks).
+**Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable ProjectSettings.debug/settings/gdscript/always_track_call_stacks.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **inst_to_dict**(instance: [Object](class_object.md#class-object))
+Dictionary **inst_to_dict**(instance: Object)
 
-**Deprecated:** Consider using [JSON.from_native()](class_json.md#class-json-method-from-native) or [Object.get_property_list()](class_object.md#class-object-method-get-property-list) instead.
+**Deprecated:** Consider using JSON.from_native() or Object.get_property_list() instead.
 
-Returns the passed `instance` converted to a [Dictionary](class_dictionary.md#class-dictionary). Can be useful for serializing.
+Returns the passed `instance` converted to a Dictionary. Can be useful for serializing.
 
 ```gdscript
 var foo = "bar"
@@ -838,19 +839,19 @@ Prints out:
 [, res://test.gd, bar]
 ```
 
-**Note:** This function can only be used to serialize objects with an attached [GDScript](class_gdscript.md#class-gdscript) stored in a separate file. Objects without an attached script, with a script written in another language, or with a built-in script are not supported.
+**Note:** This function can only be used to serialize objects with an attached GDScript stored in a separate file. Objects without an attached script, with a script written in another language, or with a built-in script are not supported.
 
-**Note:** This function is not recursive, which means that nested objects will not be represented as dictionaries. Also, properties passed by reference ([Object](class_object.md#class-object), [Dictionary](class_dictionary.md#class-dictionary), [Array](class_array.md#class-array), and packed arrays) are copied by reference, not duplicated.
+**Note:** This function is not recursive, which means that nested objects will not be represented as dictionaries. Also, properties passed by reference (Object, Dictionary, Array, and packed arrays) are copied by reference, not duplicated.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_instance_of**(value: [Variant](class_variant.md#class-variant), type: [Variant](class_variant.md#class-variant))
+bool **is_instance_of**(value: Variant, type: Variant)
 
 Returns `true` if `value` is an instance of `type`. The `type` value must be one of the following:
 
-- A constant from the [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) enumeration, for example [@GlobalScope.TYPE_INT](class_@globalscope.md#class-globalscope-constant-type-int).
-- An [Object](class_object.md#class-object)-derived class which exists in [ClassDB](class_classdb.md#class-classdb), for example [Node](class_node.md#class-node).
-- A [Script](class_script.md#class-script) (you can use any class, including inner one).
+- A constant from the Variant.Type enumeration, for example @GlobalScope.TYPE_INT.
+- An Object-derived class which exists in ClassDB, for example Node.
+- A Script (you can use any class, including inner one).
 
 Unlike the right operand of the `is` operator, `type` can be a non-constant value. The `is` operator supports more features (such as typed arrays and dictionaries). Use the operator instead of this method if you do not need to check the type dynamically.
 
@@ -863,15 +864,15 @@ print(is_instance_of(a, MyClass))
 print(is_instance_of(a, MyClass.InnerClass))
 ```
 
-**Note:** If `value` and/or `type` are freed objects (see [@GlobalScope.is_instance_valid()](class_@globalscope.md#class-globalscope-method-is-instance-valid)), or `type` is not one of the above options, this method will raise a runtime error.
+**Note:** If `value` and/or `type` are freed objects (see @GlobalScope.is_instance_valid()), or `type` is not one of the above options, this method will raise a runtime error.
 
-See also [@GlobalScope.typeof()](class_@globalscope.md#class-globalscope-method-typeof), [Object.is_class()](class_object.md#class-object-method-is-class), [Object.get_script()](class_object.md#class-object-method-get-script), [Array.is_same_typed()](class_array.md#class-array-method-is-same-typed) (and other [Array](class_array.md#class-array) methods), [Dictionary.is_same_typed()](class_dictionary.md#class-dictionary-method-is-same-typed) (and other [Dictionary](class_dictionary.md#class-dictionary) methods).
+See also @GlobalScope.typeof(), Object.is_class(), Object.get_script(), Array.is_same_typed() (and other Array methods), Dictionary.is_same_typed() (and other Dictionary methods).
 
 ---
 
-[int](class_int.md#class-int) **len**(var: [Variant](class_variant.md#class-variant))
+int **len**(var: Variant)
 
-Returns the length of the given Variant `var`. The length can be the character count of a [String](class_string.md#class-string) or [StringName](class_stringname.md#class-stringname), the element count of any array type, or the size of a [Dictionary](class_dictionary.md#class-dictionary). For every other Variant type, a run-time error is generated and execution is stopped.
+Returns the length of the given Variant `var`. The length can be the character count of a String or StringName, the element count of any array type, or the size of a Dictionary. For every other Variant type, a run-time error is generated and execution is stopped.
 
 ```gdscript
 var a = [1, 2, 3, 4]
@@ -883,9 +884,9 @@ len(b) # Returns 6
 
 ---
 
-[Resource](class_resource.md#class-resource) **load**(path: [String](class_string.md#class-string))
+Resource **load**(path: String)
 
-Returns a [Resource](class_resource.md#class-resource) from the filesystem located at the absolute `path`. Unless it's already referenced elsewhere (such as in another script or in the scene), the resource is loaded from disk on function call, which might cause a slight delay, especially when loading large scenes. To avoid unnecessary delays when loading something multiple times, either store the resource in a variable or use preload(). This method is equivalent of using [ResourceLoader.load()](class_resourceloader.md#class-resourceloader-method-load) with [ResourceLoader.CACHE_MODE_REUSE](class_resourceloader.md#class-resourceloader-constant-cache-mode-reuse).
+Returns a Resource from the filesystem located at the absolute `path`. Unless it's already referenced elsewhere (such as in another script or in the scene), the resource is loaded from disk on function call, which might cause a slight delay, especially when loading large scenes. To avoid unnecessary delays when loading something multiple times, either store the resource in a variable or use preload(). This method is equivalent of using ResourceLoader.load() with ResourceLoader.CACHE_MODE_REUSE.
 
 **Note:** Resource paths can be obtained by right-clicking on a resource in the FileSystem dock and choosing "Copy Path", or by dragging the file from the FileSystem dock into the current script.
 
@@ -896,15 +897,15 @@ var main = load("res://main.tscn") # main will contain a PackedScene resource.
 
 **Important:** Relative paths are *not* relative to the script calling this method, instead it is prefixed with `"res://"`. Loading from relative paths might not work as expected.
 
-This function is a simplified version of [ResourceLoader.load()](class_resourceloader.md#class-resourceloader-method-load), which can be used for more advanced scenarios.
+This function is a simplified version of ResourceLoader.load(), which can be used for more advanced scenarios.
 
-**Note:** Files have to be imported into the engine first to load them using this function. If you want to load [Image](class_image.md#class-image)s at run-time, you may use [Image.load()](class_image.md#class-image-method-load). If you want to import audio files, you can use the snippet described in [AudioStreamMP3.data](class_audiostreammp3.md#class-audiostreammp3-property-data).
+**Note:** Files have to be imported into the engine first to load them using this function. If you want to load Images at run-time, you may use Image.load(). If you want to import audio files, you can use the snippet described in AudioStreamMP3.data.
 
-**Note:** If [ProjectSettings.editor/export/convert_text_resources_to_binary](class_projectsettings.md#class-projectsettings-property-editor-export-convert-text-resources-to-binary) is `true`, load() will not be able to read converted files in an exported project. If you rely on run-time loading of files present within the PCK, set [ProjectSettings.editor/export/convert_text_resources_to_binary](class_projectsettings.md#class-projectsettings-property-editor-export-convert-text-resources-to-binary) to `false`.
+**Note:** If ProjectSettings.editor/export/convert_text_resources_to_binary is `true`, load() will not be able to read converted files in an exported project. If you rely on run-time loading of files present within the PCK, set ProjectSettings.editor/export/convert_text_resources_to_binary to `false`.
 
 ---
 
-[int](class_int.md#class-int) **ord**(char: [String](class_string.md#class-string))
+int **ord**(char: String)
 
 Returns an integer representing the Unicode code point of the given character `char`, which should be a string of length 1.
 
@@ -913,13 +914,13 @@ print(ord("A")) # Prints 65
 print(ord("🤖")) # Prints 129302
 ```
 
-This is the inverse of char(). See also [String.chr()](class_string.md#class-string-method-chr) and [String.unicode_at()](class_string.md#class-string-method-unicode-at).
+This is the inverse of char(). See also String.chr() and String.unicode_at().
 
 ---
 
-[Resource](class_resource.md#class-resource) **preload**(path: [String](class_string.md#class-string))
+Resource **preload**(path: String)
 
-Returns a [Resource](class_resource.md#class-resource) from the filesystem located at `path`. During run-time, the resource is loaded when the script is being parsed. This function effectively acts as a reference to that resource. Note that this function requires `path` to be a constant [String](class_string.md#class-string). If you want to load a resource from a dynamic/variable path, use load().
+Returns a Resource from the filesystem located at `path`. During run-time, the resource is loaded when the script is being parsed. This function effectively acts as a reference to that resource. Note that this function requires `path` to be a constant String. If you want to load a resource from a dynamic/variable path, use load().
 
 **Note:** Resource paths can be obtained by right-clicking on a resource in the Assets Panel and choosing "Copy Path", or by dragging the file from the FileSystem dock into the current script.
 
@@ -928,13 +929,13 @@ Returns a [Resource](class_resource.md#class-resource) from the filesystem locat
 var diamond = preload("res://diamond.tscn").instantiate()
 ```
 
-**Note:** preload() is a keyword, not a function. So you cannot access it as a [Callable](class_callable.md#class-callable).
+**Note:** preload() is a keyword, not a function. So you cannot access it as a Callable.
 
 ---
 
- **print_debug**(...)
+void **print_debug**(...) vararg
 
-Like [@GlobalScope.print()](class_@globalscope.md#class-globalscope-method-print), but includes the current stack frame when running with the debugger turned on.
+Like @GlobalScope.print(), but includes the current stack frame when running with the debugger turned on.
 
 The output in the console may look like the following:
 
@@ -943,13 +944,13 @@ Test print
 At: res://test.gd:15:_process()
 ```
 
-See also print_stack(), get_stack(), and [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+See also print_stack(), get_stack(), and Engine.capture_script_backtraces().
 
-**Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable [ProjectSettings.debug/settings/gdscript/always_track_call_stacks](class_projectsettings.md#class-projectsettings-property-debug-settings-gdscript-always-track-call-stacks).
+**Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable ProjectSettings.debug/settings/gdscript/always_track_call_stacks.
 
 ---
 
- **print_stack**()
+void **print_stack**()
 
 Prints a stack trace at the current code location.
 
@@ -959,13 +960,13 @@ The output in the console may look like the following:
 Frame 0 - res://test.gd:16 in function '_process'
 ```
 
-See also print_debug(), get_stack(), and [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+See also print_debug(), get_stack(), and Engine.capture_script_backtraces().
 
-**Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable [ProjectSettings.debug/settings/gdscript/always_track_call_stacks](class_projectsettings.md#class-projectsettings-property-debug-settings-gdscript-always-track-call-stacks).
+**Note:** By default, backtraces are only available in editor builds and debug builds. To enable them for release builds as well, you need to enable ProjectSettings.debug/settings/gdscript/always_track_call_stacks.
 
 ---
 
-[Array](class_array.md#class-array) **range**(...)
+Array **range**(...) vararg
 
 Returns an array with the given range. range() can be called in three ways:
 
@@ -975,7 +976,7 @@ Returns an array with the given range. range() can be called in three ways:
 
 `range(b: int, n: int, s: int)`: Starts from `b`, increases/decreases by steps of `s`, and stops *before* `n`. The arguments `b` and `n` are **inclusive** and **exclusive**, respectively. The argument `s` **can** be negative, but not `0`. If `s` is `0`, an error message is printed.
 
-range() converts all arguments to [int](class_int.md#class-int) before processing.
+range() converts all arguments to int before processing.
 
 **Note:** Returns an empty array if no value meets the value constraint (e.g. `range(2, 5, -1)` or `range(5, 5, 1)`).
 
@@ -988,7 +989,7 @@ print(range(0, 6, 2))  # Prints [0, 2, 4]
 print(range(4, 1, -1)) # Prints [4, 3, 2]
 ```
 
-To iterate over an [Array](class_array.md#class-array) backwards, use:
+To iterate over an Array backwards, use:
 
 ```gdscript
 var array = [3, 6, 9]
@@ -1004,7 +1005,7 @@ Output:
 3
 ```
 
-To iterate over [float](class_float.md#class-float), convert them in the loop.
+To iterate over float, convert them in the loop.
 
 ```gdscript
 for i in range (3, 0, -1):
@@ -1021,11 +1022,11 @@ Output:
 
 ---
 
-[bool](class_bool.md#class-bool) **type_exists**(type: [StringName](class_stringname.md#class-stringname))
+bool **type_exists**(type: StringName)
 
-**Deprecated:** Use [ClassDB.class_exists()](class_classdb.md#class-classdb-method-class-exists) instead.
+**Deprecated:** Use ClassDB.class_exists() instead.
 
-Returns `true` if the given [Object](class_object.md#class-object)-derived class exists in [ClassDB](class_classdb.md#class-classdb). Note that [Variant](class_variant.md#class-variant) data types are not registered in [ClassDB](class_classdb.md#class-classdb).
+Returns `true` if the given Object-derived class exists in ClassDB. Note that Variant data types are not registered in ClassDB.
 
 ```gdscript
 type_exists("Sprite2D") # Returns true

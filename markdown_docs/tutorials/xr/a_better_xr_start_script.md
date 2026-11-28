@@ -1,13 +1,13 @@
 # A better XR start script
 
-In [Setting up XR](setting_up_xr.md#doc-setting-up-xr) we introduced a startup script that initialises our setup which we used as our script on our main node.
+In [Setting up XR](setting_up_xr.md) we introduced a startup script that initialises our setup which we used as our script on our main node.
 This script performs the minimum steps required for any given interface.
 
 When using OpenXR there are a number of improvements we should do here.
 For this we've created a more elaborate starting script.
 You will find these used in our demo projects.
 
-Alternatively, if you are using XR Tools (see [Introducing XR tools](introducing_xr_tools.md#doc-introducing-xr-tools)) it contains a version of this script updated with some features related to XR tools.
+Alternatively, if you are using XR Tools (see [Introducing XR tools](introducing_xr_tools.md)) it contains a version of this script updated with some features related to XR tools.
 
 Below we will detail out the script used in our demos and explain the parts that are added.
 
@@ -57,7 +57,7 @@ public partial class MyNode3D : Node3D
 We introduce a few new variables to our script as well:
 
 - `maximum_refresh_rate` will control the headsets refresh rate if this is supported by the headset.
-- `xr_interface` holds a reference to our XR interface, this already existed but we now type it to get full access to our [XRInterface](../../classes/class_xrinterface.md#class-xrinterface) API.
+- `xr_interface` holds a reference to our XR interface, this already existed but we now type it to get full access to our XRInterface API.
 - `xr_is_focussed` will be set to true whenever our game has focus.
 
 GDScript
@@ -97,9 +97,9 @@ On platforms that support this, this will enable foveated rendering.
 
 If we're using the compatibility renderer, we check if the OpenXR foveated rendering settings
 are configured and if not, we output a warning.
-See [OpenXR Settings](openxr_settings.md#doc-openxr-settings) for further details.
+See [OpenXR Settings](openxr_settings.md) for further details.
 
-We hook up a number of signals that will be emitted by the [XRInterface](../../classes/class_xrinterface.md#class-xrinterface).
+We hook up a number of signals that will be emitted by the XRInterface.
 We'll provide more detail about these signals as we implement them.
 
 We also quit our application if we couldn't successfully initialise OpenXR.
@@ -483,7 +483,7 @@ As doing so is dependent on your game, your game needs to react accordingly.
 
 All we do here is emit the `pose_recentered` signal.
 You can connect to this signal and implement the actual recenter code.
-Often it is enough to call [center_on_hmd()](../../classes/class_xrserver.md#class-xrserver-method-center-on-hmd).
+Often it is enough to call center_on_hmd().
 
 GDScript
 

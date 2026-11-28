@@ -18,16 +18,16 @@ Input lag can't be completely eliminated, but it can be reduced in several ways.
 
 A game running at a normal framerate without exhibiting any effect will appear smooth:
 
-![image](img/motion_normal.gif)
+![](img/motion_normal.gif)
 
 A game exhibiting *jitter* will shake constantly in a very subtle way:
 
-![image](img/motion_jitter.gif)
+![](img/motion_jitter.gif)
 
 Finally, a game exhibiting *stutter* will appear smooth, but appear to *stop* or
 *roll back a frame* every few seconds:
 
-![image](img/motion_stutter.gif)
+![](img/motion_stutter.gif)
 
 ## Jitter
 
@@ -41,7 +41,7 @@ happens when they are processed in different time sources (one is processed in
 the physics step while another is processed in the idle step).
 
 This cause of jitter can be alleviated by enabling
-[physics interpolation](../physics/interpolation/physics_interpolation_quick_start_guide.md#doc-physics-interpolation-quick-start-guide)
+[physics interpolation](../physics/interpolation/physics_interpolation_quick_start_guide.md)
 in the Project Settings. Physics interpolation will smooth out physics updates by
 interpolating the transforms of physics objects between physics frames.
 This way, the visual representation of physics objects will always look
@@ -51,7 +51,7 @@ Enabling physics interpolation has some caveats you should be aware of.
 For example, care should be taken when teleporting objects so that they
 don't visibly interpolate between the old position and new position
 when it's not intended. See the
-[Physics Interpolation](../physics/interpolation/index.md#doc-physics-interpolation) documentation for details.
+[Physics Interpolation](../physics/interpolation/index.md) documentation for details.
 
 #### NOTE
 Enabling physics interpolation will increase input lag for behavior
@@ -66,7 +66,7 @@ tick rate as described in the Input lag section.
 Stutter may happen due to several different reasons. One reason is the game
 not being able to keep full framerate performance due to a CPU or GPU bottleneck.
 Solving this is game-specific and will require
-[optimization](../performance/general_optimization.md#doc-general-optimization).
+[optimization](../performance/general_optimization.md).
 
 Another common reason for stuttering is *shader compilation stutter*. This occurs
 when a shader needs to be compiled when a new material or particle effect is spawned
@@ -78,7 +78,7 @@ avoid shader compilation stutter using an ubershader approach.
 For this approach to be most effective, care must be taken
 when designing scenes and resources so that Godot can gather as much information as
 possible when the scene/resource is loaded, as opposed as to when it's being drawn
-for the first time. See [Reducing stutter from shader (pipeline) compilations](../performance/pipeline_compilations.md#doc-pipeline-compilations) for more information.
+for the first time. See [Reducing stutter from shader (pipeline) compilations](../performance/pipeline_compilations.md) for more information.
 
 However, when using the Compatibility renderer, it is not possible to use this
 ubershader approach due to technical limitations in OpenGL. Therefore, to avoid
@@ -86,7 +86,7 @@ shader compilation stutter in the Compatibility renderer, you need to spawn ever
 mesh and visual effect in front of the camera for a single frame when the level is loading.
 This will ensure the shader is compiled when the level is loaded, as opposed to
 occurring during gameplay. This can be done behind solid 2D UI (such as a fullscreen
-[ColorRect](../../classes/class_colorrect.md#class-colorrect) node) so that it's not visible to the player.
+ColorRect node) so that it's not visible to the player.
 
 #### NOTE
 On platforms that support disabling V-Sync, stuttering can be made less
@@ -124,6 +124,17 @@ When using a mouse with a polling rate of 1,000 Hz or more, consider using a
 fully up-to-date Windows 11 installation which comes with fixes related to high
 CPU utilization with high polling rate mice. These fixes are not available in
 Windows 10 and older versions.
+
+#### TIP
+Games should use the **Exclusive Fullscreen** window mode, as opposed to
+**Fullscreen** which is designed to prevent Windows from automatically
+treating the window as if it was exclusive fullscreen.
+
+**Fullscreen** is meant to be used by GUI applications that want to use
+per-pixel transparency without a risk of having it disabled by the OS. It
+achieves this by leaving a 1-pixel line at the bottom of the screen. By
+contrast, **Exclusive Fullscreen** uses the actual screen size and allows
+Windows to reduce jitter and input lag for fullscreen games.
 
 ### Linux
 
@@ -209,6 +220,12 @@ every input, rather than accumulating inputs and waiting for a frame to be
 rendered. Disabling input accumulation will increase CPU usage, so it should be
 done with caution.
 
+#### TIP
+On any Godot project, you can use the `--disable-vsync`
+[command line argument](../editor/command_line_tutorial.md) to forcibly disable V-Sync.
+Since Godot 4.2, `--max-fps <fps>` can also be used to set an FPS limit
+(`0` is unlimited). These arguments can be used at the same time.
+
 ### Hardware/OS-specific
 
 If your monitor supports it, consider enabling variable refresh rate
@@ -238,7 +255,7 @@ in the OS' display settings.
 Also, ensure that your mouse is configured to use its highest polling rate
 (typically 1,000 Hz for gaming mice, sometimes more). High USB polling rates can
 however result in high CPU usage, so 500 Hz may be a safer bet on low-end CPUs.
-If your mouse offers multiple  settings, consider also
+If your mouse offers multiple DPI settings, consider also
 [using the highest possible setting and reducing in-game sensitivity to reduce mouse latency](https://www.youtube.com/watch?v=6AoRfv9W110).
 
 On Linux when using X11, disabling compositing in window managers that allow it

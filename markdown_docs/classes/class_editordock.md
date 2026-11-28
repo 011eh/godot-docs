@@ -2,17 +2,17 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [MarginContainer](class_margincontainer.md#class-margincontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** MarginContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [FileSystemDock](class_filesystemdock.md#class-filesystemdock)
+**Inherited By:** FileSystemDock
 
 Dockable container for the editor.
 
 ## Description
 
-EditorDock is a [Container](class_container.md#class-container) node that can be docked in one of the editor's dock slots. Docks are added by plugins to provide space for controls related to an [EditorPlugin](class_editorplugin.md#class-editorplugin). The editor comes with a few built-in docks, such as the Scene dock, FileSystem dock, etc.
+EditorDock is a Container node that can be docked in one of the editor's dock slots. Docks are added by plugins to provide space for controls related to an EditorPlugin. The editor comes with a few built-in docks, such as the Scene dock, FileSystem dock, etc.
 
-You can add a dock by using [EditorPlugin.add_dock()](class_editorplugin.md#class-editorplugin-method-add-dock). The dock can be customized by changing its properties.
+You can add a dock by using EditorPlugin.add_dock(). The dock can be customized by changing its properties.
 
 ```gdscript
 @tool
@@ -44,30 +44,32 @@ func _exit_tree():
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                   | accessibility_region                                              | `true` (overrides [Container](class_container.md#class-container-property-accessibility-region))   |
-|----------------------------------------------------|-------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| [DockLayout]        | available_layouts | `5`                                                                                                |
-| [bool](class_bool.md#class-bool)                   | closable                   | `false`                                                                                            |
-| DockSlot              | default_slot           | `-1`                                                                                               |
-| [Texture2D](class_texture2d.md#class-texture2d)    | dock_icon                 |                                                                                                    |
-| [Shortcut](class_shortcut.md#class-shortcut)       | dock_shortcut         |                                                                                                    |
-| [bool](class_bool.md#class-bool)                   | force_show_icon     | `false`                                                                                            |
-| [bool](class_bool.md#class-bool)                   | global                       | `true`                                                                                             |
-| [StringName](class_stringname.md#class-stringname) | icon_name                 | `&""`                                                                                              |
-| [String](class_string.md#class-string)             | layout_key               | `""`                                                                                               |
-| [String](class_string.md#class-string)             | title                         | `""`                                                                                               |
-| [Color](class_color.md#class-color)                | title_color             | `Color(0, 0, 0, 0)`                                                                                |
-| [bool](class_bool.md#class-bool)                   | transient                 | `false`                                                                                            |
+| | | |
+|---|---|---|
+| bool | accessibility_region | `true` (overrides Container) |
+| BitField[DockLayout] | available_layouts | `5` |
+| bool | closable | `false` |
+| DockSlot | default_slot | `-1` |
+| Texture2D | dock_icon | |
+| Shortcut | dock_shortcut | |
+| bool | force_show_icon | `false` |
+| bool | global | `true` |
+| StringName | icon_name | `&""` |
+| String | layout_key | `""` |
+| String | title | `""` |
+| Color | title_color | `Color(0, 0, 0, 0)` |
+| bool | transient | `false` |
 
 ## Methods
 
-|    | \_load_layout_from_config(config: [ConfigFile](class_configfile.md#class-configfile), section: [String](class_string.md#class-string))    |
-|----|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    | \_save_layout_to_config(config: [ConfigFile](class_configfile.md#class-configfile), section: [String](class_string.md#class-string))        |
-|    | \_update_layout(layout: [int](class_int.md#class-int))                                                                                              |
-|    | close()                                                                                                                                                             |
-|    | make_visible()                                                                                                                                               |
-|    | open()                                                                                                                                                               |
+| | |
+|---|---|
+| void | \_load_layout_from_config(config: ConfigFile, section: String) virtual |
+| void | \_save_layout_to_config(config: ConfigFile, section: String) virtual const |
+| void | \_update_layout(layout: int) virtual |
+| void | close() |
+| void | make_visible() |
+| void | open() |
 
 ---
 
@@ -165,19 +167,19 @@ Represents the size of the DockSlot enum.
 
 ## Property Descriptions
 
-[DockLayout] **available_layouts** = `5`
+BitField[DockLayout] **available_layouts** = `5`
 
--  **set_available_layouts**(value: [DockLayout])
-- [DockLayout] **get_available_layouts**()
+- void **set_available_layouts**(value: BitField[DockLayout])
+- BitField[DockLayout] **get_available_layouts**()
 
 The available layouts for this dock, as a bitmask. By default, the dock allows vertical and floating layouts.
 
 ---
 
-[bool](class_bool.md#class-bool) **closable** = `false`
+bool **closable** = `false`
 
--  **set_closable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_closable**()
+- void **set_closable**(value: bool)
+- bool **is_closable**()
 
 If `true`, the dock can be closed with the Close button in the context popup. Docks with global enabled are always closable.
 
@@ -185,111 +187,111 @@ If `true`, the dock can be closed with the Close button in the context popup. Do
 
 DockSlot **default_slot** = `-1`
 
--  **set_default_slot**(value: DockSlot)
+- void **set_default_slot**(value: DockSlot)
 - DockSlot **get_default_slot**()
 
-The default dock slot used when adding the dock with [EditorPlugin.add_dock()](class_editorplugin.md#class-editorplugin-method-add-dock).
+The default dock slot used when adding the dock with EditorPlugin.add_dock().
 
 After the dock is added, it can be moved to a different slot and the editor will automatically remember its position between sessions. If you remove and re-add the dock, it will be reset to default.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **dock_icon**
+Texture2D **dock_icon**
 
--  **set_dock_icon**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_dock_icon**()
+- void **set_dock_icon**(value: Texture2D)
+- Texture2D **get_dock_icon**()
 
 The icon for the dock, as a texture. If specified, it will override icon_name.
 
 ---
 
-[Shortcut](class_shortcut.md#class-shortcut) **dock_shortcut**
+Shortcut **dock_shortcut**
 
--  **set_dock_shortcut**(value: [Shortcut](class_shortcut.md#class-shortcut))
-- [Shortcut](class_shortcut.md#class-shortcut) **get_dock_shortcut**()
+- void **set_dock_shortcut**(value: Shortcut)
+- Shortcut **get_dock_shortcut**()
 
 The shortcut used to open the dock.
 
 ---
 
-[bool](class_bool.md#class-bool) **force_show_icon** = `false`
+bool **force_show_icon** = `false`
 
--  **set_force_show_icon**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_force_show_icon**()
+- void **set_force_show_icon**(value: bool)
+- bool **get_force_show_icon**()
 
-If `true`, the dock will always display an icon, regardless of [EditorSettings.interface/editor/docks/dock_tab_style](class_editorsettings.md#class-editorsettings-property-interface-editor-docks-dock-tab-style) or [EditorSettings.interface/editor/docks/bottom_dock_tab_style](class_editorsettings.md#class-editorsettings-property-interface-editor-docks-bottom-dock-tab-style).
+If `true`, the dock will always display an icon, regardless of EditorSettings.interface/editor/docks/dock_tab_style or EditorSettings.interface/editor/docks/bottom_dock_tab_style.
 
 ---
 
-[bool](class_bool.md#class-bool) **global** = `true`
+bool **global** = `true`
 
--  **set_global**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_global**()
+- void **set_global**(value: bool)
+- bool **is_global**()
 
 If `true`, the dock appears in the **Editor > Editor Docks** menu and can be closed. Non-global docks can still be closed using close() or when closable is `true`.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **icon_name** = `&""`
+StringName **icon_name** = `&""`
 
--  **set_icon_name**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_icon_name**()
+- void **set_icon_name**(value: StringName)
+- StringName **get_icon_name**()
 
 The icon for the dock, as a name from the `EditorIcons` theme type in the editor theme. You can find the list of available icons [here](https://godot-editor-icons.github.io/).
 
 ---
 
-[String](class_string.md#class-string) **layout_key** = `""`
+String **layout_key** = `""`
 
--  **set_layout_key**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_layout_key**()
+- void **set_layout_key**(value: String)
+- String **get_layout_key**()
 
 The key representing this dock in the editor's layout file. If empty, the dock's displayed name will be used instead.
 
 ---
 
-[String](class_string.md#class-string) **title** = `""`
+String **title** = `""`
 
--  **set_title**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_title**()
+- void **set_title**(value: String)
+- String **get_title**()
 
-The title of the dock's tab. If empty, the dock's [Node.name](class_node.md#class-node-property-name) will be used. If the name is auto-generated (contains `@`), the first child's name will be used instead.
+The title of the dock's tab. If empty, the dock's Node.name will be used. If the name is auto-generated (contains `@`), the first child's name will be used instead.
 
 ---
 
-[Color](class_color.md#class-color) **title_color** = `Color(0, 0, 0, 0)`
+Color **title_color** = `Color(0, 0, 0, 0)`
 
--  **set_title_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_title_color**()
+- void **set_title_color**(value: Color)
+- Color **get_title_color**()
 
 The color of the dock tab's title. If its alpha is `0.0`, the default font color will be used.
 
 ---
 
-[bool](class_bool.md#class-bool) **transient** = `false`
+bool **transient** = `false`
 
--  **set_transient**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_transient**()
+- void **set_transient**(value: bool)
+- bool **is_transient**()
 
-If `true`, the dock is not automatically opened or closed when loading an editor layout, only moved. It also can't be opened using a shortcut. This is meant for docks that are opened and closed in specific cases, such as when selecting a [TileMap](class_tilemap.md#class-tilemap) or [AnimationTree](class_animationtree.md#class-animationtree) node.
+If `true`, the dock is not automatically opened or closed when loading an editor layout, only moved. It also can't be opened using a shortcut. This is meant for docks that are opened and closed in specific cases, such as when selecting a TileMap or AnimationTree node.
 
 ---
 
 ## Method Descriptions
 
- **\_load_layout_from_config**(config: [ConfigFile](class_configfile.md#class-configfile), section: [String](class_string.md#class-string))
+void **\_load_layout_from_config**(config: ConfigFile, section: String) virtual
 
-Implement this method to handle loading this dock's layout. It's equivalent to [EditorPlugin._set_window_layout()](class_editorplugin.md#class-editorplugin-private-method-set-window-layout). `section` is a unique section based on layout_key.
-
----
-
- **\_save_layout_to_config**(config: [ConfigFile](class_configfile.md#class-configfile), section: [String](class_string.md#class-string))
-
-Implement this method to handle saving this dock's layout. It's equivalent to [EditorPlugin._get_window_layout()](class_editorplugin.md#class-editorplugin-private-method-get-window-layout). `section` is a unique section based on layout_key.
+Implement this method to handle loading this dock's layout. It's equivalent to EditorPlugin._set_window_layout(). `section` is a unique section based on layout_key.
 
 ---
 
- **\_update_layout**(layout: [int](class_int.md#class-int))
+void **\_save_layout_to_config**(config: ConfigFile, section: String) virtual const
+
+Implement this method to handle saving this dock's layout. It's equivalent to EditorPlugin._get_window_layout(). `section` is a unique section based on layout_key.
+
+---
+
+void **\_update_layout**(layout: int) virtual
 
 Implement this method to handle the layout switching for this dock. `layout` is one of the DockLayout constants.
 
@@ -300,19 +302,19 @@ func _update_layout(layout):
 
 ---
 
- **close**()
+void **close**()
 
 Closes the dock, making its tab hidden.
 
 ---
 
- **make_visible**()
+void **make_visible**()
 
 Focuses the dock's tab (or window if it's floating). If the dock was closed, it will be opened. If it's a bottom dock, makes the bottom panel visible.
 
 ---
 
- **open**()
+void **open**()
 
 Opens the dock. It will appear in the last used dock slot. If the dock has no default slot, it will be opened floating.
 

@@ -1,8 +1,8 @@
 # MarginContainer
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [EditorDock](class_editordock.md#class-editordock)
+**Inherited By:** EditorDock
 
 A container that keeps a margin around its child controls.
 
@@ -40,34 +40,35 @@ AddThemeConstantOverride("margin_right", marginValue);
 
 ## Theme Properties
 
-| [int](class_int.md#class-int)   | margin_bottom   | `0`   |
-|---------------------------------|------------------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)   | margin_left       | `0`   |
-| [int](class_int.md#class-int)   | margin_right     | `0`   |
-| [int](class_int.md#class-int)   | margin_top         | `0`   |
+| | | |
+|---|---|---|
+| int | margin_bottom | `0` |
+| int | margin_left | `0` |
+| int | margin_right | `0` |
+| int | margin_top | `0` |
 
 ---
 
 ## Theme Property Descriptions
 
-[int](class_int.md#class-int) **margin_bottom** = `0`
+int **margin_bottom** = `0`
 
 Offsets towards the inside direct children of the container by this amount of pixels from the bottom.
 
 ---
 
-[int](class_int.md#class-int) **margin_left** = `0`
+int **margin_left** = `0`
 
 Offsets towards the inside direct children of the container by this amount of pixels from the left.
 
 ---
 
-[int](class_int.md#class-int) **margin_right** = `0`
+int **margin_right** = `0`
 
 Offsets towards the inside direct children of the container by this amount of pixels from the right.
 
 ---
 
-[int](class_int.md#class-int) **margin_top** = `0`
+int **margin_top** = `0`
 
 Offsets towards the inside direct children of the container by this amount of pixels from the top.

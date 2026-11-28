@@ -11,4 +11,4 @@ and the animation editor.
 * [Playing videos](playing_videos.md)
 * [Creating movies](creating_movies.md)
 
-See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/index.md#doc-importing-3d-scenes) for information on importing animations from a 3D model.
+See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/index.md) for information on importing animations from a 3D model.

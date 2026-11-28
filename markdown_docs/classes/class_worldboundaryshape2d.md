@@ -1,6 +1,6 @@
 # WorldBoundaryShape2D
 
-**Inherits:** [Shape2D](class_shape2d.md#class-shape2d) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Shape2D **<** Resource **<** RefCounted **<** Object
 
 A 2D world boundary (half-plane) shape used for physics collision.
 
@@ -10,18 +10,19 @@ A 2D world boundary shape, intended for use in physics. **WorldBoundaryShape2D**
 
 ## Properties
 
-| [float](class_float.md#class-float)       | distance   | `0.0`            |
-|-------------------------------------------|-------------------------------------------------------------|------------------|
-| [Vector2](class_vector2.md#class-vector2) | normal       | `Vector2(0, -1)` |
+| | | |
+|---|---|---|
+| float | distance | `0.0` |
+| Vector2 | normal | `Vector2(0, -1)` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **distance** = `0.0`
+float **distance** = `0.0`
 
--  **set_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_distance**()
+- void **set_distance**(value: float)
+- float **get_distance**()
 
 The distance from the origin to the line, expressed in terms of normal (according to its direction and magnitude). Actual absolute distance from the origin to the line can be calculated as `abs(distance) / normal.length()`.
 
@@ -29,9 +30,9 @@ In the scalar equation of the line `ax + by = d`, this is `d`, while the `(a, b)
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **normal** = `Vector2(0, -1)`
+Vector2 **normal** = `Vector2(0, -1)`
 
--  **set_normal**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_normal**()
+- void **set_normal**(value: Vector2)
+- Vector2 **get_normal**()
 
-The line's normal, typically a unit vector. Its direction indicates the non-colliding half-plane. Can be of any length but zero. Defaults to [Vector2.UP](class_vector2.md#class-vector2-constant-up).
+The line's normal, typically a unit vector. Its direction indicates the non-colliding half-plane. Can be of any length but zero. Defaults to Vector2.UP.

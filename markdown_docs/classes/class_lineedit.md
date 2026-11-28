@@ -1,6 +1,6 @@
 # LineEdit
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
 An input field for single-line text.
 
@@ -21,7 +21,7 @@ While entering text, it is possible to insert special characters using Unicode, 
 
 **Important:**
 
-- Focusing the **LineEdit** with `ui_focus_next` (by default `Tab`) or `ui_focus_prev` (by default `Shift + Tab`) or [Control.grab_focus()](class_control.md#class-control-method-grab-focus) still enters edit mode (for compatibility).
+- Focusing the **LineEdit** with `ui_focus_next` (by default `Tab`) or `ui_focus_prev` (by default `Shift + Tab`) or Control.grab_focus() still enters edit mode (for compatibility).
 
 **LineEdit** features many built-in shortcuts that are always available (`Ctrl` here maps to `Cmd` on macOS):
 
@@ -53,120 +53,123 @@ On macOS, some extra keyboard shortcuts are available:
 
 ## Properties
 
-| [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment)   | alignment                                                                         | `0`                                                                                           |
-|-------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                                    | backspace_deletes_composite_character_enabled | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | caret_blink                                                                     | `false`                                                                                       |
-| [float](class_float.md#class-float)                                                 | caret_blink_interval                                                   | `0.65`                                                                                        |
-| [int](class_int.md#class-int)                                                       | caret_column                                                                   | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                    | caret_force_displayed                                                 | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | caret_mid_grapheme                                                       | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | clear_button_enabled                                                   | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | context_menu_enabled                                                   | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | deselect_on_focus_loss_enabled                               | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | drag_and_drop_selection_enabled                             | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | draw_control_chars                                                       | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | editable                                                                           | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | emoji_menu_enabled                                                       | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | expand_to_text_length                                                 | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | flat                                                                                   | `false`                                                                                       |
-| [FocusMode](class_control.md#enum-control-focusmode)                                | focus_mode                                                                                                              | `2` (overrides [Control](class_control.md#class-control-property-focus-mode))                 |
-| ExpandMode                                             | icon_expand_mode                                                           | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                    | keep_editing_on_text_submit                                     | `false`                                                                                       |
-| [String](class_string.md#class-string)                                              | language                                                                           | `""`                                                                                          |
-| [int](class_int.md#class-int)                                                       | max_length                                                                       | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                    | middle_mouse_paste_enabled                                       | `true`                                                                                        |
-| [CursorShape](class_control.md#enum-control-cursorshape)                            | mouse_default_cursor_shape                                                                                              | `1` (overrides [Control](class_control.md#class-control-property-mouse-default-cursor-shape)) |
-| [String](class_string.md#class-string)                                              | placeholder_text                                                           | `""`                                                                                          |
-| [Texture2D](class_texture2d.md#class-texture2d)                                     | right_icon                                                                       |                                                                                               |
-| [float](class_float.md#class-float)                                                 | right_icon_scale                                                           | `1.0`                                                                                         |
-| [bool](class_bool.md#class-bool)                                                    | secret                                                                               | `false`                                                                                       |
-| [String](class_string.md#class-string)                                              | secret_character                                                           | `"•"`                                                                                         |
-| [bool](class_bool.md#class-bool)                                                    | select_all_on_focus                                                     | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                    | selecting_enabled                                                         | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | shortcut_keys_enabled                                                 | `true`                                                                                        |
-| [StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser)    | structured_text_bidi_override                                 | `0`                                                                                           |
-| [Array](class_array.md#class-array)                                                 | structured_text_bidi_override_options                 | `[]`                                                                                          |
-| [String](class_string.md#class-string)                                              | text                                                                                   | `""`                                                                                          |
-| [TextDirection](class_control.md#enum-control-textdirection)                        | text_direction                                                               | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                    | virtual_keyboard_enabled                                           | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | virtual_keyboard_show_on_focus                               | `true`                                                                                        |
-| VirtualKeyboardType                           | virtual_keyboard_type                                                 | `0`                                                                                           |
+| | | |
+|---|---|---|
+| HorizontalAlignment | alignment | `0` |
+| bool | backspace_deletes_composite_character_enabled | `false` |
+| bool | caret_blink | `false` |
+| float | caret_blink_interval | `0.65` |
+| int | caret_column | `0` |
+| bool | caret_force_displayed | `false` |
+| bool | caret_mid_grapheme | `false` |
+| bool | clear_button_enabled | `false` |
+| bool | context_menu_enabled | `true` |
+| bool | deselect_on_focus_loss_enabled | `true` |
+| bool | drag_and_drop_selection_enabled | `true` |
+| bool | draw_control_chars | `false` |
+| bool | editable | `true` |
+| bool | emoji_menu_enabled | `true` |
+| bool | expand_to_text_length | `false` |
+| bool | flat | `false` |
+| FocusMode | focus_mode | `2` (overrides Control) |
+| ExpandMode | icon_expand_mode | `0` |
+| bool | keep_editing_on_text_submit | `false` |
+| String | language | `""` |
+| int | max_length | `0` |
+| bool | middle_mouse_paste_enabled | `true` |
+| CursorShape | mouse_default_cursor_shape | `1` (overrides Control) |
+| String | placeholder_text | `""` |
+| Texture2D | right_icon | |
+| float | right_icon_scale | `1.0` |
+| bool | secret | `false` |
+| String | secret_character | `"•"` |
+| bool | select_all_on_focus | `false` |
+| bool | selecting_enabled | `true` |
+| bool | shortcut_keys_enabled | `true` |
+| StructuredTextParser | structured_text_bidi_override | `0` |
+| Array | structured_text_bidi_override_options | `[]` |
+| String | text | `""` |
+| TextDirection | text_direction | `0` |
+| bool | virtual_keyboard_enabled | `true` |
+| bool | virtual_keyboard_show_on_focus | `true` |
+| VirtualKeyboardType | virtual_keyboard_type | `0` |
 
 ## Methods
 
-|                                                 | apply_ime()                                                                                                  |
-|-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                 | cancel_ime()                                                                                                |
-|                                                 | clear()                                                                                                          |
-|                                                 | delete_char_at_caret()                                                                            |
-|                                                 | delete_text(from_column: [int](class_int.md#class-int), to_column: [int](class_int.md#class-int))          |
-|                                                 | deselect()                                                                                                    |
-|                                                 | edit(hide_focus: [bool](class_bool.md#class-bool) = false)                                                        |
-| [PopupMenu](class_popupmenu.md#class-popupmenu) | get_menu()                                                                                                    |
-| [int](class_int.md#class-int)                   | get_next_composite_character_column(column: [int](class_int.md#class-int))         |
-| [int](class_int.md#class-int)                   | get_previous_composite_character_column(column: [int](class_int.md#class-int)) |
-| [float](class_float.md#class-float)             | get_scroll_offset()                                                                                  |
-| [String](class_string.md#class-string)          | get_selected_text()                                                                                  |
-| [int](class_int.md#class-int)                   | get_selection_from_column()                                                                  |
-| [int](class_int.md#class-int)                   | get_selection_to_column()                                                                      |
-| [bool](class_bool.md#class-bool)                | has_ime_text()                                                                                            |
-| [bool](class_bool.md#class-bool)                | has_redo()                                                                                                    |
-| [bool](class_bool.md#class-bool)                | has_selection()                                                                                          |
-| [bool](class_bool.md#class-bool)                | has_undo()                                                                                                    |
-|                                                 | insert_text_at_caret(text: [String](class_string.md#class-string))                                |
-| [bool](class_bool.md#class-bool)                | is_editing()                                                                                                |
-| [bool](class_bool.md#class-bool)                | is_menu_visible()                                                                                      |
-|                                                 | menu_option(option: [int](class_int.md#class-int))                                                         |
-|                                                 | select(from: [int](class_int.md#class-int) = 0, to: [int](class_int.md#class-int) = -1)                         |
-|                                                 | select_all()                                                                                                |
-|                                                 | unedit()                                                                                                        |
+| | |
+|---|---|
+| void | apply_ime() |
+| void | cancel_ime() |
+| void | clear() |
+| void | delete_char_at_caret() |
+| void | delete_text(from_column: int, to_column: int) |
+| void | deselect() |
+| void | edit(hide_focus: bool = false) |
+| PopupMenu | get_menu() const |
+| int | get_next_composite_character_column(column: int) const |
+| int | get_previous_composite_character_column(column: int) const |
+| float | get_scroll_offset() const |
+| String | get_selected_text() |
+| int | get_selection_from_column() const |
+| int | get_selection_to_column() const |
+| bool | has_ime_text() const |
+| bool | has_redo() const |
+| bool | has_selection() const |
+| bool | has_undo() const |
+| void | insert_text_at_caret(text: String) |
+| bool | is_editing() const |
+| bool | is_menu_visible() const |
+| void | menu_option(option: int) |
+| void | select(from: int = 0, to: int = -1) |
+| void | select_all() |
+| void | unedit() |
 
 ## Theme Properties
 
-| [Color](class_color.md#class-color)             | caret_color                               | `Color(0.95, 0.95, 0.95, 1)`      |
-|-------------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------|
-| [Color](class_color.md#class-color)             | clear_button_color                 | `Color(0.875, 0.875, 0.875, 1)`   |
-| [Color](class_color.md#class-color)             | clear_button_color_pressed | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | font_color                                 | `Color(0.875, 0.875, 0.875, 1)`   |
-| [Color](class_color.md#class-color)             | font_outline_color                 | `Color(0, 0, 0, 1)`               |
-| [Color](class_color.md#class-color)             | font_placeholder_color         | `Color(0.875, 0.875, 0.875, 0.6)` |
-| [Color](class_color.md#class-color)             | font_selected_color               | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | font_uneditable_color           | `Color(0.875, 0.875, 0.875, 0.5)` |
-| [Color](class_color.md#class-color)             | selection_color                       | `Color(0.5, 0.5, 0.5, 1)`         |
-| [int](class_int.md#class-int)                   | caret_width                            | `1`                               |
-| [int](class_int.md#class-int)                   | minimum_character_width    | `4`                               |
-| [int](class_int.md#class-int)                   | outline_size                          | `0`                               |
-| [Font](class_font.md#class-font)                | font                                              |                                   |
-| [int](class_int.md#class-int)                   | font_size                               |                                   |
-| [Texture2D](class_texture2d.md#class-texture2d) | clear                                            |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | focus                                           |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | normal                                         |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | read_only                                   |                                   |
+| | | |
+|---|---|---|
+| Color | caret_color | `Color(0.95, 0.95, 0.95, 1)` |
+| Color | clear_button_color | `Color(0.875, 0.875, 0.875, 1)` |
+| Color | clear_button_color_pressed | `Color(1, 1, 1, 1)` |
+| Color | font_color | `Color(0.875, 0.875, 0.875, 1)` |
+| Color | font_outline_color | `Color(0, 0, 0, 1)` |
+| Color | font_placeholder_color | `Color(0.875, 0.875, 0.875, 0.6)` |
+| Color | font_selected_color | `Color(1, 1, 1, 1)` |
+| Color | font_uneditable_color | `Color(0.875, 0.875, 0.875, 0.5)` |
+| Color | selection_color | `Color(0.5, 0.5, 0.5, 1)` |
+| int | caret_width | `1` |
+| int | minimum_character_width | `4` |
+| int | outline_size | `0` |
+| Font | font | |
+| int | font_size | |
+| Texture2D | clear | |
+| StyleBox | focus | |
+| StyleBox | normal | |
+| StyleBox | read_only | |
 
 ---
 
 ## Signals
 
-**editing_toggled**(toggled_on: [bool](class_bool.md#class-bool))
+**editing_toggled**(toggled_on: bool)
 
 Emitted when the **LineEdit** switches in or out of edit mode.
 
 ---
 
-**text_change_rejected**(rejected_substring: [String](class_string.md#class-string))
+**text_change_rejected**(rejected_substring: String)
 
 Emitted when appending text that overflows the max_length. The appended text is truncated to fit max_length, and the part that couldn't fit is passed as the `rejected_substring` argument.
 
 ---
 
-**text_changed**(new_text: [String](class_string.md#class-string))
+**text_changed**(new_text: String)
 
 Emitted when the text changes.
 
 ---
 
-**text_submitted**(new_text: [String](class_string.md#class-string))
+**text_submitted**(new_text: String)
 
 Emitted when the user presses the `ui_text_submit` action (by default: `Enter` or `Kp Enter`) while the **LineEdit** has focus.
 
@@ -188,7 +191,7 @@ MenuItems **MENU_PASTE** = `2`
 
 Pastes the clipboard text over the selected text (or at the caret's position).
 
-Non-printable escape characters are automatically stripped from the OS clipboard via [String.strip_escapes()](class_string.md#class-string-method-strip-escapes).
+Non-printable escape characters are automatically stripped from the OS clipboard via String.strip_escapes().
 
 MenuItems **MENU_CLEAR** = `3`
 
@@ -364,64 +367,64 @@ Scale the right icon to fit the LineEdit.
 
 ## Property Descriptions
 
-[HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) **alignment** = `0`
+HorizontalAlignment **alignment** = `0`
 
--  **set_horizontal_alignment**(value: [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment))
-- [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) **get_horizontal_alignment**()
+- void **set_horizontal_alignment**(value: HorizontalAlignment)
+- HorizontalAlignment **get_horizontal_alignment**()
 
 The text's horizontal alignment.
 
 ---
 
-[bool](class_bool.md#class-bool) **backspace_deletes_composite_character_enabled** = `false`
+bool **backspace_deletes_composite_character_enabled** = `false`
 
--  **set_backspace_deletes_composite_character_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_backspace_deletes_composite_character_enabled**()
+- void **set_backspace_deletes_composite_character_enabled**(value: bool)
+- bool **is_backspace_deletes_composite_character_enabled**()
 
 If `true` and caret_mid_grapheme is `false`, backspace deletes an entire composite character such as ❤️‍🩹, instead of deleting part of the composite character.
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_blink** = `false`
+bool **caret_blink** = `false`
 
--  **set_caret_blink_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_caret_blink_enabled**()
+- void **set_caret_blink_enabled**(value: bool)
+- bool **is_caret_blink_enabled**()
 
 If `true`, makes the caret blink.
 
 ---
 
-[float](class_float.md#class-float) **caret_blink_interval** = `0.65`
+float **caret_blink_interval** = `0.65`
 
--  **set_caret_blink_interval**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_caret_blink_interval**()
+- void **set_caret_blink_interval**(value: float)
+- float **get_caret_blink_interval**()
 
 The interval at which the caret blinks (in seconds).
 
 ---
 
-[int](class_int.md#class-int) **caret_column** = `0`
+int **caret_column** = `0`
 
--  **set_caret_column**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_caret_column**()
+- void **set_caret_column**(value: int)
+- int **get_caret_column**()
 
 The caret's column position inside the **LineEdit**. When set, the text may scroll to accommodate it.
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_force_displayed** = `false`
+bool **caret_force_displayed** = `false`
 
--  **set_caret_force_displayed**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_caret_force_displayed**()
+- void **set_caret_force_displayed**(value: bool)
+- bool **is_caret_force_displayed**()
 
 If `true`, the **LineEdit** will always show the caret, even if not editing or focus is lost.
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_mid_grapheme** = `false`
+bool **caret_mid_grapheme** = `false`
 
--  **set_caret_mid_grapheme_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_caret_mid_grapheme_enabled**()
+- void **set_caret_mid_grapheme_enabled**(value: bool)
+- bool **is_caret_mid_grapheme_enabled**()
 
 Allow moving caret, selecting and removing the individual composite character components.
 
@@ -429,82 +432,82 @@ Allow moving caret, selecting and removing the individual composite character co
 
 ---
 
-[bool](class_bool.md#class-bool) **clear_button_enabled** = `false`
+bool **clear_button_enabled** = `false`
 
--  **set_clear_button_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_clear_button_enabled**()
+- void **set_clear_button_enabled**(value: bool)
+- bool **is_clear_button_enabled**()
 
 If `true`, the **LineEdit** will show a clear button if text is not empty, which can be used to clear the text quickly.
 
 ---
 
-[bool](class_bool.md#class-bool) **context_menu_enabled** = `true`
+bool **context_menu_enabled** = `true`
 
--  **set_context_menu_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_context_menu_enabled**()
+- void **set_context_menu_enabled**(value: bool)
+- bool **is_context_menu_enabled**()
 
 If `true`, the context menu will appear when right-clicked.
 
 ---
 
-[bool](class_bool.md#class-bool) **deselect_on_focus_loss_enabled** = `true`
+bool **deselect_on_focus_loss_enabled** = `true`
 
--  **set_deselect_on_focus_loss_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_deselect_on_focus_loss_enabled**()
+- void **set_deselect_on_focus_loss_enabled**(value: bool)
+- bool **is_deselect_on_focus_loss_enabled**()
 
 If `true`, the selected text will be deselected when focus is lost.
 
 ---
 
-[bool](class_bool.md#class-bool) **drag_and_drop_selection_enabled** = `true`
+bool **drag_and_drop_selection_enabled** = `true`
 
--  **set_drag_and_drop_selection_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_drag_and_drop_selection_enabled**()
+- void **set_drag_and_drop_selection_enabled**(value: bool)
+- bool **is_drag_and_drop_selection_enabled**()
 
 If `true`, allow drag and drop of selected text.
 
 ---
 
-[bool](class_bool.md#class-bool) **draw_control_chars** = `false`
+bool **draw_control_chars** = `false`
 
--  **set_draw_control_chars**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_draw_control_chars**()
+- void **set_draw_control_chars**(value: bool)
+- bool **get_draw_control_chars**()
 
 If `true`, control characters are displayed.
 
 ---
 
-[bool](class_bool.md#class-bool) **editable** = `true`
+bool **editable** = `true`
 
--  **set_editable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_editable**()
+- void **set_editable**(value: bool)
+- bool **is_editable**()
 
 If `false`, existing text cannot be modified and new text cannot be added.
 
 ---
 
-[bool](class_bool.md#class-bool) **emoji_menu_enabled** = `true`
+bool **emoji_menu_enabled** = `true`
 
--  **set_emoji_menu_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_emoji_menu_enabled**()
+- void **set_emoji_menu_enabled**(value: bool)
+- bool **is_emoji_menu_enabled**()
 
 If `true`, "Emoji and Symbols" menu is enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **expand_to_text_length** = `false`
+bool **expand_to_text_length** = `false`
 
--  **set_expand_to_text_length_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_expand_to_text_length_enabled**()
+- void **set_expand_to_text_length_enabled**(value: bool)
+- bool **is_expand_to_text_length_enabled**()
 
 If `true`, the **LineEdit** width will increase to stay longer than the text. It will **not** compress if the text is shortened.
 
 ---
 
-[bool](class_bool.md#class-bool) **flat** = `false`
+bool **flat** = `false`
 
--  **set_flat**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_flat**()
+- void **set_flat**(value: bool)
+- bool **is_flat**()
 
 If `true`, the **LineEdit** doesn't display decoration.
 
@@ -512,35 +515,35 @@ If `true`, the **LineEdit** doesn't display decoration.
 
 ExpandMode **icon_expand_mode** = `0`
 
--  **set_icon_expand_mode**(value: ExpandMode)
+- void **set_icon_expand_mode**(value: ExpandMode)
 - ExpandMode **get_icon_expand_mode**()
 
 Define the scaling behavior of the right_icon.
 
 ---
 
-[bool](class_bool.md#class-bool) **keep_editing_on_text_submit** = `false`
+bool **keep_editing_on_text_submit** = `false`
 
--  **set_keep_editing_on_text_submit**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_editing_kept_on_text_submit**()
+- void **set_keep_editing_on_text_submit**(value: bool)
+- bool **is_editing_kept_on_text_submit**()
 
 If `true`, the **LineEdit** will not exit edit mode when text is submitted by pressing `ui_text_submit` action (by default: `Enter` or `Kp Enter`).
 
 ---
 
-[String](class_string.md#class-string) **language** = `""`
+String **language** = `""`
 
--  **set_language**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_language**()
+- void **set_language**(value: String)
+- String **get_language**()
 
 Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is used instead.
 
 ---
 
-[int](class_int.md#class-int) **max_length** = `0`
+int **max_length** = `0`
 
--  **set_max_length**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_length**()
+- void **set_max_length**(value: int)
+- int **get_max_length**()
 
 Maximum number of characters that can be entered inside the **LineEdit**. If `0`, there is no limit.
 
@@ -574,10 +577,10 @@ Text += " goodbye";
 
 ---
 
-[bool](class_bool.md#class-bool) **middle_mouse_paste_enabled** = `true`
+bool **middle_mouse_paste_enabled** = `true`
 
--  **set_middle_mouse_paste_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_middle_mouse_paste_enabled**()
+- void **set_middle_mouse_paste_enabled**(value: bool)
+- bool **is_middle_mouse_paste_enabled**()
 
 If `false`, using middle mouse button to paste clipboard will be disabled.
 
@@ -585,100 +588,100 @@ If `false`, using middle mouse button to paste clipboard will be disabled.
 
 ---
 
-[String](class_string.md#class-string) **placeholder_text** = `""`
+String **placeholder_text** = `""`
 
--  **set_placeholder**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_placeholder**()
+- void **set_placeholder**(value: String)
+- String **get_placeholder**()
 
 Text shown when the **LineEdit** is empty. It is **not** the **LineEdit**'s default value (see text).
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **right_icon**
+Texture2D **right_icon**
 
--  **set_right_icon**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_right_icon**()
+- void **set_right_icon**(value: Texture2D)
+- Texture2D **get_right_icon**()
 
 Sets the icon that will appear in the right end of the **LineEdit** if there's no text, or always, if clear_button_enabled is set to `false`.
 
 ---
 
-[float](class_float.md#class-float) **right_icon_scale** = `1.0`
+float **right_icon_scale** = `1.0`
 
--  **set_right_icon_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_right_icon_scale**()
+- void **set_right_icon_scale**(value: float)
+- float **get_right_icon_scale**()
 
 Scale ratio of the icon when icon_expand_mode is set to EXPAND_MODE_FIT_TO_LINE_EDIT.
 
 ---
 
-[bool](class_bool.md#class-bool) **secret** = `false`
+bool **secret** = `false`
 
--  **set_secret**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_secret**()
+- void **set_secret**(value: bool)
+- bool **is_secret**()
 
 If `true`, every character is replaced with the secret character (see secret_character).
 
 ---
 
-[String](class_string.md#class-string) **secret_character** = `"•"`
+String **secret_character** = `"•"`
 
--  **set_secret_character**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_secret_character**()
+- void **set_secret_character**(value: String)
+- String **get_secret_character**()
 
 The character to use to mask secret input. Only a single character can be used as the secret character. If it is longer than one character, only the first one will be used. If it is empty, a space will be used instead.
 
 ---
 
-[bool](class_bool.md#class-bool) **select_all_on_focus** = `false`
+bool **select_all_on_focus** = `false`
 
--  **set_select_all_on_focus**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_select_all_on_focus**()
+- void **set_select_all_on_focus**(value: bool)
+- bool **is_select_all_on_focus**()
 
 If `true`, the **LineEdit** will select the whole text when it gains focus.
 
 ---
 
-[bool](class_bool.md#class-bool) **selecting_enabled** = `true`
+bool **selecting_enabled** = `true`
 
--  **set_selecting_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_selecting_enabled**()
+- void **set_selecting_enabled**(value: bool)
+- bool **is_selecting_enabled**()
 
 If `false`, it's impossible to select the text using mouse nor keyboard.
 
 ---
 
-[bool](class_bool.md#class-bool) **shortcut_keys_enabled** = `true`
+bool **shortcut_keys_enabled** = `true`
 
--  **set_shortcut_keys_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_shortcut_keys_enabled**()
+- void **set_shortcut_keys_enabled**(value: bool)
+- bool **is_shortcut_keys_enabled**()
 
 If `true`, shortcut keys for context menu items are enabled, even if the context menu is disabled.
 
 ---
 
-[StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser) **structured_text_bidi_override** = `0`
+StructuredTextParser **structured_text_bidi_override** = `0`
 
--  **set_structured_text_bidi_override**(value: [StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser))
-- [StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser) **get_structured_text_bidi_override**()
+- void **set_structured_text_bidi_override**(value: StructuredTextParser)
+- StructuredTextParser **get_structured_text_bidi_override**()
 
 Set BiDi algorithm override for the structured text.
 
 ---
 
-[Array](class_array.md#class-array) **structured_text_bidi_override_options** = `[]`
+Array **structured_text_bidi_override_options** = `[]`
 
--  **set_structured_text_bidi_override_options**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_structured_text_bidi_override_options**()
+- void **set_structured_text_bidi_override_options**(value: Array)
+- Array **get_structured_text_bidi_override_options**()
 
 Set additional options for BiDi override.
 
 ---
 
-[String](class_string.md#class-string) **text** = `""`
+String **text** = `""`
 
--  **set_text**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_text**()
+- void **set_text**(value: String)
+- String **get_text**()
 
 String value of the **LineEdit**.
 
@@ -686,28 +689,28 @@ String value of the **LineEdit**.
 
 ---
 
-[TextDirection](class_control.md#enum-control-textdirection) **text_direction** = `0`
+TextDirection **text_direction** = `0`
 
--  **set_text_direction**(value: [TextDirection](class_control.md#enum-control-textdirection))
-- [TextDirection](class_control.md#enum-control-textdirection) **get_text_direction**()
+- void **set_text_direction**(value: TextDirection)
+- TextDirection **get_text_direction**()
 
 Base text writing direction.
 
 ---
 
-[bool](class_bool.md#class-bool) **virtual_keyboard_enabled** = `true`
+bool **virtual_keyboard_enabled** = `true`
 
--  **set_virtual_keyboard_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_virtual_keyboard_enabled**()
+- void **set_virtual_keyboard_enabled**(value: bool)
+- bool **is_virtual_keyboard_enabled**()
 
 If `true`, the native virtual keyboard is enabled on platforms that support it.
 
 ---
 
-[bool](class_bool.md#class-bool) **virtual_keyboard_show_on_focus** = `true`
+bool **virtual_keyboard_show_on_focus** = `true`
 
--  **set_virtual_keyboard_show_on_focus**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_virtual_keyboard_show_on_focus**()
+- void **set_virtual_keyboard_show_on_focus**(value: bool)
+- bool **get_virtual_keyboard_show_on_focus**()
 
 If `true`, the native virtual keyboard is shown on focus events on platforms that support it.
 
@@ -715,7 +718,7 @@ If `true`, the native virtual keyboard is shown on focus events on platforms tha
 
 VirtualKeyboardType **virtual_keyboard_type** = `0`
 
--  **set_virtual_keyboard_type**(value: VirtualKeyboardType)
+- void **set_virtual_keyboard_type**(value: VirtualKeyboardType)
 - VirtualKeyboardType **get_virtual_keyboard_type**()
 
 Specifies the type of virtual keyboard to show.
@@ -724,53 +727,53 @@ Specifies the type of virtual keyboard to show.
 
 ## Method Descriptions
 
- **apply_ime**()
+void **apply_ime**()
 
 Applies text from the [Input Method Editor](https://en.wikipedia.org/wiki/Input_method) (IME) and closes the IME if it is open.
 
 ---
 
- **cancel_ime**()
+void **cancel_ime**()
 
 Closes the [Input Method Editor](https://en.wikipedia.org/wiki/Input_method) (IME) if it is open. Any text in the IME will be lost.
 
 ---
 
- **clear**()
+void **clear**()
 
 Erases the **LineEdit**'s text.
 
 ---
 
- **delete_char_at_caret**()
+void **delete_char_at_caret**()
 
 Deletes one character at the caret's current position (equivalent to pressing `Delete`).
 
 ---
 
- **delete_text**(from_column: [int](class_int.md#class-int), to_column: [int](class_int.md#class-int))
+void **delete_text**(from_column: int, to_column: int)
 
 Deletes a section of the text going from position `from_column` to `to_column`. Both parameters should be within the text's length.
 
 ---
 
- **deselect**()
+void **deselect**()
 
 Clears the current selection.
 
 ---
 
- **edit**(hide_focus: [bool](class_bool.md#class-bool) = false)
+void **edit**(hide_focus: bool = false)
 
-Allows entering edit mode whether the **LineEdit** is focused or not. If `hide_focus` is `true`, the focused state will not be shown (see [Control.grab_focus()](class_control.md#class-control-method-grab-focus)).
+Allows entering edit mode whether the **LineEdit** is focused or not. If `hide_focus` is `true`, the focused state will not be shown (see Control.grab_focus()).
 
 See also keep_editing_on_text_submit.
 
 ---
 
-[PopupMenu](class_popupmenu.md#class-popupmenu) **get_menu**()
+PopupMenu **get_menu**() const
 
-Returns the [PopupMenu](class_popupmenu.md#class-popupmenu) of this **LineEdit**. By default, this menu is displayed when right-clicking on the **LineEdit**.
+Returns the PopupMenu of this **LineEdit**. By default, this menu is displayed when right-clicking on the **LineEdit**.
 
 You can add custom menu items or remove standard ones. Make sure your IDs don't conflict with the standard ones (see MenuItems). For example:
 
@@ -816,11 +819,11 @@ public void OnItemPressed(int id)
 }
 ```
 
-**Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to hide it or any of its children, use their [Window.visible](class_window.md#class-window-property-visible) property.
+**Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to hide it or any of its children, use their Window.visible property.
 
 ---
 
-[int](class_int.md#class-int) **get_next_composite_character_column**(column: [int](class_int.md#class-int))
+int **get_next_composite_character_column**(column: int) const
 
 Returns the correct column at the end of a composite character like ❤️‍🩹 (mending heart; Unicode: `U+2764 U+FE0F U+200D U+1FA79`) which is comprised of more than one Unicode code point, if the caret is at the start of the composite character. Also returns the correct column with the caret at mid grapheme and for non-composite characters.
 
@@ -828,7 +831,7 @@ Returns the correct column at the end of a composite character like ❤️‍�
 
 ---
 
-[int](class_int.md#class-int) **get_previous_composite_character_column**(column: [int](class_int.md#class-int))
+int **get_previous_composite_character_column**(column: int) const
 
 Returns the correct column at the start of a composite character like ❤️‍🩹 (mending heart; Unicode: `U+2764 U+FE0F U+200D U+1FA79`) which is comprised of more than one Unicode code point, if the caret is at the end of the composite character. Also returns the correct column with the caret at mid grapheme and for non-composite characters.
 
@@ -836,79 +839,79 @@ Returns the correct column at the start of a composite character like ❤️‍�
 
 ---
 
-[float](class_float.md#class-float) **get_scroll_offset**()
+float **get_scroll_offset**() const
 
 Returns the scroll offset due to caret_column, as a number of characters.
 
 ---
 
-[String](class_string.md#class-string) **get_selected_text**()
+String **get_selected_text**()
 
 Returns the text inside the selection.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_from_column**()
+int **get_selection_from_column**() const
 
 Returns the selection begin column.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_to_column**()
+int **get_selection_to_column**() const
 
 Returns the selection end column.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_ime_text**()
+bool **has_ime_text**() const
 
 Returns `true` if the user has text in the [Input Method Editor](https://en.wikipedia.org/wiki/Input_method) (IME).
 
 ---
 
-[bool](class_bool.md#class-bool) **has_redo**()
+bool **has_redo**() const
 
 Returns `true` if a "redo" action is available.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_selection**()
+bool **has_selection**() const
 
 Returns `true` if the user has selected text.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_undo**()
+bool **has_undo**() const
 
 Returns `true` if an "undo" action is available.
 
 ---
 
- **insert_text_at_caret**(text: [String](class_string.md#class-string))
+void **insert_text_at_caret**(text: String)
 
 Inserts `text` at the caret. If the resulting value is longer than max_length, nothing happens.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_editing**()
+bool **is_editing**() const
 
 Returns whether the **LineEdit** is being edited.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_menu_visible**()
+bool **is_menu_visible**() const
 
 Returns whether the menu is visible. Use this instead of `get_menu().visible` to improve performance (so the creation of the menu is avoided).
 
 ---
 
- **menu_option**(option: [int](class_int.md#class-int))
+void **menu_option**(option: int)
 
 Executes a given action as defined in the MenuItems enum.
 
 ---
 
- **select**(from: [int](class_int.md#class-int) = 0, to: [int](class_int.md#class-int) = -1)
+void **select**(from: int = 0, to: int = -1)
 
 Selects characters inside **LineEdit** between `from` and `to`. By default, `from` is at the beginning and `to` at the end.
 
@@ -932,13 +935,13 @@ Select(2, 5); // Will select "lco".
 
 ---
 
- **select_all**()
+void **select_all**()
 
-Selects the whole [String](class_string.md#class-string).
+Selects the whole String.
 
 ---
 
- **unedit**()
+void **unedit**()
 
 Allows exiting edit mode while preserving focus.
 
@@ -946,110 +949,110 @@ Allows exiting edit mode while preserving focus.
 
 ## Theme Property Descriptions
 
-[Color](class_color.md#class-color) **caret_color** = `Color(0.95, 0.95, 0.95, 1)`
+Color **caret_color** = `Color(0.95, 0.95, 0.95, 1)`
 
 Color of the **LineEdit**'s caret (text cursor). This can be set to a fully transparent color to hide the caret entirely.
 
 ---
 
-[Color](class_color.md#class-color) **clear_button_color** = `Color(0.875, 0.875, 0.875, 1)`
+Color **clear_button_color** = `Color(0.875, 0.875, 0.875, 1)`
 
 Color used as default tint for the clear button.
 
 ---
 
-[Color](class_color.md#class-color) **clear_button_color_pressed** = `Color(1, 1, 1, 1)`
+Color **clear_button_color_pressed** = `Color(1, 1, 1, 1)`
 
 Color used for the clear button when it's pressed.
 
 ---
 
-[Color](class_color.md#class-color) **font_color** = `Color(0.875, 0.875, 0.875, 1)`
+Color **font_color** = `Color(0.875, 0.875, 0.875, 1)`
 
 Default font color.
 
 ---
 
-[Color](class_color.md#class-color) **font_outline_color** = `Color(0, 0, 0, 1)`
+Color **font_outline_color** = `Color(0, 0, 0, 1)`
 
 The tint of text outline of the **LineEdit**.
 
 ---
 
-[Color](class_color.md#class-color) **font_placeholder_color** = `Color(0.875, 0.875, 0.875, 0.6)`
+Color **font_placeholder_color** = `Color(0.875, 0.875, 0.875, 0.6)`
 
 Font color for placeholder_text.
 
 ---
 
-[Color](class_color.md#class-color) **font_selected_color** = `Color(1, 1, 1, 1)`
+Color **font_selected_color** = `Color(1, 1, 1, 1)`
 
 Font color for selected text (inside the selection rectangle).
 
 ---
 
-[Color](class_color.md#class-color) **font_uneditable_color** = `Color(0.875, 0.875, 0.875, 0.5)`
+Color **font_uneditable_color** = `Color(0.875, 0.875, 0.875, 0.5)`
 
 Font color when editing is disabled.
 
 ---
 
-[Color](class_color.md#class-color) **selection_color** = `Color(0.5, 0.5, 0.5, 1)`
+Color **selection_color** = `Color(0.5, 0.5, 0.5, 1)`
 
 Color of the selection rectangle.
 
 ---
 
-[int](class_int.md#class-int) **caret_width** = `1`
+int **caret_width** = `1`
 
 The caret's width in pixels. Greater values can be used to improve accessibility by ensuring the caret is easily visible, or to ensure consistency with a large font size.
 
 ---
 
-[int](class_int.md#class-int) **minimum_character_width** = `4`
+int **minimum_character_width** = `4`
 
 Minimum horizontal space for the text (not counting the clear button and content margins). This value is measured in count of 'M' characters (i.e. this number of 'M' characters can be displayed without scrolling).
 
 ---
 
-[int](class_int.md#class-int) **outline_size** = `0`
+int **outline_size** = `0`
 
 The size of the text outline.
 
-**Note:** If using a font with [FontFile.multichannel_signed_distance_field](class_fontfile.md#class-fontfile-property-multichannel-signed-distance-field) enabled, its [FontFile.msdf_pixel_range](class_fontfile.md#class-fontfile-property-msdf-pixel-range) must be set to at least *twice* the value of outline_size for outline rendering to look correct. Otherwise, the outline may appear to be cut off earlier than intended.
+**Note:** If using a font with FontFile.multichannel_signed_distance_field enabled, its FontFile.msdf_pixel_range must be set to at least *twice* the value of outline_size for outline rendering to look correct. Otherwise, the outline may appear to be cut off earlier than intended.
 
 ---
 
-[Font](class_font.md#class-font) **font**
+Font **font**
 
 Font used for the text.
 
 ---
 
-[int](class_int.md#class-int) **font_size**
+int **font_size**
 
 Font size of the **LineEdit**'s text.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **clear**
+Texture2D **clear**
 
 Texture for the clear button. See clear_button_enabled.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **focus**
+StyleBox **focus**
 
-Background used when **LineEdit** has GUI focus. The focus [StyleBox](class_stylebox.md#class-stylebox) is displayed *over* the base [StyleBox](class_stylebox.md#class-stylebox), so a partially transparent [StyleBox](class_stylebox.md#class-stylebox) should be used to ensure the base [StyleBox](class_stylebox.md#class-stylebox) remains visible. A [StyleBox](class_stylebox.md#class-stylebox) that represents an outline or an underline works well for this purpose. To disable the focus visual effect, assign a [StyleBoxEmpty](class_styleboxempty.md#class-styleboxempty) resource. Note that disabling the focus visual effect will harm keyboard/controller navigation usability, so this is not recommended for accessibility reasons.
+Background used when **LineEdit** has GUI focus. The focus StyleBox is displayed *over* the base StyleBox, so a partially transparent StyleBox should be used to ensure the base StyleBox remains visible. A StyleBox that represents an outline or an underline works well for this purpose. To disable the focus visual effect, assign a StyleBoxEmpty resource. Note that disabling the focus visual effect will harm keyboard/controller navigation usability, so this is not recommended for accessibility reasons.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **normal**
+StyleBox **normal**
 
 Default background for the **LineEdit**.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **read_only**
+StyleBox **read_only**
 
 Background used when **LineEdit** is in read-only mode (editable is set to `false`).

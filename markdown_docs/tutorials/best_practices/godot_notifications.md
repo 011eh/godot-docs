@@ -1,10 +1,10 @@
 # Godot notifications
 
 Every Object in Godot implements a
-[\_notification](../../classes/class_object.md#class-object-private-method-notification) method. Its purpose is to
+\_notification method. Its purpose is to
 allow the Object to respond to a variety of engine-level callbacks that may
 relate to it. For example, if the engine tells a
-[CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) to "draw", it will call
+CanvasItem to "draw", it will call
 `_notification(NOTIFICATION_DRAW)`.
 
 Some of these notifications, like draw, are useful to override in scripts. So
@@ -20,18 +20,18 @@ much so that Godot exposes many of them with dedicated functions:
 What users might *not* realize is that notifications exist for types other
 than Node alone, for example:
 
-- [Object::NOTIFICATION_POSTINITIALIZE](../../classes/class_object.md#class-object-constant-notification-postinitialize):
+- Object::NOTIFICATION_POSTINITIALIZE:
   a callback that triggers during object initialization. Not accessible to scripts.
-- [Object::NOTIFICATION_PREDELETE](../../classes/class_object.md#class-object-constant-notification-predelete):
+- Object::NOTIFICATION_PREDELETE:
   a callback that triggers before the engine deletes an Object, i.e. a
   "destructor".
 
 And many of the callbacks that *do* exist in Nodes don't have any dedicated
 methods, but are still quite useful.
 
-- [Node::NOTIFICATION_PARENTED](../../classes/class_node.md#class-node-constant-notification-parented):
+- Node::NOTIFICATION_PARENTED:
   a callback that triggers anytime you add a child node to another node.
-- [Node::NOTIFICATION_UNPARENTED](../../classes/class_node.md#class-node-constant-notification-unparented):
+- Node::NOTIFICATION_UNPARENTED:
   a callback that triggers anytime you remove a child node from another
   node.
 
@@ -43,7 +43,7 @@ Methods in the documentation labeled as "virtual" are also intended to be
 overridden by scripts.
 
 A classic example is the
-[\_init](../../classes/class_object.md#class-object-private-method-init) method in Object. While it has no
+\_init method in Object. While it has no
 `NOTIFICATION_*` equivalent, the engine still calls the method. Most languages
 (except C#) rely on it as a constructor.
 
@@ -323,7 +323,7 @@ to the SceneTree, the `_enter_tree()` and `_ready()` calls occur.
 
 If you need to trigger behavior that occurs as nodes parent to another,
 regardless of whether it occurs as part of the main/active scene or not, you
-can use the [PARENTED](../../classes/class_node.md#class-node-constant-notification-parented) notification.
+can use the PARENTED notification.
 For example, here is a snippet that connects a node's method to
 a custom signal on the parent node without failing. Useful on data-centric
 nodes potentially created at runtime.

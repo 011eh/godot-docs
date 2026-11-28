@@ -3,7 +3,7 @@
 #### SEE ALSO
 This page describes how to export a Godot project to Linux.
 If you're looking to compile editor or export template binaries from source instead,
-read [Compiling for Linux, \*BSD](../../engine_details/development/compiling/compiling_for_linuxbsd.md#doc-compiling-for-linuxbsd).
+read [Compiling for Linux, \*BSD](../../engine_details/development/compiling/compiling_for_linuxbsd.md).
 
 The simplest way to distribute a game for PC is to copy the executable
 (`godot`), compress the folder and send it to someone else. However, this is
@@ -56,7 +56,7 @@ substantially more niche when it comes to running videogames on them. And we onl
 recommend exporting for them if you have a reason to, such as if you're an
 enthusiast who owns hardware. Official export templates are not provided by Godot,
 you will have to create them on your own. Instructions for compiling the engine for
-RISC-V and creating export templates can be found on the [Compiling for Linux, \*BSD](../../engine_details/development/compiling/compiling_for_linuxbsd.md#doc-compiling-for-linuxbsd)
+RISC-V and creating export templates can be found on the [Compiling for Linux, \*BSD](../../engine_details/development/compiling/compiling_for_linuxbsd.md)
 page.
 
 ## Environment variables
@@ -67,11 +67,11 @@ the export menu.
 
 #### Linux export environment variables
 
-| Export option               | Environment variable          |
-|-----------------------------|-------------------------------|
+| Export option | Environment variable |
+|---|---|
 | Encryption / Encryption Key | `GODOT_SCRIPT_ENCRYPTION_KEY` |
 
 ## Export options
 
 You can find a full list of export options available in the
-[EditorExportPlatformLinuxBSD](../../classes/class_editorexportplatformlinuxbsd.md#class-editorexportplatformlinuxbsd) class reference.
+EditorExportPlatformLinuxBSD class reference.

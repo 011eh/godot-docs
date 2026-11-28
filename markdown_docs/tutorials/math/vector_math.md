@@ -20,7 +20,7 @@ In 2D space, coordinates are defined using a horizontal axis (`x`) and a
 vertical axis (`y`). A particular position in 2D space is written as a pair of
 values such as `(4, 3)`.
 
-![image](img/vector_axis1.png)
+![](img/vector_axis1.png)
 
 #### NOTE
 If you're new to computer graphics, it might seem odd that the
@@ -33,7 +33,7 @@ However, we can also think of the position `(4, 3)` as an **offset** from the
 `(0, 0)` point, or **origin**. Draw an arrow pointing from the origin to the
 point:
 
-![image](img/vector_xy1.png)
+![](img/vector_xy1.png)
 
 This is a **vector**. A vector represents a lot of useful information. As well
 as telling us that the point is at `(4, 3)`, we can also think of it as an
@@ -45,7 +45,7 @@ A very important point to consider about vectors is that they only represent
 **relative** direction and magnitude. There is no concept of a vector's
 position. The following two vectors are identical:
 
-![image](img/vector_xy2.png)
+![](img/vector_xy2.png)
 
 Both vectors represent a point 4 units to the right and 3 units below some
 starting point. It does not matter where on the plane you draw the vector, it
@@ -72,7 +72,7 @@ var node2D = GetNode<Node2D>("Node2D");
 node2D.Position = new Vector2(400, 300);
 ```
 
-Godot supports both [Vector2](../../classes/class_vector2.md#class-vector2) and [Vector3](../../classes/class_vector3.md#class-vector3) for 2D and 3D usage, respectively. The same mathematical rules
+Godot supports both Vector2 and Vector3 for 2D and 3D usage, respectively. The same mathematical rules
 discussed in this article apply to both types, and wherever we link to
 `Vector2` methods in the class reference, you can also check out their
 `Vector3` counterparts.
@@ -122,7 +122,7 @@ var c = a + b;  // (2, 5) + (3, 1) = (5, 6)
 We can also see this visually by adding the second vector at the end of
 the first:
 
-![image](img/vector_add1.png)
+![](img/vector_add1.png)
 
 Note that adding `a + b` gives the same result as `b + a`.
 
@@ -131,7 +131,7 @@ Note that adding `a + b` gives the same result as `b + a`.
 #### NOTE
 Vectors represent both direction and magnitude. A value representing
 only magnitude is called a **scalar**. Scalars use the
-[float](../../classes/class_float.md#class-float) type in Godot.
+float type in Godot.
 
 A vector can be multiplied by a **scalar**:
 
@@ -151,7 +151,7 @@ var d = b / 3;  // (3, 6) / 3 = (1, 2)
 var e = d * -2; // (1, 2) * -2 = (-2, -4)
 ```
 
-![image](img/vector_mult1.png)
+![](img/vector_mult1.png)
 
 #### NOTE
 Multiplying a vector by a positive scalar does not change its direction, only
@@ -170,7 +170,18 @@ spaceship at step 1 has a position vector of `(1, 3)` and a velocity vector of
 `(2, 1)`. The velocity vector represents how far the ship moves each step. We
 can find the position for step 2 by adding the velocity to the current position.
 
-![image](img/vector_movement1.png)
+![](img/vector_movement1.png)
+
+#### TIP
+Velocity measures the **change** in position per unit of time. The new
+position is found by adding the velocity multiplied by the elapsed time
+(here assumed to be one unit, e.g. 1 s) to the previous position.
+
+In a typical 2D game scenario, you would have a velocity in pixels per
+second, and multiply it by the `delta` parameter (time elapsed since
+the previous frame) from the \_process()
+or \_physics_process()
+callbacks.
 
 ### Pointing toward a target
 
@@ -178,7 +189,10 @@ In this scenario, you have a tank that wishes to point its turret at a robot.
 Subtracting the tank's position from the robot's position gives the vector
 pointing from the tank to the robot.
 
-![image](img/vector_subtract2.webp)
+![](img/vector_subtract2.webp)
+
+#### TIP
+To find a vector pointing from `A` to `B`, use `B - A`.
 
 ## Unit vectors
 
@@ -191,7 +205,7 @@ helpful when you need to keep track of a direction.
 **Normalizing** a vector means reducing its length to `1` while preserving its
 direction. This is done by dividing each of its components by its magnitude.
 Because this is such a common operation, Godot provides a dedicated
-[normalized()](../../classes/class_vector2.md#class-vector2-method-normalized) method for this:
+normalized() method for this:
 
 GDScript
 
@@ -221,13 +235,13 @@ commonly used for lighting, collisions, and other operations involving surfaces.
 For example, imagine we have a moving ball that we want to bounce off a wall or
 other object:
 
-![image](img/vector_reflect1.png)
+![](img/vector_reflect1.png)
 
 The surface normal has a value of `(0, -1)` because this is a horizontal
 surface. When the ball collides, we take its remaining motion (the amount left
 over when it hits the surface) and reflect it using the normal. In Godot, there
-is a [bounce()](../../classes/class_vector2.md#class-vector2-method-bounce) method to handle this.
-Here is a code example of the above diagram using a [CharacterBody2D](../../classes/class_characterbody2d.md#class-characterbody2d):
+is a bounce() method to handle this.
+Here is a code example of the above diagram using a CharacterBody2D:
 
 GDScript
 
@@ -260,16 +274,16 @@ scalar value has only magnitude.
 
 The formula for dot product takes two common forms:
 
-![image](img/vector_dot1.png)
+![](img/vector_dot1.png)
 
 and
 
-![image](img/vector_dot2.png)
+![](img/vector_dot2.png)
 
 The mathematical notation  *||A||* represents the magnitude of vector `A`, and
 *A*<sub>x</sub> means the `x` component of vector `A`.
 
-However, in most cases it is easiest to use the built-in [dot()](../../classes/class_vector2.md#class-vector2-method-dot) method. Note that the order of the two vectors does not matter:
+However, in most cases it is easiest to use the built-in dot() method. Note that the order of the two vectors does not matter:
 
 GDScript
 
@@ -289,7 +303,7 @@ The dot product is most useful when used with unit vectors, making the first
 formula reduce to just `cos(θ)`. This means we can use the dot product to tell
 us something about the angle between two vectors:
 
-![image](img/vector_dot3.png)
+![](img/vector_dot3.png)
 
 When using unit vectors, the result will always be between `-1` (180°) and
 `1` (0°).
@@ -301,13 +315,13 @@ object. In the diagram below, the player `P` is trying to avoid the zombies
 `A` and `B`. Assuming a zombie's field of view is **180°**, can they see the
 player?
 
-![image](img/vector_facing2.png)
+![](img/vector_facing2.png)
 
 The green arrows `fA` and `fB` are **unit vectors** representing the
 zombie's facing direction and the blue semicircle represents its field of view.
 For zombie `A`, we find the direction vector `AP` pointing to the player
 using `P - A` and normalize it, however, Godot has a helper method to do this
-called [direction_to()](../../classes/class_vector2.md#class-vector2-method-direction-to). If the angle
+called direction_to(). If the angle
 between this vector and the facing vector is less than 90°, then the zombie can
 see the player.
 
@@ -338,7 +352,7 @@ However, the result of the cross product is a vector with a direction that is
 perpendicular to both. Its magnitude depends on their relative angle. If two
 vectors are parallel, the result of their cross product will be a null vector.
 
-![image](img/vector_cross1.png)![image](img/vector_cross2.png)
+![](img/vector_cross1.png)![](img/vector_cross2.png)
 
 The cross product is calculated like this:
 
@@ -360,7 +374,7 @@ c.Y = (a.Z * b.X) - (a.X * b.Z);
 c.Z = (a.X * b.Y) - (a.Y * b.X);
 ```
 
-With Godot, you can use the built-in [Vector3.cross()](../../classes/class_vector3.md#class-vector3-method-cross)
+With Godot, you can use the built-in Vector3.cross()
 method:
 
 GDScript
@@ -375,7 +389,7 @@ C#
 var c = a.Cross(b);
 ```
 
-The cross product is not mathematically defined in 2D. The [Vector2.cross()](../../classes/class_vector2.md#class-vector2-method-cross) method is a commonly used analog of the 3D cross
+The cross product is not mathematically defined in 2D. The Vector2.cross() method is a commonly used analog of the 3D cross
 product for 2D vectors.
 
 #### NOTE
@@ -428,5 +442,5 @@ resulting perpendicular vector is the axis of rotation.
 
 For more information on using vector math in Godot, see the following articles:
 
-- [Advanced vector math](vectors_advanced.md#doc-vectors-advanced)
-- [Matrices and transforms](matrices_and_transforms.md#doc-matrices-and-transforms)
+- [Advanced vector math](vectors_advanced.md)
+- [Matrices and transforms](matrices_and_transforms.md)

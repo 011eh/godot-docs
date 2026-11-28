@@ -4,13 +4,13 @@
 Adding documentation for GDExtensions is only possible with Godot 4.3 and later.
 
 The GDExtension documentation system works in a similar manner to the built-in engine documentation: It uses
-[XML files](../../../engine_details/class_reference/index.md#doc-class-reference-primer) (one per class) to document the exposed constructors, properties, methods,
+[XML files](../../../engine_details/class_reference/index.md) (one per class) to document the exposed constructors, properties, methods,
 constants, signals, and more.
 
 To get started, identify your project's test project folder, which should contain a Godot project with your extension
 installed and working. If you are using [godot-cpp-template](https://github.com/godotengine/godot-cpp-template), your
 GDExtension project already has a `project` folder. Alternatively, you can add one by following the steps
-described in [Getting started](gdextension_cpp_example.md#doc-godot-cpp-getting-started).
+described in [Getting started](gdextension_cpp_example.md).
 Inside the `project` folder, run the following terminal command:
 
 ```shell
@@ -44,12 +44,12 @@ After building, launch your Godot project again. You can open the documentation 
 classes either using `Ctrl + Click` on a class name in the script editor, or inside by finding it in the Editor
 help dialog. If everything went well, you should see something like this:
 
-![image](img/gdextension_docs_generation.webp)
+![](img/gdextension_docs_generation.webp)
 
 ## Writing and styling documentation
 
 The format of the class reference XML files is the same as the one used by Godot. It is documented in
-[Class reference primer](../../../engine_details/class_reference/index.md#doc-class-reference-primer).
+[Class reference primer](../../../engine_details/class_reference/index.md).
 
 If you are looking for pointers to write high quality documentation, feel free to refer to Godot's
 [documentation guidelines](https://contributing.godotengine.org/en/latest/documentation/guidelines/index.html).

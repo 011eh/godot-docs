@@ -1,7 +1,7 @@
 # Configuring an IDE
 
 We assume that you have already [cloned](https://github.com/godotengine/godot)
-and [compiled](../compiling/index.md#toc-devel-compiling) Godot.
+and [compiled](../compiling/index.md) Godot.
 
 You can easily develop Godot with any text editor and by invoking `scons`
 on the command line, but if you want to work with an IDE (Integrated

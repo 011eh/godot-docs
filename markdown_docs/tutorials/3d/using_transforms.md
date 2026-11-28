@@ -9,11 +9,11 @@ At first, this seems easy. For simple games, this way of thinking may even be en
 
 Angles in three dimensions are most commonly referred to as "Euler Angles".
 
-![image](img/transforms_euler.webp)
+![](img/transforms_euler.webp)
 
 Euler angles were introduced by mathematician Leonhard Euler in the early 1700s.
 
-![image](img/transforms_euler_himself.png)
+![](img/transforms_euler_himself.png)
 
 This way of representing 3D rotations was groundbreaking at the time, but it has several shortcomings when used in game development (which is to be expected from a guy with a funny
 hat).
@@ -35,7 +35,7 @@ from 3 different angles, depending on *the order of the rotations*.
 
 Following is a visualization of rotation axes (in X, Y, Z order) in a gimbal (from Wikipedia). As you can see, the orientation of each axis depends on the rotation of the previous one:
 
-![image](img/transforms_gimbal.gif)
+![](img/transforms_gimbal.gif)
 
 You may be wondering how this affects you. Let's look at a practical example:
 
@@ -43,11 +43,11 @@ Imagine you are working on a first-person controller (e.g. an FPS game). Moving 
 
 In this case to achieve the desired effect, rotation must be applied first in the *Y* axis ("up" in this case, since Godot uses a "Y-Up" orientation), followed by rotation in the *X* axis.
 
-![image](img/transforms_rotate1.gif)
+![](img/transforms_rotate1.gif)
 
 If we were to apply rotation in the *X* axis first, and then in *Y*, the effect would be undesired:
 
-![image](img/transforms_rotate2.gif)
+![](img/transforms_rotate2.gif)
 
 Depending on the type of game or effect desired, the order in which you want axis rotations to be applied may differ. Therefore, applying rotations in X, Y, and Z is not enough: you also need a *rotation order*.
 
@@ -55,11 +55,11 @@ Depending on the type of game or effect desired, the order in which you want axi
 
 Another problem with using Euler angles is interpolation. Imagine you want to transition between two different camera or enemy positions (including rotations). One logical way to approach this is to interpolate the angles from one position to the next. One would expect it to look like this:
 
-![image](img/transforms_interpolate1.gif)
+![](img/transforms_interpolate1.gif)
 
 But this does not always have the expected effect when using angles:
 
-![image](img/transforms_interpolate2.gif)
+![](img/transforms_interpolate2.gif)
 
 The camera actually rotated the opposite direction!
 
@@ -70,17 +70,17 @@ There are a few reasons this may happen:
 
 ### Say no to Euler angles
 
-The result of all this is that you should **not use** the `rotation` property of [Node3D](../../classes/class_node3d.md#class-node3d) nodes in Godot for games. It's there to be used mainly in the editor, for coherence with the 2D engine, and for simple rotations (generally just one axis, or even two in limited cases). As much as you may be tempted, don't use it.
+The result of all this is that you should **not use** the `rotation` property of Node3D nodes in Godot for games. It's there to be used mainly in the editor, for coherence with the 2D engine, and for simple rotations (generally just one axis, or even two in limited cases). As much as you may be tempted, don't use it.
 
 Instead, there is a better way to solve your rotation problems.
 
 ## Introducing transforms
 
-Godot uses the [Transform3D](../../classes/class_transform3d.md#class-transform3d) datatype for orientations. Each [Node3D](../../classes/class_node3d.md#class-node3d) node contains a `transform` property which is relative to the parent's transform, if the parent is a Node3D-derived type.
+Godot uses the Transform3D datatype for orientations. Each Node3D node contains a `transform` property which is relative to the parent's transform, if the parent is a Node3D-derived type.
 
 It is also possible to access the world coordinate transform via the `global_transform` property.
 
-A transform has a [Basis](../../classes/class_basis.md#class-basis) (transform.basis sub-property), which consists of three [Vector3](../../classes/class_vector3.md#class-vector3) vectors. These are accessed via the `transform.basis` property and can be accessed directly by `transform.basis.x`, `transform.basis.y`, and `transform.basis.z`. Each vector points in the direction its axis has been rotated, so they effectively describe the node's total rotation. The scale (as long as it's uniform) can also be inferred from the length of the axes. A *basis* can also be interpreted as a 3x3 matrix and used as `transform.basis[x][y]`.
+A transform has a Basis (transform.basis sub-property), which consists of three Vector3 vectors. These are accessed via the `transform.basis` property and can be accessed directly by `transform.basis.x`, `transform.basis.y`, and `transform.basis.z`. Each vector points in the direction its axis has been rotated, so they effectively describe the node's total rotation. The scale (as long as it's uniform) can also be inferred from the length of the axes. A *basis* can also be interpreted as a 3x3 matrix and used as `transform.basis[x][y]`.
 
 A default basis (unmodified) is akin to:
 
@@ -119,17 +119,17 @@ Following the OpenGL convention, `X` is the *Right* axis, `Y` is the *Up* axis a
 
 Together with the *basis*, a transform also has an *origin*. This is a *Vector3* specifying how far away from the actual origin `(0, 0, 0)` this transform is. Combining the *basis* with the *origin*, a *transform* efficiently represents a unique translation, rotation, and scale in space.
 
-![image](img/transforms_camera.png)
+![](img/transforms_camera.png)
 
 One way to visualize a transform is to look at an object's 3D gizmo while in "local space" mode.
 
-![image](img/transforms_local_space.png)
+![](img/transforms_local_space.png)
 
 The gizmo's arrows show the `X`, `Y`, and `Z` axes (in red, green, and blue respectively) of the basis, while the gizmo's center is at the object's origin.
 
-![image](img/transforms_gizmo.png)
+![](img/transforms_gizmo.png)
 
-For more information on the mathematics of vectors and transforms, please read the [Vector math](../math/vector_math.md#doc-vector-math) tutorials.
+For more information on the mathematics of vectors and transforms, please read the [Vector math](../math/vector_math.md) tutorials.
 
 ### Manipulating transforms
 
@@ -267,7 +267,7 @@ bullet.Transform = Transform;
 bullet.LinearVelocity = -Transform.Basis.Z * BulletSpeed;
 ```
 
-Is the enemy looking at the player? Use the dot product for this (see the [Vector math](../math/vector_math.md#doc-vector-math) tutorial for an explanation of the dot product):
+Is the enemy looking at the player? Use the dot product for this (see the [Vector math](../math/vector_math.md) tutorial for an explanation of the dot product):
 
 GDScript
 
@@ -430,7 +430,7 @@ var c = a.Slerp(b, 0.5f); // find halfway point between a and b
 transform.Basis = new Basis(c);
 ```
 
-The [Quaternion](../../classes/class_quaternion.md#class-quaternion) type reference has more information on the datatype (it
+The Quaternion type reference has more information on the datatype (it
 can also do transform accumulation, transform points, etc., though this is used
 less often). If you interpolate or apply operations to quaternions many times,
 keep in mind they need to be eventually normalized. Otherwise, they will also

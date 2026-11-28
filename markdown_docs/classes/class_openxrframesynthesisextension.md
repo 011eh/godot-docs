@@ -1,6 +1,6 @@
 # OpenXRFrameSynthesisExtension
 
-**Inherits:** [OpenXRExtensionWrapper](class_openxrextensionwrapper.md#class-openxrextensionwrapper) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRExtensionWrapper **<** Object
 
 The OpenXR Frame synthesis extension allows for advanced reprojection at low(er) framerates.
 
@@ -10,33 +10,35 @@ This class implements the [OpenXR Frame synthesis extension](https://registry.kh
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | enabled                           | `false`   |
-|------------------------------------|--------------------------------------------------------------------------------------------|-----------|
-| [bool](class_bool.md#class-bool)   | relax_frame_interval | `false`   |
+| | | |
+|---|---|---|
+| bool | enabled | `false` |
+| bool | relax_frame_interval | `false` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | is_available()       |
-|------------------------------------|----------------------------------------------------------------------------------|
-|                                    | skip_next_frame() |
+| | |
+|---|---|
+| bool | is_available() const |
+| void | skip_next_frame() |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **enabled** = `false`
+bool **enabled** = `false`
 
--  **set_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_enabled**()
+- void **set_enabled**(value: bool)
+- bool **is_enabled**()
 
 Enable frame synthesis. When `true` motion vector and depth data is provided to the XR runtime.
 
 ---
 
-[bool](class_bool.md#class-bool) **relax_frame_interval** = `false`
+bool **relax_frame_interval** = `false`
 
--  **set_relax_frame_interval**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_relax_frame_interval**()
+- void **set_relax_frame_interval**(value: bool)
+- bool **get_relax_frame_interval**()
 
 If `true` this informs the XR runtime we will be providing frames at a greatly reduced rate. Enable this when you expect your application to run at low framerates and wish to inject multiple reprojected frames.
 
@@ -44,12 +46,12 @@ If `true` this informs the XR runtime we will be providing frames at a greatly r
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **is_available**()
+bool **is_available**() const
 
 Returns `true` if frame synthesis is enabled in the project settings and the current XR runtime supports frame synthesis. The value returned will only be valid once OpenXR has been initialized.
 
 ---
 
- **skip_next_frame**()
+void **skip_next_frame**()
 
 Queues the next frame to be skipped when supplying motion vector and depth data. Call this after teleporting your player or a similar action has moved the player to prevent incorrect reprojection results due to this movement.

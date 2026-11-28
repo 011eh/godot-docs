@@ -1,14 +1,14 @@
 # ScrollContainer
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [EditorInspector](class_editorinspector.md#class-editorinspector)
+**Inherited By:** EditorInspector
 
 A container used to provide scrollbars to a child control when needed.
 
 ## Description
 
-A container used to provide a child control with scrollbars when needed. Scrollbars will automatically be drawn at the right (for vertical) or bottom (for horizontal) and will enable dragging to move the viewable Control (and its children) within the ScrollContainer. Scrollbars will also automatically resize the grabber based on the [Control.custom_minimum_size](class_control.md#class-control-property-custom-minimum-size) of the Control relative to the ScrollContainer.
+A container used to provide a child control with scrollbars when needed. Scrollbars will automatically be drawn at the right (for vertical) or bottom (for horizontal) and will enable dragging to move the viewable Control (and its children) within the ScrollContainer. Scrollbars will also automatically resize the grabber based on the Control.custom_minimum_size of the Control relative to the ScrollContainer.
 
 ## Tutorials
 
@@ -16,40 +16,43 @@ A container used to provide a child control with scrollbars when needed. Scrollb
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                       | clip_contents                                                                                  | `true` (overrides [Control](class_control.md#class-control-property-clip-contents))           |
-|--------------------------------------------------------|------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                       | draw_focus_border                         | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                       | follow_focus                                   | `false`                                                                                       |
-| ScrollMode         | horizontal_scroll_mode               | `1`                                                                                           |
-| [bool](class_bool.md#class-bool)                       | propagate_maximum_size                                                                         | `false` (overrides [Control](class_control.md#class-control-property-propagate-maximum-size)) |
-| [int](class_int.md#class-int)                          | scroll_deadzone                             | `0`                                                                                           |
-| ScrollHintMode | scroll_hint_mode                           | `0`                                                                                           |
-| [int](class_int.md#class-int)                          | scroll_horizontal                         | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                       | scroll_horizontal_by_default   | `false`                                                                                       |
-| [float](class_float.md#class-float)                    | scroll_horizontal_custom_step | `-1.0`                                                                                        |
-| [int](class_int.md#class-int)                          | scroll_vertical                             | `0`                                                                                           |
-| [float](class_float.md#class-float)                    | scroll_vertical_custom_step     | `-1.0`                                                                                        |
-| [bool](class_bool.md#class-bool)                       | tile_scroll_hint                           | `false`                                                                                       |
-| ScrollMode         | vertical_scroll_mode                   | `1`                                                                                           |
+| | | |
+|---|---|---|
+| bool | clip_contents | `true` (overrides Control) |
+| bool | draw_focus_border | `false` |
+| bool | follow_focus | `false` |
+| ScrollMode | horizontal_scroll_mode | `1` |
+| bool | propagate_maximum_size | `false` (overrides Control) |
+| int | scroll_deadzone | `0` |
+| ScrollHintMode | scroll_hint_mode | `0` |
+| int | scroll_horizontal | `0` |
+| bool | scroll_horizontal_by_default | `false` |
+| float | scroll_horizontal_custom_step | `-1.0` |
+| int | scroll_vertical | `0` |
+| float | scroll_vertical_custom_step | `-1.0` |
+| bool | tile_scroll_hint | `false` |
+| ScrollMode | vertical_scroll_mode | `1` |
 
 ## Methods
 
-|                                                    | ensure_control_visible(control: [Control](class_control.md#class-control))   |
-|----------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| [HScrollBar](class_hscrollbar.md#class-hscrollbar) | get_h_scroll_bar()                                                                 |
-| [VScrollBar](class_vscrollbar.md#class-vscrollbar) | get_v_scroll_bar()                                                                 |
+| | |
+|---|---|
+| void | ensure_control_visible(control: Control) |
+| HScrollBar | get_h_scroll_bar() |
+| VScrollBar | get_v_scroll_bar() |
 
 ## Theme Properties
 
-| [Color](class_color.md#class-color)             | scroll_hint_horizontal_color   | `Color(0, 0, 0, 1)`   |
-|-------------------------------------------------|---------------------------------------------------------------------------------------------------|-----------------------|
-| [Color](class_color.md#class-color)             | scroll_hint_vertical_color       | `Color(0, 0, 0, 1)`   |
-| [int](class_int.md#class-int)                   | scrollbar_h_separation            | `0`                   |
-| [int](class_int.md#class-int)                   | scrollbar_v_separation            | `0`                   |
-| [Texture2D](class_texture2d.md#class-texture2d) | scroll_hint_horizontal                |                       |
-| [Texture2D](class_texture2d.md#class-texture2d) | scroll_hint_vertical                    |                       |
-| [StyleBox](class_stylebox.md#class-stylebox)    | focus                                                 |                       |
-| [StyleBox](class_stylebox.md#class-stylebox)    | panel                                                 |                       |
+| | | |
+|---|---|---|
+| Color | scroll_hint_horizontal_color | `Color(0, 0, 0, 1)` |
+| Color | scroll_hint_vertical_color | `Color(0, 0, 0, 1)` |
+| int | scrollbar_h_separation | `0` |
+| int | scrollbar_v_separation | `0` |
+| Texture2D | scroll_hint_horizontal | |
+| Texture2D | scroll_hint_vertical | |
+| StyleBox | focus | |
+| StyleBox | panel | |
 
 ---
 
@@ -59,7 +62,7 @@ A container used to provide a child control with scrollbars when needed. Scrollb
 
 Emitted when scrolling stops when dragging the scrollable area *with a touch event*. This signal is *not* emitted when scrolling by dragging the scrollbar, scrolling with the mouse wheel or scrolling with keyboard/gamepad events.
 
-**Note:** This signal is only emitted on Android or iOS, or on desktop/web platforms when [ProjectSettings.input_devices/pointing/emulate_touch_from_mouse](class_projectsettings.md#class-projectsettings-property-input-devices-pointing-emulate-touch-from-mouse) is enabled.
+**Note:** This signal is only emitted on Android or iOS, or on desktop/web platforms when ProjectSettings.input_devices/pointing/emulate_touch_from_mouse is enabled.
 
 ---
 
@@ -67,7 +70,7 @@ Emitted when scrolling stops when dragging the scrollable area *with a touch eve
 
 Emitted when scrolling starts when dragging the scrollable area *with a touch event*. This signal is *not* emitted when scrolling by dragging the scrollbar, scrolling with the mouse wheel or scrolling with keyboard/gamepad events.
 
-**Note:** This signal is only emitted on Android or iOS, or on desktop/web platforms when [ProjectSettings.input_devices/pointing/emulate_touch_from_mouse](class_projectsettings.md#class-projectsettings-property-input-devices-pointing-emulate-touch-from-mouse) is enabled.
+**Note:** This signal is only emitted on Android or iOS, or on desktop/web platforms when ProjectSettings.input_devices/pointing/emulate_touch_from_mouse is enabled.
 
 ---
 
@@ -97,7 +100,7 @@ Combines SCROLL_MODE_AUTO and SCROLL_MODE_SHOW_ALWAYS. The scrollbar is only vis
 
 ScrollMode **SCROLL_MODE_MAXIMIZE_FIRST** = `5`
 
-Behaves like SCROLL_MODE_AUTO, but makes the **ScrollContainer** report a minimum size based on its content (limited by [Control.custom_maximum_size](class_control.md#class-control-property-custom-maximum-size) when set on the corresponding axis). This allows it to grow first and only start scrolling once constrained.
+Behaves like SCROLL_MODE_AUTO, but makes the **ScrollContainer** report a minimum size based on its content (limited by Control.custom_maximum_size when set on the corresponding axis). This allows it to grow first and only start scrolling once constrained.
 
 ---
 
@@ -123,19 +126,19 @@ Scroll hints will be shown at the bottom (if horizontal), or the right (if horiz
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **draw_focus_border** = `false`
+bool **draw_focus_border** = `false`
 
--  **set_draw_focus_border**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_draw_focus_border**()
+- void **set_draw_focus_border**(value: bool)
+- bool **get_draw_focus_border**()
 
 If `true`, focus is drawn when the ScrollContainer or one of its descendant nodes is focused.
 
 ---
 
-[bool](class_bool.md#class-bool) **follow_focus** = `false`
+bool **follow_focus** = `false`
 
--  **set_follow_focus**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_following_focus**()
+- void **set_follow_focus**(value: bool)
+- bool **is_following_focus**()
 
 If `true`, the ScrollContainer will automatically scroll to focused children (including indirect children) to make sure they are fully visible.
 
@@ -143,17 +146,17 @@ If `true`, the ScrollContainer will automatically scroll to focused children (in
 
 ScrollMode **horizontal_scroll_mode** = `1`
 
--  **set_horizontal_scroll_mode**(value: ScrollMode)
+- void **set_horizontal_scroll_mode**(value: ScrollMode)
 - ScrollMode **get_horizontal_scroll_mode**()
 
 Controls whether horizontal scrollbar can be used and when it should be visible.
 
 ---
 
-[int](class_int.md#class-int) **scroll_deadzone** = `0`
+int **scroll_deadzone** = `0`
 
--  **set_deadzone**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_deadzone**()
+- void **set_deadzone**(value: int)
+- int **get_deadzone**()
 
 Deadzone for touch scrolling. Lower deadzone makes the scrolling more sensitive.
 
@@ -161,7 +164,7 @@ Deadzone for touch scrolling. Lower deadzone makes the scrolling more sensitive.
 
 ScrollHintMode **scroll_hint_mode** = `0`
 
--  **set_scroll_hint_mode**(value: ScrollHintMode)
+- void **set_scroll_hint_mode**(value: ScrollHintMode)
 - ScrollHintMode **get_scroll_hint_mode**()
 
 The way which scroll hints (indicators that show that the content can still be scrolled in a certain direction) will be shown.
@@ -170,14 +173,14 @@ The way which scroll hints (indicators that show that the content can still be s
 
 ---
 
-[int](class_int.md#class-int) **scroll_horizontal** = `0`
+int **scroll_horizontal** = `0`
 
--  **set_h_scroll**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_h_scroll**()
+- void **set_h_scroll**(value: int)
+- int **get_h_scroll**()
 
 The current horizontal scroll value.
 
-**Note:** If you are setting this value in the [Node._ready()](class_node.md#class-node-private-method-ready) function or earlier, it needs to be wrapped with [Object.set_deferred()](class_object.md#class-object-method-set-deferred), since scroll bar's [Range.max_value](class_range.md#class-range-property-max-value) is not initialized yet.
+**Note:** If you are setting this value in the Node._ready() function or earlier, it needs to be wrapped with Object.set_deferred(), since scroll bar's Range.max_value is not initialized yet.
 
 ```gdscript
 func _ready():
@@ -186,10 +189,10 @@ func _ready():
 
 ---
 
-[bool](class_bool.md#class-bool) **scroll_horizontal_by_default** = `false`
+bool **scroll_horizontal_by_default** = `false`
 
--  **set_scroll_horizontal_by_default**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_scroll_horizontal_by_default**()
+- void **set_scroll_horizontal_by_default**(value: bool)
+- bool **is_scroll_horizontal_by_default**()
 
 If `true`, the mouse wheel scrolls the view horizontally, and holding `Shift` scrolls vertically.
 
@@ -197,19 +200,19 @@ If `false` (default), the mouse wheel scrolls the view vertically, and holding `
 
 ---
 
-[float](class_float.md#class-float) **scroll_horizontal_custom_step** = `-1.0`
+float **scroll_horizontal_custom_step** = `-1.0`
 
--  **set_horizontal_custom_step**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_horizontal_custom_step**()
+- void **set_horizontal_custom_step**(value: float)
+- float **get_horizontal_custom_step**()
 
-Overrides the [ScrollBar.custom_step](class_scrollbar.md#class-scrollbar-property-custom-step) used when clicking the internal scroll bar's horizontal increment and decrement buttons or when using arrow keys when the [ScrollBar](class_scrollbar.md#class-scrollbar) is focused.
+Overrides the ScrollBar.custom_step used when clicking the internal scroll bar's horizontal increment and decrement buttons or when using arrow keys when the ScrollBar is focused.
 
 ---
 
-[int](class_int.md#class-int) **scroll_vertical** = `0`
+int **scroll_vertical** = `0`
 
--  **set_v_scroll**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_v_scroll**()
+- void **set_v_scroll**(value: int)
+- int **get_v_scroll**()
 
 The current vertical scroll value.
 
@@ -222,19 +225,19 @@ func _ready():
 
 ---
 
-[float](class_float.md#class-float) **scroll_vertical_custom_step** = `-1.0`
+float **scroll_vertical_custom_step** = `-1.0`
 
--  **set_vertical_custom_step**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_vertical_custom_step**()
+- void **set_vertical_custom_step**(value: float)
+- float **get_vertical_custom_step**()
 
-Overrides the [ScrollBar.custom_step](class_scrollbar.md#class-scrollbar-property-custom-step) used when clicking the internal scroll bar's vertical increment and decrement buttons or when using arrow keys when the [ScrollBar](class_scrollbar.md#class-scrollbar) is focused.
+Overrides the ScrollBar.custom_step used when clicking the internal scroll bar's vertical increment and decrement buttons or when using arrow keys when the ScrollBar is focused.
 
 ---
 
-[bool](class_bool.md#class-bool) **tile_scroll_hint** = `false`
+bool **tile_scroll_hint** = `false`
 
--  **set_tile_scroll_hint**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_scroll_hint_tiled**()
+- void **set_tile_scroll_hint**(value: bool)
+- bool **is_scroll_hint_tiled**()
 
 If `true`, the scroll hint texture will be tiled instead of stretched. See scroll_hint_mode.
 
@@ -242,7 +245,7 @@ If `true`, the scroll hint texture will be tiled instead of stretched. See scrol
 
 ScrollMode **vertical_scroll_mode** = `1`
 
--  **set_vertical_scroll_mode**(value: ScrollMode)
+- void **set_vertical_scroll_mode**(value: ScrollMode)
 - ScrollMode **get_vertical_scroll_mode**()
 
 Controls whether vertical scrollbar can be used and when it should be visible.
@@ -251,11 +254,11 @@ Controls whether vertical scrollbar can be used and when it should be visible.
 
 ## Method Descriptions
 
- **ensure_control_visible**(control: [Control](class_control.md#class-control))
+void **ensure_control_visible**(control: Control)
 
 Ensures the given `control` is visible (must be a direct or indirect child of the ScrollContainer). Used by follow_focus.
 
-**Note:** This will not work on a node that was just added during the same frame. If you want to scroll to a newly added child, you must wait until the next frame using [SceneTree.process_frame](class_scenetree.md#class-scenetree-signal-process-frame):
+**Note:** This will not work on a node that was just added during the same frame. If you want to scroll to a newly added child, you must wait until the next frame using SceneTree.process_frame:
 
 ```gdscript
 add_child(child_node)
@@ -265,17 +268,17 @@ ensure_control_visible(child_node)
 
 ---
 
-[HScrollBar](class_hscrollbar.md#class-hscrollbar) **get_h_scroll_bar**()
+HScrollBar **get_h_scroll_bar**()
 
-Returns the horizontal scrollbar [HScrollBar](class_hscrollbar.md#class-hscrollbar) of this **ScrollContainer**.
+Returns the horizontal scrollbar HScrollBar of this **ScrollContainer**.
 
 **Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to disable or hide a scrollbar, you can use horizontal_scroll_mode.
 
 ---
 
-[VScrollBar](class_vscrollbar.md#class-vscrollbar) **get_v_scroll_bar**()
+VScrollBar **get_v_scroll_bar**()
 
-Returns the vertical scrollbar [VScrollBar](class_vscrollbar.md#class-vscrollbar) of this **ScrollContainer**.
+Returns the vertical scrollbar VScrollBar of this **ScrollContainer**.
 
 **Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to disable or hide a scrollbar, you can use vertical_scroll_mode.
 
@@ -283,48 +286,48 @@ Returns the vertical scrollbar [VScrollBar](class_vscrollbar.md#class-vscrollbar
 
 ## Theme Property Descriptions
 
-[Color](class_color.md#class-color) **scroll_hint_horizontal_color** = `Color(0, 0, 0, 1)`
+Color **scroll_hint_horizontal_color** = `Color(0, 0, 0, 1)`
 
-[Color](class_color.md#class-color) used to modulate the scroll_hint_horizontal texture.
-
----
-
-[Color](class_color.md#class-color) **scroll_hint_vertical_color** = `Color(0, 0, 0, 1)`
-
-[Color](class_color.md#class-color) used to modulate the scroll_hint_vertical texture.
+Color used to modulate the scroll_hint_horizontal texture.
 
 ---
 
-[int](class_int.md#class-int) **scrollbar_h_separation** = `0`
+Color **scroll_hint_vertical_color** = `Color(0, 0, 0, 1)`
+
+Color used to modulate the scroll_hint_vertical texture.
+
+---
+
+int **scrollbar_h_separation** = `0`
 
 The space between the ScrollContainer's vertical scroll bar and its content, in pixels. No space will be added when the content's minimum size is larger than the ScrollContainer's size.
 
 ---
 
-[int](class_int.md#class-int) **scrollbar_v_separation** = `0`
+int **scrollbar_v_separation** = `0`
 
 The space between the ScrollContainer's horizontal scroll bar and its content, in pixels. No space will be added when the content's minimum size is larger than the ScrollContainer's size.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **scroll_hint_horizontal**
+Texture2D **scroll_hint_horizontal**
 
 The indicator that will be shown when the content can still be scrolled horizontally. See scroll_hint_mode.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **scroll_hint_vertical**
+Texture2D **scroll_hint_vertical**
 
 The indicator that will be shown when the content can still be scrolled vertically. See scroll_hint_mode.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **focus**
+StyleBox **focus**
 
-The focus border [StyleBox](class_stylebox.md#class-stylebox) of the **ScrollContainer**. Only used if draw_focus_border is `true`.
+The focus border StyleBox of the **ScrollContainer**. Only used if draw_focus_border is `true`.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **panel**
+StyleBox **panel**
 
-The background [StyleBox](class_stylebox.md#class-stylebox) of the **ScrollContainer**.
+The background StyleBox of the **ScrollContainer**.

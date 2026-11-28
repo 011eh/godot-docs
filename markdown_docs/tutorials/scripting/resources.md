@@ -2,26 +2,26 @@
 
 ## Nodes and resources
 
-Up to this tutorial, we focused on the [Node](../../classes/class_node.md#class-node)
+Up to this tutorial, we focused on the Node
 class in Godot as that's the one you use to code behavior and
 most of the engine's features rely on it. There is
 another datatype that is just as important:
-[Resource](../../classes/class_resource.md#class-resource).
+Resource.
 
 *Nodes* give you functionality: they draw sprites, 3D models, simulate physics,
 arrange user interfaces, etc. **Resources** are **data containers**. They don't
 do anything on their own: instead, nodes use the data contained in resources.
 
 Anything Godot saves or loads from disk is a resource. Be it a scene (a `.tscn`
-or a `.scn` file), an image, a script... Here are some [Resource](../../classes/class_resource.md#class-resource) examples:
+or a `.scn` file), an image, a script... Here are some Resource examples:
 
-- [Texture](../../classes/class_texture.md#class-texture)
-- [Script](../../classes/class_script.md#class-script)
-- [Mesh](../../classes/class_mesh.md#class-mesh)
-- [Animation](../../classes/class_animation.md#class-animation)
-- [AudioStream](../../classes/class_audiostream.md#class-audiostream)
-- [Font](../../classes/class_font.md#class-font)
-- [Translation](../../classes/class_translation.md#class-translation)
+- Texture
+- Script
+- Mesh
+- Animation
+- AudioStream
+- Font
+- Translation
 
 When the engine loads a resource from disk, **it only loads it once**. If a copy
 of that resource is already in memory, trying to load the resource again will
@@ -33,7 +33,7 @@ types of Properties, like String, integer, Vector2, etc., and any of these types
 can become a resource. This means that both nodes and resources can contain
 resources as properties:
 
-![image](img/nodes_resources.webp)
+![](img/nodes_resources.webp)
 
 ## External vs built-in
 
@@ -42,14 +42,14 @@ There are two ways to save resources. They can be:
 1. **External** to a scene, saved on the disk as individual files.
 2. **Built-in**, saved inside the `.tscn` or the `.scn` file they're attached to.
 
-To be more specific, here's a [Texture2D](../../classes/class_texture2d.md#class-texture2d)
-in a [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d) node:
+To be more specific, here's a Texture2D
+in a Sprite2D node:
 
-![image](img/spriteprop.webp)
+![](img/spriteprop.webp)
 
 Clicking the resource preview allows us to view the resource's properties.
 
-![image](img/resourcerobi.webp)
+![](img/resourcerobi.webp)
 
 The path property tells us where the resource comes from. In this case, it comes
 from a PNG image called `robi.png`. When the resource comes from a file like
@@ -111,11 +111,11 @@ C#
 ## Loading scenes
 
 Scenes are also resources, but there is a catch. Scenes saved to disk are
-resources of type [PackedScene](../../classes/class_packedscene.md#class-packedscene). The
-scene is packed inside a [Resource](../../classes/class_resource.md#class-resource).
+resources of type PackedScene. The
+scene is packed inside a Resource.
 
 To get an instance of the scene, you have to use the
-[PackedScene.instantiate()](../../classes/class_packedscene.md#class-packedscene-method-instantiate) method.
+PackedScene.instantiate() method.
 
 GDScript
 
@@ -141,14 +141,14 @@ This method creates the nodes in the scene's hierarchy, configures them, and
 returns the root node of the scene. You can then add it as a child of any other
 node.
 
-The approach has several advantages. As the [PackedScene.instantiate()](../../classes/class_packedscene.md#class-packedscene-method-instantiate) function is fast, you can create new
+The approach has several advantages. As the PackedScene.instantiate() function is fast, you can create new
 enemies, bullets, effects, etc. without having to load them again from disk each
 time. Remember that, as always, images, meshes, etc. are all shared between the
 scene instances.
 
 ## Freeing resources
 
-When a [Resource](../../classes/class_resource.md#class-resource) is no longer in use, it will automatically free itself.
+When a Resource is no longer in use, it will automatically free itself.
 Since, in most cases, Resources are contained in Nodes, when you free a node,
 the engine frees all the resources it owns as well if no other node uses them.
 
@@ -161,10 +161,10 @@ memory management from the RefCounted type.
 
 This comes with many distinct advantages over alternative data
 structures, such as JSON, CSV, or custom TXT files. Users can only import these
-assets as a [Dictionary](../../classes/class_dictionary.md#class-dictionary) (JSON) or as a
-[FileAccess](../../classes/class_fileaccess.md#class-fileaccess) to parse. What sets Resources apart is their
-inheritance of [Object](../../classes/class_object.md#class-object), [RefCounted](../../classes/class_refcounted.md#class-refcounted),
-and [Resource](../../classes/class_resource.md#class-resource) features:
+assets as a Dictionary (JSON) or as a
+FileAccess to parse. What sets Resources apart is their
+inheritance of Object, RefCounted,
+and Resource features:
 
 - They can define constants, so constants from other data fields or objects are not needed.
 - They can define methods, including setter/getter methods for properties. This allows for abstraction and encapsulation of the underlying data. If the Resource script's structure needs to change, the game using the Resource need not also change.
@@ -186,13 +186,13 @@ those values and saves the resource, the Inspector serializes the custom propert
 too! To save a resource from the Inspector, click the save icon at the top of the Inspector,
 and select "Save" or "Save As...".
 
-If the script's language supports [script classes](gdscript/gdscript_basics.md#doc-gdscript-basics-class-name),
+If the script's language supports [script classes](gdscript/gdscript_basics.md),
 then it streamlines the process. Defining a name for your script alone will add it to
 the Inspector's creation dialog. This will auto-add your script to the Resource
 object you create.
 
 Let's see some examples.
-Create a [Resource](../../classes/class_resource.md#class-resource) and name it `bot_stats`.
+Create a Resource and name it `bot_stats`.
 It should appear in your file tab with the full name `bot_stats.tres`.
 Without a script, it's useless, so let's add some data and logic!
 Attach a script to it named `bot_stats.gd` (or just create a new script, and then drag it to it).
@@ -256,7 +256,7 @@ namespace ExampleProject
 }
 ```
 
-Now, create a [CharacterBody3D](../../classes/class_characterbody3d.md#class-characterbody3d), name it `Bot`, and add the following script to it:
+Now, create a CharacterBody3D, name it `Bot`, and add the following script to it:
 
 GDScript
 
@@ -297,13 +297,13 @@ namespace ExampleProject
 }
 ```
 
-Now, select the [CharacterBody3D](../../classes/class_characterbody3d.md#class-characterbody3d) node which we named `bot`, and drag&drop the `bot_stats.tres` resource onto the Inspector. It should print 10! Obviously, this setup can be used for more advanced features than this, but as long you really understand *how* it all worked, you should figure out everything else related to Resources.
+Now, select the CharacterBody3D node which we named `bot`, and drag&drop the `bot_stats.tres` resource onto the Inspector. It should print 10! Obviously, this setup can be used for more advanced features than this, but as long you really understand *how* it all worked, you should figure out everything else related to Resources.
 
 #### NOTE
 Resource scripts are similar to Unity's ScriptableObjects. The Inspector
 provides built-in support for custom resources. If desired though, users
 can even design their own Control-based tool scripts and combine them
-with an [EditorPlugin](../../classes/class_editorplugin.md#class-editorplugin) to create custom
+with an EditorPlugin to create custom
 visualizations and editors for their data.
 
 Unreal Engine's DataTables and CurveTables are also easy to recreate with
@@ -353,7 +353,7 @@ Instead of inlining the Dictionary values, one could also, alternatively:
    to the Inspector when you open these types of Resources.
 
 CurveTables are the same thing, except mapped to an Array of float values
-or a [Curve](../../classes/class_curve.md#class-curve)/[Curve2D](../../classes/class_curve2d.md#class-curve2d) resource object.
+or a Curve/Curve2D resource object.
 
 #### WARNING
 Beware that resource files (\*.tres/\*.res) will store the path of the script

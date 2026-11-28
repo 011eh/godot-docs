@@ -1,30 +1,31 @@
 # ImageTextureLayered
 
-**Inherits:** [TextureLayered](class_texturelayered.md#class-texturelayered) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** TextureLayered **<** Texture **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [Cubemap](class_cubemap.md#class-cubemap), [CubemapArray](class_cubemaparray.md#class-cubemaparray), [Texture2DArray](class_texture2darray.md#class-texture2darray)
+**Inherited By:** Cubemap, CubemapArray, Texture2DArray
 
-Base class for texture types which contain the data of multiple [ImageTexture](class_imagetexture.md#class-imagetexture)s. Each image is of the same size and format.
+Base class for texture types which contain the data of multiple ImageTextures. Each image is of the same size and format.
 
 ## Description
 
-Base class for [Texture2DArray](class_texture2darray.md#class-texture2darray), [Cubemap](class_cubemap.md#class-cubemap) and [CubemapArray](class_cubemaparray.md#class-cubemaparray). Cannot be used directly, but contains all the functions necessary for accessing the derived resource types. See also [Texture3D](class_texture3d.md#class-texture3d).
+Base class for Texture2DArray, Cubemap and CubemapArray. Cannot be used directly, but contains all the functions necessary for accessing the derived resource types. See also Texture3D.
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | create_from_images(images: [Array](class_array.md#class-array)[[Image](class_image.md#class-image)])   |
-|---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                         | update_layer(image: [Image](class_image.md#class-image), layer: [int](class_int.md#class-int))               |
+| | |
+|---|---|
+| Error | create_from_images(images: Array[Image]) |
+| void | update_layer(image: Image, layer: int) |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **create_from_images**(images: [Array](class_array.md#class-array)[[Image](class_image.md#class-image)])
+Error **create_from_images**(images: Array[Image])
 
-Creates an **ImageTextureLayered** from an array of [Image](class_image.md#class-image)s. See [Image.create()](class_image.md#class-image-method-create) for the expected data format. The first image decides the width, height, image format and mipmapping setting. The other images *must* have the same width, height, image format and mipmapping setting.
+Creates an **ImageTextureLayered** from an array of Images. See Image.create() for the expected data format. The first image decides the width, height, image format and mipmapping setting. The other images *must* have the same width, height, image format and mipmapping setting.
 
-Each [Image](class_image.md#class-image) represents one `layer`.
+Each Image represents one `layer`.
 
 ```gdscript
 # Fill in an array of Images with different colors.
@@ -62,12 +63,12 @@ ResourceSaver.save(cubemap_array, "res://cubemap_array.res", ResourceSaver.FLAG_
 
 ---
 
- **update_layer**(image: [Image](class_image.md#class-image), layer: [int](class_int.md#class-int))
+void **update_layer**(image: Image, layer: int)
 
-Replaces the existing [Image](class_image.md#class-image) data at the given `layer` with this new image.
+Replaces the existing Image data at the given `layer` with this new image.
 
-The given [Image](class_image.md#class-image) must have the same width, height, image format, and mipmapping flag as the rest of the referenced images.
+The given Image must have the same width, height, image format, and mipmapping flag as the rest of the referenced images.
 
-If the image format is unsupported, it will be decompressed and converted to a similar and supported [Format](class_image.md#enum-image-format).
+If the image format is unsupported, it will be decompressed and converted to a similar and supported Format.
 
 The update is immediate: it's synchronized with drawing.

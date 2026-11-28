@@ -3,7 +3,7 @@ import os, re, collections
 root = 'markdown_docs'
 # any markdown link/image target
 link_re = re.compile(r'!?\[[^\]]*\]\(([^)\s]+)\)')
-exts = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp')
+exts = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.webm', '.mp4', '.ogv')
 
 forms = collections.Counter()
 unresolved = collections.Counter()

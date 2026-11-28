@@ -1,6 +1,6 @@
 # RenderSceneBuffersExtension
 
-**Inherits:** [RenderSceneBuffers](class_renderscenebuffers.md#class-renderscenebuffers) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RenderSceneBuffers **<** RefCounted **<** Object
 
 This class allows for a RenderSceneBuffer implementation to be made in GDExtension.
 
@@ -10,41 +10,42 @@ This class allows for a RenderSceneBuffer implementation to be made in GDExtensi
 
 ## Methods
 
-|    | \_configure(config: [RenderSceneBuffersConfiguration](class_renderscenebuffersconfiguration.md#class-renderscenebuffersconfiguration))    |
-|----|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    | \_set_anisotropic_filtering_level(anisotropic_filtering_level: [int](class_int.md#class-int))                       |
-|    | \_set_fsr_sharpness(fsr_sharpness: [float](class_float.md#class-float))                                                           |
-|    | \_set_texture_mipmap_bias(texture_mipmap_bias: [float](class_float.md#class-float))                                         |
-|    | \_set_use_debanding(use_debanding: [bool](class_bool.md#class-bool))                                                              |
+| | |
+|---|---|
+| void | \_configure(config: RenderSceneBuffersConfiguration) virtual |
+| void | \_set_anisotropic_filtering_level(anisotropic_filtering_level: int) virtual |
+| void | \_set_fsr_sharpness(fsr_sharpness: float) virtual |
+| void | \_set_texture_mipmap_bias(texture_mipmap_bias: float) virtual |
+| void | \_set_use_debanding(use_debanding: bool) virtual |
 
 ---
 
 ## Method Descriptions
 
- **\_configure**(config: [RenderSceneBuffersConfiguration](class_renderscenebuffersconfiguration.md#class-renderscenebuffersconfiguration))
+void **\_configure**(config: RenderSceneBuffersConfiguration) virtual
 
 Implement this in GDExtension to handle the (re)sizing of a viewport.
 
 ---
 
- **\_set_anisotropic_filtering_level**(anisotropic_filtering_level: [int](class_int.md#class-int))
+void **\_set_anisotropic_filtering_level**(anisotropic_filtering_level: int) virtual
 
 Implement this in GDExtension to change the anisotropic filtering level.
 
 ---
 
- **\_set_fsr_sharpness**(fsr_sharpness: [float](class_float.md#class-float))
+void **\_set_fsr_sharpness**(fsr_sharpness: float) virtual
 
 Implement this in GDExtension to record a new FSR sharpness value.
 
 ---
 
- **\_set_texture_mipmap_bias**(texture_mipmap_bias: [float](class_float.md#class-float))
+void **\_set_texture_mipmap_bias**(texture_mipmap_bias: float) virtual
 
 Implement this in GDExtension to change the texture mipmap bias.
 
 ---
 
- **\_set_use_debanding**(use_debanding: [bool](class_bool.md#class-bool))
+void **\_set_use_debanding**(use_debanding: bool) virtual
 
 Implement this in GDExtension to react to the debanding flag changing.

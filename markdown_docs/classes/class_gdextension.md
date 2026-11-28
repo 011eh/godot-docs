@@ -1,14 +1,14 @@
 # GDExtension
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 A native library for GDExtension.
 
 ## Description
 
-The **GDExtension** resource type represents a [shared library](https://en.wikipedia.org/wiki/Shared_library) which can expand the functionality of the engine. The [GDExtensionManager](class_gdextensionmanager.md#class-gdextensionmanager) singleton is responsible for loading, reloading, and unloading **GDExtension** resources.
+The **GDExtension** resource type represents a [shared library](https://en.wikipedia.org/wiki/Shared_library) which can expand the functionality of the engine. The GDExtensionManager singleton is responsible for loading, reloading, and unloading **GDExtension** resources.
 
-**Note:** GDExtension itself is not a scripting language and has no relation to [GDScript](class_gdscript.md#class-gdscript) resources.
+**Note:** GDExtension itself is not a scripting language and has no relation to GDScript resources.
 
 ## Tutorials
 
@@ -17,9 +17,10 @@ The **GDExtension** resource type represents a [shared library](https://en.wikip
 
 ## Methods
 
-| InitializationLevel   | get_minimum_library_initialization_level()    |
-|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                               | is_library_open()                                                      |
+| | |
+|---|---|
+| InitializationLevel | get_minimum_library_initialization_level() const |
+| bool | is_library_open() const |
 
 ---
 
@@ -33,7 +34,7 @@ The library is initialized at the same time as the core features of the engine.
 
 InitializationLevel **INITIALIZATION_LEVEL_SERVERS** = `1`
 
-The library is initialized at the same time as the engine's servers (such as [RenderingServer](class_renderingserver.md#class-renderingserver) or [PhysicsServer3D](class_physicsserver3d.md#class-physicsserver3d)).
+The library is initialized at the same time as the engine's servers (such as RenderingServer or PhysicsServer3D).
 
 InitializationLevel **INITIALIZATION_LEVEL_SCENE** = `2`
 
@@ -47,12 +48,12 @@ The library is initialized at the same time as the engine's editor classes. Only
 
 ## Method Descriptions
 
-InitializationLevel **get_minimum_library_initialization_level**()
+InitializationLevel **get_minimum_library_initialization_level**() const
 
 Returns the lowest level required for this extension to be properly initialized (see the InitializationLevel enum).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_library_open**()
+bool **is_library_open**() const
 
 Returns `true` if this extension's library has been opened.

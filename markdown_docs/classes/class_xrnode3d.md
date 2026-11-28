@@ -1,14 +1,14 @@
 # XRNode3D
 
-**Inherits:** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node3D **<** Node **<** Object
 
-**Inherited By:** [XRAnchor3D](class_xranchor3d.md#class-xranchor3d), [XRController3D](class_xrcontroller3d.md#class-xrcontroller3d)
+**Inherited By:** XRAnchor3D, XRController3D
 
-A 3D node that has its position automatically updated by the [XRServer](class_xrserver.md#class-xrserver).
+A 3D node that has its position automatically updated by the XRServer.
 
 ## Description
 
-This node can be bound to a specific pose of an [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker) and will automatically have its [Node3D.transform](class_node3d.md#class-node3d-property-transform) updated by the [XRServer](class_xrserver.md#class-xrserver). Nodes of this type must be added as children of the [XROrigin3D](class_xrorigin3d.md#class-xrorigin3d) node.
+This node can be bound to a specific pose of an XRPositionalTracker and will automatically have its Node3D.transform updated by the XRServer. Nodes of this type must be added as children of the XROrigin3D node.
 
 ## Tutorials
 
@@ -16,25 +16,27 @@ This node can be bound to a specific pose of an [XRPositionalTracker](class_xrpo
 
 ## Properties
 
-| [PhysicsInterpolationMode](class_node.md#enum-node-physicsinterpolationmode)   | physics_interpolation_mode                                      | `2` (overrides [Node](class_node.md#class-node-property-physics-interpolation-mode))   |
-|--------------------------------------------------------------------------------|-----------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| [StringName](class_stringname.md#class-stringname)                             | pose                           | `&"default"`                                                                           |
-| [bool](class_bool.md#class-bool)                                               | show_when_tracked | `false`                                                                                |
-| [StringName](class_stringname.md#class-stringname)                             | tracker                     | `&""`                                                                                  |
+| | | |
+|---|---|---|
+| PhysicsInterpolationMode | physics_interpolation_mode | `2` (overrides Node) |
+| StringName | pose | `&"default"` |
+| bool | show_when_tracked | `false` |
+| StringName | tracker | `&""` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)       | get_has_tracking_data()                                                                                                                                                                                                                                                     |
-|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)       | get_is_active()                                                                                                                                                                                                                                                                     |
-| [XRPose](class_xrpose.md#class-xrpose) | get_pose()                                                                                                                                                                                                                                                                               |
-|                                        | trigger_haptic_pulse(action_name: [String](class_string.md#class-string), frequency: [float](class_float.md#class-float), amplitude: [float](class_float.md#class-float), duration_sec: [float](class_float.md#class-float), delay_sec: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| bool | get_has_tracking_data() const |
+| bool | get_is_active() const |
+| XRPose | get_pose() |
+| void | trigger_haptic_pulse(action_name: String, frequency: float, amplitude: float, duration_sec: float, delay_sec: float) |
 
 ---
 
 ## Signals
 
-**tracking_changed**(tracking: [bool](class_bool.md#class-bool))
+**tracking_changed**(tracking: bool)
 
 Emitted when the tracker starts or stops receiving updated tracking data for the pose being tracked. The `tracking` argument indicates whether the tracker is getting updated tracking data.
 
@@ -42,58 +44,58 @@ Emitted when the tracker starts or stops receiving updated tracking data for the
 
 ## Property Descriptions
 
-[StringName](class_stringname.md#class-stringname) **pose** = `&"default"`
+StringName **pose** = `&"default"`
 
--  **set_pose_name**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_pose_name**()
+- void **set_pose_name**(value: StringName)
+- StringName **get_pose_name**()
 
 The name of the pose we're bound to. Which poses a tracker supports is not known during design time.
 
-Godot defines number of standard pose names such as `aim` and `grip` but other may be configured within a given [XRInterface](class_xrinterface.md#class-xrinterface).
+Godot defines number of standard pose names such as `aim` and `grip` but other may be configured within a given XRInterface.
 
 ---
 
-[bool](class_bool.md#class-bool) **show_when_tracked** = `false`
+bool **show_when_tracked** = `false`
 
--  **set_show_when_tracked**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_show_when_tracked**()
+- void **set_show_when_tracked**(value: bool)
+- bool **get_show_when_tracked**()
 
 Enables showing the node when tracking starts, and hiding the node when tracking is lost.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **tracker** = `&""`
+StringName **tracker** = `&""`
 
--  **set_tracker**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_tracker**()
+- void **set_tracker**(value: StringName)
+- StringName **get_tracker**()
 
 The name of the tracker we're bound to. Which trackers are available is not known during design time.
 
-Godot defines a number of standard trackers such as `left_hand` and `right_hand` but others may be configured within a given [XRInterface](class_xrinterface.md#class-xrinterface).
+Godot defines a number of standard trackers such as `left_hand` and `right_hand` but others may be configured within a given XRInterface.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **get_has_tracking_data**()
+bool **get_has_tracking_data**() const
 
 Returns `true` if the tracker has current tracking data for the pose being tracked.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_is_active**()
+bool **get_is_active**() const
 
 Returns `true` if the tracker has been registered and the pose is being tracked.
 
 ---
 
-[XRPose](class_xrpose.md#class-xrpose) **get_pose**()
+XRPose **get_pose**()
 
-Returns the [XRPose](class_xrpose.md#class-xrpose) containing the current state of the pose being tracked. This gives access to additional properties of this pose.
+Returns the XRPose containing the current state of the pose being tracked. This gives access to additional properties of this pose.
 
 ---
 
- **trigger_haptic_pulse**(action_name: [String](class_string.md#class-string), frequency: [float](class_float.md#class-float), amplitude: [float](class_float.md#class-float), duration_sec: [float](class_float.md#class-float), delay_sec: [float](class_float.md#class-float))
+void **trigger_haptic_pulse**(action_name: String, frequency: float, amplitude: float, duration_sec: float, delay_sec: float)
 
 Triggers a haptic pulse on a device associated with this interface.
 

@@ -202,7 +202,7 @@ We will fill the `initialize_gdexample_module()` function later to register our 
 
 In order to make an actual node, first we'll create a C struct to hold data and
 functions that will act as methods. The plan is to make this a custom node that
-inherits from [Sprite2D](../../../classes/class_sprite2d.md#class-sprite2d).
+inherits from Sprite2D.
 
 Create a file called `gdexample.h` in the `src` folder with the following
 contents:
@@ -268,7 +268,7 @@ As we don't have anything to do with those functions yet, they'll stay empty
 for a while.
 
 The next step is registering our class. However, in order to do so we need to
-create a [StringName](../../../classes/class_stringname.md#class-stringname) and for that we have to get a
+create a StringName and for that we have to get a
 function from the GDExtension API. Since we'll need this a few times and we'll
 also need other things, let's create a wrapper API to facilitate this kind of
 chore.
@@ -659,11 +659,11 @@ We also set the compatibility minimum to 4.2, since we are targeting this
 version. It should still work on later versions. If you are using a later Godot
 version and rely on the new features, you need to increase this value to a
 version number that has everything you use.
-See [Version compatibility](../../../tutorials/scripting/cpp/about_godot_cpp.md#doc-what-is-gdextension-version-compatibility) for more information.
+See [Version compatibility](../../../tutorials/scripting/cpp/about_godot_cpp.md) for more information.
 
 In the `[libraries]` section we set up the paths to the shared library on
 different platforms. Here there's only the debug versions since that's what we
-are working on for the example. Using [feature tags](../../../tutorials/export/feature_tags.md#doc-feature-tags) you
+are working on for the example. Using [feature tags](../../../tutorials/export/feature_tags.md) you
 can fine tune this to also provide release versions, add more target operating systems, as
 well as providing 32-bit and 64-bit binaries.
 
@@ -684,7 +684,7 @@ in the Inspector. Set this to the `icon.svg` file that Godot handily created
 for us when making the project. Save this scene as `main.tscn` and run it. You
 may want to set it as the main scene for convenience.
 
-![image](img/gdextension_c_running.webp)
+![](img/gdextension_c_running.webp)
 
 Voilà! We have a custom node running in Godot. However, it does not do anything
 and has nothing different than a regular `Sprite2D` node. We will fix that next by
@@ -1127,7 +1127,7 @@ void destruct_property(GDExtensionPropertyInfo *info)
 
 The simple version of `make_property()` just calls the more complete one with a
 some default arguments. What those values mean exactly is out of the scope of
-this tutorial, check the page about the [Object class](../../architecture/object_class.md#doc-object-class)
+this tutorial, check the page about the [Object class](../../architecture/object_class.md)
 for more details about binding methods and properties.
 
 The complete version is more involved. First, it creates `String`'s and
@@ -1297,7 +1297,7 @@ at first, since we only added two new methods. To ensure those are registered
 properly, you can search for `GDExample` in the editor help and verify they
 are present in the documentation page.
 
-![image](img/gdextension_c_methods_doc.webp)
+![](img/gdextension_c_methods_doc.webp)
 
 ## Custom properties
 
@@ -1396,13 +1396,13 @@ If you build the extension with `scons`, you'll see in the Godot editor the new 
 not only on the documentation page for the custom class but also in the Inspector dock when the
 `GDExample` node is selected.
 
-![image](img/gdextension_c_inspector_properties.webp)
+![](img/gdextension_c_inspector_properties.webp)
 
 ## Binding virtual methods
 
 Our custom node now has properties to influence how it operates, but it still
 doesn't do anything. In this section, we will bind the virtual method
-[\_process()](../../../classes/class_node.md#class-node-private-method-process) and make our custom sprite
+\_process() and make our custom sprite
 move a little bit.
 
 In the `gdexample.h` file, let's add a function that represents the custom
@@ -1606,7 +1606,7 @@ In order to make our node do stuff, we'll need to call Godot methods. Not only
 the GDExtension API functions as we've being doing so far, but actual engine
 methods, as we would do with scripting. This naturally requires some extra setup.
 
-First, let's add [Vector2](../../../classes/class_vector2.md#class-vector2) to our `defs.h` file, so we
+First, let's add Vector2 to our `defs.h` file, so we
 can use it in our method:
 
 ```c
@@ -1776,7 +1776,7 @@ Since nothing here allocates any memory, there's not a need to cleanup.
 Now we can build the extension again and reopen Godot. Even in the editor you'll
 see the custom sprite moving.
 
-![image](img/gdextension_c_moving_sprite.gif)
+![](img/gdextension_c_moving_sprite.gif)
 
 Try changing the **Speed** and **Amplitude** properties and see how the sprite
 react.
@@ -1863,7 +1863,7 @@ void gdexample_class_bind_methods()
 ```
 
 In order to emit a signal, we need to call the
-[emit_signal()](../../../classes/class_object.md#class-object-method-emit-signal) method on our custom node.
+emit_signal() method on our custom node.
 Since this is a `vararg` function (meaning it takes any amount of arguments),
 we cannot use `ptrcall`. To do a regular call, we have to create Variants,
 which require a few more steps of plumbing to get done.
@@ -2097,7 +2097,7 @@ project in the editor.
 
 In the documentation page for `GDExample` you can see the new signal we bound:
 
-![image](img/gdextension_c_signal_doc.webp)
+![](img/gdextension_c_signal_doc.webp)
 
 To check it's working, let's add a small script to the root node, parent of our
 custom one, that prints the position to the output every time it receives the
@@ -2116,7 +2116,7 @@ func on_position_changed(new_position):
 Run the project and you can observe the values being printed in the Output dock
 in the editor:
 
-![image](img/gdextension_c_signal_print.webp)
+![](img/gdextension_c_signal_print.webp)
 
 ## Conclusion
 
@@ -2132,5 +2132,5 @@ quite straightforward and not very verbose.
 
 If you want to create actual extensions, it is preferred to use the C++ bindings
 instead, as it takes away all of the boilerplate from your code. Check the
-[godot-cpp documentation](../../../tutorials/scripting/cpp/index.md#doc-godot-cpp) to see how you can
+[godot-cpp documentation](../../../tutorials/scripting/cpp/index.md) to see how you can
 do this.

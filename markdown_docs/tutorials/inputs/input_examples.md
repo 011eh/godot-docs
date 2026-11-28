@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In this tutorial, you'll learn how to use Godot's [InputEvent](../../classes/class_inputevent.md#class-inputevent)
+In this tutorial, you'll learn how to use Godot's InputEvent
 system to capture player input. There are many different types of input your
 game may use - keyboard, gamepad, mouse, etc. - and many different ways to
 turn those inputs into actions in your game. This document will show you some
@@ -11,7 +11,7 @@ own projects.
 
 #### NOTE
 For a detailed overview of how Godot's input event system works,
-see [Using InputEvent](inputevent.md#doc-inputevent).
+see [Using InputEvent](inputevent.md).
 
 ## Events versus polling
 
@@ -19,7 +19,7 @@ Sometimes you want your game to respond to a certain input event - pressing
 the "jump" button, for example. For other situations, you might want something
 to happen as long as a key is pressed, such as movement. In the first case,
 you can use the `_input()` function, which will be called whenever an input
-event occurs. In the second case, Godot provides the [Input](../../classes/class_input.md#class-input)
+event occurs. In the second case, Godot provides the Input
 singleton, which you can use to query the state of an input.
 
 Examples:
@@ -67,7 +67,7 @@ events in `_input()`.
 
 ## Input events
 
-Input events are objects that inherit from [InputEvent](../../classes/class_inputevent.md#class-inputevent).
+Input events are objects that inherit from InputEvent.
 Depending on the event type, the object will contain specific properties
 related to that event. To see what events actually look like, add a Node and
 attach the following script:
@@ -117,13 +117,18 @@ Mouse motion at position ((868, 242)) with velocity ((-2.134768, 2.134768))
 
 As you can see, the results are very different for the different types of
 input. Key events are even printed as their key symbols. For example, let's
-consider [InputEventMouseButton](../../classes/class_inputeventmousebutton.md#class-inputeventmousebutton).
+consider InputEventMouseButton.
 It inherits from the following classes:
 
-- [InputEvent](../../classes/class_inputevent.md#class-inputevent) - the base class for all input events
-- [InputEventWithModifiers](../../classes/class_inputeventwithmodifiers.md#class-inputeventwithmodifiers) - adds the ability to check if modifiers are pressed, such as `Shift` or `Alt`.
-- [InputEventMouse](../../classes/class_inputeventmouse.md#class-inputeventmouse) - adds mouse event properties, such as `position`
-- [InputEventMouseButton](../../classes/class_inputeventmousebutton.md#class-inputeventmousebutton) - contains the index of the button that was pressed, whether it was a double-click, etc.
+- InputEvent - the base class for all input events
+- InputEventWithModifiers - adds the ability to check if modifiers are pressed, such as `Shift` or `Alt`.
+- InputEventMouse - adds mouse event properties, such as `position`
+- InputEventMouseButton - contains the index of the button that was pressed, whether it was a double-click, etc.
+
+#### TIP
+It's a good idea to keep the class reference open while you're working
+with events so you can check the event type's available properties and
+methods.
 
 You can encounter errors if you try to access a property on an input type that
 doesn't contain it - calling `position` on `InputEventKey` for example. To
@@ -151,13 +156,20 @@ public override void _Input(InputEvent @event)
 
 ## InputMap
 
-The [InputMap](../../classes/class_inputmap.md#class-inputmap) is the most flexible way to handle a
+The InputMap is the most flexible way to handle a
 variety of inputs. You use this by creating named input *actions*, to which
 you can assign any number of input events, such as keypresses or mouse clicks.
 To see them, and to add your own, open Project -> Project Settings and select
 the InputMap tab:
 
-![image](img/inputs_inputmap.webp)
+![](img/inputs_inputmap.webp)
+
+#### TIP
+A new Godot project includes a number of default actions already defined.
+To see them, turn on Show Built-in Actions in the InputMap dialog.
+
+While not strictly required, it's recommended to use the `snake_case` naming
+convention for input action names.
 
 ### Capturing actions
 
@@ -187,7 +199,7 @@ public override void _Input(InputEvent @event)
 
 ## Keyboard events
 
-Keyboard events are captured in [InputEventKey](../../classes/class_inputeventkey.md#class-inputeventkey).
+Keyboard events are captured in InputEventKey.
 While it's recommended to use input actions instead, there may be cases where
 you want to specifically look at key events. For this example, let's check for
 the `T`:
@@ -216,6 +228,10 @@ public override void _Input(InputEvent @event)
 }
 ```
 
+#### TIP
+See @GlobalScope_Key for a list of keycode
+constants.
+
 #### WARNING
 Due to *keyboard ghosting*, not all key inputs may be registered at a given time
 if you press too many keys at once. Due to their location on the keyboard,
@@ -231,7 +247,7 @@ for more information.
 ### Keyboard modifiers
 
 Modifier properties are inherited from
-[InputEventWithModifiers](../../classes/class_inputeventwithmodifiers.md#class-inputeventwithmodifiers). This allows
+InputEventWithModifiers. This allows
 you to check for modifier combinations using boolean properties. Let's imagine
 you want one thing to happen when the `T` is pressed, but something
 different when it's `Shift + T`:
@@ -265,16 +281,20 @@ public override void _Input(InputEvent @event)
 }
 ```
 
+#### TIP
+See @GlobalScope_Key for a list of keycode
+constants.
+
 ## Mouse events
 
-Mouse events stem from the [InputEventMouse](../../classes/class_inputeventmouse.md#class-inputeventmouse) class, and
-are separated into two types: [InputEventMouseButton](../../classes/class_inputeventmousebutton.md#class-inputeventmousebutton)
-and [InputEventMouseMotion](../../classes/class_inputeventmousemotion.md#class-inputeventmousemotion). Note that this
+Mouse events stem from the InputEventMouse class, and
+are separated into two types: InputEventMouseButton
+and InputEventMouseMotion. Note that this
 means that all mouse events will contain a `position` property.
 
 ### Mouse buttons
 
-Capturing mouse buttons is very similar to handling key events. [@GlobalScope_MouseButton](../../classes/class_@globalscope.md#enum-globalscope-mousebutton)
+Capturing mouse buttons is very similar to handling key events. @GlobalScope_MouseButton
 contains a list of `MOUSE_BUTTON_*` constants for each possible button, which will
 be reported in the event's `button_index` property. Note that the scrollwheel
 also counts as a button - two buttons, to be precise, with both
@@ -313,11 +333,11 @@ public override void _Input(InputEvent @event)
 
 ### Mouse motion
 
-[InputEventMouseMotion](../../classes/class_inputeventmousemotion.md#class-inputeventmousemotion) events occur whenever
+InputEventMouseMotion events occur whenever
 the mouse moves. You can find the move's distance with the `relative`
 property.
 
-Here's an example using mouse events to drag-and-drop a [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d)
+Here's an example using mouse events to drag-and-drop a Sprite2D
 node:
 
 GDScript
@@ -394,6 +414,12 @@ public partial class MyNode2D : Node2D
 ## Touch events
 
 If you are using a touchscreen device, you can generate touch events.
-[InputEventScreenTouch](../../classes/class_inputeventscreentouch.md#class-inputeventscreentouch) is equivalent to
-a mouse click event, and [InputEventScreenDrag](../../classes/class_inputeventscreendrag.md#class-inputeventscreendrag)
+InputEventScreenTouch is equivalent to
+a mouse click event, and InputEventScreenDrag
 works much the same as mouse motion.
+
+#### TIP
+To test your touch events on a non-touchscreen device, open Project
+Settings and go to the "Input Devices/Pointing" section. Enable "Emulate
+Touch From Mouse" and your project will interpret mouse clicks and
+motion as touch events.

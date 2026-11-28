@@ -10,24 +10,25 @@ These are currently supported through SteamVR and on HTC Elite XR headsets.
 They are exposed through the action map system.
 
 These trackers are identified by their roles which are assigned to them when configured.
-Simply add [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) nodes as children to
-the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node and assign one of the following trackers:
+Simply add XRController3D nodes as children to
+the XROrigin3D node and assign one of the following trackers:
 
 #### HTC trackers
 
-| /user/vive_tracker_htcx/role/handheld_object   |
-|------------------------------------------------|
-| /user/vive_tracker_htcx/role/left_foot         |
-| /user/vive_tracker_htcx/role/right_foot        |
-| /user/vive_tracker_htcx/role/left_shoulder     |
-| /user/vive_tracker_htcx/role/right_shoulder    |
-| /user/vive_tracker_htcx/role/left_elbow        |
-| /user/vive_tracker_htcx/role/right_elbow       |
-| /user/vive_tracker_htcx/role/left_knee         |
-| /user/vive_tracker_htcx/role/right_knee        |
-| /user/vive_tracker_htcx/role/waist             |
-| /user/vive_tracker_htcx/role/chest             |
-| /user/vive_tracker_htcx/role/camera            |
-| /user/vive_tracker_htcx/role/keyboard          |
+| |
+|---|
+| /user/vive_tracker_htcx/role/handheld_object |
+| /user/vive_tracker_htcx/role/left_foot |
+| /user/vive_tracker_htcx/role/right_foot |
+| /user/vive_tracker_htcx/role/left_shoulder |
+| /user/vive_tracker_htcx/role/right_shoulder |
+| /user/vive_tracker_htcx/role/left_elbow |
+| /user/vive_tracker_htcx/role/right_elbow |
+| /user/vive_tracker_htcx/role/left_knee |
+| /user/vive_tracker_htcx/role/right_knee |
+| /user/vive_tracker_htcx/role/waist |
+| /user/vive_tracker_htcx/role/chest |
+| /user/vive_tracker_htcx/role/camera |
+| /user/vive_tracker_htcx/role/keyboard |
 
 You can now use these as targets for IK modifiers on a full body avatar.

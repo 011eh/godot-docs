@@ -4,7 +4,7 @@
 
 Sanitizers are static instrumentation tools that help find bugs that traditional
 debuggers usually cannot catch. This is particularly useful when combined with
-[Unit testing](../../architecture/unit_testing.md#doc-unit-testing) in continuous integration.
+[Unit testing](../../architecture/unit_testing.md) in continuous integration.
 
 Sanitizers can be used on Windows, macOS and Linux by using the Clang (LLVM),
 GCC or Visual Studio compilers.
@@ -18,7 +18,7 @@ remember that their output and behavior will differ slightly.
 Sanitizers **require** recompiling the binary. This means you cannot use
 official Godot binaries to run sanitizers.
 
-When [compiling](../compiling/index.md#toc-devel-compiling) with any of the sanitizers enabled,
+When [compiling](../compiling/index.md) with any of the sanitizers enabled,
 the resulting binary will have the `.san` suffix added to its name to
 distinguish it from a binary without sanitizers.
 
@@ -71,7 +71,7 @@ The leak sanitizer can detect memory leaks, which are situations where memory
 that is no longer in use is never freed by the running program. This can
 potentially lead to out-of-memory situations if the program runs for long
 enough. Since Godot may run on
-[dedicated servers](../../../tutorials/export/exporting_for_dedicated_servers.md#doc-exporting-for-dedicated-servers) for months or
+[dedicated servers](../../../tutorials/export/exporting_for_dedicated_servers.md) for months or
 even years without a restart, it's important to fix memory leaks when they occur.
 
 To enable the leak sanitizer in a Godot build, pass the `use_lsan=yes` SCons
@@ -174,7 +174,7 @@ performance overhead.
 
 ### Web
 
-When [compiling for the Web](../compiling/compiling_for_web.md#doc-compiling-for-web),
+When [compiling for the Web](../compiling/compiling_for_web.md),
 there are 2 additional sanitizer SCons options available:
 
 - `use_assertions=yes` enables runtime Emscripten assertions, which can catch

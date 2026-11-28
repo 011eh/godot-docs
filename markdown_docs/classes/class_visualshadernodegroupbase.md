@@ -1,8 +1,8 @@
 # VisualShaderNodeGroupBase
 
-**Inherits:** [VisualShaderNodeResizableBase](class_visualshadernoderesizablebase.md#class-visualshadernoderesizablebase) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeResizableBase **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VisualShaderNodeExpression](class_visualshadernodeexpression.md#class-visualshadernodeexpression)
+**Inherited By:** VisualShaderNodeExpression
 
 Base class for a family of nodes with variable number of input and output ports within the visual shader graph.
 
@@ -12,153 +12,154 @@ Currently, has no direct usage, use the derived classes instead.
 
 ## Methods
 
-|                                        | add_input_port(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int), name: [String](class_string.md#class-string))   |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                        | add_output_port(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int), name: [String](class_string.md#class-string)) |
-|                                        | clear_input_ports()                                                                                                                 |
-|                                        | clear_output_ports()                                                                                                               |
-| [int](class_int.md#class-int)          | get_free_input_port_id()                                                                                                       |
-| [int](class_int.md#class-int)          | get_free_output_port_id()                                                                                                     |
-| [int](class_int.md#class-int)          | get_input_port_count()                                                                                                           |
-| [String](class_string.md#class-string) | get_inputs()                                                                                                                               |
-| [int](class_int.md#class-int)          | get_output_port_count()                                                                                                         |
-| [String](class_string.md#class-string) | get_outputs()                                                                                                                             |
-| [bool](class_bool.md#class-bool)       | has_input_port(id: [int](class_int.md#class-int))                                                                                      |
-| [bool](class_bool.md#class-bool)       | has_output_port(id: [int](class_int.md#class-int))                                                                                    |
-| [bool](class_bool.md#class-bool)       | is_valid_port_name(name: [String](class_string.md#class-string))                                                                   |
-|                                        | remove_input_port(id: [int](class_int.md#class-int))                                                                                |
-|                                        | remove_output_port(id: [int](class_int.md#class-int))                                                                              |
-|                                        | set_input_port_name(id: [int](class_int.md#class-int), name: [String](class_string.md#class-string))                              |
-|                                        | set_input_port_type(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int))                                       |
-|                                        | set_inputs(inputs: [String](class_string.md#class-string))                                                                                 |
-|                                        | set_output_port_name(id: [int](class_int.md#class-int), name: [String](class_string.md#class-string))                            |
-|                                        | set_output_port_type(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int))                                     |
-|                                        | set_outputs(outputs: [String](class_string.md#class-string))                                                                              |
+| | |
+|---|---|
+| void | add_input_port(id: int, type: int, name: String) |
+| void | add_output_port(id: int, type: int, name: String) |
+| void | clear_input_ports() |
+| void | clear_output_ports() |
+| int | get_free_input_port_id() const |
+| int | get_free_output_port_id() const |
+| int | get_input_port_count() const |
+| String | get_inputs() const |
+| int | get_output_port_count() const |
+| String | get_outputs() const |
+| bool | has_input_port(id: int) const |
+| bool | has_output_port(id: int) const |
+| bool | is_valid_port_name(name: String) const |
+| void | remove_input_port(id: int) |
+| void | remove_output_port(id: int) |
+| void | set_input_port_name(id: int, name: String) |
+| void | set_input_port_type(id: int, type: int) |
+| void | set_inputs(inputs: String) |
+| void | set_output_port_name(id: int, name: String) |
+| void | set_output_port_type(id: int, type: int) |
+| void | set_outputs(outputs: String) |
 
 ---
 
 ## Method Descriptions
 
- **add_input_port**(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+void **add_input_port**(id: int, type: int, name: String)
 
-Adds an input port with the specified `type` (see [PortType](class_visualshadernode.md#enum-visualshadernode-porttype)) and `name`.
-
----
-
- **add_output_port**(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
-
-Adds an output port with the specified `type` (see [PortType](class_visualshadernode.md#enum-visualshadernode-porttype)) and `name`.
+Adds an input port with the specified `type` (see PortType) and `name`.
 
 ---
 
- **clear_input_ports**()
+void **add_output_port**(id: int, type: int, name: String)
+
+Adds an output port with the specified `type` (see PortType) and `name`.
+
+---
+
+void **clear_input_ports**()
 
 Removes all previously specified input ports.
 
 ---
 
- **clear_output_ports**()
+void **clear_output_ports**()
 
 Removes all previously specified output ports.
 
 ---
 
-[int](class_int.md#class-int) **get_free_input_port_id**()
+int **get_free_input_port_id**() const
 
 Returns a free input port ID which can be used in add_input_port().
 
 ---
 
-[int](class_int.md#class-int) **get_free_output_port_id**()
+int **get_free_output_port_id**() const
 
 Returns a free output port ID which can be used in add_output_port().
 
 ---
 
-[int](class_int.md#class-int) **get_input_port_count**()
+int **get_input_port_count**() const
 
 Returns the number of input ports in use. Alternative for get_free_input_port_id().
 
 ---
 
-[String](class_string.md#class-string) **get_inputs**()
+String **get_inputs**() const
 
-Returns a [String](class_string.md#class-string) description of the input ports as a colon-separated list using the format `id,type,name;` (see add_input_port()).
+Returns a String description of the input ports as a colon-separated list using the format `id,type,name;` (see add_input_port()).
 
 ---
 
-[int](class_int.md#class-int) **get_output_port_count**()
+int **get_output_port_count**() const
 
 Returns the number of output ports in use. Alternative for get_free_output_port_id().
 
 ---
 
-[String](class_string.md#class-string) **get_outputs**()
+String **get_outputs**() const
 
-Returns a [String](class_string.md#class-string) description of the output ports as a colon-separated list using the format `id,type,name;` (see add_output_port()).
+Returns a String description of the output ports as a colon-separated list using the format `id,type,name;` (see add_output_port()).
 
 ---
 
-[bool](class_bool.md#class-bool) **has_input_port**(id: [int](class_int.md#class-int))
+bool **has_input_port**(id: int) const
 
 Returns `true` if the specified input port exists.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_output_port**(id: [int](class_int.md#class-int))
+bool **has_output_port**(id: int) const
 
 Returns `true` if the specified output port exists.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_port_name**(name: [String](class_string.md#class-string))
+bool **is_valid_port_name**(name: String) const
 
 Returns `true` if the specified port name does not override an existed port name and is valid within the shader.
 
 ---
 
- **remove_input_port**(id: [int](class_int.md#class-int))
+void **remove_input_port**(id: int)
 
 Removes the specified input port.
 
 ---
 
- **remove_output_port**(id: [int](class_int.md#class-int))
+void **remove_output_port**(id: int)
 
 Removes the specified output port.
 
 ---
 
- **set_input_port_name**(id: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+void **set_input_port_name**(id: int, name: String)
 
 Renames the specified input port.
 
 ---
 
- **set_input_port_type**(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int))
+void **set_input_port_type**(id: int, type: int)
 
-Sets the specified input port's type (see [PortType](class_visualshadernode.md#enum-visualshadernode-porttype)).
-
----
-
- **set_inputs**(inputs: [String](class_string.md#class-string))
-
-Defines all input ports using a [String](class_string.md#class-string) formatted as a colon-separated list: `id,type,name;` (see add_input_port()).
+Sets the specified input port's type (see PortType).
 
 ---
 
- **set_output_port_name**(id: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+void **set_inputs**(inputs: String)
+
+Defines all input ports using a String formatted as a colon-separated list: `id,type,name;` (see add_input_port()).
+
+---
+
+void **set_output_port_name**(id: int, name: String)
 
 Renames the specified output port.
 
 ---
 
- **set_output_port_type**(id: [int](class_int.md#class-int), type: [int](class_int.md#class-int))
+void **set_output_port_type**(id: int, type: int)
 
-Sets the specified output port's type (see [PortType](class_visualshadernode.md#enum-visualshadernode-porttype)).
+Sets the specified output port's type (see PortType).
 
 ---
 
- **set_outputs**(outputs: [String](class_string.md#class-string))
+void **set_outputs**(outputs: String)
 
-Defines all output ports using a [String](class_string.md#class-string) formatted as a colon-separated list: `id,type,name;` (see add_output_port()).
+Defines all output ports using a String formatted as a colon-separated list: `id,type,name;` (see add_output_port()).

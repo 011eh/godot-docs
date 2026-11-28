@@ -3,14 +3,14 @@
 #### SEE ALSO
 This page describes how to export a Godot project to Android.
 If you're looking to compile export template binaries from source instead,
-read [Compiling for Android](../../engine_details/development/compiling/compiling_for_android.md#doc-compiling-for-android).
+read [Compiling for Android](../../engine_details/development/compiling/compiling_for_android.md).
 
 Exporting for Android has fewer requirements than compiling Godot for Android.
 The following steps detail what is needed to set up the Android SDK and the engine.
 
 #### ATTENTION
 Projects written in C# can be exported to Android as of Godot 4.2, but support
-is experimental and [some limitations apply](../scripting/c_sharp/index.md#doc-c-sharp-platforms).
+is experimental and [some limitations apply](../scripting/c_sharp/index.md).
 
 ## Install OpenJDK 17
 
@@ -51,11 +51,11 @@ Enter the Editor Settings screen (under the Godot tab for macOS, or the Editor t
 for other platforms). This screen contains the editor settings for the user
 account in the computer (it's independent of the project).
 
-![image](img/editorsettings.png)
+![](img/editorsettings.png)
 
 Scroll down to the section where the Android settings are located:
 
-![image](img/android_editor_settings.webp)
+![](img/android_editor_settings.webp)
 
 In that screen, 2 paths need to be set:
 
@@ -88,6 +88,9 @@ There are three types of icons:
 #### SEE ALSO
 It's important to adhere to some rules when designing adaptive icons. [Google Design has provided a nice article](https://medium.com/google-design/designing-adaptive-icons-515af294c783) that helps to understand those rules and some of the capabilities of adaptive icons.
 
+#### CAUTION
+The most important adaptive icon design rule is to have your icon critical elements inside the safe zone: a centered circle with a diameter of 66dp (264 pixels on `xxxhdpi`) to avoid being clipped by the launcher.
+
 If you don't provide the requested icons (except for Monochrome), Godot will replace them using a fallback chain, trying the next in line when the current one fails:
 
 - **Main Icon:** Provided main icon -> Project icon -> Default Godot main icon.
@@ -115,14 +118,14 @@ Use Google's Android Developer guides to learn more about [app signing](https://
 
 Now fill in the following forms in your Android Export Presets:
 
-![image](img/editor-export-presets-android.png)
+![](img/editor-export-presets-android.png)
 - **Release:** Enter the path to the keystore file you just generated.
 - **Release User:** Replace with the key alias.
 - **Release Password:** Key password. Note that the keystore password and the key password currently have to be the same.
 
 Don't forget to uncheck the **Export With Debug** checkbox while exporting.
 
-![image](img/export-with-debug-button.png)
+![](img/export-with-debug-button.png)
 
 ## Optimizing the file size
 
@@ -136,7 +139,7 @@ this to save space with AABs is that Google automatically splits up the AAB on t
 backend, so the user only downloads what they need.
 
 You can optimize the size further by compiling an Android export template with
-only the features you need. See [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size) for more
+only the features you need. See [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md) for more
 information.
 
 ## Environment variables
@@ -147,17 +150,17 @@ the export menu.
 
 #### Android export environment variables
 
-| Export option                         | Environment variable                      |
-|---------------------------------------|-------------------------------------------|
-| Encryption / Encryption Key           | `GODOT_SCRIPT_ENCRYPTION_KEY`             |
-| Options / Keystore / Debug            | `GODOT_ANDROID_KEYSTORE_DEBUG_PATH`       |
-| Options / Keystore / Debug User       | `GODOT_ANDROID_KEYSTORE_DEBUG_USER`       |
-| Options / Keystore / Debug Password   | `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`   |
-| Options / Keystore / Release          | `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`     |
-| Options / Keystore / Release User     | `GODOT_ANDROID_KEYSTORE_RELEASE_USER`     |
+| Export option | Environment variable |
+|---|---|
+| Encryption / Encryption Key | `GODOT_SCRIPT_ENCRYPTION_KEY` |
+| Options / Keystore / Debug | `GODOT_ANDROID_KEYSTORE_DEBUG_PATH` |
+| Options / Keystore / Debug User | `GODOT_ANDROID_KEYSTORE_DEBUG_USER` |
+| Options / Keystore / Debug Password | `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD` |
+| Options / Keystore / Release | `GODOT_ANDROID_KEYSTORE_RELEASE_PATH` |
+| Options / Keystore / Release User | `GODOT_ANDROID_KEYSTORE_RELEASE_USER` |
 | Options / Keystore / Release Password | `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD` |
 
 ## Export options
 
 You can find a full list of export options available in the
-[EditorExportPlatformAndroid](../../classes/class_editorexportplatformandroid.md#class-editorexportplatformandroid) class reference.
+EditorExportPlatformAndroid class reference.

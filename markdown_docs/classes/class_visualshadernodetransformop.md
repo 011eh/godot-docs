@@ -1,8 +1,8 @@
 # VisualShaderNodeTransformOp
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-A [Transform3D](class_transform3d.md#class-transform3d) operator to be used within the visual shader graph.
+A Transform3D operator to be used within the visual shader graph.
 
 ## Description
 
@@ -10,8 +10,9 @@ Applies operator to two transform (4×4 matrices) inputs.
 
 ## Properties
 
-| Operator   | operator   | `0`   |
-|----------------------------------------------------------|--------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Operator | operator | `0` |
 
 ---
 
@@ -65,7 +66,7 @@ Represents the size of the Operator enum.
 
 Operator **operator** = `0`
 
--  **set_operator**(value: Operator)
+- void **set_operator**(value: Operator)
 - Operator **get_operator**()
 
 The type of the operation to be performed on the transforms.

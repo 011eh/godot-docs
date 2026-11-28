@@ -1,6 +1,6 @@
 # VisualShaderNodeMix
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Linearly interpolates between two values within the visual shader graph.
 
@@ -10,8 +10,9 @@ Translates to `mix(a, b, weight)` in the shader language.
 
 ## Properties
 
-| OpType   | op_type   | `0`   |
-|----------------------------------------------|----------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| OpType | op_type | `0` |
 
 ---
 
@@ -57,7 +58,7 @@ Represents the size of the OpType enum.
 
 OpType **op_type** = `0`
 
--  **set_op_type**(value: OpType)
+- void **set_op_type**(value: OpType)
 - OpType **get_op_type**()
 
 A type of operands and returned value.

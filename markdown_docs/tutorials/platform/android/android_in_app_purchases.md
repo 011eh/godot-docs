@@ -6,7 +6,7 @@ Godot offers a first-party `GodotGooglePlayBilling` Android plugin compatible wi
 
 ### Getting started
 
-Make sure you have enabled and successfully set up [Android Gradle Builds](../../export/android_gradle_build.md#doc-android-gradle-build).
+Make sure you have enabled and successfully set up [Android Gradle Builds](../../export/android_gradle_build.md).
 Follow the installation instructions on the `GodotGooglePlayBilling` [github page](https://github.com/godotengine/godot-google-play-billing).
 
 ### Initialize the plugin
@@ -85,7 +85,7 @@ To retrieve a user's purchases, call the `query_purchases()` function passing
 a product type to query. The product type should be
 `BillingClient.ProductType.INAPP` for normal in-app purchases or `BillingClient.ProductType.SUBS` for subscriptions.
 The `query_purchases_response` signal is sent with the result.
-The signal has a single parameter: a [Dictionary](../../../classes/class_dictionary.md#class-dictionary) with
+The signal has a single parameter: a Dictionary with
 a response code and either an array of purchases or a debug message.
 Only active subscriptions and non-consumed one-time purchases are
 included in the purchase array.
@@ -146,7 +146,7 @@ func _on_purchases_updated(result: Dictionary):
 ### Processing a purchase item
 
 The `query_purchases_response` and `on_purchases_updated` signals provide an array
-of purchases in [Dictionary](../../../classes/class_dictionary.md#class-dictionary) format. The purchase Dictionary
+of purchases in Dictionary format. The purchase Dictionary
 includes keys that map to values of the Google Play Billing
 [Purchase](https://developer.android.com/reference/com/android/billingclient/api/Purchase) class.
 

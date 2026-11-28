@@ -1,6 +1,6 @@
 # Support different actor area access
 
-![image](img/nav_actor_doors.png)
+![](img/nav_actor_doors.png)
 
 A typical example for different area access in gameplay are doors that connect rooms
 with different navigation meshes and are not accessible by all actors all the time.
@@ -12,9 +12,9 @@ that use the same navigation layer bits can find a path through the "door" navig
 
 The bitmask can act as a set of door keys or abilities and only actors with at least
 one matching and enabled bit layer in their pathfinding query will find a path through this region.
-See [Using NavigationLayers](navigation_using_navigationlayers.md#doc-navigation-advanced-using-navigationlayers) for more information on how to work with navigation layers and the bitmask.
+See [Using NavigationLayers](navigation_using_navigationlayers.md) for more information on how to work with navigation layers and the bitmask.
 
-![image](img/nav_actor_doorbitmask.png)
+![](img/nav_actor_doorbitmask.png)
 
 The entire "door" region can also be enabled / disable if required but if disabled will block access for all path queries.
 

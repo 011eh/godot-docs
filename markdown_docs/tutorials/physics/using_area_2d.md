@@ -6,16 +6,16 @@ Godot offers a number of collision objects to provide both collision detection
 and response. Trying to decide which one to use for your project can be confusing.
 You can avoid problems and simplify development if you understand how each of them
 works and what their pros and cons are. In this tutorial, we'll look at the
-[Area2D](../../classes/class_area2d.md#class-area2d) node and show some examples of how it can be used.
+Area2D node and show some examples of how it can be used.
 
 #### NOTE
 This document assumes you're familiar with Godot's various physics
-bodies. Please read [Physics introduction](physics_introduction.md#doc-physics-introduction) first.
+bodies. Please read [Physics introduction](physics_introduction.md) first.
 
 ## What is an area?
 
 An Area2D defines a region of 2D space. In this space you can detect other
-[CollisionObject2D](../../classes/class_collisionobject2d.md#class-collisionobject2d) nodes overlapping, entering,
+CollisionObject2D nodes overlapping, entering,
 and exiting. Areas also allow for overriding local physics properties. We'll
 explore each of these functions below.
 
@@ -23,7 +23,7 @@ explore each of these functions below.
 
 Areas have many properties you can use to customize their behavior.
 
-![image](img/area2d_properties.webp)
+![](img/area2d_properties.webp)
 
 The `Gravity`, `Linear Damp`, and `Angular Damp` sections
 are used to configure the area's physics override behavior.
@@ -34,7 +34,7 @@ We'll look at how to use those in the *Area influence* section below.
 The `Audio Bus` section allows you to override audio in the area, for example to
 apply an audio effect when the player moves through.
 
-Note that Area2D extends [CollisionObject2D](../../classes/class_collisionobject2d.md#class-collisionobject2d), so it
+Note that Area2D extends CollisionObject2D, so it
 also provides properties inherited from that class.
 The `Collision` section of `CollisionObject2D` is where you configure the
 area's collision layer(s) and mask(s).
@@ -51,7 +51,7 @@ to disappear when the player touches it.
 
 Here's the node setup for the coin:
 
-![image](img/area2d_coin_nodes.webp)
+![](img/area2d_coin_nodes.webp)
 
 To detect the overlap, we'll connect the appropriate signal on the Area2D. Which
 signal to use depends on the player's node type. If the player is another area,
@@ -60,7 +60,7 @@ use `area_entered`. However, let's assume our player is a `CharacterBody2D`
 `body_entered` signal.
 
 #### NOTE
-If you're not familiar with using signals, see [Using signals](../../getting_started/step_by_step/signals.md#doc-signals) for
+If you're not familiar with using signals, see [Using signals](../../getting_started/step_by_step/signals.md) for
 an introduction.
 
 GDScript
@@ -94,7 +94,7 @@ Some other usage examples:
 - Use a large circular area around an enemy to define its "detect" radius. When the player is outside the area, the enemy can't "see" it.
 - "Security cameras" - In a large level with multiple cameras, attach areas to each camera and activate them when the player enters.
 
-See the [Your first 2D game](../../getting_started/first_2d_game/index.md#doc-your-first-2d-game) for an example of using Area2D in a game.
+See the [Your first 2D game](../../getting_started/first_2d_game/index.md) for an example of using Area2D in a game.
 
 ## Area influence
 
@@ -130,7 +130,7 @@ objects to the center of the area.
 The example project attached below has three areas demonstrating physics
 override.
 
-![image](img/area2d_override.gif)
+![](img/area2d_override.gif)
 
 You can download this project here:
 [area_2d_starter.zip](https://github.com/godotengine/godot-docs-project-starters/releases/download/latest-4.x/area_2d_starter.zip)

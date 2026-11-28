@@ -1,19 +1,19 @@
 # Mutex
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-A binary [Semaphore](class_semaphore.md#class-semaphore) for synchronization of multiple [Thread](class_thread.md#class-thread)s.
+A binary Semaphore for synchronization of multiple Threads.
 
 ## Description
 
-A synchronization mutex (mutual exclusion). This is used to synchronize multiple [Thread](class_thread.md#class-thread)s, and is equivalent to a binary [Semaphore](class_semaphore.md#class-semaphore). It guarantees that only one thread can access a critical section at a time.
+A synchronization mutex (mutual exclusion). This is used to synchronize multiple Threads, and is equivalent to a binary Semaphore. It guarantees that only one thread can access a critical section at a time.
 
 This is a reentrant mutex, meaning that it can be locked multiple times by one thread, provided it also unlocks it as many times.
 
 **Warning:** To ensure proper cleanup without crashes or deadlocks, the following conditions must be met:
 
 - When a **Mutex**'s reference count reaches zero and it is therefore destroyed, no threads (including the one on which the destruction will happen) must have it locked.
-- When a [Thread](class_thread.md#class-thread)'s reference count reaches zero and it is therefore destroyed, it must not have any mutex locked.
+- When a Thread's reference count reaches zero and it is therefore destroyed, it must not have any mutex locked.
 
 ## Tutorials
 
@@ -22,16 +22,17 @@ This is a reentrant mutex, meaning that it can be locked multiple times by one t
 
 ## Methods
 
-|                                  | lock()         |
-|----------------------------------|--------------------------------------------|
-| [bool](class_bool.md#class-bool) | try_lock() |
-|                                  | unlock()     |
+| | |
+|---|---|
+| void | lock() |
+| bool | try_lock() |
+| void | unlock() |
 
 ---
 
 ## Method Descriptions
 
- **lock**()
+void **lock**()
 
 Locks this **Mutex**, blocks until it is unlocked by the current owner.
 
@@ -39,7 +40,7 @@ Locks this **Mutex**, blocks until it is unlocked by the current owner.
 
 ---
 
-[bool](class_bool.md#class-bool) **try_lock**()
+bool **try_lock**()
 
 Tries locking this **Mutex**, but does not block. Returns `true` on success, `false` otherwise.
 
@@ -47,7 +48,7 @@ Tries locking this **Mutex**, but does not block. Returns `true` on success, `fa
 
 ---
 
- **unlock**()
+void **unlock**()
 
 Unlocks this **Mutex**, leaving it to other threads.
 

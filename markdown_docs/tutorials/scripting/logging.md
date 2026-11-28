@@ -5,11 +5,11 @@ Godot comes with several ways to organize and collect log messages.
 ## Printing messages
 
 #### SEE ALSO
-See [Printing messages](debug/output_panel.md#doc-output-panel-printing-messages) for instructions on printing
+See [Printing messages](debug/output_panel.md) for instructions on printing
 messages. The printed output is generally identical to the logged output.
 
 When running a project from the editor, the editor will display logged text
-in the [Output panel](debug/output_panel.md#doc-output-panel).
+in the [Output panel](debug/output_panel.md).
 
 ## Project settings
 
@@ -17,20 +17,20 @@ There are several project settings to control logging behavior in Godot:
 
 - **Application > Run > Disable stdout:** Disables logging to standard output entirely.
   This also affects what custom loggers receive. This can be controlled at runtime
-  by setting [Engine.print_to_stdout](../../classes/class_engine.md#class-engine-property-print-to-stdout).
+  by setting Engine.print_to_stdout.
 - **Application > Run > Disable stderr:** Disables logging to standard error entirely.
   This also affects what custom loggers receive. This can be controlled at runtime
-  by setting [Engine.print_error_messages](../../classes/class_engine.md#class-engine-property-print-error-messages).
+  by setting Engine.print_error_messages.
 - **Debug > Settings > stdout > Verbose stdout:** Enables verbose logging to standard output.
-  Prints from [print_verbose()](../../classes/class_@globalscope.md#class-globalscope-method-print-verbose) are only
+  Prints from print_verbose() are only
   visible if verbose mode is enabled.
 - **Debug > Settings > stdout > Print FPS:** Prints the frames per second every second,
   as well as the V-Sync status on startup (as it can effectively cap the maximum framerate).
 - **Debug > Settings > stdout > Print GPU Profile:** Prints a report of GPU utilization
-  every second, using the same data source as the [Visual Profiler](debug/debugger_panel.md#doc-debugger-panel-visual-profiler).
+  every second, using the same data source as the [Visual Profiler](debug/debugger_panel.md).
 
 Some of these project settings can also be overridden using
-[command line arguments](../editor/command_line_tutorial.md#doc-command-line-tutorial) such as `--quiet`,
+[command line arguments](../editor/command_line_tutorial.md) such as `--quiet`,
 `--verbose`, and `--print-fps`.
 
 The engine's own file logging is also configurable, as described in the section below.
@@ -53,11 +53,11 @@ file. The crash log will only contain a usable backtrace if the binary that was
 run contains debugging symbols, or if it can find a debug symbols file that
 matches the binary. Official binaries don't provide debugging symbols, so this
 requires a custom build to work. See
-[Debugging symbols](../../engine_details/development/compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem-debugging-symbols)
+[Debugging symbols](../../engine_details/development/compiling/introduction_to_the_buildsystem.md)
 for guidance on compiling binaries with debugging symbols enabled.
 
 #### NOTE
-Log files for [print()](../../classes/class_@globalscope.md#class-globalscope-method-print)
+Log files for print()
 statements are updated when standard output is *flushed* by the engine.
 Standard output is flushed on every print in debug builds only. In projects that
 are exported in release mode, standard output is only flushed when the project exits
@@ -65,9 +65,9 @@ or crashes to improve performance, especially if the project is often printing
 text to standard output.
 
 On the other hand, the standard error stream
-(used by [printerr()](../../classes/class_@globalscope.md#class-globalscope-method-printerr),
-[push_error()](../../classes/class_@globalscope.md#class-globalscope-method-push-error), and
-[push_warning()](../../classes/class_@globalscope.md#class-globalscope-method-push-warning)) is always
+(used by printerr(),
+push_error(), and
+push_warning()) is always
 flushed on every print, even in projects exported in release mode.
 
 For some use cases like dedicated servers, it can be preferred to have release
@@ -90,7 +90,7 @@ service, it's recommended to enable this to make reported errors more actionable
 
 #### WARNING
 Crash backtraces are only useful if they were recorded in a build that
-contains [debugging symbols](../../engine_details/development/compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem-debugging-symbols).
+contains [debugging symbols](../../engine_details/development/compiling/introduction_to_the_buildsystem.md).
 Official Godot binaries do not contain debugging symbols, so you must compile a
 custom editor or export template binary to get useful crash backtraces.
 
@@ -154,7 +154,7 @@ visible in the editor Output panel. Since the engine's scripting system is not r
 anymore when the engine is crashing, it is not possible to access it from scripting in
 the same session. However, you can still read the crash backtrace on the next session
 by loading log files and searching for the crash backtrace string
-(`Program crashed with signal`) using [FileAccess](../../classes/class_fileaccess.md#class-fileaccess). This allows you to access
+(`Program crashed with signal`) using FileAccess. This allows you to access
 the backtrace information even after a crash, as long as the user restarts the project
 and file logging is enabled:
 
@@ -193,13 +193,13 @@ be used for many purposes:
   or during playtesting.
 - Integrate a dedicated server export with monitoring platforms.
 
-A custom logger can be registered by creating a class that inherits from [Logger](../../classes/class_logger.md#class-logger),
-then passing an instance of this class to [OS.add_logger](../../classes/class_os.md#class-os-method-add-logger),
-in a script's [\_init()](../../classes/class_object.md#class-object-private-method-init) method. A good place to do this
-is an [autoload](singletons_autoload.md#doc-singletons-autoload).
+A custom logger can be registered by creating a class that inherits from Logger,
+then passing an instance of this class to OS.add_logger,
+in a script's \_init() method. A good place to do this
+is an [autoload](singletons_autoload.md).
 
-The class must define two methods: [\_log_message()](../../classes/class_logger.md#class-logger-private-method-log-message)
-and [\_log_error()](../../classes/class_logger.md#class-logger-private-method-log-error).
+The class must define two methods: \_log_message()
+and \_log_error().
 
 Here is a minimal working example of a custom logger, with the script added as an autoload:
 
@@ -240,10 +240,10 @@ func _init() -> void:
 ```
 
 Note that to avoid infinite recursion, you cannot effectively use
-[print()](../../classes/class_@globalscope.md#class-globalscope-method-print) and its related methods in
+print() and its related methods in
 `_log_message()`. You also can't effectively use
-[push_error()](../../classes/class_@globalscope.md#class-globalscope-method-push-error)
-or [push_warning()](../../classes/class_@globalscope.md#class-globalscope-method-push-warning) in
+push_error()
+or push_warning() in
 `_log_error()`. Attempting to do so will print a message to the same stream
 as the original message. This message is not available in the custom logger,
 which is what prevents infinite recursion from occurring:

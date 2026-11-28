@@ -1,16 +1,16 @@
 # Controlling thousands of fish with Particles
 
-The problem with [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d) is that it is expensive to
+The problem with MeshInstance3D is that it is expensive to
 update their transform array. It is great for placing many static objects around the
 scene. But it is still difficult to move the objects around the scene.
 
 To make each instance move in an interesting way, we will use a
-[GPUParticles3D](../../../classes/class_gpuparticles3d.md#class-gpuparticles3d) node. Particles take advantage of GPU acceleration
-by computing and setting the per-instance information in a [Shader](../../../classes/class_shader.md#class-shader).
+GPUParticles3D node. Particles take advantage of GPU acceleration
+by computing and setting the per-instance information in a Shader.
 
 First create a Particles node. Then, under "Draw Passes" set the Particle's "Draw Pass 1" to your
-[Mesh](../../../classes/class_mesh.md#class-mesh). Then under "Process Material" create a new
-[ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial).
+Mesh. Then under "Process Material" create a new
+ShaderMaterial.
 
 Set the `shader_type` to `particles`.
 
@@ -42,7 +42,7 @@ uint hash(uint x) {
 }
 ```
 
-These functions come from the default [ParticleProcessMaterial](../../../classes/class_particleprocessmaterial.md#class-particleprocessmaterial).
+These functions come from the default ParticleProcessMaterial.
 They are used to generate a random number from each particle's `RANDOM_SEED`.
 
 A unique thing about particle shaders is that some built-in variables are saved across frames.
@@ -119,9 +119,9 @@ CUSTOM.y = VELOCITY.z * 0.1;
 
 This code gives you the following behavior:
 
-![image](img/scene.gif)
+![](img/scene.gif)
 
 Using a ParticleProcessMaterial you can make the fish behavior as simple or complex as you like. In this
 tutorial we only set Velocity, but in your own Shaders you can also set `COLOR`, rotation, scale
-(through `TRANSFORM`). Please refer to the [Particles Shader Reference](../../shaders/shader_reference/particle_shader.md#doc-particle-shader)
+(through `TRANSFORM`). Please refer to the [Particles Shader Reference](../../shaders/shader_reference/particle_shader.md)
 for more information on particle shaders.

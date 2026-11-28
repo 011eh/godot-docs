@@ -1,8 +1,8 @@
 # GeometryInstance3D
 
-**Inherits:** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualInstance3D **<** Node3D **<** Node **<** Object
 
-**Inherited By:** [CPUParticles3D](class_cpuparticles3d.md#class-cpuparticles3d), [CSGShape3D](class_csgshape3d.md#class-csgshape3d), [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d), [Label3D](class_label3d.md#class-label3d), [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d), [MultiMeshInstance3D](class_multimeshinstance3d.md#class-multimeshinstance3d), [SpriteBase3D](class_spritebase3d.md#class-spritebase3d)
+**Inherited By:** CPUParticles3D, CSGShape3D, GPUParticles3D, Label3D, MeshInstance3D, MultiMeshInstance3D, SpriteBase3D
 
 Base node for geometry-based visual instances.
 
@@ -16,29 +16,31 @@ Base node for geometry-based visual instances. Shares some common functionality 
 
 ## Properties
 
-| ShadowCastingSetting       | cast_shadow                                     | `1`                      |
-|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------|
-| [AABB](class_aabb.md#class-aabb)                                            | custom_aabb                                     | `AABB(0, 0, 0, 0, 0, 0)` |
-| [float](class_float.md#class-float)                                         | extra_cull_margin                         | `0.0`                    |
-| LightmapScale                     | gi_lightmap_scale                         | `0`                      |
-| [float](class_float.md#class-float)                                         | gi_lightmap_texel_scale             | `1.0`                    |
-| GIMode                                   | gi_mode                                             | `1`                      |
-| [bool](class_bool.md#class-bool)                                            | ignore_occlusion_culling           | `false`                  |
-| [float](class_float.md#class-float)                                         | lod_bias                                           | `1.0`                    |
-| [Material](class_material.md#class-material)                                | material_overlay                           |                          |
-| [Material](class_material.md#class-material)                                | material_override                         |                          |
-| [float](class_float.md#class-float)                                         | transparency                                   | `0.0`                    |
-| [float](class_float.md#class-float)                                         | visibility_range_begin               | `0.0`                    |
-| [float](class_float.md#class-float)                                         | visibility_range_begin_margin | `0.0`                    |
-| [float](class_float.md#class-float)                                         | visibility_range_end                   | `0.0`                    |
-| [float](class_float.md#class-float)                                         | visibility_range_end_margin     | `0.0`                    |
-| VisibilityRangeFadeMode | visibility_range_fade_mode       | `0`                      |
+| | | |
+|---|---|---|
+| ShadowCastingSetting | cast_shadow | `1` |
+| AABB | custom_aabb | `AABB(0, 0, 0, 0, 0, 0)` |
+| float | extra_cull_margin | `0.0` |
+| LightmapScale | gi_lightmap_scale | `0` |
+| float | gi_lightmap_texel_scale | `1.0` |
+| GIMode | gi_mode | `1` |
+| bool | ignore_occlusion_culling | `false` |
+| float | lod_bias | `1.0` |
+| Material | material_overlay | |
+| Material | material_override | |
+| float | transparency | `0.0` |
+| float | visibility_range_begin | `0.0` |
+| float | visibility_range_begin_margin | `0.0` |
+| float | visibility_range_end | `0.0` |
+| float | visibility_range_end_margin | `0.0` |
+| VisibilityRangeFadeMode | visibility_range_fade_mode | `0` |
 
 ## Methods
 
-| [Variant](class_variant.md#class-variant)   | get_instance_shader_parameter(name: [StringName](class_stringname.md#class-stringname))                                                   |
-|---------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                             | set_instance_shader_parameter(name: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant)) |
+| | |
+|---|---|
+| Variant | get_instance_shader_parameter(name: StringName) const |
+| void | set_instance_shader_parameter(name: StringName, value: Variant) |
 
 ---
 
@@ -74,15 +76,15 @@ enum **GIMode**:
 
 GIMode **GI_MODE_DISABLED** = `0`
 
-Disabled global illumination mode. Use for dynamic objects that do not contribute to global illumination (such as characters). When using [VoxelGI](class_voxelgi.md#class-voxelgi) and SDFGI, the geometry will *receive* indirect lighting and reflections but the geometry will not be considered in GI baking.
+Disabled global illumination mode. Use for dynamic objects that do not contribute to global illumination (such as characters). When using VoxelGI and SDFGI, the geometry will *receive* indirect lighting and reflections but the geometry will not be considered in GI baking.
 
 GIMode **GI_MODE_STATIC** = `1`
 
-Baked global illumination mode. Use for static objects that contribute to global illumination (such as level geometry). This GI mode is effective when using [VoxelGI](class_voxelgi.md#class-voxelgi), SDFGI and [LightmapGI](class_lightmapgi.md#class-lightmapgi).
+Baked global illumination mode. Use for static objects that contribute to global illumination (such as level geometry). This GI mode is effective when using VoxelGI, SDFGI and LightmapGI.
 
 GIMode **GI_MODE_DYNAMIC** = `2`
 
-Dynamic global illumination mode. Use for dynamic objects that contribute to global illumination. This GI mode is only effective when using [VoxelGI](class_voxelgi.md#class-voxelgi), but it has a higher performance impact than GI_MODE_STATIC. When using other GI methods, this will act the same as GI_MODE_DISABLED. When using [LightmapGI](class_lightmapgi.md#class-lightmapgi), the object will receive indirect lighting using lightmap probes instead of using the baked lightmap texture.
+Dynamic global illumination mode. Use for dynamic objects that contribute to global illumination. This GI mode is only effective when using VoxelGI, but it has a higher performance impact than GI_MODE_STATIC. When using other GI methods, this will act the same as GI_MODE_DISABLED. When using LightmapGI, the object will receive indirect lighting using lightmap probes instead of using the baked lightmap texture.
 
 ---
 
@@ -92,25 +94,25 @@ LightmapScale **LIGHTMAP_SCALE_1X** = `0`
 
 **Deprecated:** Use gi_lightmap_texel_scale instead.
 
-The standard texel density for lightmapping with [LightmapGI](class_lightmapgi.md#class-lightmapgi).
+The standard texel density for lightmapping with LightmapGI.
 
 LightmapScale **LIGHTMAP_SCALE_2X** = `1`
 
 **Deprecated:** Use gi_lightmap_texel_scale instead.
 
-Multiplies texel density by 2× for lightmapping with [LightmapGI](class_lightmapgi.md#class-lightmapgi). To ensure consistency in texel density, use this when scaling a mesh by a factor between 1.5 and 3.0.
+Multiplies texel density by 2× for lightmapping with LightmapGI. To ensure consistency in texel density, use this when scaling a mesh by a factor between 1.5 and 3.0.
 
 LightmapScale **LIGHTMAP_SCALE_4X** = `2`
 
 **Deprecated:** Use gi_lightmap_texel_scale instead.
 
-Multiplies texel density by 4× for lightmapping with [LightmapGI](class_lightmapgi.md#class-lightmapgi). To ensure consistency in texel density, use this when scaling a mesh by a factor between 3.0 and 6.0.
+Multiplies texel density by 4× for lightmapping with LightmapGI. To ensure consistency in texel density, use this when scaling a mesh by a factor between 3.0 and 6.0.
 
 LightmapScale **LIGHTMAP_SCALE_8X** = `3`
 
 **Deprecated:** Use gi_lightmap_texel_scale instead.
 
-Multiplies texel density by 8× for lightmapping with [LightmapGI](class_lightmapgi.md#class-lightmapgi). To ensure consistency in texel density, use this when scaling a mesh by a factor greater than 6.0.
+Multiplies texel density by 8× for lightmapping with LightmapGI. To ensure consistency in texel density, use this when scaling a mesh by a factor greater than 6.0.
 
 LightmapScale **LIGHTMAP_SCALE_MAX** = `4`
 
@@ -124,7 +126,7 @@ enum **VisibilityRangeFadeMode**:
 
 VisibilityRangeFadeMode **VISIBILITY_RANGE_FADE_DISABLED** = `0`
 
-Will not fade itself nor its visibility dependencies, hysteresis will be used instead. This is the fastest approach to manual LOD, but it can result in noticeable LOD transitions depending on how the LOD meshes are authored. See visibility_range_begin and [Node3D.visibility_parent](class_node3d.md#class-node3d-property-visibility-parent) for more information.
+Will not fade itself nor its visibility dependencies, hysteresis will be used instead. This is the fastest approach to manual LOD, but it can result in noticeable LOD transitions depending on how the LOD meshes are authored. See visibility_range_begin and Node3D.visibility_parent for more information.
 
 VisibilityRangeFadeMode **VISIBILITY_RANGE_FADE_SELF** = `1`
 
@@ -134,7 +136,7 @@ Will fade-out itself when reaching the limits of its own visibility range. This 
 
 VisibilityRangeFadeMode **VISIBILITY_RANGE_FADE_DEPENDENCIES** = `2`
 
-Will fade-in its visibility dependencies (see [Node3D.visibility_parent](class_node3d.md#class-node3d-property-visibility-parent)) when reaching the limits of its own visibility range. This is slower than VISIBILITY_RANGE_FADE_DISABLED, but it can provide smoother transitions. The fading range is determined by visibility_range_begin_margin and visibility_range_end_margin.
+Will fade-in its visibility dependencies (see Node3D.visibility_parent) when reaching the limits of its own visibility range. This is slower than VISIBILITY_RANGE_FADE_DISABLED, but it can provide smoother transitions. The fading range is determined by visibility_range_begin_margin and visibility_range_end_margin.
 
 **Note:** Only supported when using the Forward+ rendering method. When using the Mobile or Compatibility rendering method, this mode acts like VISIBILITY_RANGE_FADE_DISABLED but with hysteresis disabled.
 
@@ -144,48 +146,48 @@ Will fade-in its visibility dependencies (see [Node3D.visibility_parent](class_n
 
 ShadowCastingSetting **cast_shadow** = `1`
 
--  **set_cast_shadows_setting**(value: ShadowCastingSetting)
+- void **set_cast_shadows_setting**(value: ShadowCastingSetting)
 - ShadowCastingSetting **get_cast_shadows_setting**()
 
 The mode used to cast shadows from this instance.
 
 ---
 
-[AABB](class_aabb.md#class-aabb) **custom_aabb** = `AABB(0, 0, 0, 0, 0, 0)`
+AABB **custom_aabb** = `AABB(0, 0, 0, 0, 0, 0)`
 
--  **set_custom_aabb**(value: [AABB](class_aabb.md#class-aabb))
-- [AABB](class_aabb.md#class-aabb) **get_custom_aabb**()
+- void **set_custom_aabb**(value: AABB)
+- AABB **get_custom_aabb**()
 
-Overrides the bounding box of this node with a custom one. This can be used to avoid the expensive [AABB](class_aabb.md#class-aabb) recalculation that happens when a skeleton is used with a [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) or to have precise control over the [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d)'s bounding box. To use the default AABB, set value to an [AABB](class_aabb.md#class-aabb) with all fields set to `0.0`. To avoid frustum culling, set custom_aabb to a very large AABB that covers your entire game world such as `AABB(-10000, -10000, -10000, 20000, 20000, 20000)`. To disable all forms of culling (including occlusion and layer culling), call [RenderingServer.instance_set_ignore_culling()](class_renderingserver.md#class-renderingserver-method-instance-set-ignore-culling) on the **GeometryInstance3D**'s [RID](class_rid.md#class-rid).
+Overrides the bounding box of this node with a custom one. This can be used to avoid the expensive AABB recalculation that happens when a skeleton is used with a MeshInstance3D or to have precise control over the MeshInstance3D's bounding box. To use the default AABB, set value to an AABB with all fields set to `0.0`. To avoid frustum culling, set custom_aabb to a very large AABB that covers your entire game world such as `AABB(-10000, -10000, -10000, 20000, 20000, 20000)`. To disable all forms of culling (including occlusion and layer culling), call RenderingServer.instance_set_ignore_culling() on the **GeometryInstance3D**'s RID.
 
 ---
 
-[float](class_float.md#class-float) **extra_cull_margin** = `0.0`
+float **extra_cull_margin** = `0.0`
 
--  **set_extra_cull_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_extra_cull_margin**()
+- void **set_extra_cull_margin**(value: float)
+- float **get_extra_cull_margin**()
 
-The extra distance added to the GeometryInstance3D's bounding box ([AABB](class_aabb.md#class-aabb)) to increase its cull box.
+The extra distance added to the GeometryInstance3D's bounding box (AABB) to increase its cull box.
 
 ---
 
 LightmapScale **gi_lightmap_scale** = `0`
 
--  **set_lightmap_scale**(value: LightmapScale)
+- void **set_lightmap_scale**(value: LightmapScale)
 - LightmapScale **get_lightmap_scale**()
 
 **Deprecated:** Use gi_lightmap_texel_scale instead.
 
-The texel density to use for lightmapping in [LightmapGI](class_lightmapgi.md#class-lightmapgi).
+The texel density to use for lightmapping in LightmapGI.
 
 ---
 
-[float](class_float.md#class-float) **gi_lightmap_texel_scale** = `1.0`
+float **gi_lightmap_texel_scale** = `1.0`
 
--  **set_lightmap_texel_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_lightmap_texel_scale**()
+- void **set_lightmap_texel_scale**(value: float)
+- float **get_lightmap_texel_scale**()
 
-The texel density to use for lightmapping in [LightmapGI](class_lightmapgi.md#class-lightmapgi). Greater scale values provide higher resolution in the lightmap, which can result in sharper shadows for lights that have both direct and indirect light baked. However, greater scale values will also increase the space taken by the mesh in the lightmap texture, which increases the memory, storage, and bake time requirements. When using a single mesh at different scales, consider adjusting this value to keep the lightmap texel density consistent across meshes.
+The texel density to use for lightmapping in LightmapGI. Greater scale values provide higher resolution in the lightmap, which can result in sharper shadows for lights that have both direct and indirect light baked. However, greater scale values will also increase the space taken by the mesh in the lightmap texture, which increases the memory, storage, and bake time requirements. When using a single mesh at different scales, consider adjusting this value to keep the lightmap texel density consistent across meshes.
 
 For example, doubling gi_lightmap_texel_scale doubles the lightmap texture resolution for this object *on each axis*, so it will *quadruple* the texel count.
 
@@ -193,19 +195,19 @@ For example, doubling gi_lightmap_texel_scale doubles the lightmap texture resol
 
 GIMode **gi_mode** = `1`
 
--  **set_gi_mode**(value: GIMode)
+- void **set_gi_mode**(value: GIMode)
 - GIMode **get_gi_mode**()
 
 The global illumination mode to use for the whole geometry. To avoid inconsistent results, use a mode that matches the purpose of the mesh during gameplay (static/dynamic).
 
-**Note:** Lights' bake mode will also affect the global illumination rendering. See [Light3D.light_bake_mode](class_light3d.md#class-light3d-property-light-bake-mode).
+**Note:** Lights' bake mode will also affect the global illumination rendering. See Light3D.light_bake_mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **ignore_occlusion_culling** = `false`
+bool **ignore_occlusion_culling** = `false`
 
--  **set_ignore_occlusion_culling**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_ignoring_occlusion_culling**()
+- void **set_ignore_occlusion_culling**(value: bool)
+- bool **is_ignoring_occlusion_culling**()
 
 If `true`, disables occlusion culling for this instance. Useful for gizmos that must be rendered even when occlusion culling is in use.
 
@@ -213,10 +215,10 @@ If `true`, disables occlusion culling for this instance. Useful for gizmos that 
 
 ---
 
-[float](class_float.md#class-float) **lod_bias** = `1.0`
+float **lod_bias** = `1.0`
 
--  **set_lod_bias**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_lod_bias**()
+- void **set_lod_bias**(value: float)
+- float **get_lod_bias**()
 
 Changes how quickly the mesh transitions to a lower level of detail. A value of 0 will force the mesh to its lowest level of detail, a value of 1 will use the default settings, and larger values will keep the mesh in a higher level of detail at farther distances.
 
@@ -224,10 +226,10 @@ Useful for testing level of detail transitions in the editor.
 
 ---
 
-[Material](class_material.md#class-material) **material_overlay**
+Material **material_overlay**
 
--  **set_material_overlay**(value: [Material](class_material.md#class-material))
-- [Material](class_material.md#class-material) **get_material_overlay**()
+- void **set_material_overlay**(value: Material)
+- Material **get_material_overlay**()
 
 The material overlay for the whole geometry.
 
@@ -235,10 +237,10 @@ If a material is assigned to this property, it will be rendered on top of any ot
 
 ---
 
-[Material](class_material.md#class-material) **material_override**
+Material **material_override**
 
--  **set_material_override**(value: [Material](class_material.md#class-material))
-- [Material](class_material.md#class-material) **get_material_override**()
+- void **set_material_override**(value: Material)
+- Material **get_material_override**()
 
 The material override for the whole geometry.
 
@@ -246,10 +248,10 @@ If a material is assigned to this property, it will be used instead of any mater
 
 ---
 
-[float](class_float.md#class-float) **transparency** = `0.0`
+float **transparency** = `0.0`
 
--  **set_transparency**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_transparency**()
+- void **set_transparency**(value: float)
+- float **get_transparency**()
 
 The transparency applied to the whole geometry (as a multiplier of the materials' existing transparency). `0.0` is fully opaque, while `1.0` is fully transparent. Values greater than `0.0` (exclusive) will force the geometry's materials to go through the transparent pipeline, which is slower to render and can exhibit rendering issues due to incorrect transparency sorting. However, unlike using a transparent material, setting transparency to a value greater than `0.0` (exclusive) will *not* disable shadow rendering.
 
@@ -261,19 +263,19 @@ In spatial shaders, `1.0 - transparency` is set as the default value of the `ALP
 
 ---
 
-[float](class_float.md#class-float) **visibility_range_begin** = `0.0`
+float **visibility_range_begin** = `0.0`
 
--  **set_visibility_range_begin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_visibility_range_begin**()
+- void **set_visibility_range_begin**(value: float)
+- float **get_visibility_range_begin**()
 
 Starting distance from which the GeometryInstance3D will be visible, taking visibility_range_begin_margin into account as well. The default value of 0 is used to disable the range check.
 
 ---
 
-[float](class_float.md#class-float) **visibility_range_begin_margin** = `0.0`
+float **visibility_range_begin_margin** = `0.0`
 
--  **set_visibility_range_begin_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_visibility_range_begin_margin**()
+- void **set_visibility_range_begin_margin**(value: float)
+- float **get_visibility_range_begin_margin**()
 
 Margin for the visibility_range_begin threshold. The GeometryInstance3D will only change its visibility state when it goes over or under the visibility_range_begin threshold by this amount.
 
@@ -281,19 +283,19 @@ If visibility_range_fade_mode is VISIBILITY_RANGE_FADE_DISABLED, this acts as a 
 
 ---
 
-[float](class_float.md#class-float) **visibility_range_end** = `0.0`
+float **visibility_range_end** = `0.0`
 
--  **set_visibility_range_end**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_visibility_range_end**()
+- void **set_visibility_range_end**(value: float)
+- float **get_visibility_range_end**()
 
 Distance from which the GeometryInstance3D will be hidden, taking visibility_range_end_margin into account as well. The default value of 0 is used to disable the range check.
 
 ---
 
-[float](class_float.md#class-float) **visibility_range_end_margin** = `0.0`
+float **visibility_range_end_margin** = `0.0`
 
--  **set_visibility_range_end_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_visibility_range_end_margin**()
+- void **set_visibility_range_end_margin**(value: float)
+- float **get_visibility_range_end_margin**()
 
 Margin for the visibility_range_end threshold. The GeometryInstance3D will only change its visibility state when it goes over or under the visibility_range_end threshold by this amount.
 
@@ -303,7 +305,7 @@ If visibility_range_fade_mode is VISIBILITY_RANGE_FADE_DISABLED, this acts as a 
 
 VisibilityRangeFadeMode **visibility_range_fade_mode** = `0`
 
--  **set_visibility_range_fade_mode**(value: VisibilityRangeFadeMode)
+- void **set_visibility_range_fade_mode**(value: VisibilityRangeFadeMode)
 - VisibilityRangeFadeMode **get_visibility_range_fade_mode**()
 
 Controls which instances will be faded when approaching the limits of the visibility range.
@@ -312,15 +314,15 @@ Controls which instances will be faded when approaching the limits of the visibi
 
 ## Method Descriptions
 
-[Variant](class_variant.md#class-variant) **get_instance_shader_parameter**(name: [StringName](class_stringname.md#class-stringname))
+Variant **get_instance_shader_parameter**(name: StringName) const
 
 Get the value of a shader parameter as set on this instance.
 
 ---
 
- **set_instance_shader_parameter**(name: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+void **set_instance_shader_parameter**(name: StringName, value: Variant)
 
-Set the value of a shader uniform for this instance only ([per-instance uniform](../tutorials/shaders/shader_reference/shading_language.html#per-instance-uniforms)). See also [ShaderMaterial.set_shader_parameter()](class_shadermaterial.md#class-shadermaterial-method-set-shader-parameter) to assign a uniform on all instances using the same [ShaderMaterial](class_shadermaterial.md#class-shadermaterial).
+Set the value of a shader uniform for this instance only ([per-instance uniform](../tutorials/shaders/shader_reference/shading_language.html#per-instance-uniforms)). See also ShaderMaterial.set_shader_parameter() to assign a uniform on all instances using the same ShaderMaterial.
 
 **Note:** For a shader uniform to be assignable on a per-instance basis, it *must* be defined with `instance uniform ...` rather than `uniform ...` in the shader code.
 

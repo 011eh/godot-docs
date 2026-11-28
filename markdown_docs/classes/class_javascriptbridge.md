@@ -1,6 +1,6 @@
 # JavaScriptBridge
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Singleton that connects the engine with the browser's JavaScript context in Web export.
 
@@ -16,17 +16,18 @@ The JavaScriptBridge singleton is implemented only in the Web export. It's used 
 
 ## Methods
 
-| [JavaScriptObject](class_javascriptobject.md#class-javascriptobject)   | create_callback(callable: [Callable](class_callable.md#class-callable))                                                                                                                                             |
-|------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Variant](class_variant.md#class-variant)                              | create_object(object: [String](class_string.md#class-string), ...)                                                                                                                                                    |
-|                                                                        | download_buffer(buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), name: [String](class_string.md#class-string), mime: [String](class_string.md#class-string) = "application/octet-stream") |
-| [Variant](class_variant.md#class-variant)                              | eval(code: [String](class_string.md#class-string), use_global_execution_context: [bool](class_bool.md#class-bool) = false)                                                                                                     |
-|                                                                        | force_fs_sync()                                                                                                                                                                                                       |
-| [JavaScriptObject](class_javascriptobject.md#class-javascriptobject)   | get_interface(interface: [String](class_string.md#class-string))                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                       | is_js_buffer(javascript_object: [JavaScriptObject](class_javascriptobject.md#class-javascriptobject))                                                                                                                  |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)      | js_buffer_to_packed_byte_array(javascript_buffer: [JavaScriptObject](class_javascriptobject.md#class-javascriptobject))                                                                              |
-| [bool](class_bool.md#class-bool)                                       | pwa_needs_update()                                                                                                                                                                                                 |
-| [Error](class_@globalscope.md#enum-globalscope-error)                  | pwa_update()                                                                                                                                                                                                             |
+| | |
+|---|---|
+| JavaScriptObject | create_callback(callable: Callable) |
+| Variant | create_object(object: String, ...) vararg |
+| void | download_buffer(buffer: PackedByteArray, name: String, mime: String = "application/octet-stream") |
+| Variant | eval(code: String, use_global_execution_context: bool = false) |
+| void | force_fs_sync() |
+| JavaScriptObject | get_interface(interface: String) |
+| bool | is_js_buffer(javascript_object: JavaScriptObject) |
+| PackedByteArray | js_buffer_to_packed_byte_array(javascript_buffer: JavaScriptObject) |
+| bool | pwa_needs_update() const |
+| Error | pwa_update() |
 
 ---
 
@@ -40,21 +41,21 @@ Emitted when an update for this progressive web app has been detected but is wai
 
 ## Method Descriptions
 
-[JavaScriptObject](class_javascriptobject.md#class-javascriptobject) **create_callback**(callable: [Callable](class_callable.md#class-callable))
+JavaScriptObject **create_callback**(callable: Callable)
 
-Creates a reference to a [Callable](class_callable.md#class-callable) that can be used as a callback by JavaScript. The reference must be kept until the callback happens, or it won't be called at all. See [JavaScriptObject](class_javascriptobject.md#class-javascriptobject) for usage.
+Creates a reference to a Callable that can be used as a callback by JavaScript. The reference must be kept until the callback happens, or it won't be called at all. See JavaScriptObject for usage.
 
-**Note:** The callback function must take exactly one [Array](class_array.md#class-array) argument, which is going to be the JavaScript [arguments object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments) converted to an array.
-
----
-
-[Variant](class_variant.md#class-variant) **create_object**(object: [String](class_string.md#class-string), ...)
-
-Creates a new JavaScript object using the `new` constructor. The `object` must a valid property of the JavaScript `window`. See [JavaScriptObject](class_javascriptobject.md#class-javascriptobject) for usage.
+**Note:** The callback function must take exactly one Array argument, which is going to be the JavaScript [arguments object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments) converted to an array.
 
 ---
 
- **download_buffer**(buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), name: [String](class_string.md#class-string), mime: [String](class_string.md#class-string) = "application/octet-stream")
+Variant **create_object**(object: String, ...) vararg
+
+Creates a new JavaScript object using the `new` constructor. The `object` must a valid property of the JavaScript `window`. See JavaScriptObject for usage.
+
+---
+
+void **download_buffer**(buffer: PackedByteArray, name: String, mime: String = "application/octet-stream")
 
 Prompts the user to download a file containing the specified `buffer`. The file will have the given `name` and `mime` type.
 
@@ -66,7 +67,7 @@ Prompts the user to download a file containing the specified `buffer`. The file 
 
 ---
 
-[Variant](class_variant.md#class-variant) **eval**(code: [String](class_string.md#class-string), use_global_execution_context: [bool](class_bool.md#class-bool) = false)
+Variant **eval**(code: String, use_global_execution_context: bool = false)
 
 Execute the string `code` as JavaScript code within the browser window. This is a call to the actual global JavaScript function `eval()`.
 
@@ -74,33 +75,33 @@ If `use_global_execution_context` is `true`, the code will be evaluated in the g
 
 ---
 
- **force_fs_sync**()
+void **force_fs_sync**()
 
 Force synchronization of the persistent file system (when enabled).
 
-**Note:** This is only useful for modules or extensions that can't use [FileAccess](class_fileaccess.md#class-fileaccess) to write files.
+**Note:** This is only useful for modules or extensions that can't use FileAccess to write files.
 
 ---
 
-[JavaScriptObject](class_javascriptobject.md#class-javascriptobject) **get_interface**(interface: [String](class_string.md#class-string))
+JavaScriptObject **get_interface**(interface: String)
 
-Returns an interface to a JavaScript object that can be used by scripts. The `interface` must be a valid property of the JavaScript `window`. The callback must accept a single [Array](class_array.md#class-array) argument, which will contain the JavaScript `arguments`. See [JavaScriptObject](class_javascriptobject.md#class-javascriptobject) for usage.
+Returns an interface to a JavaScript object that can be used by scripts. The `interface` must be a valid property of the JavaScript `window`. The callback must accept a single Array argument, which will contain the JavaScript `arguments`. See JavaScriptObject for usage.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_js_buffer**(javascript_object: [JavaScriptObject](class_javascriptobject.md#class-javascriptobject))
+bool **is_js_buffer**(javascript_object: JavaScriptObject)
 
 Returns `true` if the given `javascript_object` is of type [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), [DataView](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView), or one of the many [typed array objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray).
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **js_buffer_to_packed_byte_array**(javascript_buffer: [JavaScriptObject](class_javascriptobject.md#class-javascriptobject))
+PackedByteArray **js_buffer_to_packed_byte_array**(javascript_buffer: JavaScriptObject)
 
-Returns a copy of `javascript_buffer`'s contents as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray). See also is_js_buffer().
+Returns a copy of `javascript_buffer`'s contents as a PackedByteArray. See also is_js_buffer().
 
 ---
 
-[bool](class_bool.md#class-bool) **pwa_needs_update**()
+bool **pwa_needs_update**() const
 
 Returns `true` if a new version of the progressive web app is waiting to be activated.
 
@@ -108,7 +109,7 @@ Returns `true` if a new version of the progressive web app is waiting to be acti
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **pwa_update**()
+Error **pwa_update**()
 
 Performs the live update of the progressive web app. Forcing the new version to be installed and the page to be reloaded.
 

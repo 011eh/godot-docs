@@ -1,12 +1,12 @@
 # PacketPeerUDP
 
-**Inherits:** [PacketPeer](class_packetpeer.md#class-packetpeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PacketPeer **<** RefCounted **<** Object
 
 UDP packet peer.
 
 ## Description
 
-UDP packet peer. Can be used to send and receive raw UDP packets as well as [Variant](class_variant.md#class-variant)s.
+UDP packet peer. Can be used to send and receive raw UDP packets as well as Variants.
 
 **Example:** Send a packet:
 
@@ -41,26 +41,27 @@ func _process(_delta):
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | bind(port: [int](class_int.md#class-int), bind_address: [String](class_string.md#class-string) = "\*", recv_buf_size: [int](class_int.md#class-int) = 65536)   |
-|---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                         | close()                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | connect_to_host(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))                                                  |
-| [int](class_int.md#class-int)                           | get_local_port()                                                                                                                                     |
-| [String](class_string.md#class-string)                  | get_packet_ip()                                                                                                                                       |
-| [int](class_int.md#class-int)                           | get_packet_port()                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                        | is_bound()                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                        | is_socket_connected()                                                                                                                           |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | join_multicast_group(multicast_address: [String](class_string.md#class-string), interface_name: [String](class_string.md#class-string))        |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | leave_multicast_group(multicast_address: [String](class_string.md#class-string), interface_name: [String](class_string.md#class-string))      |
-|                                                         | set_broadcast_enabled(enabled: [bool](class_bool.md#class-bool))                                                                              |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | set_dest_address(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))                                                |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | wait()                                                                                                                                                         |
+| | |
+|---|---|
+| Error | bind(port: int, bind_address: String = "\*", recv_buf_size: int = 65536) |
+| void | close() |
+| Error | connect_to_host(host: String, port: int) |
+| int | get_local_port() const |
+| String | get_packet_ip() const |
+| int | get_packet_port() const |
+| bool | is_bound() const |
+| bool | is_socket_connected() const |
+| Error | join_multicast_group(multicast_address: String, interface_name: String) |
+| Error | leave_multicast_group(multicast_address: String, interface_name: String) |
+| void | set_broadcast_enabled(enabled: bool) |
+| Error | set_dest_address(host: String, port: int) |
+| Error | wait() |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **bind**(port: [int](class_int.md#class-int), bind_address: [String](class_string.md#class-string) = "\*", recv_buf_size: [int](class_int.md#class-int) = 65536)
+Error **bind**(port: int, bind_address: String = "\*", recv_buf_size: int = 65536)
 
 Binds this **PacketPeerUDP** to the specified `port` and `bind_address` with a buffer size `recv_buf_size`, allowing it to receive incoming packets.
 
@@ -72,67 +73,67 @@ If `bind_address` is set to any valid address (e.g. `"192.168.1.101"`, `"::1"`, 
 
 ---
 
- **close**()
+void **close**()
 
 Closes the **PacketPeerUDP**'s underlying UDP socket.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **connect_to_host**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))
+Error **connect_to_host**(host: String, port: int)
 
-Calling this method connects this UDP peer to the given `host`/`port` pair. UDP is in reality connectionless, so this option only means that incoming packets from different addresses are automatically discarded, and that outgoing packets are always sent to the connected address (future calls to set_dest_address() are not allowed). This method does not send any data to the remote peer, to do that, use [PacketPeer.put_var()](class_packetpeer.md#class-packetpeer-method-put-var) or [PacketPeer.put_packet()](class_packetpeer.md#class-packetpeer-method-put-packet) as usual. See also [UDPServer](class_udpserver.md#class-udpserver).
+Calling this method connects this UDP peer to the given `host`/`port` pair. UDP is in reality connectionless, so this option only means that incoming packets from different addresses are automatically discarded, and that outgoing packets are always sent to the connected address (future calls to set_dest_address() are not allowed). This method does not send any data to the remote peer, to do that, use PacketPeer.put_var() or PacketPeer.put_packet() as usual. See also UDPServer.
 
 **Note:** Connecting to the remote peer does not help to protect from malicious attacks like IP spoofing, etc. Think about using an encryption technique like TLS or DTLS if you feel like your application is transferring sensitive information.
 
 ---
 
-[int](class_int.md#class-int) **get_local_port**()
+int **get_local_port**() const
 
 Returns the local port to which this peer is bound.
 
 ---
 
-[String](class_string.md#class-string) **get_packet_ip**()
+String **get_packet_ip**() const
 
-Returns the IP of the remote peer that sent the last packet(that was received with [PacketPeer.get_packet()](class_packetpeer.md#class-packetpeer-method-get-packet) or [PacketPeer.get_var()](class_packetpeer.md#class-packetpeer-method-get-var)).
-
----
-
-[int](class_int.md#class-int) **get_packet_port**()
-
-Returns the port of the remote peer that sent the last packet(that was received with [PacketPeer.get_packet()](class_packetpeer.md#class-packetpeer-method-get-packet) or [PacketPeer.get_var()](class_packetpeer.md#class-packetpeer-method-get-var)).
+Returns the IP of the remote peer that sent the last packet(that was received with PacketPeer.get_packet() or PacketPeer.get_var()).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_bound**()
+int **get_packet_port**() const
+
+Returns the port of the remote peer that sent the last packet(that was received with PacketPeer.get_packet() or PacketPeer.get_var()).
+
+---
+
+bool **is_bound**() const
 
 Returns whether this **PacketPeerUDP** is bound to an address and can receive packets.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_socket_connected**()
+bool **is_socket_connected**() const
 
 Returns `true` if the UDP socket is open and has been connected to a remote address. See connect_to_host().
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **join_multicast_group**(multicast_address: [String](class_string.md#class-string), interface_name: [String](class_string.md#class-string))
+Error **join_multicast_group**(multicast_address: String, interface_name: String)
 
 Joins the multicast group specified by `multicast_address` using the interface identified by `interface_name`.
 
-You can join the same multicast group with multiple interfaces. Use [IP.get_local_interfaces()](class_ip.md#class-ip-method-get-local-interfaces) to know which are available.
+You can join the same multicast group with multiple interfaces. Use IP.get_local_interfaces() to know which are available.
 
 **Note:** Some Android devices might require the `CHANGE_WIFI_MULTICAST_STATE` permission for multicast to work.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **leave_multicast_group**(multicast_address: [String](class_string.md#class-string), interface_name: [String](class_string.md#class-string))
+Error **leave_multicast_group**(multicast_address: String, interface_name: String)
 
 Removes the interface identified by `interface_name` from the multicast group specified by `multicast_address`.
 
 ---
 
- **set_broadcast_enabled**(enabled: [bool](class_bool.md#class-bool))
+void **set_broadcast_enabled**(enabled: bool)
 
 Enable or disable sending of broadcast packets (e.g. `set_dest_address("255.255.255.255", 4343)`. This option is disabled by default.
 
@@ -140,7 +141,7 @@ Enable or disable sending of broadcast packets (e.g. `set_dest_address("255.255.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_dest_address**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))
+Error **set_dest_address**(host: String, port: int)
 
 Sets the destination address and port for sending packets and variables. A hostname will be resolved using DNS if needed.
 
@@ -148,7 +149,7 @@ Sets the destination address and port for sending packets and variables. A hostn
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **wait**()
+Error **wait**()
 
 Waits for a packet to arrive on the bound address. See bind().
 

@@ -1,34 +1,36 @@
 # HingeJoint3D
 
-**Inherits:** [Joint3D](class_joint3d.md#class-joint3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Joint3D **<** Node3D **<** Node **<** Object
 
 A physics joint that restricts the rotation of a 3D physics body around an axis relative to another physics body.
 
 ## Description
 
-A physics joint that restricts the rotation of a 3D physics body around an axis relative to another physics body. For example, Body A can be a [StaticBody3D](class_staticbody3d.md#class-staticbody3d) representing a door hinge that a [RigidBody3D](class_rigidbody3d.md#class-rigidbody3d) rotates around.
+A physics joint that restricts the rotation of a 3D physics body around an axis relative to another physics body. For example, Body A can be a StaticBody3D representing a door hinge that a RigidBody3D rotates around.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | angular_limit/bias             | `0.3`        |
-|---------------------------------------|-----------------------------------------------------------------------------------|--------------|
-| [bool](class_bool.md#class-bool)      | angular_limit/enable         | `false`      |
-| [float](class_float.md#class-float)   | angular_limit/lower           | `-1.5707964` |
-| [float](class_float.md#class-float)   | angular_limit/relaxation | `1.0`        |
-| [float](class_float.md#class-float)   | angular_limit/softness     | `0.9`        |
-| [float](class_float.md#class-float)   | angular_limit/upper           | `1.5707964`  |
-| [bool](class_bool.md#class-bool)      | motor/enable                         | `false`      |
-| [float](class_float.md#class-float)   | motor/max_impulse               | `1.0`        |
-| [float](class_float.md#class-float)   | motor/target_velocity       | `1.0`        |
-| [float](class_float.md#class-float)   | params/bias                           | `0.3`        |
+| | | |
+|---|---|---|
+| float | angular_limit/bias | `0.3` |
+| bool | angular_limit/enable | `false` |
+| float | angular_limit/lower | `-1.5707964` |
+| float | angular_limit/relaxation | `1.0` |
+| float | angular_limit/softness | `0.9` |
+| float | angular_limit/upper | `1.5707964` |
+| bool | motor/enable | `false` |
+| float | motor/max_impulse | `1.0` |
+| float | motor/target_velocity | `1.0` |
+| float | params/bias | `0.3` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)    | get_flag(flag: Flag)                                                  |
-|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float) | get_param(param: Param)                                             |
-|                                     | set_flag(flag: Flag, enabled: [bool](class_bool.md#class-bool))       |
-|                                     | set_param(param: Param, value: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| bool | get_flag(flag: Flag) const |
+| float | get_param(param: Param) const |
+| void | set_flag(flag: Flag, enabled: bool) |
+| void | set_param(param: Param, value: float) |
 
 ---
 
@@ -92,91 +94,91 @@ Represents the size of the Flag enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **angular_limit/bias** = `0.3`
+float **angular_limit/bias** = `0.3`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The speed with which the rotation across the axis perpendicular to the hinge gets corrected.
 
 ---
 
-[bool](class_bool.md#class-bool) **angular_limit/enable** = `false`
+bool **angular_limit/enable** = `false`
 
--  **set_flag**(flag: Flag, enabled: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flag) 
+- void **set_flag**(flag: Flag, enabled: bool)
+- bool **get_flag**(flag: Flag) const
 
 If `true`, the hinges maximum and minimum rotation, defined by angular_limit/lower and angular_limit/upper has effects.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/lower** = `-1.5707964`
+float **angular_limit/lower** = `-1.5707964`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The minimum rotation. Only active if angular_limit/enable is `true`.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/relaxation** = `1.0`
+float **angular_limit/relaxation** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The lower this value, the more the rotation gets slowed down.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/softness** = `0.9`
+float **angular_limit/softness** = `0.9`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 **Deprecated:** This property is never set by the engine and is kept for compatibility purposes.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/upper** = `1.5707964`
+float **angular_limit/upper** = `1.5707964`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The maximum rotation. Only active if angular_limit/enable is `true`.
 
 ---
 
-[bool](class_bool.md#class-bool) **motor/enable** = `false`
+bool **motor/enable** = `false`
 
--  **set_flag**(flag: Flag, enabled: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flag) 
+- void **set_flag**(flag: Flag, enabled: bool)
+- bool **get_flag**(flag: Flag) const
 
 When activated, a motor turns the hinge.
 
 ---
 
-[float](class_float.md#class-float) **motor/max_impulse** = `1.0`
+float **motor/max_impulse** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 Maximum acceleration for the motor.
 
 ---
 
-[float](class_float.md#class-float) **motor/target_velocity** = `1.0`
+float **motor/target_velocity** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 Target speed for the motor.
 
 ---
 
-[float](class_float.md#class-float) **params/bias** = `0.3`
+float **params/bias** = `0.3`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The speed with which the two bodies get pulled together when they move in different directions.
 
@@ -184,24 +186,24 @@ The speed with which the two bodies get pulled together when they move in differ
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **get_flag**(flag: Flag)
+bool **get_flag**(flag: Flag) const
 
 Returns the value of the specified flag.
 
 ---
 
-[float](class_float.md#class-float) **get_param**(param: Param)
+float **get_param**(param: Param) const
 
 Returns the value of the specified parameter.
 
 ---
 
- **set_flag**(flag: Flag, enabled: [bool](class_bool.md#class-bool))
+void **set_flag**(flag: Flag, enabled: bool)
 
 If `true`, enables the specified flag.
 
 ---
 
- **set_param**(param: Param, value: [float](class_float.md#class-float))
+void **set_param**(param: Param, value: float)
 
 Sets the value of the specified parameter.

@@ -4,7 +4,7 @@ A built-in data structure that holds a sequence of elements.
 
 ## Description
 
-An array data structure that can contain a sequence of elements of any [Variant](class_variant.md#class-variant) type by default. Values can optionally be constrained to a specific type by creating a *typed array*. Elements are accessed by a numerical index starting at `0`. Negative indices are used to count from the back (`-1` is the last element, `-2` is the second to last, etc.).
+An array data structure that can contain a sequence of elements of any Variant type by default. Values can optionally be constrained to a specific type by creating a *typed array*. Elements are accessed by a numerical index starting at `0`. Negative indices are used to count from the back (`-1` is the last element, `-2` is the second to last, etc.).
 
 GDScript
 
@@ -46,94 +46,97 @@ Godot.Collections.Array<int> typedArray = [1, 2, 3];
 
 **Note:** In a boolean context, an array will evaluate to `false` if it's empty (`[]`). Otherwise, an array will always evaluate to `true`.
 
-**Differences between packed arrays, typed arrays, and untyped arrays:** Packed arrays are generally faster to iterate on and modify compared to a typed array of the same type (e.g. [PackedInt64Array](class_packedint64array.md#class-packedint64array) versus `Array[int]`). Also, packed arrays consume less memory. As a downside, packed arrays are less flexible as they don't offer as many convenience methods such as map(). Typed arrays are in turn faster to iterate on and modify than untyped arrays.
+**Differences between packed arrays, typed arrays, and untyped arrays:** Packed arrays are generally faster to iterate on and modify compared to a typed array of the same type (e.g. PackedInt64Array versus `Array[int]`). Also, packed arrays consume less memory. As a downside, packed arrays are less flexible as they don't offer as many convenience methods such as map(). Typed arrays are in turn faster to iterate on and modify than untyped arrays.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Constructors
 
-| Array   | Array()                                                                                                                                                                                    |
-|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Array   | Array(base: Array, type: [int](class_int.md#class-int), class_name: [StringName](class_stringname.md#class-stringname), script: [Variant](class_variant.md#class-variant)) |
-| Array   | Array(from: Array)                                                                                                                                                         |
-| Array   | Array(from: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                             |
-| Array   | Array(from: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray))                                                                                                          |
-| Array   | Array(from: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))                                                                                                    |
-| Array   | Array(from: [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array))                                                                                                    |
-| Array   | Array(from: [PackedInt32Array](class_packedint32array.md#class-packedint32array))                                                                                                          |
-| Array   | Array(from: [PackedInt64Array](class_packedint64array.md#class-packedint64array))                                                                                                          |
-| Array   | Array(from: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))                                                                                                       |
-| Array   | Array(from: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))                                                                                                    |
-| Array   | Array(from: [PackedVector3Array](class_packedvector3array.md#class-packedvector3array))                                                                                                    |
-| Array   | Array(from: [PackedVector4Array](class_packedvector4array.md#class-packedvector4array))                                                                                                    |
+| | |
+|---|---|
+| Array | Array() |
+| Array | Array(base: Array, type: int, class_name: StringName, script: Variant) |
+| Array | Array(from: Array) |
+| Array | Array(from: PackedByteArray) |
+| Array | Array(from: PackedColorArray) |
+| Array | Array(from: PackedFloat32Array) |
+| Array | Array(from: PackedFloat64Array) |
+| Array | Array(from: PackedInt32Array) |
+| Array | Array(from: PackedInt64Array) |
+| Array | Array(from: PackedStringArray) |
+| Array | Array(from: PackedVector2Array) |
+| Array | Array(from: PackedVector3Array) |
+| Array | Array(from: PackedVector4Array) |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                   | all(method: [Callable](class_callable.md#class-callable))                                                                                                                               |
-|----------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                   | any(method: [Callable](class_callable.md#class-callable))                                                                                                                               |
-|                                                    | append(value: [Variant](class_variant.md#class-variant))                                                                                                                             |
-|                                                    | append_array(array: Array)                                                                                                                                     |
-|                                                    | assign(array: Array)                                                                                                                                                 |
-| [Variant](class_variant.md#class-variant)          | back()                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                      | bsearch(value: [Variant](class_variant.md#class-variant), before: [bool](class_bool.md#class-bool) = true)                                                                          |
-| [int](class_int.md#class-int)                      | bsearch_custom(value: [Variant](class_variant.md#class-variant), func: [Callable](class_callable.md#class-callable), before: [bool](class_bool.md#class-bool) = true)        |
-|                                                    | clear()                                                                                                                                                                               |
-| [int](class_int.md#class-int)                      | count(value: [Variant](class_variant.md#class-variant))                                                                                                                               |
-| Array                              | duplicate(deep: [bool](class_bool.md#class-bool) = false)                                                                                                                         |
-| Array                              | duplicate_deep(deep_subresources_mode: [int](class_int.md#class-int) = 1)                                                                                                    |
-|                                                    | erase(value: [Variant](class_variant.md#class-variant))                                                                                                                               |
-|                                                    | fill(value: [Variant](class_variant.md#class-variant))                                                                                                                                 |
-| Array                              | filter(method: [Callable](class_callable.md#class-callable))                                                                                                                         |
-| [int](class_int.md#class-int)                      | find(what: [Variant](class_variant.md#class-variant), from: [int](class_int.md#class-int) = 0)                                                                                         |
-| [int](class_int.md#class-int)                      | find_custom(method: [Callable](class_callable.md#class-callable), from: [int](class_int.md#class-int) = 0)                                                                      |
-| [Variant](class_variant.md#class-variant)          | front()                                                                                                                                                                               |
-| [Variant](class_variant.md#class-variant)          | get(index: [int](class_int.md#class-int))                                                                                                                                               |
-| [int](class_int.md#class-int)                      | get_typed_builtin()                                                                                                                                                       |
-| [StringName](class_stringname.md#class-stringname) | get_typed_class_name()                                                                                                                                                 |
-| [Variant](class_variant.md#class-variant)          | get_typed_script()                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                   | has(value: [Variant](class_variant.md#class-variant))                                                                                                                                   |
-| [int](class_int.md#class-int)                      | hash()                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                      | insert(position: [int](class_int.md#class-int), value: [Variant](class_variant.md#class-variant))                                                                                    |
-| [bool](class_bool.md#class-bool)                   | is_empty()                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                   | is_read_only()                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                   | is_same_typed(array: Array)                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                   | is_typed()                                                                                                                                                                         |
-|                                                    | make_read_only()                                                                                                                                                             |
-| Array                              | map(method: [Callable](class_callable.md#class-callable))                                                                                                                               |
-| [Variant](class_variant.md#class-variant)          | max()                                                                                                                                                                                   |
-| [Variant](class_variant.md#class-variant)          | min()                                                                                                                                                                                   |
-| [Variant](class_variant.md#class-variant)          | pick_random()                                                                                                                                                                   |
-| [Variant](class_variant.md#class-variant)          | pop_at(position: [int](class_int.md#class-int))                                                                                                                                      |
-| [Variant](class_variant.md#class-variant)          | pop_back()                                                                                                                                                                         |
-| [Variant](class_variant.md#class-variant)          | pop_front()                                                                                                                                                                       |
-|                                                    | push_back(value: [Variant](class_variant.md#class-variant))                                                                                                                       |
-|                                                    | push_front(value: [Variant](class_variant.md#class-variant))                                                                                                                     |
-| [Variant](class_variant.md#class-variant)          | reduce(method: [Callable](class_callable.md#class-callable), accum: [Variant](class_variant.md#class-variant) = null)                                                                |
-|                                                    | remove_at(position: [int](class_int.md#class-int))                                                                                                                                |
-| [int](class_int.md#class-int)                      | resize(size: [int](class_int.md#class-int))                                                                                                                                          |
-|                                                    | reverse()                                                                                                                                                                           |
-| [int](class_int.md#class-int)                      | rfind(what: [Variant](class_variant.md#class-variant), from: [int](class_int.md#class-int) = -1)                                                                                      |
-| [int](class_int.md#class-int)                      | rfind_custom(method: [Callable](class_callable.md#class-callable), from: [int](class_int.md#class-int) = -1)                                                                   |
-|                                                    | set(index: [int](class_int.md#class-int), value: [Variant](class_variant.md#class-variant))                                                                                             |
-|                                                    | shuffle()                                                                                                                                                                           |
-| [int](class_int.md#class-int)                      | size()                                                                                                                                                                                 |
-| Array                              | slice(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647, step: [int](class_int.md#class-int) = 1, deep: [bool](class_bool.md#class-bool) = false) |
-|                                                    | sort()                                                                                                                                                                                 |
-|                                                    | sort_custom(func: [Callable](class_callable.md#class-callable))                                                                                                                 |
+| | |
+|---|---|
+| bool | all(method: Callable) const |
+| bool | any(method: Callable) const |
+| void | append(value: Variant) |
+| void | append_array(array: Array) |
+| void | assign(array: Array) |
+| Variant | back() const |
+| int | bsearch(value: Variant, before: bool = true) const |
+| int | bsearch_custom(value: Variant, func: Callable, before: bool = true) const |
+| void | clear() |
+| int | count(value: Variant) const |
+| Array | duplicate(deep: bool = false) const |
+| Array | duplicate_deep(deep_subresources_mode: int = 1) const |
+| void | erase(value: Variant) |
+| void | fill(value: Variant) |
+| Array | filter(method: Callable) const |
+| int | find(what: Variant, from: int = 0) const |
+| int | find_custom(method: Callable, from: int = 0) const |
+| Variant | front() const |
+| Variant | get(index: int) const |
+| int | get_typed_builtin() const |
+| StringName | get_typed_class_name() const |
+| Variant | get_typed_script() const |
+| bool | has(value: Variant) const |
+| int | hash() const |
+| int | insert(position: int, value: Variant) |
+| bool | is_empty() const |
+| bool | is_read_only() const |
+| bool | is_same_typed(array: Array) const |
+| bool | is_typed() const |
+| void | make_read_only() |
+| Array | map(method: Callable) const |
+| Variant | max() const |
+| Variant | min() const |
+| Variant | pick_random() const |
+| Variant | pop_at(position: int) |
+| Variant | pop_back() |
+| Variant | pop_front() |
+| void | push_back(value: Variant) |
+| void | push_front(value: Variant) |
+| Variant | reduce(method: Callable, accum: Variant = null) const |
+| void | remove_at(position: int) |
+| int | resize(size: int) |
+| void | reverse() |
+| int | rfind(what: Variant, from: int = -1) const |
+| int | rfind_custom(method: Callable, from: int = -1) const |
+| void | set(index: int, value: Variant) |
+| void | shuffle() |
+| int | size() const |
+| Array | slice(begin: int, end: int = 2147483647, step: int = 1, deep: bool = false) const |
+| void | sort() |
+| void | sort_custom(func: Callable) |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)          | operator !=(right: Array)       |
-|-------------------------------------------|------------------------------------------------------------------------------------|
-| Array                     | operator +(right: Array)        |
-| [bool](class_bool.md#class-bool)          | operator <(right: Array)         |
-| [bool](class_bool.md#class-bool)          | operator <=(right: Array)       |
-| [bool](class_bool.md#class-bool)          | operator ==(right: Array)        |
-| [bool](class_bool.md#class-bool)          | operator >(right: Array)         |
-| [bool](class_bool.md#class-bool)          | operator >=(right: Array)       |
-| [Variant](class_variant.md#class-variant) | operator [](index: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| bool | operator !=(right: Array) |
+| Array | operator +(right: Array) |
+| bool | operator <(right: Array) |
+| bool | operator <=(right: Array) |
+| bool | operator ==(right: Array) |
+| bool | operator >(right: Array) |
+| bool | operator >=(right: Array) |
+| Variant | operator [](index: int) |
 
 ---
 
@@ -145,15 +148,15 @@ Constructs an empty **Array**.
 
 ---
 
-Array **Array**(base: Array, type: [int](class_int.md#class-int), class_name: [StringName](class_stringname.md#class-stringname), script: [Variant](class_variant.md#class-variant))
+Array **Array**(base: Array, type: int, class_name: StringName, script: Variant)
 
 Creates a typed array from the `base` array. A typed array can only contain elements of the given type, or that inherit from the given class, as described by this constructor's parameters:
 
-- `type` is the built-in [Variant](class_variant.md#class-variant) type, as one the [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) constants.
-- `class_name` is the built-in class name (see [Object.get_class()](class_object.md#class-object-method-get-class)).
-- `script` is the associated script. It must be a [Script](class_script.md#class-script) instance or `null`.
+- `type` is the built-in Variant type, as one the Variant.Type constants.
+- `class_name` is the built-in class name (see Object.get_class()).
+- `script` is the associated script. It must be a Script instance or `null`.
 
-If `type` is not [@GlobalScope.TYPE_OBJECT](class_@globalscope.md#class-globalscope-constant-type-object), `class_name` must be an empty [StringName](class_stringname.md#class-stringname) and `script` must be `null`.
+If `type` is not @GlobalScope.TYPE_OBJECT, `class_name` must be an empty StringName and `script` must be `null`.
 
 ```gdscript
 class_name Sword
@@ -189,73 +192,73 @@ Returns the same array as `from`. If you need a copy of the array, use duplicate
 
 ---
 
-Array **Array**(from: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Array **Array**(from: PackedByteArray)
 
-Constructs an array from a [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
-
----
-
-Array **Array**(from: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray))
-
-Constructs an array from a [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray).
+Constructs an array from a PackedByteArray.
 
 ---
 
-Array **Array**(from: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))
+Array **Array**(from: PackedColorArray)
 
-Constructs an array from a [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array).
-
----
-
-Array **Array**(from: [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array))
-
-Constructs an array from a [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array).
+Constructs an array from a PackedColorArray.
 
 ---
 
-Array **Array**(from: [PackedInt32Array](class_packedint32array.md#class-packedint32array))
+Array **Array**(from: PackedFloat32Array)
 
-Constructs an array from a [PackedInt32Array](class_packedint32array.md#class-packedint32array).
-
----
-
-Array **Array**(from: [PackedInt64Array](class_packedint64array.md#class-packedint64array))
-
-Constructs an array from a [PackedInt64Array](class_packedint64array.md#class-packedint64array).
+Constructs an array from a PackedFloat32Array.
 
 ---
 
-Array **Array**(from: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+Array **Array**(from: PackedFloat64Array)
 
-Constructs an array from a [PackedStringArray](class_packedstringarray.md#class-packedstringarray).
-
----
-
-Array **Array**(from: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))
-
-Constructs an array from a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array).
+Constructs an array from a PackedFloat64Array.
 
 ---
 
-Array **Array**(from: [PackedVector3Array](class_packedvector3array.md#class-packedvector3array))
+Array **Array**(from: PackedInt32Array)
 
-Constructs an array from a [PackedVector3Array](class_packedvector3array.md#class-packedvector3array).
+Constructs an array from a PackedInt32Array.
 
 ---
 
-Array **Array**(from: [PackedVector4Array](class_packedvector4array.md#class-packedvector4array))
+Array **Array**(from: PackedInt64Array)
 
-Constructs an array from a [PackedVector4Array](class_packedvector4array.md#class-packedvector4array).
+Constructs an array from a PackedInt64Array.
+
+---
+
+Array **Array**(from: PackedStringArray)
+
+Constructs an array from a PackedStringArray.
+
+---
+
+Array **Array**(from: PackedVector2Array)
+
+Constructs an array from a PackedVector2Array.
+
+---
+
+Array **Array**(from: PackedVector3Array)
+
+Constructs an array from a PackedVector3Array.
+
+---
+
+Array **Array**(from: PackedVector4Array)
+
+Constructs an array from a PackedVector4Array.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **all**(method: [Callable](class_callable.md#class-callable))
+bool **all**(method: Callable) const
 
-Calls the given [Callable](class_callable.md#class-callable) on each element in the array and returns `true` if the [Callable](class_callable.md#class-callable) returns `true` for *all* elements in the array. If the [Callable](class_callable.md#class-callable) returns `false` for one array element or more, this method returns `false`.
+Calls the given Callable on each element in the array and returns `true` if the Callable returns `true` for *all* elements in the array. If the Callable returns `false` for one array element or more, this method returns `false`.
 
-The `method` should take one [Variant](class_variant.md#class-variant) parameter (the current array element) and return a [bool](class_bool.md#class-bool).
+The `method` should take one Variant parameter (the current array element) and return a bool.
 
 GDScript
 
@@ -305,11 +308,11 @@ See also any(), filter(), map() and reduce().
 
 ---
 
-[bool](class_bool.md#class-bool) **any**(method: [Callable](class_callable.md#class-callable))
+bool **any**(method: Callable) const
 
-Calls the given [Callable](class_callable.md#class-callable) on each element in the array and returns `true` if the [Callable](class_callable.md#class-callable) returns `true` for *one or more* elements in the array. If the [Callable](class_callable.md#class-callable) returns `false` for all elements in the array, this method returns `false`.
+Calls the given Callable on each element in the array and returns `true` if the Callable returns `true` for *one or more* elements in the array. If the Callable returns `false` for all elements in the array, this method returns `false`.
 
-The `method` should take one [Variant](class_variant.md#class-variant) parameter (the current array element) and return a [bool](class_bool.md#class-bool).
+The `method` should take one Variant parameter (the current array element) and return a bool.
 
 ```gdscript
 func greater_than_5(number):
@@ -333,13 +336,13 @@ See also all(), filter(), map() and reduce().
 
 ---
 
- **append**(value: [Variant](class_variant.md#class-variant))
+void **append**(value: Variant)
 
 Appends `value` at the end of the array (alias of push_back()).
 
 ---
 
- **append_array**(array: Array)
+void **append_array**(array: Array)
 
 Appends another `array` at the end of this array.
 
@@ -352,13 +355,13 @@ print(numbers) # Prints [1, 2, 3, 4, 5, 6]
 
 ---
 
- **assign**(array: Array)
+void **assign**(array: Array)
 
 Assigns elements of another `array` into the array. Resizes the array to match `array`. Performs type conversions if the array is typed.
 
 ---
 
-[Variant](class_variant.md#class-variant) **back**()
+Variant **back**() const
 
 Returns the last element of the array. If the array is empty, fails and returns `null`. See also front().
 
@@ -366,7 +369,7 @@ Returns the last element of the array. If the array is empty, fails and returns 
 
 ---
 
-[int](class_int.md#class-int) **bsearch**(value: [Variant](class_variant.md#class-variant), before: [bool](class_bool.md#class-bool) = true)
+int **bsearch**(value: Variant, before: bool = true) const
 
 Returns the index of `value` in the sorted array. If it cannot be found, returns where `value` should be inserted to keep the array sorted. The algorithm used is [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 
@@ -388,7 +391,7 @@ print(fruits.bsearch("Lemon", false)) # Prints 3, points at "Orange".
 
 ---
 
-[int](class_int.md#class-int) **bsearch_custom**(value: [Variant](class_variant.md#class-variant), func: [Callable](class_callable.md#class-callable), before: [bool](class_bool.md#class-bool) = true)
+int **bsearch_custom**(value: Variant, func: Callable, before: bool = true) const
 
 Returns the index of `value` in the sorted array. If it cannot be found, returns where `value` should be inserted to keep the array sorted (using `func` for the comparisons). The algorithm used is [binary search](https://en.wikipedia.org/wiki/Binary_search_algorithm).
 
@@ -421,13 +424,13 @@ func _ready():
 
 ---
 
- **clear**()
+void **clear**()
 
 Removes all elements from the array. This is equivalent to using resize() with a size of `0`.
 
 ---
 
-[int](class_int.md#class-int) **count**(value: [Variant](class_variant.md#class-variant))
+int **count**(value: Variant) const
 
 Returns the number of times an element is in the array.
 
@@ -435,25 +438,25 @@ To count how many elements in an array satisfy a condition, see reduce().
 
 ---
 
-Array **duplicate**(deep: [bool](class_bool.md#class-bool) = false)
+Array **duplicate**(deep: bool = false) const
 
 Returns a new copy of the array.
 
-By default, a **shallow** copy is returned: all nested **Array**, [Dictionary](class_dictionary.md#class-dictionary), and [Resource](class_resource.md#class-resource) elements are shared with the original array. Modifying any of those in one array will also affect them in the other.
+By default, a **shallow** copy is returned: all nested **Array**, Dictionary, and Resource elements are shared with the original array. Modifying any of those in one array will also affect them in the other.
 
-If `deep` is `true`, a **deep** copy is returned: all nested arrays and dictionaries are also duplicated (recursively). Any [Resource](class_resource.md#class-resource) is still shared with the original array, though.
+If `deep` is `true`, a **deep** copy is returned: all nested arrays and dictionaries are also duplicated (recursively). Any Resource is still shared with the original array, though.
 
 ---
 
-Array **duplicate_deep**(deep_subresources_mode: [int](class_int.md#class-int) = 1)
+Array **duplicate_deep**(deep_subresources_mode: int = 1) const
 
 Duplicates this array, deeply, like duplicate() when passing `true`, with extra control over how subresources are handled.
 
-`deep_subresources_mode` must be one of the values from [DeepDuplicateMode](class_resource.md#enum-resource-deepduplicatemode). By default, only internal resources will be duplicated (recursively).
+`deep_subresources_mode` must be one of the values from DeepDuplicateMode. By default, only internal resources will be duplicated (recursively).
 
 ---
 
- **erase**(value: [Variant](class_variant.md#class-variant))
+void **erase**(value: Variant)
 
 Finds and removes the first occurrence of `value` from the array. If `value` does not exist in the array, nothing happens. To remove an element by index, use remove_at() instead.
 
@@ -463,7 +466,7 @@ Finds and removes the first occurrence of `value` from the array. If `value` doe
 
 ---
 
- **fill**(value: [Variant](class_variant.md#class-variant))
+void **fill**(value: Variant)
 
 Assigns the given `value` to all elements in the array.
 
@@ -487,13 +490,13 @@ array.Fill(2);
 GD.Print(array); // Prints [2, 2, 2, 2, 2]
 ```
 
-**Note:** If `value` is a [Variant](class_variant.md#class-variant) passed by reference ([Object](class_object.md#class-object)-derived, **Array**, [Dictionary](class_dictionary.md#class-dictionary), etc.), the array will be filled with references to the same `value`, which are not duplicates.
+**Note:** If `value` is a Variant passed by reference (Object-derived, **Array**, Dictionary, etc.), the array will be filled with references to the same `value`, which are not duplicates.
 
 ---
 
-Array **filter**(method: [Callable](class_callable.md#class-callable))
+Array **filter**(method: Callable) const
 
-Calls the given [Callable](class_callable.md#class-callable) on each element in the array and returns a new, filtered **Array**.
+Calls the given Callable on each element in the array and returns a new, filtered **Array**.
 
 The `method` receives one of the array elements as an argument, and should return `true` to add the element to the filtered array, or `false` to exclude it.
 
@@ -512,21 +515,21 @@ See also any(), all(), map() and reduce().
 
 ---
 
-[int](class_int.md#class-int) **find**(what: [Variant](class_variant.md#class-variant), from: [int](class_int.md#class-int) = 0)
+int **find**(what: Variant, from: int = 0) const
 
 Returns the index of the **first** occurrence of `what` in this array, or `-1` if there are none. The search's start can be specified with `from`, continuing to the end of the array.
 
 **Note:** If you just want to know whether the array contains `what`, use has() (`Contains` in C#). In GDScript, you may also use the `in` operator.
 
-**Note:** For performance reasons, the search is affected by `what`'s [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type). For example, `7` ([int](class_int.md#class-int)) and `7.0` ([float](class_float.md#class-float)) are not considered equal for this method.
+**Note:** For performance reasons, the search is affected by `what`'s Variant.Type. For example, `7` (int) and `7.0` (float) are not considered equal for this method.
 
 ---
 
-[int](class_int.md#class-int) **find_custom**(method: [Callable](class_callable.md#class-callable), from: [int](class_int.md#class-int) = 0)
+int **find_custom**(method: Callable, from: int = 0) const
 
 Returns the index of the **first** element in the array that causes `method` to return `true`, or `-1` if there are none. The search's start can be specified with `from`, continuing to the end of the array.
 
-`method` is a callable that takes an element of the array, and returns a [bool](class_bool.md#class-bool).
+`method` is a callable that takes an element of the array, and returns a bool.
 
 **Note:** If you just want to know whether the array contains *anything* that satisfies `method`, use any().
 
@@ -549,7 +552,7 @@ func _ready():
 
 ---
 
-[Variant](class_variant.md#class-variant) **front**()
+Variant **front**() const
 
 Returns the first element of the array. If the array is empty, fails and returns `null`. See also back().
 
@@ -557,7 +560,7 @@ Returns the first element of the array. If the array is empty, fails and returns
 
 ---
 
-[Variant](class_variant.md#class-variant) **get**(index: [int](class_int.md#class-int))
+Variant **get**(index: int) const
 
 Returns the element at the given `index` in the array. If `index` is out-of-bounds or negative, this method fails and returns `null`.
 
@@ -565,25 +568,25 @@ This method is similar (but not identical) to the `[]` operator. Most notably, w
 
 ---
 
-[int](class_int.md#class-int) **get_typed_builtin**()
+int **get_typed_builtin**() const
 
-Returns the built-in [Variant](class_variant.md#class-variant) type of the typed array as a [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) constant. If the array is not typed, returns [@GlobalScope.TYPE_NIL](class_@globalscope.md#class-globalscope-constant-type-nil). See also is_typed().
-
----
-
-[StringName](class_stringname.md#class-stringname) **get_typed_class_name**()
-
-Returns the **built-in** class name of the typed array, if the built-in [Variant](class_variant.md#class-variant) type [@GlobalScope.TYPE_OBJECT](class_@globalscope.md#class-globalscope-constant-type-object). Otherwise, returns an empty [StringName](class_stringname.md#class-stringname). See also is_typed() and [Object.get_class()](class_object.md#class-object-method-get-class).
+Returns the built-in Variant type of the typed array as a Variant.Type constant. If the array is not typed, returns @GlobalScope.TYPE_NIL. See also is_typed().
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_typed_script**()
+StringName **get_typed_class_name**() const
 
-Returns the [Script](class_script.md#class-script) instance associated with this typed array, or `null` if it does not exist. See also is_typed().
+Returns the **built-in** class name of the typed array, if the built-in Variant type @GlobalScope.TYPE_OBJECT. Otherwise, returns an empty StringName. See also is_typed() and Object.get_class().
 
 ---
 
-[bool](class_bool.md#class-bool) **has**(value: [Variant](class_variant.md#class-variant))
+Variant **get_typed_script**() const
+
+Returns the Script instance associated with this typed array, or `null` if it does not exist. See also is_typed().
+
+---
+
+bool **has**(value: Variant) const
 
 Returns `true` if the array contains the given `value`.
 
@@ -614,11 +617,11 @@ if 4 in [2, 4, 6, 8]:
     print("4 is here!") # Will be printed.
 ```
 
-**Note:** For performance reasons, the search is affected by the `value`'s [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type). For example, `7` ([int](class_int.md#class-int)) and `7.0` ([float](class_float.md#class-float)) are not considered equal for this method.
+**Note:** For performance reasons, the search is affected by the `value`'s Variant.Type. For example, `7` (int) and `7.0` (float) are not considered equal for this method.
 
 ---
 
-[int](class_int.md#class-int) **hash**()
+int **hash**() const
 
 Returns a hashed 32-bit integer value representing the array and its contents.
 
@@ -626,23 +629,23 @@ Returns a hashed 32-bit integer value representing the array and its contents.
 
 ---
 
-[int](class_int.md#class-int) **insert**(position: [int](class_int.md#class-int), value: [Variant](class_variant.md#class-variant))
+int **insert**(position: int, value: Variant)
 
 Inserts a new element (`value`) at a given index (`position`) in the array. `position` should be between `0` and the array's size(). If negative, `position` is considered relative to the end of the array.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) constants if this method fails.
+Returns @GlobalScope.OK on success, or one of the other Error constants if this method fails.
 
 **Note:** Every element's index after `position` needs to be shifted forward, which may have a noticeable performance cost, especially on larger arrays.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the array is empty (`[]`). See also size().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_read_only**()
+bool **is_read_only**() const
 
 Returns `true` if the array is read-only. See make_read_only().
 
@@ -650,15 +653,15 @@ In GDScript, arrays are automatically read-only if declared with the `const` key
 
 ---
 
-[bool](class_bool.md#class-bool) **is_same_typed**(array: Array)
+bool **is_same_typed**(array: Array) const
 
 Returns `true` if this array is typed the same as the given `array`. See also is_typed().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_typed**()
+bool **is_typed**() const
 
-Returns `true` if the array is typed. Typed arrays can only contain elements of a specific type, as defined by the typed array constructor. The methods of a typed array are still expected to return a generic [Variant](class_variant.md#class-variant).
+Returns `true` if the array is typed. Typed arrays can only contain elements of a specific type, as defined by the typed array constructor. The methods of a typed array are still expected to return a generic Variant.
 
 In GDScript, it is possible to define a typed array with static typing:
 
@@ -669,7 +672,7 @@ print(numbers.is_typed()) # Prints true
 
 ---
 
- **make_read_only**()
+void **make_read_only**()
 
 Makes the array read-only. The array's elements cannot be overridden with different values, and their order cannot change. Does not apply to nested elements, such as dictionaries.
 
@@ -677,11 +680,11 @@ In GDScript, arrays are automatically read-only if declared with the `const` key
 
 ---
 
-Array **map**(method: [Callable](class_callable.md#class-callable))
+Array **map**(method: Callable) const
 
-Calls the given [Callable](class_callable.md#class-callable) for each element in the array and returns a new array filled with values returned by the `method`.
+Calls the given Callable for each element in the array and returns a new array filled with values returned by the `method`.
 
-The `method` should take one [Variant](class_variant.md#class-variant) parameter (the current array element) and can return any [Variant](class_variant.md#class-variant).
+The `method` should take one Variant parameter (the current array element) and can return any Variant.
 
 ```gdscript
 func double(number):
@@ -698,7 +701,7 @@ See also filter(), reduce(), any() and all().
 
 ---
 
-[Variant](class_variant.md#class-variant) **max**()
+Variant **max**() const
 
 Returns the maximum value contained in the array, if all elements can be compared. Otherwise, returns `null`. See also min().
 
@@ -706,13 +709,13 @@ To find the maximum value using a custom comparator, you can use reduce().
 
 ---
 
-[Variant](class_variant.md#class-variant) **min**()
+Variant **min**() const
 
 Returns the minimum value contained in the array, if all elements can be compared. Otherwise, returns `null`. See also max().
 
 ---
 
-[Variant](class_variant.md#class-variant) **pick_random**()
+Variant **pick_random**() const
 
 Returns a random element from the array. Generates an error and returns `null` if the array is empty.
 
@@ -730,11 +733,11 @@ Godot.Collections.Array array = [1, 2, 3.25f, "Hi"];
 GD.Print(array.PickRandom()); // May print 1, 2, 3.25, or "Hi".
 ```
 
-**Note:** Like many similar functions in the engine (such as [@GlobalScope.randi()](class_@globalscope.md#class-globalscope-method-randi) or shuffle()), this method uses a common, global random seed. To get a predictable outcome from this method, see [@GlobalScope.seed()](class_@globalscope.md#class-globalscope-method-seed).
+**Note:** Like many similar functions in the engine (such as @GlobalScope.randi() or shuffle()), this method uses a common, global random seed. To get a predictable outcome from this method, see @GlobalScope.seed().
 
 ---
 
-[Variant](class_variant.md#class-variant) **pop_at**(position: [int](class_int.md#class-int))
+Variant **pop_at**(position: int)
 
 Removes and returns the element of the array at index `position`. If negative, `position` is considered relative to the end of the array. Returns `null` if the array is empty. If `position` is out of bounds, an error message is also generated.
 
@@ -742,13 +745,13 @@ Removes and returns the element of the array at index `position`. If negative, `
 
 ---
 
-[Variant](class_variant.md#class-variant) **pop_back**()
+Variant **pop_back**()
 
 Removes and returns the last element of the array. Returns `null` if the array is empty, without generating an error. See also pop_front().
 
 ---
 
-[Variant](class_variant.md#class-variant) **pop_front**()
+Variant **pop_front**()
 
 Removes and returns the first element of the array. Returns `null` if the array is empty, without generating an error. See also pop_back().
 
@@ -756,13 +759,13 @@ Removes and returns the first element of the array. Returns `null` if the array 
 
 ---
 
- **push_back**(value: [Variant](class_variant.md#class-variant))
+void **push_back**(value: Variant)
 
 Appends an element at the end of the array. See also push_front().
 
 ---
 
- **push_front**(value: [Variant](class_variant.md#class-variant))
+void **push_front**(value: Variant)
 
 Adds an element at the beginning of the array. See also push_back().
 
@@ -770,9 +773,9 @@ Adds an element at the beginning of the array. See also push_back().
 
 ---
 
-[Variant](class_variant.md#class-variant) **reduce**(method: [Callable](class_callable.md#class-callable), accum: [Variant](class_variant.md#class-variant) = null)
+Variant **reduce**(method: Callable, accum: Variant = null) const
 
-Calls the given [Callable](class_callable.md#class-callable) for each element in array, accumulates the result in `accum`, then returns it.
+Calls the given Callable for each element in array, accumulates the result in `accum`, then returns it.
 
 The `method` takes two arguments: the current value of `accum` and the current array element. If `accum` is `null` (as by default), the iteration will start from the second element, with the first one used as initial value of `accum`.
 
@@ -818,7 +821,7 @@ See also map(), filter(), any(), and all().
 
 ---
 
- **remove_at**(position: [int](class_int.md#class-int))
+void **remove_at**(position: int)
 
 Removes the element from the array at the given index (`position`). If the index is out of bounds, this method fails. If the index is negative, `position` is considered relative to the end of the array.
 
@@ -828,55 +831,55 @@ If you need to return the removed element, use pop_at(). To remove an element by
 
 ---
 
-[int](class_int.md#class-int) **resize**(size: [int](class_int.md#class-int))
+int **resize**(size: int)
 
 Sets the array's number of elements to `size`. If `size` is smaller than the array's current size, the elements at the end are removed. If `size` is greater, new default elements (usually `null`) are added, depending on the array's type.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the following [Error](class_@globalscope.md#enum-globalscope-error) constants if this method fails: [@GlobalScope.ERR_LOCKED](class_@globalscope.md#class-globalscope-constant-err-locked) if the array is read-only, [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) if the size is negative, or [@GlobalScope.ERR_OUT_OF_MEMORY](class_@globalscope.md#class-globalscope-constant-err-out-of-memory) if allocations fail. Use size() to find the actual size of the array after resize.
+Returns @GlobalScope.OK on success, or one of the following Error constants if this method fails: @GlobalScope.ERR_LOCKED if the array is read-only, @GlobalScope.ERR_INVALID_PARAMETER if the size is negative, or @GlobalScope.ERR_OUT_OF_MEMORY if allocations fail. Use size() to find the actual size of the array after resize.
 
 **Note:** Calling this method once and assigning the new values is faster than calling append() for every new element.
 
 ---
 
- **reverse**()
+void **reverse**()
 
 Reverses the order of all elements in the array.
 
 ---
 
-[int](class_int.md#class-int) **rfind**(what: [Variant](class_variant.md#class-variant), from: [int](class_int.md#class-int) = -1)
+int **rfind**(what: Variant, from: int = -1) const
 
 Returns the index of the **last** occurrence of `what` in this array, or `-1` if there are none. The search's start can be specified with `from`, continuing to the beginning of the array. This method is the reverse of find().
 
 ---
 
-[int](class_int.md#class-int) **rfind_custom**(method: [Callable](class_callable.md#class-callable), from: [int](class_int.md#class-int) = -1)
+int **rfind_custom**(method: Callable, from: int = -1) const
 
 Returns the index of the **last** element of the array that causes `method` to return `true`, or `-1` if there are none. The search's start can be specified with `from`, continuing to the beginning of the array. This method is the reverse of find_custom().
 
 ---
 
- **set**(index: [int](class_int.md#class-int), value: [Variant](class_variant.md#class-variant))
+void **set**(index: int, value: Variant)
 
 Sets the value of the element at the given `index` to the given `value`. This will not change the size of the array, it only changes the value at an index already in the array. This is the same as using the `[]` operator (`array[index] = value`).
 
 ---
 
- **shuffle**()
+void **shuffle**()
 
 Shuffles all elements of the array in a random order.
 
-**Note:** Like many similar functions in the engine (such as [@GlobalScope.randi()](class_@globalscope.md#class-globalscope-method-randi) or pick_random()), this method uses a common, global random seed. To get a predictable outcome from this method, see [@GlobalScope.seed()](class_@globalscope.md#class-globalscope-method-seed).
+**Note:** Like many similar functions in the engine (such as @GlobalScope.randi() or pick_random()), this method uses a common, global random seed. To get a predictable outcome from this method, see @GlobalScope.seed().
 
 ---
 
-[int](class_int.md#class-int) **size**()
+int **size**() const
 
 Returns the number of elements in the array. Empty arrays (`[]`) always return `0`. See also is_empty().
 
 ---
 
-Array **slice**(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647, step: [int](class_int.md#class-int) = 1, deep: [bool](class_bool.md#class-bool) = false)
+Array **slice**(begin: int, end: int = 2147483647, step: int = 1, deep: bool = false) const
 
 Returns a new **Array** containing this array's elements, from index `begin` (inclusive) to `end` (exclusive), every `step` elements.
 
@@ -884,7 +887,7 @@ If either `begin` or `end` are negative, their value is relative to the end of t
 
 If `step` is negative, this method iterates through the array in reverse, returning a slice ordered backwards. For this to work, `begin` must be greater than `end`.
 
-If `deep` is `true`, all nested **Array** and [Dictionary](class_dictionary.md#class-dictionary) elements in the slice are duplicated from the original, recursively. See also duplicate().
+If `deep` is `true`, all nested **Array** and Dictionary elements in the slice are duplicated from the original, recursively. See also duplicate().
 
 ```gdscript
 var letters = ["A", "B", "C", "D", "E", "F"]
@@ -899,7 +902,7 @@ print(letters.slice(4, 1, -1)) # Prints ["E", "D", "C"]
 
 ---
 
- **sort**()
+void **sort**()
 
 Sorts the array in ascending order. The final order is dependent on the "less than" (`<`) comparison between elements.
 
@@ -923,9 +926,9 @@ GD.Print(numbers); // Prints [2.5, 5, 8, 10]
 
 ---
 
- **sort_custom**(func: [Callable](class_callable.md#class-callable))
+void **sort_custom**(func: Callable)
 
-Sorts the array using a custom [Callable](class_callable.md#class-callable).
+Sorts the array using a custom Callable.
 
 `func` is called as many times as necessary, receiving two array elements as arguments. The function should return `true` if the first element should be moved *before* the second one, otherwise it should return `false`.
 
@@ -945,7 +948,7 @@ func _ready():
     print(my_items) # Prints [["Apple", 9], ["Tomato", 5], ["Rice", 4]]
 ```
 
-It may also be necessary to use this method to sort strings by natural order, with [String.naturalnocasecmp_to()](class_string.md#class-string-method-naturalnocasecmp-to), as in the following example:
+It may also be necessary to use this method to sort strings by natural order, with String.naturalnocasecmp_to(), as in the following example:
 
 ```gdscript
 var files = ["newfile1", "newfile2", "newfile10", "newfile11"]
@@ -963,7 +966,7 @@ print(files) # Prints ["newfile1", "newfile2", "newfile10", "newfile11"]
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Array)
+bool **operator !=**(right: Array)
 
 Returns `true` if the array's size or its elements are different than `right`'s.
 
@@ -994,7 +997,7 @@ GD.Print(array1 + array2); // Prints ["One", 2, 3, "Four"]
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <**(right: Array)
+bool **operator <**(right: Array)
 
 Compares the elements of both arrays in order, starting from index `0` and ending on the last index in common between both arrays. For each pair of elements, returns `true` if this array's element is less than `right`'s, `false` if this element is greater. Otherwise, continues to the next pair.
 
@@ -1002,7 +1005,7 @@ If all searched elements are equal, returns `true` if this array's size is less 
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <=**(right: Array)
+bool **operator <=**(right: Array)
 
 Compares the elements of both arrays in order, starting from index `0` and ending on the last index in common between both arrays. For each pair of elements, returns `true` if this array's element is less than `right`'s, `false` if this element is greater. Otherwise, continues to the next pair.
 
@@ -1010,13 +1013,13 @@ If all searched elements are equal, returns `true` if this array's size is less 
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Array)
+bool **operator ==**(right: Array)
 
 Compares the left operand **Array** against the `right` **Array**. Returns `true` if the sizes and contents of the arrays are equal, `false` otherwise.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >**(right: Array)
+bool **operator >**(right: Array)
 
 Compares the elements of both arrays in order, starting from index `0` and ending on the last index in common between both arrays. For each pair of elements, returns `true` if this array's element is greater than `right`'s, `false` if this element is less. Otherwise, continues to the next pair.
 
@@ -1024,7 +1027,7 @@ If all searched elements are equal, returns `true` if this array's size is great
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >=**(right: Array)
+bool **operator >=**(right: Array)
 
 Compares the elements of both arrays in order, starting from index `0` and ending on the last index in common between both arrays. For each pair of elements, returns `true` if this array's element is greater than `right`'s, `false` if this element is less. Otherwise, continues to the next pair.
 
@@ -1032,6 +1035,6 @@ If all searched elements are equal, returns `true` if this array's size is great
 
 ---
 
-[Variant](class_variant.md#class-variant) **operator []**(index: [int](class_int.md#class-int))
+Variant **operator []**(index: int)
 
-Returns the [Variant](class_variant.md#class-variant) element at the specified `index`. Arrays start at index 0. If `index` is greater or equal to `0`, the element is fetched starting from the beginning of the array. If `index` is a negative value, the element is fetched starting from the end. Accessing an array out-of-bounds will cause a run-time error, pausing the project execution if run from the editor.
+Returns the Variant element at the specified `index`. Arrays start at index 0. If `index` is greater or equal to `0`, the element is fetched starting from the beginning of the array. If `index` is a negative value, the element is fetched starting from the end. Accessing an array out-of-bounds will cause a run-time error, pausing the project execution if run from the editor.

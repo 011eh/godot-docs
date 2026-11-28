@@ -1,12 +1,12 @@
 # AnimationNodeAnimation
 
-**Inherits:** [AnimationRootNode](class_animationrootnode.md#class-animationrootnode) **<** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationRootNode **<** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-An input animation for an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree).
+An input animation for an AnimationNodeBlendTree.
 
 ## Description
 
-A resource to add to an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree). Only has one output port using the animation property. Used as an input for [AnimationNode](class_animationnode.md#class-animationnode)s that blend animations together.
+A resource to add to an AnimationNodeBlendTree. Only has one output port using the animation property. Used as an input for AnimationNodes that blend animations together.
 
 ## Tutorials
 
@@ -16,15 +16,16 @@ A resource to add to an [AnimationNodeBlendTree](class_animationnodeblendtree.md
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                       | advance_on_start       | `false`   |
-|--------------------------------------------------------|-----------------------------------------------------------------------------------|-----------|
-| [StringName](class_stringname.md#class-stringname)     | animation                     | `&""`     |
-| [LoopMode](class_animation.md#enum-animation-loopmode) | loop_mode                     |           |
-| PlayMode      | play_mode                     | `0`       |
-| [float](class_float.md#class-float)                    | start_offset               |           |
-| [bool](class_bool.md#class-bool)                       | stretch_time_scale   |           |
-| [float](class_float.md#class-float)                    | timeline_length         |           |
-| [bool](class_bool.md#class-bool)                       | use_custom_timeline | `false`   |
+| | | |
+|---|---|---|
+| bool | advance_on_start | `false` |
+| StringName | animation | `&""` |
+| LoopMode | loop_mode | |
+| PlayMode | play_mode | `0` |
+| float | start_offset | |
+| bool | stretch_time_scale | |
+| float | timeline_length | |
+| bool | use_custom_timeline | `false` |
 
 ---
 
@@ -44,50 +45,50 @@ Plays animation in backward direction.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **advance_on_start** = `false`
+bool **advance_on_start** = `false`
 
--  **set_advance_on_start**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_advance_on_start**()
+- void **set_advance_on_start**(value: bool)
+- bool **is_advance_on_start**()
 
 If `true`, on receiving a request to play an animation from the start, the first frame is not drawn, but only processed, and playback starts from the next frame.
 
-See also the notes of [AnimationPlayer.play()](class_animationplayer.md#class-animationplayer-method-play).
+See also the notes of AnimationPlayer.play().
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **animation** = `&""`
+StringName **animation** = `&""`
 
--  **set_animation**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_animation**()
+- void **set_animation**(value: StringName)
+- StringName **get_animation**()
 
-Animation to use as an output. It is one of the animations provided by [AnimationTree.anim_player](class_animationtree.md#class-animationtree-property-anim-player).
+Animation to use as an output. It is one of the animations provided by AnimationTree.anim_player.
 
 ---
 
-[LoopMode](class_animation.md#enum-animation-loopmode) **loop_mode**
+LoopMode **loop_mode**
 
--  **set_loop_mode**(value: [LoopMode](class_animation.md#enum-animation-loopmode))
-- [LoopMode](class_animation.md#enum-animation-loopmode) **get_loop_mode**()
+- void **set_loop_mode**(value: LoopMode)
+- LoopMode **get_loop_mode**()
 
-If use_custom_timeline is `true`, override the loop settings of the original [Animation](class_animation.md#class-animation) resource with the value.
+If use_custom_timeline is `true`, override the loop settings of the original Animation resource with the value.
 
-**Note:** If the [Animation.loop_mode](class_animation.md#class-animation-property-loop-mode) isn't set to looping, the [Animation.track_set_interpolation_loop_wrap()](class_animation.md#class-animation-method-track-set-interpolation-loop-wrap) option will not be respected. If you cannot get the expected behavior, consider duplicating the [Animation](class_animation.md#class-animation) resource and changing the loop settings.
+**Note:** If the Animation.loop_mode isn't set to looping, the Animation.track_set_interpolation_loop_wrap() option will not be respected. If you cannot get the expected behavior, consider duplicating the Animation resource and changing the loop settings.
 
 ---
 
 PlayMode **play_mode** = `0`
 
--  **set_play_mode**(value: PlayMode)
+- void **set_play_mode**(value: PlayMode)
 - PlayMode **get_play_mode**()
 
 Determines the playback direction of the animation.
 
 ---
 
-[float](class_float.md#class-float) **start_offset**
+float **start_offset**
 
--  **set_start_offset**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_start_offset**()
+- void **set_start_offset**(value: float)
+- float **get_start_offset**()
 
 If use_custom_timeline is `true`, offset the start position of the animation.
 
@@ -95,10 +96,10 @@ This is useful for adjusting which foot steps first in 3D walking animations.
 
 ---
 
-[bool](class_bool.md#class-bool) **stretch_time_scale**
+bool **stretch_time_scale**
 
--  **set_stretch_time_scale**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_stretching_time_scale**()
+- void **set_stretch_time_scale**(value: bool)
+- bool **is_stretching_time_scale**()
 
 If `true`, scales the time so that the length specified in timeline_length is one cycle.
 
@@ -108,10 +109,10 @@ If `false`, the original animation length is respected. If you set the loop to l
 
 ---
 
-[float](class_float.md#class-float) **timeline_length**
+float **timeline_length**
 
--  **set_timeline_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_timeline_length**()
+- void **set_timeline_length**(value: float)
+- float **get_timeline_length**()
 
 The length of the custom timeline.
 
@@ -119,9 +120,9 @@ If stretch_time_scale is `true`, scales the animation to this length.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_custom_timeline** = `false`
+bool **use_custom_timeline** = `false`
 
--  **set_use_custom_timeline**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_custom_timeline**()
+- void **set_use_custom_timeline**(value: bool)
+- bool **is_using_custom_timeline**()
 
-If `true`, [AnimationNode](class_animationnode.md#class-animationnode) provides an animation based on the [Animation](class_animation.md#class-animation) resource with some parameters adjusted.
+If `true`, AnimationNode provides an animation based on the Animation resource with some parameters adjusted.

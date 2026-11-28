@@ -1,6 +1,6 @@
 # AudioEffectEQ6
 
-**Inherits:** [AudioEffectEQ](class_audioeffecteq.md#class-audioeffecteq) **<** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffectEQ **<** AudioEffect **<** Resource **<** RefCounted **<** Object
 
 Adds a 6-band equalizer audio effect to an audio bus.
 
@@ -22,7 +22,7 @@ Band 5: 3200 Hz
 
 Band 6: 10000 Hz
 
-See also [AudioEffectEQ](class_audioeffecteq.md#class-audioeffecteq), [AudioEffectEQ10](class_audioeffecteq10.md#class-audioeffecteq10), [AudioEffectEQ21](class_audioeffecteq21.md#class-audioeffecteq21).
+See also AudioEffectEQ, AudioEffectEQ10, AudioEffectEQ21.
 
 ## Tutorials
 

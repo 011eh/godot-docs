@@ -3,7 +3,7 @@
 #### SEE ALSO
 This page describes how to export a Godot project to Windows.
 If you're looking to compile editor or export template binaries from source instead,
-read [Compiling for Windows](../../engine_details/development/compiling/compiling_for_windows.md#doc-compiling-for-windows).
+read [Compiling for Windows](../../engine_details/development/compiling/compiling_for_windows.md).
 
 The simplest way to distribute a game for PC is to copy the executable
 (`godot.exe`), compress the folder and send it to someone else. However, this
@@ -47,7 +47,7 @@ require you to build or design your game in any special way to run on ARM.
 Godot will automatically use whatever image is set as your project's icon in the project
 settings, and convert it to an ICO file for the exported project. If you want to
 manually create an ICO file for greater control over how the icon looks at different
-resolutions then see the [Manually changing application icon for Windows](changing_application_icon_for_windows.md#doc-changing-application-icon-for-windows) page.
+resolutions then see the [Manually changing application icon for Windows](changing_application_icon_for_windows.md) page.
 
 ## PCK embedding
 
@@ -70,13 +70,13 @@ Settings need to be changed in two places. First, in the editor settings, under
 you're using Windows navigate to and select `SignTool.exe`, if you're on a different
 OS select `osslsigncode`.
 
-![image](img/windows_editor_settings.webp)
+![](img/windows_editor_settings.webp)
 
 The second location is the Windows export preset, which can be found in
 **Project > Export...**. Add a windows desktop preset if you haven't already.
 Under options there is a code signing category.
 
-![image](img/windows_export_codesign.webp)
+![](img/windows_export_codesign.webp)
 
 `Enabled` must be set to true, and `Identity` must be set to the signing
 certificate. The other settings can be adjusted as needed. Once this is Done
@@ -90,14 +90,14 @@ the export menu.
 
 #### Windows export environment variables
 
-| Export option                      | Environment variable                   |
-|------------------------------------|----------------------------------------|
-| Encryption / Encryption Key        | `GODOT_SCRIPT_ENCRYPTION_KEY`          |
+| Export option | Environment variable |
+|---|---|
+| Encryption / Encryption Key | `GODOT_SCRIPT_ENCRYPTION_KEY` |
 | Options / Codesign / Identity Type | `GODOT_WINDOWS_CODESIGN_IDENTITY_TYPE` |
-| Options / Codesign / Identity      | `GODOT_WINDOWS_CODESIGN_IDENTITY`      |
-| Options / Codesign / Password      | `GODOT_WINDOWS_CODESIGN_PASSWORD`      |
+| Options / Codesign / Identity | `GODOT_WINDOWS_CODESIGN_IDENTITY` |
+| Options / Codesign / Password | `GODOT_WINDOWS_CODESIGN_PASSWORD` |
 
 ## Export options
 
 You can find a full list of export options available in the
-[EditorExportPlatformWindows](../../classes/class_editorexportplatformwindows.md#class-editorexportplatformwindows) class reference.
+EditorExportPlatformWindows class reference.

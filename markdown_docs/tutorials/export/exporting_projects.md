@@ -25,7 +25,7 @@ binary, which is smaller in size, more optimized and does not include
 tools like the editor and debugger.
 
 Finally, Godot has a simple but efficient system for
-[creating DLCs as extra package files](exporting_pcks.md#doc-exporting-pcks).
+[creating DLCs as extra package files](exporting_pcks.md).
 
 ### On mobile
 
@@ -53,18 +53,18 @@ supported yet, but the supported platforms continue to grow.
 
 To open the export menu, click the Export button:
 
-![image](img/export.webp)
+![](img/export.webp)
 
 The export menu will open. However, it will be completely empty.
 This is because we need to add an export preset.
 
-![image](img/export_dialog.webp)
+![](img/export_dialog.webp)
 
 To create an export preset, click the **Add…** button at the top
 of the export menu. This will open a drop-down list of platforms
 to choose from for an export preset.
 
-![image](img/export_preset.webp)
+![](img/export_preset.webp)
 
 The default options are often enough to export, so tweaking them is
 usually not necessary. However, many platforms require additional
@@ -73,7 +73,7 @@ needs export templates installed to create packages. The export menu
 will complain when something is missing and will not allow the user to
 export for that platform until they resolve it:
 
-![image](img/export_error.webp)
+![](img/export_error.webp)
 
 At that time, the user is expected to come back to the documentation and follow
 instructions on how to properly set up that platform.
@@ -94,11 +94,11 @@ different ways:
 Export templates must be installed to export projects. To manage your export
 templates go to Editor > Manage Export Templates....
 
-![image](img/export_templates.webp)
+![](img/export_templates.webp)
 
 This will open the export template manager.
 
-![image](img/export_template_manager.webp)
+![](img/export_template_manager.webp)
 
 Here you can see all export templates that are and aren't installed. There are two
 ways to install export templates. First, you can check the box for the platform and
@@ -140,14 +140,14 @@ creates the package. There are 5 different modes for exporting:
 - Export all resources in the project except resources checked below
 - Export as dedicated server
 
-![image](img/export_resources.webp)
+![](img/export_resources.webp)
 
 **Export all resources in the project** will export every resource in the
 project. **Export selected scenes** and **Export selected resources** gives
 you a list of the scenes or resources in the project, and you have to
 select every scene or resource you want to export.
 
-![image](img/export_selected.webp)
+![](img/export_selected.webp)
 
 **Export all resources in the project except resources checked below** does
 exactly what it says, everything will be exported except for what you select
@@ -228,7 +228,7 @@ godot --path /path/to/project --export-release "Windows Desktop" some_name.exe
 ```
 
 #### SEE ALSO
-See [Command line tutorial](../editor/command_line_tutorial.md#doc-command-line-tutorial) for more information about using Godot
+See [Command line tutorial](../editor/command_line_tutorial.md) for more information about using Godot
 from the command line.
 
 ## PCK versus ZIP pack file formats
@@ -249,7 +249,7 @@ depending on your needs.
 
 - Compressed format. Smaller file size, but slower to read/write.
 - Readable and writable using tools normally present on the user's operating system.
-  This can be useful to make modding easier (see also [Exporting packs, patches, and mods](exporting_pcks.md#doc-exporting-pcks)).
+  This can be useful to make modding easier (see also [Exporting packs, patches, and mods](exporting_pcks.md)).
 
 #### WARNING
 Due to a [known bug](https://github.com/godotengine/godot/pull/42123),

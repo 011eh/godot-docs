@@ -6,23 +6,23 @@ user interface (GUI) in Godot.
 ## UI building blocks
 
 Like everything else in Godot, the user interface is built using nodes, specifically
-[Control](../../classes/class_control.md#class-control) nodes. There are many different types of controls
+Control nodes. There are many different types of controls
 which are useful for creating specific types of GUIs. For simplicity, we can
 separate them into two groups: content and layout.
 
 Typical content controls include:
 
-* [Buttons](../../classes/class_button.md#class-button)
-* [Labels](../../classes/class_label.md#class-label)
-* [LineEdits](../../classes/class_lineedit.md#class-lineedit) and [TextEdits](../../classes/class_textedit.md#class-textedit)
+* Buttons
+* Labels
+* LineEdits and TextEdits
 
 Typical layout controls include:
 
-* [BoxContainers](../../classes/class_boxcontainer.md#class-boxcontainer)
-* [MarginContainers](../../classes/class_margincontainer.md#class-margincontainer)
-* [ScrollContainers](../../classes/class_scrollcontainer.md#class-scrollcontainer)
-* [TabContainers](../../classes/class_tabcontainer.md#class-tabcontainer)
-* [Popups](../../classes/class_popup.md#class-popup)
+* BoxContainers
+* MarginContainers
+* ScrollContainers
+* TabContainers
+* Popups
 
 The following pages explain the basics of using such controls.
 

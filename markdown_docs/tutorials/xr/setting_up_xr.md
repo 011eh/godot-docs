@@ -3,19 +3,19 @@
 ## Introduction to the XR system in Godot
 
 Godot provides a modular XR system that abstracts many of the different XR platform specifics away from the user.
-At the core sits the [XRServer](../../classes/class_xrserver.md#class-xrserver) which acts as a central interface to the XR system that allows users to discover interfaces and interact with the components of the XR system.
+At the core sits the XRServer which acts as a central interface to the XR system that allows users to discover interfaces and interact with the components of the XR system.
 
-Each supported XR platform is implemented as an [XRInterface](../../classes/class_xrinterface.md#class-xrinterface).
-A list of supported platforms can be found on the list of features page [here](../../about/list_of_features.md#doc-xr-support).
-Supported interfaces register themselves with the [XRServer](../../classes/class_xrserver.md#class-xrserver)
-and can be queried with the `find_interface` method on the [XRServer](../../classes/class_xrserver.md#class-xrserver).
+Each supported XR platform is implemented as an XRInterface.
+A list of supported platforms can be found on the list of features page [here](../../about/list_of_features.md).
+Supported interfaces register themselves with the XRServer
+and can be queried with the `find_interface` method on the XRServer.
 When the desired interface is found it can be initialized by calling `initialize`
 on the interface.
 
 #### WARNING
 A registered interface means nothing more than that the interface is available, if the interface is not supported by the host system, initialization may fail and return `false`. This can have many reasons and sadly the reasons differ from platform to platform. It can be because the user hasn't installed the required software, or that the user simply hasn't plugged in their headset. You as a developer must thus react properly on an interface failing to initialize.
 
-Due to the special requirements for output in XR, especially for head mounted devices that supply different images to each eye, the [XRServer](../../classes/class_xrserver.md#class-xrserver) in Godot will override various features in the rendering system. For stand-alone devices this means the final output is handled by the [XRInterface](../../classes/class_xrinterface.md#class-xrinterface) and Godot's usual output system is disabled. For desktop XR devices that work as a second screen it is possible to dedicate a separate [Viewport](../../classes/class_viewport.md#class-viewport) to handle the XR output, leaving the main Godot window available for displaying alternative content.
+Due to the special requirements for output in XR, especially for head mounted devices that supply different images to each eye, the XRServer in Godot will override various features in the rendering system. For stand-alone devices this means the final output is handled by the XRInterface and Godot's usual output system is disabled. For desktop XR devices that work as a second screen it is possible to dedicate a separate Viewport to handle the XR output, leaving the main Godot window available for displaying alternative content.
 
 #### NOTE
 Note that only one interface can be responsible for handling the output to an XR device, this is known as the primary interface and by default will be the first interface that is initialized. Godot currently thus only supports implementations with a single headset.
@@ -23,9 +23,9 @@ It is possible, but increasingly uncommon, to have a secondary interface, for ex
 
 There are three XR specific node types that you will find in nearly all XR applications:
 
-- [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) represents, for all intents and purposes, the center point of your play space. That is an oversimplified statement but we'll go into more detail later. All objects tracked in physical space by the XR platform are positioned in relation to this point.
-- [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) represents the (stereo) camera that is used when rendering output for the XR device. The positioning of this node is controlled by the XR system and updated automatically using the tracking information provided by the XR platform.
-- [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) represents a controller used by the player, commonly there are two, one held in each hand. These nodes give access to various states on these controllers and send out signals when the player presses buttons on them. The positioning of this node is controlled by the XR system and updated automatically using the tracking information provided by the XR platform.
+- XROrigin3D represents, for all intents and purposes, the center point of your play space. That is an oversimplified statement but we'll go into more detail later. All objects tracked in physical space by the XR platform are positioned in relation to this point.
+- XRCamera3D represents the (stereo) camera that is used when rendering output for the XR device. The positioning of this node is controlled by the XR system and updated automatically using the tracking information provided by the XR platform.
+- XRController3D represents a controller used by the player, commonly there are two, one held in each hand. These nodes give access to various states on these controllers and send out signals when the player presses buttons on them. The positioning of this node is controlled by the XR system and updated automatically using the tracking information provided by the XR platform.
 
 There are other XR related nodes and there is much more to say about these three nodes, but we'll get into that later on.
 
@@ -44,38 +44,38 @@ OpenXR is a new industry standard that allows different XR platforms to present 
 The Vulkan implementation of OpenXR is closely integrated with Vulkan, taking over part of the Vulkan system. This requires tight integration of certain core graphics features in the Vulkan renderer which are needed before the XR system is setup. This was one of the main deciding factors to include OpenXR as a core interface.
 
 This also means OpenXR needs to be enabled when Godot starts in order to set things
-up correctly. Check the [Enabled](../../classes/class_projectsettings.md#class-projectsettings-property-xr-openxr-enabled)
+up correctly. Check the Enabled
 setting in your project settings under **XR > OpenXR**.
 
-![image](img/openxr_enabled.webp)
+![](img/openxr_enabled.webp)
 
 You can find several other settings related to OpenXR here as well. These can't be
 changed while your application is running. The default settings will get us started,
-but for more information on what's here see [OpenXR Settings](openxr_settings.md#doc-openxr-settings).
+but for more information on what's here see [OpenXR Settings](openxr_settings.md).
 
 You'll also need to go to **XR > Shaders** in the project settings and check the
-[Enabled](../../classes/class_projectsettings.md#class-projectsettings-property-xr-shaders-enabled)
+Enabled
 box to enable them. Once you've done that click the **Save & Restart** button.
 
-![image](img/xr_shaders.webp)
+![](img/xr_shaders.webp)
 
 #### WARNING
 Many post process effects have not yet been updated to support stereoscopic rendering. Using these will have adverse effects.
 
 ## Setting up the XR scene
 
-Every XR application needs at least an [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) and an [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) node. Most will have two [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d), one for the left hand and one for the right. Keep in mind that the camera and controller nodes should be children of the origin node. Add these nodes to a new scene and rename the controller nodes to `LeftHand` and `RightHand`, your scene should look something like this:
+Every XR application needs at least an XROrigin3D and an XRCamera3D node. Most will have two XRController3D, one for the left hand and one for the right. Keep in mind that the camera and controller nodes should be children of the origin node. Add these nodes to a new scene and rename the controller nodes to `LeftHand` and `RightHand`, your scene should look something like this:
 
-![image](img/xr_basic_scene.webp)
+![](img/xr_basic_scene.webp)
 
 The warning icons are expected and should go away after you configure the
 controllers. Select the left hand and set it up as follows:
 
-![image](img/xr_left_hand.webp)
+![](img/xr_left_hand.webp)
 
 And the right hand:
 
-![image](img/xr_right_hand.webp)
+![](img/xr_right_hand.webp)
 
 Right now all these nodes are on the floor, they will be positioned correctly in runtime. To help during development, it can be helpful to move the camera upwards so its `y` is set to `1.7`, and move the controller nodes to `-0.5, 1.0, -0.5` and `0.5, 1.0, -0.5` for respectively the left and right hand.
 
@@ -144,7 +144,7 @@ XR interfaces like OpenXR perform their own sync.
 Also note that by default the physics engine runs at 60Hz as well and this can result in choppy physics.
 You should set `Engine.physics_ticks_per_second` to a higher value.
 
-If you run your project at this point in time, everything will work but you will be in a dark world. So to finish off our starting point add a [DirectionalLight3D](../../classes/class_directionallight3d.md#class-directionallight3d) and a [WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment) node to your scene.
+If you run your project at this point in time, everything will work but you will be in a dark world. So to finish off our starting point add a DirectionalLight3D and a WorldEnvironment node to your scene.
 You may wish to also add a mesh instance as a child to each controller node just to temporarily visualise them.
 Make sure you configure a sky in your world environment.
 

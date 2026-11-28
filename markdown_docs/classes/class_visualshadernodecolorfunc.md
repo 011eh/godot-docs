@@ -1,17 +1,18 @@
 # VisualShaderNodeColorFunc
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-A [Color](class_color.md#class-color) function to be used within the visual shader graph.
+A Color function to be used within the visual shader graph.
 
 ## Description
 
-Accept a [Color](class_color.md#class-color) to the input port and transform it according to function.
+Accept a Color to the input port and transform it according to function.
 
 ## Properties
 
-| Function   | function   | `0`   |
-|--------------------------------------------------------|------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Function | function | `0` |
 
 ---
 
@@ -93,7 +94,7 @@ Represents the size of the Function enum.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 A function to be applied to the input color.

@@ -12,9 +12,9 @@ You can also create breakpoints to debug your project without switching to
 another window.
 The text editor also serves as an offline class reference viewer, which can
 be accessed in several ways as described in the
-[Integrated class reference](../../getting_started/introduction/first_look_at_the_editor.md#doc-intro-to-the-editor-interface-integrated-class-reference).
+[Integrated class reference](../../getting_started/introduction/first_look_at_the_editor.md).
 
-![image](img/text_editor.webp)
+![](img/text_editor.webp)
 
 ## Features
 
@@ -41,10 +41,16 @@ the user interface can also be modified directly through code.
 
 #### NOTE
 If you would like to use an external text editor or prefer to use C#
-in your project, see [Using an external text editor](external_editor.md#doc-external-editor) and
-[Configuring an external editor](../scripting/c_sharp/c_sharp_basics.md#doc-c-sharp-setup-external-editor).
+in your project, see [Using an external text editor](external_editor.md) and
+[Configuring an external editor](../scripting/c_sharp/c_sharp_basics.md).
 
-![image](img/editor_ui_script_editor_open.webp)
+#### TIP
+Similar to many parts of the Godot's interface, the text editor can
+also be customized by changing its settings to your liking. You can access
+these settings by opening **Editor > Editor Settings** and going to the **Text Editor**
+group.
+
+![](img/editor_ui_script_editor_open.webp)
 
 You can open the Script Editor using the **Script** button in the workspace selector,
 located at the top center of Godot's interface.
@@ -52,7 +58,7 @@ Alternatively, you can use the **Open Script** button next to a node in the
 Scene Tree dock, or double-click on a `.gd` file or a recognized text file in
 the FileSystem dock to open it directly in the Script Editor.
 
-![image](img/editor_ui_script_editor_menu.webp)
+![](img/editor_ui_script_editor_menu.webp)
 
 Once it is open, you will see the text editor menus at the top, below the scene
 switcher. Next to the menus, you'll find buttons to open the online documentation
@@ -89,14 +95,14 @@ You can also select a section below to jump to a specific topic:
 
 ### Script Panel
 
-![image](img/editor_ui_script_editor_script_panel.webp)
+![](img/editor_ui_script_editor_script_panel.webp)
 
 Below the menus, on the left panel, you will see a list of opened files and documentation
 pages. Depending on the file type, this list will have an icon next
 to the file name. For example, the ![script](img/Script.webp) icon means that it is a GDScript.
 the ![scriptcsharp](img/ScriptCSharp.webp) means it is a C# script. The ![documentation](img/Documentation.webp) means that this is a
 built-in class reference. Finally, the ![toolscript](img/ToolScript.webp) means it is a currently running
-script (See [tool annotation](../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor) for more on this).
+script (See [tool annotation](../plugins/running_code_in_the_editor.md) for more on this).
 Hovering a file will show a tooltip with its relative location in the project folder.
 
 On the status bar, clicking the left arrow hides the script panel, clicking
@@ -114,6 +120,9 @@ is a file named `button.gd` in the list. If you type `btn` into the filter bar,
 this file will appear in the results. To reset the filter, clear the filter bar.
 
 An asterisk (\*) next to a file name indicates that the file has unsaved changes.
+
+#### TIP
+If you just enter "\*" in the filter bar, you can display all unsaved files.
 
 You can drag a file to change the ordering. Middle-clicking on a file closes it.
 Right-clicking on a file provides several options to save or close files, or to
@@ -142,11 +151,15 @@ The text editor's menus lie below the scene switcher and allow you to access a
 variety of tools and options, such as file management, search and replace, debugging
 controls, and code formatting features.
 
-![image](img/text_editor_menu.webp)
+#### TIP
+An asterisk (\*) next to an action means that this operation is also available
+in the context menu, which can be opened by right-clicking in the code editor.
+
+![](img/text_editor_menu.webp)
 
 The **File** menu provides the following options:
 
-![image](img/text_editor_file_menu.webp)
+![](img/text_editor_file_menu.webp)
 - **New Script...**: Opens the new script dialog to create and add the script to
   the project. If creation is successful, it will directly open it in the
   text editor. Depending on the version of Godot (with C# support or not), you
@@ -165,7 +178,7 @@ The **File** menu provides the following options:
 - **Save All**: Saves all unsaved open scripts in the text editor. Scripts with
   unsaved changes will have an asterisk (\*) next to their names in the script list.
 - **Soft Reload Tool Script**: If the selected script is a
-  [tool](../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor), reloads the script to execute it again.
+  [tool](../plugins/running_code_in_the_editor.md), reloads the script to execute it again.
 - **Copy Script Path**: Copies the currently selected script's relative path in
   the project using the `res://` prefix.
 - **Show in FileSystem**: Finds and highlights the selected file in the FileSystem
@@ -186,16 +199,16 @@ The **File** menu provides the following options:
 - **Close Other Tabs**: Closes all open scripts except the selected one.
 - **Close Docs**: Closes the class reference documentation pages, leaving only the
   scripts.
-- **Run**: If the script extends [EditorScript](../../classes/class_editorscript.md#class-editorscript) and
+- **Run**: If the script extends EditorScript and
   intended to be executed without running the project, this option runs the script.
-  See [Running one-off scripts using EditorScript](../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor-editorscript) for more.
+  See [Running one-off scripts using EditorScript](../plugins/running_code_in_the_editor.md) for more.
 - **Toggle Scripts Panel**: Shows or hides the script panel located on the left side
   of the text editor, allowing you to expand the available coding area. More on the
   Scripts Panel is explained above.
 
 The **Edit** menu provides several options for line operations:
 
-![image](img/text_editor_edit_menu.webp)
+![](img/text_editor_edit_menu.webp)
 - **Undo\***: Allows you to reverse the most recent action or series of actions, restoring
   document or code to its previous state before the changes were made.
 - **Redo\***: Allows you to reapply an action that was previously undone, effectively
@@ -232,7 +245,7 @@ The **Edit** menu provides several options for line operations:
   - **Fold All Lines**: Folds all code blocks or code regions in the open document.
   - **Unfold All Lines**: Unfolds all code blocks and code regions in the open document.
   - **Create Code Region\***: Wraps the selected text in a foldable code region to improve
-    the readability of larger scripts. See [Built-in types](../scripting/gdscript/gdscript_basics.md#doc-gdscript-builtin-types) for more.
+    the readability of larger scripts. See [Built-in types](../scripting/gdscript/gdscript_basics.md) for more.
 - **Completion Query**: Suggests from built-in or user created symbols to auto-complete the
   partially written code. `Up` and `Down` arrows navigate up and down, pressing
   `Enter` or `Tab` accepts and adds the highlighted symbol to the code. `Tab` will also replace existing text to the right of the caret.
@@ -255,7 +268,7 @@ The **Edit** menu provides several options for line operations:
 
 The **Search** menu provides the following options:
 
-![image](img/text_editor_search_menu.webp)
+![](img/text_editor_search_menu.webp)
 - **Find...**: Opens the quick-find bar under the status bar to search for text in the open
   file. You can navigate to the next match and previous match using the up and down arrows, respectively. Checking **Match Case** makes the search case-sensitive. Checking **Whole Words** means that the text must not have any letters or numbers next to it, only symbols and whitespace.
 - **Find Next**: Similar to the down arrow, shows the next occurrence.
@@ -274,18 +287,26 @@ The **Search** menu provides the following options:
   replace using the **Search Results** tab in the bottom panel by (un)checking them and using
   **Replace All** button.
 
-![image](img/editor_ui_script_editor_replaceinfiles.webp)
+![](img/editor_ui_script_editor_replaceinfiles.webp)
 
 #### WARNING
 Note that "Replace in Files" operation cannot be undone!
 
-![image](img/editor_ui_script_editor_replace_all.webp)
+#### TIP
+Both the **Find in Files** and **Replace in Files** windows share the **Search...**
+and **Replace...** buttons. The only difference in the latter window is an additional text
+field that automatically fills in the search results panel when the **Replace...** button
+is clicked. The replacement operation is only executed if you click the **Replace All**
+button in this bottom panel, allowing you to also edit the word to replace later within
+this panel.
+
+![](img/editor_ui_script_editor_replace_all.webp)
 - **Contextual Help\***: Opens the list of built-in class reference similar to pressing `F1`
   on a symbol, or choosing **Lookup Symbol** from the context menu.
 
 The **Go To** menu lets you navigate within the code at ease with these options:
 
-![image](img/text_editor_goto_menu.webp)
+![](img/text_editor_goto_menu.webp)
 - **Go to Function...**: Opens the function list to jump to. You can achieve the same result
   by typing in the filter methods bar in the script panel.
 - **Go to Line...**: Jumps to the entered line number in the code editor.
@@ -306,16 +327,16 @@ The **Go To** menu lets you navigate within the code at ease with these options:
   breakpoint and the circle will stay there. Clicking on a circle removes the breakpoint.
 
 **Debug** menu offers actions which can be used while debugging. See
-[Script editor debug tools and options](../scripting/debug/overview_of_debugging_tools.md#doc-debugger-tools-and-options) for more.
+[Script editor debug tools and options](../scripting/debug/overview_of_debugging_tools.md) for more.
 
 ### Coding area
 
 #### NOTE
 This section will only cover the basics of the coding area in terms of the user
-interface. To learn more about scripting in Godot, refer to the [GDScript](../scripting/gdscript/index.md#doc-gdscript) or
-[Scripting](../scripting/index.md#toc-learn-scripting) documentation.
+interface. To learn more about scripting in Godot, refer to the [GDScript](../scripting/gdscript/index.md) or
+[Scripting](../scripting/index.md) documentation.
 
-![image](img/editor_ui_script_editor_coding_area.webp)
+![](img/editor_ui_script_editor_coding_area.webp)
 
 The coding area is where you will type your scripts if you are using the built-in text editor.
 It offers highlighting and auto-completion features to help you while you code.
@@ -330,7 +351,7 @@ this value is set to 100 characters, by default. Both values can be changed, or 
 display of the line can be toggled in the "Appearance" settings of the text editor.
 
 In the script, to the left of function definitions, you might see additional icons. The ![override](img/override.webp)
-icon indicates that this function is an [override](../scripting/overridable_functions.md#doc-overridable-functions) of an existing
+icon indicates that this function is an [override](../scripting/overridable_functions.md) of an existing
 function. Clicking it opens the documentation of the original function. The ![receiver](img/receiver.webp) icon means
 that it is a receiving method of a signal. Clicking it shows where the signal is coming
 from. A ![foldable](img/Foldable.webp) icon to the left of the line denotes a foldable block. You can
@@ -341,9 +362,9 @@ The example below summarizes the paragraph above. Lines 52, 56, and 58 are folda
 line 57 is a code region with the name "New Code Region," which you can also fold, and line
 62 is a folded block.
 Line 53 is a bookmark, which can quickly be jumped to using the **Go To > Bookmarks** menu.
-Line 55 is a breakpoint that can be used in [debugging](../scripting/debug/overview_of_debugging_tools.md#doc-overview-of-debugging-tools).
+Line 55 is a breakpoint that can be used in [debugging](../scripting/debug/overview_of_debugging_tools.md).
 
-![image](img/text_editor_coding_area_indicators.webp)
+![](img/text_editor_coding_area_indicators.webp)
 
 Many of the colors of the text editor such as highlighting colors, or even breakpoint or
 bookmark icon colors can be customized. You can experiment them by opening the text editor

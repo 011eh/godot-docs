@@ -1,39 +1,40 @@
 # SyntaxHighlighter
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [CodeHighlighter](class_codehighlighter.md#class-codehighlighter), [EditorSyntaxHighlighter](class_editorsyntaxhighlighter.md#class-editorsyntaxhighlighter)
+**Inherited By:** CodeHighlighter, EditorSyntaxHighlighter
 
-Base class for syntax highlighters. Provides syntax highlighting data to a [TextEdit](class_textedit.md#class-textedit).
+Base class for syntax highlighters. Provides syntax highlighting data to a TextEdit.
 
 ## Description
 
-Base class for syntax highlighters. Provides syntax highlighting data to a [TextEdit](class_textedit.md#class-textedit). The associated [TextEdit](class_textedit.md#class-textedit) will call into the **SyntaxHighlighter** on an as-needed basis.
+Base class for syntax highlighters. Provides syntax highlighting data to a TextEdit. The associated TextEdit will call into the **SyntaxHighlighter** on an as-needed basis.
 
-**Note:** A **SyntaxHighlighter** instance should not be used across multiple [TextEdit](class_textedit.md#class-textedit) nodes.
+**Note:** A **SyntaxHighlighter** instance should not be used across multiple TextEdit nodes.
 
 ## Methods
 
-|                                                    | \_clear_highlighting_cache()                                            |
-|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| [Dictionary](class_dictionary.md#class-dictionary) | \_get_line_syntax_highlighting(line: [int](class_int.md#class-int)) |
-|                                                    | \_update_cache()                                                                    |
-|                                                    | clear_highlighting_cache()                                                      |
-| [Dictionary](class_dictionary.md#class-dictionary) | get_line_syntax_highlighting(line: [int](class_int.md#class-int))           |
-| [TextEdit](class_textedit.md#class-textedit)       | get_text_edit()                                                                            |
-|                                                    | update_cache()                                                                              |
+| | |
+|---|---|
+| void | \_clear_highlighting_cache() virtual |
+| Dictionary | \_get_line_syntax_highlighting(line: int) virtual const |
+| void | \_update_cache() virtual |
+| void | clear_highlighting_cache() |
+| Dictionary | get_line_syntax_highlighting(line: int) |
+| TextEdit | get_text_edit() const |
+| void | update_cache() |
 
 ---
 
 ## Method Descriptions
 
- **\_clear_highlighting_cache**()
+void **\_clear_highlighting_cache**() virtual
 
 Virtual method which can be overridden to clear any local caches.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **\_get_line_syntax_highlighting**(line: [int](class_int.md#class-int))
+Dictionary **\_get_line_syntax_highlighting**(line: int) virtual const
 
 Virtual method which can be overridden to return syntax highlighting data.
 
@@ -41,13 +42,13 @@ See get_line_syntax_highlighting() for more details.
 
 ---
 
- **\_update_cache**()
+void **\_update_cache**() virtual
 
 Virtual method which can be overridden to update any local caches.
 
 ---
 
- **clear_highlighting_cache**()
+void **clear_highlighting_cache**()
 
 Clears all cached syntax highlighting data.
 
@@ -55,11 +56,11 @@ Then calls overridable method \_clear_highlighting_cache().
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_line_syntax_highlighting**(line: [int](class_int.md#class-int))
+Dictionary **get_line_syntax_highlighting**(line: int)
 
 Returns the syntax highlighting data for the line at index `line`. If the line is not cached, calls \_get_line_syntax_highlighting() first to calculate the data.
 
-Each entry is a column number containing a nested [Dictionary](class_dictionary.md#class-dictionary). The column number denotes the start of a region, the region will end if another region is found, or at the end of the line. The nested [Dictionary](class_dictionary.md#class-dictionary) contains the data for that region. Currently only the key `"color"` is supported.
+Each entry is a column number containing a nested Dictionary. The column number denotes the start of a region, the region will end if another region is found, or at the end of the line. The nested Dictionary contains the data for that region. Currently only the key `"color"` is supported.
 
 **Example:** Possible return value. This means columns `0` to `4` should be red, and columns `5` to the end of the line should be green:
 
@@ -76,14 +77,14 @@ Each entry is a column number containing a nested [Dictionary](class_dictionary.
 
 ---
 
-[TextEdit](class_textedit.md#class-textedit) **get_text_edit**()
+TextEdit **get_text_edit**() const
 
-Returns the associated [TextEdit](class_textedit.md#class-textedit) node.
+Returns the associated TextEdit node.
 
 ---
 
- **update_cache**()
+void **update_cache**()
 
 Clears then updates the **SyntaxHighlighter** caches. Override \_update_cache() for a callback.
 
-**Note:** This is called automatically when the associated [TextEdit](class_textedit.md#class-textedit) node, updates its own cache.
+**Note:** This is called automatically when the associated TextEdit node, updates its own cache.

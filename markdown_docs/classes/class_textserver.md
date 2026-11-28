@@ -1,8 +1,8 @@
 # TextServer
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [TextServerExtension](class_textserverextension.md#class-textserverextension)
+**Inherited By:** TextServerExtension
 
 A server interface for font management and text rendering.
 
@@ -10,7 +10,7 @@ A server interface for font management and text rendering.
 
 **TextServer** is the API backend for managing fonts and rendering text.
 
-**Note:** This is a low-level API, consider using [TextLine](class_textline.md#class-textline), [TextParagraph](class_textparagraph.md#class-textparagraph), and [Font](class_font.md#class-font) classes instead.
+**Note:** This is a low-level API, consider using TextLine, TextParagraph, and Font classes instead.
 
 This is an abstract class, so to get the currently active **TextServer** instance, use the following code:
 
@@ -28,251 +28,252 @@ var ts = TextServerManager.GetPrimaryInterface();
 
 ## Methods
 
-| [RID](class_rid.md#class-rid)                                                           | create_font()                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [RID](class_rid.md#class-rid)                                                           | create_font_linked_variation(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                            |
-| [RID](class_rid.md#class-rid)                                                           | create_shaped_text(direction: Direction = 0, orientation: Orientation = 0)                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | draw_hex_code_box(canvas: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), pos: [Vector2](class_vector2.md#class-vector2), index: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))                                                                                                                                                                                                             |
-|                                                                                         | font_clear_glyphs(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                              |
-|                                                                                         | font_clear_kerning_map(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | font_clear_size_cache(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                                         | font_clear_system_fallback_cache()                                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                                                         | font_clear_textures(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                          |
-|                                                                                         | font_draw_glyph(font_rid: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), pos: [Vector2](class_vector2.md#class-vector2), index: [int](class_int.md#class-int), color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)                                                                                           |
-|                                                                                         | font_draw_glyph_outline(font_rid: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), outline_size: [int](class_int.md#class-int), pos: [Vector2](class_vector2.md#class-vector2), index: [int](class_int.md#class-int), color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)                              |
-| FontAntialiasing                                   | font_get_antialiasing(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-| [float](class_float.md#class-float)                                                     | font_get_ascent(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                 |
-| [float](class_float.md#class-float)                                                     | font_get_baseline_offset(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                           | font_get_char_from_glyph_index(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                                     | font_get_descent(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | font_get_disable_embedded_bitmaps(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                                     | font_get_embolden(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                                           | font_get_face_count(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | font_get_face_index(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | font_get_fixed_size(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| FixedSizeScaleMode                               | font_get_fixed_size_scale_mode(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                        | font_get_generate_mipmaps(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                                     | font_get_global_oversampling()                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [Vector2](class_vector2.md#class-vector2)                                               | font_get_glyph_advance(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                             |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | font_get_glyph_contours(font: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                           | font_get_glyph_index(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), char: [int](class_int.md#class-int), variation_selector: [int](class_int.md#class-int))                                                                                                                                                                                                                                               |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | font_get_glyph_list(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                          |
-| [Vector2](class_vector2.md#class-vector2)                                               | font_get_glyph_offset(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                |
-| [Vector2](class_vector2.md#class-vector2)                                               | font_get_glyph_size(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                           | font_get_glyph_texture_idx(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                      |
-| [RID](class_rid.md#class-rid)                                                           | font_get_glyph_texture_rid(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                      |
-| [Vector2](class_vector2.md#class-vector2)                                               | font_get_glyph_texture_size(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                    |
-| [Rect2](class_rect2.md#class-rect2)                                                     | font_get_glyph_uv_rect(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                              |
-| Hinting                                                     | font_get_hinting(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                                        | font_get_keep_rounding_remainders(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                  |
-| [Vector2](class_vector2.md#class-vector2)                                               | font_get_kerning(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_pair: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                     |
-| [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)]       | font_get_kerning_list(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | font_get_language_support_override(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                              |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | font_get_language_support_overrides(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | font_get_msdf_pixel_range(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                                           | font_get_msdf_size(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                |
-| [String](class_string.md#class-string)                                                  | font_get_name(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                          |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | font_get_opentype_feature_overrides(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                              |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | font_get_ot_name_strings(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| [float](class_float.md#class-float)                                                     | font_get_oversampling(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-| [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray)                    | font_get_palette_colors(font_rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                                           | font_get_palette_count(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                        |
-| [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray)                    | font_get_palette_custom_colors(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | font_get_palette_name(font_rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                    |
-| [float](class_float.md#class-float)                                                     | font_get_scale(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                        | font_get_script_support_override(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                    |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | font_get_script_support_overrides(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                  |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | font_get_size_cache_info(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)]       | font_get_size_cache_list(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                           | font_get_spacing(font_rid: [RID](class_rid.md#class-rid), spacing: SpacingType)                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | font_get_stretch(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                    |
-| [FontStyle]                                               | font_get_style(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | font_get_style_name(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| SubpixelPositioning                             | font_get_subpixel_positioning(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                          |
-| [String](class_string.md#class-string)                                                  | font_get_supported_chars(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | font_get_supported_glyphs(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                                           | font_get_texture_count(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                    |
-| [Image](class_image.md#class-image)                                                     | font_get_texture_image(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                      |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | font_get_texture_offsets(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                  |
-| [Transform2D](class_transform2d.md#class-transform2d)                                   | font_get_transform(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                                     | font_get_underline_position(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                                     | font_get_underline_thickness(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                                           | font_get_used_palette(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | font_get_variation_coordinates(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                                           | font_get_weight(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                        | font_has_char(font_rid: [RID](class_rid.md#class-rid), char: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | font_is_allow_system_fallback(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                                        | font_is_force_autohinter(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                                        | font_is_language_supported(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                                        | font_is_modulate_color_glyphs(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                                        | font_is_multichannel_signed_distance_field(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                                        | font_is_script_supported(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                    |
-|                                                                                         | font_remove_glyph(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                        |
-|                                                                                         | font_remove_kerning(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_pair: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                               |
-|                                                                                         | font_remove_language_support_override(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                        |
-|                                                                                         | font_remove_script_support_override(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                              |
-|                                                                                         | font_remove_size_cache(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                    |
-|                                                                                         | font_remove_texture(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                            |
-|                                                                                         | font_render_glyph(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                        |
-|                                                                                         | font_render_range(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), start: [int](class_int.md#class-int), end: [int](class_int.md#class-int))                                                                                                                                                                                                                                                    |
-|                                                                                         | font_set_allow_system_fallback(font_rid: [RID](class_rid.md#class-rid), allow_system_fallback: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                               |
-|                                                                                         | font_set_antialiasing(font_rid: [RID](class_rid.md#class-rid), antialiasing: FontAntialiasing)                                                                                                                                                                                                                                                                                                     |
-|                                                                                         | font_set_ascent(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), ascent: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                    |
-|                                                                                         | font_set_baseline_offset(font_rid: [RID](class_rid.md#class-rid), baseline_offset: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                              |
-|                                                                                         | font_set_data(font_rid: [RID](class_rid.md#class-rid), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                                                                                                                                                                                                 |
-|                                                                                         | font_set_descent(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), descent: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                 |
-|                                                                                         | font_set_disable_embedded_bitmaps(font_rid: [RID](class_rid.md#class-rid), disable_embedded_bitmaps: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_embolden(font_rid: [RID](class_rid.md#class-rid), strength: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | font_set_face_index(font_rid: [RID](class_rid.md#class-rid), face_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | font_set_fixed_size(font_rid: [RID](class_rid.md#class-rid), fixed_size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | font_set_fixed_size_scale_mode(font_rid: [RID](class_rid.md#class-rid), fixed_size_scale_mode: FixedSizeScaleMode)                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_force_autohinter(font_rid: [RID](class_rid.md#class-rid), force_autohinter: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                              |
-|                                                                                         | font_set_generate_mipmaps(font_rid: [RID](class_rid.md#class-rid), generate_mipmaps: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                              |
-|                                                                                         | font_set_global_oversampling(oversampling: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                  |
-|                                                                                         | font_set_glyph_advance(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph: [int](class_int.md#class-int), advance: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                         |
-|                                                                                         | font_set_glyph_offset(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), offset: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                             |
-|                                                                                         | font_set_glyph_size(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), gl_size: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                |
-|                                                                                         | font_set_glyph_texture_idx(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), texture_idx: [int](class_int.md#class-int))                                                                                                                                                                                                                          |
-|                                                                                         | font_set_glyph_uv_rect(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), uv_rect: [Rect2](class_rect2.md#class-rect2))                                                                                                                                                                                                                                |
-|                                                                                         | font_set_hinting(font_rid: [RID](class_rid.md#class-rid), hinting: Hinting)                                                                                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_keep_rounding_remainders(font_rid: [RID](class_rid.md#class-rid), keep_rounding_remainders: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_kerning(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_pair: [Vector2i](class_vector2i.md#class-vector2i), kerning: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                 |
-|                                                                                         | font_set_language_support_override(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string), supported: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                 |
-|                                                                                         | font_set_modulate_color_glyphs(font_rid: [RID](class_rid.md#class-rid), modulate: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                            |
-|                                                                                         | font_set_msdf_pixel_range(font_rid: [RID](class_rid.md#class-rid), msdf_pixel_range: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                 |
-|                                                                                         | font_set_msdf_size(font_rid: [RID](class_rid.md#class-rid), msdf_size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_multichannel_signed_distance_field(font_rid: [RID](class_rid.md#class-rid), msdf: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_name(font_rid: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                            |
-|                                                                                         | font_set_opentype_feature_overrides(font_rid: [RID](class_rid.md#class-rid), overrides: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                                                                                                                                                                                               |
-|                                                                                         | font_set_oversampling(font_rid: [RID](class_rid.md#class-rid), oversampling: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                       |
-|                                                                                         | font_set_palette_custom_colors(font_rid: [RID](class_rid.md#class-rid), colors: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray))                                                                                                                                                                                                                                                                          |
-|                                                                                         | font_set_scale(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), scale: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                       |
-|                                                                                         | font_set_script_support_override(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string), supported: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                       |
-|                                                                                         | font_set_spacing(font_rid: [RID](class_rid.md#class-rid), spacing: SpacingType, value: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                        |
-|                                                                                         | font_set_stretch(font_rid: [RID](class_rid.md#class-rid), weight: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                             |
-|                                                                                         | font_set_style(font_rid: [RID](class_rid.md#class-rid), style: [FontStyle])                                                                                                                                                                                                                                                                                                                                      |
-|                                                                                         | font_set_style_name(font_rid: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                |
-|                                                                                         | font_set_subpixel_positioning(font_rid: [RID](class_rid.md#class-rid), subpixel_positioning: SubpixelPositioning)                                                                                                                                                                                                                                                                       |
-|                                                                                         | font_set_texture_image(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int), image: [Image](class_image.md#class-image))                                                                                                                                                                                                                          |
-|                                                                                         | font_set_texture_offsets(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int), offset: [PackedInt32Array](class_packedint32array.md#class-packedint32array))                                                                                                                                                                                    |
-|                                                                                         | font_set_transform(font_rid: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d))                                                                                                                                                                                                                                                                                                              |
-|                                                                                         | font_set_underline_position(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), underline_position: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                |
-|                                                                                         | font_set_underline_thickness(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), underline_thickness: [float](class_float.md#class-float))                                                                                                                                                                                                                                                             |
-|                                                                                         | font_set_used_palette(font_rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                    |
-|                                                                                         | font_set_variation_coordinates(font_rid: [RID](class_rid.md#class-rid), variation_coordinates: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                                                                                                                                                                                             |
-|                                                                                         | font_set_weight(font_rid: [RID](class_rid.md#class-rid), weight: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                               |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | font_supported_feature_list(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                              |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | font_supported_variation_list(font_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                          |
-| [String](class_string.md#class-string)                                                  | format_number(number: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                            |
-|                                                                                         | free_rid(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                           | get_features()                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [Vector2](class_vector2.md#class-vector2)                                               | get_hex_code_box_size(size: [int](class_int.md#class-int), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | get_name()                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)                       | get_support_data()                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                                  | get_support_data_filename()                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [String](class_string.md#class-string)                                                  | get_support_data_info()                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                        | has(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                        | has_feature(feature: Feature)                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                           | is_confusable(string: [String](class_string.md#class-string), dict: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))                                                                                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                                        | is_locale_right_to_left(locale: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | is_locale_using_support_data(locale: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | is_valid_identifier(string: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                        | is_valid_letter(unicode: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                        | load_support_data(filename: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                           | name_to_tag(name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                         |
-| [String](class_string.md#class-string)                                                  | parse_number(number: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                              |
-| [Array](class_array.md#class-array)[[Vector3i](class_vector3i.md#class-vector3i)]       | parse_structured_text(parser_type: StructuredTextParser, args: [Array](class_array.md#class-array), text: [String](class_string.md#class-string))                                                                                                                                                                                                                                              |
-| [String](class_string.md#class-string)                                                  | percent_sign(language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                                        | save_support_data(filename: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                           | shaped_get_run_count(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| Direction                                                 | shaped_get_run_direction(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                |
-| [RID](class_rid.md#class-rid)                                                           | shaped_get_run_font_rid(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                                           | shaped_get_run_font_size(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                |
-| [Vector2i](class_vector2i.md#class-vector2i)                                            | shaped_get_run_glyph_range(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                            |
-| [String](class_string.md#class-string)                                                  | shaped_get_run_language(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                  |
-| [Variant](class_variant.md#class-variant)                                               | shaped_get_run_object(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                      |
-| [Vector2i](class_vector2i.md#class-vector2i)                                            | shaped_get_run_range(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | shaped_get_run_text(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                          |
-| [int](class_int.md#class-int)                                                           | shaped_get_span_count(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                            |
-| [Variant](class_variant.md#class-variant)                                               | shaped_get_span_embedded_object(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                  |
-| [Variant](class_variant.md#class-variant)                                               | shaped_get_span_meta(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                        |
-| [Variant](class_variant.md#class-variant)                                               | shaped_get_span_object(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                    |
-| [String](class_string.md#class-string)                                                  | shaped_get_span_text(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | shaped_get_text(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                        |
-|                                                                                         | shaped_set_span_update_font(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int), fonts: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], size: [int](class_int.md#class-int), opentype_features: [Dictionary](class_dictionary.md#class-dictionary) = {})                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_add_object(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant), size: [Vector2](class_vector2.md#class-vector2), inline_align: [InlineAlignment](class_@globalscope.md#enum-globalscope-inlinealignment) = 5, length: [int](class_int.md#class-int) = 1, baseline: [float](class_float.md#class-float) = 0.0)                                                                            |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_add_string(shaped: [RID](class_rid.md#class-rid), text: [String](class_string.md#class-string), fonts: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], size: [int](class_int.md#class-int), opentype_features: [Dictionary](class_dictionary.md#class-dictionary) = {}, language: [String](class_string.md#class-string) = "", meta: [Variant](class_variant.md#class-variant) = null)                 |
-|                                                                                         | shaped_text_clear(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                                           | shaped_text_closest_character_pos(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                |
-|                                                                                         | shaped_text_draw(shaped: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), pos: [Vector2](class_vector2.md#class-vector2), clip_l: [float](class_float.md#class-float) = -1, clip_r: [float](class_float.md#class-float) = -1, color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)                                                                  |
-|                                                                                         | shaped_text_draw_outline(shaped: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), pos: [Vector2](class_vector2.md#class-vector2), clip_l: [float](class_float.md#class-float) = -1, clip_r: [float](class_float.md#class-float) = -1, outline_size: [int](class_int.md#class-int) = 1, color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0) |
-| [RID](class_rid.md#class-rid)                                                           | shaped_text_duplicate(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                                     | shaped_text_fit_to_width(shaped: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float), justification_flags: [JustificationFlag] = 3)                                                                                                                                                                                                                                      |
-| [float](class_float.md#class-float)                                                     | shaped_text_get_ascent(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | shaped_text_get_carets(shaped: [RID](class_rid.md#class-rid), position: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                 |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | shaped_text_get_character_breaks(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_custom_ellipsis(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | shaped_text_get_custom_punctuation(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                                     | shaped_text_get_descent(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                        |
-| Direction                                                 | shaped_text_get_direction(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                    |
-| Direction                                                 | shaped_text_get_dominant_direction_in_range(shaped: [RID](class_rid.md#class-rid), start: [int](class_int.md#class-int), end: [int](class_int.md#class-int))                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_ellipsis_glyph_count(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                              |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | shaped_text_get_ellipsis_glyphs(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_ellipsis_pos(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_glyph_count(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | shaped_text_get_glyphs(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-| [Vector2](class_vector2.md#class-vector2)                                               | shaped_text_get_grapheme_bounds(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                    |
-| Direction                                                 | shaped_text_get_inferred_direction(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                  |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | shaped_text_get_line_breaks(shaped: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float), start: [int](class_int.md#class-int) = 0, break_flags: [LineBreakFlag] = 3)                                                                                                                                                                                                      |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | shaped_text_get_line_breaks_adv(shaped: [RID](class_rid.md#class-rid), width: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array), start: [int](class_int.md#class-int) = 0, once: [bool](class_bool.md#class-bool) = true, break_flags: [LineBreakFlag] = 3)                                                                                                        |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_object_glyph(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                              |
-| [Vector2i](class_vector2i.md#class-vector2i)                                            | shaped_text_get_object_range(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                              |
-| [Rect2](class_rect2.md#class-rect2)                                                     | shaped_text_get_object_rect(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                |
-| [Array](class_array.md#class-array)                                                     | shaped_text_get_objects(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                        |
-| Orientation                                             | shaped_text_get_orientation(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                |
-| [RID](class_rid.md#class-rid)                                                           | shaped_text_get_parent(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_get_preserve_control(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_get_preserve_invalid(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                      |
-| [Vector2i](class_vector2i.md#class-vector2i)                                            | shaped_text_get_range(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                            |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array)              | shaped_text_get_selection(shaped: [RID](class_rid.md#class-rid), start: [int](class_int.md#class-int), end: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                          |
-| [Vector2](class_vector2.md#class-vector2)                                               | shaped_text_get_size(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_spacing(shaped: [RID](class_rid.md#class-rid), spacing: SpacingType)                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                                           | shaped_text_get_trim_pos(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                      |
-| [float](class_float.md#class-float)                                                     | shaped_text_get_underline_position(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                                     | shaped_text_get_underline_thickness(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                                     | shaped_text_get_width(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                            |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | shaped_text_get_word_breaks(shaped: [RID](class_rid.md#class-rid), grapheme_flags: [GraphemeFlag] = 264, skip_grapheme_flags: [GraphemeFlag] = 4)                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_has_object(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_has_visible_chars(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                                           | shaped_text_hit_test_grapheme(shaped: [RID](class_rid.md#class-rid), coords: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                           | shaped_text_hit_test_position(shaped: [RID](class_rid.md#class-rid), coords: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_is_ready(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                           | shaped_text_next_character_pos(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)                                                           | shaped_text_next_grapheme_pos(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                        |
-|                                                                                         | shaped_text_overrun_trim_to_width(shaped: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float) = 0, overrun_trim_flags: [TextOverrunFlag] = 0)                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                           | shaped_text_prev_character_pos(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)                                                           | shaped_text_prev_grapheme_pos(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_resize_object(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant), size: [Vector2](class_vector2.md#class-vector2), inline_align: [InlineAlignment](class_@globalscope.md#enum-globalscope-inlinealignment) = 5, baseline: [float](class_float.md#class-float) = 0.0)                                                                                                                 |
-|                                                                                         | shaped_text_set_bidi_override(shaped: [RID](class_rid.md#class-rid), override: [Array](class_array.md#class-array))                                                                                                                                                                                                                                                                                                             |
-|                                                                                         | shaped_text_set_custom_ellipsis(shaped: [RID](class_rid.md#class-rid), char: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | shaped_text_set_custom_punctuation(shaped: [RID](class_rid.md#class-rid), punct: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                   |
-|                                                                                         | shaped_text_set_direction(shaped: [RID](class_rid.md#class-rid), direction: Direction = 0)                                                                                                                                                                                                                                                                                                            |
-|                                                                                         | shaped_text_set_orientation(shaped: [RID](class_rid.md#class-rid), orientation: Orientation = 0)                                                                                                                                                                                                                                                                                                  |
-|                                                                                         | shaped_text_set_preserve_control(shaped: [RID](class_rid.md#class-rid), enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                           |
-|                                                                                         | shaped_text_set_preserve_invalid(shaped: [RID](class_rid.md#class-rid), enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                           |
-|                                                                                         | shaped_text_set_spacing(shaped: [RID](class_rid.md#class-rid), spacing: SpacingType, value: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                            |
-| [bool](class_bool.md#class-bool)                                                        | shaped_text_shape(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                    |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | shaped_text_sort_logical(shaped: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                      |
-| [RID](class_rid.md#class-rid)                                                           | shaped_text_substr(shaped: [RID](class_rid.md#class-rid), start: [int](class_int.md#class-int), length: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                                     | shaped_text_tab_align(shaped: [RID](class_rid.md#class-rid), tab_stops: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | spoof_check(string: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                       |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | string_get_character_breaks(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | string_get_word_breaks(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "", chars_per_line: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                                                  | string_to_lower(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | string_to_title(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | string_to_upper(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | strip_diacritics(string: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                                                  | tag_to_name(tag: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                   |
+| | |
+|---|---|
+| RID | create_font() |
+| RID | create_font_linked_variation(font_rid: RID) |
+| RID | create_shaped_text(direction: Direction = 0, orientation: Orientation = 0) |
+| void | draw_hex_code_box(canvas: RID, size: int, pos: Vector2, index: int, color: Color) const |
+| void | font_clear_glyphs(font_rid: RID, size: Vector2i) |
+| void | font_clear_kerning_map(font_rid: RID, size: int) |
+| void | font_clear_size_cache(font_rid: RID) |
+| void | font_clear_system_fallback_cache() |
+| void | font_clear_textures(font_rid: RID, size: Vector2i) |
+| void | font_draw_glyph(font_rid: RID, canvas: RID, size: int, pos: Vector2, index: int, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const |
+| void | font_draw_glyph_outline(font_rid: RID, canvas: RID, size: int, outline_size: int, pos: Vector2, index: int, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const |
+| FontAntialiasing | font_get_antialiasing(font_rid: RID) const |
+| float | font_get_ascent(font_rid: RID, size: int) const |
+| float | font_get_baseline_offset(font_rid: RID) const |
+| int | font_get_char_from_glyph_index(font_rid: RID, size: int, glyph_index: int) const |
+| float | font_get_descent(font_rid: RID, size: int) const |
+| bool | font_get_disable_embedded_bitmaps(font_rid: RID) const |
+| float | font_get_embolden(font_rid: RID) const |
+| int | font_get_face_count(font_rid: RID) const |
+| int | font_get_face_index(font_rid: RID) const |
+| int | font_get_fixed_size(font_rid: RID) const |
+| FixedSizeScaleMode | font_get_fixed_size_scale_mode(font_rid: RID) const |
+| bool | font_get_generate_mipmaps(font_rid: RID) const |
+| float | font_get_global_oversampling() const |
+| Vector2 | font_get_glyph_advance(font_rid: RID, size: int, glyph: int) const |
+| Dictionary | font_get_glyph_contours(font: RID, size: int, index: int) const |
+| int | font_get_glyph_index(font_rid: RID, size: int, char: int, variation_selector: int) const |
+| PackedInt32Array | font_get_glyph_list(font_rid: RID, size: Vector2i) const |
+| Vector2 | font_get_glyph_offset(font_rid: RID, size: Vector2i, glyph: int) const |
+| Vector2 | font_get_glyph_size(font_rid: RID, size: Vector2i, glyph: int) const |
+| int | font_get_glyph_texture_idx(font_rid: RID, size: Vector2i, glyph: int) const |
+| RID | font_get_glyph_texture_rid(font_rid: RID, size: Vector2i, glyph: int) const |
+| Vector2 | font_get_glyph_texture_size(font_rid: RID, size: Vector2i, glyph: int) const |
+| Rect2 | font_get_glyph_uv_rect(font_rid: RID, size: Vector2i, glyph: int) const |
+| Hinting | font_get_hinting(font_rid: RID) const |
+| bool | font_get_keep_rounding_remainders(font_rid: RID) const |
+| Vector2 | font_get_kerning(font_rid: RID, size: int, glyph_pair: Vector2i) const |
+| Array[Vector2i] | font_get_kerning_list(font_rid: RID, size: int) const |
+| bool | font_get_language_support_override(font_rid: RID, language: String) |
+| PackedStringArray | font_get_language_support_overrides(font_rid: RID) |
+| int | font_get_msdf_pixel_range(font_rid: RID) const |
+| int | font_get_msdf_size(font_rid: RID) const |
+| String | font_get_name(font_rid: RID) const |
+| Dictionary | font_get_opentype_feature_overrides(font_rid: RID) const |
+| Dictionary | font_get_ot_name_strings(font_rid: RID) const |
+| float | font_get_oversampling(font_rid: RID) const |
+| PackedColorArray | font_get_palette_colors(font_rid: RID, index: int) const |
+| int | font_get_palette_count(font_rid: RID) const |
+| PackedColorArray | font_get_palette_custom_colors(font_rid: RID) const |
+| String | font_get_palette_name(font_rid: RID, index: int) const |
+| float | font_get_scale(font_rid: RID, size: int) const |
+| bool | font_get_script_support_override(font_rid: RID, script: String) |
+| PackedStringArray | font_get_script_support_overrides(font_rid: RID) |
+| Array[Dictionary] | font_get_size_cache_info(font_rid: RID) const |
+| Array[Vector2i] | font_get_size_cache_list(font_rid: RID) const |
+| int | font_get_spacing(font_rid: RID, spacing: SpacingType) const |
+| int | font_get_stretch(font_rid: RID) const |
+| BitField[FontStyle] | font_get_style(font_rid: RID) const |
+| String | font_get_style_name(font_rid: RID) const |
+| SubpixelPositioning | font_get_subpixel_positioning(font_rid: RID) const |
+| String | font_get_supported_chars(font_rid: RID) const |
+| PackedInt32Array | font_get_supported_glyphs(font_rid: RID) const |
+| int | font_get_texture_count(font_rid: RID, size: Vector2i) const |
+| Image | font_get_texture_image(font_rid: RID, size: Vector2i, texture_index: int) const |
+| PackedInt32Array | font_get_texture_offsets(font_rid: RID, size: Vector2i, texture_index: int) const |
+| Transform2D | font_get_transform(font_rid: RID) const |
+| float | font_get_underline_position(font_rid: RID, size: int) const |
+| float | font_get_underline_thickness(font_rid: RID, size: int) const |
+| int | font_get_used_palette(font_rid: RID) const |
+| Dictionary | font_get_variation_coordinates(font_rid: RID) const |
+| int | font_get_weight(font_rid: RID) const |
+| bool | font_has_char(font_rid: RID, char: int) const |
+| bool | font_is_allow_system_fallback(font_rid: RID) const |
+| bool | font_is_force_autohinter(font_rid: RID) const |
+| bool | font_is_language_supported(font_rid: RID, language: String) const |
+| bool | font_is_modulate_color_glyphs(font_rid: RID) const |
+| bool | font_is_multichannel_signed_distance_field(font_rid: RID) const |
+| bool | font_is_script_supported(font_rid: RID, script: String) const |
+| void | font_remove_glyph(font_rid: RID, size: Vector2i, glyph: int) |
+| void | font_remove_kerning(font_rid: RID, size: int, glyph_pair: Vector2i) |
+| void | font_remove_language_support_override(font_rid: RID, language: String) |
+| void | font_remove_script_support_override(font_rid: RID, script: String) |
+| void | font_remove_size_cache(font_rid: RID, size: Vector2i) |
+| void | font_remove_texture(font_rid: RID, size: Vector2i, texture_index: int) |
+| void | font_render_glyph(font_rid: RID, size: Vector2i, index: int) |
+| void | font_render_range(font_rid: RID, size: Vector2i, start: int, end: int) |
+| void | font_set_allow_system_fallback(font_rid: RID, allow_system_fallback: bool) |
+| void | font_set_antialiasing(font_rid: RID, antialiasing: FontAntialiasing) |
+| void | font_set_ascent(font_rid: RID, size: int, ascent: float) |
+| void | font_set_baseline_offset(font_rid: RID, baseline_offset: float) |
+| void | font_set_data(font_rid: RID, data: PackedByteArray) |
+| void | font_set_descent(font_rid: RID, size: int, descent: float) |
+| void | font_set_disable_embedded_bitmaps(font_rid: RID, disable_embedded_bitmaps: bool) |
+| void | font_set_embolden(font_rid: RID, strength: float) |
+| void | font_set_face_index(font_rid: RID, face_index: int) |
+| void | font_set_fixed_size(font_rid: RID, fixed_size: int) |
+| void | font_set_fixed_size_scale_mode(font_rid: RID, fixed_size_scale_mode: FixedSizeScaleMode) |
+| void | font_set_force_autohinter(font_rid: RID, force_autohinter: bool) |
+| void | font_set_generate_mipmaps(font_rid: RID, generate_mipmaps: bool) |
+| void | font_set_global_oversampling(oversampling: float) |
+| void | font_set_glyph_advance(font_rid: RID, size: int, glyph: int, advance: Vector2) |
+| void | font_set_glyph_offset(font_rid: RID, size: Vector2i, glyph: int, offset: Vector2) |
+| void | font_set_glyph_size(font_rid: RID, size: Vector2i, glyph: int, gl_size: Vector2) |
+| void | font_set_glyph_texture_idx(font_rid: RID, size: Vector2i, glyph: int, texture_idx: int) |
+| void | font_set_glyph_uv_rect(font_rid: RID, size: Vector2i, glyph: int, uv_rect: Rect2) |
+| void | font_set_hinting(font_rid: RID, hinting: Hinting) |
+| void | font_set_keep_rounding_remainders(font_rid: RID, keep_rounding_remainders: bool) |
+| void | font_set_kerning(font_rid: RID, size: int, glyph_pair: Vector2i, kerning: Vector2) |
+| void | font_set_language_support_override(font_rid: RID, language: String, supported: bool) |
+| void | font_set_modulate_color_glyphs(font_rid: RID, modulate: bool) |
+| void | font_set_msdf_pixel_range(font_rid: RID, msdf_pixel_range: int) |
+| void | font_set_msdf_size(font_rid: RID, msdf_size: int) |
+| void | font_set_multichannel_signed_distance_field(font_rid: RID, msdf: bool) |
+| void | font_set_name(font_rid: RID, name: String) |
+| void | font_set_opentype_feature_overrides(font_rid: RID, overrides: Dictionary) |
+| void | font_set_oversampling(font_rid: RID, oversampling: float) |
+| void | font_set_palette_custom_colors(font_rid: RID, colors: PackedColorArray) |
+| void | font_set_scale(font_rid: RID, size: int, scale: float) |
+| void | font_set_script_support_override(font_rid: RID, script: String, supported: bool) |
+| void | font_set_spacing(font_rid: RID, spacing: SpacingType, value: int) |
+| void | font_set_stretch(font_rid: RID, weight: int) |
+| void | font_set_style(font_rid: RID, style: BitField[FontStyle]) |
+| void | font_set_style_name(font_rid: RID, name: String) |
+| void | font_set_subpixel_positioning(font_rid: RID, subpixel_positioning: SubpixelPositioning) |
+| void | font_set_texture_image(font_rid: RID, size: Vector2i, texture_index: int, image: Image) |
+| void | font_set_texture_offsets(font_rid: RID, size: Vector2i, texture_index: int, offset: PackedInt32Array) |
+| void | font_set_transform(font_rid: RID, transform: Transform2D) |
+| void | font_set_underline_position(font_rid: RID, size: int, underline_position: float) |
+| void | font_set_underline_thickness(font_rid: RID, size: int, underline_thickness: float) |
+| void | font_set_used_palette(font_rid: RID, index: int) |
+| void | font_set_variation_coordinates(font_rid: RID, variation_coordinates: Dictionary) |
+| void | font_set_weight(font_rid: RID, weight: int) |
+| Dictionary | font_supported_feature_list(font_rid: RID) const |
+| Dictionary | font_supported_variation_list(font_rid: RID) const |
+| String | format_number(number: String, language: String = "") const |
+| void | free_rid(rid: RID) |
+| int | get_features() const |
+| Vector2 | get_hex_code_box_size(size: int, index: int) const |
+| String | get_name() const |
+| PackedByteArray | get_support_data() const |
+| String | get_support_data_filename() const |
+| String | get_support_data_info() const |
+| bool | has(rid: RID) |
+| bool | has_feature(feature: Feature) const |
+| int | is_confusable(string: String, dict: PackedStringArray) const |
+| bool | is_locale_right_to_left(locale: String) const |
+| bool | is_locale_using_support_data(locale: String) const |
+| bool | is_valid_identifier(string: String) const |
+| bool | is_valid_letter(unicode: int) const |
+| bool | load_support_data(filename: String) |
+| int | name_to_tag(name: String) const |
+| String | parse_number(number: String, language: String = "") const |
+| Array[Vector3i] | parse_structured_text(parser_type: StructuredTextParser, args: Array, text: String) const |
+| String | percent_sign(language: String = "") const |
+| bool | save_support_data(filename: String) const |
+| int | shaped_get_run_count(shaped: RID) const |
+| Direction | shaped_get_run_direction(shaped: RID, index: int) const |
+| RID | shaped_get_run_font_rid(shaped: RID, index: int) const |
+| int | shaped_get_run_font_size(shaped: RID, index: int) const |
+| Vector2i | shaped_get_run_glyph_range(shaped: RID, index: int) const |
+| String | shaped_get_run_language(shaped: RID, index: int) const |
+| Variant | shaped_get_run_object(shaped: RID, index: int) const |
+| Vector2i | shaped_get_run_range(shaped: RID, index: int) const |
+| String | shaped_get_run_text(shaped: RID, index: int) const |
+| int | shaped_get_span_count(shaped: RID) const |
+| Variant | shaped_get_span_embedded_object(shaped: RID, index: int) const |
+| Variant | shaped_get_span_meta(shaped: RID, index: int) const |
+| Variant | shaped_get_span_object(shaped: RID, index: int) const |
+| String | shaped_get_span_text(shaped: RID, index: int) const |
+| String | shaped_get_text(shaped: RID) const |
+| void | shaped_set_span_update_font(shaped: RID, index: int, fonts: Array[RID], size: int, opentype_features: Dictionary = {}) |
+| bool | shaped_text_add_object(shaped: RID, key: Variant, size: Vector2, inline_align: InlineAlignment = 5, length: int = 1, baseline: float = 0.0) |
+| bool | shaped_text_add_string(shaped: RID, text: String, fonts: Array[RID], size: int, opentype_features: Dictionary = {}, language: String = "", meta: Variant = null) |
+| void | shaped_text_clear(rid: RID) |
+| int | shaped_text_closest_character_pos(shaped: RID, pos: int) const |
+| void | shaped_text_draw(shaped: RID, canvas: RID, pos: Vector2, clip_l: float = -1, clip_r: float = -1, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const |
+| void | shaped_text_draw_outline(shaped: RID, canvas: RID, pos: Vector2, clip_l: float = -1, clip_r: float = -1, outline_size: int = 1, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const |
+| RID | shaped_text_duplicate(rid: RID) |
+| float | shaped_text_fit_to_width(shaped: RID, width: float, justification_flags: BitField[JustificationFlag] = 3) |
+| float | shaped_text_get_ascent(shaped: RID) const |
+| Dictionary | shaped_text_get_carets(shaped: RID, position: int) const |
+| PackedInt32Array | shaped_text_get_character_breaks(shaped: RID) const |
+| int | shaped_text_get_custom_ellipsis(shaped: RID) const |
+| String | shaped_text_get_custom_punctuation(shaped: RID) const |
+| float | shaped_text_get_descent(shaped: RID) const |
+| Direction | shaped_text_get_direction(shaped: RID) const |
+| Direction | shaped_text_get_dominant_direction_in_range(shaped: RID, start: int, end: int) const |
+| int | shaped_text_get_ellipsis_glyph_count(shaped: RID) const |
+| Array[Dictionary] | shaped_text_get_ellipsis_glyphs(shaped: RID) const |
+| int | shaped_text_get_ellipsis_pos(shaped: RID) const |
+| int | shaped_text_get_glyph_count(shaped: RID) const |
+| Array[Dictionary] | shaped_text_get_glyphs(shaped: RID) const |
+| Vector2 | shaped_text_get_grapheme_bounds(shaped: RID, pos: int) const |
+| Direction | shaped_text_get_inferred_direction(shaped: RID) const |
+| PackedInt32Array | shaped_text_get_line_breaks(shaped: RID, width: float, start: int = 0, break_flags: BitField[LineBreakFlag] = 3) const |
+| PackedInt32Array | shaped_text_get_line_breaks_adv(shaped: RID, width: PackedFloat32Array, start: int = 0, once: bool = true, break_flags: BitField[LineBreakFlag] = 3) const |
+| int | shaped_text_get_object_glyph(shaped: RID, key: Variant) const |
+| Vector2i | shaped_text_get_object_range(shaped: RID, key: Variant) const |
+| Rect2 | shaped_text_get_object_rect(shaped: RID, key: Variant) const |
+| Array | shaped_text_get_objects(shaped: RID) const |
+| Orientation | shaped_text_get_orientation(shaped: RID) const |
+| RID | shaped_text_get_parent(shaped: RID) const |
+| bool | shaped_text_get_preserve_control(shaped: RID) const |
+| bool | shaped_text_get_preserve_invalid(shaped: RID) const |
+| Vector2i | shaped_text_get_range(shaped: RID) const |
+| PackedVector2Array | shaped_text_get_selection(shaped: RID, start: int, end: int) const |
+| Vector2 | shaped_text_get_size(shaped: RID) const |
+| int | shaped_text_get_spacing(shaped: RID, spacing: SpacingType) const |
+| int | shaped_text_get_trim_pos(shaped: RID) const |
+| float | shaped_text_get_underline_position(shaped: RID) const |
+| float | shaped_text_get_underline_thickness(shaped: RID) const |
+| float | shaped_text_get_width(shaped: RID) const |
+| PackedInt32Array | shaped_text_get_word_breaks(shaped: RID, grapheme_flags: BitField[GraphemeFlag] = 264, skip_grapheme_flags: BitField[GraphemeFlag] = 4) const |
+| bool | shaped_text_has_object(shaped: RID, key: Variant) const |
+| bool | shaped_text_has_visible_chars(shaped: RID) const |
+| int | shaped_text_hit_test_grapheme(shaped: RID, coords: float) const |
+| int | shaped_text_hit_test_position(shaped: RID, coords: float) const |
+| bool | shaped_text_is_ready(shaped: RID) const |
+| int | shaped_text_next_character_pos(shaped: RID, pos: int) const |
+| int | shaped_text_next_grapheme_pos(shaped: RID, pos: int) const |
+| void | shaped_text_overrun_trim_to_width(shaped: RID, width: float = 0, overrun_trim_flags: BitField[TextOverrunFlag] = 0) |
+| int | shaped_text_prev_character_pos(shaped: RID, pos: int) const |
+| int | shaped_text_prev_grapheme_pos(shaped: RID, pos: int) const |
+| bool | shaped_text_resize_object(shaped: RID, key: Variant, size: Vector2, inline_align: InlineAlignment = 5, baseline: float = 0.0) |
+| void | shaped_text_set_bidi_override(shaped: RID, override: Array) |
+| void | shaped_text_set_custom_ellipsis(shaped: RID, char: int) |
+| void | shaped_text_set_custom_punctuation(shaped: RID, punct: String) |
+| void | shaped_text_set_direction(shaped: RID, direction: Direction = 0) |
+| void | shaped_text_set_orientation(shaped: RID, orientation: Orientation = 0) |
+| void | shaped_text_set_preserve_control(shaped: RID, enabled: bool) |
+| void | shaped_text_set_preserve_invalid(shaped: RID, enabled: bool) |
+| void | shaped_text_set_spacing(shaped: RID, spacing: SpacingType, value: int) |
+| bool | shaped_text_shape(shaped: RID) |
+| Array[Dictionary] | shaped_text_sort_logical(shaped: RID) |
+| RID | shaped_text_substr(shaped: RID, start: int, length: int) const |
+| float | shaped_text_tab_align(shaped: RID, tab_stops: PackedFloat32Array) |
+| bool | spoof_check(string: String) const |
+| PackedInt32Array | string_get_character_breaks(string: String, language: String = "") const |
+| PackedInt32Array | string_get_word_breaks(string: String, language: String = "", chars_per_line: int = 0) const |
+| String | string_to_lower(string: String, language: String = "") const |
+| String | string_to_title(string: String, language: String = "") const |
+| String | string_to_upper(string: String, language: String = "") const |
+| String | strip_diacritics(string: String) const |
+| String | tag_to_name(tag: int) const |
 
 ---
 
@@ -292,7 +293,7 @@ FontAntialiasing **FONT_ANTIALIASING_LCD** = `2`
 
 Font glyphs are rasterized for LCD screens.
 
-LCD subpixel layout is determined by the value of the [ProjectSettings.gui/theme/lcd_subpixel_layout](class_projectsettings.md#class-projectsettings-property-gui-theme-lcd-subpixel-layout) setting.
+LCD subpixel layout is determined by the value of the ProjectSettings.gui/theme/lcd_subpixel_layout setting.
 
 LCD subpixel anti-aliasing mode is suitable only for rendering horizontal, unscaled text in 2D.
 
@@ -470,25 +471,25 @@ enum **VisibleCharactersBehavior**:
 
 VisibleCharactersBehavior **VC_CHARS_BEFORE_SHAPING** = `0`
 
-Trims text before the shaping. e.g, increasing [Label.visible_characters](class_label.md#class-label-property-visible-characters) or [RichTextLabel.visible_characters](class_richtextlabel.md#class-richtextlabel-property-visible-characters) value is visually identical to typing the text.
+Trims text before the shaping. e.g, increasing Label.visible_characters or RichTextLabel.visible_characters value is visually identical to typing the text.
 
 **Note:** In this mode, trimmed text is not processed at all. It is not accounted for in line breaking and size calculations.
 
 VisibleCharactersBehavior **VC_CHARS_AFTER_SHAPING** = `1`
 
-Displays glyphs that are mapped to the first [Label.visible_characters](class_label.md#class-label-property-visible-characters) or [RichTextLabel.visible_characters](class_richtextlabel.md#class-richtextlabel-property-visible-characters) characters from the beginning of the text.
+Displays glyphs that are mapped to the first Label.visible_characters or RichTextLabel.visible_characters characters from the beginning of the text.
 
 VisibleCharactersBehavior **VC_GLYPHS_AUTO** = `2`
 
-Displays [Label.visible_ratio](class_label.md#class-label-property-visible-ratio) or [RichTextLabel.visible_ratio](class_richtextlabel.md#class-richtextlabel-property-visible-ratio) glyphs, starting from the left or from the right, depending on [Control.layout_direction](class_control.md#class-control-property-layout-direction) value.
+Displays Label.visible_ratio or RichTextLabel.visible_ratio glyphs, starting from the left or from the right, depending on Control.layout_direction value.
 
 VisibleCharactersBehavior **VC_GLYPHS_LTR** = `3`
 
-Displays [Label.visible_ratio](class_label.md#class-label-property-visible-ratio) or [RichTextLabel.visible_ratio](class_richtextlabel.md#class-richtextlabel-property-visible-ratio) glyphs, starting from the left.
+Displays Label.visible_ratio or RichTextLabel.visible_ratio glyphs, starting from the left.
 
 VisibleCharactersBehavior **VC_GLYPHS_RTL** = `4`
 
-Displays [Label.visible_ratio](class_label.md#class-label-property-visible-ratio) or [RichTextLabel.visible_ratio](class_richtextlabel.md#class-richtextlabel-property-visible-ratio) glyphs, starting from the right.
+Displays Label.visible_ratio or RichTextLabel.visible_ratio glyphs, starting from the right.
 
 ---
 
@@ -806,7 +807,7 @@ BiDi override for email.
 
 StructuredTextParser **STRUCTURED_TEXT_LIST** = `4`
 
-BiDi override for lists. Structured text options: list separator [String](class_string.md#class-string).
+BiDi override for lists. Structured text options: list separator String.
 
 StructuredTextParser **STRUCTURED_TEXT_GDSCRIPT** = `5`
 
@@ -836,35 +837,35 @@ Bitmap font is scaled to an arbitrary (fractional) size. This is the recommended
 
 ## Method Descriptions
 
-[RID](class_rid.md#class-rid) **create_font**()
+RID **create_font**()
 
 Creates a new, empty font cache entry resource. To free the resulting resource, use the free_rid() method.
 
 ---
 
-[RID](class_rid.md#class-rid) **create_font_linked_variation**(font_rid: [RID](class_rid.md#class-rid))
+RID **create_font_linked_variation**(font_rid: RID)
 
 Creates a new variation existing font which is reusing the same glyph cache and font data. To free the resulting resource, use the free_rid() method.
 
 ---
 
-[RID](class_rid.md#class-rid) **create_shaped_text**(direction: Direction = 0, orientation: Orientation = 0)
+RID **create_shaped_text**(direction: Direction = 0, orientation: Orientation = 0)
 
 Creates a new buffer for complex text layout, with the given `direction` and `orientation`. To free the resulting buffer, use free_rid() method.
 
-**Note:** Direction is ignored if server does not support FEATURE_BIDI_LAYOUT feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Direction is ignored if server does not support FEATURE_BIDI_LAYOUT feature (supported by TextServerAdvanced).
 
-**Note:** Orientation is ignored if server does not support FEATURE_VERTICAL_LAYOUT feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Orientation is ignored if server does not support FEATURE_VERTICAL_LAYOUT feature (supported by TextServerAdvanced).
 
 ---
 
- **draw_hex_code_box**(canvas: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), pos: [Vector2](class_vector2.md#class-vector2), index: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))
+void **draw_hex_code_box**(canvas: RID, size: int, pos: Vector2, index: int, color: Color) const
 
 Draws box displaying character hexadecimal code. Used for replacing missing characters.
 
 ---
 
- **font_clear_glyphs**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))
+void **font_clear_glyphs**(font_rid: RID, size: Vector2i)
 
 Removes all rendered glyph information from the cache entry.
 
@@ -872,25 +873,25 @@ Removes all rendered glyph information from the cache entry.
 
 ---
 
- **font_clear_kerning_map**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+void **font_clear_kerning_map**(font_rid: RID, size: int)
 
 Removes all kerning overrides.
 
 ---
 
- **font_clear_size_cache**(font_rid: [RID](class_rid.md#class-rid))
+void **font_clear_size_cache**(font_rid: RID)
 
 Removes all font sizes from the cache entry.
 
 ---
 
- **font_clear_system_fallback_cache**()
+void **font_clear_system_fallback_cache**()
 
 Frees all automatically loaded system fonts.
 
 ---
 
- **font_clear_textures**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))
+void **font_clear_textures**(font_rid: RID, size: Vector2i)
 
 Removes all textures from font cache entry.
 
@@ -898,7 +899,7 @@ Removes all textures from font cache entry.
 
 ---
 
- **font_draw_glyph**(font_rid: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), pos: [Vector2](class_vector2.md#class-vector2), index: [int](class_int.md#class-int), color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)
+void **font_draw_glyph**(font_rid: RID, canvas: RID, size: int, pos: Vector2, index: int, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const
 
 Draws single glyph into a canvas item at the position, using `font_rid` at the size `size`. If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 
@@ -908,7 +909,7 @@ Draws single glyph into a canvas item at the position, using `font_rid` at the s
 
 ---
 
- **font_draw_glyph_outline**(font_rid: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), outline_size: [int](class_int.md#class-int), pos: [Vector2](class_vector2.md#class-vector2), index: [int](class_int.md#class-int), color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)
+void **font_draw_glyph_outline**(font_rid: RID, canvas: RID, size: int, outline_size: int, pos: Vector2, index: int, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const
 
 Draws single glyph outline of size `outline_size` into a canvas item at the position, using `font_rid` at the size `size`. If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 
@@ -918,87 +919,87 @@ Draws single glyph outline of size `outline_size` into a canvas item at the posi
 
 ---
 
-FontAntialiasing **font_get_antialiasing**(font_rid: [RID](class_rid.md#class-rid))
+FontAntialiasing **font_get_antialiasing**(font_rid: RID) const
 
 Returns font anti-aliasing mode.
 
 ---
 
-[float](class_float.md#class-float) **font_get_ascent**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+float **font_get_ascent**(font_rid: RID, size: int) const
 
 Returns the font ascent (number of pixels above the baseline).
 
 ---
 
-[float](class_float.md#class-float) **font_get_baseline_offset**(font_rid: [RID](class_rid.md#class-rid))
+float **font_get_baseline_offset**(font_rid: RID) const
 
 Returns extra baseline offset (as a fraction of font height).
 
 ---
 
-[int](class_int.md#class-int) **font_get_char_from_glyph_index**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_index: [int](class_int.md#class-int))
+int **font_get_char_from_glyph_index**(font_rid: RID, size: int, glyph_index: int) const
 
 Returns character code associated with `glyph_index`, or `0` if `glyph_index` is invalid. See font_get_glyph_index().
 
 ---
 
-[float](class_float.md#class-float) **font_get_descent**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+float **font_get_descent**(font_rid: RID, size: int) const
 
 Returns the font descent (number of pixels below the baseline).
 
 ---
 
-[bool](class_bool.md#class-bool) **font_get_disable_embedded_bitmaps**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_get_disable_embedded_bitmaps**(font_rid: RID) const
 
 Returns whether the font's embedded bitmap loading is disabled.
 
 ---
 
-[float](class_float.md#class-float) **font_get_embolden**(font_rid: [RID](class_rid.md#class-rid))
+float **font_get_embolden**(font_rid: RID) const
 
 Returns font embolden strength.
 
 ---
 
-[int](class_int.md#class-int) **font_get_face_count**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_face_count**(font_rid: RID) const
 
 Returns number of faces in the TrueType / OpenType collection.
 
 ---
 
-[int](class_int.md#class-int) **font_get_face_index**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_face_index**(font_rid: RID) const
 
 Returns an active face index in the TrueType / OpenType collection.
 
 ---
 
-[int](class_int.md#class-int) **font_get_fixed_size**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_fixed_size**(font_rid: RID) const
 
 Returns bitmap font fixed size.
 
 ---
 
-FixedSizeScaleMode **font_get_fixed_size_scale_mode**(font_rid: [RID](class_rid.md#class-rid))
+FixedSizeScaleMode **font_get_fixed_size_scale_mode**(font_rid: RID) const
 
 Returns bitmap font scaling mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_get_generate_mipmaps**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_get_generate_mipmaps**(font_rid: RID) const
 
 Returns `true` if font texture mipmap generation is enabled.
 
 ---
 
-[float](class_float.md#class-float) **font_get_global_oversampling**()
+float **font_get_global_oversampling**() const
 
-**Deprecated:** Use [Viewport](class_viewport.md#class-viewport) oversampling, or the `oversampling` argument of the `draw_*` methods instead.
+**Deprecated:** Use Viewport oversampling, or the `oversampling` argument of the `draw_*` methods instead.
 
 This method does nothing and always returns `1.0`.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **font_get_glyph_advance**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph: [int](class_int.md#class-int))
+Vector2 **font_get_glyph_advance**(font_rid: RID, size: int, glyph: int) const
 
 Returns glyph advance (offset of the next glyph).
 
@@ -1006,15 +1007,15 @@ Returns glyph advance (offset of the next glyph).
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **font_get_glyph_contours**(font: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), index: [int](class_int.md#class-int))
+Dictionary **font_get_glyph_contours**(font: RID, size: int, index: int) const
 
-Returns outline contours of the glyph as a [Dictionary](class_dictionary.md#class-dictionary) with the following contents:
+Returns outline contours of the glyph as a Dictionary with the following contents:
 
-`points`         - [PackedVector3Array](class_packedvector3array.md#class-packedvector3array), containing outline points. `x` and `y` are point coordinates. `z` is the type of the point, using the ContourPointTag values.
+`points`         - PackedVector3Array, containing outline points. `x` and `y` are point coordinates. `z` is the type of the point, using the ContourPointTag values.
 
-`contours`       - [PackedInt32Array](class_packedint32array.md#class-packedint32array), containing indices the end points of each contour.
+`contours`       - PackedInt32Array, containing indices the end points of each contour.
 
-`orientation`    - [bool](class_bool.md#class-bool), contour orientation. If `true`, clockwise contours must be filled.
+`orientation`    - bool, contour orientation. If `true`, clockwise contours must be filled.
 
 - Two successive CONTOUR_CURVE_TAG_ON points indicate a line segment.
 - One CONTOUR_CURVE_TAG_OFF_CONIC point between two CONTOUR_CURVE_TAG_ON points indicates a single conic (quadratic) Bézier arc.
@@ -1024,37 +1025,37 @@ Returns outline contours of the glyph as a [Dictionary](class_dictionary.md#clas
 
 ---
 
-[int](class_int.md#class-int) **font_get_glyph_index**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), char: [int](class_int.md#class-int), variation_selector: [int](class_int.md#class-int))
+int **font_get_glyph_index**(font_rid: RID, size: int, char: int, variation_selector: int) const
 
 Returns the glyph index of a `char`, optionally modified by the `variation_selector`. See font_get_char_from_glyph_index().
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **font_get_glyph_list**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))
+PackedInt32Array **font_get_glyph_list**(font_rid: RID, size: Vector2i) const
 
 Returns list of rendered glyphs in the cache entry.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **font_get_glyph_offset**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+Vector2 **font_get_glyph_offset**(font_rid: RID, size: Vector2i, glyph: int) const
 
 Returns glyph offset from the baseline.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **font_get_glyph_size**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+Vector2 **font_get_glyph_size**(font_rid: RID, size: Vector2i, glyph: int) const
 
 Returns size of the glyph.
 
 ---
 
-[int](class_int.md#class-int) **font_get_glyph_texture_idx**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+int **font_get_glyph_texture_idx**(font_rid: RID, size: Vector2i, glyph: int) const
 
 Returns index of the cache texture containing the glyph.
 
 ---
 
-[RID](class_rid.md#class-rid) **font_get_glyph_texture_rid**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+RID **font_get_glyph_texture_rid**(font_rid: RID, size: Vector2i, glyph: int) const
 
 Returns resource ID of the cache texture containing the glyph.
 
@@ -1062,7 +1063,7 @@ Returns resource ID of the cache texture containing the glyph.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **font_get_glyph_texture_size**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+Vector2 **font_get_glyph_texture_size**(font_rid: RID, size: Vector2i, glyph: int) const
 
 Returns size of the cache texture containing the glyph.
 
@@ -1070,277 +1071,277 @@ Returns size of the cache texture containing the glyph.
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **font_get_glyph_uv_rect**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+Rect2 **font_get_glyph_uv_rect**(font_rid: RID, size: Vector2i, glyph: int) const
 
 Returns rectangle in the cache texture containing the glyph.
 
 ---
 
-Hinting **font_get_hinting**(font_rid: [RID](class_rid.md#class-rid))
+Hinting **font_get_hinting**(font_rid: RID) const
 
 Returns the font hinting mode. Used by dynamic fonts only.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_get_keep_rounding_remainders**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_get_keep_rounding_remainders**(font_rid: RID) const
 
 Returns glyph position rounding behavior. If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **font_get_kerning**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_pair: [Vector2i](class_vector2i.md#class-vector2i))
+Vector2 **font_get_kerning**(font_rid: RID, size: int, glyph_pair: Vector2i) const
 
 Returns kerning for the pair of glyphs.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] **font_get_kerning_list**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+Array[Vector2i] **font_get_kerning_list**(font_rid: RID, size: int) const
 
 Returns list of the kerning overrides.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_get_language_support_override**(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))
+bool **font_get_language_support_override**(font_rid: RID, language: String)
 
 Returns `true` if support override is enabled for the `language`.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **font_get_language_support_overrides**(font_rid: [RID](class_rid.md#class-rid))
+PackedStringArray **font_get_language_support_overrides**(font_rid: RID)
 
 Returns list of language support overrides.
 
 ---
 
-[int](class_int.md#class-int) **font_get_msdf_pixel_range**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_msdf_pixel_range**(font_rid: RID) const
 
 Returns the width of the range around the shape between the minimum and maximum representable signed distance.
 
 ---
 
-[int](class_int.md#class-int) **font_get_msdf_size**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_msdf_size**(font_rid: RID) const
 
 Returns source font size used to generate MSDF textures.
 
 ---
 
-[String](class_string.md#class-string) **font_get_name**(font_rid: [RID](class_rid.md#class-rid))
+String **font_get_name**(font_rid: RID) const
 
 Returns font family name.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **font_get_opentype_feature_overrides**(font_rid: [RID](class_rid.md#class-rid))
+Dictionary **font_get_opentype_feature_overrides**(font_rid: RID) const
 
 Returns font OpenType feature set override.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **font_get_ot_name_strings**(font_rid: [RID](class_rid.md#class-rid))
+Dictionary **font_get_ot_name_strings**(font_rid: RID) const
 
-Returns [Dictionary](class_dictionary.md#class-dictionary) with OpenType font name strings (localized font names, version, description, license information, sample text, etc.).
-
----
-
-[float](class_float.md#class-float) **font_get_oversampling**(font_rid: [RID](class_rid.md#class-rid))
-
-Returns oversampling factor override. If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See [Viewport.oversampling](class_viewport.md#class-viewport-property-oversampling). This value doesn't override the `oversampling` parameter of `draw_*` methods. Used by dynamic fonts only.
+Returns Dictionary with OpenType font name strings (localized font names, version, description, license information, sample text, etc.).
 
 ---
 
-[PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) **font_get_palette_colors**(font_rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+float **font_get_oversampling**(font_rid: RID) const
+
+Returns oversampling factor override. If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See Viewport.oversampling. This value doesn't override the `oversampling` parameter of `draw_*` methods. Used by dynamic fonts only.
+
+---
+
+PackedColorArray **font_get_palette_colors**(font_rid: RID, index: int) const
 
 Returns the array in the predefined color palette at `index`. Palette contains all colors used to render font glyphs. Each palette has the same number of colors. Colors can be overridden using font_set_palette_custom_colors().
 
 ---
 
-[int](class_int.md#class-int) **font_get_palette_count**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_palette_count**(font_rid: RID) const
 
 Returns the number of predefined color palettes. Palette contains all colors used to render font glyphs. Each palette has the same number of colors.
 
 ---
 
-[PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) **font_get_palette_custom_colors**(font_rid: [RID](class_rid.md#class-rid))
+PackedColorArray **font_get_palette_custom_colors**(font_rid: RID) const
 
 Returns array of custom colors to override predefined palette.
 
 ---
 
-[String](class_string.md#class-string) **font_get_palette_name**(font_rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+String **font_get_palette_name**(font_rid: RID, index: int) const
 
 Returns the name of the predefined color palette at `index`. Palette contains all colors used to render font glyphs. Each palette has the same number of colors.
 
 ---
 
-[float](class_float.md#class-float) **font_get_scale**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+float **font_get_scale**(font_rid: RID, size: int) const
 
 Returns scaling factor of the color bitmap font.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_get_script_support_override**(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string))
+bool **font_get_script_support_override**(font_rid: RID, script: String)
 
 Returns `true` if support override is enabled for the `script`.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **font_get_script_support_overrides**(font_rid: [RID](class_rid.md#class-rid))
+PackedStringArray **font_get_script_support_overrides**(font_rid: RID)
 
 Returns list of script support overrides.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **font_get_size_cache_info**(font_rid: [RID](class_rid.md#class-rid))
+Array[Dictionary] **font_get_size_cache_info**(font_rid: RID) const
 
 Returns font cache information, each entry contains the following fields: `Vector2i size_px` - font size in pixels, `float viewport_oversampling` - viewport oversampling factor, `int glyphs` - number of rendered glyphs, `int textures` - number of used textures, `int textures_size` - size of texture data in bytes.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] **font_get_size_cache_list**(font_rid: [RID](class_rid.md#class-rid))
+Array[Vector2i] **font_get_size_cache_list**(font_rid: RID) const
 
-Returns list of the font sizes in the cache. Each size is [Vector2i](class_vector2i.md#class-vector2i) with font size and outline size.
+Returns list of the font sizes in the cache. Each size is Vector2i with font size and outline size.
 
 ---
 
-[int](class_int.md#class-int) **font_get_spacing**(font_rid: [RID](class_rid.md#class-rid), spacing: SpacingType)
+int **font_get_spacing**(font_rid: RID, spacing: SpacingType) const
 
 Returns the spacing for `spacing` in pixels (not relative to the font size).
 
 ---
 
-[int](class_int.md#class-int) **font_get_stretch**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_stretch**(font_rid: RID) const
 
 Returns font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`.
 
 ---
 
-[FontStyle] **font_get_style**(font_rid: [RID](class_rid.md#class-rid))
+BitField[FontStyle] **font_get_style**(font_rid: RID) const
 
 Returns font style flags.
 
 ---
 
-[String](class_string.md#class-string) **font_get_style_name**(font_rid: [RID](class_rid.md#class-rid))
+String **font_get_style_name**(font_rid: RID) const
 
 Returns font style name.
 
 ---
 
-SubpixelPositioning **font_get_subpixel_positioning**(font_rid: [RID](class_rid.md#class-rid))
+SubpixelPositioning **font_get_subpixel_positioning**(font_rid: RID) const
 
 Returns font subpixel glyph positioning mode.
 
 ---
 
-[String](class_string.md#class-string) **font_get_supported_chars**(font_rid: [RID](class_rid.md#class-rid))
+String **font_get_supported_chars**(font_rid: RID) const
 
 Returns a string containing all the characters available in the font.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **font_get_supported_glyphs**(font_rid: [RID](class_rid.md#class-rid))
+PackedInt32Array **font_get_supported_glyphs**(font_rid: RID) const
 
 Returns an array containing all glyph indices in the font.
 
 ---
 
-[int](class_int.md#class-int) **font_get_texture_count**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))
+int **font_get_texture_count**(font_rid: RID, size: Vector2i) const
 
 Returns number of textures used by font cache entry.
 
 ---
 
-[Image](class_image.md#class-image) **font_get_texture_image**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int))
+Image **font_get_texture_image**(font_rid: RID, size: Vector2i, texture_index: int) const
 
 Returns font cache texture image data.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **font_get_texture_offsets**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int))
+PackedInt32Array **font_get_texture_offsets**(font_rid: RID, size: Vector2i, texture_index: int) const
 
 Returns array containing glyph packing data.
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **font_get_transform**(font_rid: [RID](class_rid.md#class-rid))
+Transform2D **font_get_transform**(font_rid: RID) const
 
 Returns 2D transform applied to the font outlines.
 
 ---
 
-[float](class_float.md#class-float) **font_get_underline_position**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+float **font_get_underline_position**(font_rid: RID, size: int) const
 
 Returns pixel offset of the underline below the baseline.
 
 ---
 
-[float](class_float.md#class-float) **font_get_underline_thickness**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+float **font_get_underline_thickness**(font_rid: RID, size: int) const
 
 Returns thickness of the underline in pixels.
 
 ---
 
-[int](class_int.md#class-int) **font_get_used_palette**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_used_palette**(font_rid: RID) const
 
 Returns used palette index.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **font_get_variation_coordinates**(font_rid: [RID](class_rid.md#class-rid))
+Dictionary **font_get_variation_coordinates**(font_rid: RID) const
 
 Returns variation coordinates for the specified font cache entry. See font_supported_variation_list() for more info.
 
 ---
 
-[int](class_int.md#class-int) **font_get_weight**(font_rid: [RID](class_rid.md#class-rid))
+int **font_get_weight**(font_rid: RID) const
 
 Returns weight (boldness) of the font. A value in the `100...999` range, normal font weight is `400`, bold font weight is `700`.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_has_char**(font_rid: [RID](class_rid.md#class-rid), char: [int](class_int.md#class-int))
+bool **font_has_char**(font_rid: RID, char: int) const
 
 Returns `true` if a Unicode `char` is available in the font.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_is_allow_system_fallback**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_is_allow_system_fallback**(font_rid: RID) const
 
 Returns `true` if system fonts can be automatically used as fallbacks.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_is_force_autohinter**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_is_force_autohinter**(font_rid: RID) const
 
 Returns `true` if auto-hinting is supported and preferred over font built-in hinting. Used by dynamic fonts only.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_is_language_supported**(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))
+bool **font_is_language_supported**(font_rid: RID, language: String) const
 
 Returns `true` if the font supports the given language (as a [ISO 639](https://en.wikipedia.org/wiki/ISO_639-1) code).
 
 ---
 
-[bool](class_bool.md#class-bool) **font_is_modulate_color_glyphs**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_is_modulate_color_glyphs**(font_rid: RID) const
 
 Returns `true` if color modulation is applied when drawing the font's colored glyphs.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_is_multichannel_signed_distance_field**(font_rid: [RID](class_rid.md#class-rid))
+bool **font_is_multichannel_signed_distance_field**(font_rid: RID) const
 
 Returns `true` if glyphs of all sizes are rendered using single multichannel signed distance field generated from the dynamic font vector data.
 
 ---
 
-[bool](class_bool.md#class-bool) **font_is_script_supported**(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string))
+bool **font_is_script_supported**(font_rid: RID, script: String) const
 
 Returns `true` if the font supports the given script (as a [ISO 15924](https://en.wikipedia.org/wiki/ISO_15924) code).
 
 ---
 
- **font_remove_glyph**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int))
+void **font_remove_glyph**(font_rid: RID, size: Vector2i, glyph: int)
 
 Removes specified rendered glyph information from the cache entry.
 
@@ -1348,31 +1349,31 @@ Removes specified rendered glyph information from the cache entry.
 
 ---
 
- **font_remove_kerning**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_pair: [Vector2i](class_vector2i.md#class-vector2i))
+void **font_remove_kerning**(font_rid: RID, size: int, glyph_pair: Vector2i)
 
 Removes kerning override for the pair of glyphs.
 
 ---
 
- **font_remove_language_support_override**(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))
+void **font_remove_language_support_override**(font_rid: RID, language: String)
 
 Remove language support override.
 
 ---
 
- **font_remove_script_support_override**(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string))
+void **font_remove_script_support_override**(font_rid: RID, script: String)
 
 Removes script support override.
 
 ---
 
- **font_remove_size_cache**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i))
+void **font_remove_size_cache**(font_rid: RID, size: Vector2i)
 
 Removes specified font size from the cache entry.
 
 ---
 
- **font_remove_texture**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int))
+void **font_remove_texture**(font_rid: RID, size: Vector2i, texture_index: int)
 
 Removes specified texture from the cache entry.
 
@@ -1380,105 +1381,105 @@ Removes specified texture from the cache entry.
 
 ---
 
- **font_render_glyph**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), index: [int](class_int.md#class-int))
+void **font_render_glyph**(font_rid: RID, size: Vector2i, index: int)
 
 Renders specified glyph to the font cache texture.
 
 ---
 
- **font_render_range**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), start: [int](class_int.md#class-int), end: [int](class_int.md#class-int))
+void **font_render_range**(font_rid: RID, size: Vector2i, start: int, end: int)
 
 Renders the range of characters to the font cache texture.
 
 ---
 
- **font_set_allow_system_fallback**(font_rid: [RID](class_rid.md#class-rid), allow_system_fallback: [bool](class_bool.md#class-bool))
+void **font_set_allow_system_fallback**(font_rid: RID, allow_system_fallback: bool)
 
 If set to `true`, system fonts can be automatically used as fallbacks.
 
 ---
 
- **font_set_antialiasing**(font_rid: [RID](class_rid.md#class-rid), antialiasing: FontAntialiasing)
+void **font_set_antialiasing**(font_rid: RID, antialiasing: FontAntialiasing)
 
 Sets font anti-aliasing mode.
 
 ---
 
- **font_set_ascent**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), ascent: [float](class_float.md#class-float))
+void **font_set_ascent**(font_rid: RID, size: int, ascent: float)
 
 Sets the font ascent (number of pixels above the baseline).
 
 ---
 
- **font_set_baseline_offset**(font_rid: [RID](class_rid.md#class-rid), baseline_offset: [float](class_float.md#class-float))
+void **font_set_baseline_offset**(font_rid: RID, baseline_offset: float)
 
 Sets extra baseline offset (as a fraction of font height).
 
 ---
 
- **font_set_data**(font_rid: [RID](class_rid.md#class-rid), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+void **font_set_data**(font_rid: RID, data: PackedByteArray)
 
 Sets font source data, e.g contents of the dynamic font source file.
 
 ---
 
- **font_set_descent**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), descent: [float](class_float.md#class-float))
+void **font_set_descent**(font_rid: RID, size: int, descent: float)
 
 Sets the font descent (number of pixels below the baseline).
 
 ---
 
- **font_set_disable_embedded_bitmaps**(font_rid: [RID](class_rid.md#class-rid), disable_embedded_bitmaps: [bool](class_bool.md#class-bool))
+void **font_set_disable_embedded_bitmaps**(font_rid: RID, disable_embedded_bitmaps: bool)
 
 If set to `true`, embedded font bitmap loading is disabled (bitmap-only and color fonts ignore this property).
 
 ---
 
- **font_set_embolden**(font_rid: [RID](class_rid.md#class-rid), strength: [float](class_float.md#class-float))
+void **font_set_embolden**(font_rid: RID, strength: float)
 
 Sets font embolden strength. If `strength` is not equal to zero, emboldens the font outlines. Negative values reduce the outline thickness.
 
 ---
 
- **font_set_face_index**(font_rid: [RID](class_rid.md#class-rid), face_index: [int](class_int.md#class-int))
+void **font_set_face_index**(font_rid: RID, face_index: int)
 
 Sets an active face index in the TrueType / OpenType collection.
 
 ---
 
- **font_set_fixed_size**(font_rid: [RID](class_rid.md#class-rid), fixed_size: [int](class_int.md#class-int))
+void **font_set_fixed_size**(font_rid: RID, fixed_size: int)
 
 Sets bitmap font fixed size. If set to value greater than zero, same cache entry will be used for all font sizes.
 
 ---
 
- **font_set_fixed_size_scale_mode**(font_rid: [RID](class_rid.md#class-rid), fixed_size_scale_mode: FixedSizeScaleMode)
+void **font_set_fixed_size_scale_mode**(font_rid: RID, fixed_size_scale_mode: FixedSizeScaleMode)
 
 Sets bitmap font scaling mode. This property is used only if `fixed_size` is greater than zero.
 
 ---
 
- **font_set_force_autohinter**(font_rid: [RID](class_rid.md#class-rid), force_autohinter: [bool](class_bool.md#class-bool))
+void **font_set_force_autohinter**(font_rid: RID, force_autohinter: bool)
 
 If set to `true` auto-hinting is preferred over font built-in hinting.
 
 ---
 
- **font_set_generate_mipmaps**(font_rid: [RID](class_rid.md#class-rid), generate_mipmaps: [bool](class_bool.md#class-bool))
+void **font_set_generate_mipmaps**(font_rid: RID, generate_mipmaps: bool)
 
 If set to `true` font texture mipmap generation is enabled.
 
 ---
 
- **font_set_global_oversampling**(oversampling: [float](class_float.md#class-float))
+void **font_set_global_oversampling**(oversampling: float)
 
-**Deprecated:** Use [Viewport](class_viewport.md#class-viewport) oversampling, or the `oversampling` argument of the `draw_*` methods instead.
+**Deprecated:** Use Viewport oversampling, or the `oversampling` argument of the `draw_*` methods instead.
 
 This method does nothing.
 
 ---
 
- **font_set_glyph_advance**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph: [int](class_int.md#class-int), advance: [Vector2](class_vector2.md#class-vector2))
+void **font_set_glyph_advance**(font_rid: RID, size: int, glyph: int, advance: Vector2)
 
 Sets glyph advance (offset of the next glyph).
 
@@ -1486,73 +1487,73 @@ Sets glyph advance (offset of the next glyph).
 
 ---
 
- **font_set_glyph_offset**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), offset: [Vector2](class_vector2.md#class-vector2))
+void **font_set_glyph_offset**(font_rid: RID, size: Vector2i, glyph: int, offset: Vector2)
 
 Sets glyph offset from the baseline.
 
 ---
 
- **font_set_glyph_size**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), gl_size: [Vector2](class_vector2.md#class-vector2))
+void **font_set_glyph_size**(font_rid: RID, size: Vector2i, glyph: int, gl_size: Vector2)
 
 Sets size of the glyph.
 
 ---
 
- **font_set_glyph_texture_idx**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), texture_idx: [int](class_int.md#class-int))
+void **font_set_glyph_texture_idx**(font_rid: RID, size: Vector2i, glyph: int, texture_idx: int)
 
 Sets index of the cache texture containing the glyph.
 
 ---
 
- **font_set_glyph_uv_rect**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), glyph: [int](class_int.md#class-int), uv_rect: [Rect2](class_rect2.md#class-rect2))
+void **font_set_glyph_uv_rect**(font_rid: RID, size: Vector2i, glyph: int, uv_rect: Rect2)
 
 Sets rectangle in the cache texture containing the glyph.
 
 ---
 
- **font_set_hinting**(font_rid: [RID](class_rid.md#class-rid), hinting: Hinting)
+void **font_set_hinting**(font_rid: RID, hinting: Hinting)
 
 Sets font hinting mode. Used by dynamic fonts only.
 
 ---
 
- **font_set_keep_rounding_remainders**(font_rid: [RID](class_rid.md#class-rid), keep_rounding_remainders: [bool](class_bool.md#class-bool))
+void **font_set_keep_rounding_remainders**(font_rid: RID, keep_rounding_remainders: bool)
 
 Sets glyph position rounding behavior. If set to `true`, when aligning glyphs to the pixel boundaries rounding remainders are accumulated to ensure more uniform glyph distribution. This setting has no effect if subpixel positioning is enabled.
 
 ---
 
- **font_set_kerning**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), glyph_pair: [Vector2i](class_vector2i.md#class-vector2i), kerning: [Vector2](class_vector2.md#class-vector2))
+void **font_set_kerning**(font_rid: RID, size: int, glyph_pair: Vector2i, kerning: Vector2)
 
 Sets kerning for the pair of glyphs.
 
 ---
 
- **font_set_language_support_override**(font_rid: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string), supported: [bool](class_bool.md#class-bool))
+void **font_set_language_support_override**(font_rid: RID, language: String, supported: bool)
 
 Adds override for font_is_language_supported().
 
 ---
 
- **font_set_modulate_color_glyphs**(font_rid: [RID](class_rid.md#class-rid), modulate: [bool](class_bool.md#class-bool))
+void **font_set_modulate_color_glyphs**(font_rid: RID, modulate: bool)
 
 If set to `true`, color modulation is applied when drawing colored glyphs, otherwise it's applied to the monochrome glyphs only.
 
 ---
 
- **font_set_msdf_pixel_range**(font_rid: [RID](class_rid.md#class-rid), msdf_pixel_range: [int](class_int.md#class-int))
+void **font_set_msdf_pixel_range**(font_rid: RID, msdf_pixel_range: int)
 
 Sets the width of the range around the shape between the minimum and maximum representable signed distance.
 
 ---
 
- **font_set_msdf_size**(font_rid: [RID](class_rid.md#class-rid), msdf_size: [int](class_int.md#class-int))
+void **font_set_msdf_size**(font_rid: RID, msdf_size: int)
 
 Sets source font size used to generate MSDF textures.
 
 ---
 
- **font_set_multichannel_signed_distance_field**(font_rid: [RID](class_rid.md#class-rid), msdf: [bool](class_bool.md#class-bool))
+void **font_set_multichannel_signed_distance_field**(font_rid: RID, msdf: bool)
 
 If set to `true`, glyphs of all sizes are rendered using single multichannel signed distance field generated from the dynamic font vector data. MSDF rendering allows displaying the font at any scaling factor without blurriness, and without incurring a CPU cost when the font size changes (since the font no longer needs to be rasterized on the CPU). As a downside, font hinting is not available with MSDF. The lack of font hinting may result in less crisp and less readable fonts at small sizes.
 
@@ -1560,49 +1561,49 @@ If set to `true`, glyphs of all sizes are rendered using single multichannel sig
 
 ---
 
- **font_set_name**(font_rid: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))
+void **font_set_name**(font_rid: RID, name: String)
 
 Sets the font family name.
 
 ---
 
- **font_set_opentype_feature_overrides**(font_rid: [RID](class_rid.md#class-rid), overrides: [Dictionary](class_dictionary.md#class-dictionary))
+void **font_set_opentype_feature_overrides**(font_rid: RID, overrides: Dictionary)
 
 Sets font OpenType feature set override.
 
 ---
 
- **font_set_oversampling**(font_rid: [RID](class_rid.md#class-rid), oversampling: [float](class_float.md#class-float))
+void **font_set_oversampling**(font_rid: RID, oversampling: float)
 
-If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See [Viewport.oversampling](class_viewport.md#class-viewport-property-oversampling). This value doesn't override the `oversampling` parameter of `draw_*` methods. Used by dynamic fonts only.
+If set to a positive value, overrides the oversampling factor of the viewport this font is used in. See Viewport.oversampling. This value doesn't override the `oversampling` parameter of `draw_*` methods. Used by dynamic fonts only.
 
 ---
 
- **font_set_palette_custom_colors**(font_rid: [RID](class_rid.md#class-rid), colors: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray))
+void **font_set_palette_custom_colors**(font_rid: RID, colors: PackedColorArray)
 
 Sets array of custom colors to override predefined palette. Set to empty array to reset overrides. Use `Color(0, 0, 0, 0)`, to keep predefined palette color at specific position.
 
 ---
 
- **font_set_scale**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), scale: [float](class_float.md#class-float))
+void **font_set_scale**(font_rid: RID, size: int, scale: float)
 
 Sets scaling factor of the color bitmap font.
 
 ---
 
- **font_set_script_support_override**(font_rid: [RID](class_rid.md#class-rid), script: [String](class_string.md#class-string), supported: [bool](class_bool.md#class-bool))
+void **font_set_script_support_override**(font_rid: RID, script: String, supported: bool)
 
 Adds override for font_is_script_supported().
 
 ---
 
- **font_set_spacing**(font_rid: [RID](class_rid.md#class-rid), spacing: SpacingType, value: [int](class_int.md#class-int))
+void **font_set_spacing**(font_rid: RID, spacing: SpacingType, value: int)
 
 Sets the spacing for `spacing` to `value` in pixels (not relative to the font size).
 
 ---
 
- **font_set_stretch**(font_rid: [RID](class_rid.md#class-rid), weight: [int](class_int.md#class-int))
+void **font_set_stretch**(font_rid: RID, weight: int)
 
 Sets font stretch amount, compared to a normal width. A percentage value between `50%` and `200%`.
 
@@ -1610,7 +1611,7 @@ Sets font stretch amount, compared to a normal width. A percentage value between
 
 ---
 
- **font_set_style**(font_rid: [RID](class_rid.md#class-rid), style: [FontStyle])
+void **font_set_style**(font_rid: RID, style: BitField[FontStyle])
 
 Sets the font style flags.
 
@@ -1618,31 +1619,31 @@ Sets the font style flags.
 
 ---
 
- **font_set_style_name**(font_rid: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))
+void **font_set_style_name**(font_rid: RID, name: String)
 
 Sets the font style name.
 
 ---
 
- **font_set_subpixel_positioning**(font_rid: [RID](class_rid.md#class-rid), subpixel_positioning: SubpixelPositioning)
+void **font_set_subpixel_positioning**(font_rid: RID, subpixel_positioning: SubpixelPositioning)
 
 Sets font subpixel glyph positioning mode.
 
 ---
 
- **font_set_texture_image**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int), image: [Image](class_image.md#class-image))
+void **font_set_texture_image**(font_rid: RID, size: Vector2i, texture_index: int, image: Image)
 
 Sets font cache texture image data.
 
 ---
 
- **font_set_texture_offsets**(font_rid: [RID](class_rid.md#class-rid), size: [Vector2i](class_vector2i.md#class-vector2i), texture_index: [int](class_int.md#class-int), offset: [PackedInt32Array](class_packedint32array.md#class-packedint32array))
+void **font_set_texture_offsets**(font_rid: RID, size: Vector2i, texture_index: int, offset: PackedInt32Array)
 
 Sets array containing glyph packing data.
 
 ---
 
- **font_set_transform**(font_rid: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d))
+void **font_set_transform**(font_rid: RID, transform: Transform2D)
 
 Sets 2D transform, applied to the font outlines, can be used for slanting, flipping, and rotating glyphs.
 
@@ -1650,31 +1651,31 @@ For example, to simulate italic typeface by slanting, apply the following transf
 
 ---
 
- **font_set_underline_position**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), underline_position: [float](class_float.md#class-float))
+void **font_set_underline_position**(font_rid: RID, size: int, underline_position: float)
 
 Sets pixel offset of the underline below the baseline.
 
 ---
 
- **font_set_underline_thickness**(font_rid: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int), underline_thickness: [float](class_float.md#class-float))
+void **font_set_underline_thickness**(font_rid: RID, size: int, underline_thickness: float)
 
 Sets thickness of the underline in pixels.
 
 ---
 
- **font_set_used_palette**(font_rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+void **font_set_used_palette**(font_rid: RID, index: int)
 
 Sets used palette index.
 
 ---
 
- **font_set_variation_coordinates**(font_rid: [RID](class_rid.md#class-rid), variation_coordinates: [Dictionary](class_dictionary.md#class-dictionary))
+void **font_set_variation_coordinates**(font_rid: RID, variation_coordinates: Dictionary)
 
 Sets variation coordinates for the specified font cache entry. See font_supported_variation_list() for more info.
 
 ---
 
- **font_set_weight**(font_rid: [RID](class_rid.md#class-rid), weight: [int](class_int.md#class-int))
+void **font_set_weight**(font_rid: RID, weight: int)
 
 Sets weight (boldness) of the font. A value in the `100...999` range, normal font weight is `400`, bold font weight is `700`.
 
@@ -1682,21 +1683,21 @@ Sets weight (boldness) of the font. A value in the `100...999` range, normal fon
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **font_supported_feature_list**(font_rid: [RID](class_rid.md#class-rid))
+Dictionary **font_supported_feature_list**(font_rid: RID) const
 
 Returns the dictionary of the supported OpenType features.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **font_supported_variation_list**(font_rid: [RID](class_rid.md#class-rid))
+Dictionary **font_supported_variation_list**(font_rid: RID) const
 
 Returns the dictionary of the supported OpenType variation coordinates.
 
 ---
 
-[String](class_string.md#class-string) **format_number**(number: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")
+String **format_number**(number: String, language: String = "") const
 
-**Deprecated:** Use [TranslationServer.format_number()](class_translationserver.md#class-translationserver-method-format-number) instead.
+**Deprecated:** Use TranslationServer.format_number() instead.
 
 Converts a number from Western Arabic (0..9) to the numeral system used in the given `language`.
 
@@ -1704,61 +1705,61 @@ If `language` is an empty string, the active locale will be used.
 
 ---
 
- **free_rid**(rid: [RID](class_rid.md#class-rid))
+void **free_rid**(rid: RID)
 
 Frees an object created by this **TextServer**.
 
 ---
 
-[int](class_int.md#class-int) **get_features**()
+int **get_features**() const
 
 Returns text server features, see Feature.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_hex_code_box_size**(size: [int](class_int.md#class-int), index: [int](class_int.md#class-int))
+Vector2 **get_hex_code_box_size**(size: int, index: int) const
 
 Returns size of the replacement character (box with character hexadecimal code that is drawn in place of invalid characters).
 
 ---
 
-[String](class_string.md#class-string) **get_name**()
+String **get_name**() const
 
 Returns the name of the server interface.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_support_data**()
+PackedByteArray **get_support_data**() const
 
 Returns default TextServer database (e.g. ICU break iterators and dictionaries).
 
 ---
 
-[String](class_string.md#class-string) **get_support_data_filename**()
+String **get_support_data_filename**() const
 
 Returns default TextServer database (e.g. ICU break iterators and dictionaries) filename.
 
 ---
 
-[String](class_string.md#class-string) **get_support_data_info**()
+String **get_support_data_info**() const
 
 Returns TextServer database (e.g. ICU break iterators and dictionaries) description.
 
 ---
 
-[bool](class_bool.md#class-bool) **has**(rid: [RID](class_rid.md#class-rid))
+bool **has**(rid: RID)
 
 Returns `true` if `rid` is valid resource owned by this text server.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_feature**(feature: Feature)
+bool **has_feature**(feature: Feature) const
 
 Returns `true` if the server supports a feature.
 
 ---
 
-[int](class_int.md#class-int) **is_confusable**(string: [String](class_string.md#class-string), dict: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+int **is_confusable**(string: String, dict: PackedStringArray) const
 
 Returns index of the first string in `dict` which is visually confusable with the `string`, or `-1` if none is found.
 
@@ -1768,19 +1769,19 @@ Returns index of the first string in `dict` which is visually confusable with th
 
 ---
 
-[bool](class_bool.md#class-bool) **is_locale_right_to_left**(locale: [String](class_string.md#class-string))
+bool **is_locale_right_to_left**(locale: String) const
 
 Returns `true` if locale is right-to-left.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_locale_using_support_data**(locale: [String](class_string.md#class-string))
+bool **is_locale_using_support_data**(locale: String) const
 
 Returns `true` if the locale requires text server support data for line/word breaking.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_identifier**(string: [String](class_string.md#class-string))
+bool **is_valid_identifier**(string: String) const
 
 Returns `true` if `string` is a valid identifier.
 
@@ -1798,13 +1799,13 @@ If the FEATURE_UNICODE_IDENTIFIERS feature is not supported, a valid identifier 
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_letter**(unicode: [int](class_int.md#class-int))
+bool **is_valid_letter**(unicode: int) const
 
 Returns `true` if the given code point is a valid letter, i.e. it belongs to the Unicode category "L".
 
 ---
 
-[bool](class_bool.md#class-bool) **load_support_data**(filename: [String](class_string.md#class-string))
+bool **load_support_data**(filename: String)
 
 Loads optional TextServer database (e.g. ICU break iterators and dictionaries).
 
@@ -1812,15 +1813,15 @@ Loads optional TextServer database (e.g. ICU break iterators and dictionaries).
 
 ---
 
-[int](class_int.md#class-int) **name_to_tag**(name: [String](class_string.md#class-string))
+int **name_to_tag**(name: String) const
 
 Converts the given readable name of a feature, variation, script, or language to an OpenType tag.
 
 ---
 
-[String](class_string.md#class-string) **parse_number**(number: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")
+String **parse_number**(number: String, language: String = "") const
 
-**Deprecated:** Use [TranslationServer.parse_number()](class_translationserver.md#class-translationserver-method-parse-number) instead.
+**Deprecated:** Use TranslationServer.parse_number() instead.
 
 Converts `number` from the numeral system used in the given `language` to Western Arabic (0..9).
 
@@ -1828,15 +1829,15 @@ If `language` is an empty string, the active locale will be used.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector3i](class_vector3i.md#class-vector3i)] **parse_structured_text**(parser_type: StructuredTextParser, args: [Array](class_array.md#class-array), text: [String](class_string.md#class-string))
+Array[Vector3i] **parse_structured_text**(parser_type: StructuredTextParser, args: Array, text: String) const
 
 Default implementation of the BiDi algorithm override function.
 
 ---
 
-[String](class_string.md#class-string) **percent_sign**(language: [String](class_string.md#class-string) = "")
+String **percent_sign**(language: String = "") const
 
-**Deprecated:** Use [TranslationServer.get_percent_sign()](class_translationserver.md#class-translationserver-method-get-percent-sign) instead.
+**Deprecated:** Use TranslationServer.get_percent_sign() instead.
 
 Returns the percent sign used in the given `language`.
 
@@ -1844,7 +1845,7 @@ If `language` is an empty string, the active locale will be used.
 
 ---
 
-[bool](class_bool.md#class-bool) **save_support_data**(filename: [String](class_string.md#class-string))
+bool **save_support_data**(filename: String) const
 
 Saves optional TextServer database (e.g. ICU break iterators and dictionaries) to the file.
 
@@ -1852,127 +1853,127 @@ Saves optional TextServer database (e.g. ICU break iterators and dictionaries) t
 
 ---
 
-[int](class_int.md#class-int) **shaped_get_run_count**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_get_run_count**(shaped: RID) const
 
 Returns the number of uniform text runs in the buffer.
 
 ---
 
-Direction **shaped_get_run_direction**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Direction **shaped_get_run_direction**(shaped: RID, index: int) const
 
 Returns the direction of the `index` text run (in visual order).
 
 ---
 
-[RID](class_rid.md#class-rid) **shaped_get_run_font_rid**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+RID **shaped_get_run_font_rid**(shaped: RID, index: int) const
 
 Returns the font RID of the `index` text run (in visual order).
 
 ---
 
-[int](class_int.md#class-int) **shaped_get_run_font_size**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+int **shaped_get_run_font_size**(shaped: RID, index: int) const
 
 Returns the font size of the `index` text run (in visual order).
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **shaped_get_run_glyph_range**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Vector2i **shaped_get_run_glyph_range**(shaped: RID, index: int) const
 
 Returns the glyph range of the `index` text run (in visual order).
 
 ---
 
-[String](class_string.md#class-string) **shaped_get_run_language**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+String **shaped_get_run_language**(shaped: RID, index: int) const
 
 Returns the language of the `index` text run (in visual order).
 
 ---
 
-[Variant](class_variant.md#class-variant) **shaped_get_run_object**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Variant **shaped_get_run_object**(shaped: RID, index: int) const
 
 Returns the embedded object of the `index` text run (in visual order).
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **shaped_get_run_range**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Vector2i **shaped_get_run_range**(shaped: RID, index: int) const
 
 Returns the source text range of the `index` text run (in visual order).
 
 ---
 
-[String](class_string.md#class-string) **shaped_get_run_text**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+String **shaped_get_run_text**(shaped: RID, index: int) const
 
 Returns the source text of the `index` text run (in visual order).
 
 ---
 
-[int](class_int.md#class-int) **shaped_get_span_count**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_get_span_count**(shaped: RID) const
 
 Returns number of text spans added using shaped_text_add_string() or shaped_text_add_object().
 
 ---
 
-[Variant](class_variant.md#class-variant) **shaped_get_span_embedded_object**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Variant **shaped_get_span_embedded_object**(shaped: RID, index: int) const
 
 Returns text embedded object key.
 
 ---
 
-[Variant](class_variant.md#class-variant) **shaped_get_span_meta**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Variant **shaped_get_span_meta**(shaped: RID, index: int) const
 
 Returns text span metadata.
 
 ---
 
-[Variant](class_variant.md#class-variant) **shaped_get_span_object**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Variant **shaped_get_span_object**(shaped: RID, index: int) const
 
 Returns the text span embedded object key.
 
 ---
 
-[String](class_string.md#class-string) **shaped_get_span_text**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+String **shaped_get_span_text**(shaped: RID, index: int) const
 
 Returns the text span source text.
 
 ---
 
-[String](class_string.md#class-string) **shaped_get_text**(shaped: [RID](class_rid.md#class-rid))
+String **shaped_get_text**(shaped: RID) const
 
 Returns the text buffer source text, including object replacement characters.
 
 ---
 
- **shaped_set_span_update_font**(shaped: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int), fonts: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], size: [int](class_int.md#class-int), opentype_features: [Dictionary](class_dictionary.md#class-dictionary) = {})
+void **shaped_set_span_update_font**(shaped: RID, index: int, fonts: Array[RID], size: int, opentype_features: Dictionary = {})
 
 Changes text span font, font size, and OpenType features, without changing the text.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_add_object**(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant), size: [Vector2](class_vector2.md#class-vector2), inline_align: [InlineAlignment](class_@globalscope.md#enum-globalscope-inlinealignment) = 5, length: [int](class_int.md#class-int) = 1, baseline: [float](class_float.md#class-float) = 0.0)
+bool **shaped_text_add_object**(shaped: RID, key: Variant, size: Vector2, inline_align: InlineAlignment = 5, length: int = 1, baseline: float = 0.0)
 
 Adds inline object to the text buffer, `key` must be unique. In the text, object is represented as `length` object replacement characters.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_add_string**(shaped: [RID](class_rid.md#class-rid), text: [String](class_string.md#class-string), fonts: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], size: [int](class_int.md#class-int), opentype_features: [Dictionary](class_dictionary.md#class-dictionary) = {}, language: [String](class_string.md#class-string) = "", meta: [Variant](class_variant.md#class-variant) = null)
+bool **shaped_text_add_string**(shaped: RID, text: String, fonts: Array[RID], size: int, opentype_features: Dictionary = {}, language: String = "", meta: Variant = null)
 
 Adds text span and font to draw it to the text buffer.
 
 ---
 
- **shaped_text_clear**(rid: [RID](class_rid.md#class-rid))
+void **shaped_text_clear**(rid: RID)
 
 Clears text buffer (removes text and inline objects).
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_closest_character_pos**(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))
+int **shaped_text_closest_character_pos**(shaped: RID, pos: int) const
 
 Returns composite character position closest to the `pos`.
 
 ---
 
- **shaped_text_draw**(shaped: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), pos: [Vector2](class_vector2.md#class-vector2), clip_l: [float](class_float.md#class-float) = -1, clip_r: [float](class_float.md#class-float) = -1, color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)
+void **shaped_text_draw**(shaped: RID, canvas: RID, pos: Vector2, clip_l: float = -1, clip_r: float = -1, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const
 
 Draw shaped text into a canvas item at a given position, with `color`. `pos` specifies the leftmost point of the baseline (for horizontal layout) or topmost point of the baseline (for vertical layout). If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 
@@ -1980,7 +1981,7 @@ Draw shaped text into a canvas item at a given position, with `color`. `pos` spe
 
 ---
 
- **shaped_text_draw_outline**(shaped: [RID](class_rid.md#class-rid), canvas: [RID](class_rid.md#class-rid), pos: [Vector2](class_vector2.md#class-vector2), clip_l: [float](class_float.md#class-float) = -1, clip_r: [float](class_float.md#class-float) = -1, outline_size: [int](class_int.md#class-int) = 1, color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), oversampling: [float](class_float.md#class-float) = 0.0)
+void **shaped_text_draw_outline**(shaped: RID, canvas: RID, pos: Vector2, clip_l: float = -1, clip_r: float = -1, outline_size: int = 1, color: Color = Color(1, 1, 1, 1), oversampling: float = 0.0) const
 
 Draw the outline of the shaped text into a canvas item at a given position, with `color`. `pos` specifies the leftmost point of the baseline (for horizontal layout) or topmost point of the baseline (for vertical layout). If `oversampling` is greater than zero, it is used as font oversampling factor, otherwise viewport oversampling settings are used.
 
@@ -1988,19 +1989,19 @@ Draw the outline of the shaped text into a canvas item at a given position, with
 
 ---
 
-[RID](class_rid.md#class-rid) **shaped_text_duplicate**(rid: [RID](class_rid.md#class-rid))
+RID **shaped_text_duplicate**(rid: RID)
 
 Duplicates shaped text buffer.
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_fit_to_width**(shaped: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float), justification_flags: [JustificationFlag] = 3)
+float **shaped_text_fit_to_width**(shaped: RID, width: float, justification_flags: BitField[JustificationFlag] = 3)
 
 Adjusts text width to fit to specified width, returns new text width.
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_get_ascent**(shaped: [RID](class_rid.md#class-rid))
+float **shaped_text_get_ascent**(shaped: RID) const
 
 Returns the text ascent (number of pixels above the baseline for horizontal layout or to the left of baseline for vertical).
 
@@ -2008,31 +2009,31 @@ Returns the text ascent (number of pixels above the baseline for horizontal layo
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **shaped_text_get_carets**(shaped: [RID](class_rid.md#class-rid), position: [int](class_int.md#class-int))
+Dictionary **shaped_text_get_carets**(shaped: RID, position: int) const
 
 Returns shapes of the carets corresponding to the character offset `position` in the text. Returned caret shape is 1 pixel wide rectangle.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **shaped_text_get_character_breaks**(shaped: [RID](class_rid.md#class-rid))
+PackedInt32Array **shaped_text_get_character_breaks**(shaped: RID) const
 
 Returns array of the composite character boundaries.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_custom_ellipsis**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_text_get_custom_ellipsis**(shaped: RID) const
 
 Returns ellipsis character used for text clipping.
 
 ---
 
-[String](class_string.md#class-string) **shaped_text_get_custom_punctuation**(shaped: [RID](class_rid.md#class-rid))
+String **shaped_text_get_custom_punctuation**(shaped: RID) const
 
 Returns custom punctuation character list, used for word breaking. If set to empty string, server defaults are used.
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_get_descent**(shaped: [RID](class_rid.md#class-rid))
+float **shaped_text_get_descent**(shaped: RID) const
 
 Returns the text descent (number of pixels below the baseline for horizontal layout or to the right of baseline for vertical).
 
@@ -2040,115 +2041,115 @@ Returns the text descent (number of pixels below the baseline for horizontal lay
 
 ---
 
-Direction **shaped_text_get_direction**(shaped: [RID](class_rid.md#class-rid))
+Direction **shaped_text_get_direction**(shaped: RID) const
 
 Returns direction of the text.
 
 ---
 
-Direction **shaped_text_get_dominant_direction_in_range**(shaped: [RID](class_rid.md#class-rid), start: [int](class_int.md#class-int), end: [int](class_int.md#class-int))
+Direction **shaped_text_get_dominant_direction_in_range**(shaped: RID, start: int, end: int) const
 
 Returns dominant direction of in the range of text.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_ellipsis_glyph_count**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_text_get_ellipsis_glyph_count**(shaped: RID) const
 
 Returns number of glyphs in the ellipsis.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **shaped_text_get_ellipsis_glyphs**(shaped: [RID](class_rid.md#class-rid))
+Array[Dictionary] **shaped_text_get_ellipsis_glyphs**(shaped: RID) const
 
 Returns array of the glyphs in the ellipsis.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_ellipsis_pos**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_text_get_ellipsis_pos**(shaped: RID) const
 
 Returns position of the ellipsis.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_glyph_count**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_text_get_glyph_count**(shaped: RID) const
 
 Returns number of glyphs in the buffer.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **shaped_text_get_glyphs**(shaped: [RID](class_rid.md#class-rid))
+Array[Dictionary] **shaped_text_get_glyphs**(shaped: RID) const
 
 Returns an array of glyphs in the visual order.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **shaped_text_get_grapheme_bounds**(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))
+Vector2 **shaped_text_get_grapheme_bounds**(shaped: RID, pos: int) const
 
 Returns composite character's bounds as offsets from the start of the line.
 
 ---
 
-Direction **shaped_text_get_inferred_direction**(shaped: [RID](class_rid.md#class-rid))
+Direction **shaped_text_get_inferred_direction**(shaped: RID) const
 
 Returns direction of the text, inferred by the BiDi algorithm.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **shaped_text_get_line_breaks**(shaped: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float), start: [int](class_int.md#class-int) = 0, break_flags: [LineBreakFlag] = 3)
+PackedInt32Array **shaped_text_get_line_breaks**(shaped: RID, width: float, start: int = 0, break_flags: BitField[LineBreakFlag] = 3) const
 
 Breaks text to the lines and returns character ranges for each line.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **shaped_text_get_line_breaks_adv**(shaped: [RID](class_rid.md#class-rid), width: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array), start: [int](class_int.md#class-int) = 0, once: [bool](class_bool.md#class-bool) = true, break_flags: [LineBreakFlag] = 3)
+PackedInt32Array **shaped_text_get_line_breaks_adv**(shaped: RID, width: PackedFloat32Array, start: int = 0, once: bool = true, break_flags: BitField[LineBreakFlag] = 3) const
 
 Breaks text to the lines and columns. Returns character ranges for each segment.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_object_glyph**(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))
+int **shaped_text_get_object_glyph**(shaped: RID, key: Variant) const
 
 Returns the glyph index of the inline object.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **shaped_text_get_object_range**(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))
+Vector2i **shaped_text_get_object_range**(shaped: RID, key: Variant) const
 
 Returns the character range of the inline object.
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **shaped_text_get_object_rect**(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))
+Rect2 **shaped_text_get_object_rect**(shaped: RID, key: Variant) const
 
 Returns bounding rectangle of the inline object.
 
 ---
 
-[Array](class_array.md#class-array) **shaped_text_get_objects**(shaped: [RID](class_rid.md#class-rid))
+Array **shaped_text_get_objects**(shaped: RID) const
 
 Returns array of inline objects.
 
 ---
 
-Orientation **shaped_text_get_orientation**(shaped: [RID](class_rid.md#class-rid))
+Orientation **shaped_text_get_orientation**(shaped: RID) const
 
 Returns text orientation.
 
 ---
 
-[RID](class_rid.md#class-rid) **shaped_text_get_parent**(shaped: [RID](class_rid.md#class-rid))
+RID **shaped_text_get_parent**(shaped: RID) const
 
 Returns the parent buffer from which the substring originates.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_get_preserve_control**(shaped: [RID](class_rid.md#class-rid))
+bool **shaped_text_get_preserve_control**(shaped: RID) const
 
 Returns `true` if text buffer is configured to display control characters.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_get_preserve_invalid**(shaped: [RID](class_rid.md#class-rid))
+bool **shaped_text_get_preserve_invalid**(shaped: RID) const
 
 Returns `true` if text buffer is configured to display hexadecimal codes in place of invalid characters.
 
@@ -2156,127 +2157,127 @@ Returns `true` if text buffer is configured to display hexadecimal codes in plac
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **shaped_text_get_range**(shaped: [RID](class_rid.md#class-rid))
+Vector2i **shaped_text_get_range**(shaped: RID) const
 
 Returns substring buffer character range in the parent buffer.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **shaped_text_get_selection**(shaped: [RID](class_rid.md#class-rid), start: [int](class_int.md#class-int), end: [int](class_int.md#class-int))
+PackedVector2Array **shaped_text_get_selection**(shaped: RID, start: int, end: int) const
 
 Returns selection rectangles for the specified character range.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **shaped_text_get_size**(shaped: [RID](class_rid.md#class-rid))
+Vector2 **shaped_text_get_size**(shaped: RID) const
 
 Returns size of the text.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_spacing**(shaped: [RID](class_rid.md#class-rid), spacing: SpacingType)
+int **shaped_text_get_spacing**(shaped: RID, spacing: SpacingType) const
 
 Returns extra spacing added between glyphs or lines in pixels.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_get_trim_pos**(shaped: [RID](class_rid.md#class-rid))
+int **shaped_text_get_trim_pos**(shaped: RID) const
 
 Returns the position of the overrun trim.
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_get_underline_position**(shaped: [RID](class_rid.md#class-rid))
+float **shaped_text_get_underline_position**(shaped: RID) const
 
 Returns pixel offset of the underline below the baseline.
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_get_underline_thickness**(shaped: [RID](class_rid.md#class-rid))
+float **shaped_text_get_underline_thickness**(shaped: RID) const
 
 Returns thickness of the underline.
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_get_width**(shaped: [RID](class_rid.md#class-rid))
+float **shaped_text_get_width**(shaped: RID) const
 
 Returns width (for horizontal layout) or height (for vertical) of the text.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **shaped_text_get_word_breaks**(shaped: [RID](class_rid.md#class-rid), grapheme_flags: [GraphemeFlag] = 264, skip_grapheme_flags: [GraphemeFlag] = 4)
+PackedInt32Array **shaped_text_get_word_breaks**(shaped: RID, grapheme_flags: BitField[GraphemeFlag] = 264, skip_grapheme_flags: BitField[GraphemeFlag] = 4) const
 
 Breaks text into words and returns array of character ranges. Use `grapheme_flags` to set what characters are used for breaking.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_has_object**(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant))
+bool **shaped_text_has_object**(shaped: RID, key: Variant) const
 
 Returns `true` if an object with `key` is embedded in this shaped text buffer.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_has_visible_chars**(shaped: [RID](class_rid.md#class-rid))
+bool **shaped_text_has_visible_chars**(shaped: RID) const
 
 Returns `true` if text buffer contains any visible characters.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_hit_test_grapheme**(shaped: [RID](class_rid.md#class-rid), coords: [float](class_float.md#class-float))
+int **shaped_text_hit_test_grapheme**(shaped: RID, coords: float) const
 
 Returns grapheme index at the specified pixel offset at the baseline, or `-1` if none is found.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_hit_test_position**(shaped: [RID](class_rid.md#class-rid), coords: [float](class_float.md#class-float))
+int **shaped_text_hit_test_position**(shaped: RID, coords: float) const
 
 Returns caret character offset at the specified pixel offset at the baseline. This function always returns a valid position.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_is_ready**(shaped: [RID](class_rid.md#class-rid))
+bool **shaped_text_is_ready**(shaped: RID) const
 
 Returns `true` if buffer is successfully shaped.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_next_character_pos**(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))
+int **shaped_text_next_character_pos**(shaped: RID, pos: int) const
 
 Returns composite character end position closest to the `pos`.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_next_grapheme_pos**(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))
+int **shaped_text_next_grapheme_pos**(shaped: RID, pos: int) const
 
 Returns grapheme end position closest to the `pos`.
 
 ---
 
- **shaped_text_overrun_trim_to_width**(shaped: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float) = 0, overrun_trim_flags: [TextOverrunFlag] = 0)
+void **shaped_text_overrun_trim_to_width**(shaped: RID, width: float = 0, overrun_trim_flags: BitField[TextOverrunFlag] = 0)
 
 Trims text if it exceeds the given width.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_prev_character_pos**(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))
+int **shaped_text_prev_character_pos**(shaped: RID, pos: int) const
 
 Returns composite character start position closest to the `pos`.
 
 ---
 
-[int](class_int.md#class-int) **shaped_text_prev_grapheme_pos**(shaped: [RID](class_rid.md#class-rid), pos: [int](class_int.md#class-int))
+int **shaped_text_prev_grapheme_pos**(shaped: RID, pos: int) const
 
 Returns grapheme start position closest to the `pos`.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_resize_object**(shaped: [RID](class_rid.md#class-rid), key: [Variant](class_variant.md#class-variant), size: [Vector2](class_vector2.md#class-vector2), inline_align: [InlineAlignment](class_@globalscope.md#enum-globalscope-inlinealignment) = 5, baseline: [float](class_float.md#class-float) = 0.0)
+bool **shaped_text_resize_object**(shaped: RID, key: Variant, size: Vector2, inline_align: InlineAlignment = 5, baseline: float = 0.0)
 
 Sets new size and alignment of embedded object.
 
 ---
 
- **shaped_text_set_bidi_override**(shaped: [RID](class_rid.md#class-rid), override: [Array](class_array.md#class-array))
+void **shaped_text_set_bidi_override**(shaped: RID, override: Array)
 
 Overrides BiDi for the structured text.
 
@@ -2284,53 +2285,53 @@ Override ranges should cover full source text without overlaps. BiDi algorithm w
 
 ---
 
- **shaped_text_set_custom_ellipsis**(shaped: [RID](class_rid.md#class-rid), char: [int](class_int.md#class-int))
+void **shaped_text_set_custom_ellipsis**(shaped: RID, char: int)
 
 Sets ellipsis character used for text clipping.
 
 ---
 
- **shaped_text_set_custom_punctuation**(shaped: [RID](class_rid.md#class-rid), punct: [String](class_string.md#class-string))
+void **shaped_text_set_custom_punctuation**(shaped: RID, punct: String)
 
 Sets custom punctuation character list, used for word breaking. If set to empty string, server defaults are used.
 
 ---
 
- **shaped_text_set_direction**(shaped: [RID](class_rid.md#class-rid), direction: Direction = 0)
+void **shaped_text_set_direction**(shaped: RID, direction: Direction = 0)
 
 Sets desired text direction. If set to DIRECTION_AUTO, direction will be detected based on the buffer contents and current locale.
 
-**Note:** Direction is ignored if server does not support FEATURE_BIDI_LAYOUT feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Direction is ignored if server does not support FEATURE_BIDI_LAYOUT feature (supported by TextServerAdvanced).
 
 ---
 
- **shaped_text_set_orientation**(shaped: [RID](class_rid.md#class-rid), orientation: Orientation = 0)
+void **shaped_text_set_orientation**(shaped: RID, orientation: Orientation = 0)
 
 Sets desired text orientation.
 
-**Note:** Orientation is ignored if server does not support FEATURE_VERTICAL_LAYOUT feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Orientation is ignored if server does not support FEATURE_VERTICAL_LAYOUT feature (supported by TextServerAdvanced).
 
 ---
 
- **shaped_text_set_preserve_control**(shaped: [RID](class_rid.md#class-rid), enabled: [bool](class_bool.md#class-bool))
+void **shaped_text_set_preserve_control**(shaped: RID, enabled: bool)
 
 If set to `true` text buffer will display control characters.
 
 ---
 
- **shaped_text_set_preserve_invalid**(shaped: [RID](class_rid.md#class-rid), enabled: [bool](class_bool.md#class-bool))
+void **shaped_text_set_preserve_invalid**(shaped: RID, enabled: bool)
 
 If set to `true` text buffer will display invalid characters as hexadecimal codes, otherwise nothing is displayed.
 
 ---
 
- **shaped_text_set_spacing**(shaped: [RID](class_rid.md#class-rid), spacing: SpacingType, value: [int](class_int.md#class-int))
+void **shaped_text_set_spacing**(shaped: RID, spacing: SpacingType, value: int)
 
 Sets extra spacing added between glyphs or lines in pixels.
 
 ---
 
-[bool](class_bool.md#class-bool) **shaped_text_shape**(shaped: [RID](class_rid.md#class-rid))
+bool **shaped_text_shape**(shaped: RID)
 
 Shapes buffer if it's not shaped. Returns `true` if the string is shaped successfully.
 
@@ -2338,25 +2339,25 @@ Shapes buffer if it's not shaped. Returns `true` if the string is shaped success
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **shaped_text_sort_logical**(shaped: [RID](class_rid.md#class-rid))
+Array[Dictionary] **shaped_text_sort_logical**(shaped: RID)
 
 Returns text glyphs in the logical order.
 
 ---
 
-[RID](class_rid.md#class-rid) **shaped_text_substr**(shaped: [RID](class_rid.md#class-rid), start: [int](class_int.md#class-int), length: [int](class_int.md#class-int))
+RID **shaped_text_substr**(shaped: RID, start: int, length: int) const
 
 Returns text buffer for the substring of the text in the `shaped` text buffer (including inline objects).
 
 ---
 
-[float](class_float.md#class-float) **shaped_text_tab_align**(shaped: [RID](class_rid.md#class-rid), tab_stops: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))
+float **shaped_text_tab_align**(shaped: RID, tab_stops: PackedFloat32Array)
 
 Aligns shaped text to the given tab-stops.
 
 ---
 
-[bool](class_bool.md#class-bool) **spoof_check**(string: [String](class_string.md#class-string))
+bool **spoof_check**(string: String) const
 
 Returns `true` if `string` is likely to be an attempt at confusing the reader.
 
@@ -2364,7 +2365,7 @@ Returns `true` if `string` is likely to be an attempt at confusing the reader.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **string_get_character_breaks**(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")
+PackedInt32Array **string_get_character_breaks**(string: String, language: String = "") const
 
 Returns array of the composite character boundaries.
 
@@ -2375,7 +2376,7 @@ print(ts.string_get_character_breaks("Test ❤️‍🔥 Test")) # Prints [1, 2,
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **string_get_word_breaks**(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "", chars_per_line: [int](class_int.md#class-int) = 0)
+PackedInt32Array **string_get_word_breaks**(string: String, language: String = "", chars_per_line: int = 0) const
 
 Returns an array of the word break boundaries. Elements in the returned array are the offsets of the start and end of words. Therefore the length of the array is always even.
 
@@ -2393,37 +2394,37 @@ print(ts.string_get_word_breaks("The Godot Engine, 4", "en", 10)) # Prints [0, 9
 
 ---
 
-[String](class_string.md#class-string) **string_to_lower**(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")
+String **string_to_lower**(string: String, language: String = "") const
 
 Returns the string converted to `lowercase`.
 
-**Note:** Casing is locale dependent and context sensitive if server support FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Casing is locale dependent and context sensitive if server support FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION feature (supported by TextServerAdvanced).
 
 **Note:** The result may be longer or shorter than the original.
 
 ---
 
-[String](class_string.md#class-string) **string_to_title**(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")
+String **string_to_title**(string: String, language: String = "") const
 
 Returns the string converted to `Title Case`.
 
-**Note:** Casing is locale dependent and context sensitive if server support FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Casing is locale dependent and context sensitive if server support FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION feature (supported by TextServerAdvanced).
 
 **Note:** The result may be longer or shorter than the original.
 
 ---
 
-[String](class_string.md#class-string) **string_to_upper**(string: [String](class_string.md#class-string), language: [String](class_string.md#class-string) = "")
+String **string_to_upper**(string: String, language: String = "") const
 
 Returns the string converted to `UPPERCASE`.
 
-**Note:** Casing is locale dependent and context sensitive if server support FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION feature (supported by [TextServerAdvanced](class_textserveradvanced.md#class-textserveradvanced)).
+**Note:** Casing is locale dependent and context sensitive if server support FEATURE_CONTEXT_SENSITIVE_CASE_CONVERSION feature (supported by TextServerAdvanced).
 
 **Note:** The result may be longer or shorter than the original.
 
 ---
 
-[String](class_string.md#class-string) **strip_diacritics**(string: [String](class_string.md#class-string))
+String **strip_diacritics**(string: String) const
 
 Strips diacritics from the string.
 
@@ -2431,6 +2432,6 @@ Strips diacritics from the string.
 
 ---
 
-[String](class_string.md#class-string) **tag_to_name**(tag: [int](class_int.md#class-int))
+String **tag_to_name**(tag: int) const
 
 Converts the given OpenType tag to the readable name of a feature, variation, script, or language.

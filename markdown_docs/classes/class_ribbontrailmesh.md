@@ -1,8 +1,8 @@
 # RibbonTrailMesh
 
-**Inherits:** [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh) **<** [Mesh](class_mesh.md#class-mesh) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PrimitiveMesh **<** Mesh **<** Resource **<** RefCounted **<** Object
 
-Represents a straight ribbon-shaped [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh) with variable width.
+Represents a straight ribbon-shaped PrimitiveMesh with variable width.
 
 ## Description
 
@@ -17,13 +17,14 @@ This primitive mesh is usually used for particle trails.
 
 ## Properties
 
-| [Curve](class_curve.md#class-curve)   | curve                       |       |
-|---------------------------------------|----------------------------------------------------------------------|-------|
-| [float](class_float.md#class-float)   | section_length     | `0.2` |
-| [int](class_int.md#class-int)         | section_segments | `3`   |
-| [int](class_int.md#class-int)         | sections                 | `5`   |
-| Shape  | shape                       | `1`   |
-| [float](class_float.md#class-float)   | size                         | `1.0` |
+| | | |
+|---|---|---|
+| Curve | curve | |
+| float | section_length | `0.2` |
+| int | section_segments | `3` |
+| int | sections | `5` |
+| Shape | shape | `1` |
+| float | size | `1.0` |
 
 ---
 
@@ -43,37 +44,37 @@ Gives the mesh two perpendicular flat faces, making a cross shape.
 
 ## Property Descriptions
 
-[Curve](class_curve.md#class-curve) **curve**
+Curve **curve**
 
--  **set_curve**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_curve**()
+- void **set_curve**(value: Curve)
+- Curve **get_curve**()
 
-Determines the size of the ribbon along its length. The size of a particular section segment is obtained by multiplying the baseline size by the value of this curve at the given distance. For values smaller than `0`, the faces will be inverted. Should be a unit [Curve](class_curve.md#class-curve).
+Determines the size of the ribbon along its length. The size of a particular section segment is obtained by multiplying the baseline size by the value of this curve at the given distance. For values smaller than `0`, the faces will be inverted. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **section_length** = `0.2`
+float **section_length** = `0.2`
 
--  **set_section_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_section_length**()
+- void **set_section_length**(value: float)
+- float **get_section_length**()
 
 The length of a section of the ribbon.
 
 ---
 
-[int](class_int.md#class-int) **section_segments** = `3`
+int **section_segments** = `3`
 
--  **set_section_segments**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_section_segments**()
+- void **set_section_segments**(value: int)
+- int **get_section_segments**()
 
 The number of segments in a section. The curve is sampled on each segment to determine its size. Higher values result in a more detailed ribbon at the cost of performance.
 
 ---
 
-[int](class_int.md#class-int) **sections** = `5`
+int **sections** = `5`
 
--  **set_sections**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sections**()
+- void **set_sections**(value: int)
+- int **get_sections**()
 
 The total number of sections on the ribbon.
 
@@ -81,16 +82,16 @@ The total number of sections on the ribbon.
 
 Shape **shape** = `1`
 
--  **set_shape**(value: Shape)
+- void **set_shape**(value: Shape)
 - Shape **get_shape**()
 
 Determines the shape of the ribbon.
 
 ---
 
-[float](class_float.md#class-float) **size** = `1.0`
+float **size** = `1.0`
 
--  **set_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_size**()
+- void **set_size**(value: float)
+- float **get_size**()
 
 The baseline size of the ribbon. The size of a particular section segment is obtained by multiplying this size by the value of the curve at the given distance.

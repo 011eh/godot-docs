@@ -2,7 +2,7 @@
 
 **Deprecated:** This class may be changed or removed in future versions.
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Document related language server functionality.
 
@@ -12,153 +12,154 @@ Provides language server functionality related to documents.
 
 ## Methods
 
-| [Array](class_array.md#class-array)                | codeLens(params: [Dictionary](class_dictionary.md#class-dictionary))                                |
-|----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Array](class_array.md#class-array)                | colorPresentation(params: [Dictionary](class_dictionary.md#class-dictionary))              |
-| [Array](class_array.md#class-array)                | completion(params: [Dictionary](class_dictionary.md#class-dictionary))                            |
-| [Variant](class_variant.md#class-variant)          | declaration(params: [Dictionary](class_dictionary.md#class-dictionary))                          |
-| [Array](class_array.md#class-array)                | definition(params: [Dictionary](class_dictionary.md#class-dictionary))                            |
-|                                                    | didChange(params: [Variant](class_variant.md#class-variant))                                       |
-|                                                    | didClose(params: [Variant](class_variant.md#class-variant))                                         |
-|                                                    | didOpen(params: [Variant](class_variant.md#class-variant))                                           |
-|                                                    | didSave(params: [Variant](class_variant.md#class-variant))                                           |
-| [Array](class_array.md#class-array)                | documentLink(params: [Dictionary](class_dictionary.md#class-dictionary))                        |
-| [Array](class_array.md#class-array)                | documentSymbol(params: [Dictionary](class_dictionary.md#class-dictionary))                    |
-| [Array](class_array.md#class-array)                | foldingRange(params: [Dictionary](class_dictionary.md#class-dictionary))                        |
-| [Variant](class_variant.md#class-variant)          | hover(params: [Dictionary](class_dictionary.md#class-dictionary))                                      |
-| [Variant](class_variant.md#class-variant)          | nativeSymbol(params: [Dictionary](class_dictionary.md#class-dictionary))                        |
-| [Variant](class_variant.md#class-variant)          | prepareRename(params: [Dictionary](class_dictionary.md#class-dictionary))                      |
-| [Array](class_array.md#class-array)                | references(params: [Dictionary](class_dictionary.md#class-dictionary))                            |
-| [Dictionary](class_dictionary.md#class-dictionary) | rename(params: [Dictionary](class_dictionary.md#class-dictionary))                                    |
-| [Dictionary](class_dictionary.md#class-dictionary) | resolve(params: [Dictionary](class_dictionary.md#class-dictionary))                                  |
-|                                                    | show_native_symbol_in_editor(symbol_id: [String](class_string.md#class-string)) |
-| [Variant](class_variant.md#class-variant)          | signatureHelp(params: [Dictionary](class_dictionary.md#class-dictionary))                      |
-|                                                    | willSaveWaitUntil(params: [Variant](class_variant.md#class-variant))                       |
+| | |
+|---|---|
+| Array | codeLens(params: Dictionary) |
+| Array | colorPresentation(params: Dictionary) |
+| Array | completion(params: Dictionary) |
+| Variant | declaration(params: Dictionary) |
+| Array | definition(params: Dictionary) |
+| void | didChange(params: Variant) |
+| void | didClose(params: Variant) |
+| void | didOpen(params: Variant) |
+| void | didSave(params: Variant) |
+| Array | documentLink(params: Dictionary) |
+| Array | documentSymbol(params: Dictionary) |
+| Array | foldingRange(params: Dictionary) |
+| Variant | hover(params: Dictionary) |
+| Variant | nativeSymbol(params: Dictionary) |
+| Variant | prepareRename(params: Dictionary) |
+| Array | references(params: Dictionary) |
+| Dictionary | rename(params: Dictionary) |
+| Dictionary | resolve(params: Dictionary) |
+| void | show_native_symbol_in_editor(symbol_id: String) |
+| Variant | signatureHelp(params: Dictionary) |
+| void | willSaveWaitUntil(params: Variant) |
 
 ---
 
 ## Method Descriptions
 
-[Array](class_array.md#class-array) **codeLens**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **codeLens**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **colorPresentation**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **colorPresentation**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **completion**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **completion**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Variant](class_variant.md#class-variant) **declaration**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Variant **declaration**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **definition**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **definition**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **didChange**(params: [Variant](class_variant.md#class-variant))
+void **didChange**(params: Variant)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **didClose**(params: [Variant](class_variant.md#class-variant))
+void **didClose**(params: Variant)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **didOpen**(params: [Variant](class_variant.md#class-variant))
+void **didOpen**(params: Variant)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **didSave**(params: [Variant](class_variant.md#class-variant))
+void **didSave**(params: Variant)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **documentLink**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **documentLink**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **documentSymbol**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **documentSymbol**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **foldingRange**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **foldingRange**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Variant](class_variant.md#class-variant) **hover**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Variant **hover**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Variant](class_variant.md#class-variant) **nativeSymbol**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Variant **nativeSymbol**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Variant](class_variant.md#class-variant) **prepareRename**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Variant **prepareRename**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Array](class_array.md#class-array) **references**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Array **references**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **rename**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Dictionary **rename**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **resolve**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Dictionary **resolve**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **show_native_symbol_in_editor**(symbol_id: [String](class_string.md#class-string))
+void **show_native_symbol_in_editor**(symbol_id: String)
 
-**Deprecated:** Use [ScriptEditor.goto_help()](class_scripteditor.md#class-scripteditor-method-goto-help) instead.
+**Deprecated:** Use ScriptEditor.goto_help() instead.
 
 ---
 
-[Variant](class_variant.md#class-variant) **signatureHelp**(params: [Dictionary](class_dictionary.md#class-dictionary))
+Variant **signatureHelp**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **willSaveWaitUntil**(params: [Variant](class_variant.md#class-variant))
+void **willSaveWaitUntil**(params: Variant)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.

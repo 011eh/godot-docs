@@ -1,6 +1,6 @@
 # Introduction to the buildsystem
 
-Godot is a primarily C++ project and it [uses the SCons build system.](../../../about/faq.md#doc-faq-why-scons)
+Godot is a primarily C++ project and it [uses the SCons build system.](../../../about/faq.md)
 We love SCons for how maintainable and easy to set up it makes our buildsystem. And thanks to
 that compiling Godot from source can be as simple as running:
 
@@ -27,12 +27,12 @@ Following sections in the article will explain these and other universal options
 before you can compile Godot, you need to install a few prerequisites. Please refer to the platform
 documentation to learn more:
 
-- [Compiling for Android](compiling_for_android.md#doc-compiling-for-android)
-- [Compiling for iOS](compiling_for_ios.md#doc-compiling-for-ios)
-- [Compiling for Linux, \*BSD](compiling_for_linuxbsd.md#doc-compiling-for-linuxbsd)
-- [Compiling for macOS](compiling_for_macos.md#doc-compiling-for-macos)
-- [Compiling for the Web](compiling_for_web.md#doc-compiling-for-web)
-- [Compiling for Windows](compiling_for_windows.md#doc-compiling-for-windows)
+- [Compiling for Android](compiling_for_android.md)
+- [Compiling for iOS](compiling_for_ios.md)
+- [Compiling for Linux, \*BSD](compiling_for_linuxbsd.md)
+- [Compiling for macOS](compiling_for_macos.md)
+- [Compiling for the Web](compiling_for_web.md)
+- [Compiling for Windows](compiling_for_windows.md)
 
 These articles cover in great detail both how to setup your environment to compile Godot on a specific
 platform, and how to compile for that platform. Please feel free to go back and forth between them and
@@ -137,7 +137,7 @@ The editor is enabled by default in all PC targets (Linux, Windows, macOS),
 disabled for everything else. Disabling the editor produces a binary that can
 run projects but does not include the editor or the Project Manager.
 
-The list of [command line arguments](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial)
+The list of [command line arguments](../../../tutorials/editor/command_line_tutorial.md)
 available varies depending on the build type.
 
 ```shell
@@ -146,7 +146,7 @@ scons platform=<platform> target=editor|template_debug|template_release
 
 ## Development and production aliases
 
-When creating builds for development (running debugging/[profiling](../profiling/index.md#doc-using-cpp-profilers)
+When creating builds for development (running debugging/[profiling](../profiling/index.md)
 tools), you often have different goals compared to production builds
 (making binaries as fast and small as possible).
 
@@ -154,7 +154,7 @@ Godot provides two aliases for this purpose:
 
 - `dev_mode=yes` is an alias for `verbose=yes warnings=extra werror=yes
   tests=yes`. This enables warnings-as-errors behavior (similar to Godot's
-  continuous integration setup) and also builds [unit tests](../../architecture/unit_testing.md#doc-unit-testing) so you can run them locally.
+  continuous integration setup) and also builds [unit tests](../../architecture/unit_testing.md) so you can run them locally.
 - `production=yes` is an alias for `use_static_cpp=yes debug_symbols=no
   lto=auto`. Statically linking libstdc++ allows for better binary portability
   when compiling for Linux. This alias also enables link-time optimization when
@@ -188,7 +188,7 @@ binary name.
 #### SEE ALSO
 There are additional SCons options to enable *sanitizers*, which are tools
 you can enable at compile-time to better debug certain engine issues.
-See [Using sanitizers](../debugging/using_sanitizers.md#doc-using-sanitizers) for more information.
+See [Using sanitizers](../debugging/using_sanitizers.md) for more information.
 
 ## Debugging symbols
 
@@ -208,6 +208,10 @@ When using `debug_symbols=yes`, you can also use
 a `.debug` suffix. This allows distributing both files independently. Note
 that on Windows, when compiling with MSVC, debugging information is *always*
 written to a separate `.pdb` file regardless of `separate_debug_symbols`.
+
+#### TIP
+Use the `strip <path/to/binary>` command to remove debugging symbols from
+a binary you've already compiled.
 
 ## Optimization level
 
@@ -274,7 +278,7 @@ module, the engine will only compile the custom one. This logic can be used
 to override built-in module implementations.
 
 #### SEE ALSO
-[Custom modules in C++](../../engine_api/custom_modules_in_cpp.md#doc-custom-modules-in-cpp)
+[Custom modules in C++](../../engine_api/custom_modules_in_cpp.md)
 
 ## Cleaning generated files
 
@@ -303,6 +307,8 @@ the version you are willing to compile.
 The default `custom.py` file can be created at the root of the Godot Engine
 source to initialize any SCons build options passed via the command line:
 
+*custom.py*
+
 ```python
 optimize = "size"
 module_mono_enabled = "yes"
@@ -311,7 +317,7 @@ extra_suffix = "game_title"
 ```
 
 You can also disable some of the built-in modules before compiling, saving some
-time it takes to build the engine. See [Optimizing a build for size](optimizing_for_size.md#doc-optimizing-for-size) page for more details.
+time it takes to build the engine. See [Optimizing a build for size](optimizing_for_size.md) page for more details.
 
 #### SEE ALSO
 You can use the online
@@ -331,6 +337,8 @@ Build options set from the file can be overridden by the command line
 options.
 
 It's also possible to override the options conditionally:
+
+*custom.py*
 
 ```python
 import version

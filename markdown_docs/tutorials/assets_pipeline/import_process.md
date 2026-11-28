@@ -14,13 +14,13 @@ Godot will automatically import these files internally and keep the imported
 resources hidden in a `res://.godot/imported/` folder.
 
 This means that when trying to access imported assets through code, you
-need to use the [Resource Loader](../../classes/class_resourceloader.md#class-resourceloader) as it will
+need to use the Resource Loader as it will
 automatically take into account where the internal files are saved. If you
-try and access an imported asset using the [FileAccess](../../classes/class_fileaccess.md#class-fileaccess) class,
+try and access an imported asset using the FileAccess class,
 it will work in the editor, but **it will break in the exported project**.
 
-However, the [Resource Loader](../../classes/class_resourceloader.md#class-resourceloader) cannot access
-non-imported files. Only the [FileAccess](../../classes/class_fileaccess.md#class-fileaccess) class can.
+However, the Resource Loader cannot access
+non-imported files. Only the FileAccess class can.
 
 ## Changing import parameters
 
@@ -33,7 +33,7 @@ dock.
 To change the import parameters of an asset in Godot, select the relevant
 resource in the FileSystem dock:
 
-![image](img/import_process_example.webp)
+![](img/import_process_example.webp)
 
 After adjusting the parameters, click **Reimport**. Be careful: if you select
 another file in the FileSystem dock before clicking **Reimport**, changes will
@@ -52,7 +52,7 @@ those specific parameters changed. To do this, select every asset you want
 to reimport in the file system. In the import tab there will now be a
 checkbox to the left of every import parameter.
 
-![image](img/reimport_multiple.png)
+![](img/reimport_multiple.png)
 
 Select the checkbox of the parameters you want to change on your imported
 assets, then change the parameters normally. Finally, click the reimport
@@ -74,7 +74,7 @@ it is not imported by Godot; this also hides the folder from the FileSystem
 dock. Ignoring a folder also results in its contents not being exported with the
 project, therefore reducing the exported PCK size.
 
-See [Ignoring specific folders](../best_practices/project_organization.md#doc-project-organization-ignoring-specific-folders)
+See [Ignoring specific folders](../best_practices/project_organization.md)
 in the project organization tutorial for details.
 
 ## Files generated
@@ -115,7 +115,7 @@ will automatically ignore the `.godot/` folder.
 Some source assets can be imported as different types of resources. For this,
 select the relevant type of resource desired then click **Reimport**:
 
-![image](img/import_process_changing_import_type.webp)
+![](img/import_process_changing_import_type.webp)
 
 Select `Keep File (exported as is)` as resource type to skip file import, files
 with this resource type will be preserved as is during project export.
@@ -130,12 +130,12 @@ options to a predefined set of options can be achieved by using the
 **Preset...** Menu. Besides some resource types offering presets, the default
 settings can be saved and cleared too:
 
-![image](img/import_process_change_preset.webp)
+![](img/import_process_change_preset.webp)
 
 The default import parameters for a given resource type can be changed
 project-wide using the **Import Defaults** tab of the Project Settings dialog:
 
-![image](img/import_process_import_defaults.webp)
+![](img/import_process_import_defaults.webp)
 
 ## Further reading
 
@@ -145,7 +145,7 @@ way to deal with resources.
 There are many types of assets available for import. Continue reading to
 understand how to work with all of them:
 
-- [Importing images](importing_images.md#doc-importing-images)
-- [Importing audio samples](importing_audio_samples.md#doc-importing-audio-samples)
-- [Importing 3D scenes](importing_3d_scenes/index.md#doc-importing-3d-scenes)
-- [Importing translations](importing_translations.md#doc-importing-translations)
+- [Importing images](importing_images.md)
+- [Importing audio samples](importing_audio_samples.md)
+- [Importing 3D scenes](importing_3d_scenes/index.md)
+- [Importing translations](importing_translations.md)

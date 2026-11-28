@@ -23,15 +23,15 @@ position.
 ## Loading vs. preloading
 
 In GDScript, there exists the global
-[preload](../../classes/class_@gdscript.md#class-gdscript-method-preload) method. It loads resources as
+preload method. It loads resources as
 early as possible to front-load the "loading" operations and avoid loading
 resources while in the middle of performance-sensitive code.
 
-Its counterpart, the [load](../../classes/class_@gdscript.md#class-gdscript-method-load) method, loads a
+Its counterpart, the load method, loads a
 resource only when it reaches the load statement. That is, it will load a
 resource in-place which can cause slowdowns when it occurs in the middle of
 sensitive processes. The `load()` function is also an alias for
-[ResourceLoader.load(path)](../../classes/class_resourceloader.md#class-resourceloader-method-load) which is
+ResourceLoader.load(path) which is
 accessible to *all* scripting languages.
 
 So, when exactly does preloading occur versus loading, and when should one use
@@ -143,7 +143,7 @@ to use it. Here are a few considerations when determining which to use:
       would be to unload the entire script. If they are instead loaded
       as properties, then one can set these properties to `null` and remove
       all references to the resource (which, as a
-      [RefCounted](../../classes/class_refcounted.md#class-refcounted)-extending type, will cause the
+      RefCounted-extending type, will cause the
       resources to delete themselves from memory).
 
 ## Large levels: static vs. dynamic
@@ -185,5 +185,5 @@ As such, the best options would be...
    into a plugin.
 
 For an example of the various ways one can swap scenes around at runtime,
-please see the ["Change scenes manually"](../scripting/change_scenes_manually.md#doc-change-scenes-manually)
+please see the ["Change scenes manually"](../scripting/change_scenes_manually.md)
 documentation.

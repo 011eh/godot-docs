@@ -3,16 +3,18 @@
 ![Particle turbulence](img/particle_turbulence.webp)
 
 Turbulence uses a noise texture to add variation and interesting patterns to particle movement.
-It can be combined with [particle attractors](attractors.md#doc-3d-particles-attractors) and
-[collision](collision.md#doc-3d-particles-collision) nodes to create even more complex looking behavior.
+It can be combined with [particle attractors](attractors.md) and
+[collision](collision.md) nodes to create even more complex looking behavior.
 
 ![Turbulence properties](img/particle_turbulence_properties.webp)
+
+*Particle turbulence properties*
 
 There are two things you have to do before turbulence has any effect on a particle system. First you must
 add movement to the particle system. Turbulence modifies a particle's movement
 direction and speed, but it doesn't create any. It is enough to give the particle system some
 gravity, but you can just as well create a number of attractors if you want the particles
-to follow a more complex movement path. Second, you need to [enable turbulence in the particle process material](process_material_properties.md#doc-process-material-properties-turbulence).
+to follow a more complex movement path. Second, you need to [enable turbulence in the particle process material](process_material_properties.md).
 Once enabled, you have access to all the turbulence properties.
 
 #### WARNING
@@ -32,12 +34,16 @@ distinct.
 
 ![Turbulence noise strength](img/particle_turbulence_strength.webp)
 
+*At a value of 1 (left), the noise strength produces softer turbulence patterns than at 20 (right)*
+
 The `Noise Scale` property controls the pattern's frequency. It basically changes the noise texture's UV scale
 where a smaller value produces finer detail, but repeating patterns become noticeable faster. A larger value
 results in a weaker turbulence pattern overall, but the particle system can cover a larger area before repetition
 starts to become an issue.
 
 ![Turbulence noise scale](img/particle_turbulence_scale.webp)
+
+*Turbulence noise scale produces finer details at a value of 1.5 (left) than at 6 (right)*
 
 The `Noise Speed` property takes a vector and controls the noise panning speed and direction.
 This allows you to move the noise pattern over time, which adds another layer of movement
@@ -55,6 +61,8 @@ noise pattern moves along the X-axis.
 
 ![Turbulence noise speed](img/particle_turbulence_speed.webp)
 
+*Different noise speed values. Left: (X=0,Y=0,Z=0), middle: (X=0.5,Y=0.5,Z=0.5), right: (X=0,Y=-2,Z=0).*
+
 The `Noise Speed Random` property adds some randomness to the noise panning speed. This helps
 with breaking up visible patterns, especially at higher panning speeds when repetition becomes
 noticeable faster.
@@ -66,13 +74,15 @@ The influence properties determine how much each particle is affected by turbule
 particle spawns, the influence is randomly chosen from within this range. You can
 also set up a curve with the `Influence Over Life` property that modifies that value
 over each particle's lifetime. These three properties together control the strength of
-the turbulence's effect on the particle system [as described before](process_material_properties.md#doc-process-material-properties).
+the turbulence's effect on the particle system [as described before](process_material_properties.md).
 
 Since these properties affect the overall influence of the turbulence over a particle system,
 both movement direction and speed change as you set different values. A stronger influence causes
 a particle to move faster and all particles to follow along narrower paths as a result of that.
 
 ![Turbulence influence](img/particle_turbulence_influence.webp)
+
+*Notice how the particle paths are more narrow and less spread out at high influence values (right)*
 
 ## Displacement properties
 
@@ -86,3 +96,5 @@ ones. The only difference between the particle systems in the screenshot below i
 given to the displacement properties.
 
 ![Turbulence displacement](img/particle_turbulence_displacement.webp)
+
+*No displacement (left), displacement value of 5 (middle), displacement range [-20, 20] (right)*

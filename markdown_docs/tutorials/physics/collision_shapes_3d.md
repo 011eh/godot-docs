@@ -9,10 +9,10 @@ This guide explains:
 Godot provides many kinds of collision shapes, with different performance and
 accuracy tradeoffs.
 
-You can define the shape of a [PhysicsBody3D](../../classes/class_physicsbody3d.md#class-physicsbody3d) by adding one or more
-[CollisionShape3Ds](../../classes/class_collisionshape3d.md#class-collisionshape3d) as *direct* child nodes.
+You can define the shape of a PhysicsBody3D by adding one or more
+CollisionShape3Ds as *direct* child nodes.
 Indirect child nodes (i.e. children of child nodes) will be ignored and won't be
-used as collision shapes. Also, note that you must add a [Shape3D](../../classes/class_shape3d.md#class-shape3d)
+used as collision shapes. Also, note that you must add a Shape3D
 *resource* to collision shape nodes in the Inspector dock.
 
 #### NOTE
@@ -23,10 +23,10 @@ have to worry about them overlapping. They won't "collide" with each other.
 
 Godot provides the following primitive collision shape types:
 
-- [BoxShape3D](../../classes/class_boxshape3d.md#class-boxshape3d)
-- [SphereShape3D](../../classes/class_sphereshape3d.md#class-sphereshape3d)
-- [CapsuleShape3D](../../classes/class_capsuleshape3d.md#class-capsuleshape3d)
-- [CylinderShape3D](../../classes/class_cylindershape3d.md#class-cylindershape3d)
+- BoxShape3D
+- SphereShape3D
+- CapsuleShape3D
+- CylinderShape3D
 
 You can represent the collision of most smaller objects using one or more
 primitive shapes. However, for more complex objects, such as a large ship or a
@@ -38,7 +38,7 @@ better performance as well.
 
 ## Convex collision shapes
 
-[Convex collision shapes](../../classes/class_convexpolygonshape3d.md#class-convexpolygonshape3d) are a compromise
+Convex collision shapes are a compromise
 between primitive collision shapes and concave collision shapes. They can
 represent shapes of any complexity, but with an important caveat. As their name
 implies, an individual shape can only represent a *convex* shape. For instance,
@@ -68,7 +68,7 @@ viewport. The editor exposes two generation modes:
 
 ## Concave or trimesh collision shapes
 
-[Concave collision shapes](../../classes/class_concavepolygonshape3d.md#class-concavepolygonshape3d), also called trimesh
+Concave collision shapes, also called trimesh
 collision shapes, can take any form, from a few triangles to thousands of
 triangles. Concave shapes are the slowest option but are also the most accurate
 in Godot. **You can only use concave shapes within StaticBodies.** They will not
@@ -98,7 +98,7 @@ editor exposes two options:
   concave shape matching the mesh's geometry.
 
 #### SEE ALSO
-See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/index.md#doc-importing-3d-scenes) for information on how to export models
+See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/index.md) for information on how to export models
 for Godot and automatically generate collision shapes on import.
 
 ## Performance caveats

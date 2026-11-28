@@ -4,7 +4,7 @@ A built-in boolean type.
 
 ## Description
 
-The **bool** is a built-in [Variant](class_variant.md#class-variant) type that may only store one of two values: `true` or `false`. You can imagine it as a switch that can be either turned on or off, or as a binary digit that can either be 1 or 0.
+The **bool** is a built-in Variant type that may only store one of two values: `true` or `false`. You can imagine it as a switch that can be either turned on or off, or as a binary digit that can either be 1 or 0.
 
 Booleans can be directly used in `if`, and other conditional statements:
 
@@ -56,23 +56,25 @@ if (bullets == 0 || IsReloading())
 
 **Note:** In modern programming languages, logical operators are evaluated in order. All remaining conditions are skipped if their result would have no effect on the final value. This concept is known as [short-circuit evaluation](https://en.wikipedia.org/wiki/Short-circuit_evaluation) and can be useful to avoid evaluating expensive conditions in some performance-critical cases.
 
-**Note:** By convention, built-in methods and properties that return booleans are usually defined as yes-no questions, single adjectives, or similar ([String.is_empty()](class_string.md#class-string-method-is-empty), [Node.can_process()](class_node.md#class-node-method-can-process), [Camera2D.enabled](class_camera2d.md#class-camera2d-property-enabled), etc.).
+**Note:** By convention, built-in methods and properties that return booleans are usually defined as yes-no questions, single adjectives, or similar (String.is_empty(), Node.can_process(), Camera2D.enabled, etc.).
 
 ## Constructors
 
-| bool   | bool()                                          |
-|-----------------------|---------------------------------------------------------------------------------|
-| bool   | bool(from: bool)                 |
-| bool   | bool(from: [float](class_float.md#class-float)) |
-| bool   | bool(from: [int](class_int.md#class-int))       |
+| | |
+|---|---|
+| bool | bool() |
+| bool | bool(from: bool) |
+| bool | bool(from: float) |
+| bool | bool(from: int) |
 
 ## Operators
 
-| bool   | operator !=(right: bool)   |
-|-----------------------|----------------------------------------------------------------------------|
-| bool   | operator <(right: bool)     |
-| bool   | operator ==(right: bool)    |
-| bool   | operator >(right: bool)     |
+| | |
+|---|---|
+| bool | operator !=(right: bool) |
+| bool | operator <(right: bool) |
+| bool | operator ==(right: bool) |
+| bool | operator >(right: bool) |
 
 ---
 
@@ -90,15 +92,15 @@ Constructs a **bool** as a copy of the given **bool**.
 
 ---
 
-bool **bool**(from: [float](class_float.md#class-float))
+bool **bool**(from: float)
 
-Casts a [float](class_float.md#class-float) value to a **bool**. Returns `false` if `from` is equal to `0.0` (including `-0.0`), and `true` for all other values (including [@GDScript.INF](class_@gdscript.md#class-gdscript-constant-inf) and [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan)).
+Casts a float value to a **bool**. Returns `false` if `from` is equal to `0.0` (including `-0.0`), and `true` for all other values (including @GDScript.INF and @GDScript.NAN).
 
 ---
 
-bool **bool**(from: [int](class_int.md#class-int))
+bool **bool**(from: int)
 
-Casts an [int](class_int.md#class-int) value to a **bool**. Returns `false` if `from` is equal to `0`, and `true` for all other values.
+Casts an int value to a **bool**. Returns `false` if `from` is equal to `0`, and `true` for all other values.
 
 ---
 

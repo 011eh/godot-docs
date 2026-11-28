@@ -1,6 +1,6 @@
 # JacobianIK3D
 
-**Inherits:** [IterateIK3D](class_iterateik3d.md#class-iterateik3d) **<** [ChainIK3D](class_chainik3d.md#class-chainik3d) **<** [IKModifier3D](class_ikmodifier3d.md#class-ikmodifier3d) **<** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** IterateIK3D **<** ChainIK3D **<** IKModifier3D **<** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
 Jacobian transpose based inverse kinematics solver.
 

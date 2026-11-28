@@ -8,10 +8,10 @@ A list of global scope enumerated constants and built-in functions. This is all 
 
 Singletons are also documented here, since they can be accessed from anywhere.
 
-For the entries that can only be accessed from scripts written in GDScript, see [@GDScript](class_@gdscript.md#class-gdscript).
+For the entries that can only be accessed from scripts written in GDScript, see @GDScript.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -19,166 +19,168 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Properties
 
-| [AccessibilityServer](class_accessibilityserver.md#class-accessibilityserver)                   | AccessibilityServer             |
-|-------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [AudioServer](class_audioserver.md#class-audioserver)                                           | AudioServer                             |
-| [CameraServer](class_cameraserver.md#class-cameraserver)                                        | CameraServer                           |
-| [ClassDB](class_classdb.md#class-classdb)                                                       | ClassDB                                     |
-| [DisplayServer](class_displayserver.md#class-displayserver)                                     | DisplayServer                         |
-| [EditorInterface](class_editorinterface.md#class-editorinterface)                               | EditorInterface                     |
-| [Engine](class_engine.md#class-engine)                                                          | Engine                                       |
-| [EngineDebugger](class_enginedebugger.md#class-enginedebugger)                                  | EngineDebugger                       |
-| [GDExtensionManager](class_gdextensionmanager.md#class-gdextensionmanager)                      | GDExtensionManager               |
-| [GDScriptLanguageProtocol](class_gdscriptlanguageprotocol.md#class-gdscriptlanguageprotocol)    | GDScriptLanguageProtocol   |
-| [Geometry2D](class_geometry2d.md#class-geometry2d)                                              | Geometry2D                               |
-| [Geometry3D](class_geometry3d.md#class-geometry3d)                                              | Geometry3D                               |
-| [IP](class_ip.md#class-ip)                                                                      | IP                                               |
-| [Input](class_input.md#class-input)                                                             | Input                                         |
-| [InputMap](class_inputmap.md#class-inputmap)                                                    | InputMap                                   |
-| [JavaClassWrapper](class_javaclasswrapper.md#class-javaclasswrapper)                            | JavaClassWrapper                   |
-| [JavaScriptBridge](class_javascriptbridge.md#class-javascriptbridge)                            | JavaScriptBridge                   |
-| [Marshalls](class_marshalls.md#class-marshalls)                                                 | Marshalls                                 |
-| [NativeMenu](class_nativemenu.md#class-nativemenu)                                              | NativeMenu                               |
-| [NavigationMeshGenerator](class_navigationmeshgenerator.md#class-navigationmeshgenerator)       | NavigationMeshGenerator     |
-| [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d)                      | NavigationServer2D               |
-| [NavigationServer2DManager](class_navigationserver2dmanager.md#class-navigationserver2dmanager) | NavigationServer2DManager |
-| [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d)                      | NavigationServer3D               |
-| [NavigationServer3DManager](class_navigationserver3dmanager.md#class-navigationserver3dmanager) | NavigationServer3DManager |
-| [OS](class_os.md#class-os)                                                                      | OS                                               |
-| [Performance](class_performance.md#class-performance)                                           | Performance                             |
-| [PhysicsServer2D](class_physicsserver2d.md#class-physicsserver2d)                               | PhysicsServer2D                     |
-| [PhysicsServer2DManager](class_physicsserver2dmanager.md#class-physicsserver2dmanager)          | PhysicsServer2DManager       |
-| [PhysicsServer3D](class_physicsserver3d.md#class-physicsserver3d)                               | PhysicsServer3D                     |
-| [PhysicsServer3DManager](class_physicsserver3dmanager.md#class-physicsserver3dmanager)          | PhysicsServer3DManager       |
-| [ProjectSettings](class_projectsettings.md#class-projectsettings)                               | ProjectSettings                     |
-| [RenderingServer](class_renderingserver.md#class-renderingserver)                               | RenderingServer                     |
-| [ResourceLoader](class_resourceloader.md#class-resourceloader)                                  | ResourceLoader                       |
-| [ResourceSaver](class_resourcesaver.md#class-resourcesaver)                                     | ResourceSaver                         |
-| [ResourceUID](class_resourceuid.md#class-resourceuid)                                           | ResourceUID                             |
-| [TextServerManager](class_textservermanager.md#class-textservermanager)                         | TextServerManager                 |
-| [ThemeDB](class_themedb.md#class-themedb)                                                       | ThemeDB                                     |
-| [Time](class_time.md#class-time)                                                                | Time                                           |
-| [TranslationServer](class_translationserver.md#class-translationserver)                         | TranslationServer                 |
-| [WorkerThreadPool](class_workerthreadpool.md#class-workerthreadpool)                            | WorkerThreadPool                   |
-| [XRServer](class_xrserver.md#class-xrserver)                                                    | XRServer                                   |
+| | |
+|---|---|
+| AccessibilityServer | AccessibilityServer |
+| AudioServer | AudioServer |
+| CameraServer | CameraServer |
+| ClassDB | ClassDB |
+| DisplayServer | DisplayServer |
+| EditorInterface | EditorInterface |
+| Engine | Engine |
+| EngineDebugger | EngineDebugger |
+| GDExtensionManager | GDExtensionManager |
+| GDScriptLanguageProtocol | GDScriptLanguageProtocol |
+| Geometry2D | Geometry2D |
+| Geometry3D | Geometry3D |
+| IP | IP |
+| Input | Input |
+| InputMap | InputMap |
+| JavaClassWrapper | JavaClassWrapper |
+| JavaScriptBridge | JavaScriptBridge |
+| Marshalls | Marshalls |
+| NativeMenu | NativeMenu |
+| NavigationMeshGenerator | NavigationMeshGenerator |
+| NavigationServer2D | NavigationServer2D |
+| NavigationServer2DManager | NavigationServer2DManager |
+| NavigationServer3D | NavigationServer3D |
+| NavigationServer3DManager | NavigationServer3DManager |
+| OS | OS |
+| Performance | Performance |
+| PhysicsServer2D | PhysicsServer2D |
+| PhysicsServer2DManager | PhysicsServer2DManager |
+| PhysicsServer3D | PhysicsServer3D |
+| PhysicsServer3DManager | PhysicsServer3DManager |
+| ProjectSettings | ProjectSettings |
+| RenderingServer | RenderingServer |
+| ResourceLoader | ResourceLoader |
+| ResourceSaver | ResourceSaver |
+| ResourceUID | ResourceUID |
+| TextServerManager | TextServerManager |
+| ThemeDB | ThemeDB |
+| Time | Time |
+| TranslationServer | TranslationServer |
+| WorkerThreadPool | WorkerThreadPool |
+| XRServer | XRServer |
 
 ## Methods
 
-| [Variant](class_variant.md#class-variant)                            | abs(x: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                     |
-|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)                                  | absf(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | absi(x: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                  | acos(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | acosh(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                  | angle_difference(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                  | asin(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | asinh(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                  | atan(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | atan2(y: [float](class_float.md#class-float), x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                  | atanh(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                  | bezier_derivative(start: [float](class_float.md#class-float), control_1: [float](class_float.md#class-float), control_2: [float](class_float.md#class-float), end: [float](class_float.md#class-float), t: [float](class_float.md#class-float))                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | bezier_interpolate(start: [float](class_float.md#class-float), control_1: [float](class_float.md#class-float), control_2: [float](class_float.md#class-float), end: [float](class_float.md#class-float), t: [float](class_float.md#class-float))                                                                                                                                                       |
-| [Variant](class_variant.md#class-variant)                            | bytes_to_var(bytes: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                                                                                                                                                                                                       |
-| [Variant](class_variant.md#class-variant)                            | bytes_to_var_with_objects(bytes: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                                                                                                                                                                             |
-| [Variant](class_variant.md#class-variant)                            | ceil(x: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                   |
-| [float](class_float.md#class-float)                                  | ceilf(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                        | ceili(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                       |
-| [Variant](class_variant.md#class-variant)                            | clamp(value: [Variant](class_variant.md#class-variant), min: [Variant](class_variant.md#class-variant), max: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                             |
-| [float](class_float.md#class-float)                                  | clampf(value: [float](class_float.md#class-float), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                        | clampi(value: [int](class_int.md#class-int), min: [int](class_int.md#class-int), max: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                  | cos(angle_rad: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                   |
-| [float](class_float.md#class-float)                                  | cosh(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | cubic_interpolate(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))                                                                                                                                                                 |
-| [float](class_float.md#class-float)                                  | cubic_interpolate_angle(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))                                                                                                                                                     |
-| [float](class_float.md#class-float)                                  | cubic_interpolate_angle_in_time(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float), to_t: [float](class_float.md#class-float), pre_t: [float](class_float.md#class-float), post_t: [float](class_float.md#class-float)) |
-| [float](class_float.md#class-float)                                  | cubic_interpolate_in_time(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float), to_t: [float](class_float.md#class-float), pre_t: [float](class_float.md#class-float), post_t: [float](class_float.md#class-float))             |
-| [float](class_float.md#class-float)                                  | db_to_linear(db: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                        |
-| [float](class_float.md#class-float)                                  | deg_to_rad(deg: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                           |
-| [float](class_float.md#class-float)                                  | ease(x: [float](class_float.md#class-float), curve: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                               | error_string(error: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                           |
-| [float](class_float.md#class-float)                                  | exp(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                           |
-| [Variant](class_variant.md#class-variant)                            | floor(x: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                 |
-| [float](class_float.md#class-float)                                  | floorf(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | floori(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                  | fmod(x: [float](class_float.md#class-float), y: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                 |
-| [float](class_float.md#class-float)                                  | fposmod(x: [float](class_float.md#class-float), y: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                        | hash(variable: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                            |
-| [Object](class_object.md#class-object)                               | instance_from_id(instance_id: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                             |
-| [float](class_float.md#class-float)                                  | inverse_lerp(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                     | is_equal_approx(a: [float](class_float.md#class-float), b: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                     | is_finite(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                     | is_inf(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                     | is_instance_id_valid(id: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                     | is_instance_valid(instance: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                     | is_nan(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                     | is_same(a: [Variant](class_variant.md#class-variant), b: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                     | is_zero_approx(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                     |
-| [Variant](class_variant.md#class-variant)                            | lerp(from: [Variant](class_variant.md#class-variant), to: [Variant](class_variant.md#class-variant), weight: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                              |
-| [float](class_float.md#class-float)                                  | lerp_angle(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                    |
-| [float](class_float.md#class-float)                                  | lerpf(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                              |
-| [float](class_float.md#class-float)                                  | linear_to_db(lin: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                  | log(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                           |
-| [Variant](class_variant.md#class-variant)                            | max(...)                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [float](class_float.md#class-float)                                  | maxf(a: [float](class_float.md#class-float), b: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                        | maxi(a: [int](class_int.md#class-int), b: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                             |
-| [Variant](class_variant.md#class-variant)                            | min(...)                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [float](class_float.md#class-float)                                  | minf(a: [float](class_float.md#class-float), b: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                        | mini(a: [int](class_int.md#class-int), b: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                             |
-| [float](class_float.md#class-float)                                  | move_toward(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), delta: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                        | nearest_po2(value: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                             |
-| [float](class_float.md#class-float)                                  | pingpong(value: [float](class_float.md#class-float), length: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                        | posmod(x: [int](class_int.md#class-int), y: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | pow(base: [float](class_float.md#class-float), exp: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                              |
-|                                                                      | print(...)                                                                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                      | print_rich(...)                                                                                                                                                                                                                                                                                                                                                                                                |
-|                                                                      | print_verbose(...)                                                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                      | printerr(...)                                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                                      | printraw(...)                                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                                      | prints(...)                                                                                                                                                                                                                                                                                                                                                                                                        |
-|                                                                      | printt(...)                                                                                                                                                                                                                                                                                                                                                                                                        |
-|                                                                      | push_error(...)                                                                                                                                                                                                                                                                                                                                                                                                |
-|                                                                      | push_warning(...)                                                                                                                                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)                                  | rad_to_deg(rad: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                           |
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array) | rand_from_seed(seed: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                        |
-| [float](class_float.md#class-float)                                  | randf()                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [float](class_float.md#class-float)                                  | randf_range(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                  | randfn(mean: [float](class_float.md#class-float), deviation: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                        | randi()                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                        | randi_range(from: [int](class_int.md#class-int), to: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                           |
-|                                                                      | randomize()                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                  | remap(value: [float](class_float.md#class-float), istart: [float](class_float.md#class-float), istop: [float](class_float.md#class-float), ostart: [float](class_float.md#class-float), ostop: [float](class_float.md#class-float))                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                        | rid_allocate_id()                                                                                                                                                                                                                                                                                                                                                                                         |
-| [RID](class_rid.md#class-rid)                                        | rid_from_int64(base: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                        |
-| [float](class_float.md#class-float)                                  | rotate_toward(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), delta: [float](class_float.md#class-float))                                                                                                                                                                                                                                                               |
-| [Variant](class_variant.md#class-variant)                            | round(x: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                 |
-| [float](class_float.md#class-float)                                  | roundf(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | roundi(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                                      | seed(base: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                            |
-| [Variant](class_variant.md#class-variant)                            | sign(x: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                   |
-| [float](class_float.md#class-float)                                  | signf(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                        | signi(x: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                             |
-| [float](class_float.md#class-float)                                  | sin(angle_rad: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                   |
-| [float](class_float.md#class-float)                                  | sinh(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                  | smoothstep(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                         |
-| [Variant](class_variant.md#class-variant)                            | snapped(x: [Variant](class_variant.md#class-variant), step: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)                                  | snappedf(x: [float](class_float.md#class-float), step: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)                                        | snappedi(x: [float](class_float.md#class-float), step: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)                                  | sqrt(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | step_decimals(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                               | str(...)                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [Variant](class_variant.md#class-variant)                            | str_to_var(string: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                  | tan(angle_rad: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                   |
-| [float](class_float.md#class-float)                                  | tanh(x: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                         |
-| [Variant](class_variant.md#class-variant)                            | type_convert(variant: [Variant](class_variant.md#class-variant), type: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                               | type_string(type: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                        | typeof(variable: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                        |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)    | var_to_bytes(variable: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                            |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)    | var_to_bytes_with_objects(variable: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                  |
-| [String](class_string.md#class-string)                               | var_to_str(variable: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                |
-| [Variant](class_variant.md#class-variant)                            | weakref(obj: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                           |
-| [Variant](class_variant.md#class-variant)                            | wrap(value: [Variant](class_variant.md#class-variant), min: [Variant](class_variant.md#class-variant), max: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                  | wrapf(value: [float](class_float.md#class-float), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                        | wrapi(value: [int](class_int.md#class-int), min: [int](class_int.md#class-int), max: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                 |
+| | |
+|---|---|
+| Variant | abs(x: Variant) |
+| float | absf(x: float) |
+| int | absi(x: int) |
+| float | acos(x: float) |
+| float | acosh(x: float) |
+| float | angle_difference(from: float, to: float) |
+| float | asin(x: float) |
+| float | asinh(x: float) |
+| float | atan(x: float) |
+| float | atan2(y: float, x: float) |
+| float | atanh(x: float) |
+| float | bezier_derivative(start: float, control_1: float, control_2: float, end: float, t: float) |
+| float | bezier_interpolate(start: float, control_1: float, control_2: float, end: float, t: float) |
+| Variant | bytes_to_var(bytes: PackedByteArray) |
+| Variant | bytes_to_var_with_objects(bytes: PackedByteArray) |
+| Variant | ceil(x: Variant) |
+| float | ceilf(x: float) |
+| int | ceili(x: float) |
+| Variant | clamp(value: Variant, min: Variant, max: Variant) |
+| float | clampf(value: float, min: float, max: float) |
+| int | clampi(value: int, min: int, max: int) |
+| float | cos(angle_rad: float) |
+| float | cosh(x: float) |
+| float | cubic_interpolate(from: float, to: float, pre: float, post: float, weight: float) |
+| float | cubic_interpolate_angle(from: float, to: float, pre: float, post: float, weight: float) |
+| float | cubic_interpolate_angle_in_time(from: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float) |
+| float | cubic_interpolate_in_time(from: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float) |
+| float | db_to_linear(db: float) |
+| float | deg_to_rad(deg: float) |
+| float | ease(x: float, curve: float) |
+| String | error_string(error: int) |
+| float | exp(x: float) |
+| Variant | floor(x: Variant) |
+| float | floorf(x: float) |
+| int | floori(x: float) |
+| float | fmod(x: float, y: float) |
+| float | fposmod(x: float, y: float) |
+| int | hash(variable: Variant) |
+| Object | instance_from_id(instance_id: int) |
+| float | inverse_lerp(from: float, to: float, weight: float) |
+| bool | is_equal_approx(a: float, b: float) |
+| bool | is_finite(x: float) |
+| bool | is_inf(x: float) |
+| bool | is_instance_id_valid(id: int) |
+| bool | is_instance_valid(instance: Variant) |
+| bool | is_nan(x: float) |
+| bool | is_same(a: Variant, b: Variant) |
+| bool | is_zero_approx(x: float) |
+| Variant | lerp(from: Variant, to: Variant, weight: Variant) |
+| float | lerp_angle(from: float, to: float, weight: float) |
+| float | lerpf(from: float, to: float, weight: float) |
+| float | linear_to_db(lin: float) |
+| float | log(x: float) |
+| Variant | max(...) vararg |
+| float | maxf(a: float, b: float) |
+| int | maxi(a: int, b: int) |
+| Variant | min(...) vararg |
+| float | minf(a: float, b: float) |
+| int | mini(a: int, b: int) |
+| float | move_toward(from: float, to: float, delta: float) |
+| int | nearest_po2(value: int) |
+| float | pingpong(value: float, length: float) |
+| int | posmod(x: int, y: int) |
+| float | pow(base: float, exp: float) |
+| void | print(...) vararg |
+| void | print_rich(...) vararg |
+| void | print_verbose(...) vararg |
+| void | printerr(...) vararg |
+| void | printraw(...) vararg |
+| void | prints(...) vararg |
+| void | printt(...) vararg |
+| void | push_error(...) vararg |
+| void | push_warning(...) vararg |
+| float | rad_to_deg(rad: float) |
+| PackedInt64Array | rand_from_seed(seed: int) |
+| float | randf() |
+| float | randf_range(from: float, to: float) |
+| float | randfn(mean: float, deviation: float) |
+| int | randi() |
+| int | randi_range(from: int, to: int) |
+| void | randomize() |
+| float | remap(value: float, istart: float, istop: float, ostart: float, ostop: float) |
+| int | rid_allocate_id() |
+| RID | rid_from_int64(base: int) |
+| float | rotate_toward(from: float, to: float, delta: float) |
+| Variant | round(x: Variant) |
+| float | roundf(x: float) |
+| int | roundi(x: float) |
+| void | seed(base: int) |
+| Variant | sign(x: Variant) |
+| float | signf(x: float) |
+| int | signi(x: int) |
+| float | sin(angle_rad: float) |
+| float | sinh(x: float) |
+| float | smoothstep(from: float, to: float, x: float) |
+| Variant | snapped(x: Variant, step: Variant) |
+| float | snappedf(x: float, step: float) |
+| int | snappedi(x: float, step: int) |
+| float | sqrt(x: float) |
+| int | step_decimals(x: float) |
+| String | str(...) vararg |
+| Variant | str_to_var(string: String) |
+| float | tan(angle_rad: float) |
+| float | tanh(x: float) |
+| Variant | type_convert(variant: Variant, type: int) |
+| String | type_string(type: int) |
+| int | typeof(variable: Variant) |
+| PackedByteArray | var_to_bytes(variable: Variant) |
+| PackedByteArray | var_to_bytes_with_objects(variable: Variant) |
+| String | var_to_str(variable: Variant) |
+| Variant | weakref(obj: Variant) |
+| Variant | wrap(value: Variant, min: Variant, max: Variant) |
+| float | wrapf(value: float, min: float, max: float) |
+| int | wrapi(value: int, min: int, max: int) |
 
 ---
 
@@ -188,19 +190,19 @@ enum **Side**:
 
 Side **SIDE_LEFT** = `0`
 
-Left side, usually used for [Control](class_control.md#class-control) or [StyleBox](class_stylebox.md#class-stylebox)-derived classes.
+Left side, usually used for Control or StyleBox-derived classes.
 
 Side **SIDE_TOP** = `1`
 
-Top side, usually used for [Control](class_control.md#class-control) or [StyleBox](class_stylebox.md#class-stylebox)-derived classes.
+Top side, usually used for Control or StyleBox-derived classes.
 
 Side **SIDE_RIGHT** = `2`
 
-Right side, usually used for [Control](class_control.md#class-control) or [StyleBox](class_stylebox.md#class-stylebox)-derived classes.
+Right side, usually used for Control or StyleBox-derived classes.
 
 Side **SIDE_BOTTOM** = `3`
 
-Bottom side, usually used for [Control](class_control.md#class-control) or [StyleBox](class_stylebox.md#class-stylebox)-derived classes.
+Bottom side, usually used for Control or StyleBox-derived classes.
 
 ---
 
@@ -228,11 +230,11 @@ enum **Orientation**:
 
 Orientation **VERTICAL** = `1`
 
-General vertical alignment, usually used for [Separator](class_separator.md#class-separator), [ScrollBar](class_scrollbar.md#class-scrollbar), [Slider](class_slider.md#class-slider), etc.
+General vertical alignment, usually used for Separator, ScrollBar, Slider, etc.
 
 Orientation **HORIZONTAL** = `0`
 
-General horizontal alignment, usually used for [Separator](class_separator.md#class-separator), [ScrollBar](class_scrollbar.md#class-scrollbar), [Slider](class_slider.md#class-slider), etc.
+General horizontal alignment, usually used for Separator, ScrollBar, Slider, etc.
 
 ---
 
@@ -240,11 +242,11 @@ enum **ClockDirection**:
 
 ClockDirection **CLOCKWISE** = `0`
 
-Clockwise rotation. Used by some methods (e.g. [Image.rotate_90()](class_image.md#class-image-method-rotate-90)).
+Clockwise rotation. Used by some methods (e.g. Image.rotate_90()).
 
 ClockDirection **COUNTERCLOCKWISE** = `1`
 
-Counter-clockwise rotation. Used by some methods (e.g. [Image.rotate_90()](class_image.md#class-image-method-rotate-90)).
+Counter-clockwise rotation. Used by some methods (e.g. Image.rotate_90()).
 
 ---
 
@@ -1206,7 +1208,7 @@ KeyLocation **KEY_LOCATION_UNSPECIFIED** = `0`
 
 Used for keys which only appear once, or when a comparison doesn't need to differentiate the `LEFT` and `RIGHT` versions.
 
-For example, when using [InputEvent.is_match()](class_inputevent.md#class-inputevent-method-is-match), an event which has KEY_LOCATION_UNSPECIFIED will match any KeyLocation on the passed event.
+For example, when using InputEvent.is_match(), an event which has KEY_LOCATION_UNSPECIFIED will match any KeyLocation on the passed event.
 
 KeyLocation **KEY_LOCATION_LEFT** = `1`
 
@@ -1454,13 +1456,13 @@ enum **MIDIMessage**:
 
 MIDIMessage **MIDI_MESSAGE_NONE** = `0`
 
-Does not correspond to any MIDI message. This is the default value of [InputEventMIDI.message](class_inputeventmidi.md#class-inputeventmidi-property-message).
+Does not correspond to any MIDI message. This is the default value of InputEventMIDI.message.
 
 MIDIMessage **MIDI_MESSAGE_NOTE_OFF** = `8`
 
 MIDI message sent when a note is released.
 
-**Note:** Not all MIDI devices send this message; some may send MIDI_MESSAGE_NOTE_ON with [InputEventMIDI.velocity](class_inputeventmidi.md#class-inputeventmidi-property-velocity) set to `0`.
+**Note:** Not all MIDI devices send this message; some may send MIDI_MESSAGE_NOTE_ON with InputEventMIDI.velocity set to `0`.
 
 MIDIMessage **MIDI_MESSAGE_NOTE_ON** = `9`
 
@@ -1490,25 +1492,25 @@ MIDIMessage **MIDI_MESSAGE_SYSTEM_EXCLUSIVE** = `240`
 
 MIDI system exclusive (SysEx) message. This type of message is not standardized and it's highly dependent on the MIDI device sending it.
 
-**Note:** Getting this message's data from [InputEventMIDI](class_inputeventmidi.md#class-inputeventmidi) is not implemented.
+**Note:** Getting this message's data from InputEventMIDI is not implemented.
 
 MIDIMessage **MIDI_MESSAGE_QUARTER_FRAME** = `241`
 
 MIDI message sent every quarter frame to keep connected MIDI devices synchronized. Related to MIDI_MESSAGE_TIMING_CLOCK.
 
-**Note:** Getting this message's data from [InputEventMIDI](class_inputeventmidi.md#class-inputeventmidi) is not implemented.
+**Note:** Getting this message's data from InputEventMIDI is not implemented.
 
 MIDIMessage **MIDI_MESSAGE_SONG_POSITION_POINTER** = `242`
 
 MIDI message sent to jump onto a new position in the current sequence or song.
 
-**Note:** Getting this message's data from [InputEventMIDI](class_inputeventmidi.md#class-inputeventmidi) is not implemented.
+**Note:** Getting this message's data from InputEventMIDI is not implemented.
 
 MIDIMessage **MIDI_MESSAGE_SONG_SELECT** = `243`
 
 MIDI message sent to select a sequence or song to play.
 
-**Note:** Getting this message's data from [InputEventMIDI](class_inputeventmidi.md#class-inputeventmidi) is not implemented.
+**Note:** Getting this message's data from InputEventMIDI is not implemented.
 
 MIDIMessage **MIDI_MESSAGE_TUNE_REQUEST** = `246`
 
@@ -1764,7 +1766,7 @@ The property has no hint for the editor. However, the hint string is still read,
 
 PropertyHint **PROPERTY_HINT_RANGE** = `1`
 
-Hints that an [int](class_int.md#class-int), [float](class_float.md#class-float), or packed/typed [Array](class_array.md#class-array) property containing [int](class_int.md#class-int) or [float](class_float.md#class-float) types should be within a range specified via the hint string `"min,max"` or `"min,max,step"`. The hint string can optionally include `"or_greater"` and/or `"or_less"` to allow manual input going respectively above the max or below the min values.
+Hints that an int, float, or packed/typed Array property containing int or float types should be within a range specified via the hint string `"min,max"` or `"min,max,step"`. The hint string can optionally include `"or_greater"` and/or `"or_less"` to allow manual input going respectively above the max or below the min values.
 
 **Example:** `"-360,360,1,or_greater,or_less"`.
 
@@ -1772,27 +1774,27 @@ Additionally, other keywords can be included: `"exp"` for exponential range edit
 
 PropertyHint **PROPERTY_HINT_ENUM** = `2`
 
-Hints that an [int](class_int.md#class-int), [String](class_string.md#class-string), or [StringName](class_stringname.md#class-stringname) property is an enumerated value to pick in a list specified via a hint string.
+Hints that an int, String, or StringName property is an enumerated value to pick in a list specified via a hint string.
 
 The hint string is a comma separated list of names such as `"Hello,Something,Else"`. Whitespace is **not** removed from either end of a name. For integer properties, the first name in the list has value 0, the next 1, and so on. Explicit values can also be specified by appending `:integer` to the name, e.g. `"Zero,One,Three:3,Four,Six:6"`.
 
 PropertyHint **PROPERTY_HINT_ENUM_SUGGESTION** = `3`
 
-Hints that a [String](class_string.md#class-string) or [StringName](class_stringname.md#class-stringname) property can be an enumerated value to pick in a list specified via a hint string such as `"Hello,Something,Else"`. See PROPERTY_HINT_ENUM for details.
+Hints that a String or StringName property can be an enumerated value to pick in a list specified via a hint string such as `"Hello,Something,Else"`. See PROPERTY_HINT_ENUM for details.
 
 Unlike PROPERTY_HINT_ENUM, a property with this hint still accepts arbitrary values and can be empty. The list of values serves to suggest possible values.
 
 PropertyHint **PROPERTY_HINT_EXP_EASING** = `4`
 
-Hints that a [float](class_float.md#class-float) property should be edited using a curve editor showing an exponential easing function. The hint string can include `"attenuation"` to flip the curve horizontally and/or `"positive_only"` to exclude in/out easing and limit values to be greater than or equal to zero. This displays differently to a property that uses PROPERTY_HINT_RANGE with the `"exp"` keyword, as it's edited with a slider instead of a curve editor.
+Hints that a float property should be edited using a curve editor showing an exponential easing function. The hint string can include `"attenuation"` to flip the curve horizontally and/or `"positive_only"` to exclude in/out easing and limit values to be greater than or equal to zero. This displays differently to a property that uses PROPERTY_HINT_RANGE with the `"exp"` keyword, as it's edited with a slider instead of a curve editor.
 
 PropertyHint **PROPERTY_HINT_LINK** = `5`
 
-Hints that a vector property should allow its components to be linked. For example, this allows [Vector2.x](class_vector2.md#class-vector2-property-x) and [Vector2.y](class_vector2.md#class-vector2-property-y) to be edited together. This hint is supported on [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), and [Vector4i](class_vector4i.md#class-vector4i). The hint string can be used to specify a suffix indicating each value's unit with the `"suffix:px/s"` syntax.
+Hints that a vector property should allow its components to be linked. For example, this allows Vector2.x and Vector2.y to be edited together. This hint is supported on Vector2, Vector2i, Vector3, Vector3i, Vector4, and Vector4i. The hint string can be used to specify a suffix indicating each value's unit with the `"suffix:px/s"` syntax.
 
 PropertyHint **PROPERTY_HINT_FLAGS** = `6`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask with named bit flags.
+Hints that an int property is a bitmask with named bit flags.
 
 The hint string is a comma separated list of names such as `"Bit0,Bit1,Bit2,Bit3"`. Whitespace is **not** removed from either end of a name. The first name in the list has value 1, the next 2, then 4, 8, 16 and so on. Explicit values can also be specified by appending `:integer` to the name, e.g. `"A:4,B:8,C:16"`. You can also combine several flags (`"A:4,B:8,AB:12,C:16"`).
 
@@ -1802,27 +1804,27 @@ The hint string is a comma separated list of names such as `"Bit0,Bit1,Bit2,Bit3
 
 PropertyHint **PROPERTY_HINT_LAYERS_2D_RENDER** = `7`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask using the optionally named 2D render layers.
+Hints that an int property is a bitmask using the optionally named 2D render layers.
 
 PropertyHint **PROPERTY_HINT_LAYERS_2D_PHYSICS** = `8`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask using the optionally named 2D physics layers.
+Hints that an int property is a bitmask using the optionally named 2D physics layers.
 
 PropertyHint **PROPERTY_HINT_LAYERS_2D_NAVIGATION** = `9`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask using the optionally named 2D navigation layers.
+Hints that an int property is a bitmask using the optionally named 2D navigation layers.
 
 PropertyHint **PROPERTY_HINT_LAYERS_3D_RENDER** = `10`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask using the optionally named 3D render layers.
+Hints that an int property is a bitmask using the optionally named 3D render layers.
 
 PropertyHint **PROPERTY_HINT_LAYERS_3D_PHYSICS** = `11`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask using the optionally named 3D physics layers.
+Hints that an int property is a bitmask using the optionally named 3D physics layers.
 
 PropertyHint **PROPERTY_HINT_LAYERS_3D_NAVIGATION** = `12`
 
-Hints that an [int](class_int.md#class-int) property is a bitmask using the optionally named 3D navigation layers.
+Hints that an int property is a bitmask using the optionally named 3D navigation layers.
 
 PropertyHint **PROPERTY_HINT_LAYERS_AVOIDANCE** = `37`
 
@@ -1830,27 +1832,27 @@ Hints that an integer property is a bitmask using the optionally named avoidance
 
 PropertyHint **PROPERTY_HINT_FILE** = `13`
 
-Hints that a [String](class_string.md#class-string) property is a path to a file. Editing it will show a file dialog for picking the path. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. By default the file will be stored as UID whenever available. You can use [ResourceUID](class_resourceuid.md#class-resourceuid) methods to convert it back to path. For storing a raw path, use PROPERTY_HINT_FILE_PATH.
+Hints that a String property is a path to a file. Editing it will show a file dialog for picking the path. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. By default the file will be stored as UID whenever available. You can use ResourceUID methods to convert it back to path. For storing a raw path, use PROPERTY_HINT_FILE_PATH.
 
 PropertyHint **PROPERTY_HINT_DIR** = `14`
 
-Hints that a [String](class_string.md#class-string) property is a path to a directory. Editing it will show a file dialog for picking the path.
+Hints that a String property is a path to a directory. Editing it will show a file dialog for picking the path.
 
 PropertyHint **PROPERTY_HINT_GLOBAL_FILE** = `15`
 
-Hints that a [String](class_string.md#class-string) property is an absolute path to a file outside the project folder. Editing it will show a file dialog for picking the path. The hint string can be a set of filters with wildcards, like `"*.png,*.jpg"`.
+Hints that a String property is an absolute path to a file outside the project folder. Editing it will show a file dialog for picking the path. The hint string can be a set of filters with wildcards, like `"*.png,*.jpg"`.
 
 PropertyHint **PROPERTY_HINT_GLOBAL_DIR** = `16`
 
-Hints that a [String](class_string.md#class-string) property is an absolute path to a directory outside the project folder. Editing it will show a file dialog for picking the path.
+Hints that a String property is an absolute path to a directory outside the project folder. Editing it will show a file dialog for picking the path.
 
 PropertyHint **PROPERTY_HINT_RESOURCE_TYPE** = `17`
 
-Hints that a property is an instance of a [Resource](class_resource.md#class-resource)-derived type, optionally specified via the hint string (e.g. `"Texture2D"`). Editing it will show a popup menu of valid resource types to instantiate.
+Hints that a property is an instance of a Resource-derived type, optionally specified via the hint string (e.g. `"Texture2D"`). Editing it will show a popup menu of valid resource types to instantiate.
 
 PropertyHint **PROPERTY_HINT_MULTILINE_TEXT** = `18`
 
-Hints that a [String](class_string.md#class-string) property is text with line breaks. Editing it will show a text input field where line breaks can be typed.
+Hints that a String property is text with line breaks. Editing it will show a text input field where line breaks can be typed.
 
 The hint string can be set to `"monospace"` to force the input field to use a monospaced font.
 
@@ -1858,15 +1860,15 @@ If the hint string `"no_wrap"` is set, the input field will not wrap lines at bo
 
 PropertyHint **PROPERTY_HINT_EXPRESSION** = `19`
 
-Hints that a [String](class_string.md#class-string) property is an [Expression](class_expression.md#class-expression).
+Hints that a String property is an Expression.
 
 PropertyHint **PROPERTY_HINT_PLACEHOLDER_TEXT** = `20`
 
-Hints that a [String](class_string.md#class-string) property should show a placeholder text on its input field, if empty. The hint string is the placeholder text to use.
+Hints that a String property should show a placeholder text on its input field, if empty. The hint string is the placeholder text to use.
 
 PropertyHint **PROPERTY_HINT_COLOR_NO_ALPHA** = `21`
 
-Hints that a [Color](class_color.md#class-color) property should be edited without affecting its transparency ([Color.a](class_color.md#class-color-property-a) is not editable).
+Hints that a Color property should be edited without affecting its transparency (Color.a is not editable).
 
 PropertyHint **PROPERTY_HINT_OBJECT_ID** = `22`
 
@@ -1874,11 +1876,11 @@ Hints that the property's value is an object encoded as object ID, with its type
 
 PropertyHint **PROPERTY_HINT_TYPE_STRING** = `23`
 
-If a property is [String](class_string.md#class-string), hints that the property represents a particular type (class). This allows to select a type from the create dialog. The property will store the selected type as a string.
+If a property is String, hints that the property represents a particular type (class). This allows to select a type from the create dialog. The property will store the selected type as a string.
 
-If a property is [Array](class_array.md#class-array), hints the editor how to show elements. The `hint_string` must encode nested types using `":"` and `"/"`.
+If a property is Array, hints the editor how to show elements. The `hint_string` must encode nested types using `":"` and `"/"`.
 
-If a property is [Dictionary](class_dictionary.md#class-dictionary), hints the editor how to show elements. The `hint_string` is the same as [Array](class_array.md#class-array), with a `";"` separating the key and value.
+If a property is Dictionary, hints the editor how to show elements. The `hint_string` is the same as Array, with a `";"` separating the key and value.
 
 GDScript
 
@@ -1953,15 +1955,15 @@ Hints that an object is too big to be sent via the debugger.
 
 PropertyHint **PROPERTY_HINT_NODE_PATH_VALID_TYPES** = `26`
 
-Hints that the hint string specifies valid node types for property of type [NodePath](class_nodepath.md#class-nodepath).
+Hints that the hint string specifies valid node types for property of type NodePath.
 
 PropertyHint **PROPERTY_HINT_SAVE_FILE** = `27`
 
-Hints that a [String](class_string.md#class-string) property is a path to a file. Editing it will show a file dialog for picking the path for the file to be saved at. The dialog has access to the project's directory. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. See also [FileDialog.filters](class_filedialog.md#class-filedialog-property-filters).
+Hints that a String property is a path to a file. Editing it will show a file dialog for picking the path for the file to be saved at. The dialog has access to the project's directory. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. See also FileDialog.filters.
 
 PropertyHint **PROPERTY_HINT_GLOBAL_SAVE_FILE** = `28`
 
-Hints that a [String](class_string.md#class-string) property is a path to a file. Editing it will show a file dialog for picking the path for the file to be saved at. The dialog has access to the entire filesystem. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. See also [FileDialog.filters](class_filedialog.md#class-filedialog-property-filters).
+Hints that a String property is a path to a file. Editing it will show a file dialog for picking the path for the file to be saved at. The dialog has access to the entire filesystem. The hint string can be a set of filters with wildcards like `"*.png,*.jpg"`. See also FileDialog.filters.
 
 PropertyHint **PROPERTY_HINT_INT_IS_OBJECTID** = `29`
 
@@ -1969,17 +1971,17 @@ PropertyHint **PROPERTY_HINT_INT_IS_OBJECTID** = `29`
 
 PropertyHint **PROPERTY_HINT_INT_IS_POINTER** = `30`
 
-Hints that an [int](class_int.md#class-int) property is a pointer. Used by GDExtension.
+Hints that an int property is a pointer. Used by GDExtension.
 
 PropertyHint **PROPERTY_HINT_ARRAY_TYPE** = `31`
 
-Hints that a property is an [Array](class_array.md#class-array) with the stored type specified in the hint string. The hint string contains the type of the array (e.g. `"String"`).
+Hints that a property is an Array with the stored type specified in the hint string. The hint string contains the type of the array (e.g. `"String"`).
 
 Use the hint string format from PROPERTY_HINT_TYPE_STRING for more control over the stored type.
 
 PropertyHint **PROPERTY_HINT_DICTIONARY_TYPE** = `38`
 
-Hints that a property is a [Dictionary](class_dictionary.md#class-dictionary) with the stored types specified in the hint string. The hint string contains the key and value types separated by a semicolon (e.g. `"int;String"`).
+Hints that a property is a Dictionary with the stored types specified in the hint string. The hint string contains the key and value types separated by a semicolon (e.g. `"int;String"`).
 
 Use the hint string format from PROPERTY_HINT_TYPE_STRING for more control over the stored types.
 
@@ -1993,7 +1995,7 @@ Hints that a dictionary property is string translation map. Dictionary keys are 
 
 PropertyHint **PROPERTY_HINT_NODE_TYPE** = `34`
 
-Hints that a property is an instance of a [Node](class_node.md#class-node)-derived type, optionally specified via the hint string (e.g. `"Node2D"`). Editing it will show a dialog for picking a node from the scene.
+Hints that a property is an instance of a Node-derived type, optionally specified via the hint string (e.g. `"Node2D"`). Editing it will show a dialog for picking a node from the scene.
 
 PropertyHint **PROPERTY_HINT_HIDE_QUATERNION_EDIT** = `35`
 
@@ -2005,18 +2007,18 @@ Hints that a string property is a password, and every character is replaced with
 
 PropertyHint **PROPERTY_HINT_TOOL_BUTTON** = `39`
 
-Hints that a [Callable](class_callable.md#class-callable) property should be displayed as a clickable button. When the button is pressed, the callable is called. The hint string specifies the button text and optionally an icon from the `"EditorIcons"` theme type.
+Hints that a Callable property should be displayed as a clickable button. When the button is pressed, the callable is called. The hint string specifies the button text and optionally an icon from the `"EditorIcons"` theme type.
 
 ```text
 "Click me!" - A button with the text "Click me!" and the default "Callable" icon.
 "Click me!,ColorRect" - A button with the text "Click me!" and the "ColorRect" icon.
 ```
 
-**Note:** A [Callable](class_callable.md#class-callable) cannot be properly serialized and stored in a file, so it is recommended to use PROPERTY_USAGE_EDITOR instead of PROPERTY_USAGE_DEFAULT.
+**Note:** A Callable cannot be properly serialized and stored in a file, so it is recommended to use PROPERTY_USAGE_EDITOR instead of PROPERTY_USAGE_DEFAULT.
 
 PropertyHint **PROPERTY_HINT_ONESHOT** = `40`
 
-Hints that a property will be changed on its own after setting, such as [AudioStreamPlayer.playing](class_audiostreamplayer.md#class-audiostreamplayer-property-playing) or [GPUParticles3D.emitting](class_gpuparticles3d.md#class-gpuparticles3d-property-emitting).
+Hints that a property will be changed on its own after setting, such as AudioStreamPlayer.playing or GPUParticles3D.emitting.
 
 PropertyHint **PROPERTY_HINT_GROUP_ENABLE** = `42`
 
@@ -2026,7 +2028,7 @@ By default, disabling the property hides all properties in the group. Use the op
 
 PropertyHint **PROPERTY_HINT_INPUT_NAME** = `43`
 
-Hints that a [String](class_string.md#class-string) or [StringName](class_stringname.md#class-stringname) property is the name of an input action. This allows the selection of any action name from the Input Map in the Project Settings. The hint string may contain two options separated by commas:
+Hints that a String or StringName property is the name of an input action. This allows the selection of any action name from the Input Map in the Project Settings. The hint string may contain two options separated by commas:
 
 - If it contains `"show_builtin"`, built-in input actions are included in the selection.
 - If it contains `"loose_mode"`, loose mode is enabled. This allows inserting any action name even if it's not present in the input map.
@@ -2053,7 +2055,7 @@ The property is serialized and saved in the scene file (default for exported pro
 
 PropertyUsageFlags **PROPERTY_USAGE_EDITOR** = `4`
 
-The property is shown in the [EditorInspector](class_editorinspector.md#class-editorinspector) (default for exported properties).
+The property is shown in the EditorInspector (default for exported properties).
 
 PropertyUsageFlags **PROPERTY_USAGE_INTERNAL** = `8`
 
@@ -2061,15 +2063,15 @@ The property is excluded from the class reference.
 
 PropertyUsageFlags **PROPERTY_USAGE_CHECKABLE** = `16`
 
-The property can be checked in the [EditorInspector](class_editorinspector.md#class-editorinspector).
+The property can be checked in the EditorInspector.
 
 PropertyUsageFlags **PROPERTY_USAGE_CHECKED** = `32`
 
-The property is checked in the [EditorInspector](class_editorinspector.md#class-editorinspector).
+The property is checked in the EditorInspector.
 
 PropertyUsageFlags **PROPERTY_USAGE_GROUP** = `64`
 
-Used to group properties together in the editor. See [EditorInspector](class_editorinspector.md#class-editorinspector).
+Used to group properties together in the editor. See EditorInspector.
 
 PropertyUsageFlags **PROPERTY_USAGE_CATEGORY** = `128`
 
@@ -2077,7 +2079,7 @@ Used to categorize properties together in the editor.
 
 PropertyUsageFlags **PROPERTY_USAGE_SUBGROUP** = `256`
 
-Used to group properties together in the editor in a subgroup (under a group). See [EditorInspector](class_editorinspector.md#class-editorinspector).
+Used to group properties together in the editor in a subgroup (under a group). See EditorInspector.
 
 PropertyUsageFlags **PROPERTY_USAGE_CLASS_IS_BITFIELD** = `512`
 
@@ -2085,7 +2087,7 @@ The property is a bitfield, i.e. it contains multiple flags represented as bits.
 
 PropertyUsageFlags **PROPERTY_USAGE_NO_INSTANCE_STATE** = `1024`
 
-The property does not save its state in [PackedScene](class_packedscene.md#class-packedscene).
+The property does not save its state in PackedScene.
 
 PropertyUsageFlags **PROPERTY_USAGE_RESTART_IF_CHANGED** = `2048`
 
@@ -2093,11 +2095,11 @@ Editing the property prompts the user for restarting the editor.
 
 PropertyUsageFlags **PROPERTY_USAGE_SCRIPT_VARIABLE** = `4096`
 
-The property is a script variable. PROPERTY_USAGE_SCRIPT_VARIABLE can be used to distinguish between exported script variables from built-in variables (which don't have this usage flag). By default, PROPERTY_USAGE_SCRIPT_VARIABLE is **not** applied to variables that are created by overriding [Object._get_property_list()](class_object.md#class-object-private-method-get-property-list) in a script.
+The property is a script variable. PROPERTY_USAGE_SCRIPT_VARIABLE can be used to distinguish between exported script variables from built-in variables (which don't have this usage flag). By default, PROPERTY_USAGE_SCRIPT_VARIABLE is **not** applied to variables that are created by overriding Object._get_property_list() in a script.
 
 PropertyUsageFlags **PROPERTY_USAGE_STORE_IF_NULL** = `8192`
 
-The property value of type [Object](class_object.md#class-object) will be stored even if its value is `null`.
+The property value of type Object will be stored even if its value is `null`.
 
 PropertyUsageFlags **PROPERTY_USAGE_UPDATE_ALL_IF_MODIFIED** = `16384`
 
@@ -2113,29 +2115,29 @@ The property is a variable of enum type, i.e. it only takes named integer consta
 
 PropertyUsageFlags **PROPERTY_USAGE_NIL_IS_VARIANT** = `131072`
 
-If property has `nil` as default value, its type will be [Variant](class_variant.md#class-variant).
+If property has `nil` as default value, its type will be Variant.
 
 PropertyUsageFlags **PROPERTY_USAGE_ARRAY** = `262144`
 
 The property is the element count of a property array, i.e. a list of groups of related properties. Properties defined with this usage also need a specific `class_name` field in the form of `label,prefix`. The field may also include additional comma-separated options:
 
-- `page_size=N`: Overrides [EditorSettings.interface/inspector/max_array_dictionary_items_per_page](class_editorsettings.md#class-editorsettings-property-interface-inspector-max-array-dictionary-items-per-page) for this array.
+- `page_size=N`: Overrides EditorSettings.interface/inspector/max_array_dictionary_items_per_page for this array.
 - `add_button_text=text`: The text displayed by the "Add Element" button.
 - `static`: The elements can't be re-arranged.
 - `const`: New elements can't be added.
 - `numbered`: An index will appear next to each element.
 - `unfoldable`: The array can't be folded.
-- `swap_method=method_name`: The method that will be called when two elements switch places. The method should take 2 [int](class_int.md#class-int) parameters, which will be indices of the elements being swapped.
+- `swap_method=method_name`: The method that will be called when two elements switch places. The method should take 2 int parameters, which will be indices of the elements being swapped.
 
-Note that making a full-fledged property array requires boilerplate code involving [Object._get_property_list()](class_object.md#class-object-private-method-get-property-list).
+Note that making a full-fledged property array requires boilerplate code involving Object._get_property_list().
 
 PropertyUsageFlags **PROPERTY_USAGE_ALWAYS_DUPLICATE** = `524288`
 
-When duplicating a resource with [Resource.duplicate()](class_resource.md#class-resource-method-duplicate), and this flag is set on a property of that resource, the property should always be duplicated, regardless of the `subresources` bool parameter.
+When duplicating a resource with Resource.duplicate(), and this flag is set on a property of that resource, the property should always be duplicated, regardless of the `subresources` bool parameter.
 
 PropertyUsageFlags **PROPERTY_USAGE_NEVER_DUPLICATE** = `1048576`
 
-When duplicating a resource with [Resource.duplicate()](class_resource.md#class-resource-method-duplicate), and this flag is set on a property of that resource, the property should never be duplicated, regardless of the `subresources` bool parameter.
+When duplicating a resource with Resource.duplicate(), and this flag is set on a property of that resource, the property should never be duplicated, regardless of the `subresources` bool parameter.
 
 PropertyUsageFlags **PROPERTY_USAGE_HIGH_END_GFX** = `2097152`
 
@@ -2143,11 +2145,11 @@ The property is only shown in the editor if modern renderers are supported (the 
 
 PropertyUsageFlags **PROPERTY_USAGE_NODE_PATH_FROM_SCENE_ROOT** = `4194304`
 
-The [NodePath](class_nodepath.md#class-nodepath) property will always be relative to the scene's root. Mostly useful for local resources.
+The NodePath property will always be relative to the scene's root. Mostly useful for local resources.
 
 PropertyUsageFlags **PROPERTY_USAGE_RESOURCE_NOT_PERSISTENT** = `8388608`
 
-Use when a resource is created on the fly, i.e. the getter will always return a different instance. [ResourceSaver](class_resourcesaver.md#class-resourcesaver) needs this information to properly save such resources.
+Use when a resource is created on the fly, i.e. the getter will always return a different instance. ResourceSaver needs this information to properly save such resources.
 
 PropertyUsageFlags **PROPERTY_USAGE_KEYING_INCREMENTS** = `16777216`
 
@@ -2159,7 +2161,7 @@ PropertyUsageFlags **PROPERTY_USAGE_DEFERRED_SET_RESOURCE** = `33554432`
 
 PropertyUsageFlags **PROPERTY_USAGE_EDITOR_INSTANTIATE_OBJECT** = `67108864`
 
-When this property is a [Resource](class_resource.md#class-resource) and base object is a [Node](class_node.md#class-node), a resource instance will be automatically created whenever the node is created in the editor.
+When this property is a Resource and base object is a Node, a resource instance will be automatically created whenever the node is created in the editor.
 
 PropertyUsageFlags **PROPERTY_USAGE_EDITOR_BASIC_SETTING** = `134217728`
 
@@ -2167,7 +2169,7 @@ The property is considered a basic setting and will appear even when advanced mo
 
 PropertyUsageFlags **PROPERTY_USAGE_READ_ONLY** = `268435456`
 
-The property is read-only in the [EditorInspector](class_editorinspector.md#class-editorinspector).
+The property is read-only in the EditorInspector.
 
 PropertyUsageFlags **PROPERTY_USAGE_SECRET** = `536870912`
 
@@ -2211,7 +2213,7 @@ Flag for a static method.
 
 MethodFlags **METHOD_FLAG_OBJECT_CORE** = `64`
 
-Used internally. Allows to not dump core virtual methods (such as [Object._notification()](class_object.md#class-object-private-method-notification)) to the JSON API.
+Used internally. Allows to not dump core virtual methods (such as Object._notification()) to the JSON API.
 
 MethodFlags **METHOD_FLAG_VIRTUAL_REQUIRED** = `128`
 
@@ -2231,155 +2233,155 @@ Variable is `null`.
 
 Variant.Type **TYPE_BOOL** = `1`
 
-Variable is of type [bool](class_bool.md#class-bool).
+Variable is of type bool.
 
 Variant.Type **TYPE_INT** = `2`
 
-Variable is of type [int](class_int.md#class-int).
+Variable is of type int.
 
 Variant.Type **TYPE_FLOAT** = `3`
 
-Variable is of type [float](class_float.md#class-float).
+Variable is of type float.
 
 Variant.Type **TYPE_STRING** = `4`
 
-Variable is of type [String](class_string.md#class-string).
+Variable is of type String.
 
 Variant.Type **TYPE_VECTOR2** = `5`
 
-Variable is of type [Vector2](class_vector2.md#class-vector2).
+Variable is of type Vector2.
 
 Variant.Type **TYPE_VECTOR2I** = `6`
 
-Variable is of type [Vector2i](class_vector2i.md#class-vector2i).
+Variable is of type Vector2i.
 
 Variant.Type **TYPE_RECT2** = `7`
 
-Variable is of type [Rect2](class_rect2.md#class-rect2).
+Variable is of type Rect2.
 
 Variant.Type **TYPE_RECT2I** = `8`
 
-Variable is of type [Rect2i](class_rect2i.md#class-rect2i).
+Variable is of type Rect2i.
 
 Variant.Type **TYPE_VECTOR3** = `9`
 
-Variable is of type [Vector3](class_vector3.md#class-vector3).
+Variable is of type Vector3.
 
 Variant.Type **TYPE_VECTOR3I** = `10`
 
-Variable is of type [Vector3i](class_vector3i.md#class-vector3i).
+Variable is of type Vector3i.
 
 Variant.Type **TYPE_TRANSFORM2D** = `11`
 
-Variable is of type [Transform2D](class_transform2d.md#class-transform2d).
+Variable is of type Transform2D.
 
 Variant.Type **TYPE_VECTOR4** = `12`
 
-Variable is of type [Vector4](class_vector4.md#class-vector4).
+Variable is of type Vector4.
 
 Variant.Type **TYPE_VECTOR4I** = `13`
 
-Variable is of type [Vector4i](class_vector4i.md#class-vector4i).
+Variable is of type Vector4i.
 
 Variant.Type **TYPE_PLANE** = `14`
 
-Variable is of type [Plane](class_plane.md#class-plane).
+Variable is of type Plane.
 
 Variant.Type **TYPE_QUATERNION** = `15`
 
-Variable is of type [Quaternion](class_quaternion.md#class-quaternion).
+Variable is of type Quaternion.
 
 Variant.Type **TYPE_AABB** = `16`
 
-Variable is of type [AABB](class_aabb.md#class-aabb).
+Variable is of type AABB.
 
 Variant.Type **TYPE_BASIS** = `17`
 
-Variable is of type [Basis](class_basis.md#class-basis).
+Variable is of type Basis.
 
 Variant.Type **TYPE_TRANSFORM3D** = `18`
 
-Variable is of type [Transform3D](class_transform3d.md#class-transform3d).
+Variable is of type Transform3D.
 
 Variant.Type **TYPE_PROJECTION** = `19`
 
-Variable is of type [Projection](class_projection.md#class-projection).
+Variable is of type Projection.
 
 Variant.Type **TYPE_COLOR** = `20`
 
-Variable is of type [Color](class_color.md#class-color).
+Variable is of type Color.
 
 Variant.Type **TYPE_STRING_NAME** = `21`
 
-Variable is of type [StringName](class_stringname.md#class-stringname).
+Variable is of type StringName.
 
 Variant.Type **TYPE_NODE_PATH** = `22`
 
-Variable is of type [NodePath](class_nodepath.md#class-nodepath).
+Variable is of type NodePath.
 
 Variant.Type **TYPE_RID** = `23`
 
-Variable is of type [RID](class_rid.md#class-rid).
+Variable is of type RID.
 
 Variant.Type **TYPE_OBJECT** = `24`
 
-Variable is of type [Object](class_object.md#class-object).
+Variable is of type Object.
 
 Variant.Type **TYPE_CALLABLE** = `25`
 
-Variable is of type [Callable](class_callable.md#class-callable).
+Variable is of type Callable.
 
 Variant.Type **TYPE_SIGNAL** = `26`
 
-Variable is of type [Signal](class_signal.md#class-signal).
+Variable is of type Signal.
 
 Variant.Type **TYPE_DICTIONARY** = `27`
 
-Variable is of type [Dictionary](class_dictionary.md#class-dictionary).
+Variable is of type Dictionary.
 
 Variant.Type **TYPE_ARRAY** = `28`
 
-Variable is of type [Array](class_array.md#class-array).
+Variable is of type Array.
 
 Variant.Type **TYPE_PACKED_BYTE_ARRAY** = `29`
 
-Variable is of type [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
+Variable is of type PackedByteArray.
 
 Variant.Type **TYPE_PACKED_INT32_ARRAY** = `30`
 
-Variable is of type [PackedInt32Array](class_packedint32array.md#class-packedint32array).
+Variable is of type PackedInt32Array.
 
 Variant.Type **TYPE_PACKED_INT64_ARRAY** = `31`
 
-Variable is of type [PackedInt64Array](class_packedint64array.md#class-packedint64array).
+Variable is of type PackedInt64Array.
 
 Variant.Type **TYPE_PACKED_FLOAT32_ARRAY** = `32`
 
-Variable is of type [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array).
+Variable is of type PackedFloat32Array.
 
 Variant.Type **TYPE_PACKED_FLOAT64_ARRAY** = `33`
 
-Variable is of type [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array).
+Variable is of type PackedFloat64Array.
 
 Variant.Type **TYPE_PACKED_STRING_ARRAY** = `34`
 
-Variable is of type [PackedStringArray](class_packedstringarray.md#class-packedstringarray).
+Variable is of type PackedStringArray.
 
 Variant.Type **TYPE_PACKED_VECTOR2_ARRAY** = `35`
 
-Variable is of type [PackedVector2Array](class_packedvector2array.md#class-packedvector2array).
+Variable is of type PackedVector2Array.
 
 Variant.Type **TYPE_PACKED_VECTOR3_ARRAY** = `36`
 
-Variable is of type [PackedVector3Array](class_packedvector3array.md#class-packedvector3array).
+Variable is of type PackedVector3Array.
 
 Variant.Type **TYPE_PACKED_COLOR_ARRAY** = `37`
 
-Variable is of type [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray).
+Variable is of type PackedColorArray.
 
 Variant.Type **TYPE_PACKED_VECTOR4_ARRAY** = `38`
 
-Variable is of type [PackedVector4Array](class_packedvector4array.md#class-packedvector4array).
+Variable is of type PackedVector4Array.
 
 Variant.Type **TYPE_MAX** = `39`
 
@@ -2545,267 +2547,267 @@ Maximum value of a 64-bit signed integer.
 
 ## Property Descriptions
 
-[AccessibilityServer](class_accessibilityserver.md#class-accessibilityserver) **AccessibilityServer**
+AccessibilityServer **AccessibilityServer**
 
-The [AccessibilityServer](class_accessibilityserver.md#class-accessibilityserver) singleton.
-
----
-
-[AudioServer](class_audioserver.md#class-audioserver) **AudioServer**
-
-The [AudioServer](class_audioserver.md#class-audioserver) singleton.
+The AccessibilityServer singleton.
 
 ---
 
-[CameraServer](class_cameraserver.md#class-cameraserver) **CameraServer**
+AudioServer **AudioServer**
 
-The [CameraServer](class_cameraserver.md#class-cameraserver) singleton.
-
----
-
-[ClassDB](class_classdb.md#class-classdb) **ClassDB**
-
-The [ClassDB](class_classdb.md#class-classdb) singleton.
+The AudioServer singleton.
 
 ---
 
-[DisplayServer](class_displayserver.md#class-displayserver) **DisplayServer**
+CameraServer **CameraServer**
 
-The [DisplayServer](class_displayserver.md#class-displayserver) singleton.
+The CameraServer singleton.
 
 ---
 
-[EditorInterface](class_editorinterface.md#class-editorinterface) **EditorInterface**
+ClassDB **ClassDB**
 
-The [EditorInterface](class_editorinterface.md#class-editorinterface) singleton.
+The ClassDB singleton.
+
+---
+
+DisplayServer **DisplayServer**
+
+The DisplayServer singleton.
+
+---
+
+EditorInterface **EditorInterface**
+
+The EditorInterface singleton.
 
 **Note:** Only available in editor builds.
 
 ---
 
-[Engine](class_engine.md#class-engine) **Engine**
+Engine **Engine**
 
-The [Engine](class_engine.md#class-engine) singleton.
-
----
-
-[EngineDebugger](class_enginedebugger.md#class-enginedebugger) **EngineDebugger**
-
-The [EngineDebugger](class_enginedebugger.md#class-enginedebugger) singleton.
+The Engine singleton.
 
 ---
 
-[GDExtensionManager](class_gdextensionmanager.md#class-gdextensionmanager) **GDExtensionManager**
+EngineDebugger **EngineDebugger**
 
-The [GDExtensionManager](class_gdextensionmanager.md#class-gdextensionmanager) singleton.
+The EngineDebugger singleton.
 
 ---
 
-[GDScriptLanguageProtocol](class_gdscriptlanguageprotocol.md#class-gdscriptlanguageprotocol) **GDScriptLanguageProtocol**
+GDExtensionManager **GDExtensionManager**
 
-The [GDScriptLanguageProtocol](class_gdscriptlanguageprotocol.md#class-gdscriptlanguageprotocol) singleton.
+The GDExtensionManager singleton.
+
+---
+
+GDScriptLanguageProtocol **GDScriptLanguageProtocol**
+
+The GDScriptLanguageProtocol singleton.
 
 **Note:** Only available in editor builds.
 
 ---
 
-[Geometry2D](class_geometry2d.md#class-geometry2d) **Geometry2D**
+Geometry2D **Geometry2D**
 
-The [Geometry2D](class_geometry2d.md#class-geometry2d) singleton.
-
----
-
-[Geometry3D](class_geometry3d.md#class-geometry3d) **Geometry3D**
-
-The [Geometry3D](class_geometry3d.md#class-geometry3d) singleton.
+The Geometry2D singleton.
 
 ---
 
-[IP](class_ip.md#class-ip) **IP**
+Geometry3D **Geometry3D**
 
-The [IP](class_ip.md#class-ip) singleton.
-
----
-
-[Input](class_input.md#class-input) **Input**
-
-The [Input](class_input.md#class-input) singleton.
+The Geometry3D singleton.
 
 ---
 
-[InputMap](class_inputmap.md#class-inputmap) **InputMap**
+IP **IP**
 
-The [InputMap](class_inputmap.md#class-inputmap) singleton.
+The IP singleton.
 
 ---
 
-[JavaClassWrapper](class_javaclasswrapper.md#class-javaclasswrapper) **JavaClassWrapper**
+Input **Input**
 
-The [JavaClassWrapper](class_javaclasswrapper.md#class-javaclasswrapper) singleton.
+The Input singleton.
+
+---
+
+InputMap **InputMap**
+
+The InputMap singleton.
+
+---
+
+JavaClassWrapper **JavaClassWrapper**
+
+The JavaClassWrapper singleton.
 
 **Note:** Only implemented on Android.
 
 ---
 
-[JavaScriptBridge](class_javascriptbridge.md#class-javascriptbridge) **JavaScriptBridge**
+JavaScriptBridge **JavaScriptBridge**
 
-The [JavaScriptBridge](class_javascriptbridge.md#class-javascriptbridge) singleton.
+The JavaScriptBridge singleton.
 
 **Note:** Only implemented on the Web platform.
 
 ---
 
-[Marshalls](class_marshalls.md#class-marshalls) **Marshalls**
+Marshalls **Marshalls**
 
-The [Marshalls](class_marshalls.md#class-marshalls) singleton.
+The Marshalls singleton.
 
 ---
 
-[NativeMenu](class_nativemenu.md#class-nativemenu) **NativeMenu**
+NativeMenu **NativeMenu**
 
-The [NativeMenu](class_nativemenu.md#class-nativemenu) singleton.
+The NativeMenu singleton.
 
 **Note:** Only implemented on macOS.
 
 ---
 
-[NavigationMeshGenerator](class_navigationmeshgenerator.md#class-navigationmeshgenerator) **NavigationMeshGenerator**
+NavigationMeshGenerator **NavigationMeshGenerator**
 
-The [NavigationMeshGenerator](class_navigationmeshgenerator.md#class-navigationmeshgenerator) singleton.
-
----
-
-[NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) **NavigationServer2D**
-
-The [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) singleton.
+The NavigationMeshGenerator singleton.
 
 ---
 
-[NavigationServer2DManager](class_navigationserver2dmanager.md#class-navigationserver2dmanager) **NavigationServer2DManager**
+NavigationServer2D **NavigationServer2D**
 
-The [NavigationServer2DManager](class_navigationserver2dmanager.md#class-navigationserver2dmanager) singleton.
-
----
-
-[NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d) **NavigationServer3D**
-
-The [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d) singleton.
+The NavigationServer2D singleton.
 
 ---
 
-[NavigationServer3DManager](class_navigationserver3dmanager.md#class-navigationserver3dmanager) **NavigationServer3DManager**
+NavigationServer2DManager **NavigationServer2DManager**
 
-The [NavigationServer3DManager](class_navigationserver3dmanager.md#class-navigationserver3dmanager) singleton.
-
----
-
-[OS](class_os.md#class-os) **OS**
-
-The [OS](class_os.md#class-os) singleton.
+The NavigationServer2DManager singleton.
 
 ---
 
-[Performance](class_performance.md#class-performance) **Performance**
+NavigationServer3D **NavigationServer3D**
 
-The [Performance](class_performance.md#class-performance) singleton.
-
----
-
-[PhysicsServer2D](class_physicsserver2d.md#class-physicsserver2d) **PhysicsServer2D**
-
-The [PhysicsServer2D](class_physicsserver2d.md#class-physicsserver2d) singleton.
+The NavigationServer3D singleton.
 
 ---
 
-[PhysicsServer2DManager](class_physicsserver2dmanager.md#class-physicsserver2dmanager) **PhysicsServer2DManager**
+NavigationServer3DManager **NavigationServer3DManager**
 
-The [PhysicsServer2DManager](class_physicsserver2dmanager.md#class-physicsserver2dmanager) singleton.
-
----
-
-[PhysicsServer3D](class_physicsserver3d.md#class-physicsserver3d) **PhysicsServer3D**
-
-The [PhysicsServer3D](class_physicsserver3d.md#class-physicsserver3d) singleton.
+The NavigationServer3DManager singleton.
 
 ---
 
-[PhysicsServer3DManager](class_physicsserver3dmanager.md#class-physicsserver3dmanager) **PhysicsServer3DManager**
+OS **OS**
 
-The [PhysicsServer3DManager](class_physicsserver3dmanager.md#class-physicsserver3dmanager) singleton.
-
----
-
-[ProjectSettings](class_projectsettings.md#class-projectsettings) **ProjectSettings**
-
-The [ProjectSettings](class_projectsettings.md#class-projectsettings) singleton.
+The OS singleton.
 
 ---
 
-[RenderingServer](class_renderingserver.md#class-renderingserver) **RenderingServer**
+Performance **Performance**
 
-The [RenderingServer](class_renderingserver.md#class-renderingserver) singleton.
-
----
-
-[ResourceLoader](class_resourceloader.md#class-resourceloader) **ResourceLoader**
-
-The [ResourceLoader](class_resourceloader.md#class-resourceloader) singleton.
+The Performance singleton.
 
 ---
 
-[ResourceSaver](class_resourcesaver.md#class-resourcesaver) **ResourceSaver**
+PhysicsServer2D **PhysicsServer2D**
 
-The [ResourceSaver](class_resourcesaver.md#class-resourcesaver) singleton.
-
----
-
-[ResourceUID](class_resourceuid.md#class-resourceuid) **ResourceUID**
-
-The [ResourceUID](class_resourceuid.md#class-resourceuid) singleton.
+The PhysicsServer2D singleton.
 
 ---
 
-[TextServerManager](class_textservermanager.md#class-textservermanager) **TextServerManager**
+PhysicsServer2DManager **PhysicsServer2DManager**
 
-The [TextServerManager](class_textservermanager.md#class-textservermanager) singleton.
-
----
-
-[ThemeDB](class_themedb.md#class-themedb) **ThemeDB**
-
-The [ThemeDB](class_themedb.md#class-themedb) singleton.
+The PhysicsServer2DManager singleton.
 
 ---
 
-[Time](class_time.md#class-time) **Time**
+PhysicsServer3D **PhysicsServer3D**
 
-The [Time](class_time.md#class-time) singleton.
-
----
-
-[TranslationServer](class_translationserver.md#class-translationserver) **TranslationServer**
-
-The [TranslationServer](class_translationserver.md#class-translationserver) singleton.
+The PhysicsServer3D singleton.
 
 ---
 
-[WorkerThreadPool](class_workerthreadpool.md#class-workerthreadpool) **WorkerThreadPool**
+PhysicsServer3DManager **PhysicsServer3DManager**
 
-The [WorkerThreadPool](class_workerthreadpool.md#class-workerthreadpool) singleton.
+The PhysicsServer3DManager singleton.
 
 ---
 
-[XRServer](class_xrserver.md#class-xrserver) **XRServer**
+ProjectSettings **ProjectSettings**
 
-The [XRServer](class_xrserver.md#class-xrserver) singleton.
+The ProjectSettings singleton.
+
+---
+
+RenderingServer **RenderingServer**
+
+The RenderingServer singleton.
+
+---
+
+ResourceLoader **ResourceLoader**
+
+The ResourceLoader singleton.
+
+---
+
+ResourceSaver **ResourceSaver**
+
+The ResourceSaver singleton.
+
+---
+
+ResourceUID **ResourceUID**
+
+The ResourceUID singleton.
+
+---
+
+TextServerManager **TextServerManager**
+
+The TextServerManager singleton.
+
+---
+
+ThemeDB **ThemeDB**
+
+The ThemeDB singleton.
+
+---
+
+Time **Time**
+
+The Time singleton.
+
+---
+
+TranslationServer **TranslationServer**
+
+The TranslationServer singleton.
+
+---
+
+WorkerThreadPool **WorkerThreadPool**
+
+The WorkerThreadPool singleton.
+
+---
+
+XRServer **XRServer**
+
+The XRServer singleton.
 
 ---
 
 ## Method Descriptions
 
-[Variant](class_variant.md#class-variant) **abs**(x: [Variant](class_variant.md#class-variant))
+Variant **abs**(x: Variant)
 
-Returns the absolute value of a [Variant](class_variant.md#class-variant) parameter `x` (i.e. non-negative value). Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i).
+Returns the absolute value of a Variant parameter `x` (i.e. non-negative value). Supported types: int, float, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i.
 
 ```gdscript
 var a = abs(-1)
@@ -2827,11 +2829,11 @@ var f = abs(Vector3i(-7, -8, -9))
 # f is (7, 8, 9)
 ```
 
-**Note:** For better type safety, use absf(), absi(), [Vector2.abs()](class_vector2.md#class-vector2-method-abs), [Vector2i.abs()](class_vector2i.md#class-vector2i-method-abs), [Vector3.abs()](class_vector3.md#class-vector3-method-abs), [Vector3i.abs()](class_vector3i.md#class-vector3i-method-abs), [Vector4.abs()](class_vector4.md#class-vector4-method-abs), or [Vector4i.abs()](class_vector4i.md#class-vector4i-method-abs).
+**Note:** For better type safety, use absf(), absi(), Vector2.abs(), Vector2i.abs(), Vector3.abs(), Vector3i.abs(), Vector4.abs(), or Vector4i.abs().
 
 ---
 
-[float](class_float.md#class-float) **absf**(x: [float](class_float.md#class-float))
+float **absf**(x: float)
 
 Returns the absolute value of float parameter `x` (i.e. positive value).
 
@@ -2842,7 +2844,7 @@ var a = absf(-1.2)
 
 ---
 
-[int](class_int.md#class-int) **absi**(x: [int](class_int.md#class-int))
+int **absi**(x: int)
 
 Returns the absolute value of int parameter `x` (i.e. positive value).
 
@@ -2853,9 +2855,9 @@ var a = absi(-1)
 
 ---
 
-[float](class_float.md#class-float) **acos**(x: [float](class_float.md#class-float))
+float **acos**(x: float)
 
-Returns the arc cosine of `x` in radians. Use to get the angle of cosine `x`. `x` will be clamped between `-1.0` and `1.0` (inclusive), in order to prevent acos() from returning [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan).
+Returns the arc cosine of `x` in radians. Use to get the angle of cosine `x`. `x` will be clamped between `-1.0` and `1.0` (inclusive), in order to prevent acos() from returning @GDScript.NAN.
 
 ```gdscript
 # c is 0.523599 or 30 degrees if converted with rad_to_deg(c)
@@ -2864,9 +2866,9 @@ var c = acos(0.866025)
 
 ---
 
-[float](class_float.md#class-float) **acosh**(x: [float](class_float.md#class-float))
+float **acosh**(x: float)
 
-Returns the hyperbolic arc (also called inverse) cosine of `x`, returning a value in radians. Use it to get the angle from an angle's cosine in hyperbolic space if `x` is larger or equal to 1. For values of `x` lower than 1, it will return 0, in order to prevent acosh() from returning [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan).
+Returns the hyperbolic arc (also called inverse) cosine of `x`, returning a value in radians. Use it to get the angle from an angle's cosine in hyperbolic space if `x` is larger or equal to 1. For values of `x` lower than 1, it will return 0, in order to prevent acosh() from returning @GDScript.NAN.
 
 ```gdscript
 var a = acosh(2) # Returns 1.31695789692482
@@ -2877,15 +2879,15 @@ var b = acosh(-1) # Returns 0
 
 ---
 
-[float](class_float.md#class-float) **angle_difference**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float))
+float **angle_difference**(from: float, to: float)
 
 Returns the difference between the two angles (in radians), in the range of `[-PI, +PI]`. When `from` and `to` are opposite, returns `-PI` if `from` is smaller than `to`, or `PI` otherwise.
 
 ---
 
-[float](class_float.md#class-float) **asin**(x: [float](class_float.md#class-float))
+float **asin**(x: float)
 
-Returns the arc sine of `x` in radians. Use to get the angle of sine `x`. `x` will be clamped between `-1.0` and `1.0` (inclusive), in order to prevent asin() from returning [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan).
+Returns the arc sine of `x` in radians. Use to get the angle of sine `x`. `x` will be clamped between `-1.0` and `1.0` (inclusive), in order to prevent asin() from returning @GDScript.NAN.
 
 ```gdscript
 # s is 0.523599 or 30 degrees if converted with rad_to_deg(s)
@@ -2894,7 +2896,7 @@ var s = asin(0.5)
 
 ---
 
-[float](class_float.md#class-float) **asinh**(x: [float](class_float.md#class-float))
+float **asinh**(x: float)
 
 Returns the hyperbolic arc (also called inverse) sine of `x`, returning a value in radians. Use it to get the angle from an angle's sine in hyperbolic space.
 
@@ -2905,7 +2907,7 @@ sinh(a) # Returns 0.9
 
 ---
 
-[float](class_float.md#class-float) **atan**(x: [float](class_float.md#class-float))
+float **atan**(x: float)
 
 Returns the arc tangent of `x` in radians. Use it to get the angle from an angle's tangent in trigonometry.
 
@@ -2919,7 +2921,7 @@ If `x` is between `-PI / 2` and `PI / 2` (inclusive), `atan(tan(x))` is equal to
 
 ---
 
-[float](class_float.md#class-float) **atan2**(y: [float](class_float.md#class-float), x: [float](class_float.md#class-float))
+float **atan2**(y: float, x: float)
 
 Returns the arc tangent of `y/x` in radians. Use to get the angle of tangent `y/x`. To compute the value, the method takes into account the sign of both arguments in order to determine the quadrant.
 
@@ -2931,11 +2933,11 @@ var a = atan2(0, -1) # a is 3.141593
 
 ---
 
-[float](class_float.md#class-float) **atanh**(x: [float](class_float.md#class-float))
+float **atanh**(x: float)
 
 Returns the hyperbolic arc (also called inverse) tangent of `x`, returning a value in radians. Use it to get the angle from an angle's tangent in hyperbolic space if `x` is between -1 and 1 (non-inclusive).
 
-In mathematics, the inverse hyperbolic tangent is only defined for -1 < `x` < 1 in the real set, so values equal or lower to -1 for `x` return negative [@GDScript.INF](class_@gdscript.md#class-gdscript-constant-inf) and values equal or higher than 1 return positive [@GDScript.INF](class_@gdscript.md#class-gdscript-constant-inf) in order to prevent atanh() from returning [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan).
+In mathematics, the inverse hyperbolic tangent is only defined for -1 < `x` < 1 in the real set, so values equal or lower to -1 for `x` return negative @GDScript.INF and values equal or higher than 1 return positive @GDScript.INF in order to prevent atanh() from returning @GDScript.NAN.
 
 ```gdscript
 var a = atanh(0.9) # Returns 1.47221948958322
@@ -2947,37 +2949,37 @@ tanh(b) # Returns -1
 
 ---
 
-[float](class_float.md#class-float) **bezier_derivative**(start: [float](class_float.md#class-float), control_1: [float](class_float.md#class-float), control_2: [float](class_float.md#class-float), end: [float](class_float.md#class-float), t: [float](class_float.md#class-float))
+float **bezier_derivative**(start: float, control_1: float, control_2: float, end: float, t: float)
 
 Returns the derivative at the given `t` on a one-dimensional [Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) defined by the given `control_1`, `control_2`, and `end` points.
 
 ---
 
-[float](class_float.md#class-float) **bezier_interpolate**(start: [float](class_float.md#class-float), control_1: [float](class_float.md#class-float), control_2: [float](class_float.md#class-float), end: [float](class_float.md#class-float), t: [float](class_float.md#class-float))
+float **bezier_interpolate**(start: float, control_1: float, control_2: float, end: float, t: float)
 
 Returns the point at the given `t` on a one-dimensional [Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) defined by the given `control_1`, `control_2`, and `end` points.
 
 ---
 
-[Variant](class_variant.md#class-variant) **bytes_to_var**(bytes: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Variant **bytes_to_var**(bytes: PackedByteArray)
 
-Decodes a byte array back to a [Variant](class_variant.md#class-variant) value, without decoding objects.
+Decodes a byte array back to a Variant value, without decoding objects.
 
 **Note:** If you need object deserialization, see bytes_to_var_with_objects().
 
 ---
 
-[Variant](class_variant.md#class-variant) **bytes_to_var_with_objects**(bytes: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Variant **bytes_to_var_with_objects**(bytes: PackedByteArray)
 
-Decodes a byte array back to a [Variant](class_variant.md#class-variant) value. Decoding objects is allowed.
+Decodes a byte array back to a Variant value. Decoding objects is allowed.
 
 **Warning:** Deserialized object can contain code which gets executed. Do not use this option if the serialized object comes from untrusted sources to avoid potential security threats (remote code execution).
 
 ---
 
-[Variant](class_variant.md#class-variant) **ceil**(x: [Variant](class_variant.md#class-variant))
+Variant **ceil**(x: Variant)
 
-Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`. Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i).
+Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`. Supported types: int, float, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i.
 
 ```gdscript
 var i = ceil(1.45) # i is 2.0
@@ -2986,29 +2988,29 @@ i = ceil(1.001)    # i is 2.0
 
 See also floor(), round(), and snapped().
 
-**Note:** For better type safety, use ceilf(), ceili(), [Vector2.ceil()](class_vector2.md#class-vector2-method-ceil), [Vector3.ceil()](class_vector3.md#class-vector3-method-ceil), or [Vector4.ceil()](class_vector4.md#class-vector4-method-ceil).
+**Note:** For better type safety, use ceilf(), ceili(), Vector2.ceil(), Vector3.ceil(), or Vector4.ceil().
 
 ---
 
-[float](class_float.md#class-float) **ceilf**(x: [float](class_float.md#class-float))
+float **ceilf**(x: float)
 
 Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`.
 
-A type-safe version of ceil(), returning a [float](class_float.md#class-float).
+A type-safe version of ceil(), returning a float.
 
 ---
 
-[int](class_int.md#class-int) **ceili**(x: [float](class_float.md#class-float))
+int **ceili**(x: float)
 
 Rounds `x` upward (towards positive infinity), returning the smallest whole number that is not less than `x`.
 
-A type-safe version of ceil(), returning an [int](class_int.md#class-int).
+A type-safe version of ceil(), returning an int.
 
 ---
 
-[Variant](class_variant.md#class-variant) **clamp**(value: [Variant](class_variant.md#class-variant), min: [Variant](class_variant.md#class-variant), max: [Variant](class_variant.md#class-variant))
+Variant **clamp**(value: Variant, min: Variant, max: Variant)
 
-Clamps the `value`, returning a [Variant](class_variant.md#class-variant) not less than `min` and not more than `max`. Any values that can be compared with the less than and greater than operators will work.
+Clamps the `value`, returning a Variant not less than `min` and not more than `max`. Any values that can be compared with the less than and greater than operators will work.
 
 ```gdscript
 var a = clamp(-10, -1, 5)
@@ -3018,15 +3020,15 @@ var b = clamp(8.1, 0.9, 5.5)
 # b is 5.5
 ```
 
-**Note:** For better type safety, use clampf(), clampi(), [Vector2.clamp()](class_vector2.md#class-vector2-method-clamp), [Vector2i.clamp()](class_vector2i.md#class-vector2i-method-clamp), [Vector3.clamp()](class_vector3.md#class-vector3-method-clamp), [Vector3i.clamp()](class_vector3i.md#class-vector3i-method-clamp), [Vector4.clamp()](class_vector4.md#class-vector4-method-clamp), [Vector4i.clamp()](class_vector4i.md#class-vector4i-method-clamp), or [Color.clamp()](class_color.md#class-color-method-clamp) (not currently supported by this method).
+**Note:** For better type safety, use clampf(), clampi(), Vector2.clamp(), Vector2i.clamp(), Vector3.clamp(), Vector3i.clamp(), Vector4.clamp(), Vector4i.clamp(), or Color.clamp() (not currently supported by this method).
 
 **Note:** When using this on vectors it will *not* perform component-wise clamping, and will pick `min` if `value < min` or `max` if `value > max`. To perform component-wise clamping use the methods listed above.
 
 ---
 
-[float](class_float.md#class-float) **clampf**(value: [float](class_float.md#class-float), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))
+float **clampf**(value: float, min: float, max: float)
 
-Clamps the `value`, returning a [float](class_float.md#class-float) not less than `min` and not more than `max`.
+Clamps the `value`, returning a float not less than `min` and not more than `max`.
 
 ```gdscript
 var speed = 42.1
@@ -3038,9 +3040,9 @@ var b = clampf(speed, -1.0, 1.0) # b is -1.0
 
 ---
 
-[int](class_int.md#class-int) **clampi**(value: [int](class_int.md#class-int), min: [int](class_int.md#class-int), max: [int](class_int.md#class-int))
+int **clampi**(value: int, min: int, max: int)
 
-Clamps the `value`, returning an [int](class_int.md#class-int) not less than `min` and not more than `max`.
+Clamps the `value`, returning an int not less than `min` and not more than `max`.
 
 ```gdscript
 var speed = 42
@@ -3052,7 +3054,7 @@ var b = clampi(speed, -1, 1) # b is -1
 
 ---
 
-[float](class_float.md#class-float) **cos**(angle_rad: [float](class_float.md#class-float))
+float **cos**(angle_rad: float)
 
 Returns the cosine of angle `angle_rad` in radians.
 
@@ -3064,7 +3066,7 @@ cos(deg_to_rad(90)) # Returns 0.0
 
 ---
 
-[float](class_float.md#class-float) **cosh**(x: [float](class_float.md#class-float))
+float **cosh**(x: float)
 
 Returns the hyperbolic cosine of `x` in radians.
 
@@ -3074,19 +3076,19 @@ print(cosh(1)) # Prints 1.543081
 
 ---
 
-[float](class_float.md#class-float) **cubic_interpolate**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))
+float **cubic_interpolate**(from: float, to: float, pre: float, post: float, weight: float)
 
 Cubic interpolates between two values by the factor defined in `weight` with `pre` and `post` values.
 
 ---
 
-[float](class_float.md#class-float) **cubic_interpolate_angle**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))
+float **cubic_interpolate_angle**(from: float, to: float, pre: float, post: float, weight: float)
 
 Cubic interpolates between two rotation values with shortest path by the factor defined in `weight` with `pre` and `post` values. See also lerp_angle().
 
 ---
 
-[float](class_float.md#class-float) **cubic_interpolate_angle_in_time**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float), to_t: [float](class_float.md#class-float), pre_t: [float](class_float.md#class-float), post_t: [float](class_float.md#class-float))
+float **cubic_interpolate_angle_in_time**(from: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float)
 
 Cubic interpolates between two rotation values with shortest path by the factor defined in `weight` with `pre` and `post` values. See also lerp_angle().
 
@@ -3094,7 +3096,7 @@ It can perform smoother interpolation than cubic_interpolate() by the time value
 
 ---
 
-[float](class_float.md#class-float) **cubic_interpolate_in_time**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), pre: [float](class_float.md#class-float), post: [float](class_float.md#class-float), weight: [float](class_float.md#class-float), to_t: [float](class_float.md#class-float), pre_t: [float](class_float.md#class-float), post_t: [float](class_float.md#class-float))
+float **cubic_interpolate_in_time**(from: float, to: float, pre: float, post: float, weight: float, to_t: float, pre_t: float, post_t: float)
 
 Cubic interpolates between two values by the factor defined in `weight` with `pre` and `post` values.
 
@@ -3102,13 +3104,13 @@ It can perform smoother interpolation than cubic_interpolate() by the time value
 
 ---
 
-[float](class_float.md#class-float) **db_to_linear**(db: [float](class_float.md#class-float))
+float **db_to_linear**(db: float)
 
 Converts from decibels to linear energy (audio).
 
 ---
 
-[float](class_float.md#class-float) **deg_to_rad**(deg: [float](class_float.md#class-float))
+float **deg_to_rad**(deg: float)
 
 Converts an angle expressed in degrees to radians.
 
@@ -3118,7 +3120,7 @@ var r = deg_to_rad(180) # r is 3.141593
 
 ---
 
-[float](class_float.md#class-float) **ease**(x: [float](class_float.md#class-float), curve: [float](class_float.md#class-float))
+float **ease**(x: float, curve: float)
 
 Returns an "eased" value of `x` based on an easing function defined with `curve`. This easing function is based on an exponent. The `curve` can be any floating-point number, with specific values leading to the following behaviors:
 
@@ -3134,11 +3136,11 @@ Returns an "eased" value of `x` based on an easing function defined with `curve`
 
 [ease() curve values cheatsheet](https://raw.githubusercontent.com/godotengine/godot-docs/master/img/ease_cheatsheet.png)
 
-See also smoothstep(). If you need to perform more advanced transitions, use [Tween.interpolate_value()](class_tween.md#class-tween-method-interpolate-value).
+See also smoothstep(). If you need to perform more advanced transitions, use Tween.interpolate_value().
 
 ---
 
-[String](class_string.md#class-string) **error_string**(error: [int](class_int.md#class-int))
+String **error_string**(error: int)
 
 Returns a human-readable name for the given Error code.
 
@@ -3151,7 +3153,7 @@ print(error_string(ERR_OUT_OF_MEMORY)) # Prints "Out of memory"
 
 ---
 
-[float](class_float.md#class-float) **exp**(x: [float](class_float.md#class-float))
+float **exp**(x: float)
 
 The natural exponential function. It raises the mathematical constant *e* to the power of `x` and returns it.
 
@@ -3165,9 +3167,9 @@ var a = exp(2) # Approximately 7.39
 
 ---
 
-[Variant](class_variant.md#class-variant) **floor**(x: [Variant](class_variant.md#class-variant))
+Variant **floor**(x: Variant)
 
-Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`. Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i).
+Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`. Supported types: int, float, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i.
 
 ```gdscript
 var a = floor(2.99) # a is 2.0
@@ -3176,29 +3178,29 @@ a = floor(-2.99)    # a is -3.0
 
 See also ceil(), round(), and snapped().
 
-**Note:** For better type safety, use floorf(), floori(), [Vector2.floor()](class_vector2.md#class-vector2-method-floor), [Vector3.floor()](class_vector3.md#class-vector3-method-floor), or [Vector4.floor()](class_vector4.md#class-vector4-method-floor).
+**Note:** For better type safety, use floorf(), floori(), Vector2.floor(), Vector3.floor(), or Vector4.floor().
 
 ---
 
-[float](class_float.md#class-float) **floorf**(x: [float](class_float.md#class-float))
+float **floorf**(x: float)
 
 Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`.
 
-A type-safe version of floor(), returning a [float](class_float.md#class-float).
+A type-safe version of floor(), returning a float.
 
 ---
 
-[int](class_int.md#class-int) **floori**(x: [float](class_float.md#class-float))
+int **floori**(x: float)
 
 Rounds `x` downward (towards negative infinity), returning the largest whole number that is not more than `x`.
 
-A type-safe version of floor(), returning an [int](class_int.md#class-int).
+A type-safe version of floor(), returning an int.
 
 **Note:** This function is *not* the same as `int(x)`, which rounds towards 0.
 
 ---
 
-[float](class_float.md#class-float) **fmod**(x: [float](class_float.md#class-float), y: [float](class_float.md#class-float))
+float **fmod**(x: float, y: float)
 
 Returns the floating-point remainder of `x` divided by `y`, keeping the sign of `x`.
 
@@ -3210,7 +3212,7 @@ For the integer remainder operation, use the `%` operator.
 
 ---
 
-[float](class_float.md#class-float) **fposmod**(x: [float](class_float.md#class-float), y: [float](class_float.md#class-float))
+float **fposmod**(x: float, y: float)
 
 Returns the floating-point modulus of `x` divided by `y`, wrapping equally in positive and negative.
 
@@ -3236,7 +3238,7 @@ Prints:
 
 ---
 
-[int](class_int.md#class-int) **hash**(variable: [Variant](class_variant.md#class-variant))
+int **hash**(variable: Variant)
 
 Returns the integer hash of the passed `variable`.
 
@@ -3254,9 +3256,9 @@ GD.Print(GD.Hash("a")); // Prints 177670
 
 ---
 
-[Object](class_object.md#class-object) **instance_from_id**(instance_id: [int](class_int.md#class-int))
+Object **instance_from_id**(instance_id: int)
 
-Returns the [Object](class_object.md#class-object) that corresponds to `instance_id`. All Objects have a unique instance ID. See also [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id).
+Returns the Object that corresponds to `instance_id`. All Objects have a unique instance ID. See also Object.get_instance_id().
 
 GDScript
 
@@ -3287,7 +3289,7 @@ public partial class MyNode : Node
 
 ---
 
-[float](class_float.md#class-float) **inverse_lerp**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))
+float **inverse_lerp**(from: float, to: float, weight: float)
 
 Returns an interpolation or extrapolation factor considering the range specified in `from` and `to`, and the interpolated value specified in `weight`. The returned value will be between `0.0` and `1.0` if `weight` is between `from` and `to` (inclusive). If `weight` is located outside this range, then an extrapolation factor will be returned (return value lower than `0.0` or greater than `1.0`). Use clamp() on the result of inverse_lerp() if this is not desired.
 
@@ -3305,7 +3307,7 @@ See also lerp(), which performs the reverse of this operation, and remap() to ma
 
 ---
 
-[bool](class_bool.md#class-bool) **is_equal_approx**(a: [float](class_float.md#class-float), b: [float](class_float.md#class-float))
+bool **is_equal_approx**(a: float, b: float)
 
 Returns `true` if `a` and `b` are approximately equal to each other.
 
@@ -3315,37 +3317,37 @@ Infinity values of the same sign are considered equal.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_finite**(x: [float](class_float.md#class-float))
+bool **is_finite**(x: float)
 
-Returns whether `x` is a finite value, i.e. it is not [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan), positive infinity, or negative infinity. See also is_inf() and is_nan().
+Returns whether `x` is a finite value, i.e. it is not @GDScript.NAN, positive infinity, or negative infinity. See also is_inf() and is_nan().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_inf**(x: [float](class_float.md#class-float))
+bool **is_inf**(x: float)
 
 Returns `true` if `x` is either positive infinity or negative infinity. See also is_finite() and is_nan().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_instance_id_valid**(id: [int](class_int.md#class-int))
+bool **is_instance_id_valid**(id: int)
 
 Returns `true` if the Object that corresponds to `id` is a valid object (e.g. has not been deleted from memory). All Objects have a unique instance ID.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_instance_valid**(instance: [Variant](class_variant.md#class-variant))
+bool **is_instance_valid**(instance: Variant)
 
 Returns `true` if `instance` is a valid Object (e.g. has not been deleted from memory).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_nan**(x: [float](class_float.md#class-float))
+bool **is_nan**(x: float)
 
-Returns `true` if `x` is a NaN ("Not a Number" or invalid) value. This method is needed as [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) is not equal to itself, which means `x == NAN` can't be used to check whether a value is a NaN.
+Returns `true` if `x` is a NaN ("Not a Number" or invalid) value. This method is needed as @GDScript.NAN is not equal to itself, which means `x == NAN` can't be used to check whether a value is a NaN.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_same**(a: [Variant](class_variant.md#class-variant), b: [Variant](class_variant.md#class-variant))
+bool **is_same**(a: Variant, b: Variant)
 
 Returns `true`, for value types, if `a` and `b` share the same value. Returns `true`, for reference types, if the references of `a` and `b` are the same.
 
@@ -3365,13 +3367,13 @@ is_same(arr_a, arr_a)  # true
 is_same(arr_a, arr_b)  # false
 ```
 
-These are [Variant](class_variant.md#class-variant) value types: `null`, [bool](class_bool.md#class-bool), [int](class_int.md#class-int), [float](class_float.md#class-float), [String](class_string.md#class-string), [StringName](class_stringname.md#class-stringname), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i), [Rect2](class_rect2.md#class-rect2), [Rect2i](class_rect2i.md#class-rect2i), [Transform2D](class_transform2d.md#class-transform2d), [Transform3D](class_transform3d.md#class-transform3d), [Plane](class_plane.md#class-plane), [Quaternion](class_quaternion.md#class-quaternion), [AABB](class_aabb.md#class-aabb), [Basis](class_basis.md#class-basis), [Projection](class_projection.md#class-projection), [Color](class_color.md#class-color), [NodePath](class_nodepath.md#class-nodepath), [RID](class_rid.md#class-rid), [Callable](class_callable.md#class-callable) and [Signal](class_signal.md#class-signal).
+These are Variant value types: `null`, bool, int, float, String, StringName, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i, Rect2, Rect2i, Transform2D, Transform3D, Plane, Quaternion, AABB, Basis, Projection, Color, NodePath, RID, Callable and Signal.
 
-These are [Variant](class_variant.md#class-variant) reference types: [Object](class_object.md#class-object), [Dictionary](class_dictionary.md#class-dictionary), [Array](class_array.md#class-array), [PackedByteArray](class_packedbytearray.md#class-packedbytearray), [PackedInt32Array](class_packedint32array.md#class-packedint32array), [PackedInt64Array](class_packedint64array.md#class-packedint64array), [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array), [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array), [PackedStringArray](class_packedstringarray.md#class-packedstringarray), [PackedVector2Array](class_packedvector2array.md#class-packedvector2array), [PackedVector3Array](class_packedvector3array.md#class-packedvector3array), [PackedVector4Array](class_packedvector4array.md#class-packedvector4array), and [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray).
+These are Variant reference types: Object, Dictionary, Array, PackedByteArray, PackedInt32Array, PackedInt64Array, PackedFloat32Array, PackedFloat64Array, PackedStringArray, PackedVector2Array, PackedVector3Array, PackedVector4Array, and PackedColorArray.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_zero_approx**(x: [float](class_float.md#class-float))
+bool **is_zero_approx**(x: float)
 
 Returns `true` if `x` is zero or almost zero. The comparison is done using a tolerance calculation with a small internal epsilon.
 
@@ -3379,11 +3381,11 @@ This function is faster than using is_equal_approx() with one value as zero.
 
 ---
 
-[Variant](class_variant.md#class-variant) **lerp**(from: [Variant](class_variant.md#class-variant), to: [Variant](class_variant.md#class-variant), weight: [Variant](class_variant.md#class-variant))
+Variant **lerp**(from: Variant, to: Variant, weight: Variant)
 
 Linearly interpolates between two values by the factor defined in `weight`. To perform interpolation, `weight` should be between `0.0` and `1.0` (inclusive). However, values outside this range are allowed and can be used to perform *extrapolation*. If this is not desired, use clampf() to limit `weight`.
 
-Both `from` and `to` must be the same type. Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector3](class_vector3.md#class-vector3), [Vector4](class_vector4.md#class-vector4), [Color](class_color.md#class-color), [Quaternion](class_quaternion.md#class-quaternion), [Basis](class_basis.md#class-basis), [Transform2D](class_transform2d.md#class-transform2d), [Transform3D](class_transform3d.md#class-transform3d).
+Both `from` and `to` must be the same type. Supported types: int, float, Vector2, Vector3, Vector4, Color, Quaternion, Basis, Transform2D, Transform3D.
 
 ```gdscript
 lerp(0, 4, 0.75) # Returns 3.0
@@ -3391,15 +3393,15 @@ lerp(0, 4, 0.75) # Returns 3.0
 
 See also inverse_lerp() which performs the reverse of this operation. To perform eased interpolation with lerp(), combine it with ease() or smoothstep(). See also remap() to map a continuous series of values to another.
 
-**Note:** For better type safety, use lerpf(), [Vector2.lerp()](class_vector2.md#class-vector2-method-lerp), [Vector3.lerp()](class_vector3.md#class-vector3-method-lerp), [Vector4.lerp()](class_vector4.md#class-vector4-method-lerp), [Color.lerp()](class_color.md#class-color-method-lerp), [Quaternion.slerp()](class_quaternion.md#class-quaternion-method-slerp), [Basis.slerp()](class_basis.md#class-basis-method-slerp), [Transform2D.interpolate_with()](class_transform2d.md#class-transform2d-method-interpolate-with), or [Transform3D.interpolate_with()](class_transform3d.md#class-transform3d-method-interpolate-with).
+**Note:** For better type safety, use lerpf(), Vector2.lerp(), Vector3.lerp(), Vector4.lerp(), Color.lerp(), Quaternion.slerp(), Basis.slerp(), Transform2D.interpolate_with(), or Transform3D.interpolate_with().
 
 ---
 
-[float](class_float.md#class-float) **lerp_angle**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))
+float **lerp_angle**(from: float, to: float, weight: float)
 
 Linearly interpolates between two angles (in radians) by a `weight` value between 0.0 and 1.0.
 
-Similar to lerp(), but interpolates correctly when the angles wrap around [@GDScript.TAU](class_@gdscript.md#class-gdscript-constant-tau). To perform eased interpolation with lerp_angle(), combine it with ease() or smoothstep().
+Similar to lerp(), but interpolates correctly when the angles wrap around @GDScript.TAU. To perform eased interpolation with lerp_angle(), combine it with ease() or smoothstep().
 
 ```gdscript
 extends Sprite
@@ -3415,7 +3417,7 @@ func _process(delta):
 
 ---
 
-[float](class_float.md#class-float) **lerpf**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), weight: [float](class_float.md#class-float))
+float **lerpf**(from: float, to: float, weight: float)
 
 Linearly interpolates between two values by the factor defined in `weight`. To perform interpolation, `weight` should be between `0.0` and `1.0` (inclusive). However, values outside this range are allowed and can be used to perform *extrapolation*. If this is not desired, use clampf() on the result of this function.
 
@@ -3427,11 +3429,11 @@ See also inverse_lerp() which performs the reverse of this operation. To perform
 
 ---
 
-[float](class_float.md#class-float) **linear_to_db**(lin: [float](class_float.md#class-float))
+float **linear_to_db**(lin: float)
 
 Converts from linear energy to decibels (audio). Since volume is not normally linear, this can be used to implement volume sliders that behave as expected.
 
-**Example:** Change the Master bus's volume through a [Slider](class_slider.md#class-slider) node, which ranges from `0.0` to `1.0`:
+**Example:** Change the Master bus's volume through a Slider node, which ranges from `0.0` to `1.0`:
 
 ```gdscript
 AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db($Slider.value))
@@ -3439,7 +3441,7 @@ AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(
 
 ---
 
-[float](class_float.md#class-float) **log**(x: [float](class_float.md#class-float))
+float **log**(x: float)
 
 Returns the [natural logarithm](https://en.wikipedia.org/wiki/Natural_logarithm) of `x` (base [e](https://en.wikipedia.org/wiki/E_(mathematical_constant)), with *e* being approximately 2.71828). This is the amount of time needed to reach a certain level of continuous growth.
 
@@ -3453,7 +3455,7 @@ log(10) # Returns 2.302585
 
 ---
 
-[Variant](class_variant.md#class-variant) **max**(...)
+Variant **max**(...) vararg
 
 Returns the maximum of the given numeric values. This function can take any number of arguments.
 
@@ -3461,13 +3463,13 @@ Returns the maximum of the given numeric values. This function can take any numb
 max(1, 7, 3, -6, 5) # Returns 7
 ```
 
-**Note:** When using this on vectors it will *not* perform component-wise maximum, and will pick the largest value when compared using `x < y`. To perform component-wise maximum, use [Vector2.max()](class_vector2.md#class-vector2-method-max), [Vector2i.max()](class_vector2i.md#class-vector2i-method-max), [Vector3.max()](class_vector3.md#class-vector3-method-max), [Vector3i.max()](class_vector3i.md#class-vector3i-method-max), [Vector4.max()](class_vector4.md#class-vector4-method-max), and [Vector4i.max()](class_vector4i.md#class-vector4i-method-max).
+**Note:** When using this on vectors it will *not* perform component-wise maximum, and will pick the largest value when compared using `x < y`. To perform component-wise maximum, use Vector2.max(), Vector2i.max(), Vector3.max(), Vector3i.max(), Vector4.max(), and Vector4i.max().
 
 ---
 
-[float](class_float.md#class-float) **maxf**(a: [float](class_float.md#class-float), b: [float](class_float.md#class-float))
+float **maxf**(a: float, b: float)
 
-Returns the maximum of two [float](class_float.md#class-float) values.
+Returns the maximum of two float values.
 
 ```gdscript
 maxf(3.6, 24)   # Returns 24.0
@@ -3476,9 +3478,9 @@ maxf(-3.99, -4) # Returns -3.99
 
 ---
 
-[int](class_int.md#class-int) **maxi**(a: [int](class_int.md#class-int), b: [int](class_int.md#class-int))
+int **maxi**(a: int, b: int)
 
-Returns the maximum of two [int](class_int.md#class-int) values.
+Returns the maximum of two int values.
 
 ```gdscript
 maxi(1, 2)   # Returns 2
@@ -3487,7 +3489,7 @@ maxi(-3, -4) # Returns -3
 
 ---
 
-[Variant](class_variant.md#class-variant) **min**(...)
+Variant **min**(...) vararg
 
 Returns the minimum of the given numeric values. This function can take any number of arguments.
 
@@ -3495,13 +3497,13 @@ Returns the minimum of the given numeric values. This function can take any numb
 min(1, 7, 3, -6, 5) # Returns -6
 ```
 
-**Note:** When using this on vectors it will *not* perform component-wise minimum, and will pick the smallest value when compared using `x < y`. To perform component-wise minimum, use [Vector2.min()](class_vector2.md#class-vector2-method-min), [Vector2i.min()](class_vector2i.md#class-vector2i-method-min), [Vector3.min()](class_vector3.md#class-vector3-method-min), [Vector3i.min()](class_vector3i.md#class-vector3i-method-min), [Vector4.min()](class_vector4.md#class-vector4-method-min), and [Vector4i.min()](class_vector4i.md#class-vector4i-method-min).
+**Note:** When using this on vectors it will *not* perform component-wise minimum, and will pick the smallest value when compared using `x < y`. To perform component-wise minimum, use Vector2.min(), Vector2i.min(), Vector3.min(), Vector3i.min(), Vector4.min(), and Vector4i.min().
 
 ---
 
-[float](class_float.md#class-float) **minf**(a: [float](class_float.md#class-float), b: [float](class_float.md#class-float))
+float **minf**(a: float, b: float)
 
-Returns the minimum of two [float](class_float.md#class-float) values.
+Returns the minimum of two float values.
 
 ```gdscript
 minf(3.6, 24)   # Returns 3.6
@@ -3510,9 +3512,9 @@ minf(-3.99, -4) # Returns -4.0
 
 ---
 
-[int](class_int.md#class-int) **mini**(a: [int](class_int.md#class-int), b: [int](class_int.md#class-int))
+int **mini**(a: int, b: int)
 
-Returns the minimum of two [int](class_int.md#class-int) values.
+Returns the minimum of two int values.
 
 ```gdscript
 mini(1, 2)   # Returns 1
@@ -3521,7 +3523,7 @@ mini(-3, -4) # Returns -4
 
 ---
 
-[float](class_float.md#class-float) **move_toward**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), delta: [float](class_float.md#class-float))
+float **move_toward**(from: float, to: float, delta: float)
 
 Moves `from` toward `to` by the `delta` amount. Will not go past `to`.
 
@@ -3536,7 +3538,7 @@ move_toward(10, 5, -1.5) # Returns 11.5
 
 ---
 
-[int](class_int.md#class-int) **nearest_po2**(value: [int](class_int.md#class-int))
+int **nearest_po2**(value: int)
 
 Returns the smallest integer power of 2 that is greater than or equal to `value`.
 
@@ -3553,7 +3555,7 @@ nearest_po2(-1) # Returns 0 (this may not be expected)
 
 ---
 
-[float](class_float.md#class-float) **pingpong**(value: [float](class_float.md#class-float), length: [float](class_float.md#class-float))
+float **pingpong**(value: float, length: float)
 
 Wraps `value` between `0` and the `length`. If the limit is reached, the next value the function returns is decreased to the `0` side or increased to the `length` side (like a triangle wave). If `length` is less than zero, it becomes positive.
 
@@ -3572,7 +3574,7 @@ pingpong(6.0, 3.0)  # Returns 0.0
 
 ---
 
-[int](class_int.md#class-int) **posmod**(x: [int](class_int.md#class-int), y: [int](class_int.md#class-int))
+int **posmod**(x: int, y: int)
 
 Returns the integer modulus of `x` divided by `y` that wraps equally in positive and negative.
 
@@ -3597,7 +3599,7 @@ Prints:
 
 ---
 
-[float](class_float.md#class-float) **pow**(base: [float](class_float.md#class-float), exp: [float](class_float.md#class-float))
+float **pow**(base: float, exp: float)
 
 Returns the result of `base` raised to the power of `exp`.
 
@@ -3610,7 +3612,7 @@ pow(4, 1.5) # Returns 8.0
 
 ---
 
- **print**(...)
+void **print**(...) vararg
 
 Converts one or more arguments of any type to string in the best way possible and prints them to the console.
 
@@ -3628,11 +3630,11 @@ Godot.Collections.Array a = [1, 2, 3];
 GD.Print("a", "b", a); // Prints "ab[1, 2, 3]"
 ```
 
-**Note:** Consider using push_error() and push_warning() to print error and warning messages instead of print() or print_rich(). This distinguishes them from print messages used for debugging purposes, while also displaying a stack trace when an error or warning is printed. See also [Engine.print_to_stdout](class_engine.md#class-engine-property-print-to-stdout) and [ProjectSettings.application/run/disable_stdout](class_projectsettings.md#class-projectsettings-property-application-run-disable-stdout).
+**Note:** Consider using push_error() and push_warning() to print error and warning messages instead of print() or print_rich(). This distinguishes them from print messages used for debugging purposes, while also displaying a stack trace when an error or warning is printed. See also Engine.print_to_stdout and ProjectSettings.application/run/disable_stdout.
 
 ---
 
- **print_rich**(...)
+void **print_rich**(...) vararg
 
 Converts one or more arguments of any type to string in the best way possible and prints them to the console.
 
@@ -3656,17 +3658,17 @@ GD.PrintRich("[color=green][b]Hello world![/b][/color]"); // Prints "Hello world
 
 **Note:** Consider using push_error() and push_warning() to print error and warning messages instead of print() or print_rich(). This distinguishes them from print messages used for debugging purposes, while also displaying a stack trace when an error or warning is printed.
 
-**Note:** Output displayed in the editor supports clickable `[url=address]text[/url]` tags. The `[url]` tag's `address` value is handled by [OS.shell_open()](class_os.md#class-os-method-shell-open) when clicked.
+**Note:** Output displayed in the editor supports clickable `[url=address]text[/url]` tags. The `[url]` tag's `address` value is handled by OS.shell_open() when clicked.
 
 ---
 
- **print_verbose**(...)
+void **print_verbose**(...) vararg
 
-If verbose mode is enabled ([OS.is_stdout_verbose()](class_os.md#class-os-method-is-stdout-verbose) returning `true`), converts one or more arguments of any type to string in the best way possible and prints them to the console.
+If verbose mode is enabled (OS.is_stdout_verbose() returning `true`), converts one or more arguments of any type to string in the best way possible and prints them to the console.
 
 ---
 
- **printerr**(...)
+void **printerr**(...) vararg
 
 Prints one or more arguments to strings in the best way possible to standard error line.
 
@@ -3684,7 +3686,7 @@ GD.PrintErr("prints to stderr");
 
 ---
 
- **printraw**(...)
+void **printraw**(...) vararg
 
 Prints one or more arguments to strings in the best way possible to the OS terminal. Unlike print(), no newline is automatically added at the end.
 
@@ -3710,7 +3712,7 @@ GD.PrintRaw("C");
 
 ---
 
- **prints**(...)
+void **prints**(...) vararg
 
 Prints one or more arguments to the console with a space between each argument.
 
@@ -3728,7 +3730,7 @@ GD.PrintS("A", "B", "C"); // Prints "A B C"
 
 ---
 
- **printt**(...)
+void **printt**(...) vararg
 
 Prints one or more arguments to the console with a tab between each argument.
 
@@ -3746,7 +3748,7 @@ GD.PrintT("A", "B", "C"); // Prints "A       B       C"
 
 ---
 
- **push_error**(...)
+void **push_error**(...) vararg
 
 Pushes an error message to Godot's built-in debugger and to the OS terminal.
 
@@ -3766,7 +3768,7 @@ GD.PushError("test error"); // Prints "test error" to debugger and terminal as a
 
 ---
 
- **push_warning**(...)
+void **push_warning**(...) vararg
 
 Pushes a warning message to Godot's built-in debugger and to the OS terminal.
 
@@ -3784,7 +3786,7 @@ GD.PushWarning("test warning"); // Prints "test warning" to debugger and termina
 
 ---
 
-[float](class_float.md#class-float) **rad_to_deg**(rad: [float](class_float.md#class-float))
+float **rad_to_deg**(rad: float)
 
 Converts an angle expressed in radians to degrees.
 
@@ -3796,9 +3798,9 @@ rad_to_deg(PI * 2)   # Returns 360
 
 ---
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **rand_from_seed**(seed: [int](class_int.md#class-int))
+PackedInt64Array **rand_from_seed**(seed: int)
 
-Given a `seed`, returns a [PackedInt64Array](class_packedint64array.md#class-packedint64array) of size `2`, where its first element is the randomized [int](class_int.md#class-int) value, and the second element is the same as `seed`. Passing the same `seed` consistently returns the same array.
+Given a `seed`, returns a PackedInt64Array of size `2`, where its first element is the randomized int value, and the second element is the same as `seed`. Passing the same `seed` consistently returns the same array.
 
 **Note:** "Seed" here refers to the internal state of the pseudo random number generator, currently implemented as a 64 bit integer.
 
@@ -3811,7 +3813,7 @@ print(a[1]) # Prints 4
 
 ---
 
-[float](class_float.md#class-float) **randf**()
+float **randf**()
 
 Returns a random floating-point value between `0.0` and `1.0` (inclusive).
 
@@ -3829,7 +3831,7 @@ GD.Randf(); // Returns e.g. 0.375671
 
 ---
 
-[float](class_float.md#class-float) **randf_range**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float))
+float **randf_range**(from: float, to: float)
 
 Returns a random floating-point value between `from` and `to` (inclusive).
 
@@ -3849,7 +3851,7 @@ GD.RandRange(-10.0, 10.0); // Returns e.g. -3.844535
 
 ---
 
-[float](class_float.md#class-float) **randfn**(mean: [float](class_float.md#class-float), deviation: [float](class_float.md#class-float))
+float **randfn**(mean: float, deviation: float)
 
 Returns a [normally-distributed](https://en.wikipedia.org/wiki/Normal_distribution), pseudo-random floating-point value from the specified `mean` and a standard `deviation`. This is also known as a Gaussian distribution.
 
@@ -3857,7 +3859,7 @@ Returns a [normally-distributed](https://en.wikipedia.org/wiki/Normal_distributi
 
 ---
 
-[int](class_int.md#class-int) **randi**()
+int **randi**()
 
 Returns a random unsigned 32-bit integer. Use remainder to obtain a random value in the interval `[0, N - 1]` (where N is smaller than 2^32).
 
@@ -3881,7 +3883,7 @@ GD.Randi() % 100 + 1; // Returns random integer between 1 and 100
 
 ---
 
-[int](class_int.md#class-int) **randi_range**(from: [int](class_int.md#class-int), to: [int](class_int.md#class-int))
+int **randi_range**(from: int, to: int)
 
 Returns a random signed 32-bit integer between `from` and `to` (inclusive). If `to` is lesser than `from`, they are swapped.
 
@@ -3901,7 +3903,7 @@ GD.RandRange(-10, 1000); // Returns random integer between -10 and 1000
 
 ---
 
- **randomize**()
+void **randomize**()
 
 Randomizes the seed (or the internal state) of the random number generator. The current implementation uses a number based on the device's time.
 
@@ -3909,7 +3911,7 @@ Randomizes the seed (or the internal state) of the random number generator. The 
 
 ---
 
-[float](class_float.md#class-float) **remap**(value: [float](class_float.md#class-float), istart: [float](class_float.md#class-float), istop: [float](class_float.md#class-float), ostart: [float](class_float.md#class-float), ostop: [float](class_float.md#class-float))
+float **remap**(value: float, istart: float, istop: float, ostart: float, ostop: float)
 
 Maps a `value` from range `[istart, istop]` to `[ostart, ostop]`. See also lerp() and inverse_lerp(). If `value` is outside `[istart, istop]`, then the resulting value will also be outside `[ostart, ostop]`. If this is not desired, use clamp() on the result of this function.
 
@@ -3917,37 +3919,37 @@ Maps a `value` from range `[istart, istop]` to `[ostart, ostop]`. See also lerp(
 remap(75, 0, 100, -1, 1) # Returns 0.5
 ```
 
-For complex use cases where multiple ranges are needed, consider using [Curve](class_curve.md#class-curve) or [Gradient](class_gradient.md#class-gradient) instead.
+For complex use cases where multiple ranges are needed, consider using Curve or Gradient instead.
 
 **Note:** If `istart == istop`, the return value is undefined (most likely NaN, INF, or -INF).
 
 ---
 
-[int](class_int.md#class-int) **rid_allocate_id**()
+int **rid_allocate_id**()
 
 Allocates a unique ID which can be used by the implementation to construct an RID. This is used mainly from native extensions to implement servers.
 
 ---
 
-[RID](class_rid.md#class-rid) **rid_from_int64**(base: [int](class_int.md#class-int))
+RID **rid_from_int64**(base: int)
 
 Creates an RID from a `base`. This is used mainly from native extensions to build servers.
 
 ---
 
-[float](class_float.md#class-float) **rotate_toward**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), delta: [float](class_float.md#class-float))
+float **rotate_toward**(from: float, to: float, delta: float)
 
 Rotates `from` toward `to` by the `delta` amount. Will not go past `to`.
 
-Similar to move_toward(), but interpolates correctly when the angles wrap around [@GDScript.TAU](class_@gdscript.md#class-gdscript-constant-tau).
+Similar to move_toward(), but interpolates correctly when the angles wrap around @GDScript.TAU.
 
 If `delta` is negative, this function will rotate away from `to`, toward the opposite angle, and will not go past the opposite angle.
 
 ---
 
-[Variant](class_variant.md#class-variant) **round**(x: [Variant](class_variant.md#class-variant))
+Variant **round**(x: Variant)
 
-Rounds `x` to the nearest whole number, with halfway cases rounded away from 0. Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i).
+Rounds `x` to the nearest whole number, with halfway cases rounded away from 0. Supported types: int, float, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i.
 
 ```gdscript
 round(2.4) # Returns 2
@@ -3957,27 +3959,27 @@ round(2.6) # Returns 3
 
 See also floor(), ceil(), and snapped().
 
-**Note:** For better type safety, use roundf(), roundi(), [Vector2.round()](class_vector2.md#class-vector2-method-round), [Vector3.round()](class_vector3.md#class-vector3-method-round), or [Vector4.round()](class_vector4.md#class-vector4-method-round).
+**Note:** For better type safety, use roundf(), roundi(), Vector2.round(), Vector3.round(), or Vector4.round().
 
 ---
 
-[float](class_float.md#class-float) **roundf**(x: [float](class_float.md#class-float))
+float **roundf**(x: float)
 
 Rounds `x` to the nearest whole number, with halfway cases rounded away from 0.
 
-A type-safe version of round(), returning a [float](class_float.md#class-float).
+A type-safe version of round(), returning a float.
 
 ---
 
-[int](class_int.md#class-int) **roundi**(x: [float](class_float.md#class-float))
+int **roundi**(x: float)
 
 Rounds `x` to the nearest whole number, with halfway cases rounded away from 0.
 
-A type-safe version of round(), returning an [int](class_int.md#class-int).
+A type-safe version of round(), returning an int.
 
 ---
 
- **seed**(base: [int](class_int.md#class-int))
+void **seed**(base: int)
 
 Sets the seed for the random number generator to `base`. Setting the seed manually can ensure consistent, repeatable results for most random functions.
 
@@ -4005,11 +4007,11 @@ var b = GD.Randf() + GD.Randi();
 
 ---
 
-[Variant](class_variant.md#class-variant) **sign**(x: [Variant](class_variant.md#class-variant))
+Variant **sign**(x: Variant)
 
-Returns the same type of [Variant](class_variant.md#class-variant) as `x`, with `-1` for negative values, `1` for positive values, and `0` for zeros. For `nan` values it returns 0.
+Returns the same type of Variant as `x`, with `-1` for negative values, `1` for positive values, and `0` for zeros. For `nan` values it returns 0.
 
-Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i).
+Supported types: int, float, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i.
 
 ```gdscript
 sign(-6.0) # Returns -1
@@ -4020,11 +4022,11 @@ sign(NAN)  # Returns 0
 sign(Vector3(-6.0, 0.0, 6.0)) # Returns (-1, 0, 1)
 ```
 
-**Note:** For better type safety, use signf(), signi(), [Vector2.sign()](class_vector2.md#class-vector2-method-sign), [Vector2i.sign()](class_vector2i.md#class-vector2i-method-sign), [Vector3.sign()](class_vector3.md#class-vector3-method-sign), [Vector3i.sign()](class_vector3i.md#class-vector3i-method-sign), [Vector4.sign()](class_vector4.md#class-vector4-method-sign), or [Vector4i.sign()](class_vector4i.md#class-vector4i-method-sign).
+**Note:** For better type safety, use signf(), signi(), Vector2.sign(), Vector2i.sign(), Vector3.sign(), Vector3i.sign(), Vector4.sign(), or Vector4i.sign().
 
 ---
 
-[float](class_float.md#class-float) **signf**(x: [float](class_float.md#class-float))
+float **signf**(x: float)
 
 Returns `-1.0` if `x` is negative, `1.0` if `x` is positive, and `0.0` if `x` is zero. For `nan` values of `x` it returns 0.0.
 
@@ -4037,7 +4039,7 @@ signf(NAN)  # Returns 0.0
 
 ---
 
-[int](class_int.md#class-int) **signi**(x: [int](class_int.md#class-int))
+int **signi**(x: int)
 
 Returns `-1` if `x` is negative, `1` if `x` is positive, and `0` if `x` is zero.
 
@@ -4049,7 +4051,7 @@ signi(6)  # Returns 1
 
 ---
 
-[float](class_float.md#class-float) **sin**(angle_rad: [float](class_float.md#class-float))
+float **sin**(angle_rad: float)
 
 Returns the sine of angle `angle_rad` in radians.
 
@@ -4060,7 +4062,7 @@ sin(deg_to_rad(90)) # Returns 1.0
 
 ---
 
-[float](class_float.md#class-float) **sinh**(x: [float](class_float.md#class-float))
+float **sinh**(x: float)
 
 Returns the hyperbolic sine of `x`.
 
@@ -4071,7 +4073,7 @@ sinh(a) # Returns 0.75
 
 ---
 
-[float](class_float.md#class-float) **smoothstep**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float), x: [float](class_float.md#class-float))
+float **smoothstep**(from: float, to: float, x: float)
 
 Returns a smooth cubic Hermite interpolation between `0` and `1`.
 
@@ -4088,7 +4090,7 @@ smoothstep(0, 2, 1.0) # Returns 0.5
 smoothstep(0, 2, 2.0) # Returns 1.0
 ```
 
-Compared to ease() with a curve value of `-1.6521`, smoothstep() returns the smoothest possible curve with no sudden changes in the derivative. If you need to perform more advanced transitions, use [Tween](class_tween.md#class-tween) or [AnimationPlayer](class_animationplayer.md#class-animationplayer).
+Compared to ease() with a curve value of `-1.6521`, smoothstep() returns the smoothest possible curve with no sudden changes in the derivative. If you need to perform more advanced transitions, use Tween or AnimationPlayer.
 
 [Comparison between smoothstep() and ease(x, -1.6521) return values](https://raw.githubusercontent.com/godotengine/godot-docs/master/img/smoothstep_ease_comparison.png)
 
@@ -4096,11 +4098,11 @@ Compared to ease() with a curve value of `-1.6521`, smoothstep() returns the smo
 
 ---
 
-[Variant](class_variant.md#class-variant) **snapped**(x: [Variant](class_variant.md#class-variant), step: [Variant](class_variant.md#class-variant))
+Variant **snapped**(x: Variant, step: Variant)
 
 Returns the multiple of `step` that is the closest to `x`. This can also be used to round a floating-point number to an arbitrary number of decimals.
 
-The returned value is the same type of [Variant](class_variant.md#class-variant) as `step`. Supported types: [int](class_int.md#class-int), [float](class_float.md#class-float), [Vector2](class_vector2.md#class-vector2), [Vector2i](class_vector2i.md#class-vector2i), [Vector3](class_vector3.md#class-vector3), [Vector3i](class_vector3i.md#class-vector3i), [Vector4](class_vector4.md#class-vector4), [Vector4i](class_vector4i.md#class-vector4i).
+The returned value is the same type of Variant as `step`. Supported types: int, float, Vector2, Vector2i, Vector3, Vector3i, Vector4, Vector4i.
 
 ```gdscript
 snapped(100, 32)  # Returns 96
@@ -4111,15 +4113,15 @@ snapped(Vector2(34, 70), Vector2(8, 8))  # Returns (32, 72)
 
 See also ceil(), floor(), and round().
 
-**Note:** For better type safety, use snappedf(), snappedi(), [Vector2.snapped()](class_vector2.md#class-vector2-method-snapped), [Vector2i.snapped()](class_vector2i.md#class-vector2i-method-snapped), [Vector3.snapped()](class_vector3.md#class-vector3-method-snapped), [Vector3i.snapped()](class_vector3i.md#class-vector3i-method-snapped), [Vector4.snapped()](class_vector4.md#class-vector4-method-snapped), or [Vector4i.snapped()](class_vector4i.md#class-vector4i-method-snapped).
+**Note:** For better type safety, use snappedf(), snappedi(), Vector2.snapped(), Vector2i.snapped(), Vector3.snapped(), Vector3i.snapped(), Vector4.snapped(), or Vector4i.snapped().
 
 ---
 
-[float](class_float.md#class-float) **snappedf**(x: [float](class_float.md#class-float), step: [float](class_float.md#class-float))
+float **snappedf**(x: float, step: float)
 
 Returns the multiple of `step` that is the closest to `x`. This can also be used to round a floating-point number to an arbitrary number of decimals.
 
-A type-safe version of snapped(), returning a [float](class_float.md#class-float).
+A type-safe version of snapped(), returning a float.
 
 ```gdscript
 snappedf(32.0, 2.5)  # Returns 32.5
@@ -4128,11 +4130,11 @@ snappedf(3.14159, 0.01)  # Returns 3.14
 
 ---
 
-[int](class_int.md#class-int) **snappedi**(x: [float](class_float.md#class-float), step: [int](class_int.md#class-int))
+int **snappedi**(x: float, step: int)
 
 Returns the multiple of `step` that is the closest to `x`.
 
-A type-safe version of snapped(), returning an [int](class_int.md#class-int).
+A type-safe version of snapped(), returning an int.
 
 ```gdscript
 snappedi(53, 16)  # Returns 48
@@ -4141,7 +4143,7 @@ snappedi(4096, 100)  # Returns 4100
 
 ---
 
-[float](class_float.md#class-float) **sqrt**(x: [float](class_float.md#class-float))
+float **sqrt**(x: float)
 
 Returns the square root of `x`, where `x` is a non-negative number.
 
@@ -4155,7 +4157,7 @@ sqrt(-1)    # Returns NaN
 
 ---
 
-[int](class_int.md#class-int) **step_decimals**(x: [float](class_float.md#class-float))
+int **step_decimals**(x: float)
 
 Returns the position of the first non-zero digit, after the decimal point. Note that the maximum return value is 10, which is a design decision in the implementation.
 
@@ -4167,9 +4169,9 @@ n = step_decimals(0.000000005) # n is 9
 
 ---
 
-[String](class_string.md#class-string) **str**(...)
+String **str**(...) vararg
 
-Converts one or more arguments of any [Variant](class_variant.md#class-variant) type to a [String](class_string.md#class-string) in the best way possible.
+Converts one or more arguments of any Variant type to a String in the best way possible.
 
 ```gdscript
 var a = [10, 20, 30]
@@ -4180,9 +4182,9 @@ print(len(b)) # Prints 12 (the length of the string "[10, 20, 30]").
 
 ---
 
-[Variant](class_variant.md#class-variant) **str_to_var**(string: [String](class_string.md#class-string))
+Variant **str_to_var**(string: String)
 
-Converts a formatted `string` that was returned by var_to_str() to the original [Variant](class_variant.md#class-variant).
+Converts a formatted `string` that was returned by var_to_str() to the original Variant.
 
 GDScript
 
@@ -4202,7 +4204,7 @@ GD.Print(dict["a"]);                              // Prints 1
 
 ---
 
-[float](class_float.md#class-float) **tan**(angle_rad: [float](class_float.md#class-float))
+float **tan**(angle_rad: float)
 
 Returns the tangent of angle `angle_rad` in radians.
 
@@ -4212,7 +4214,7 @@ tan(deg_to_rad(45)) # Returns 1
 
 ---
 
-[float](class_float.md#class-float) **tanh**(x: [float](class_float.md#class-float))
+float **tanh**(x: float)
 
 Returns the hyperbolic tangent of `x`.
 
@@ -4223,13 +4225,13 @@ tanh(a)          # Returns 0.6
 
 ---
 
-[Variant](class_variant.md#class-variant) **type_convert**(variant: [Variant](class_variant.md#class-variant), type: [int](class_int.md#class-int))
+Variant **type_convert**(variant: Variant, type: int)
 
-Converts the given `variant` to the given `type`, using the Variant.Type values. This method is generous with how it handles types, it can automatically convert between array types, convert numeric [String](class_string.md#class-string)s to [int](class_int.md#class-int), and converting most things to [String](class_string.md#class-string).
+Converts the given `variant` to the given `type`, using the Variant.Type values. This method is generous with how it handles types, it can automatically convert between array types, convert numeric Strings to int, and converting most things to String.
 
-If the type conversion cannot be done, this method will return the default value for that type, for example converting [Rect2](class_rect2.md#class-rect2) to [Vector2](class_vector2.md#class-vector2) will always return [Vector2.ZERO](class_vector2.md#class-vector2-constant-zero). This method will never show error messages as long as `type` is a valid Variant type.
+If the type conversion cannot be done, this method will return the default value for that type, for example converting Rect2 to Vector2 will always return Vector2.ZERO. This method will never show error messages as long as `type` is a valid Variant type.
 
-The returned value is a [Variant](class_variant.md#class-variant), but the data inside and its type will be the same as the requested type.
+The returned value is a Variant, but the data inside and its type will be the same as the requested type.
 
 ```gdscript
 type_convert("Hi!", TYPE_INT) # Returns 0
@@ -4241,7 +4243,7 @@ type_convert("Hi!", TYPE_NIL) # Returns null
 
 ---
 
-[String](class_string.md#class-string) **type_string**(type: [int](class_int.md#class-int))
+String **type_string**(type: int)
 
 Returns a human-readable name of the given `type`, using the Variant.Type values.
 
@@ -4255,7 +4257,7 @@ See also typeof().
 
 ---
 
-[int](class_int.md#class-int) **typeof**(variable: [Variant](class_variant.md#class-variant))
+int **typeof**(variable: Variant)
 
 Returns the internal type of the given `variable`, using the Variant.Type values.
 
@@ -4273,27 +4275,27 @@ See also type_string().
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **var_to_bytes**(variable: [Variant](class_variant.md#class-variant))
+PackedByteArray **var_to_bytes**(variable: Variant)
 
-Encodes a [Variant](class_variant.md#class-variant) value to a byte array, without encoding objects. Deserialization can be done with bytes_to_var().
+Encodes a Variant value to a byte array, without encoding objects. Deserialization can be done with bytes_to_var().
 
 **Note:** If you need object serialization, see var_to_bytes_with_objects().
 
-**Note:** Encoding [Callable](class_callable.md#class-callable) is not supported and will result in an empty value, regardless of the data.
+**Note:** Encoding Callable is not supported and will result in an empty value, regardless of the data.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **var_to_bytes_with_objects**(variable: [Variant](class_variant.md#class-variant))
+PackedByteArray **var_to_bytes_with_objects**(variable: Variant)
 
-Encodes a [Variant](class_variant.md#class-variant) value to a byte array. Encoding objects is allowed (and can potentially include executable code). Deserialization can be done with bytes_to_var_with_objects().
+Encodes a Variant value to a byte array. Encoding objects is allowed (and can potentially include executable code). Deserialization can be done with bytes_to_var_with_objects().
 
-**Note:** Encoding [Callable](class_callable.md#class-callable) is not supported and will result in an empty value, regardless of the data.
+**Note:** Encoding Callable is not supported and will result in an empty value, regardless of the data.
 
 ---
 
-[String](class_string.md#class-string) **var_to_str**(variable: [Variant](class_variant.md#class-variant))
+String **var_to_str**(variable: Variant)
 
-Converts a [Variant](class_variant.md#class-variant) `variable` to a formatted [String](class_string.md#class-string) that can then be parsed using str_to_var().
+Converts a Variant `variable` to a formatted String that can then be parsed using str_to_var().
 
 GDScript
 
@@ -4318,23 +4320,23 @@ Prints:
 }
 ```
 
-**Note:** Converting [Signal](class_signal.md#class-signal) or [Callable](class_callable.md#class-callable) is not supported and will result in an empty value for these types, regardless of their data.
+**Note:** Converting Signal or Callable is not supported and will result in an empty value for these types, regardless of their data.
 
 ---
 
-[Variant](class_variant.md#class-variant) **weakref**(obj: [Variant](class_variant.md#class-variant))
+Variant **weakref**(obj: Variant)
 
-Returns a [WeakRef](class_weakref.md#class-weakref) instance holding a weak reference to `obj`. Returns an empty [WeakRef](class_weakref.md#class-weakref) instance if `obj` is `null`. Prints an error and returns `null` if `obj` is neither [Object](class_object.md#class-object)-derived nor `null`.
+Returns a WeakRef instance holding a weak reference to `obj`. Returns an empty WeakRef instance if `obj` is `null`. Prints an error and returns `null` if `obj` is neither Object-derived nor `null`.
 
 A weak reference to an object is not enough to keep the object alive: when the only remaining references to a referent are weak references, garbage collection is free to destroy the referent and reuse its memory for something else. However, until the object is actually destroyed the weak reference may return the object even if there are no strong references to it.
 
 ---
 
-[Variant](class_variant.md#class-variant) **wrap**(value: [Variant](class_variant.md#class-variant), min: [Variant](class_variant.md#class-variant), max: [Variant](class_variant.md#class-variant))
+Variant **wrap**(value: Variant, min: Variant, max: Variant)
 
-Wraps the [Variant](class_variant.md#class-variant) `value` between `min` and `max`. `min` is *inclusive* while `max` is *exclusive*. This can be used for creating loop-like behavior or infinite surfaces.
+Wraps the Variant `value` between `min` and `max`. `min` is *inclusive* while `max` is *exclusive*. This can be used for creating loop-like behavior or infinite surfaces.
 
-Variant types [int](class_int.md#class-int) and [float](class_float.md#class-float) are supported. If any of the arguments is [float](class_float.md#class-float), this function returns a [float](class_float.md#class-float), otherwise it returns an [int](class_int.md#class-int).
+Variant types int and float are supported. If any of the arguments is float, this function returns a float, otherwise it returns an int.
 
 ```gdscript
 var a = wrap(4, 5, 10)
@@ -4349,7 +4351,7 @@ var a = wrap(10.5, 5, 10)
 
 ---
 
-[float](class_float.md#class-float) **wrapf**(value: [float](class_float.md#class-float), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))
+float **wrapf**(value: float, min: float, max: float)
 
 Wraps the float `value` between `min` and `max`. `min` is *inclusive* while `max` is *exclusive*. This can be used for creating loop-like behavior or infinite surfaces.
 
@@ -4372,7 +4374,7 @@ angle = wrapf(angle + 0.1, -PI, PI)
 
 ---
 
-[int](class_int.md#class-int) **wrapi**(value: [int](class_int.md#class-int), min: [int](class_int.md#class-int), max: [int](class_int.md#class-int))
+int **wrapi**(value: int, min: int, max: int)
 
 Wraps the integer `value` between `min` and `max`. `min` is *inclusive* while `max` is *exclusive*. This can be used for creating loop-like behavior or infinite surfaces.
 

@@ -12,9 +12,9 @@ a comfortable place for the user.
 Even with depth information there are headsets with slanted displays that make it impossible
 for the standard 2D pipeline to correctly render the 2D elements.
 
-The solution then is to render the UI to a [SubViewport](../../classes/class_subviewport.md#class-subviewport)
-and display the result of this using a [ViewportTexture](../../classes/class_viewporttexture.md#class-viewporttexture) on a 3D mesh.
-The [QuadMesh](../../classes/class_quadmesh.md#class-quadmesh) is a suitable option for this.
+The solution then is to render the UI to a SubViewport
+and display the result of this using a ViewportTexture on a 3D mesh.
+The QuadMesh is a suitable option for this.
 
 #### NOTE
 See the [GUI in 3D](https://github.com/godotengine/godot-demo-projects/tree/master/viewport/gui_in_3d)
@@ -43,9 +43,9 @@ not be shown when you have a spectator view on the desktop.
 
 There are currently 3 nodes that expose this functionality:
 
-- [OpenXRCompositionLayerCylinder](../../classes/class_openxrcompositionlayercylinder.md#class-openxrcompositionlayercylinder) shows the contents of the SubViewport on the inside of a cylinder (or "slice" of a cylinder).
-- [OpenXRCompositionLayerEquirect](../../classes/class_openxrcompositionlayerequirect.md#class-openxrcompositionlayerequirect) shows the contents of the SubViewport on the interior of a sphere (or "slice" of a sphere).
-- [OpenXRCompositionLayerQuad](../../classes/class_openxrcompositionlayerquad.md#class-openxrcompositionlayerquad) shows the contents of the SubViewport on a flat rectangle.
+- OpenXRCompositionLayerCylinder shows the contents of the SubViewport on the inside of a cylinder (or "slice" of a cylinder).
+- OpenXRCompositionLayerEquirect shows the contents of the SubViewport on the interior of a sphere (or "slice" of a sphere).
+- OpenXRCompositionLayerQuad shows the contents of the SubViewport on a flat rectangle.
 
 ## Setting up the SubViewport
 
@@ -56,7 +56,7 @@ For our example we do mark the viewport as transparent.
 You can now create the 2D UI by adding child nodes to the SubViewport as you normally would.
 It is advisable to save the 2D UI in a subscene, this makes it easier to do your layout.
 
-![image](img/openxr_composition_layer_subviewport.webp)
+![](img/openxr_composition_layer_subviewport.webp)
 
 #### WARNING
 The update mode "When Visible" will not work as Godot can't determine whether
@@ -67,7 +67,7 @@ When assigning our viewport to a composition layer Godot will automatically adju
 
 The second step is adding our composition layer.
 We can add the correct composition layer node as a child node of
-our [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
+our XROrigin3D node.
 This is very important as the XR runtime positions everything in relation to our origin.
 
 We want to position the composition layer so it is at eye height and roughly 1 to 1.5 meters
@@ -75,7 +75,7 @@ away from the player.
 
 We now assign the SubViewport to the `Layer Viewport` property and enable Alpha Blend.
 
-![image](img/openxr_composition_layer_quad.webp)
+![](img/openxr_composition_layer_quad.webp)
 
 #### NOTE
 As the player can walk away from the origin point,
@@ -188,7 +188,7 @@ If so, we check if our button is pressed and place our pointer at our intersecti
 ```
 
 If we were intersecting in our previous process call and our pointer has moved,
-we prepare an [InputEventMouseMotion](../../classes/class_inputeventmousemotion.md#class-inputeventmousemotion) object
+we prepare an InputEventMouseMotion object
 to simulate our mouse moving and send that to our viewport for further processing.
 
 ```gdscript
@@ -209,7 +209,7 @@ to simulate our mouse moving and send that to our viewport for further processin
 ```
 
 If we've just released our button we also prepare
-an [InputEventMouseButton](../../classes/class_inputeventmousebutton.md#class-inputeventmousebutton) object
+an InputEventMouseButton object
 to simulate a button release and send that to our viewport for further processing.
 
 ```gdscript
@@ -227,7 +227,7 @@ to simulate a button release and send that to our viewport for further processin
 ```
 
 Or if we've just pressed our button we prepare
-an [InputEventMouseButton](../../classes/class_inputeventmousebutton.md#class-inputeventmousebutton) object
+an InputEventMouseButton object
 to simulate a button press and send that to our viewport for further processing.
 
 ```gdscript
@@ -280,4 +280,7 @@ while anything in front of our viewport will be rendered as usual.
 You also need to set `Sort Order` to a negative value,
 the XR compositor will now draw the viewport first, and then overlay our rendering result.
 
-![image](img/openxr_composition_layer_hole_punch.webp)
+![](img/openxr_composition_layer_hole_punch.webp)
+
+*Use case showing how the user's hand is incorrectly obscured
+by a composition layer when hole punching is not used.*

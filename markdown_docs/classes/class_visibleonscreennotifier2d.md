@@ -1,8 +1,8 @@
 # VisibleOnScreenNotifier2D
 
-**Inherits:** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node2D **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [VisibleOnScreenEnabler2D](class_visibleonscreenenabler2d.md#class-visibleonscreenenabler2d)
+**Inherited By:** VisibleOnScreenEnabler2D
 
 A rectangular region of 2D space that detects whether it is visible on screen.
 
@@ -10,9 +10,9 @@ A rectangular region of 2D space that detects whether it is visible on screen.
 
 **VisibleOnScreenNotifier2D** represents a rectangular region of 2D space. When any part of this region becomes visible on screen or in a viewport, it will emit a screen_entered signal, and likewise it will emit a screen_exited signal when no part of it remains visible.
 
-If you want a node to be enabled automatically when this region is visible on screen, use [VisibleOnScreenEnabler2D](class_visibleonscreenenabler2d.md#class-visibleonscreenenabler2d).
+If you want a node to be enabled automatically when this region is visible on screen, use VisibleOnScreenEnabler2D.
 
-**Note:** **VisibleOnScreenNotifier2D** uses the render culling code to determine whether it's visible on screen, so it won't function unless [CanvasItem.visible](class_canvasitem.md#class-canvasitem-property-visible) is set to `true`.
+**Note:** **VisibleOnScreenNotifier2D** uses the render culling code to determine whether it's visible on screen, so it won't function unless CanvasItem.visible is set to `true`.
 
 ## Tutorials
 
@@ -20,14 +20,16 @@ If you want a node to be enabled automatically when this region is visible on sc
 
 ## Properties
 
-| [Rect2](class_rect2.md#class-rect2)   | rect           | `Rect2(-10, -10, 20, 20)`   |
-|---------------------------------------|------------------------------------------------------------------|-----------------------------|
-| [bool](class_bool.md#class-bool)      | show_rect | `true`                      |
+| | | |
+|---|---|---|
+| Rect2 | rect | `Rect2(-10, -10, 20, 20)` |
+| bool | show_rect | `true` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | is_on_screen()    |
-|------------------------------------|---------------------------------------------------------------------------|
+| | |
+|---|---|
+| bool | is_on_screen() const |
 
 ---
 
@@ -47,19 +49,19 @@ Emitted when the VisibleOnScreenNotifier2D exits the screen.
 
 ## Property Descriptions
 
-[Rect2](class_rect2.md#class-rect2) **rect** = `Rect2(-10, -10, 20, 20)`
+Rect2 **rect** = `Rect2(-10, -10, 20, 20)`
 
--  **set_rect**(value: [Rect2](class_rect2.md#class-rect2))
-- [Rect2](class_rect2.md#class-rect2) **get_rect**()
+- void **set_rect**(value: Rect2)
+- Rect2 **get_rect**()
 
 The VisibleOnScreenNotifier2D's bounding rectangle.
 
 ---
 
-[bool](class_bool.md#class-bool) **show_rect** = `true`
+bool **show_rect** = `true`
 
--  **set_show_rect**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_showing_rect**()
+- void **set_show_rect**(value: bool)
+- bool **is_showing_rect**()
 
 If `true`, shows the rectangle area of rect in the editor with a translucent magenta fill. Unlike changing the visibility of the VisibleOnScreenNotifier2D, this does not affect the screen culling detection.
 
@@ -67,7 +69,7 @@ If `true`, shows the rectangle area of rect in the editor with a translucent mag
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **is_on_screen**()
+bool **is_on_screen**() const
 
 If `true`, the bounding rectangle is on the screen.
 

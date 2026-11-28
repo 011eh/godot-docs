@@ -2,9 +2,9 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node3D **<** Node **<** Object
 
-**Inherited By:** [OpenXRCompositionLayerCylinder](class_openxrcompositionlayercylinder.md#class-openxrcompositionlayercylinder), [OpenXRCompositionLayerEquirect](class_openxrcompositionlayerequirect.md#class-openxrcompositionlayerequirect), [OpenXRCompositionLayerQuad](class_openxrcompositionlayerquad.md#class-openxrcompositionlayerquad)
+**Inherited By:** OpenXRCompositionLayerCylinder, OpenXRCompositionLayerEquirect, OpenXRCompositionLayerQuad
 
 The parent class of all OpenXR composition layer nodes.
 
@@ -12,37 +12,39 @@ The parent class of all OpenXR composition layer nodes.
 
 Composition layers allow 2D viewports to be displayed inside of the headset by the XR compositor through special projections that retain their quality. This allows for rendering clear text while keeping the layer at a native resolution.
 
-**Note:** If the OpenXR runtime doesn't support the given composition layer type, a fallback mesh can be generated with a [ViewportTexture](class_viewporttexture.md#class-viewporttexture), in order to emulate the composition layer.
+**Note:** If the OpenXR runtime doesn't support the given composition layer type, a fallback mesh can be generated with a ViewportTexture, in order to emulate the composition layer.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                            | alpha_blend                                         | `false`                |
-|-------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|------------------------|
-| [Vector2i](class_vector2i.md#class-vector2i)                | android_surface_size                       | `Vector2i(1024, 1024)` |
-| [bool](class_bool.md#class-bool)                            | enable_hole_punch                             | `false`                |
-| EyeVisibility | eye_visibility                                   | `0`                    |
-| [SubViewport](class_subviewport.md#class-subviewport)       | layer_viewport                                   |                        |
-| [bool](class_bool.md#class-bool)                            | protected_content                             | `false`                |
-| [int](class_int.md#class-int)                               | sort_order                                           | `1`                    |
-| Swizzle             | swapchain_state_alpha_swizzle     | `3`                    |
-| Swizzle             | swapchain_state_blue_swizzle       | `2`                    |
-| [Color](class_color.md#class-color)                         | swapchain_state_border_color       | `Color(0, 0, 0, 0)`    |
-| Swizzle             | swapchain_state_green_swizzle     | `1`                    |
-| Wrap                   | swapchain_state_horizontal_wrap | `0`                    |
-| Filter               | swapchain_state_mag_filter           | `1`                    |
-| [float](class_float.md#class-float)                         | swapchain_state_max_anisotropy   | `1.0`                  |
-| Filter               | swapchain_state_min_filter           | `1`                    |
-| MipmapMode       | swapchain_state_mipmap_mode         | `2`                    |
-| Swizzle             | swapchain_state_red_swizzle         | `0`                    |
-| Wrap                   | swapchain_state_vertical_wrap     | `0`                    |
-| [bool](class_bool.md#class-bool)                            | use_android_surface                         | `false`                |
+| | | |
+|---|---|---|
+| bool | alpha_blend | `false` |
+| Vector2i | android_surface_size | `Vector2i(1024, 1024)` |
+| bool | enable_hole_punch | `false` |
+| EyeVisibility | eye_visibility | `0` |
+| SubViewport | layer_viewport | |
+| bool | protected_content | `false` |
+| int | sort_order | `1` |
+| Swizzle | swapchain_state_alpha_swizzle | `3` |
+| Swizzle | swapchain_state_blue_swizzle | `2` |
+| Color | swapchain_state_border_color | `Color(0, 0, 0, 0)` |
+| Swizzle | swapchain_state_green_swizzle | `1` |
+| Wrap | swapchain_state_horizontal_wrap | `0` |
+| Filter | swapchain_state_mag_filter | `1` |
+| float | swapchain_state_max_anisotropy | `1.0` |
+| Filter | swapchain_state_min_filter | `1` |
+| MipmapMode | swapchain_state_mipmap_mode | `2` |
+| Swizzle | swapchain_state_red_swizzle | `0` |
+| Wrap | swapchain_state_vertical_wrap | `0` |
+| bool | use_android_surface | `false` |
 
 ## Methods
 
-| [JavaObject](class_javaobject.md#class-javaobject)   | get_android_surface()                                                                                              |
-|------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Vector2](class_vector2.md#class-vector2)            | intersects_ray(origin: [Vector3](class_vector3.md#class-vector3), direction: [Vector3](class_vector3.md#class-vector3)) |
-| [bool](class_bool.md#class-bool)                     | is_natively_supported()                                                                                          |
+| | |
+|---|---|
+| JavaObject | get_android_surface() |
+| Vector2 | intersects_ray(origin: Vector3, direction: Vector3) const |
+| bool | is_natively_supported() const |
 
 ---
 
@@ -154,30 +156,30 @@ The layer is visible only to the right eye.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **alpha_blend** = `false`
+bool **alpha_blend** = `false`
 
--  **set_alpha_blend**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_alpha_blend**()
+- void **set_alpha_blend**(value: bool)
+- bool **get_alpha_blend**()
 
 Enables the blending the layer using its alpha channel.
 
-Can be combined with [Viewport.transparent_bg](class_viewport.md#class-viewport-property-transparent-bg) to give the layer a transparent background.
+Can be combined with Viewport.transparent_bg to give the layer a transparent background.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **android_surface_size** = `Vector2i(1024, 1024)`
+Vector2i **android_surface_size** = `Vector2i(1024, 1024)`
 
--  **set_android_surface_size**(value: [Vector2i](class_vector2i.md#class-vector2i))
-- [Vector2i](class_vector2i.md#class-vector2i) **get_android_surface_size**()
+- void **set_android_surface_size**(value: Vector2i)
+- Vector2i **get_android_surface_size**()
 
 The size of the Android surface to create if use_android_surface is enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **enable_hole_punch** = `false`
+bool **enable_hole_punch** = `false`
 
--  **set_enable_hole_punch**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_enable_hole_punch**()
+- void **set_enable_hole_punch**(value: bool)
+- bool **get_enable_hole_punch**()
 
 Enables a technique called "hole punching", which allows putting the composition layer behind the main projection layer (i.e. setting sort_order to a negative value) while "punching a hole" through everything rendered by Godot so that the layer is still visible.
 
@@ -187,7 +189,7 @@ This can be used to create the illusion that the composition layer exists in the
 
 EyeVisibility **eye_visibility** = `0`
 
--  **set_eye_visibility**(value: EyeVisibility)
+- void **set_eye_visibility**(value: EyeVisibility)
 - EyeVisibility **get_eye_visibility**()
 
 The eye(s) the composition layer is visible to.
@@ -196,19 +198,19 @@ The eye(s) the composition layer is visible to.
 
 ---
 
-[SubViewport](class_subviewport.md#class-subviewport) **layer_viewport**
+SubViewport **layer_viewport**
 
--  **set_layer_viewport**(value: [SubViewport](class_subviewport.md#class-subviewport))
-- [SubViewport](class_subviewport.md#class-subviewport) **get_layer_viewport**()
+- void **set_layer_viewport**(value: SubViewport)
+- SubViewport **get_layer_viewport**()
 
-The [SubViewport](class_subviewport.md#class-subviewport) to render on the composition layer.
+The SubViewport to render on the composition layer.
 
 ---
 
-[bool](class_bool.md#class-bool) **protected_content** = `false`
+bool **protected_content** = `false`
 
--  **set_protected_content**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_protected_content**()
+- void **set_protected_content**(value: bool)
+- bool **is_protected_content**()
 
 If enabled, the OpenXR swapchain will be created with the `XR_SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT` flag, which will protect its contents from CPU access.
 
@@ -216,10 +218,10 @@ When used with an Android Surface, this may allow DRM content to be presented, a
 
 ---
 
-[int](class_int.md#class-int) **sort_order** = `1`
+int **sort_order** = `1`
 
--  **set_sort_order**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sort_order**()
+- void **set_sort_order**(value: int)
+- int **get_sort_order**()
 
 The sort order for this composition layer. Higher numbers will be shown in front of lower numbers.
 
@@ -229,7 +231,7 @@ The sort order for this composition layer. Higher numbers will be shown in front
 
 Swizzle **swapchain_state_alpha_swizzle** = `3`
 
--  **set_alpha_swizzle**(value: Swizzle)
+- void **set_alpha_swizzle**(value: Swizzle)
 - Swizzle **get_alpha_swizzle**()
 
 The swizzle value for the alpha channel of the swapchain state.
@@ -240,7 +242,7 @@ The swizzle value for the alpha channel of the swapchain state.
 
 Swizzle **swapchain_state_blue_swizzle** = `2`
 
--  **set_blue_swizzle**(value: Swizzle)
+- void **set_blue_swizzle**(value: Swizzle)
 - Swizzle **get_blue_swizzle**()
 
 The swizzle value for the blue channel of the swapchain state.
@@ -249,10 +251,10 @@ The swizzle value for the blue channel of the swapchain state.
 
 ---
 
-[Color](class_color.md#class-color) **swapchain_state_border_color** = `Color(0, 0, 0, 0)`
+Color **swapchain_state_border_color** = `Color(0, 0, 0, 0)`
 
--  **set_border_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_border_color**()
+- void **set_border_color**(value: Color)
+- Color **get_border_color**()
 
 The border color of the swapchain state that is used when the wrap mode clamps to the border.
 
@@ -262,7 +264,7 @@ The border color of the swapchain state that is used when the wrap mode clamps t
 
 Swizzle **swapchain_state_green_swizzle** = `1`
 
--  **set_green_swizzle**(value: Swizzle)
+- void **set_green_swizzle**(value: Swizzle)
 - Swizzle **get_green_swizzle**()
 
 The swizzle value for the green channel of the swapchain state.
@@ -273,7 +275,7 @@ The swizzle value for the green channel of the swapchain state.
 
 Wrap **swapchain_state_horizontal_wrap** = `0`
 
--  **set_horizontal_wrap**(value: Wrap)
+- void **set_horizontal_wrap**(value: Wrap)
 - Wrap **get_horizontal_wrap**()
 
 The horizontal wrap mode of the swapchain state.
@@ -284,7 +286,7 @@ The horizontal wrap mode of the swapchain state.
 
 Filter **swapchain_state_mag_filter** = `1`
 
--  **set_mag_filter**(value: Filter)
+- void **set_mag_filter**(value: Filter)
 - Filter **get_mag_filter**()
 
 The magnification filter of the swapchain state.
@@ -293,10 +295,10 @@ The magnification filter of the swapchain state.
 
 ---
 
-[float](class_float.md#class-float) **swapchain_state_max_anisotropy** = `1.0`
+float **swapchain_state_max_anisotropy** = `1.0`
 
--  **set_max_anisotropy**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_max_anisotropy**()
+- void **set_max_anisotropy**(value: float)
+- float **get_max_anisotropy**()
 
 The max anisotropy of the swapchain state.
 
@@ -306,7 +308,7 @@ The max anisotropy of the swapchain state.
 
 Filter **swapchain_state_min_filter** = `1`
 
--  **set_min_filter**(value: Filter)
+- void **set_min_filter**(value: Filter)
 - Filter **get_min_filter**()
 
 The minification filter of the swapchain state.
@@ -317,7 +319,7 @@ The minification filter of the swapchain state.
 
 MipmapMode **swapchain_state_mipmap_mode** = `2`
 
--  **set_mipmap_mode**(value: MipmapMode)
+- void **set_mipmap_mode**(value: MipmapMode)
 - MipmapMode **get_mipmap_mode**()
 
 The mipmap mode of the swapchain state.
@@ -328,7 +330,7 @@ The mipmap mode of the swapchain state.
 
 Swizzle **swapchain_state_red_swizzle** = `0`
 
--  **set_red_swizzle**(value: Swizzle)
+- void **set_red_swizzle**(value: Swizzle)
 - Swizzle **get_red_swizzle**()
 
 The swizzle value for the red channel of the swapchain state.
@@ -339,7 +341,7 @@ The swizzle value for the red channel of the swapchain state.
 
 Wrap **swapchain_state_vertical_wrap** = `0`
 
--  **set_vertical_wrap**(value: Wrap)
+- void **set_vertical_wrap**(value: Wrap)
 - Wrap **get_vertical_wrap**()
 
 The vertical wrap mode of the swapchain state.
@@ -348,10 +350,10 @@ The vertical wrap mode of the swapchain state.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_android_surface** = `false`
+bool **use_android_surface** = `false`
 
--  **set_use_android_surface**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_use_android_surface**()
+- void **set_use_android_surface**(value: bool)
+- bool **get_use_android_surface**()
 
 If enabled, an Android surface will be created (with the dimensions from android_surface_size) which will provide the 2D content for the composition layer, rather than using layer_viewport.
 
@@ -363,15 +365,15 @@ See get_android_surface() for information about how to get the surface so that y
 
 ## Method Descriptions
 
-[JavaObject](class_javaobject.md#class-javaobject) **get_android_surface**()
+JavaObject **get_android_surface**()
 
-Returns a [JavaObject](class_javaobject.md#class-javaobject) representing an `android.view.Surface` if use_android_surface is enabled and OpenXR has created the surface. Otherwise, this will return `null`.
+Returns a JavaObject representing an `android.view.Surface` if use_android_surface is enabled and OpenXR has created the surface. Otherwise, this will return `null`.
 
 **Note:** The surface can only be created during an active OpenXR session. So, if use_android_surface is enabled outside of an OpenXR session, it won't be created until a new session fully starts.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **intersects_ray**(origin: [Vector3](class_vector3.md#class-vector3), direction: [Vector3](class_vector3.md#class-vector3))
+Vector2 **intersects_ray**(origin: Vector3, direction: Vector3) const
 
 Returns UV coordinates where the given ray intersects with the composition layer. `origin` and `direction` must be in global space.
 
@@ -379,7 +381,7 @@ Returns `Vector2(-1.0, -1.0)` if the ray doesn't intersect.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_natively_supported**()
+bool **is_natively_supported**() const
 
 Returns `true` if the OpenXR runtime natively supports this composition layer type.
 

@@ -1,8 +1,8 @@
 # VisualShaderNodeTransformCompose
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-Composes a [Transform3D](class_transform3d.md#class-transform3d) from four [Vector3](class_vector3.md#class-vector3)s within the visual shader graph.
+Composes a Transform3D from four Vector3s within the visual shader graph.
 
 ## Description
 

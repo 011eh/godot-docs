@@ -1,6 +1,6 @@
 # OpenXRRenderModel
 
-**Inherits:** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node3D **<** Node **<** Object
 
 This node will display an OpenXR render model.
 
@@ -12,13 +12,15 @@ Render models were introduced to allow showing the correct model for the control
 
 ## Properties
 
-| [RID](class_rid.md#class-rid)   | render_model   | `RID()`   |
-|---------------------------------|------------------------------------------------------------------|-----------|
+| | | |
+|---|---|---|
+| RID | render_model | `RID()` |
 
 ## Methods
 
-| [String](class_string.md#class-string)   | get_top_level_path()    |
-|------------------------------------------|-------------------------------------------------------------------------------|
+| | |
+|---|---|
+| String | get_top_level_path() const |
 
 ---
 
@@ -32,17 +34,17 @@ Emitted when the top level path of this render model has changed.
 
 ## Property Descriptions
 
-[RID](class_rid.md#class-rid) **render_model** = `RID()`
+RID **render_model** = `RID()`
 
--  **set_render_model**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_render_model**()
+- void **set_render_model**(value: RID)
+- RID **get_render_model**()
 
-The render model RID for the render model to load, as returned by [OpenXRRenderModelExtension.render_model_create()](class_openxrrendermodelextension.md#class-openxrrendermodelextension-method-render-model-create) or [OpenXRRenderModelExtension.render_model_get_all()](class_openxrrendermodelextension.md#class-openxrrendermodelextension-method-render-model-get-all).
+The render model RID for the render model to load, as returned by OpenXRRenderModelExtension.render_model_create() or OpenXRRenderModelExtension.render_model_get_all().
 
 ---
 
 ## Method Descriptions
 
-[String](class_string.md#class-string) **get_top_level_path**()
+String **get_top_level_path**() const
 
 Returns the top level path related to this render model.

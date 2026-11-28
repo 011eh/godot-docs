@@ -1,26 +1,27 @@
 # JointLimitationCone3D
 
-**Inherits:** [JointLimitation3D](class_jointlimitation3d.md#class-jointlimitation3d) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** JointLimitation3D **<** Resource **<** RefCounted **<** Object
 
-A cone shape limitation that interacts with [ChainIK3D](class_chainik3d.md#class-chainik3d).
+A cone shape limitation that interacts with ChainIK3D.
 
 ## Description
 
-A cone shape limitation that interacts with [ChainIK3D](class_chainik3d.md#class-chainik3d).
+A cone shape limitation that interacts with ChainIK3D.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | angle   | `1.5707964`   |
-|---------------------------------------|--------------------------------------------------------|---------------|
+| | | |
+|---|---|---|
+| float | angle | `1.5707964` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **angle** = `1.5707964`
+float **angle** = `1.5707964`
 
--  **set_angle**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_angle**()
+- void **set_angle**(value: float)
+- float **get_angle**()
 
 The radius range of the hole made by the cone.
 

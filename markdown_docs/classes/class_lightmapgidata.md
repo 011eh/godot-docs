@@ -1,29 +1,31 @@
 # LightmapGIData
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Contains baked lightmap and dynamic object probe data for [LightmapGI](class_lightmapgi.md#class-lightmapgi).
+Contains baked lightmap and dynamic object probe data for LightmapGI.
 
 ## Description
 
-**LightmapGIData** contains baked lightmap and dynamic object probe data for [LightmapGI](class_lightmapgi.md#class-lightmapgi). It is replaced every time lightmaps are baked in [LightmapGI](class_lightmapgi.md#class-lightmapgi).
+**LightmapGIData** contains baked lightmap and dynamic object probe data for LightmapGI. It is replaced every time lightmaps are baked in LightmapGI.
 
 ## Properties
 
-| [TextureLayered](class_texturelayered.md#class-texturelayered)                                      | light_texture             |      |
-|-----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|------|
-| [Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)] | lightmap_textures     | `[]` |
-| [Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)] | shadowmask_textures | `[]` |
+| | | |
+|---|---|---|
+| TextureLayered | light_texture | |
+| Array[TextureLayered] | lightmap_textures | `[]` |
+| Array[TextureLayered] | shadowmask_textures | `[]` |
 
 ## Methods
 
-|                                              | add_user(path: [NodePath](class_nodepath.md#class-nodepath), uv_scale: [Rect2](class_rect2.md#class-rect2), slice_index: [int](class_int.md#class-int), sub_instance: [int](class_int.md#class-int))   |
-|----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                              | clear_users()                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                | get_user_count()                                                                                                                                                                                 |
-| [NodePath](class_nodepath.md#class-nodepath) | get_user_path(user_idx: [int](class_int.md#class-int))                                                                                                                                            |
-| [bool](class_bool.md#class-bool)             | is_using_spherical_harmonics()                                                                                                                                                     |
-|                                              | set_uses_spherical_harmonics(uses_spherical_harmonics: [bool](class_bool.md#class-bool))                                                                                           |
+| | |
+|---|---|
+| void | add_user(path: NodePath, uv_scale: Rect2, slice_index: int, sub_instance: int) |
+| void | clear_users() |
+| int | get_user_count() const |
+| NodePath | get_user_path(user_idx: int) const |
+| bool | is_using_spherical_harmonics() const |
+| void | set_uses_spherical_harmonics(uses_spherical_harmonics: bool) |
 
 ---
 
@@ -37,7 +39,7 @@ Shadowmasking is disabled. No shadowmask texture will be created when baking lig
 
 ShadowmaskMode **SHADOWMASK_MODE_REPLACE** = `1`
 
-Shadowmasking is enabled. Directional shadows that are outside the [DirectionalLight3D.directional_shadow_max_distance](class_directionallight3d.md#class-directionallight3d-property-directional-shadow-max-distance) will be rendered using the shadowmask texture. Shadows that are inside the range will be rendered using real-time shadows exclusively. This mode allows for more precise real-time shadows up close, without the potential "smearing" effect that can occur when using lightmaps with a high texel size. The downside is that when the camera moves fast, the transition between the real-time light and shadowmask can be obvious. Also, objects that only have shadows baked in the shadowmask (and no real-time shadows) won't display any shadows up close.
+Shadowmasking is enabled. Directional shadows that are outside the DirectionalLight3D.directional_shadow_max_distance will be rendered using the shadowmask texture. Shadows that are inside the range will be rendered using real-time shadows exclusively. This mode allows for more precise real-time shadows up close, without the potential "smearing" effect that can occur when using lightmaps with a high texel size. The downside is that when the camera moves fast, the transition between the real-time light and shadowmask can be obvious. Also, objects that only have shadows baked in the shadowmask (and no real-time shadows) won't display any shadows up close.
 
 ShadowmaskMode **SHADOWMASK_MODE_OVERLAY** = `2`
 
@@ -47,10 +49,10 @@ Shadowmasking is enabled. Directional shadows will be rendered with real-time sh
 
 ## Property Descriptions
 
-[TextureLayered](class_texturelayered.md#class-texturelayered) **light_texture**
+TextureLayered **light_texture**
 
--  **set_light_texture**(value: [TextureLayered](class_texturelayered.md#class-texturelayered))
-- [TextureLayered](class_texturelayered.md#class-texturelayered) **get_light_texture**()
+- void **set_light_texture**(value: TextureLayered)
+- TextureLayered **get_light_texture**()
 
 **Deprecated:** The lightmap atlas can now contain multiple textures. See lightmap_textures.
 
@@ -58,19 +60,19 @@ The lightmap atlas texture generated by the lightmapper.
 
 ---
 
-[Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)] **lightmap_textures** = `[]`
+Array[TextureLayered] **lightmap_textures** = `[]`
 
--  **set_lightmap_textures**(value: [Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)])
-- [Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)] **get_lightmap_textures**()
+- void **set_lightmap_textures**(value: Array[TextureLayered])
+- Array[TextureLayered] **get_lightmap_textures**()
 
 The lightmap atlas textures generated by the lightmapper.
 
 ---
 
-[Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)] **shadowmask_textures** = `[]`
+Array[TextureLayered] **shadowmask_textures** = `[]`
 
--  **set_shadowmask_textures**(value: [Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)])
-- [Array](class_array.md#class-array)[[TextureLayered](class_texturelayered.md#class-texturelayered)] **get_shadowmask_textures**()
+- void **set_shadowmask_textures**(value: Array[TextureLayered])
+- Array[TextureLayered] **get_shadowmask_textures**()
 
 The shadowmask atlas textures generated by the lightmapper.
 
@@ -78,37 +80,37 @@ The shadowmask atlas textures generated by the lightmapper.
 
 ## Method Descriptions
 
- **add_user**(path: [NodePath](class_nodepath.md#class-nodepath), uv_scale: [Rect2](class_rect2.md#class-rect2), slice_index: [int](class_int.md#class-int), sub_instance: [int](class_int.md#class-int))
+void **add_user**(path: NodePath, uv_scale: Rect2, slice_index: int, sub_instance: int)
 
 Adds an object that is considered baked within this **LightmapGIData**.
 
 ---
 
- **clear_users**()
+void **clear_users**()
 
 Clear all objects that are considered baked within this **LightmapGIData**.
 
 ---
 
-[int](class_int.md#class-int) **get_user_count**()
+int **get_user_count**() const
 
 Returns the number of objects that are considered baked within this **LightmapGIData**.
 
 ---
 
-[NodePath](class_nodepath.md#class-nodepath) **get_user_path**(user_idx: [int](class_int.md#class-int))
+NodePath **get_user_path**(user_idx: int) const
 
-Returns the [NodePath](class_nodepath.md#class-nodepath) of the baked object at index `user_idx`.
-
----
-
-[bool](class_bool.md#class-bool) **is_using_spherical_harmonics**()
-
-If `true`, lightmaps were baked with directional information. See also [LightmapGI.directional](class_lightmapgi.md#class-lightmapgi-property-directional).
+Returns the NodePath of the baked object at index `user_idx`.
 
 ---
 
- **set_uses_spherical_harmonics**(uses_spherical_harmonics: [bool](class_bool.md#class-bool))
+bool **is_using_spherical_harmonics**() const
+
+If `true`, lightmaps were baked with directional information. See also LightmapGI.directional.
+
+---
+
+void **set_uses_spherical_harmonics**(uses_spherical_harmonics: bool)
 
 If `uses_spherical_harmonics` is `true`, tells the engine to treat the lightmap data as if it was baked with directional information.
 

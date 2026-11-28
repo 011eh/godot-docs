@@ -8,7 +8,7 @@ This document presents the ones you'll use most often.
 #### SEE ALSO
 Under the hood, these functions rely on Godot's low-level
 notifications system. To learn more about it, see
-[Godot notifications](../best_practices/godot_notifications.md#doc-godot-notifications).
+[Godot notifications](../best_practices/godot_notifications.md).
 
 Two functions allow you to initialize and get nodes besides the class's
 constructor: `_enter_tree()` and `_ready()`.
@@ -24,10 +24,10 @@ have entered the scene tree first, so you can safely call `get_node()` on them.
 
 #### SEE ALSO
 To learn more about getting node references, read
-[Nodes and scene instances](nodes_and_scene_instances.md#doc-nodes-and-scene-instances).
+[Nodes and scene instances](nodes_and_scene_instances.md).
 
 Another related callback is `_exit_tree()`, which the engine calls every time
-a node is about to exit the scene tree. This can be when you call [Node.remove_child()](../../classes/class_node.md#class-node-method-remove-child) or when you free a node.
+a node is about to exit the scene tree. This can be when you call Node.remove_child() or when you free a node.
 
 GDScript
 
@@ -72,7 +72,7 @@ public override void _ExitTree()
 The two virtual methods `_process()` and `_physics_process()` allow you to
 update the node, every frame and every physics frame respectively. For more
 information, read the dedicated documentation:
-[Idle and Physics Processing](idle_and_physics_processing.md#doc-idle-and-physics-processing).
+[Idle and Physics Processing](idle_and_physics_processing.md).
 
 GDScript
 
@@ -103,15 +103,15 @@ public override void _PhysicsProcess(double delta)
 ```
 
 Two more essential built-in node callback functions are
-[Node._unhandled_input()](../../classes/class_node.md#class-node-private-method-unhandled-input) and
-[Node._input()](../../classes/class_node.md#class-node-private-method-input), which you use to both receive
+Node._unhandled_input() and
+Node._input(), which you use to both receive
 and process individual input events. The `_unhandled_input()` method receives
 every key press, mouse click, etc. that have not been handled already in an
 `_input()` callback or in a user interface component. You want to use it for
 gameplay input in general. The `_input()` callback allows you to intercept and
 process input events before `_unhandled_input()` gets them.
 
-To learn more about inputs in Godot, see the [Input section](../inputs/index.md#toc-learn-features-inputs).
+To learn more about inputs in Godot, see the [Input section](../inputs/index.md).
 
 GDScript
 
@@ -144,6 +144,6 @@ public override void _Input(InputEvent @event)
 ```
 
 There are some more overridable functions like
-[Node._get_configuration_warnings()](../../classes/class_node.md#class-node-private-method-get-configuration-warnings). Specialized node types provide
-more callbacks like [CanvasItem._draw()](../../classes/class_canvasitem.md#class-canvasitem-private-method-draw) to
-draw programmatically or [Control._gui_input()](../../classes/class_control.md#class-control-private-method-gui-input) to handle clicks and input on UI elements.
+Node._get_configuration_warnings(). Specialized node types provide
+more callbacks like CanvasItem._draw() to
+draw programmatically or Control._gui_input() to handle clicks and input on UI elements.

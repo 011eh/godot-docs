@@ -25,9 +25,13 @@ To configure this functionality, click the Game main screen at the top of the ed
 
 ![Accessing the Game embedding main screen](img/game_embedding_main_screen.webp)
 
+*Accessing the Game embedding main screen*
+
 Once on the Game main screen, click the dropdown menu in the top-right corner of the Game bar:
 
 ![Game embedding mode dropdown](img/game_embedding_mode_dropdown.webp)
+
+*Game embedding mode dropdown*
 
 Two options are available to configure the game embedding mode:
 
@@ -43,8 +47,8 @@ choices available to configure the embedded window size behavior. This affects
 both the floating and main window embedding modes:
 
 - **Fixed Size**  *(default)*: Set the viewport size to a fixed resolution, as configured in the Project Settings.
-  If both [display/window/size/window_width_override](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-window-width-override)
-  and [display/window/size/window_height_override](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-window-height-override)
+  If both display/window/size/window_width_override
+  and display/window/size/window_height_override
   are set above `0`, this override is used instead.
 - **Keep Aspect Ratio:** The viewport size stretches to match the game window size,
   but always follows the aspect ratio defined by the `width / height` as configured
@@ -62,6 +66,8 @@ When game embedding is enabled, several features can be adjusted while the
 project is running using the Game bar at the top.
 
 ![Game bar at the top of the embedded game window](img/game_embedding_game_bar.webp)
+
+*Game bar at the top of the embedded game window*
 
 In order from left to right:
 
@@ -82,15 +88,32 @@ that are hard to inspect when the game is running at full speed.
 ### Game speed
 
 This option is a menu that can adjust the game speed. If the game sets
-[Engine.time_scale](../../classes/class_engine.md#class-engine-property-time-scale) at runtime, it will
+Engine.time_scale at runtime, it will
 be multiplied by the value set here.
 
 ![Game speed dropdown on the left of the Game bar](img/game_embedding_game_speed_dropdown.webp)
+
+*Game speed dropdown on the left of the Game bar*
 
 This can be used to view interactions in slow motion, or speed up the game
 significantly to test mechanics that normally take a long time to occur.
 
 The reset button to the right of the dropdown resets the game speed to normal (1.0×).
+
+#### TIP
+When adjusting the game speed using this mechanism, the physics tick rate
+(determined by the
+physics/common/physics_ticks_per_second
+project setting) is automatically multiplied by the game speed.
+This allows the game logic to run at a different speed without affecting the
+physics simulation. For example:
+
+- If you set the game speed to 0.5, the physics tick rate is halved.
+- If you set the game speed to 4.0, the physics tick rate is quadrupled.
+
+The maximum number of physics steps per frame
+is also increased to match the new physics tick rate, but it will not
+decrease below the default value when running in slow motion.
 
 ### Interaction mode
 

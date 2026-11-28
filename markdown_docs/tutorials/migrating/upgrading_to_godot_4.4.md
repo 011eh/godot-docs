@@ -19,34 +19,34 @@ the C# breaking change is *binary compatible* or *source compatible*:
 
 ### Core
 
-| Change                                                                                 | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|----------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **FileAccess**                                                                         |                       |                        |                        |                                                             |
-| Method `open_encrypted` adds a new `iv` optional parameter                             |                       |                        |                        | [GH-98918](https://github.com/godotengine/godot/pull/98918) |
-| Method `store_8` changes return type from `void` to `bool`                             |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_16` changes return type from `void` to `bool`                            |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_32` changes return type from `void` to `bool`                            |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_64` changes return type from `void` to `bool`                            |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_buffer` changes return type from `void` to `bool`                        |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_csv_line` changes return type from `void` to `bool`                      |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_double` changes return type from `void` to `bool`                        |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_float` changes return type from `void` to `bool`                         |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_half` changes return type from `void` to `bool`                          |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_line` changes return type from `void` to `bool`                          |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_pascal_string` changes return type from `void` to `bool`                 |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_real` changes return type from `void` to `bool`                          |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_string` changes return type from `void` to `bool`                        |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| Method `store_var` changes return type from `void` to `bool`                           |                       |                        |                        | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
-| **OS**                                                                                 |                       |                        |                        |                                                             |
-| Method `execute_with_pipe` adds a new `blocking` optional parameter                    |                       |                        |                        | [GH-94434](https://github.com/godotengine/godot/pull/94434) |
-| Method `read_string_from_stdin` adds a new `buffer_size` parameter <sup>1</sup> |                       |                        |                        | [GH-91201](https://github.com/godotengine/godot/pull/91201) |
-| **RegEx**                                                                              |                       |                        |                        |                                                             |
-| Method `compile` adds a new `show_error` optional parameter                            |                       |                        |                        | [GH-95212](https://github.com/godotengine/godot/pull/95212) |
-| Method `create_from_string` adds a new `show_error` optional parameter                 |                       |                        |                        | [GH-95212](https://github.com/godotengine/godot/pull/95212) |
-| **Semaphore**                                                                          |                       |                        |                        |                                                             |
-| Method `post` adds a new `count` optional parameter                                    |                       |                        |                        | [GH-93605](https://github.com/godotengine/godot/pull/93605) |
-| **TranslationServer**                                                                  |                       |                        |                        |                                                             |
-| Method `standardize_locale` adds a new `add_defaults` optional parameter               |                       |                        |                        | [GH-98972](https://github.com/godotengine/godot/pull/98972) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **FileAccess** | | | | |
+| Method `open_encrypted` adds a new `iv` optional parameter | ✔️ | ✔️ | ✔️ | [GH-98918](https://github.com/godotengine/godot/pull/98918) |
+| Method `store_8` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_16` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_32` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_64` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_buffer` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_csv_line` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_double` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_float` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_half` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_line` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_pascal_string` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_real` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_string` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| Method `store_var` changes return type from `void` to `bool` | ✔️ | ❌ | ✔️ | [GH-78289](https://github.com/godotengine/godot/pull/78289) |
+| **OS** | | | | |
+| Method `execute_with_pipe` adds a new `blocking` optional parameter | ✔️ | ✔️ | ✔️ | [GH-94434](https://github.com/godotengine/godot/pull/94434) |
+| Method `read_string_from_stdin` adds a new `buffer_size` parameter <sup>1</sup> | ❌ | ✔️ | ✔️ | [GH-91201](https://github.com/godotengine/godot/pull/91201) |
+| **RegEx** | | | | |
+| Method `compile` adds a new `show_error` optional parameter | ✔️ | ✔️ | ✔️ | [GH-95212](https://github.com/godotengine/godot/pull/95212) |
+| Method `create_from_string` adds a new `show_error` optional parameter | ✔️ | ✔️ | ✔️ | [GH-95212](https://github.com/godotengine/godot/pull/95212) |
+| **Semaphore** | | | | |
+| Method `post` adds a new `count` optional parameter | ✔️ | ✔️ | ✔️ | [GH-93605](https://github.com/godotengine/godot/pull/93605) |
+| **TranslationServer** | | | | |
+| Method `standardize_locale` adds a new `add_defaults` optional parameter | ✔️ | ✔️ | ✔️ | [GH-98972](https://github.com/godotengine/godot/pull/98972) |
 
 **Export annotations**
 
@@ -69,49 +69,49 @@ raw `res://` paths.
 
 ### GUI nodes
 
-| Change                                                                                  | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                    |
-|-----------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|---------------------------------------------------------------|
-| **RichTextLabel**                                                                       |                       |                        |                        |                                                               |
-| Method `push_meta` adds a new `tooltip` optional parameter                              |                       |                        |                        | [GH-99481](https://github.com/godotengine/godot/pull/99481)   |
-| Method `set_table_column_expand` adds a new `shrink` optional parameter                 |                       |                        |                        | [GH-101482](https://github.com/godotengine/godot/pull/101482) |
-| **GraphEdit**                                                                           |                       |                        |                        |                                                               |
-| Method `connect_node` adds a new `keep_alive` optional parameter                        |                       |                        |                        | [GH-97449](https://github.com/godotengine/godot/pull/97449)   |
-| Signal `frame_rect_changed` changes `new_rect` parameter type from `Vector2` to `Rect2` |                       |                        |                        | [GH-102796](https://github.com/godotengine/godot/pull/102796) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **RichTextLabel** | | | | |
+| Method `push_meta` adds a new `tooltip` optional parameter | ✔️ | ✔️ | ✔️ | [GH-99481](https://github.com/godotengine/godot/pull/99481) |
+| Method `set_table_column_expand` adds a new `shrink` optional parameter | ✔️ | ✔️ | ✔️ | [GH-101482](https://github.com/godotengine/godot/pull/101482) |
+| **GraphEdit** | | | | |
+| Method `connect_node` adds a new `keep_alive` optional parameter | ✔️ | ✔️ | ✔️ | [GH-97449](https://github.com/godotengine/godot/pull/97449) |
+| Signal `frame_rect_changed` changes `new_rect` parameter type from `Vector2` to `Rect2` | ❌ | ❌ | ❌ | [GH-102796](https://github.com/godotengine/godot/pull/102796) |
 
 ### Physics
 
-| Change                                                              | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|---------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **SoftBody3D**                                                      |                       |                        |                        |                                                             |
-| Method `set_point_pinned` adds a new `insert_at` optional parameter |                       |                        |                        | [GH-94684](https://github.com/godotengine/godot/pull/94684) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **SoftBody3D** | | | | |
+| Method `set_point_pinned` adds a new `insert_at` optional parameter | ✔️ | ✔️ | ✔️ | [GH-94684](https://github.com/godotengine/godot/pull/94684) |
 
 ### Rendering
 
-| Change                                                                                                | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                    |
-|-------------------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|---------------------------------------------------------------|
-| **CPUParticles2D**                                                                                    |                       |                        |                        |                                                               |
-| Method `restart` adds a new `keep_seed` optional parameter                                            |                       |                        |                        | [GH-92089](https://github.com/godotengine/godot/pull/92089)   |
-| **CPUParticles3D**                                                                                    |                       |                        |                        |                                                               |
-| Method `restart` adds a new `keep_seed` optional parameter                                            |                       |                        |                        | [GH-92089](https://github.com/godotengine/godot/pull/92089)   |
-| **GPUParticles2D**                                                                                    |                       |                        |                        |                                                               |
-| Method `restart` adds a new `keep_seed` optional parameter                                            |                       |                        |                        | [GH-92089](https://github.com/godotengine/godot/pull/92089)   |
-| **GPUParticles3D**                                                                                    |                       |                        |                        |                                                               |
-| Method `restart` adds a new `keep_seed` optional parameter                                            |                       |                        |                        | [GH-92089](https://github.com/godotengine/godot/pull/92089)   |
-| **RenderingDevice**                                                                                   |                       |                        |                        |                                                               |
-| Method `draw_list_begin` adds a new `breadcrumb` optional parameter                                   |                       |                        |                        | [GH-90993](https://github.com/godotengine/godot/pull/90993)   |
-| Method `draw_list_begin` removes many parameters                                                      |                       |                        |                        | [GH-98670](https://github.com/godotengine/godot/pull/98670)   |
-| Method `index_buffer_create` adds a new `enable_device_address` optional parameter                    |                       |                        |                        | [GH-100062](https://github.com/godotengine/godot/pull/100062) |
-| Method `uniform_buffer_create` adds a new `enable_device_address` optional parameter                  |                       |                        |                        | [GH-100062](https://github.com/godotengine/godot/pull/100062) |
-| Method `vertex_buffer_create` adds a new `enable_device_address` optional parameter                   |                       |                        |                        | [GH-100062](https://github.com/godotengine/godot/pull/100062) |
-| **RenderingServer**                                                                                   |                       |                        |                        |                                                               |
-| Method `multimesh_allocate_data` adds a new `use_indirect` optional parameter                         |                       |                        |                        | [GH-99455](https://github.com/godotengine/godot/pull/99455)   |
-| **Shader**                                                                                            |                       |                        |                        |                                                               |
-| Method `get_default_texture_parameter` changes return type from `Texture2D` to `Texture`              |                       |                        |                        | [GH-95126](https://github.com/godotengine/godot/pull/95126)   |
-| Method `set_default_texture_parameter` changes `texture` parameter type from `Texture2D` to `Texture` |                       |                        |                        | [GH-95126](https://github.com/godotengine/godot/pull/95126)   |
-| **VisualShaderNodeCubemap**                                                                           |                       |                        |                        |                                                               |
-| Property `cube_map` changes type from `Cubemap` to `TextureLayered`                                   |                       |                        |                        | [GH-95126](https://github.com/godotengine/godot/pull/95126)   |
-| **VisualShaderNodeTexture2DArray**                                                                    |                       |                        |                        |                                                               |
-| Property `texture_array` changes type from `Texture2DArray` to `TextureLayered`                       |                       |                        |                        | [GH-95126](https://github.com/godotengine/godot/pull/95126)   |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **CPUParticles2D** | | | | |
+| Method `restart` adds a new `keep_seed` optional parameter | ✔️ | ✔️ | ✔️ | [GH-92089](https://github.com/godotengine/godot/pull/92089) |
+| **CPUParticles3D** | | | | |
+| Method `restart` adds a new `keep_seed` optional parameter | ✔️ | ✔️ | ✔️ | [GH-92089](https://github.com/godotengine/godot/pull/92089) |
+| **GPUParticles2D** | | | | |
+| Method `restart` adds a new `keep_seed` optional parameter | ✔️ | ✔️ | ✔️ | [GH-92089](https://github.com/godotengine/godot/pull/92089) |
+| **GPUParticles3D** | | | | |
+| Method `restart` adds a new `keep_seed` optional parameter | ✔️ | ✔️ | ✔️ | [GH-92089](https://github.com/godotengine/godot/pull/92089) |
+| **RenderingDevice** | | | | |
+| Method `draw_list_begin` adds a new `breadcrumb` optional parameter | ✔️ | ✔️ | ✔️ | [GH-90993](https://github.com/godotengine/godot/pull/90993) |
+| Method `draw_list_begin` removes many parameters | ❌ | ✔️ | ✔️ | [GH-98670](https://github.com/godotengine/godot/pull/98670) |
+| Method `index_buffer_create` adds a new `enable_device_address` optional parameter | ✔️ | ✔️ | ✔️ | [GH-100062](https://github.com/godotengine/godot/pull/100062) |
+| Method `uniform_buffer_create` adds a new `enable_device_address` optional parameter | ✔️ | ✔️ | ✔️ | [GH-100062](https://github.com/godotengine/godot/pull/100062) |
+| Method `vertex_buffer_create` adds a new `enable_device_address` optional parameter | ✔️ | ✔️ | ✔️ | [GH-100062](https://github.com/godotengine/godot/pull/100062) |
+| **RenderingServer** | | | | |
+| Method `multimesh_allocate_data` adds a new `use_indirect` optional parameter | ✔️ | ✔️ | ✔️ | [GH-99455](https://github.com/godotengine/godot/pull/99455) |
+| **Shader** | | | | |
+| Method `get_default_texture_parameter` changes return type from `Texture2D` to `Texture` | ✔️ | ❌ | ❌ | [GH-95126](https://github.com/godotengine/godot/pull/95126) |
+| Method `set_default_texture_parameter` changes `texture` parameter type from `Texture2D` to `Texture` | ✔️ | ❌ | ✔️ | [GH-95126](https://github.com/godotengine/godot/pull/95126) |
+| **VisualShaderNodeCubemap** | | | | |
+| Property `cube_map` changes type from `Cubemap` to `TextureLayered` | ✔️ | ❌ | ❌ | [GH-95126](https://github.com/godotengine/godot/pull/95126) |
+| **VisualShaderNodeTexture2DArray** | | | | |
+| Property `texture_array` changes type from `Texture2DArray` to `TextureLayered` | ✔️ | ❌ | ❌ | [GH-95126](https://github.com/godotengine/godot/pull/95126) |
 
 #### NOTE
 In C#, the enum `RenderingDevice.StorageBufferUsage` breaks compatibility because of the way the bindings generator
@@ -119,25 +119,25 @@ detects the enum prefix. New members where added in [GH-100062](https://github.c
 
 ### Navigation
 
-| Change                                                       | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                    |
-|--------------------------------------------------------------|-----------------------|------------------------|------------------------|---------------------------------------------------------------|
-| **NavigationServer2D**                                       |                       |                        |                        |                                                               |
-| Method `query_path` adds a new `callback` optional parameter |                       |                        |                        | [GH-100129](https://github.com/godotengine/godot/pull/100129) |
-| **NavigationServer3D**                                       |                       |                        |                        |                                                               |
-| Method `query_path` adds a new `callback` optional parameter |                       |                        |                        | [GH-100129](https://github.com/godotengine/godot/pull/100129) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **NavigationServer2D** | | | | |
+| Method `query_path` adds a new `callback` optional parameter | ✔️ | ✔️ | ✔️ | [GH-100129](https://github.com/godotengine/godot/pull/100129) |
+| **NavigationServer3D** | | | | |
+| Method `query_path` adds a new `callback` optional parameter | ✔️ | ✔️ | ✔️ | [GH-100129](https://github.com/godotengine/godot/pull/100129) |
 
 ### Editor plugins
 
-| Change                                                                                                          | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                    |
-|-----------------------------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|---------------------------------------------------------------|
-| **EditorInterface**                                                                                             |                       |                        |                        |                                                               |
-| Method `open_scene_from_path` adds a new `set_inherited` optional parameter                                     |                       |                        |                        | [GH-90057](https://github.com/godotengine/godot/pull/90057)   |
-| Method `popup_node_selector` adds a new `current_value` optional parameter                                      |                       |                        |                        | [GH-94323](https://github.com/godotengine/godot/pull/94323)   |
-| Method `popup_property_selector` adds a new `current_value` optional parameter                                  |                       |                        |                        | [GH-94323](https://github.com/godotengine/godot/pull/94323)   |
-| **EditorSceneFormatImporter**                                                                                   |                       |                        |                        |                                                               |
-| Method `_get_import_flags` removed                                                                              |                       |                        |                        | [GH-101531](https://github.com/godotengine/godot/pull/101531) |
-| **EditorTranslationParserPlugin**                                                                               |                       |                        |                        |                                                               |
-| Method `_parse_file` changes return type to `Array` and removes `msgids` and `msgids_context_plural` parameters |                       |                        |                        | [GH-99297](https://github.com/godotengine/godot/pull/99297)   |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **EditorInterface** | | | | |
+| Method `open_scene_from_path` adds a new `set_inherited` optional parameter | ✔️ | ✔️ | ✔️ | [GH-90057](https://github.com/godotengine/godot/pull/90057) |
+| Method `popup_node_selector` adds a new `current_value` optional parameter | ✔️ | ✔️ | ✔️ | [GH-94323](https://github.com/godotengine/godot/pull/94323) |
+| Method `popup_property_selector` adds a new `current_value` optional parameter | ✔️ | ✔️ | ✔️ | [GH-94323](https://github.com/godotengine/godot/pull/94323) |
+| **EditorSceneFormatImporter** | | | | |
+| Method `_get_import_flags` removed | ❌ | ❌ | ❌ | [GH-101531](https://github.com/godotengine/godot/pull/101531) |
+| **EditorTranslationParserPlugin** | | | | |
+| Method `_parse_file` changes return type to `Array` and removes `msgids` and `msgids_context_plural` parameters | ❌ | ❌ | ❌ | [GH-99297](https://github.com/godotengine/godot/pull/99297) |
 
 #### NOTE
 The method `_get_import_flags` was never used by the engine. It was removed despite the

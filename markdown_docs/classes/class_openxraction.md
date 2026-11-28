@@ -1,6 +1,6 @@
 # OpenXRAction
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 An OpenXR action.
 
@@ -16,10 +16,11 @@ Note that the name of the resource is used to register the action with.
 
 ## Properties
 
-| ActionType                             | action_type       | `1`                   |
-|-------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------|
-| [String](class_string.md#class-string)                                  | localized_name | `""`                  |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | toplevel_paths | `PackedStringArray()` |
+| | | |
+|---|---|---|
+| ActionType | action_type | `1` |
+| String | localized_name | `""` |
+| PackedStringArray | toplevel_paths | `PackedStringArray()` |
 
 ---
 
@@ -37,7 +38,7 @@ This action provides a float value between `0.0` and `1.0` for any analog input 
 
 ActionType **OPENXR_ACTION_VECTOR2** = `2`
 
-This action provides a [Vector2](class_vector2.md#class-vector2) value and can be bound to embedded trackpads and joysticks.
+This action provides a Vector2 value and can be bound to embedded trackpads and joysticks.
 
 ActionType **OPENXR_ACTION_POSE** = `3`
 
@@ -49,27 +50,27 @@ There is currently no description for this enum. Please help us by [contributing
 
 ActionType **action_type** = `1`
 
--  **set_action_type**(value: ActionType)
+- void **set_action_type**(value: ActionType)
 - ActionType **get_action_type**()
 
 The type of action.
 
 ---
 
-[String](class_string.md#class-string) **localized_name** = `""`
+String **localized_name** = `""`
 
--  **set_localized_name**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_localized_name**()
+- void **set_localized_name**(value: String)
+- String **get_localized_name**()
 
 The localized description of this action.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **toplevel_paths** = `PackedStringArray()`
+PackedStringArray **toplevel_paths** = `PackedStringArray()`
 
--  **set_toplevel_paths**(value: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
-- [PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_toplevel_paths**()
+- void **set_toplevel_paths**(value: PackedStringArray)
+- PackedStringArray **get_toplevel_paths**()
 
 A collections of toplevel paths to which this action can be bound.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedStringArray](class_packedstringarray.md#class-packedstringarray) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedStringArray for more details.

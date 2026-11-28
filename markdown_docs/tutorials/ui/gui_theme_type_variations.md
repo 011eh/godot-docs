@@ -1,18 +1,18 @@
 # Theme type variations
 
-When designing a user interface there may be times when a [Control](../../classes/class_control.md#class-control) node
-needs to have a different look than what is normally defined by a [Theme](../../classes/class_theme.md#class-theme).
+When designing a user interface there may be times when a Control node
+needs to have a different look than what is normally defined by a Theme.
 Every control node has theme property overrides, which allow you to redefine the styling for
 each individual UI element.
 
-![image](img/themecheck.webp)
+![](img/themecheck.webp)
 
 This approach quickly becomes hard to manage, if you need to share the same custom look
-between several controls. Imagine that you use gray, blue, and red variants of [Button](../../classes/class_button.md#class-button)
+between several controls. Imagine that you use gray, blue, and red variants of Button
 throughout your project. Setting it up every time you add a new button element to your interface
 is a tedious task.
 
-To help with the organization and to better utilize the [power of themes](gui_skinning.md#doc-gui-skinning)
+To help with the organization and to better utilize the [power of themes](gui_skinning.md)
 you can use theme type variations. These work like normal theme types, but instead
 of being self-sufficient and standalone they extend another, base type.
 
@@ -29,7 +29,7 @@ a combination of both types giving priority to the type variation.
 
 #### NOTE
 The way controls resolve what theme items they use from each type and each
-theme is better described in the [Customizing a project](gui_skinning.md#doc-gui-theme-in-project)
+theme is better described in the [Customizing a project](gui_skinning.md)
 section of the "Introduction to GUI skinning" article.
 
 ## Creating a type variation
@@ -41,7 +41,7 @@ you want to name your theme type variation in the text box, then click **Add Typ
 Below the **Type** dropdown are the property tabs. Switch to the tab with a wrench
 and screwdriver icon.
 
-![image](img/base_type.webp)
+![](img/base_type.webp)
 
 Click on the plus icon next to the **Base Type** field. You can select the base type
 there, which would typically be the name of a control node class (e.g., `Button`, `Label`, etc).

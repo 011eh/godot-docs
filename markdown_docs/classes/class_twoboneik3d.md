@@ -1,12 +1,12 @@
 # TwoBoneIK3D
 
-**Inherits:** [IKModifier3D](class_ikmodifier3d.md#class-ikmodifier3d) **<** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** IKModifier3D **<** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
 Rotation based intersection of two circles inverse kinematics solver.
 
 ## Description
 
-This [IKModifier3D](class_ikmodifier3d.md#class-ikmodifier3d) requires a pole target. It provides deterministic results by constructing a plane from each joint and pole target and finding the intersection of two circles (disks in 3D).
+This IKModifier3D requires a pole target. It provides deterministic results by constructing a plane from each joint and pole target and finding the intersection of two circles (disks in 3D).
 
 This IK can handle twist by setting the pole direction. If there are more than one bone between each set bone, their rotations are ignored, and the straight line connecting the root-middle and middle-end joints are treated as virtual bones.
 
@@ -14,49 +14,51 @@ This IK can handle twist by setting the pole direction. If there are more than o
 
 ## Properties
 
-| [int](class_int.md#class-int)   | setting_count   | `0`   |
-|---------------------------------|--------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | setting_count | `0` |
 
 ## Methods
 
-| [int](class_int.md#class-int)                                                                | get_end_bone(index: [int](class_int.md#class-int))                                                                                                                         |
-|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection)           | get_end_bone_direction(index: [int](class_int.md#class-int))                                                                                                     |
-| [float](class_float.md#class-float)                                                          | get_end_bone_length(index: [int](class_int.md#class-int))                                                                                                           |
-| [String](class_string.md#class-string)                                                       | get_end_bone_name(index: [int](class_int.md#class-int))                                                                                                               |
-| [int](class_int.md#class-int)                                                                | get_middle_bone(index: [int](class_int.md#class-int))                                                                                                                   |
-| [String](class_string.md#class-string)                                                       | get_middle_bone_name(index: [int](class_int.md#class-int))                                                                                                         |
-| [SecondaryDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-secondarydirection) | get_pole_direction(index: [int](class_int.md#class-int))                                                                                                             |
-| [Vector3](class_vector3.md#class-vector3)                                                    | get_pole_direction_vector(index: [int](class_int.md#class-int))                                                                                               |
-| [NodePath](class_nodepath.md#class-nodepath)                                                 | get_pole_node(index: [int](class_int.md#class-int))                                                                                                                       |
-| [int](class_int.md#class-int)                                                                | get_root_bone(index: [int](class_int.md#class-int))                                                                                                                       |
-| [String](class_string.md#class-string)                                                       | get_root_bone_name(index: [int](class_int.md#class-int))                                                                                                             |
-| [NodePath](class_nodepath.md#class-nodepath)                                                 | get_target_node(index: [int](class_int.md#class-int))                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                             | is_end_bone_extended(index: [int](class_int.md#class-int))                                                                                                         |
-| [bool](class_bool.md#class-bool)                                                             | is_using_virtual_end(index: [int](class_int.md#class-int))                                                                                                         |
-|                                                                                              | set_end_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                                                                                    |
-|                                                                                              | set_end_bone_direction(index: [int](class_int.md#class-int), bone_direction: [BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection)) |
-|                                                                                              | set_end_bone_length(index: [int](class_int.md#class-int), length: [float](class_float.md#class-float))                                                              |
-|                                                                                              | set_end_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))                                                            |
-|                                                                                              | set_extend_end_bone(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                                                |
-|                                                                                              | set_middle_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                                                                              |
-|                                                                                              | set_middle_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))                                                      |
-|                                                                                              | set_pole_direction(index: [int](class_int.md#class-int), direction: [SecondaryDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-secondarydirection))    |
-|                                                                                              | set_pole_direction_vector(index: [int](class_int.md#class-int), vector: [Vector3](class_vector3.md#class-vector3))                                            |
-|                                                                                              | set_pole_node(index: [int](class_int.md#class-int), pole_node: [NodePath](class_nodepath.md#class-nodepath))                                                              |
-|                                                                                              | set_root_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                                                                                  |
-|                                                                                              | set_root_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))                                                          |
-|                                                                                              | set_target_node(index: [int](class_int.md#class-int), target_node: [NodePath](class_nodepath.md#class-nodepath))                                                        |
-|                                                                                              | set_use_virtual_end(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                                                |
+| | |
+|---|---|
+| int | get_end_bone(index: int) const |
+| BoneDirection | get_end_bone_direction(index: int) const |
+| float | get_end_bone_length(index: int) const |
+| String | get_end_bone_name(index: int) const |
+| int | get_middle_bone(index: int) const |
+| String | get_middle_bone_name(index: int) const |
+| SecondaryDirection | get_pole_direction(index: int) const |
+| Vector3 | get_pole_direction_vector(index: int) const |
+| NodePath | get_pole_node(index: int) const |
+| int | get_root_bone(index: int) const |
+| String | get_root_bone_name(index: int) const |
+| NodePath | get_target_node(index: int) const |
+| bool | is_end_bone_extended(index: int) const |
+| bool | is_using_virtual_end(index: int) const |
+| void | set_end_bone(index: int, bone: int) |
+| void | set_end_bone_direction(index: int, bone_direction: BoneDirection) |
+| void | set_end_bone_length(index: int, length: float) |
+| void | set_end_bone_name(index: int, bone_name: String) |
+| void | set_extend_end_bone(index: int, enabled: bool) |
+| void | set_middle_bone(index: int, bone: int) |
+| void | set_middle_bone_name(index: int, bone_name: String) |
+| void | set_pole_direction(index: int, direction: SecondaryDirection) |
+| void | set_pole_direction_vector(index: int, vector: Vector3) |
+| void | set_pole_node(index: int, pole_node: NodePath) |
+| void | set_root_bone(index: int, bone: int) |
+| void | set_root_bone_name(index: int, bone_name: String) |
+| void | set_target_node(index: int, target_node: NodePath) |
+| void | set_use_virtual_end(index: int, enabled: bool) |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **setting_count** = `0`
+int **setting_count** = `0`
 
--  **set_setting_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_setting_count**()
+- void **set_setting_count**(value: int)
+- int **get_setting_count**()
 
 The number of settings.
 
@@ -64,111 +66,111 @@ The number of settings.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_end_bone**(index: [int](class_int.md#class-int))
+int **get_end_bone**(index: int) const
 
 Returns the end bone index.
 
 ---
 
-[BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection) **get_end_bone_direction**(index: [int](class_int.md#class-int))
+BoneDirection **get_end_bone_direction**(index: int) const
 
 Returns the end bone's tail direction when is_end_bone_extended() is `true`.
 
 ---
 
-[float](class_float.md#class-float) **get_end_bone_length**(index: [int](class_int.md#class-int))
+float **get_end_bone_length**(index: int) const
 
 Returns the end bone tail length of the bone chain when is_end_bone_extended() is `true`.
 
 ---
 
-[String](class_string.md#class-string) **get_end_bone_name**(index: [int](class_int.md#class-int))
+String **get_end_bone_name**(index: int) const
 
 Returns the end bone name.
 
 ---
 
-[int](class_int.md#class-int) **get_middle_bone**(index: [int](class_int.md#class-int))
+int **get_middle_bone**(index: int) const
 
 Returns the middle bone index.
 
 ---
 
-[String](class_string.md#class-string) **get_middle_bone_name**(index: [int](class_int.md#class-int))
+String **get_middle_bone_name**(index: int) const
 
 Returns the middle bone name.
 
 ---
 
-[SecondaryDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-secondarydirection) **get_pole_direction**(index: [int](class_int.md#class-int))
+SecondaryDirection **get_pole_direction**(index: int) const
 
 Returns the pole direction.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_pole_direction_vector**(index: [int](class_int.md#class-int))
+Vector3 **get_pole_direction_vector**(index: int) const
 
 Returns the pole direction vector.
 
-If get_pole_direction() is [SkeletonModifier3D.SECONDARY_DIRECTION_NONE](class_skeletonmodifier3d.md#class-skeletonmodifier3d-constant-secondary-direction-none), this method returns `Vector3(0, 0, 0)`.
+If get_pole_direction() is SkeletonModifier3D.SECONDARY_DIRECTION_NONE, this method returns `Vector3(0, 0, 0)`.
 
 ---
 
-[NodePath](class_nodepath.md#class-nodepath) **get_pole_node**(index: [int](class_int.md#class-int))
+NodePath **get_pole_node**(index: int) const
 
 Returns the pole target node that constructs a plane which the joints are all on and the pole is trying to direct.
 
 ---
 
-[int](class_int.md#class-int) **get_root_bone**(index: [int](class_int.md#class-int))
+int **get_root_bone**(index: int) const
 
 Returns the root bone index.
 
 ---
 
-[String](class_string.md#class-string) **get_root_bone_name**(index: [int](class_int.md#class-int))
+String **get_root_bone_name**(index: int) const
 
 Returns the root bone name.
 
 ---
 
-[NodePath](class_nodepath.md#class-nodepath) **get_target_node**(index: [int](class_int.md#class-int))
+NodePath **get_target_node**(index: int) const
 
 Returns the target node that the end bone is trying to reach.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_end_bone_extended**(index: [int](class_int.md#class-int))
+bool **is_end_bone_extended**(index: int) const
 
 Returns `true` if the end bone is extended to have a tail.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_using_virtual_end**(index: [int](class_int.md#class-int))
+bool **is_using_virtual_end**(index: int) const
 
 Returns `true` if the end bone is extended from the middle bone as a virtual bone.
 
 ---
 
- **set_end_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_end_bone**(index: int, bone: int)
 
 Sets the end bone index.
 
 ---
 
- **set_end_bone_direction**(index: [int](class_int.md#class-int), bone_direction: [BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection))
+void **set_end_bone_direction**(index: int, bone_direction: BoneDirection)
 
 Sets the end bone tail direction when is_end_bone_extended() is `true`.
 
 ---
 
- **set_end_bone_length**(index: [int](class_int.md#class-int), length: [float](class_float.md#class-float))
+void **set_end_bone_length**(index: int, length: float)
 
 Sets the end bone tail length when is_end_bone_extended() is `true`.
 
 ---
 
- **set_end_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_end_bone_name**(index: int, bone_name: String)
 
 Sets the end bone name.
 
@@ -176,19 +178,19 @@ Sets the end bone name.
 
 ---
 
- **set_extend_end_bone**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_extend_end_bone**(index: int, enabled: bool)
 
 If `enabled` is `true`, the end bone is extended to have a tail.
 
 ---
 
- **set_middle_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_middle_bone**(index: int, bone: int)
 
 Sets the middle bone index.
 
 ---
 
- **set_middle_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_middle_bone_name**(index: int, bone_name: String)
 
 Sets the middle bone name.
 
@@ -196,7 +198,7 @@ Sets the middle bone name.
 
 ---
 
- **set_pole_direction**(index: [int](class_int.md#class-int), direction: [SecondaryDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-secondarydirection))
+void **set_pole_direction**(index: int, direction: SecondaryDirection)
 
 Sets the pole direction.
 
@@ -208,40 +210,40 @@ The rotation axis is a vector that is orthogonal to this and the forward vector.
 
 ---
 
- **set_pole_direction_vector**(index: [int](class_int.md#class-int), vector: [Vector3](class_vector3.md#class-vector3))
+void **set_pole_direction_vector**(index: int, vector: Vector3)
 
 Sets the pole direction vector.
 
 This vector is normalized by an internal process.
 
-If the vector length is `0`, it is considered synonymous with [SkeletonModifier3D.SECONDARY_DIRECTION_NONE](class_skeletonmodifier3d.md#class-skeletonmodifier3d-constant-secondary-direction-none).
+If the vector length is `0`, it is considered synonymous with SkeletonModifier3D.SECONDARY_DIRECTION_NONE.
 
 ---
 
- **set_pole_node**(index: [int](class_int.md#class-int), pole_node: [NodePath](class_nodepath.md#class-nodepath))
+void **set_pole_node**(index: int, pole_node: NodePath)
 
 Sets the pole target node that constructs a plane which the joints are all on and the pole is trying to direct.
 
 ---
 
- **set_root_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_root_bone**(index: int, bone: int)
 
 Sets the root bone index.
 
 ---
 
- **set_root_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_root_bone_name**(index: int, bone_name: String)
 
 Sets the root bone name.
 
 ---
 
- **set_target_node**(index: [int](class_int.md#class-int), target_node: [NodePath](class_nodepath.md#class-nodepath))
+void **set_target_node**(index: int, target_node: NodePath)
 
 Sets the target node that the end bone is trying to reach.
 
 ---
 
- **set_use_virtual_end**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_use_virtual_end**(index: int, enabled: bool)
 
 If `enabled` is `true`, the end bone is extended from the middle bone as a virtual bone.

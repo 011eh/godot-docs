@@ -1,16 +1,16 @@
 # PackedDataContainer
 
-**Deprecated:** Use [@GlobalScope.var_to_bytes()](class_@globalscope.md#class-globalscope-method-var-to-bytes) or [FileAccess.store_var()](class_fileaccess.md#class-fileaccess-method-store-var) instead. To enable data compression, use [PackedByteArray.compress()](class_packedbytearray.md#class-packedbytearray-method-compress) or [FileAccess.open_compressed()](class_fileaccess.md#class-fileaccess-method-open-compressed).
+**Deprecated:** Use @GlobalScope.var_to_bytes() or FileAccess.store_var() instead. To enable data compression, use PackedByteArray.compress() or FileAccess.open_compressed().
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Efficiently packs and serializes [Array](class_array.md#class-array) or [Dictionary](class_dictionary.md#class-dictionary).
+Efficiently packs and serializes Array or Dictionary.
 
 ## Description
 
-**PackedDataContainer** can be used to efficiently store data from untyped containers. The data is packed into raw bytes and can be saved to file. Only [Array](class_array.md#class-array) and [Dictionary](class_dictionary.md#class-dictionary) can be stored this way.
+**PackedDataContainer** can be used to efficiently store data from untyped containers. The data is packed into raw bytes and can be saved to file. Only Array and Dictionary can be stored this way.
 
-You can retrieve the data by iterating on the container, which will work as if iterating on the packed data itself. If the packed container is a [Dictionary](class_dictionary.md#class-dictionary), the data can be retrieved by key names ([String](class_string.md#class-string)/[StringName](class_stringname.md#class-stringname) only).
+You can retrieve the data by iterating on the container, which will work as if iterating on the packed data itself. If the packed container is a Dictionary, the data can be retrieved by key names (String/StringName only).
 
 ```gdscript
 var data = { "key": "value", "another_key": 123, "lock": Vector2() }
@@ -33,26 +33,27 @@ lock (0, 0)
 another_key 123
 ```
 
-Nested containers will be packed recursively. While iterating, they will be returned as [PackedDataContainerRef](class_packeddatacontainerref.md#class-packeddatacontainerref).
+Nested containers will be packed recursively. While iterating, they will be returned as PackedDataContainerRef.
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | pack(value: [Variant](class_variant.md#class-variant))   |
-|---------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                           | size()                                                   |
+| | |
+|---|---|
+| Error | pack(value: Variant) |
+| int | size() const |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **pack**(value: [Variant](class_variant.md#class-variant))
+Error **pack**(value: Variant)
 
-Packs the given container into a binary representation. The `value` must be either [Array](class_array.md#class-array) or [Dictionary](class_dictionary.md#class-dictionary), any other type will result in invalid data error.
+Packs the given container into a binary representation. The `value` must be either Array or Dictionary, any other type will result in invalid data error.
 
 **Note:** Subsequent calls to this method will overwrite the existing data.
 
 ---
 
-[int](class_int.md#class-int) **size**()
+int **size**() const
 
-Returns the size of the packed container (see [Array.size()](class_array.md#class-array-method-size) and [Dictionary.size()](class_dictionary.md#class-dictionary-method-size)).
+Returns the size of the packed container (see Array.size() and Dictionary.size()).

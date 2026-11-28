@@ -1,6 +1,6 @@
 # CompressedTexture2D
 
-**Inherits:** [Texture2D](class_texture2d.md#class-texture2d) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Texture2D **<** Texture **<** Resource **<** RefCounted **<** Object
 
 Texture with 2 dimensions, optionally compressed.
 
@@ -20,23 +20,25 @@ Using **VRAM Compressed** also improves loading times, as VRAM-compressed textur
 
 ## Properties
 
-| [String](class_string.md#class-string)   | load_path   | `""`                                                                                              |
-|------------------------------------------|--------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)         | resource_local_to_scene                                      | `false` (overrides [Resource](class_resource.md#class-resource-property-resource-local-to-scene)) |
+| | | |
+|---|---|---|
+| String | load_path | `""` |
+| bool | resource_local_to_scene | `false` (overrides Resource) |
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | load(path: [String](class_string.md#class-string))   |
-|---------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| Error | load(path: String) |
 
 ---
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **load_path** = `""`
+String **load_path** = `""`
 
-- [Error](class_@globalscope.md#enum-globalscope-error) **load**(path: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_load_path**()
+- Error **load**(path: String)
+- String **get_load_path**()
 
 The **CompressedTexture2D**'s file path to a `.ctex` file.
 
@@ -44,6 +46,6 @@ The **CompressedTexture2D**'s file path to a `.ctex` file.
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **load**(path: [String](class_string.md#class-string))
+Error **load**(path: String)
 
 Loads the texture from the specified `path`.

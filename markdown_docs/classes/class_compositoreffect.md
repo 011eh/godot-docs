@@ -2,13 +2,13 @@
 
 **Experimental:** The implementation may change as more of the rendering internals are exposed over time.
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 This resource allows for creating a custom rendering effect.
 
 ## Description
 
-This resource defines a custom rendering effect that can be applied to [Viewport](class_viewport.md#class-viewport)s through the viewports' [Environment](class_environment.md#class-environment). You can implement a callback that is called during rendering at a given stage of the rendering pipeline and allows you to insert additional passes. Note that this callback happens on the rendering thread. CompositorEffect is an abstract base class and must be extended to implement specific rendering logic.
+This resource defines a custom rendering effect that can be applied to Viewports through the viewports' Environment. You can implement a callback that is called during rendering at a given stage of the rendering pipeline and allows you to insert additional passes. Note that this callback happens on the rendering thread. CompositorEffect is an abstract base class and must be extended to implement specific rendering logic.
 
 ## Tutorials
 
@@ -16,19 +16,21 @@ This resource defines a custom rendering effect that can be applied to [Viewport
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                                | access_resolved_color     |
-|-----------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                | access_resolved_depth     |
-| EffectCallbackType | effect_callback_type       |
-| [bool](class_bool.md#class-bool)                                | enabled                                 |
-| [bool](class_bool.md#class-bool)                                | needs_motion_vectors       |
-| [bool](class_bool.md#class-bool)                                | needs_normal_roughness   |
-| [bool](class_bool.md#class-bool)                                | needs_separate_specular |
+| | |
+|---|---|
+| bool | access_resolved_color |
+| bool | access_resolved_depth |
+| EffectCallbackType | effect_callback_type |
+| bool | enabled |
+| bool | needs_motion_vectors |
+| bool | needs_normal_roughness |
+| bool | needs_separate_specular |
 
 ## Methods
 
-|    | \_render_callback(effect_callback_type: [int](class_int.md#class-int), render_data: [RenderData](class_renderdata.md#class-renderdata))    |
-|----|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| void | \_render_callback(effect_callback_type: int, render_data: RenderData) virtual |
 
 ---
 
@@ -64,10 +66,10 @@ Represents the size of the EffectCallbackType enum.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **access_resolved_color**
+bool **access_resolved_color**
 
--  **set_access_resolved_color**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_access_resolved_color**()
+- void **set_access_resolved_color**(value: bool)
+- bool **get_access_resolved_color**()
 
 If `true` and MSAA is enabled, this will trigger a color buffer resolve before the effect is run.
 
@@ -80,10 +82,10 @@ var color_buffer = render_scene_buffers.get_texture("render_buffers", "color")
 
 ---
 
-[bool](class_bool.md#class-bool) **access_resolved_depth**
+bool **access_resolved_depth**
 
--  **set_access_resolved_depth**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_access_resolved_depth**()
+- void **set_access_resolved_depth**(value: bool)
+- bool **get_access_resolved_depth**()
 
 If `true` and MSAA is enabled, this will trigger a depth buffer resolve before the effect is run.
 
@@ -98,26 +100,26 @@ var depth_buffer = render_scene_buffers.get_texture("render_buffers", "depth")
 
 EffectCallbackType **effect_callback_type**
 
--  **set_effect_callback_type**(value: EffectCallbackType)
+- void **set_effect_callback_type**(value: EffectCallbackType)
 - EffectCallbackType **get_effect_callback_type**()
 
 The type of effect that is implemented, determines at what stage of rendering the callback is called.
 
 ---
 
-[bool](class_bool.md#class-bool) **enabled**
+bool **enabled**
 
--  **set_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_enabled**()
+- void **set_enabled**(value: bool)
+- bool **get_enabled**()
 
 If `true` this rendering effect is applied to any viewport it is added to.
 
 ---
 
-[bool](class_bool.md#class-bool) **needs_motion_vectors**
+bool **needs_motion_vectors**
 
--  **set_needs_motion_vectors**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_needs_motion_vectors**()
+- void **set_needs_motion_vectors**(value: bool)
+- bool **get_needs_motion_vectors**()
 
 If `true` this triggers motion vectors being calculated during the opaque render state.
 
@@ -130,10 +132,10 @@ var motion_buffer = render_scene_buffers.get_velocity_texture()
 
 ---
 
-[bool](class_bool.md#class-bool) **needs_normal_roughness**
+bool **needs_normal_roughness**
 
--  **set_needs_normal_roughness**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_needs_normal_roughness**()
+- void **set_needs_normal_roughness**(value: bool)
+- bool **get_needs_normal_roughness**()
 
 If `true` this triggers normal and roughness data to be output during our depth pre-pass, only applicable for the Forward+ renderer.
 
@@ -159,10 +161,10 @@ vec4 normal_roughness_compatibility(vec4 p_normal_roughness) {
 
 ---
 
-[bool](class_bool.md#class-bool) **needs_separate_specular**
+bool **needs_separate_specular**
 
--  **set_needs_separate_specular**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_needs_separate_specular**()
+- void **set_needs_separate_specular**(value: bool)
+- bool **get_needs_separate_specular**()
 
 If `true` this triggers specular data being rendered to a separate buffer and combined after effects have been applied, only applicable for the Forward+ renderer.
 
@@ -170,6 +172,6 @@ If `true` this triggers specular data being rendered to a separate buffer and co
 
 ## Method Descriptions
 
- **\_render_callback**(effect_callback_type: [int](class_int.md#class-int), render_data: [RenderData](class_renderdata.md#class-renderdata))
+void **\_render_callback**(effect_callback_type: int, render_data: RenderData) virtual
 
 Implement this function with your custom rendering code. `effect_callback_type` should always match the effect callback type you've specified in effect_callback_type. `render_data` provides access to the rendering state, it is only valid during rendering and should not be stored.

@@ -1,6 +1,6 @@
 # StreamPeerTLS
 
-**Inherits:** [StreamPeer](class_streampeer.md#class-streampeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** StreamPeer **<** RefCounted **<** Object
 
 A stream peer that handles TLS connections.
 
@@ -16,13 +16,14 @@ A stream peer that handles TLS connections. This object can be used to connect t
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | accept_stream(stream: [StreamPeer](class_streampeer.md#class-streampeer), server_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))                                                                     |
-|---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)   | connect_to_stream(stream: [StreamPeer](class_streampeer.md#class-streampeer), common_name: [String](class_string.md#class-string), client_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions) = null) |
-|                                                         | disconnect_from_stream()                                                                                                                                                                                 |
-| Status                    | get_status()                                                                                                                                                                                                         |
-| [StreamPeer](class_streampeer.md#class-streampeer)      | get_stream()                                                                                                                                                                                                         |
-|                                                         | poll()                                                                                                                                                                                                                     |
+| | |
+|---|---|
+| Error | accept_stream(stream: StreamPeer, server_options: TLSOptions) |
+| Error | connect_to_stream(stream: StreamPeer, common_name: String, client_options: TLSOptions = null) |
+| void | disconnect_from_stream() |
+| Status | get_status() const |
+| StreamPeer | get_stream() const |
+| void | poll() |
 
 ---
 
@@ -54,36 +55,36 @@ An error status that shows a mismatch in the TLS certificate domain presented by
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **accept_stream**(stream: [StreamPeer](class_streampeer.md#class-streampeer), server_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))
+Error **accept_stream**(stream: StreamPeer, server_options: TLSOptions)
 
-Accepts a peer connection as a server using the given `server_options`. See [TLSOptions.server()](class_tlsoptions.md#class-tlsoptions-method-server).
-
----
-
-[Error](class_@globalscope.md#enum-globalscope-error) **connect_to_stream**(stream: [StreamPeer](class_streampeer.md#class-streampeer), common_name: [String](class_string.md#class-string), client_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions) = null)
-
-Connects to a peer using an underlying [StreamPeer](class_streampeer.md#class-streampeer) `stream` and verifying the remote certificate is correctly signed for the given `common_name`. You can pass the optional `client_options` parameter to customize the trusted certification authorities, or disable the common name verification. See [TLSOptions.client()](class_tlsoptions.md#class-tlsoptions-method-client) and [TLSOptions.client_unsafe()](class_tlsoptions.md#class-tlsoptions-method-client-unsafe).
+Accepts a peer connection as a server using the given `server_options`. See TLSOptions.server().
 
 ---
 
- **disconnect_from_stream**()
+Error **connect_to_stream**(stream: StreamPeer, common_name: String, client_options: TLSOptions = null)
+
+Connects to a peer using an underlying StreamPeer `stream` and verifying the remote certificate is correctly signed for the given `common_name`. You can pass the optional `client_options` parameter to customize the trusted certification authorities, or disable the common name verification. See TLSOptions.client() and TLSOptions.client_unsafe().
+
+---
+
+void **disconnect_from_stream**()
 
 Disconnects from host.
 
 ---
 
-Status **get_status**()
+Status **get_status**() const
 
 Returns the status of the connection.
 
 ---
 
-[StreamPeer](class_streampeer.md#class-streampeer) **get_stream**()
+StreamPeer **get_stream**() const
 
-Returns the underlying [StreamPeer](class_streampeer.md#class-streampeer) connection, used in accept_stream() or connect_to_stream().
+Returns the underlying StreamPeer connection, used in accept_stream() or connect_to_stream().
 
 ---
 
- **poll**()
+void **poll**()
 
-Poll the connection to check for incoming bytes. Call this right before [StreamPeer.get_available_bytes()](class_streampeer.md#class-streampeer-method-get-available-bytes) for it to work properly.
+Poll the connection to check for incoming bytes. Call this right before StreamPeer.get_available_bytes() for it to work properly.

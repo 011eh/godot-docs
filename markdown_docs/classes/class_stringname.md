@@ -4,156 +4,159 @@ A built-in type for unique strings.
 
 ## Description
 
-**StringName**s are immutable strings designed for general-purpose representation of unique names (also called "string interning"). Two **StringName**s with the same value are the same object. Comparing them is extremely fast compared to regular [String](class_string.md#class-string)s.
+**StringName**s are immutable strings designed for general-purpose representation of unique names (also called "string interning"). Two **StringName**s with the same value are the same object. Comparing them is extremely fast compared to regular Strings.
 
-You will usually pass a [String](class_string.md#class-string) to methods expecting a **StringName** and it will be automatically converted (often at compile time), but in rare cases you can construct a **StringName** ahead of time with the **StringName** constructor or, in GDScript, the literal syntax `&"example"`. Manually constructing a **StringName** allows you to control when the conversion from [String](class_string.md#class-string) occurs or to use the literal and prevent conversions entirely.
+You will usually pass a String to methods expecting a **StringName** and it will be automatically converted (often at compile time), but in rare cases you can construct a **StringName** ahead of time with the **StringName** constructor or, in GDScript, the literal syntax `&"example"`. Manually constructing a **StringName** allows you to control when the conversion from String occurs or to use the literal and prevent conversions entirely.
 
-See also [NodePath](class_nodepath.md#class-nodepath), which is a similar concept specifically designed to store pre-parsed scene tree paths.
+See also NodePath, which is a similar concept specifically designed to store pre-parsed scene tree paths.
 
-All of [String](class_string.md#class-string)'s methods are available in this class too. They convert the **StringName** into a string, and they also return a string. This is highly inefficient and should only be used if the string is desired.
+All of String's methods are available in this class too. They convert the **StringName** into a string, and they also return a string. This is highly inefficient and should only be used if the string is desired.
 
 **Note:** In C#, an explicit conversion to `System.String` is required to use the methods listed on this page. Use the `ToString()` method to cast a **StringName** to a string, and then use the equivalent methods in `System.String` or `StringExtensions`.
 
 **Note:** In a boolean context, a **StringName** will evaluate to `false` if it is empty (`StringName("")`). Otherwise, a **StringName** will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Constructors
 
-| StringName   | StringName()                                             |
-|-----------------------------------|------------------------------------------------------------------------------------------------------|
-| StringName   | StringName(from: StringName)        |
-| StringName   | StringName(from: [String](class_string.md#class-string)) |
+| | |
+|---|---|
+| StringName | StringName() |
+| StringName | StringName(from: StringName) |
+| StringName | StringName(from: String) |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                           | begins_with(text: [String](class_string.md#class-string))                                                                                                    |
-|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)    | bigrams()                                                                                                                                                        |
-| [int](class_int.md#class-int)                                              | bin_to_int()                                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | c_escape()                                                                                                                                                      |
-| [String](class_string.md#class-string)                                     | c_unescape()                                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | capitalize()                                                                                                                                                  |
-| [int](class_int.md#class-int)                                              | casecmp_to(to: [String](class_string.md#class-string))                                                                                                        |
-| [bool](class_bool.md#class-bool)                                           | contains(what: [String](class_string.md#class-string))                                                                                                          |
-| [bool](class_bool.md#class-bool)                                           | containsn(what: [String](class_string.md#class-string))                                                                                                        |
-| [int](class_int.md#class-int)                                              | count(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0, to: [int](class_int.md#class-int) = 0)                                |
-| [int](class_int.md#class-int)                                              | countn(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0, to: [int](class_int.md#class-int) = 0)                              |
-| [String](class_string.md#class-string)                                     | dedent()                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                           | ends_with(text: [String](class_string.md#class-string))                                                                                                        |
-| [String](class_string.md#class-string)                                     | erase(position: [int](class_int.md#class-int), chars: [int](class_int.md#class-int) = 1)                                                                           |
-| [int](class_int.md#class-int)                                              | filecasecmp_to(to: [String](class_string.md#class-string))                                                                                                |
-| [int](class_int.md#class-int)                                              | filenocasecmp_to(to: [String](class_string.md#class-string))                                                                                            |
-| [int](class_int.md#class-int)                                              | find(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0)                                                                         |
-| [int](class_int.md#class-int)                                              | findn(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0)                                                                       |
-| [String](class_string.md#class-string)                                     | format(values: [Variant](class_variant.md#class-variant), placeholder: [String](class_string.md#class-string) = "{_}")                                            |
-| [String](class_string.md#class-string)                                     | get_base_dir()                                                                                                                                              |
-| [String](class_string.md#class-string)                                     | get_basename()                                                                                                                                              |
-| [String](class_string.md#class-string)                                     | get_extension()                                                                                                                                            |
-| [String](class_string.md#class-string)                                     | get_file()                                                                                                                                                      |
-| [String](class_string.md#class-string)                                     | get_slice(delimiter: [String](class_string.md#class-string), slice: [int](class_int.md#class-int))                                                             |
-| [int](class_int.md#class-int)                                              | get_slice_count(delimiter: [String](class_string.md#class-string))                                                                                       |
-| [String](class_string.md#class-string)                                     | get_slicec(delimiter: [int](class_int.md#class-int), slice: [int](class_int.md#class-int))                                                                    |
-| [int](class_int.md#class-int)                                              | hash()                                                                                                                                                              |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | hex_decode()                                                                                                                                                  |
-| [int](class_int.md#class-int)                                              | hex_to_int()                                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | indent(prefix: [String](class_string.md#class-string))                                                                                                            |
-| [String](class_string.md#class-string)                                     | insert(position: [int](class_int.md#class-int), what: [String](class_string.md#class-string))                                                                     |
-| [bool](class_bool.md#class-bool)                                           | is_absolute_path()                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                           | is_empty()                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                           | is_relative_path()                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                           | is_subsequence_of(text: [String](class_string.md#class-string))                                                                                        |
-| [bool](class_bool.md#class-bool)                                           | is_subsequence_ofn(text: [String](class_string.md#class-string))                                                                                      |
-| [bool](class_bool.md#class-bool)                                           | is_valid_ascii_identifier()                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                           | is_valid_filename()                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                           | is_valid_float()                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                           | is_valid_hex_number(with_prefix: [bool](class_bool.md#class-bool) = false)                                                                           |
-| [bool](class_bool.md#class-bool)                                           | is_valid_html_color()                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                           | is_valid_identifier()                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                           | is_valid_int()                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                           | is_valid_ip_address()                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                           | is_valid_unicode_identifier()                                                                                                                |
-| [String](class_string.md#class-string)                                     | join(parts: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))                                                                                |
-| [String](class_string.md#class-string)                                     | json_escape()                                                                                                                                                |
-| [String](class_string.md#class-string)                                     | left(length: [int](class_int.md#class-int))                                                                                                                         |
-| [int](class_int.md#class-int)                                              | length()                                                                                                                                                          |
-| [String](class_string.md#class-string)                                     | lpad(min_length: [int](class_int.md#class-int), character: [String](class_string.md#class-string) = " ")                                                            |
-| [String](class_string.md#class-string)                                     | lstrip(chars: [String](class_string.md#class-string))                                                                                                             |
-| [bool](class_bool.md#class-bool)                                           | match(expr: [String](class_string.md#class-string))                                                                                                                |
-| [bool](class_bool.md#class-bool)                                           | matchn(expr: [String](class_string.md#class-string))                                                                                                              |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | md5_buffer()                                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | md5_text()                                                                                                                                                      |
-| [int](class_int.md#class-int)                                              | naturalcasecmp_to(to: [String](class_string.md#class-string))                                                                                          |
-| [int](class_int.md#class-int)                                              | naturalnocasecmp_to(to: [String](class_string.md#class-string))                                                                                      |
-| [int](class_int.md#class-int)                                              | nocasecmp_to(to: [String](class_string.md#class-string))                                                                                                    |
-| [String](class_string.md#class-string)                                     | pad_decimals(digits: [int](class_int.md#class-int))                                                                                                         |
-| [String](class_string.md#class-string)                                     | pad_zeros(digits: [int](class_int.md#class-int))                                                                                                               |
-| [String](class_string.md#class-string)                                     | path_join(path: [String](class_string.md#class-string))                                                                                                        |
-| [String](class_string.md#class-string)                                     | remove_char(what: [int](class_int.md#class-int))                                                                                                             |
-| [String](class_string.md#class-string)                                     | remove_chars(chars: [String](class_string.md#class-string))                                                                                                 |
-| [String](class_string.md#class-string)                                     | repeat(count: [int](class_int.md#class-int))                                                                                                                      |
-| [String](class_string.md#class-string)                                     | replace(what: [String](class_string.md#class-string), forwhat: [String](class_string.md#class-string))                                                           |
-| [String](class_string.md#class-string)                                     | replace_char(key: [int](class_int.md#class-int), with: [int](class_int.md#class-int))                                                                       |
-| [String](class_string.md#class-string)                                     | replace_chars(keys: [String](class_string.md#class-string), with: [int](class_int.md#class-int))                                                           |
-| [String](class_string.md#class-string)                                     | replacen(what: [String](class_string.md#class-string), forwhat: [String](class_string.md#class-string))                                                         |
-| [String](class_string.md#class-string)                                     | reverse()                                                                                                                                                        |
-| [int](class_int.md#class-int)                                              | rfind(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = -1)                                                                      |
-| [int](class_int.md#class-int)                                              | rfindn(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = -1)                                                                    |
-| [String](class_string.md#class-string)                                     | right(length: [int](class_int.md#class-int))                                                                                                                       |
-| [String](class_string.md#class-string)                                     | rpad(min_length: [int](class_int.md#class-int), character: [String](class_string.md#class-string) = " ")                                                            |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)    | rsplit(delimiter: [String](class_string.md#class-string) = "", allow_empty: [bool](class_bool.md#class-bool) = true, maxsplit: [int](class_int.md#class-int) = 0) |
-| [String](class_string.md#class-string)                                     | rstrip(chars: [String](class_string.md#class-string))                                                                                                             |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | sha1_buffer()                                                                                                                                                |
-| [String](class_string.md#class-string)                                     | sha1_text()                                                                                                                                                    |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | sha256_buffer()                                                                                                                                            |
-| [String](class_string.md#class-string)                                     | sha256_text()                                                                                                                                                |
-| [float](class_float.md#class-float)                                        | similarity(text: [String](class_string.md#class-string))                                                                                                      |
-| [String](class_string.md#class-string)                                     | simplify_path()                                                                                                                                            |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)    | split(delimiter: [String](class_string.md#class-string) = "", allow_empty: [bool](class_bool.md#class-bool) = true, maxsplit: [int](class_int.md#class-int) = 0)   |
-| [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) | split_floats(delimiter: [String](class_string.md#class-string), allow_empty: [bool](class_bool.md#class-bool) = true)                                       |
-| [String](class_string.md#class-string)                                     | strip_edges(left: [bool](class_bool.md#class-bool) = true, right: [bool](class_bool.md#class-bool) = true)                                                   |
-| [String](class_string.md#class-string)                                     | strip_escapes()                                                                                                                                            |
-| [String](class_string.md#class-string)                                     | substr(from: [int](class_int.md#class-int), len: [int](class_int.md#class-int) = -1)                                                                              |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | to_ascii_buffer()                                                                                                                                        |
-| [String](class_string.md#class-string)                                     | to_camel_case()                                                                                                                                            |
-| [float](class_float.md#class-float)                                        | to_float()                                                                                                                                                      |
-| [int](class_int.md#class-int)                                              | to_int()                                                                                                                                                          |
-| [String](class_string.md#class-string)                                     | to_kebab_case()                                                                                                                                            |
-| [String](class_string.md#class-string)                                     | to_lower()                                                                                                                                                      |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | to_multibyte_char_buffer(encoding: [String](class_string.md#class-string) = "")                                                                 |
-| [String](class_string.md#class-string)                                     | to_pascal_case()                                                                                                                                          |
-| [String](class_string.md#class-string)                                     | to_snake_case()                                                                                                                                            |
-| [String](class_string.md#class-string)                                     | to_upper()                                                                                                                                                      |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | to_utf8_buffer()                                                                                                                                          |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | to_utf16_buffer()                                                                                                                                        |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | to_utf32_buffer()                                                                                                                                        |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)          | to_wchar_buffer()                                                                                                                                        |
-| [String](class_string.md#class-string)                                     | trim_prefix(prefix: [String](class_string.md#class-string))                                                                                                  |
-| [String](class_string.md#class-string)                                     | trim_suffix(suffix: [String](class_string.md#class-string))                                                                                                  |
-| [int](class_int.md#class-int)                                              | unicode_at(at: [int](class_int.md#class-int))                                                                                                                 |
-| [String](class_string.md#class-string)                                     | uri_decode()                                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | uri_encode()                                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | uri_file_decode()                                                                                                                                        |
-| [String](class_string.md#class-string)                                     | validate_filename()                                                                                                                                    |
-| [String](class_string.md#class-string)                                     | validate_node_name()                                                                                                                                  |
-| [String](class_string.md#class-string)                                     | xml_escape(escape_quotes: [bool](class_bool.md#class-bool) = false)                                                                                           |
-| [String](class_string.md#class-string)                                     | xml_unescape()                                                                                                                                              |
+| | |
+|---|---|
+| bool | begins_with(text: String) const |
+| PackedStringArray | bigrams() const |
+| int | bin_to_int() const |
+| String | c_escape() const |
+| String | c_unescape() const |
+| String | capitalize() const |
+| int | casecmp_to(to: String) const |
+| bool | contains(what: String) const |
+| bool | containsn(what: String) const |
+| int | count(what: String, from: int = 0, to: int = 0) const |
+| int | countn(what: String, from: int = 0, to: int = 0) const |
+| String | dedent() const |
+| bool | ends_with(text: String) const |
+| String | erase(position: int, chars: int = 1) const |
+| int | filecasecmp_to(to: String) const |
+| int | filenocasecmp_to(to: String) const |
+| int | find(what: String, from: int = 0) const |
+| int | findn(what: String, from: int = 0) const |
+| String | format(values: Variant, placeholder: String = "{_}") const |
+| String | get_base_dir() const |
+| String | get_basename() const |
+| String | get_extension() const |
+| String | get_file() const |
+| String | get_slice(delimiter: String, slice: int) const |
+| int | get_slice_count(delimiter: String) const |
+| String | get_slicec(delimiter: int, slice: int) const |
+| int | hash() const |
+| PackedByteArray | hex_decode() const |
+| int | hex_to_int() const |
+| String | indent(prefix: String) const |
+| String | insert(position: int, what: String) const |
+| bool | is_absolute_path() const |
+| bool | is_empty() const |
+| bool | is_relative_path() const |
+| bool | is_subsequence_of(text: String) const |
+| bool | is_subsequence_ofn(text: String) const |
+| bool | is_valid_ascii_identifier() const |
+| bool | is_valid_filename() const |
+| bool | is_valid_float() const |
+| bool | is_valid_hex_number(with_prefix: bool = false) const |
+| bool | is_valid_html_color() const |
+| bool | is_valid_identifier() const |
+| bool | is_valid_int() const |
+| bool | is_valid_ip_address() const |
+| bool | is_valid_unicode_identifier() const |
+| String | join(parts: PackedStringArray) const |
+| String | json_escape() const |
+| String | left(length: int) const |
+| int | length() const |
+| String | lpad(min_length: int, character: String = " ") const |
+| String | lstrip(chars: String) const |
+| bool | match(expr: String) const |
+| bool | matchn(expr: String) const |
+| PackedByteArray | md5_buffer() const |
+| String | md5_text() const |
+| int | naturalcasecmp_to(to: String) const |
+| int | naturalnocasecmp_to(to: String) const |
+| int | nocasecmp_to(to: String) const |
+| String | pad_decimals(digits: int) const |
+| String | pad_zeros(digits: int) const |
+| String | path_join(path: String) const |
+| String | remove_char(what: int) const |
+| String | remove_chars(chars: String) const |
+| String | repeat(count: int) const |
+| String | replace(what: String, forwhat: String) const |
+| String | replace_char(key: int, with: int) const |
+| String | replace_chars(keys: String, with: int) const |
+| String | replacen(what: String, forwhat: String) const |
+| String | reverse() const |
+| int | rfind(what: String, from: int = -1) const |
+| int | rfindn(what: String, from: int = -1) const |
+| String | right(length: int) const |
+| String | rpad(min_length: int, character: String = " ") const |
+| PackedStringArray | rsplit(delimiter: String = "", allow_empty: bool = true, maxsplit: int = 0) const |
+| String | rstrip(chars: String) const |
+| PackedByteArray | sha1_buffer() const |
+| String | sha1_text() const |
+| PackedByteArray | sha256_buffer() const |
+| String | sha256_text() const |
+| float | similarity(text: String) const |
+| String | simplify_path() const |
+| PackedStringArray | split(delimiter: String = "", allow_empty: bool = true, maxsplit: int = 0) const |
+| PackedFloat64Array | split_floats(delimiter: String, allow_empty: bool = true) const |
+| String | strip_edges(left: bool = true, right: bool = true) const |
+| String | strip_escapes() const |
+| String | substr(from: int, len: int = -1) const |
+| PackedByteArray | to_ascii_buffer() const |
+| String | to_camel_case() const |
+| float | to_float() const |
+| int | to_int() const |
+| String | to_kebab_case() const |
+| String | to_lower() const |
+| PackedByteArray | to_multibyte_char_buffer(encoding: String = "") const |
+| String | to_pascal_case() const |
+| String | to_snake_case() const |
+| String | to_upper() const |
+| PackedByteArray | to_utf8_buffer() const |
+| PackedByteArray | to_utf16_buffer() const |
+| PackedByteArray | to_utf32_buffer() const |
+| PackedByteArray | to_wchar_buffer() const |
+| String | trim_prefix(prefix: String) const |
+| String | trim_suffix(suffix: String) const |
+| int | unicode_at(at: int) const |
+| String | uri_decode() const |
+| String | uri_encode() const |
+| String | uri_file_decode() const |
+| String | validate_filename() const |
+| String | validate_node_name() const |
+| String | xml_escape(escape_quotes: bool = false) const |
+| String | xml_unescape() const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)       | operator !=(right: [String](class_string.md#class-string))    |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)       | operator !=(right: StringName)       |
-| [String](class_string.md#class-string) | operator %(right: [Variant](class_variant.md#class-variant)) |
-| [String](class_string.md#class-string) | operator +(right: [String](class_string.md#class-string))     |
-| [String](class_string.md#class-string) | operator +(right: StringName)        |
-| [bool](class_bool.md#class-bool)       | operator <(right: StringName)         |
-| [bool](class_bool.md#class-bool)       | operator <=(right: StringName)       |
-| [bool](class_bool.md#class-bool)       | operator ==(right: [String](class_string.md#class-string))     |
-| [bool](class_bool.md#class-bool)       | operator ==(right: StringName)        |
-| [bool](class_bool.md#class-bool)       | operator >(right: StringName)         |
-| [bool](class_bool.md#class-bool)       | operator >=(right: StringName)       |
+| | |
+|---|---|
+| bool | operator !=(right: String) |
+| bool | operator !=(right: StringName) |
+| String | operator %(right: Variant) |
+| String | operator +(right: String) |
+| String | operator +(right: StringName) |
+| bool | operator <(right: StringName) |
+| bool | operator <=(right: StringName) |
+| bool | operator ==(right: String) |
+| bool | operator ==(right: StringName) |
+| bool | operator >(right: StringName) |
+| bool | operator >=(right: StringName) |
 
 ---
 
@@ -171,21 +174,21 @@ Constructs a **StringName** as a copy of the given **StringName**.
 
 ---
 
-StringName **StringName**(from: [String](class_string.md#class-string))
+StringName **StringName**(from: String)
 
-Creates a new **StringName** from the given [String](class_string.md#class-string). In GDScript, `StringName("example")` is equivalent to `&"example"`.
+Creates a new **StringName** from the given String. In GDScript, `StringName("example")` is equivalent to `&"example"`.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **begins_with**(text: [String](class_string.md#class-string))
+bool **begins_with**(text: String) const
 
 Returns `true` if the string begins with the given `text`. See also ends_with().
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **bigrams**()
+PackedStringArray **bigrams**() const
 
 Returns an array containing the bigrams (pairs of consecutive characters) of this string.
 
@@ -195,9 +198,9 @@ print("Get up!".bigrams()) # Prints ["Ge", "et", "t ", " u", "up", "p!"]
 
 ---
 
-[int](class_int.md#class-int) **bin_to_int**()
+int **bin_to_int**() const
 
-Converts the string representing a binary number into an [int](class_int.md#class-int). The string may optionally be prefixed with `"0b"`, and an additional `-` prefix for negative numbers.
+Converts the string representing a binary number into an int. The string may optionally be prefixed with `"0b"`, and an additional `-` prefix for negative numbers.
 
 GDScript
 
@@ -217,13 +220,13 @@ GD.Print("-0b10".BinToInt()); // Prints -2
 
 ---
 
-[String](class_string.md#class-string) **c_escape**()
+String **c_escape**() const
 
 Returns a copy of the string with special characters escaped using the C language standard.
 
 ---
 
-[String](class_string.md#class-string) **c_unescape**()
+String **c_unescape**() const
 
 Returns a copy of the string with escaped characters replaced by their meanings. Supported escape sequences are `\'`, `\"`, `\\`, `\a`, `\b`, `\f`, `\n`, `\r`, `\t`, `\v`.
 
@@ -231,7 +234,7 @@ Returns a copy of the string with escaped characters replaced by their meanings.
 
 ---
 
-[String](class_string.md#class-string) **capitalize**()
+String **capitalize**() const
 
 Changes the appearance of the string: replaces underscores (`_`) with spaces, adds spaces before uppercase letters in the middle of a word, converts all letters to lowercase, then converts the first one and each one following a space to uppercase.
 
@@ -253,17 +256,17 @@ C#
 
 ---
 
-[int](class_int.md#class-int) **casecmp_to**(to: [String](class_string.md#class-string))
+int **casecmp_to**(to: String) const
 
 Performs a case-sensitive comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" and "greater than" are determined by the [Unicode code points](https://en.wikipedia.org/wiki/List_of_Unicode_characters) of each string, which roughly matches the alphabetical order.
 
 With different string lengths, returns `1` if this string is longer than the `to` string, or `-1` if shorter. Note that the length of empty strings is *always* `0`.
 
-To get a [bool](class_bool.md#class-bool) result from a string comparison, use the `==` operator instead. See also nocasecmp_to(), filecasecmp_to(), and naturalcasecmp_to().
+To get a bool result from a string comparison, use the `==` operator instead. See also nocasecmp_to(), filecasecmp_to(), and naturalcasecmp_to().
 
 ---
 
-[bool](class_bool.md#class-bool) **contains**(what: [String](class_string.md#class-string))
+bool **contains**(what: String) const
 
 Returns `true` if the string contains `what`. In GDScript, this corresponds to the `in` operator.
 
@@ -286,7 +289,7 @@ If you need to know where `what` is within the string, use find(). See also cont
 
 ---
 
-[bool](class_bool.md#class-bool) **containsn**(what: [String](class_string.md#class-string))
+bool **containsn**(what: String) const
 
 Returns `true` if the string contains `what`, **ignoring case**.
 
@@ -294,53 +297,53 @@ If you need to know where `what` is within the string, use findn(). See also con
 
 ---
 
-[int](class_int.md#class-int) **count**(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0, to: [int](class_int.md#class-int) = 0)
+int **count**(what: String, from: int = 0, to: int = 0) const
 
 Returns the number of occurrences of the substring `what` between `from` and `to` positions. If `to` is 0, the search continues until the end of the string.
 
 ---
 
-[int](class_int.md#class-int) **countn**(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0, to: [int](class_int.md#class-int) = 0)
+int **countn**(what: String, from: int = 0, to: int = 0) const
 
 Returns the number of occurrences of the substring `what` between `from` and `to` positions, **ignoring case**. If `to` is 0, the search continues until the end of the string.
 
 ---
 
-[String](class_string.md#class-string) **dedent**()
+String **dedent**() const
 
 Returns a copy of the string with indentation (leading tabs and spaces) removed. See also indent() to add indentation.
 
 ---
 
-[bool](class_bool.md#class-bool) **ends_with**(text: [String](class_string.md#class-string))
+bool **ends_with**(text: String) const
 
 Returns `true` if the string ends with the given `text`. See also begins_with().
 
 ---
 
-[String](class_string.md#class-string) **erase**(position: [int](class_int.md#class-int), chars: [int](class_int.md#class-int) = 1)
+String **erase**(position: int, chars: int = 1) const
 
 Returns a string with `chars` characters erased starting from `position`. If `chars` goes beyond the string's length given the specified `position`, fewer characters will be erased from the returned string. Returns an empty string if either `position` or `chars` is negative. Returns the original string unmodified if `chars` is `0`.
 
 ---
 
-[int](class_int.md#class-int) **filecasecmp_to**(to: [String](class_string.md#class-string))
+int **filecasecmp_to**(to: String) const
 
 Like naturalcasecmp_to() but prioritizes strings that begin with periods (`.`) and underscores (`_`) before any other character. Useful when sorting folders or file names.
 
-To get a [bool](class_bool.md#class-bool) result from a string comparison, use the `==` operator instead. See also filenocasecmp_to(), naturalcasecmp_to(), and casecmp_to().
+To get a bool result from a string comparison, use the `==` operator instead. See also filenocasecmp_to(), naturalcasecmp_to(), and casecmp_to().
 
 ---
 
-[int](class_int.md#class-int) **filenocasecmp_to**(to: [String](class_string.md#class-string))
+int **filenocasecmp_to**(to: String) const
 
 Like naturalnocasecmp_to() but prioritizes strings that begin with periods (`.`) and underscores (`_`) before any other character. Useful when sorting folders or file names.
 
-To get a [bool](class_bool.md#class-bool) result from a string comparison, use the `==` operator instead. See also filecasecmp_to(), naturalnocasecmp_to(), and nocasecmp_to().
+To get a bool result from a string comparison, use the `==` operator instead. See also filecasecmp_to(), naturalnocasecmp_to(), and nocasecmp_to().
 
 ---
 
-[int](class_int.md#class-int) **find**(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0)
+int **find**(what: String, from: int = 0) const
 
 Returns the index of the **first** occurrence of `what` in this string, or `-1` if there are none. The search's start can be specified with `from`, continuing to the end of the string.
 
@@ -370,17 +373,17 @@ GD.Print("Potato".Find("t", 5)); // Prints -1
 
 ---
 
-[int](class_int.md#class-int) **findn**(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0)
+int **findn**(what: String, from: int = 0) const
 
 Returns the index of the **first** **case-insensitive** occurrence of `what` in this string, or `-1` if there are none. The starting search index can be specified with `from`, continuing to the end of the string.
 
 ---
 
-[String](class_string.md#class-string) **format**(values: [Variant](class_variant.md#class-variant), placeholder: [String](class_string.md#class-string) = "{_}")
+String **format**(values: Variant, placeholder: String = "{_}") const
 
 Formats the string by replacing all occurrences of `placeholder` with the elements of `values`.
 
-`values` can be a [Dictionary](class_dictionary.md#class-dictionary), an [Array](class_array.md#class-array), or an [Object](class_object.md#class-object). Any underscores in `placeholder` will be replaced with the corresponding keys in advance. Array elements use their index as keys.
+`values` can be a Dictionary, an Array, or an Object. Any underscores in `placeholder` will be replaced with the corresponding keys in advance. Array elements use their index as keys.
 
 ```gdscript
 # Prints "Waiting for Godot is a play by Samuel Beckett, and Godot Engine is named after it."
@@ -391,7 +394,7 @@ print(use_array_values.format(["Godot", "Samuel Beckett"]))
 print("User {id} is {name}.".format({"id": 42, "name": "Godot"}))
 ```
 
-Some additional handling is performed when `values` is an [Array](class_array.md#class-array). If `placeholder` does not contain an underscore, the elements of the `values` array will be used to replace one occurrence of the placeholder in order; If an element of `values` is another 2-element array, it'll be interpreted as a key-value pair.
+Some additional handling is performed when `values` is an Array. If `placeholder` does not contain an underscore, the elements of the `values` array will be used to replace one occurrence of the placeholder in order; If an element of `values` is another 2-element array, it'll be interpreted as a key-value pair.
 
 ```gdscript
 # Prints "User 42 is Godot."
@@ -399,7 +402,7 @@ print("User {} is {}.".format([42, "Godot"], "{}"))
 print("User {id} is {name}.".format([["id", 42], ["name", "Godot"]]))
 ```
 
-When passing an [Object](class_object.md#class-object), the property names from [Object.get_property_list()](class_object.md#class-object-method-get-property-list) are used as keys.
+When passing an Object, the property names from Object.get_property_list() are used as keys.
 
 ```gdscript
 # Prints "Visible true, position (0, 0)"
@@ -422,7 +425,7 @@ print("{a} {b}".format({"b": "c", "a": "{b}"})) # Prints "{b} c"
 
 ---
 
-[String](class_string.md#class-string) **get_base_dir**()
+String **get_base_dir**() const
 
 If the string is a valid file path, returns the base directory name.
 
@@ -432,7 +435,7 @@ var dir_path = "/path/to/file.txt".get_base_dir() # dir_path is "/path/to"
 
 ---
 
-[String](class_string.md#class-string) **get_basename**()
+String **get_basename**() const
 
 If the string is a valid file path, returns the full file path, without the extension.
 
@@ -442,7 +445,7 @@ var base = "/path/to/file.txt".get_basename() # base is "/path/to/file"
 
 ---
 
-[String](class_string.md#class-string) **get_extension**()
+String **get_extension**() const
 
 If the string is a valid file name or path, returns the file extension without the leading period (`.`). Otherwise, returns an empty string.
 
@@ -460,7 +463,7 @@ var h = "".get_extension()           # h is ""
 
 ---
 
-[String](class_string.md#class-string) **get_file**()
+String **get_file**() const
 
 If the string is a valid file path, returns the file name, including the extension.
 
@@ -470,7 +473,7 @@ var file = "/path/to/icon.png".get_file() # file is "icon.png"
 
 ---
 
-[String](class_string.md#class-string) **get_slice**(delimiter: [String](class_string.md#class-string), slice: [int](class_int.md#class-int))
+String **get_slice**(delimiter: String, slice: int) const
 
 Splits the string using a `delimiter` and returns the substring at index `slice`. Returns the original string if `delimiter` does not occur in the string. Returns an empty string if the `slice` does not exist.
 
@@ -482,13 +485,13 @@ print("i/am/example/hi".get_slice("/", 2)) # Prints "example"
 
 ---
 
-[int](class_int.md#class-int) **get_slice_count**(delimiter: [String](class_string.md#class-string))
+int **get_slice_count**(delimiter: String) const
 
 Returns the total number of slices when the string is split with the given `delimiter` (see split()).
 
 ---
 
-[String](class_string.md#class-string) **get_slicec**(delimiter: [int](class_int.md#class-int), slice: [int](class_int.md#class-int))
+String **get_slicec**(delimiter: int, slice: int) const
 
 Splits the string using a Unicode character with code `delimiter` and returns the substring at index `slice`. Returns an empty string if the `slice` does not exist.
 
@@ -496,7 +499,7 @@ This is faster than split(), if you only need one substring.
 
 ---
 
-[int](class_int.md#class-int) **hash**()
+int **hash**() const
 
 Returns the 32-bit hash value representing the string's contents.
 
@@ -504,9 +507,9 @@ Returns the 32-bit hash value representing the string's contents.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **hex_decode**()
+PackedByteArray **hex_decode**() const
 
-Decodes a hexadecimal string as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
+Decodes a hexadecimal string as a PackedByteArray.
 
 GDScript
 
@@ -526,9 +529,9 @@ GD.Print(encoded.HexDecode().GetStringFromUtf8());
 
 ---
 
-[int](class_int.md#class-int) **hex_to_int**()
+int **hex_to_int**() const
 
-Converts the string representing a hexadecimal number into an [int](class_int.md#class-int). The string may be optionally prefixed with `"0x"`, and an additional `-` prefix for negative numbers.
+Converts the string representing a hexadecimal number into an int. The string may be optionally prefixed with `"0x"`, and an additional `-` prefix for negative numbers.
 
 GDScript
 
@@ -546,7 +549,7 @@ GD.Print("ab".HexToInt());   // Prints 171
 
 ---
 
-[String](class_string.md#class-string) **indent**(prefix: [String](class_string.md#class-string))
+String **indent**(prefix: String) const
 
 Indents every line of the string with the given `prefix`. Empty lines are not indented. See also dedent() to remove indentation.
 
@@ -554,13 +557,13 @@ For example, the string can be indented with two tabulations using `"\t\t"`, or 
 
 ---
 
-[String](class_string.md#class-string) **insert**(position: [int](class_int.md#class-int), what: [String](class_string.md#class-string))
+String **insert**(position: int, what: String) const
 
 Inserts `what` at the given `position` in the string.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_absolute_path**()
+bool **is_absolute_path**() const
 
 Returns `true` if the string is a path to a file or directory, and its starting point is explicitly defined. This method is the opposite of is_relative_path().
 
@@ -568,19 +571,19 @@ This includes all paths starting with `"res://"`, `"user://"`, `"C:\"`, `"/"`, e
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the string's length is `0` (`""`). See also length().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_relative_path**()
+bool **is_relative_path**() const
 
-Returns `true` if the string is a path, and its starting point is dependent on context. The path could begin from the current directory, or the current [Node](class_node.md#class-node) (if the string is derived from a [NodePath](class_nodepath.md#class-nodepath)), and may sometimes be prefixed with `"./"`. This method is the opposite of is_absolute_path().
+Returns `true` if the string is a path, and its starting point is dependent on context. The path could begin from the current directory, or the current Node (if the string is derived from a NodePath), and may sometimes be prefixed with `"./"`. This method is the opposite of is_absolute_path().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_subsequence_of**(text: [String](class_string.md#class-string))
+bool **is_subsequence_of**(text: String) const
 
 Returns `true` if all characters of this string can be found in `text` in their original order. This is not the same as contains().
 
@@ -595,13 +598,13 @@ print("".is_subsequence_of(text))         # Prints true
 
 ---
 
-[bool](class_bool.md#class-bool) **is_subsequence_ofn**(text: [String](class_string.md#class-string))
+bool **is_subsequence_ofn**(text: String) const
 
 Returns `true` if all characters of this string can be found in `text` in their original order, **ignoring case**. This is not the same as containsn().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_ascii_identifier**()
+bool **is_valid_ascii_identifier**() const
 
 Returns `true` if this string is a valid ASCII identifier. A valid ASCII identifier may contain only letters, digits, and underscores (`_`), and the first character may not be a digit.
 
@@ -616,13 +619,13 @@ See also is_valid_unicode_identifier().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_filename**()
+bool **is_valid_filename**() const
 
 Returns `true` if this string is a valid file name. A valid file name cannot be empty, begin or end with space characters, or contain characters that are not allowed (`:` `/` `\` `?` `*` `"` `|` `%` `<` `>`).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_float**()
+bool **is_valid_float**() const
 
 Returns `true` if this string represents a valid floating-point number. A valid float may contain only digits, one decimal point (`.`), and the exponent letter (`e`). It may also be prefixed with a positive (`+`) or negative (`-`) sign. Any valid integer is also a valid float (see is_valid_int()). See also to_float().
 
@@ -635,7 +638,7 @@ print("Hello".is_valid_float()) # Prints false
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_hex_number**(with_prefix: [bool](class_bool.md#class-bool) = false)
+bool **is_valid_hex_number**(with_prefix: bool = false) const
 
 Returns `true` if this string is a valid hexadecimal number. A valid hexadecimal number only contains digits or letters `A` to `F` (either uppercase or lowercase), and may be prefixed with a positive (`+`) or negative (`-`) sign.
 
@@ -651,13 +654,13 @@ print("0xDEADC0DE".is_valid_hex_number(true)) # Prints true
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_html_color**()
+bool **is_valid_html_color**() const
 
-Returns `true` if this string is a valid color in hexadecimal HTML notation. The string must be a hexadecimal value (see is_valid_hex_number()) of either 3, 4, 6 or 8 digits, and may be prefixed by a hash sign (`#`). Other HTML notations for colors, such as names or `hsl()`, are not considered valid. See also [Color.html()](class_color.md#class-color-method-html).
+Returns `true` if this string is a valid color in hexadecimal HTML notation. The string must be a hexadecimal value (see is_valid_hex_number()) of either 3, 4, 6 or 8 digits, and may be prefixed by a hash sign (`#`). Other HTML notations for colors, such as names or `hsl()`, are not considered valid. See also Color.html().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_identifier**()
+bool **is_valid_identifier**() const
 
 **Deprecated:** Use is_valid_ascii_identifier() instead.
 
@@ -672,7 +675,7 @@ print("MyMethod#2".is_valid_identifier()) # Prints false
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_int**()
+bool **is_valid_int**() const
 
 Returns `true` if this string represents a valid integer. A valid integer only contains digits, and may be prefixed with a positive (`+`) or negative (`-`) sign. See also to_int().
 
@@ -686,13 +689,13 @@ print("-12".is_valid_int())  # Prints true
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_ip_address**()
+bool **is_valid_ip_address**() const
 
 Returns `true` if this string represents a well-formatted IPv4 or IPv6 address. This method considers [reserved IP addresses](https://en.wikipedia.org/wiki/Reserved_IP_addresses) such as `"0.0.0.0"` and `"ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"` as valid.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_unicode_identifier**()
+bool **is_valid_unicode_identifier**() const
 
 Returns `true` if this string is a valid Unicode identifier.
 
@@ -709,11 +712,11 @@ print("体力".is_valid_unicode_identifier())         # Prints true
 
 See also is_valid_ascii_identifier().
 
-**Note:** This method checks identifiers the same way as GDScript. See [TextServer.is_valid_identifier()](class_textserver.md#class-textserver-method-is-valid-identifier) for more advanced checks.
+**Note:** This method checks identifiers the same way as GDScript. See TextServer.is_valid_identifier() for more advanced checks.
 
 ---
 
-[String](class_string.md#class-string) **join**(parts: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+String **join**(parts: PackedStringArray) const
 
 Returns the concatenation of `parts`' elements, with each element separated by the string calling this method. This method is the opposite of split().
 
@@ -738,13 +741,13 @@ GD.Print(string.Join("---", fruits)); // Prints "Apple---Orange---Pear---Kiwi"
 
 ---
 
-[String](class_string.md#class-string) **json_escape**()
+String **json_escape**() const
 
 Returns a copy of the string with special characters escaped using the JSON standard. Because it closely matches the C standard, it is possible to use c_unescape() to unescape the string, if necessary.
 
 ---
 
-[String](class_string.md#class-string) **left**(length: [int](class_int.md#class-int))
+String **left**(length: int) const
 
 Returns the first `length` characters from the beginning of the string. If `length` is negative, strips the last `length` characters from the string's end.
 
@@ -755,19 +758,19 @@ print("Hello World!".left(-4)) # Prints "Hello Wo"
 
 ---
 
-[int](class_int.md#class-int) **length**()
+int **length**() const
 
 Returns the number of characters in the string. Empty strings (`""`) always return `0`. See also is_empty().
 
 ---
 
-[String](class_string.md#class-string) **lpad**(min_length: [int](class_int.md#class-int), character: [String](class_string.md#class-string) = " ")
+String **lpad**(min_length: int, character: String = " ") const
 
 Formats the string to be at least `min_length` long by adding `character`s to the left of the string, if necessary. See also rpad().
 
 ---
 
-[String](class_string.md#class-string) **lstrip**(chars: [String](class_string.md#class-string))
+String **lstrip**(chars: String) const
 
 Removes a set of characters defined in `chars` from the string's beginning. See also rstrip().
 
@@ -775,31 +778,31 @@ Removes a set of characters defined in `chars` from the string's beginning. See 
 
 ---
 
-[bool](class_bool.md#class-bool) **match**(expr: [String](class_string.md#class-string))
+bool **match**(expr: String) const
 
 Does a simple expression match (also called "glob" or "globbing"), where `*` matches zero or more arbitrary characters and `?` matches any single character except a period (`.`). An empty string or empty expression always evaluates to `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **matchn**(expr: [String](class_string.md#class-string))
+bool **matchn**(expr: String) const
 
 Does a simple **case-insensitive** expression match, where `*` matches zero or more arbitrary characters and `?` matches any single character except a period (`.`). An empty string or empty expression always evaluates to `false`.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **md5_buffer**()
+PackedByteArray **md5_buffer**() const
 
-Returns the [MD5 hash](https://en.wikipedia.org/wiki/MD5) of the string as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
-
----
-
-[String](class_string.md#class-string) **md5_text**()
-
-Returns the [MD5 hash](https://en.wikipedia.org/wiki/MD5) of the string as another [String](class_string.md#class-string).
+Returns the [MD5 hash](https://en.wikipedia.org/wiki/MD5) of the string as a PackedByteArray.
 
 ---
 
-[int](class_int.md#class-int) **naturalcasecmp_to**(to: [String](class_string.md#class-string))
+String **md5_text**() const
+
+Returns the [MD5 hash](https://en.wikipedia.org/wiki/MD5) of the string as another String.
+
+---
+
+int **naturalcasecmp_to**(to: String) const
 
 Performs a **case-sensitive**, *natural order* comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" or "greater than" are determined by the [Unicode code points](https://en.wikipedia.org/wiki/List_of_Unicode_characters) of each string, which roughly matches the alphabetical order.
 
@@ -807,11 +810,11 @@ When used for sorting, natural order comparison orders sequences of numbers by t
 
 With different string lengths, returns `1` if this string is longer than the `to` string, or `-1` if shorter. Note that the length of empty strings is *always* `0`.
 
-To get a [bool](class_bool.md#class-bool) result from a string comparison, use the `==` operator instead. See also naturalnocasecmp_to(), filecasecmp_to(), and nocasecmp_to().
+To get a bool result from a string comparison, use the `==` operator instead. See also naturalnocasecmp_to(), filecasecmp_to(), and nocasecmp_to().
 
 ---
 
-[int](class_int.md#class-int) **naturalnocasecmp_to**(to: [String](class_string.md#class-string))
+int **naturalnocasecmp_to**(to: String) const
 
 Performs a **case-insensitive**, *natural order* comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" or "greater than" are determined by the [Unicode code points](https://en.wikipedia.org/wiki/List_of_Unicode_characters) of each string, which roughly matches the alphabetical order. Internally, lowercase characters are converted to uppercase for the comparison.
 
@@ -819,33 +822,33 @@ When used for sorting, natural order comparison orders sequences of numbers by t
 
 With different string lengths, returns `1` if this string is longer than the `to` string, or `-1` if shorter. Note that the length of empty strings is *always* `0`.
 
-To get a [bool](class_bool.md#class-bool) result from a string comparison, use the `==` operator instead. See also naturalcasecmp_to(), filenocasecmp_to(), and casecmp_to().
+To get a bool result from a string comparison, use the `==` operator instead. See also naturalcasecmp_to(), filenocasecmp_to(), and casecmp_to().
 
 ---
 
-[int](class_int.md#class-int) **nocasecmp_to**(to: [String](class_string.md#class-string))
+int **nocasecmp_to**(to: String) const
 
 Performs a **case-insensitive** comparison to another string. Returns `-1` if less than, `1` if greater than, or `0` if equal. "Less than" or "greater than" are determined by the [Unicode code points](https://en.wikipedia.org/wiki/List_of_Unicode_characters) of each string, which roughly matches the alphabetical order. Internally, lowercase characters are converted to uppercase for the comparison.
 
 With different string lengths, returns `1` if this string is longer than the `to` string, or `-1` if shorter. Note that the length of empty strings is *always* `0`.
 
-To get a [bool](class_bool.md#class-bool) result from a string comparison, use the `==` operator instead. See also casecmp_to(), filenocasecmp_to(), and naturalnocasecmp_to().
+To get a bool result from a string comparison, use the `==` operator instead. See also casecmp_to(), filenocasecmp_to(), and naturalnocasecmp_to().
 
 ---
 
-[String](class_string.md#class-string) **pad_decimals**(digits: [int](class_int.md#class-int))
+String **pad_decimals**(digits: int) const
 
 Formats the string representing a number to have an exact number of `digits` *after* the decimal point.
 
 ---
 
-[String](class_string.md#class-string) **pad_zeros**(digits: [int](class_int.md#class-int))
+String **pad_zeros**(digits: int) const
 
 Formats the string representing a number to have an exact number of `digits` *before* the decimal point.
 
 ---
 
-[String](class_string.md#class-string) **path_join**(path: [String](class_string.md#class-string))
+String **path_join**(path: String) const
 
 Concatenates `path` at the end of the string as a subpath, adding `/` if necessary.
 
@@ -853,55 +856,55 @@ Concatenates `path` at the end of the string as a subpath, adding `/` if necessa
 
 ---
 
-[String](class_string.md#class-string) **remove_char**(what: [int](class_int.md#class-int))
+String **remove_char**(what: int) const
 
 Removes all occurrences of the Unicode character with code `what`. Faster version of replace() when the key is only one character long and the replacement is `""`.
 
 ---
 
-[String](class_string.md#class-string) **remove_chars**(chars: [String](class_string.md#class-string))
+String **remove_chars**(chars: String) const
 
 Removes all occurrences of the characters in `chars`. See also remove_char().
 
 ---
 
-[String](class_string.md#class-string) **repeat**(count: [int](class_int.md#class-int))
+String **repeat**(count: int) const
 
 Repeats this string a number of times. `count` needs to be greater than `0`. Otherwise, returns an empty string.
 
 ---
 
-[String](class_string.md#class-string) **replace**(what: [String](class_string.md#class-string), forwhat: [String](class_string.md#class-string))
+String **replace**(what: String, forwhat: String) const
 
 Replaces all occurrences of `what` inside the string with the given `forwhat`.
 
 ---
 
-[String](class_string.md#class-string) **replace_char**(key: [int](class_int.md#class-int), with: [int](class_int.md#class-int))
+String **replace_char**(key: int, with: int) const
 
 Replaces all occurrences of the Unicode character with code `key` with the Unicode character with code `with`. Faster version of replace() when the key is only one character long. To get a single character use `"X".unicode_at(0)` (note that some strings, like compound letters and emoji, can be composed of multiple unicode codepoints, and will not work with this method, use length() to make sure).
 
 ---
 
-[String](class_string.md#class-string) **replace_chars**(keys: [String](class_string.md#class-string), with: [int](class_int.md#class-int))
+String **replace_chars**(keys: String, with: int) const
 
 Replaces any occurrence of the characters in `keys` with the Unicode character with code `with`. See also replace_char().
 
 ---
 
-[String](class_string.md#class-string) **replacen**(what: [String](class_string.md#class-string), forwhat: [String](class_string.md#class-string))
+String **replacen**(what: String, forwhat: String) const
 
 Replaces all **case-insensitive** occurrences of `what` inside the string with the given `forwhat`.
 
 ---
 
-[String](class_string.md#class-string) **reverse**()
+String **reverse**() const
 
 Returns the copy of this string in reverse order. This operation works on unicode codepoints, rather than sequences of codepoints, and may break things like compound letters or emojis.
 
 ---
 
-[int](class_int.md#class-int) **rfind**(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = -1)
+int **rfind**(what: String, from: int = -1) const
 
 Returns the index of the **last** occurrence of `what` in this string, or `-1` if there are none. The search's start can be specified with `from`, continuing to the beginning of the string. This method is the reverse of find().
 
@@ -911,13 +914,13 @@ Returns the index of the **last** occurrence of `what` in this string, or `-1` i
 
 ---
 
-[int](class_int.md#class-int) **rfindn**(what: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = -1)
+int **rfindn**(what: String, from: int = -1) const
 
 Returns the index of the **last** **case-insensitive** occurrence of `what` in this string, or `-1` if there are none. The starting search index can be specified with `from`, continuing to the beginning of the string. This method is the reverse of findn().
 
 ---
 
-[String](class_string.md#class-string) **right**(length: [int](class_int.md#class-int))
+String **right**(length: int) const
 
 Returns the last `length` characters from the end of the string. If `length` is negative, strips the first `length` characters from the string's beginning.
 
@@ -928,13 +931,13 @@ print("Hello World!".right(-4)) # Prints "o World!"
 
 ---
 
-[String](class_string.md#class-string) **rpad**(min_length: [int](class_int.md#class-int), character: [String](class_string.md#class-string) = " ")
+String **rpad**(min_length: int, character: String = " ") const
 
 Formats the string to be at least `min_length` long, by adding `character`s to the right of the string, if necessary. See also lpad().
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **rsplit**(delimiter: [String](class_string.md#class-string) = "", allow_empty: [bool](class_bool.md#class-bool) = true, maxsplit: [int](class_int.md#class-int) = 0)
+PackedStringArray **rsplit**(delimiter: String = "", allow_empty: bool = true, maxsplit: int = 0) const
 
 Splits the string using a `delimiter` and returns an array of the substrings, starting from the end of the string. The splits in the returned array appear in the same order as the original string. If `delimiter` is an empty string, each substring will be a single character.
 
@@ -961,7 +964,7 @@ C#
 
 ---
 
-[String](class_string.md#class-string) **rstrip**(chars: [String](class_string.md#class-string))
+String **rstrip**(chars: String) const
 
 Removes a set of characters defined in `chars` from the string's end. See also lstrip().
 
@@ -969,31 +972,31 @@ Removes a set of characters defined in `chars` from the string's end. See also l
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **sha1_buffer**()
+PackedByteArray **sha1_buffer**() const
 
-Returns the [SHA-1](https://en.wikipedia.org/wiki/SHA-1) hash of the string as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
-
----
-
-[String](class_string.md#class-string) **sha1_text**()
-
-Returns the [SHA-1](https://en.wikipedia.org/wiki/SHA-1) hash of the string as another [String](class_string.md#class-string).
+Returns the [SHA-1](https://en.wikipedia.org/wiki/SHA-1) hash of the string as a PackedByteArray.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **sha256_buffer**()
+String **sha1_text**() const
 
-Returns the [SHA-256](https://en.wikipedia.org/wiki/SHA-2) hash of the string as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
-
----
-
-[String](class_string.md#class-string) **sha256_text**()
-
-Returns the [SHA-256](https://en.wikipedia.org/wiki/SHA-2) hash of the string as another [String](class_string.md#class-string).
+Returns the [SHA-1](https://en.wikipedia.org/wiki/SHA-1) hash of the string as another String.
 
 ---
 
-[float](class_float.md#class-float) **similarity**(text: [String](class_string.md#class-string))
+PackedByteArray **sha256_buffer**() const
+
+Returns the [SHA-256](https://en.wikipedia.org/wiki/SHA-2) hash of the string as a PackedByteArray.
+
+---
+
+String **sha256_text**() const
+
+Returns the [SHA-256](https://en.wikipedia.org/wiki/SHA-2) hash of the string as another String.
+
+---
+
+float **similarity**(text: String) const
 
 Returns the similarity index ([Sørensen-Dice coefficient](https://en.wikipedia.org/wiki/S%C3%B8rensen%E2%80%93Dice_coefficient)) of this string compared to another. A result of `1.0` means totally similar, while `0.0` means totally dissimilar.
 
@@ -1006,7 +1009,7 @@ print("ABC123".similarity("abc123")) # Prints 0.4
 
 ---
 
-[String](class_string.md#class-string) **simplify_path**()
+String **simplify_path**() const
 
 If the string is a valid file path, converts the string into a canonical path. This is the shortest possible path, without `"./"`, and all the unnecessary `".."` and `"/"`.
 
@@ -1017,7 +1020,7 @@ print(simple_path) # Prints "path/file"
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **split**(delimiter: [String](class_string.md#class-string) = "", allow_empty: [bool](class_bool.md#class-bool) = true, maxsplit: [int](class_int.md#class-int) = 0)
+PackedStringArray **split**(delimiter: String = "", allow_empty: bool = true, maxsplit: int = 0) const
 
 Splits the string using a `delimiter` and returns an array of the substrings. If `delimiter` is an empty string, each substring will be a single character. This method is the opposite of join().
 
@@ -1047,15 +1050,15 @@ GD.Print(someArray[1]); // Prints "Two"
 GD.Print(someArray[2]); // Prints "Three"
 ```
 
-**Note:** If you only need one substring from the array, consider using get_slice() which is faster. If you need to split strings with more complex rules, use the [RegEx](class_regex.md#class-regex) class instead.
+**Note:** If you only need one substring from the array, consider using get_slice() which is faster. If you need to split strings with more complex rules, use the RegEx class instead.
 
 ---
 
-[PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) **split_floats**(delimiter: [String](class_string.md#class-string), allow_empty: [bool](class_bool.md#class-bool) = true)
+PackedFloat64Array **split_floats**(delimiter: String, allow_empty: bool = true) const
 
-Splits the string into floats by using a `delimiter` and returns a [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array).
+Splits the string into floats by using a `delimiter` and returns a PackedFloat64Array.
 
-If `allow_empty` is `false`, empty or invalid [float](class_float.md#class-float) conversions between adjacent delimiters are excluded.
+If `allow_empty` is `false`, empty or invalid float conversions between adjacent delimiters are excluded.
 
 ```gdscript
 var a = "1,2,4.5".split_floats(",")         # a is [1.0, 2.0, 4.5]
@@ -1065,7 +1068,7 @@ var b = "1| ||4.5".split_floats("|", false) # b is [1.0, 4.5]
 
 ---
 
-[String](class_string.md#class-string) **strip_edges**(left: [bool](class_bool.md#class-bool) = true, right: [bool](class_bool.md#class-bool) = true)
+String **strip_edges**(left: bool = true, right: bool = true) const
 
 Strips all non-printable characters from the beginning and the end of the string. These include spaces, tabulations (`\t`), and newlines (`\n` `\r`).
 
@@ -1073,33 +1076,33 @@ If `left` is `false`, ignores the string's beginning. Likewise, if `right` is `f
 
 ---
 
-[String](class_string.md#class-string) **strip_escapes**()
+String **strip_escapes**() const
 
 Strips all escape characters from the string. These include all non-printable control characters of the first page of the ASCII table (values from 0 to 31), such as tabulation (`\t`) and newline (`\n`, `\r`) characters, but *not* spaces.
 
 ---
 
-[String](class_string.md#class-string) **substr**(from: [int](class_int.md#class-int), len: [int](class_int.md#class-int) = -1)
+String **substr**(from: int, len: int = -1) const
 
 Returns part of the string from the position `from` with length `len`. If `len` is `-1` (as by default), returns the rest of the string starting from the given position.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_ascii_buffer**()
+PackedByteArray **to_ascii_buffer**() const
 
-Converts the string to an [ASCII](https://en.wikipedia.org/wiki/ASCII)/Latin-1 encoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This method is slightly faster than to_utf8_buffer(), but replaces all unsupported characters with spaces. This is the inverse of [PackedByteArray.get_string_from_ascii()](class_packedbytearray.md#class-packedbytearray-method-get-string-from-ascii).
+Converts the string to an [ASCII](https://en.wikipedia.org/wiki/ASCII)/Latin-1 encoded PackedByteArray. This method is slightly faster than to_utf8_buffer(), but replaces all unsupported characters with spaces. This is the inverse of PackedByteArray.get_string_from_ascii().
 
 ---
 
-[String](class_string.md#class-string) **to_camel_case**()
+String **to_camel_case**() const
 
 Returns the string converted to `camelCase`.
 
 ---
 
-[float](class_float.md#class-float) **to_float**()
+float **to_float**() const
 
-Converts the string representing a decimal number into a [float](class_float.md#class-float). This method stops on the first non-number character, except the first decimal point (`.`) and the exponent letter (`e`). See also is_valid_float().
+Converts the string representing a decimal number into a float. This method stops on the first non-number character, except the first decimal point (`.`) and the exponent letter (`e`). See also is_valid_float().
 
 ```gdscript
 var a = "12.35".to_float()  # a is 12.35
@@ -1111,9 +1114,9 @@ var e = "Hello!".to_float() # e is 0.0
 
 ---
 
-[int](class_int.md#class-int) **to_int**()
+int **to_int**() const
 
-Converts the string representing an integer number into an [int](class_int.md#class-int). This method removes any non-number character and stops at the first decimal point (`.`). See also is_valid_int().
+Converts the string representing an integer number into an int. This method removes any non-number character and stops at the first decimal point (`.`). See also is_valid_int().
 
 ```gdscript
 var a = "123".to_int()    # a is 123
@@ -1124,7 +1127,7 @@ var d = "Hello!".to_int() # d is 0
 
 ---
 
-[String](class_string.md#class-string) **to_kebab_case**()
+String **to_kebab_case**() const
 
 Returns the string converted to `kebab-case`.
 
@@ -1148,15 +1151,15 @@ C#
 
 ---
 
-[String](class_string.md#class-string) **to_lower**()
+String **to_lower**() const
 
 Returns the string converted to `lowercase`.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_multibyte_char_buffer**(encoding: [String](class_string.md#class-string) = "")
+PackedByteArray **to_multibyte_char_buffer**(encoding: String = "") const
 
-Converts the string to system multibyte code page encoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray). If conversion fails, empty array is returned.
+Converts the string to system multibyte code page encoded PackedByteArray. If conversion fails, empty array is returned.
 
 The values permitted for `encoding` are system dependent. If `encoding` is empty string, system default encoding is used.
 
@@ -1165,13 +1168,13 @@ The values permitted for `encoding` are system dependent. If `encoding` is empty
 
 ---
 
-[String](class_string.md#class-string) **to_pascal_case**()
+String **to_pascal_case**() const
 
 Returns the string converted to `PascalCase`.
 
 ---
 
-[String](class_string.md#class-string) **to_snake_case**()
+String **to_snake_case**() const
 
 Returns the string converted to `snake_case`.
 
@@ -1195,57 +1198,57 @@ C#
 
 ---
 
-[String](class_string.md#class-string) **to_upper**()
+String **to_upper**() const
 
 Returns the string converted to `UPPERCASE`.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_utf8_buffer**()
+PackedByteArray **to_utf8_buffer**() const
 
-Converts the string to a [UTF-8](https://en.wikipedia.org/wiki/UTF-8) encoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This method is slightly slower than to_ascii_buffer(), but supports all UTF-8 characters. For most cases, prefer using this method. This is the inverse of [PackedByteArray.get_string_from_utf8()](class_packedbytearray.md#class-packedbytearray-method-get-string-from-utf8).
-
----
-
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_utf16_buffer**()
-
-Converts the string to a [UTF-16](https://en.wikipedia.org/wiki/UTF-16) encoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This is the inverse of [PackedByteArray.get_string_from_utf16()](class_packedbytearray.md#class-packedbytearray-method-get-string-from-utf16).
+Converts the string to a [UTF-8](https://en.wikipedia.org/wiki/UTF-8) encoded PackedByteArray. This method is slightly slower than to_ascii_buffer(), but supports all UTF-8 characters. For most cases, prefer using this method. This is the inverse of PackedByteArray.get_string_from_utf8().
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_utf32_buffer**()
+PackedByteArray **to_utf16_buffer**() const
 
-Converts the string to a [UTF-32](https://en.wikipedia.org/wiki/UTF-32) encoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This is the inverse of [PackedByteArray.get_string_from_utf32()](class_packedbytearray.md#class-packedbytearray-method-get-string-from-utf32).
-
----
-
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_wchar_buffer**()
-
-Converts the string to a [wide character](https://en.wikipedia.org/wiki/Wide_character) (`wchar_t`, UTF-16 on Windows, UTF-32 on other platforms) encoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This is the inverse of [PackedByteArray.get_string_from_wchar()](class_packedbytearray.md#class-packedbytearray-method-get-string-from-wchar).
+Converts the string to a [UTF-16](https://en.wikipedia.org/wiki/UTF-16) encoded PackedByteArray. This is the inverse of PackedByteArray.get_string_from_utf16().
 
 ---
 
-[String](class_string.md#class-string) **trim_prefix**(prefix: [String](class_string.md#class-string))
+PackedByteArray **to_utf32_buffer**() const
+
+Converts the string to a [UTF-32](https://en.wikipedia.org/wiki/UTF-32) encoded PackedByteArray. This is the inverse of PackedByteArray.get_string_from_utf32().
+
+---
+
+PackedByteArray **to_wchar_buffer**() const
+
+Converts the string to a [wide character](https://en.wikipedia.org/wiki/Wide_character) (`wchar_t`, UTF-16 on Windows, UTF-32 on other platforms) encoded PackedByteArray. This is the inverse of PackedByteArray.get_string_from_wchar().
+
+---
+
+String **trim_prefix**(prefix: String) const
 
 Removes the given `prefix` from the start of the string, or returns the string unchanged.
 
 ---
 
-[String](class_string.md#class-string) **trim_suffix**(suffix: [String](class_string.md#class-string))
+String **trim_suffix**(suffix: String) const
 
 Removes the given `suffix` from the end of the string, or returns the string unchanged.
 
 ---
 
-[int](class_int.md#class-int) **unicode_at**(at: [int](class_int.md#class-int))
+int **unicode_at**(at: int) const
 
 Returns the character code at position `at`.
 
-See also [String.chr()](class_string.md#class-string-method-chr), [@GDScript.char()](class_@gdscript.md#class-gdscript-method-char), and [@GDScript.ord()](class_@gdscript.md#class-gdscript-method-ord).
+See also String.chr(), @GDScript.char(), and @GDScript.ord().
 
 ---
 
-[String](class_string.md#class-string) **uri_decode**()
+String **uri_decode**() const
 
 Decodes the string from its URL-encoded format. This method is meant to properly decode the parameters in a URL when receiving an HTTP request. See also uri_encode().
 
@@ -1267,7 +1270,7 @@ GD.Print(url.URIDecode()) // Prints "$DOCS_URL/?highlight=Godot Engine:docs"
 
 ---
 
-[String](class_string.md#class-string) **uri_encode**()
+String **uri_encode**() const
 
 Encodes the string to URL-friendly format. This method is meant to properly encode the parameters in a URL when sending an HTTP request. See also uri_decode().
 
@@ -1291,31 +1294,31 @@ GD.Print(url); // Prints "$DOCS_URL/?highlight=Godot%20Engine%3%docs"
 
 ---
 
-[String](class_string.md#class-string) **uri_file_decode**()
+String **uri_file_decode**() const
 
 Decodes the file path from its URL-encoded format. Unlike uri_decode() this method leaves `+` as is.
 
 ---
 
-[String](class_string.md#class-string) **validate_filename**()
+String **validate_filename**() const
 
 Returns a copy of the string with all characters that are not allowed in is_valid_filename() replaced with underscores.
 
 ---
 
-[String](class_string.md#class-string) **validate_node_name**()
+String **validate_node_name**() const
 
-Returns a copy of the string with all characters that are not allowed in [Node.name](class_node.md#class-node-property-name) (`.` `:` `@` `/` `"` `%`) replaced with underscores.
+Returns a copy of the string with all characters that are not allowed in Node.name (`.` `:` `@` `/` `"` `%`) replaced with underscores.
 
 ---
 
-[String](class_string.md#class-string) **xml_escape**(escape_quotes: [bool](class_bool.md#class-bool) = false)
+String **xml_escape**(escape_quotes: bool = false) const
 
 Returns a copy of the string with special characters escaped using the XML standard. If `escape_quotes` is `true`, the single quote (`'`) and double quote (`"`) characters are also escaped.
 
 ---
 
-[String](class_string.md#class-string) **xml_unescape**()
+String **xml_unescape**() const
 
 Returns a copy of the string with escaped characters replaced by their meanings according to the XML standard.
 
@@ -1323,21 +1326,21 @@ Returns a copy of the string with escaped characters replaced by their meanings 
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: [String](class_string.md#class-string))
+bool **operator !=**(right: String)
 
-Returns `true` if this **StringName** is not equivalent to the given [String](class_string.md#class-string).
-
----
-
-[bool](class_bool.md#class-bool) **operator !=**(right: StringName)
-
-Returns `true` if the **StringName** and `right` do not refer to the same name. Comparisons between **StringName**s are much faster than regular [String](class_string.md#class-string) comparisons.
+Returns `true` if this **StringName** is not equivalent to the given String.
 
 ---
 
-[String](class_string.md#class-string) **operator %**(right: [Variant](class_variant.md#class-variant))
+bool **operator !=**(right: StringName)
 
-Formats the **StringName**, replacing the placeholders with one or more parameters, returning a [String](class_string.md#class-string). To pass multiple parameters, `right` needs to be an [Array](class_array.md#class-array).
+Returns `true` if the **StringName** and `right` do not refer to the same name. Comparisons between **StringName**s are much faster than regular String comparisons.
+
+---
+
+String **operator %**(right: Variant)
+
+Formats the **StringName**, replacing the placeholders with one or more parameters, returning a String. To pass multiple parameters, `right` needs to be an Array.
 
 For more information, see the [GDScript format strings](../tutorials/scripting/gdscript/gdscript_format_string.md) tutorial.
 
@@ -1345,48 +1348,48 @@ For more information, see the [GDScript format strings](../tutorials/scripting/g
 
 ---
 
-[String](class_string.md#class-string) **operator +**(right: [String](class_string.md#class-string))
+String **operator +**(right: String)
 
-Appends `right` at the end of this **StringName**, returning a [String](class_string.md#class-string). This is also known as a string concatenation.
-
----
-
-[String](class_string.md#class-string) **operator +**(right: StringName)
-
-Appends `right` at the end of this **StringName**, returning a [String](class_string.md#class-string). This is also known as a string concatenation.
+Appends `right` at the end of this **StringName**, returning a String. This is also known as a string concatenation.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <**(right: StringName)
+String **operator +**(right: StringName)
+
+Appends `right` at the end of this **StringName**, returning a String. This is also known as a string concatenation.
+
+---
+
+bool **operator <**(right: StringName)
 
 Returns `true` if the left **StringName**'s pointer comes before `right`. Note that this will not match their [Unicode order](https://en.wikipedia.org/wiki/List_of_Unicode_characters).
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <=**(right: StringName)
+bool **operator <=**(right: StringName)
 
 Returns `true` if the left **StringName**'s pointer comes before `right` or if they are the same. Note that this will not match their [Unicode order](https://en.wikipedia.org/wiki/List_of_Unicode_characters).
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: [String](class_string.md#class-string))
+bool **operator ==**(right: String)
 
-Returns `true` if this **StringName** is equivalent to the given [String](class_string.md#class-string).
-
----
-
-[bool](class_bool.md#class-bool) **operator ==**(right: StringName)
-
-Returns `true` if the **StringName** and `right` refer to the same name. Comparisons between **StringName**s are much faster than regular [String](class_string.md#class-string) comparisons.
+Returns `true` if this **StringName** is equivalent to the given String.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >**(right: StringName)
+bool **operator ==**(right: StringName)
+
+Returns `true` if the **StringName** and `right` refer to the same name. Comparisons between **StringName**s are much faster than regular String comparisons.
+
+---
+
+bool **operator >**(right: StringName)
 
 Returns `true` if the left **StringName**'s pointer comes after `right`. Note that this will not match their [Unicode order](https://en.wikipedia.org/wiki/List_of_Unicode_characters).
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >=**(right: StringName)
+bool **operator >=**(right: StringName)
 
 Returns `true` if the left **StringName**'s pointer comes after `right` or if they are the same. Note that this will not match their [Unicode order](https://en.wikipedia.org/wiki/List_of_Unicode_characters).

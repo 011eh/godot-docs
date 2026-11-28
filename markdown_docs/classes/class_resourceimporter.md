@@ -1,14 +1,14 @@
 # ResourceImporter
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [EditorImportPlugin](class_editorimportplugin.md#class-editorimportplugin), [ResourceImporterBitMap](class_resourceimporterbitmap.md#class-resourceimporterbitmap), [ResourceImporterBMFont](class_resourceimporterbmfont.md#class-resourceimporterbmfont), [ResourceImporterCSVTranslation](class_resourceimportercsvtranslation.md#class-resourceimportercsvtranslation), [ResourceImporterDynamicFont](class_resourceimporterdynamicfont.md#class-resourceimporterdynamicfont), [ResourceImporterImage](class_resourceimporterimage.md#class-resourceimporterimage), [ResourceImporterImageFont](class_resourceimporterimagefont.md#class-resourceimporterimagefont), [ResourceImporterLayeredTexture](class_resourceimporterlayeredtexture.md#class-resourceimporterlayeredtexture), [ResourceImporterMP3](class_resourceimportermp3.md#class-resourceimportermp3), [ResourceImporterOBJ](class_resourceimporterobj.md#class-resourceimporterobj), [ResourceImporterOggVorbis](class_resourceimporteroggvorbis.md#class-resourceimporteroggvorbis), [ResourceImporterScene](class_resourceimporterscene.md#class-resourceimporterscene), [ResourceImporterShaderFile](class_resourceimportershaderfile.md#class-resourceimportershaderfile), [ResourceImporterSVG](class_resourceimportersvg.md#class-resourceimportersvg), [ResourceImporterTexture](class_resourceimportertexture.md#class-resourceimportertexture), [ResourceImporterTextureAtlas](class_resourceimportertextureatlas.md#class-resourceimportertextureatlas), [ResourceImporterWAV](class_resourceimporterwav.md#class-resourceimporterwav)
+**Inherited By:** EditorImportPlugin, ResourceImporterBitMap, ResourceImporterBMFont, ResourceImporterCSVTranslation, ResourceImporterDynamicFont, ResourceImporterImage, ResourceImporterImageFont, ResourceImporterLayeredTexture, ResourceImporterMP3, ResourceImporterOBJ, ResourceImporterOggVorbis, ResourceImporterScene, ResourceImporterShaderFile, ResourceImporterSVG, ResourceImporterTexture, ResourceImporterTextureAtlas, ResourceImporterWAV
 
 Base class for resource importers.
 
 ## Description
 
-This is the base class for Godot's resource importers. To implement your own resource importers using editor plugins, see [EditorImportPlugin](class_editorimportplugin.md#class-editorimportplugin).
+This is the base class for Godot's resource importers. To implement your own resource importers using editor plugins, see EditorImportPlugin.
 
 ## Tutorials
 
@@ -16,8 +16,9 @@ This is the base class for Godot's resource importers. To implement your own res
 
 ## Methods
 
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)   | \_get_build_dependencies(path: [String](class_string.md#class-string))     |
-|---------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| PackedStringArray | \_get_build_dependencies(path: String) virtual const |
 
 ---
 
@@ -37,9 +38,9 @@ The import order for scenes, which ensures scenes are imported *after* all other
 
 ## Method Descriptions
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_build_dependencies**(path: [String](class_string.md#class-string))
+PackedStringArray **\_get_build_dependencies**(path: String) virtual const
 
-Called when the engine compilation profile editor wants to check what build options an imported resource needs. For example, [ResourceImporterDynamicFont](class_resourceimporterdynamicfont.md#class-resourceimporterdynamicfont) has a property called [ResourceImporterDynamicFont.multichannel_signed_distance_field](class_resourceimporterdynamicfont.md#class-resourceimporterdynamicfont-property-multichannel-signed-distance-field), that depends on the engine to be build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled like this:
+Called when the engine compilation profile editor wants to check what build options an imported resource needs. For example, ResourceImporterDynamicFont has a property called ResourceImporterDynamicFont.multichannel_signed_distance_field, that depends on the engine to be build with the "msdfgen" module. If that resource happened to be a custom one, it would be handled like this:
 
 ```gdscript
 func _get_build_dependencies(path):

@@ -5,7 +5,7 @@
 This tutorial describes an advanced method for post-processing in Godot.
 In particular, it will explain how to write a post-processing shader that
 uses the depth buffer. You should already be familiar with post-processing
-generally and, in particular, with the methods outlined in the [custom post-processing tutorial](custom_postprocessing.md#doc-custom-postprocessing).
+generally and, in particular, with the methods outlined in the [custom post-processing tutorial](custom_postprocessing.md).
 
 ## Full screen quad
 
@@ -15,8 +15,8 @@ there are two main drawbacks of using a Viewport:
 1. The depth buffer cannot be accessed
 2. The effect of the post-processing shader is not visible in the editor
 
-To get around the limitation on using the depth buffer, use a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d)
-with a [QuadMesh](../../classes/class_quadmesh.md#class-quadmesh) primitive. This allows us to use a
+To get around the limitation on using the depth buffer, use a MeshInstance3D
+with a QuadMesh primitive. This allows us to use a
 shader and to access the depth texture of the scene. Next, use a vertex shader
 to make the quad cover the screen at all times so that the post-processing
 effect will be applied at all times, including in the editor.
@@ -201,7 +201,7 @@ screen quad. The reason for this is explained [here](https://michaldrobot.com/20
 However, the benefit is quite small and only beneficial when running especially
 complex fragment shaders.
 
-Set the Mesh in the MeshInstance3D to an [ArrayMesh](../../classes/class_arraymesh.md#class-arraymesh). An
+Set the Mesh in the MeshInstance3D to an ArrayMesh. An
 ArrayMesh is a tool that allows you to easily construct a Mesh from Arrays for
 vertices, normals, colors, etc.
 

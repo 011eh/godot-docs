@@ -1,6 +1,6 @@
 # AESContext
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Provides access to AES encryption/decryption of raw data.
 
@@ -84,11 +84,12 @@ public partial class MyNode : Node
 
 ## Methods
 
-|                                                                   | finish()                                                                                                                                                                                                     |
-|-------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray) | get_iv_state()                                                                                                                                                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)             | start(mode: Mode, key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), iv: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray()) |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray) | update(src: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                               |
+| | |
+|---|---|
+| void | finish() |
+| PackedByteArray | get_iv_state() |
+| Error | start(mode: Mode, key: PackedByteArray, iv: PackedByteArray = PackedByteArray()) |
+| PackedByteArray | update(src: PackedByteArray) |
 
 ---
 
@@ -120,13 +121,13 @@ Maximum value for the mode enum.
 
 ## Method Descriptions
 
- **finish**()
+void **finish**()
 
 Close this AES context so it can be started again. See start().
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_iv_state**()
+PackedByteArray **get_iv_state**()
 
 Get the current IV state for this context (IV gets updated when calling update()). You normally don't need this function.
 
@@ -134,14 +135,14 @@ Get the current IV state for this context (IV gets updated when calling update()
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **start**(mode: Mode, key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), iv: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray())
+Error **start**(mode: Mode, key: PackedByteArray, iv: PackedByteArray = PackedByteArray())
 
 Start the AES context in the given `mode`. A `key` of either 16 or 32 bytes must always be provided, while an `iv` (initialization vector) of exactly 16 bytes, is only needed when `mode` is either MODE_CBC_ENCRYPT or MODE_CBC_DECRYPT.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **update**(src: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+PackedByteArray **update**(src: PackedByteArray)
 
-Run the desired operation for this AES context. Will return a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) containing the result of encrypting (or decrypting) the given `src`. See start() for mode of operation.
+Run the desired operation for this AES context. Will return a PackedByteArray containing the result of encrypting (or decrypting) the given `src`. See start() for mode of operation.
 
 **Note:** The size of `src` must be a multiple of 16. Apply some padding if needed.

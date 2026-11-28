@@ -1,27 +1,28 @@
 # Path2D
 
-**Inherits:** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node2D **<** CanvasItem **<** Node **<** Object
 
-Contains a [Curve2D](class_curve2d.md#class-curve2d) path for [PathFollow2D](class_pathfollow2d.md#class-pathfollow2d) nodes to follow.
+Contains a Curve2D path for PathFollow2D nodes to follow.
 
 ## Description
 
-Can have [PathFollow2D](class_pathfollow2d.md#class-pathfollow2d) child nodes moving along the [Curve2D](class_curve2d.md#class-curve2d). See [PathFollow2D](class_pathfollow2d.md#class-pathfollow2d) for more information on usage.
+Can have PathFollow2D child nodes moving along the Curve2D. See PathFollow2D for more information on usage.
 
-**Note:** The path is considered as relative to the moved nodes (children of [PathFollow2D](class_pathfollow2d.md#class-pathfollow2d)). As such, the curve should usually start with a zero vector (`(0, 0)`).
+**Note:** The path is considered as relative to the moved nodes (children of PathFollow2D). As such, the curve should usually start with a zero vector (`(0, 0)`).
 
 ## Properties
 
-| [Curve2D](class_curve2d.md#class-curve2d)   | curve   |
-|---------------------------------------------|-----------------------------------------|
+| | |
+|---|---|
+| Curve2D | curve |
 
 ---
 
 ## Property Descriptions
 
-[Curve2D](class_curve2d.md#class-curve2d) **curve**
+Curve2D **curve**
 
--  **set_curve**(value: [Curve2D](class_curve2d.md#class-curve2d))
-- [Curve2D](class_curve2d.md#class-curve2d) **get_curve**()
+- void **set_curve**(value: Curve2D)
+- Curve2D **get_curve**()
 
-A [Curve2D](class_curve2d.md#class-curve2d) describing the path.
+A Curve2D describing the path.

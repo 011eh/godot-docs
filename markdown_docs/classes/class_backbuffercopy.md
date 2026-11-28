@@ -1,6 +1,6 @@
 # BackBufferCopy
 
-**Inherits:** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node2D **<** CanvasItem **<** Node **<** Object
 
 A node that copies a region of the screen to a buffer for access in shader code.
 
@@ -8,7 +8,7 @@ A node that copies a region of the screen to a buffer for access in shader code.
 
 Node for back-buffering the currently-displayed screen. The region defined in the **BackBufferCopy** node is buffered with the content of the screen it covers, or the entire screen according to the copy_mode. It can be accessed in shader scripts using the screen texture (i.e. a uniform sampler with `hint_screen_texture`).
 
-**Note:** Since this node inherits from [Node2D](class_node2d.md#class-node2d) (and not [Control](class_control.md#class-control)), anchors and margins won't apply to child [Control](class_control.md#class-control)-derived nodes. This can be problematic when resizing the window. To avoid this, add [Control](class_control.md#class-control)-derived nodes as *siblings* to the **BackBufferCopy** node instead of adding them as children.
+**Note:** Since this node inherits from Node2D (and not Control), anchors and margins won't apply to child Control-derived nodes. This can be problematic when resizing the window. To avoid this, add Control-derived nodes as *siblings* to the **BackBufferCopy** node instead of adding them as children.
 
 ## Tutorials
 
@@ -16,9 +16,10 @@ Node for back-buffering the currently-displayed screen. The region defined in th
 
 ## Properties
 
-| CopyMode   | copy_mode   | `1`                           |
-|---------------------------------------------|---------------------------------------------------------|-------------------------------|
-| [Rect2](class_rect2.md#class-rect2)         | rect             | `Rect2(-100, -100, 200, 200)` |
+| | | |
+|---|---|---|
+| CopyMode | copy_mode | `1` |
+| Rect2 | rect | `Rect2(-100, -100, 200, 200)` |
 
 ---
 
@@ -44,16 +45,16 @@ CopyMode **COPY_MODE_VIEWPORT** = `2`
 
 CopyMode **copy_mode** = `1`
 
--  **set_copy_mode**(value: CopyMode)
+- void **set_copy_mode**(value: CopyMode)
 - CopyMode **get_copy_mode**()
 
 Buffer mode.
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **rect** = `Rect2(-100, -100, 200, 200)`
+Rect2 **rect** = `Rect2(-100, -100, 200, 200)`
 
--  **set_rect**(value: [Rect2](class_rect2.md#class-rect2))
-- [Rect2](class_rect2.md#class-rect2) **get_rect**()
+- void **set_rect**(value: Rect2)
+- Rect2 **get_rect**()
 
 The area covered by the **BackBufferCopy**. Only used if copy_mode is COPY_MODE_RECT.

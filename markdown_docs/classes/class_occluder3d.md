@@ -1,16 +1,16 @@
 # Occluder3D
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [ArrayOccluder3D](class_arrayoccluder3d.md#class-arrayoccluder3d), [BoxOccluder3D](class_boxoccluder3d.md#class-boxoccluder3d), [PolygonOccluder3D](class_polygonoccluder3d.md#class-polygonoccluder3d), [QuadOccluder3D](class_quadoccluder3d.md#class-quadoccluder3d), [SphereOccluder3D](class_sphereoccluder3d.md#class-sphereoccluder3d)
+**Inherited By:** ArrayOccluder3D, BoxOccluder3D, PolygonOccluder3D, QuadOccluder3D, SphereOccluder3D
 
-Occluder shape resource for use with occlusion culling in [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d).
+Occluder shape resource for use with occlusion culling in OccluderInstance3D.
 
 ## Description
 
 **Occluder3D** stores an occluder shape that can be used by the engine's occlusion culling system.
 
-See [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d)'s documentation for instructions on setting up occlusion culling.
+See OccluderInstance3D's documentation for instructions on setting up occlusion culling.
 
 ## Tutorials
 
@@ -18,20 +18,21 @@ See [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d)'s
 
 ## Methods
 
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)       | get_indices()    |
-|----------------------------------------------------------------------------|----------------------------------------------------------|
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | get_vertices()  |
+| | |
+|---|---|
+| PackedInt32Array | get_indices() const |
+| PackedVector3Array | get_vertices() const |
 
 ---
 
 ## Method Descriptions
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **get_indices**()
+PackedInt32Array **get_indices**() const
 
 Returns the occluder shape's vertex indices.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_vertices**()
+PackedVector3Array **get_vertices**() const
 
 Returns the occluder shape's vertex positions.

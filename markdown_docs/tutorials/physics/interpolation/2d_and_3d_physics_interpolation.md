@@ -18,7 +18,7 @@ recommended to convert to `CPUParticles2D` (but keep a backup of your
 - `get_global_transform_interpolated()` is currently only available for 3D.
 - `MultiMeshes` are supported in both 2D and 3D.
 - Physics interpolation in 2D is implemented on the server side, which means it's
-  effective on physics bodies created using [low-level servers](../../performance/using_servers.md#doc-using-servers).
+  effective on physics bodies created using [low-level servers](../../performance/using_servers.md).
   In contrast, physics interpolation in 3D is implemented on the scene side.
   This means it does not affect physics bodies created using servers. These must be
   interpolated manually instead. See the

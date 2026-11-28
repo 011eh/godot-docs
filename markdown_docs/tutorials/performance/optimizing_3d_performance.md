@@ -25,7 +25,7 @@ performance.
 
 One way we can potentially reduce the amount to be rendered is to **take advantage
 of occlusion**. Godot offers an approach to occlusion culling
-using occluder nodes. See [Occlusion culling](../3d/occlusion_culling.md#doc-occlusion-culling) for instructions on
+using occluder nodes. See [Occlusion culling](../3d/occlusion_culling.md) for instructions on
 setting up occlusion culling in your scene.
 
 #### NOTE
@@ -36,14 +36,14 @@ opportunities for occlusion culling.
 
 ## Transparent objects
 
-Godot sorts objects by [Material](../../classes/class_material.md#class-material) and [Shader](../../classes/class_shader.md#class-shader) to improve performance. This, however, can not be done with
+Godot sorts objects by Material and Shader to improve performance. This, however, can not be done with
 transparent objects. Transparent objects are rendered from back to front to make
 blending with what is behind work. As a result,
 **try to use as few transparent objects as possible**. If an object has a
 small section with transparency, try to make that section a separate surface
 with its own material.
 
-For more information, see the [GPU optimizations](gpu_optimization.md#doc-gpu-optimization)
+For more information, see the [GPU optimizations](gpu_optimization.md)
 doc.
 
 ## Level of detail (LOD)
@@ -57,9 +57,9 @@ simulate more complex geometry.
 
 Godot 4 offers several ways to control level of detail:
 
-- An automatic approach on mesh import using [Mesh level of detail (LOD)](../3d/mesh_lod.md#doc-mesh-lod).
-- A manual approach configured in the 3D node using [Visibility ranges (HLOD)](../3d/visibility_ranges.md#doc-visibility-ranges).
-- [Decals](../3d/using_decals.md#doc-using-decals) and [lights](../3d/lights_and_shadows.md#doc-lights-and-shadows)
+- An automatic approach on mesh import using [Mesh level of detail (LOD)](../3d/mesh_lod.md).
+- A manual approach configured in the 3D node using [Visibility ranges (HLOD)](../3d/visibility_ranges.md).
+- [Decals](../3d/using_decals.md) and [lights](../3d/lights_and_shadows.md)
   can also benefit from level of detail using their respective
   **Distance Fade** properties.
 
@@ -78,7 +78,7 @@ The simplest version of using transparency to deal with LOD is billboards. For
 example, you can use a single transparent quad to represent a tree at distance.
 This can be very cheap to render, unless of course, there are many trees in
 front of each other. In this case, transparency may start eating into fill rate
-(for more information on fill rate, see [GPU optimization](gpu_optimization.md#doc-gpu-optimization)).
+(for more information on fill rate, see [GPU optimization](gpu_optimization.md)).
 
 An alternative is to render not just one tree, but a number of trees together as
 a group. This can be especially effective if you can see an area but cannot
@@ -107,25 +107,25 @@ described below.
 ### Use manual instancing (MultiMesh)
 
 If several identical objects have to be drawn in the same place or nearby, try
-using [MultiMesh](../../classes/class_multimesh.md#class-multimesh) instead. MultiMesh allows the drawing
+using MultiMesh instead. MultiMesh allows the drawing
 of many thousands of objects at very little performance cost, making it ideal
 for flocks, grass, particles, and anything else where you have thousands of
 identical objects.
 
-See also the [Using MultiMesh](using_multimesh.md#doc-using-multimesh) documentation.
+See also the [Using MultiMesh](using_multimesh.md) documentation.
 
 ## Bake lighting
 
 Lighting objects is one of the most costly rendering operations. Realtime
 lighting, shadows (especially multiple lights), and
-[global illumination](../3d/global_illumination/introduction_to_global_illumination.md#doc-introduction-to-global-illumination) are especially
+[global illumination](../3d/global_illumination/introduction_to_global_illumination.md) are especially
 expensive. They may simply be too much for lower power mobile devices to handle.
 
 **Consider using baked lighting**, especially for mobile. This can look fantastic,
 but has the downside that it will not be dynamic. Sometimes, this is a tradeoff
 worth making.
 
-See [Using Lightmap global illumination](../3d/global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi) for instructions on using baked lightmaps. For
+See [Using Lightmap global illumination](../3d/global_illumination/using_lightmap_gi.md) for instructions on using baked lightmaps. For
 best performance, you should set lights' bake mode to **Static** as opposed to
 the default **Dynamic**, as this will skip real-time lighting on meshes that
 have baked lighting.
@@ -133,7 +133,7 @@ have baked lighting.
 The downside of lights with the **Static** bake mode is that they can't cast
 shadows onto meshes with baked lighting. This can make scenes with outdoor
 environments and dynamic objects look flat. A good balance between performance
-and quality is to keep **Dynamic** for the [DirectionalLight3D](../../classes/class_directionallight3d.md#class-directionallight3d) node,
+and quality is to keep **Dynamic** for the DirectionalLight3D node,
 and use **Static** for most (if not all) omni and spot lights.
 
 ## Animation and skinning
@@ -145,7 +145,7 @@ You can also reduce the animation rate for distant or occluded meshes, or pause
 the animation entirely if the player is unlikely to notice the animation being
 stopped.
 
-The [VisibleOnScreenEnabler3D](../../classes/class_visibleonscreenenabler3d.md#class-visibleonscreenenabler3d) and [VisibleOnScreenNotifier3D](../../classes/class_visibleonscreennotifier3d.md#class-visibleonscreennotifier3d)
+The VisibleOnScreenEnabler3D and VisibleOnScreenNotifier3D
 nodes can be useful for this purpose.
 
 ## Large worlds
@@ -158,7 +158,7 @@ move around the world. This can prevent memory use from getting out of hand, and
 also limit the processing needed to the local area.
 
 There may also be rendering and physics glitches due to floating point error in
-large worlds. This can be resolved using [Large world coordinates](../physics/large_world_coordinates.md#doc-large-world-coordinates).
+large worlds. This can be resolved using [Large world coordinates](../physics/large_world_coordinates.md).
 If using large world coordinates is not an option, you may be able to use techniques
 such as orienting the world around the player (rather than the other way
 around), or shifting the origin periodically to keep things centred around

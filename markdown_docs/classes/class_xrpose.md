@@ -1,6 +1,6 @@
 # XRPose
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 This object contains all data related to a pose on a tracked object.
 
@@ -16,18 +16,20 @@ Orientation, location, linear velocity and angular velocity are all provided for
 
 ## Properties
 
-| [Vector3](class_vector3.md#class-vector3)             | angular_velocity       | `Vector3(0, 0, 0)`                                |
-|-------------------------------------------------------|-------------------------------------------------------------------|---------------------------------------------------|
-| [bool](class_bool.md#class-bool)                      | has_tracking_data     | `false`                                           |
-| [Vector3](class_vector3.md#class-vector3)             | linear_velocity         | `Vector3(0, 0, 0)`                                |
-| [StringName](class_stringname.md#class-stringname)    | name                               | `&""`                                             |
-| TrackingConfidence | tracking_confidence | `0`                                               |
-| [Transform3D](class_transform3d.md#class-transform3d) | transform                     | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
+| | | |
+|---|---|---|
+| Vector3 | angular_velocity | `Vector3(0, 0, 0)` |
+| bool | has_tracking_data | `false` |
+| Vector3 | linear_velocity | `Vector3(0, 0, 0)` |
+| StringName | name | `&""` |
+| TrackingConfidence | tracking_confidence | `0` |
+| Transform3D | transform | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
 
 ## Methods
 
-| [Transform3D](class_transform3d.md#class-transform3d)   | get_adjusted_transform()    |
-|---------------------------------------------------------|----------------------------------------------------------------------------|
+| | |
+|---|---|
+| Transform3D | get_adjusted_transform() const |
 
 ---
 
@@ -51,39 +53,39 @@ Tracking information is considered accurate and up to date.
 
 ## Property Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **angular_velocity** = `Vector3(0, 0, 0)`
+Vector3 **angular_velocity** = `Vector3(0, 0, 0)`
 
--  **set_angular_velocity**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_angular_velocity**()
+- void **set_angular_velocity**(value: Vector3)
+- Vector3 **get_angular_velocity**()
 
 The angular velocity for this pose.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_tracking_data** = `false`
+bool **has_tracking_data** = `false`
 
--  **set_has_tracking_data**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_has_tracking_data**()
+- void **set_has_tracking_data**(value: bool)
+- bool **get_has_tracking_data**()
 
 If `true` our tracking data is up to date. If `false` we're no longer receiving new tracking data and our state is whatever that last valid state was.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **linear_velocity** = `Vector3(0, 0, 0)`
+Vector3 **linear_velocity** = `Vector3(0, 0, 0)`
 
--  **set_linear_velocity**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_linear_velocity**()
+- void **set_linear_velocity**(value: Vector3)
+- Vector3 **get_linear_velocity**()
 
 The linear velocity of this pose.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **name** = `&""`
+StringName **name** = `&""`
 
--  **set_name**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_name**()
+- void **set_name**(value: StringName)
+- StringName **get_name**()
 
-The name of this pose. Usually, this name is derived from an action map set up by the user. Godot also suggests some pose names that [XRInterface](class_xrinterface.md#class-xrinterface) objects are expected to implement:
+The name of this pose. Usually, this name is derived from an action map set up by the user. Godot also suggests some pose names that XRInterface objects are expected to implement:
 
 - `root` is the root location, often used for tracked objects that do not have further nodes.
 - `aim` is the tip of a controller with its orientation pointing outwards, often used for raycasts.
@@ -94,17 +96,17 @@ The name of this pose. Usually, this name is derived from an action map set up b
 
 TrackingConfidence **tracking_confidence** = `0`
 
--  **set_tracking_confidence**(value: TrackingConfidence)
+- void **set_tracking_confidence**(value: TrackingConfidence)
 - TrackingConfidence **get_tracking_confidence**()
 
 The tracking confidence for this pose, provides insight on how accurate the spatial positioning of this record is.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **transform** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
+Transform3D **transform** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
 
--  **set_transform**(value: [Transform3D](class_transform3d.md#class-transform3d))
-- [Transform3D](class_transform3d.md#class-transform3d) **get_transform**()
+- void **set_transform**(value: Transform3D)
+- Transform3D **get_transform**()
 
 The transform containing the original and transform as reported by the XR runtime.
 
@@ -112,6 +114,6 @@ The transform containing the original and transform as reported by the XR runtim
 
 ## Method Descriptions
 
-[Transform3D](class_transform3d.md#class-transform3d) **get_adjusted_transform**()
+Transform3D **get_adjusted_transform**() const
 
-Returns the transform with world scale and our reference frame applied. This is the transform used to position [XRNode3D](class_xrnode3d.md#class-xrnode3d) objects.
+Returns the transform with world scale and our reference frame applied. This is the transform used to position XRNode3D objects.

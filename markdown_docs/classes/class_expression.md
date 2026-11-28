@@ -1,6 +1,6 @@
 # Expression
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 A class that stores an expression you can execute.
 
@@ -10,7 +10,7 @@ An expression can be made of any arithmetic operation, built-in math function ca
 
 An example expression text using the built-in math functions could be `sqrt(pow(3, 2) + pow(4, 2))`.
 
-In the following example we use a [LineEdit](class_lineedit.md#class-lineedit) node to write our expression and show the result.
+In the following example we use a LineEdit node to write our expression and show the result.
 
 GDScript
 
@@ -62,17 +62,18 @@ private void OnTextEntered(string command)
 
 ## Methods
 
-| [Variant](class_variant.md#class-variant)             | execute(inputs: [Array](class_array.md#class-array) = [], base_instance: [Object](class_object.md#class-object) = null, show_error: [bool](class_bool.md#class-bool) = true, const_calls_only: [bool](class_bool.md#class-bool) = false)   |
-|-------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)                | get_error_text()                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                      | has_execute_failed()                                                                                                                                                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error) | parse(expression: [String](class_string.md#class-string), input_names: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray())                                                                        |
+| | |
+|---|---|
+| Variant | execute(inputs: Array = [], base_instance: Object = null, show_error: bool = true, const_calls_only: bool = false) |
+| String | get_error_text() const |
+| bool | has_execute_failed() const |
+| Error | parse(expression: String, input_names: PackedStringArray = PackedStringArray()) |
 
 ---
 
 ## Method Descriptions
 
-[Variant](class_variant.md#class-variant) **execute**(inputs: [Array](class_array.md#class-array) = [], base_instance: [Object](class_object.md#class-object) = null, show_error: [bool](class_bool.md#class-bool) = true, const_calls_only: [bool](class_bool.md#class-bool) = false)
+Variant **execute**(inputs: Array = [], base_instance: Object = null, show_error: bool = true, const_calls_only: bool = false)
 
 Executes the expression that was previously parsed by parse() and returns the result. Before you use the returned object, you should check if the method failed by calling has_execute_failed().
 
@@ -80,20 +81,20 @@ If you defined input variables in parse(), you can specify their values in the i
 
 ---
 
-[String](class_string.md#class-string) **get_error_text**()
+String **get_error_text**() const
 
 Returns the error text if parse() or execute() has failed.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_execute_failed**()
+bool **has_execute_failed**() const
 
 Returns `true` if execute() has failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **parse**(expression: [String](class_string.md#class-string), input_names: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray())
+Error **parse**(expression: String, input_names: PackedStringArray = PackedStringArray())
 
-Parses the expression and returns an [Error](class_@globalscope.md#enum-globalscope-error) code.
+Parses the expression and returns an Error code.
 
 You can optionally specify names of variables that may appear in the expression with `input_names`, so that you can bind them when it gets executed.

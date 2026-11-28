@@ -1,31 +1,32 @@
 # CallbackTweener
 
-**Inherits:** [Tweener](class_tweener.md#class-tweener) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Tweener **<** RefCounted **<** Object
 
 Calls the specified method after optional delay.
 
 ## Description
 
-**CallbackTweener** is used to call a method in a tweening sequence. See [Tween.tween_callback()](class_tween.md#class-tween-method-tween-callback) for more usage information.
+**CallbackTweener** is used to call a method in a tweening sequence. See Tween.tween_callback() for more usage information.
 
 The tweener will finish automatically if the callback's target object is freed.
 
-**Note:** [Tween.tween_callback()](class_tween.md#class-tween-method-tween-callback) is the only correct way to create **CallbackTweener**. Any **CallbackTweener** created manually will not function correctly.
+**Note:** Tween.tween_callback() is the only correct way to create **CallbackTweener**. Any **CallbackTweener** created manually will not function correctly.
 
 ## Methods
 
-| CallbackTweener   | set_delay(delay: [float](class_float.md#class-float))   |
-|---------------------------------------------|----------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| CallbackTweener | set_delay(delay: float) |
 
 ---
 
 ## Method Descriptions
 
-CallbackTweener **set_delay**(delay: [float](class_float.md#class-float))
+CallbackTweener **set_delay**(delay: float)
 
 Makes the callback call delayed by given time in seconds.
 
-**Example:** Call [Node.queue_free()](class_node.md#class-node-method-queue-free) after 2 seconds:
+**Example:** Call Node.queue_free() after 2 seconds:
 
 ```gdscript
 var tween = get_tree().create_tween()

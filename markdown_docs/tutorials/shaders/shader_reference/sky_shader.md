@@ -51,16 +51,16 @@ the radiance cubemap:
 * `TIME` is used.
 * `POSITION` is used and the camera position changes.
 * If any `LIGHTX_*` properties are used and any
-  [DirectionalLight3D](../../../classes/class_directionallight3d.md#class-directionallight3d) changes.
+  DirectionalLight3D changes.
 * If any uniform is changed in the shader.
 * If the screen is resized and either of the subpasses are used.
 
 Try to avoid updating the radiance cubemap needlessly. If you do need to
 update the radiance cubemap each frame, make sure your
-[Sky process mode](../../../classes/class_sky.md#class-sky-property-process-mode) is set to
-[PROCESS_MODE_REALTIME](../../../classes/class_sky.md#class-sky-constant-process-mode-realtime).
+Sky process mode is set to
+PROCESS_MODE_REALTIME.
 
-Note that the [process mode](../../../classes/class_sky.md#class-sky-property-process-mode) only
+Note that the process mode only
 affects the rendering of the radiance cubemap. The visible sky is always
 rendered by calling the fragment shader for every pixel. With complex fragment
 shaders, this can result in a high rendering overhead. If the sky is static
@@ -93,8 +93,8 @@ void sky() {
 ```
 
 This way, the complex calculations happen only in the cubemap pass, which can
-be optimized by setting the sky's [process mode](../../../classes/class_sky.md#class-sky-property-process-mode)
-and the [radiance size](../../../classes/class_sky.md#class-sky-property-radiance-size) to get the
+be optimized by setting the sky's process mode
+and the radiance size to get the
 desired balance between performance and visual fidelity.
 
 ## Render modes
@@ -121,11 +121,11 @@ void sky() {
 }
 ```
 
-| Render mode              | Description                                                           |
-|--------------------------|-----------------------------------------------------------------------|
-| **use_half_res_pass**    | Allows the shader to write to and access the half resolution pass.    |
+| Render mode | Description |
+|---|---|
+| **use_half_res_pass** | Allows the shader to write to and access the half resolution pass. |
 | **use_quarter_res_pass** | Allows the shader to write to and access the quarter resolution pass. |
-| **disable_fog**          | If used, fog will not affect the sky.                                 |
+| **disable_fog** | If used, fog will not affect the sky. |
 
 ## Built-ins
 
@@ -139,32 +139,32 @@ Global built-ins are available everywhere, including in custom functions.
 
 There are 4 `LIGHTX` lights, accessed as `LIGHT0`, `LIGHT1`, `LIGHT2`, and `LIGHT3`.
 
-| Built-in                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| in float **TIME**               | Global time since the engine has started, in seconds. It repeats after every `3,600`<br/>seconds (which can be changed with the<br/>[rollover](../../../classes/class_projectsettings.md#class-projectsettings-property-rendering-limits-time-time-rollover-secs)<br/>setting). It's affected by [time_scale](../../../classes/class_engine.md#class-engine-property-time-scale) but not by pausing. If you need a<br/>`TIME` variable that is not affected by time scale, add your own<br/>[global shader uniform](shading_language.md#doc-shading-language-global-uniforms) and update it each<br/>frame. |
-| in vec3 **POSITION**            | Camera position, in world space.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| samplerCube **RADIANCE**        | Radiance cubemap. Can only be read from during the background pass. Check `!AT_CUBEMAP_PASS` before using.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| in bool **AT_HALF_RES_PASS**    | `true` when rendering to the half resolution pass.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| in bool **AT_QUARTER_RES_PASS** | `true` when rendering to the quarter resolution pass.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| in bool **AT_CUBEMAP_PASS**     | `true` when rendering to the radiance cubemap.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| in bool **LIGHTX_ENABLED**      | `true` if `LIGHTX` is visible and in the scene. If `false`, other light properties may be garbage.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| in float **LIGHTX_ENERGY**      | Energy multiplier for `LIGHTX`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| in vec3 **LIGHTX_DIRECTION**    | Direction that `LIGHTX` is facing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| in vec3 **LIGHTX_COLOR**        | Color of `LIGHTX`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| in float **LIGHTX_SIZE**        | Angular diameter of `LIGHTX` in the sky. Expressed in radians. For reference, the sun from earth is about .0087 radians<br/>(0.5 degrees).                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| in float **PI**                 | A `PI` constant (`3.141592`).<br/>The ratio of a circle's circumference to its diameter and the number of radians in a half turn.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| in float **TAU**                | A `TAU` constant (`6.283185`).<br/>Equivalent to `PI * 2` and the number of radians in a full turn.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| in float **E**                  | An `E` constant (`2.718281`).<br/>Euler's number, the base of the natural logarithm.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Built-in | Description |
+|---|---|
+| in float **TIME** | Global time since the engine has started, in seconds. It repeats after every `3,600`<br/>seconds (which can be changed with the<br/>rollover<br/>setting). It's affected by time_scale but not by pausing. If you need a<br/>`TIME` variable that is not affected by time scale, add your own<br/>[global shader uniform](shading_language.md) and update it each<br/>frame. |
+| in vec3 **POSITION** | Camera position, in world space. |
+| samplerCube **RADIANCE** | Radiance cubemap. Can only be read from during the background pass. Check `!AT_CUBEMAP_PASS` before using. |
+| in bool **AT_HALF_RES_PASS** | `true` when rendering to the half resolution pass. |
+| in bool **AT_QUARTER_RES_PASS** | `true` when rendering to the quarter resolution pass. |
+| in bool **AT_CUBEMAP_PASS** | `true` when rendering to the radiance cubemap. |
+| in bool **LIGHTX_ENABLED** | `true` if `LIGHTX` is visible and in the scene. If `false`, other light properties may be garbage. |
+| in float **LIGHTX_ENERGY** | Energy multiplier for `LIGHTX`. |
+| in vec3 **LIGHTX_DIRECTION** | Direction that `LIGHTX` is facing. |
+| in vec3 **LIGHTX_COLOR** | Color of `LIGHTX`. |
+| in float **LIGHTX_SIZE** | Angular diameter of `LIGHTX` in the sky. Expressed in radians. For reference, the sun from earth is about .0087 radians<br/>(0.5 degrees). |
+| in float **PI** | A `PI` constant (`3.141592`).<br/>The ratio of a circle's circumference to its diameter and the number of radians in a half turn. |
+| in float **TAU** | A `TAU` constant (`6.283185`).<br/>Equivalent to `PI * 2` and the number of radians in a full turn. |
+| in float **E** | An `E` constant (`2.718281`).<br/>Euler's number, the base of the natural logarithm. |
 
 ## Sky built-ins
 
-| Built-in                      | Description                                                                                         |
-|-------------------------------|-----------------------------------------------------------------------------------------------------|
-| in vec3 **EYEDIR**            | Normalized direction of the current pixel. Use this as your basic direction for procedural effects. |
-| in vec2 **SCREEN_UV**         | Screen UV coordinate for the current pixel. Used to map a texture to the full screen.               |
-| in vec2 **SKY_COORDS**        | Sphere UV. Used to map a panorama texture to the sky.                                               |
-| in vec4 **HALF_RES_COLOR**    | Color value of the corresponding pixel from the half resolution pass. Uses linear filter.           |
-| in vec4 **QUARTER_RES_COLOR** | Color value of the corresponding pixel from the quarter resolution pass. Uses linear filter.        |
-| out vec3 **COLOR**            | Output color.                                                                                       |
-| out float **ALPHA**           | Output alpha value, can only be used in subpasses.                                                  |
-| out vec4 **FOG**              |                                                                                                     |
+| Built-in | Description |
+|---|---|
+| in vec3 **EYEDIR** | Normalized direction of the current pixel. Use this as your basic direction for procedural effects. |
+| in vec2 **SCREEN_UV** | Screen UV coordinate for the current pixel. Used to map a texture to the full screen. |
+| in vec2 **SKY_COORDS** | Sphere UV. Used to map a panorama texture to the sky. |
+| in vec4 **HALF_RES_COLOR** | Color value of the corresponding pixel from the half resolution pass. Uses linear filter. |
+| in vec4 **QUARTER_RES_COLOR** | Color value of the corresponding pixel from the quarter resolution pass. Uses linear filter. |
+| out vec3 **COLOR** | Output color. |
+| out float **ALPHA** | Output alpha value, can only be used in subpasses. |
+| out vec4 **FOG** | |

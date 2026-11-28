@@ -1,8 +1,8 @@
 # Script
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [CSharpScript](class_csharpscript.md#class-csharpscript), [GDScript](class_gdscript.md#class-gdscript), [ScriptExtension](class_scriptextension.md#class-scriptextension)
+**Inherited By:** CSharpScript, GDScript, ScriptExtension
 
 A class stored as a resource.
 
@@ -12,7 +12,7 @@ A class stored as a resource. A script extends the functionality of all objects 
 
 This is the base class for all scripts and should not be used directly. Trying to create a new script with this class will result in an error.
 
-The `new` method of a script subclass creates a new instance. [Object.set_script()](class_object.md#class-object-method-set-script) extends an existing object, if that object's class matches one of the script's base classes.
+The `new` method of a script subclass creates a new instance. Object.set_script() extends an existing object, if that object's class matches one of the script's base classes.
 
 ## Tutorials
 
@@ -20,38 +20,40 @@ The `new` method of a script subclass creates a new instance. [Object.set_script
 
 ## Properties
 
-| [String](class_string.md#class-string)   | source_code   |
-|------------------------------------------|-----------------------------------------------------|
+| | |
+|---|---|
+| String | source_code |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                                        | can_instantiate()                                                                                   |
-|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-| Script                                                                 | get_base_script()                                                                                   |
-| [StringName](class_stringname.md#class-stringname)                                      | get_global_name()                                                                                   |
-| [StringName](class_stringname.md#class-stringname)                                      | get_instance_base_type()                                                                     |
-| [Variant](class_variant.md#class-variant)                                               | get_property_default_value(property: [StringName](class_stringname.md#class-stringname)) |
-| [Variant](class_variant.md#class-variant)                                               | get_rpc_config()                                                                                     |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | get_script_constant_map()                                                                   |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_script_method_list()                                                                     |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_script_property_list()                                                                 |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_script_signal_list()                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | has_script_method(method_name: [StringName](class_stringname.md#class-stringname))                |
-| [bool](class_bool.md#class-bool)                                                        | has_script_signal(signal_name: [StringName](class_stringname.md#class-stringname))                |
-| [bool](class_bool.md#class-bool)                                                        | has_source_code()                                                                                   |
-| [bool](class_bool.md#class-bool)                                                        | instance_has(base_object: [Object](class_object.md#class-object))                                      |
-| [bool](class_bool.md#class-bool)                                                        | is_abstract()                                                                                           |
-| [bool](class_bool.md#class-bool)                                                        | is_tool()                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | reload(keep_state: [bool](class_bool.md#class-bool) = false)                                                 |
+| | |
+|---|---|
+| bool | can_instantiate() const |
+| Script | get_base_script() const |
+| StringName | get_global_name() const |
+| StringName | get_instance_base_type() const |
+| Variant | get_property_default_value(property: StringName) |
+| Variant | get_rpc_config() const |
+| Dictionary | get_script_constant_map() |
+| Array[Dictionary] | get_script_method_list() |
+| Array[Dictionary] | get_script_property_list() |
+| Array[Dictionary] | get_script_signal_list() |
+| bool | has_script_method(method_name: StringName) const |
+| bool | has_script_signal(signal_name: StringName) const |
+| bool | has_source_code() const |
+| bool | instance_has(base_object: Object) const |
+| bool | is_abstract() const |
+| bool | is_tool() const |
+| Error | reload(keep_state: bool = false) |
 
 ---
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **source_code**
+String **source_code**
 
--  **set_source_code**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_source_code**()
+- void **set_source_code**(value: String)
+- String **get_source_code**()
 
 The script source code or an empty string if source code is not available. When set, does not reload the class implementation automatically.
 
@@ -59,19 +61,19 @@ The script source code or an empty string if source code is not available. When 
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **can_instantiate**()
+bool **can_instantiate**() const
 
 Returns `true` if the script can be instantiated.
 
 ---
 
-Script **get_base_script**()
+Script **get_base_script**() const
 
 Returns the script directly inherited by this script.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_global_name**()
+StringName **get_global_name**() const
 
 Returns the class name associated with the script, if there is one. Returns an empty string otherwise.
 
@@ -97,94 +99,94 @@ public partial class MyNode : Node
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_instance_base_type**()
+StringName **get_instance_base_type**() const
 
 Returns the script's base type.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_property_default_value**(property: [StringName](class_stringname.md#class-stringname))
+Variant **get_property_default_value**(property: StringName)
 
 Returns the default value of the specified property.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_rpc_config**()
+Variant **get_rpc_config**() const
 
-Returns a [Dictionary](class_dictionary.md#class-dictionary) mapping method names to their RPC configuration defined by this script.
+Returns a Dictionary mapping method names to their RPC configuration defined by this script.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_script_constant_map**()
+Dictionary **get_script_constant_map**()
 
 Returns a dictionary containing constant names and their values.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_script_method_list**()
+Array[Dictionary] **get_script_method_list**()
 
 Returns the list of methods in this **Script**.
 
-**Note:** The dictionaries returned by this method are formatted identically to those returned by [Object.get_method_list()](class_object.md#class-object-method-get-method-list).
+**Note:** The dictionaries returned by this method are formatted identically to those returned by Object.get_method_list().
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_script_property_list**()
+Array[Dictionary] **get_script_property_list**()
 
 Returns the list of properties in this **Script**.
 
-**Note:** The dictionaries returned by this method are formatted identically to those returned by [Object.get_property_list()](class_object.md#class-object-method-get-property-list).
+**Note:** The dictionaries returned by this method are formatted identically to those returned by Object.get_property_list().
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_script_signal_list**()
+Array[Dictionary] **get_script_signal_list**()
 
 Returns the list of signals defined in this **Script**.
 
-**Note:** The dictionaries returned by this method are formatted identically to those returned by [Object.get_signal_list()](class_object.md#class-object-method-get-signal-list).
+**Note:** The dictionaries returned by this method are formatted identically to those returned by Object.get_signal_list().
 
 ---
 
-[bool](class_bool.md#class-bool) **has_script_method**(method_name: [StringName](class_stringname.md#class-stringname))
+bool **has_script_method**(method_name: StringName) const
 
 Returns `true` if the script, or a base class, defines a method with the given name.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_script_signal**(signal_name: [StringName](class_stringname.md#class-stringname))
+bool **has_script_signal**(signal_name: StringName) const
 
 Returns `true` if the script, or a base class, defines a signal with the given name.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_source_code**()
+bool **has_source_code**() const
 
 Returns `true` if the script contains non-empty source code.
 
-**Note:** If a script does not have source code, this does not mean that it is invalid or unusable. For example, a [GDScript](class_gdscript.md#class-gdscript) that was exported with binary tokenization has no source code, but still behaves as expected and could be instantiated. This can be checked with can_instantiate().
+**Note:** If a script does not have source code, this does not mean that it is invalid or unusable. For example, a GDScript that was exported with binary tokenization has no source code, but still behaves as expected and could be instantiated. This can be checked with can_instantiate().
 
 ---
 
-[bool](class_bool.md#class-bool) **instance_has**(base_object: [Object](class_object.md#class-object))
+bool **instance_has**(base_object: Object) const
 
-**Deprecated:** Compare this script with [Object.get_script()](class_object.md#class-object-method-get-script) instead.
+**Deprecated:** Compare this script with Object.get_script() instead.
 
 Returns `true` if `base_object` is an instance of this script.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_abstract**()
+bool **is_abstract**() const
 
 Returns `true` if the script is an abstract script. An abstract script does not have a constructor and cannot be instantiated.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_tool**()
+bool **is_tool**() const
 
 Returns `true` if the script is a tool script. A tool script can run in the editor.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **reload**(keep_state: [bool](class_bool.md#class-bool) = false)
+Error **reload**(keep_state: bool = false)
 
 Reloads the script's class implementation. Returns an error code.

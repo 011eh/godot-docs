@@ -10,7 +10,7 @@ scale as the game grows more complex.
 
 #### NOTE
 If you're looking to save user configuration, you can use the
-[ConfigFile](../../classes/class_configfile.md#class-configfile) class for this purpose.
+ConfigFile class for this purpose.
 
 #### SEE ALSO
 You can see how saving and loading works in action using the
@@ -27,7 +27,7 @@ We will start by adding objects we wish to save to the "Persist" group. We can
 do this through either the GUI or script. Let's add the relevant nodes using the
 GUI:
 
-![image](img/groups.webp)
+![](img/groups.webp)
 
 Once this is done, when we need to save the game, we can get all objects
 to save them and then tell them all to save with this script:
@@ -55,7 +55,7 @@ foreach (Node saveNode in saveNodes)
 The next step is to serialize the data. This makes it much easier to
 read from and store to disk. In this case, we're assuming each member of
 group Persist is an instanced node and thus has a path. GDScript
-has the helper class [JSON](../../classes/class_json.md#class-json) to convert between dictionary and string.
+has the helper class JSON to convert between dictionary and string.
 Our node needs to contain a save function that returns this data.
 The save function will look like this:
 
@@ -121,9 +121,9 @@ loading.
 
 ## Saving and reading data
 
-As covered in the [File system](../scripting/filesystem.md#doc-filesystem) tutorial, we'll need to open a file
+As covered in the [File system](../scripting/filesystem.md) tutorial, we'll need to open a file
 so we can write to it or read from it. Now that we have a way to
-call our groups and get their relevant data, let's use the class [JSON](../../classes/class_json.md#class-json) to
+call our groups and get their relevant data, let's use the class JSON to
 convert it into an easily stored string and store them in a file. Doing
 it this way ensures that each line is its own object, so we have an easy
 way to pull the data out of the file as well.
@@ -200,7 +200,7 @@ public void SaveGame()
 ```
 
 Game saved! Now, to load, we'll read each
-line. Use the [parse](../../classes/class_json.md#class-json-method-parse) method to read the
+line. Use the parse method to read the
 JSON string back to a dictionary, and then iterate over
 the dict to read our values. But we'll need to first create the object
 and we can use the filename and parent values to achieve that. Here is our
@@ -328,16 +328,16 @@ customized based on the needs of the individual project.
 Additionally, our implementation assumes no Persist objects are children of other
 Persist objects. Otherwise, invalid paths would be created. To
 accommodate nested Persist objects, consider saving objects in stages.
-Load parent objects first so they are available for the [add_child()](../../classes/class_node.md#class-node-method-add-child)
+Load parent objects first so they are available for the add_child()
 call when child objects are loaded. You will also need a way to link
-children to parents as the [NodePath](../../classes/class_nodepath.md#class-nodepath) will likely be invalid.
+children to parents as the NodePath will likely be invalid.
 
 ## JSON vs binary serialization
 
 For simple game state, JSON may work and it generates human-readable files that are easy to debug.
 
 But JSON has many limitations. If you need to store more complex game state or
-a lot of it, [binary serialization](binary_serialization_api.md#doc-binary-serialization-api)
+a lot of it, [binary serialization](binary_serialization_api.md)
 may be a better approach.
 
 ### JSON limitations
@@ -357,9 +357,9 @@ Here are some important gotchas to know about when using JSON.
 
 ### Binary serialization
 
-[Binary serialization](binary_serialization_api.md#doc-binary-serialization-api) is an alternative
+[Binary serialization](binary_serialization_api.md) is an alternative
 approach for storing game state, and you can use it with the functions
-`get_var` and `store_var` of [FileAccess](../../classes/class_fileaccess.md#class-fileaccess).
+`get_var` and `store_var` of FileAccess.
 
 * Binary serialization should produce smaller files than JSON.
 * Binary serialization can handle most common data types.
@@ -367,10 +367,10 @@ approach for storing game state, and you can use it with the functions
   custom classes.
 
 Note that not all properties are included. Only properties that are configured
-with the [PROPERTY_USAGE_STORAGE](../../classes/class_@globalscope.md#class-globalscope-constant-property-usage-storage)
+with the PROPERTY_USAGE_STORAGE
 flag set will be serialized. You can add a new usage flag to a property by overriding the
-[\_get_property_list](../../classes/class_object.md#class-object-private-method-get-property-list)
+\_get_property_list
 method in your class. You can also check how property usage is configured by
 calling `Object._get_property_list`.
-See [PropertyUsageFlags](../../classes/class_@globalscope.md#enum-globalscope-propertyusageflags) for the
+See PropertyUsageFlags for the
 possible usage flags.

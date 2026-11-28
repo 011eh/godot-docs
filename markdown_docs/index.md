@@ -8,7 +8,7 @@ the list.
 Welcome to the official documentation of [Godot Engine](https://godotengine.org),
 the free and open source community-driven 2D and 3D game engine! If you are new
 to this documentation, we recommend that you read the
-[introduction page](about/introduction.md#doc-about-intro) to get an overview of what this
+[introduction page](about/introduction.md) to get an overview of what this
 documentation has to offer.
 
 To begin reading the relevant documentation, select the tile that matches your profile:
@@ -102,6 +102,8 @@ Submit an issue or pull request on the [GitHub repository](https://github.com/go
 help us [translate the documentation](https://hosted.weblate.org/engage/godot-engine/)
 into your language, or talk to us on the `#documentation` channel on the
 [Godot Contributors Chat](https://chat.godotengine.org/)!
+
+[![Translation status](https://hosted.weblate.org/widgets/godot-engine/-/godot-docs/287x66-white.png)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)
 
 ## Offline documentation
 

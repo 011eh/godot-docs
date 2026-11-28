@@ -14,7 +14,7 @@ the *Material* property of the mesh. It can be added in the *Material* property 
 the node using the mesh (such as a MeshInstance3D node), the *Material Override* property
 of the node using the mesh, and the *Material Overlay*.
 
-![image](img/add_material.webp)
+![](img/add_material.webp)
 
 If you add a material to the mesh itself, every time that mesh is used it will have that
 material. If you add a material to the node using the mesh, the material will only be used
@@ -31,7 +31,7 @@ the mesh. As an example, this can be used to put a transparent shield effect on 
 StandardMaterial3D has many settings that determine the look of a material. All of these are
 under the BaseMaterial3D category
 
-![image](img/spatial_material1.webp)
+![](img/spatial_material1.webp)
 
 ORM materials are almost exactly the same with one difference. Instead of separate settings
 and textures for occlusion, roughness, and metallic, there is a single ORM texture. The different
@@ -85,11 +85,11 @@ blending if *any* of these conditions is met:
 
 Comparison between alpha blending (left) and alpha scissor (right) transparency:
 
-![image](img/spatial_material12.png)
+![](img/spatial_material12.png)
 
 #### WARNING
 Alpha-blended transparency has several
-[limitations](3d_rendering_limitations.md#doc-3d-rendering-limitations-transparency-sorting):
+[limitations](3d_rendering_limitations.md):
 
 - Alpha-blended materials are significantly slower to render, especially if
   they overlap.
@@ -116,7 +116,7 @@ This property is only visible when the transparency mode is
 While alpha scissor and alpha hash materials are faster to render than
 alpha-blended materials, they exhibit hard edges between opaque and transparent
 regions. While it's possible to use post-processing-based [antialiasing
-techniques](3d_antialiasing.md#doc-3d-antialiasing) such as FXAA and TAA, this is not always
+techniques](3d_antialiasing.md) such as FXAA and TAA, this is not always
 desired as these techniques tend to make the final result look blurrier or
 exhibit ghosting artifacts.
 
@@ -172,7 +172,7 @@ other than *Mix* forces the object to go through the transparent pipeline.
   multiplied by the alpha. This behaves like **Add** when the alpha is `0.0`
   (fully transparent) and like **Mix** when the alpha is `1.0` (opaque).
 
-![image](img/spatial_material8.png)
+![](img/spatial_material8.png)
 
 ### Cull Mode
 
@@ -202,7 +202,7 @@ Specifies when depth rendering must take place.
   with the opaque parts, then transparency is drawn above.
   Use this option with transparent grass or tree foliage.
 
-![image](img/material_depth_draw.png)
+![](img/material_depth_draw.png)
 
 ### No Depth Test
 
@@ -214,7 +214,7 @@ Disabling this makes the most sense for drawing indicators in world space,
 and works very well with the *Render Priority* property of Material
 (see the bottom of this page).
 
-![image](img/spatial_material3.png)
+![](img/spatial_material3.png)
 
 ### Depth Test
 
@@ -223,7 +223,7 @@ the object will only appear when occluded, and will be hidden otherwise.
 
 This has no effect if **No Depth Test** is enabled.
 
-![image](img/material_depth_test.webp)
+![](img/material_depth_test.webp)
 
 ## Shading
 
@@ -251,6 +251,8 @@ You can also use per-vertex lighting to achieve a retro look.
 
 ![Two cubes with a brick texture, one shaded and one unshaded.](img/standard_material_shading_modes_textured.webp)
 
+*Texture from [AmbientCG](https://ambientcg.com/view?id=Bricks051)*
+
 The **Unshaded** shading mode does not calculate lighting at all. Instead, the
 **Albedo** color is output directly. Lights will not affect the material at all,
 and unshaded materials will tend to appear considerably brighter than shaded
@@ -275,7 +277,7 @@ the object. The default is **Burley**. Other modes are also available:
   ambient light settings or disable ambient light in the StandardMaterial3D
   to achieve a better effect.
 
-![image](img/spatial_material6.webp)
+![](img/spatial_material6.webp)
 
 ### Specular Mode
 
@@ -286,7 +288,7 @@ represents the shape of a light source reflected in the object.
 * **Toon:** Creates a toon blob, which changes size depending on roughness.
 * **Disabled:** Sometimes the blob gets in the way. Begone!
 
-![image](img/spatial_material7.webp)
+![](img/spatial_material7.webp)
 
 ### Disable Ambient Light
 
@@ -306,7 +308,7 @@ Makes the object not have its reflections reduced where they would usually be oc
 This setting allows choosing what is done by default to vertex colors that come
 from your 3D modeling application. By default, they are ignored.
 
-![image](img/spatial_material4.webp)
+![](img/spatial_material4.webp)
 
 ### Use as Albedo
 
@@ -345,7 +347,7 @@ it unless you need to).
 The minimum internal reflectivity is `0.04`, so it's impossible to make a
 material completely unreflective, just like in real life.
 
-![image](img/spatial_material13.png)
+![](img/spatial_material13.png)
 
 ## Roughness
 
@@ -354,16 +356,16 @@ perfect mirror while a value of `1` completely blurs the reflection (simulating
 natural microsurfacing). Most common types of materials can be achieved with
 the right combination of *Metallic* and *Roughness*.
 
-![image](img/spatial_material14.png)
+![](img/spatial_material14.png)
 
 ## Emission
 
 *Emission* specifies how much light is emitted by the material (keep in mind this
-does not include light surrounding geometry unless [VoxelGI](global_illumination/using_voxel_gi.md#doc-using-voxel-gi)
-or [SDFGI](global_illumination/using_sdfgi.md#doc-using-sdfgi) are used). This value is added to the resulting
+does not include light surrounding geometry unless [VoxelGI](global_illumination/using_voxel_gi.md)
+or [SDFGI](global_illumination/using_sdfgi.md) are used). This value is added to the resulting
 final image and is not affected by other lighting in the scene.
 
-![image](img/spatial_material15.png)
+![](img/spatial_material15.png)
 
 ## Normal map
 
@@ -372,7 +374,7 @@ This does not modify geometry, only the incident angle for light. In Godot,
 only the red and green channels of normal maps are used for better compression
 and wider compatibility.
 
-![image](img/spatial_material16.png)
+![](img/spatial_material16.png)
 
 #### NOTE
 Godot requires the normal map to use the X+, Y+ and Z+ coordinates, this is
@@ -398,7 +400,7 @@ This is achieved in two ways:
   This includes screen-space ambient occlusion (SSAO) and other sources of
   ambient occlusion.
 
-![image](img/spatial_material_bentnormals.webp)
+![](img/spatial_material_bentnormals.webp)
 
 Godot only uses the red and green channels of a bent normal map for better
 compression and wider compatibility.
@@ -426,7 +428,7 @@ emulates this with the *Rim* parameter. Unlike other rim lighting implementation
 which just use the emission channel, this one actually takes light into account
 (no light means no rim). This makes the effect considerably more believable.
 
-![image](img/spatial_material17.png)
+![](img/spatial_material17.png)
 
 Rim size depends on roughness, and there is a special parameter to specify how
 it must be colored. If *Tint* is `0`, the color of the light is used for the
@@ -439,7 +441,7 @@ The *Clearcoat* parameter is used to add a secondary pass of transparent coat
 to the material. This is common in car paint and toys. In practice, it's a
 smaller specular blob added on top of the existing material.
 
-![image](img/clearcoat_comparison.png)
+![](img/clearcoat_comparison.png)
 
 ## Anisotropy
 
@@ -447,7 +449,7 @@ This changes the shape of the specular blob and aligns it to tangent space.
 Anisotropy is commonly used with hair, or to make materials such as brushed
 aluminum more realistic. It works especially well when combined with flowmaps.
 
-![image](img/spatial_material18.png)
+![](img/spatial_material18.png)
 
 ## Ambient Occlusion
 
@@ -457,19 +459,19 @@ light by default). While it is possible to use Screen-Space Ambient Occlusion
 (SSAO) to generate ambient occlusion, nothing beats the quality of a well-baked
 AO map. It is recommended to bake ambient occlusion whenever possible.
 
-![image](img/spatial_material19.png)
+![](img/spatial_material19.png)
 
 ## Height
 
 Setting a height map on a material produces a ray-marched search to emulate the
 proper displacement of cavities along the view direction. This only creates an
 illusion of depth, and does not add real geometry — for a height map shape used
-for physics collision (such as terrain), see [HeightMapShape3D](../../classes/class_heightmapshape3d.md#class-heightmapshape3d). It
+for physics collision (such as terrain), see HeightMapShape3D. It
 may not work for complex objects, but it produces a realistic depth effect for
 textures. For best results, *Height* should be used together with normal
 mapping.
 
-![image](img/spatial_material20.png)
+![](img/spatial_material20.png)
 
 ## Subsurface Scattering
 
@@ -480,7 +482,7 @@ This effect emulates light that penetrates an object's surface, is scattered,
 and then comes out. It is useful to create realistic skin, marble, colored
 liquids, etc.
 
-![image](img/spatial_material21.png)
+![](img/spatial_material21.png)
 
 ## Back Lighting
 
@@ -488,7 +490,7 @@ This controls how much light from the lit side (visible to light) is transferred
 to the dark side (opposite from the light). This works well for thin objects
 such as plant leaves, grass, human ears, etc.
 
-![image](img/spatial_material22.png)
+![](img/spatial_material22.png)
 
 ## Refraction
 
@@ -509,14 +511,14 @@ is enabled and albedo transparency is reduced, decrease the material's
 A normal map can optionally be specified in the **Refraction Texture** property
 to allow distorting the refraction's direction on a per-pixel basis.
 
-![image](img/spatial_material23.png)
+![](img/spatial_material23.png)
 
 #### NOTE
 Refraction is implemented as a screen-space effect and forces the material
 to be transparent. This makes the effect relatively fast, but this results
 in some limitations:
 
-- [Transparency sorting](3d_rendering_limitations.md#doc-3d-rendering-limitations-transparency-sorting)
+- [Transparency sorting](3d_rendering_limitations.md)
   issues may occur.
 - The refractive material cannot refract onto itself, or onto other
   transparent materials. A refractive material behind another transparent
@@ -532,7 +534,7 @@ Godot allows using secondary albedo and normal maps to generate a detail
 texture, which can be blended in many ways. By combining this with secondary
 UV or triplanar modes, many interesting textures can be achieved.
 
-![image](img/spatial_material24.png)
+![](img/spatial_material24.png)
 
 There are several settings that control how detail is used.
 
@@ -579,7 +581,7 @@ performed in either world space or object space.
 In the image below, you can see how all primitives share the same material with
 world triplanar, so the brick texture continues smoothly between them.
 
-![image](img/spatial_material25.png)
+![](img/spatial_material25.png)
 
 ### World Triplanar
 
@@ -590,12 +592,12 @@ option makes it use world space instead.
 
 ### Filter
 
-The filtering method for the textures used by the material. See [this page](../../classes/class_basematerial3d.md#class-basematerial3d-property-texture-filter)
+The filtering method for the textures used by the material. See this page
 for a full list of options and their description.
 
 ### Repeat
 
-if the textures used by the material repeat, and how they repeat. See [this page](../../classes/class_basematerial3d.md#class-basematerial3d-property-texture-repeat)
+if the textures used by the material repeat, and how they repeat. See this page
 for a full list of options and their description.
 
 ## Shadows
@@ -622,9 +624,9 @@ faces the camera:
   face the camera's viewing plane.
 * **Y-Billboard:** The object's X axis will always be aligned with the camera's viewing plane.
 * **Particle Billboard:** Most suited for particle systems, because it allows
-  specifying [flipbook animation](particles/process_material_properties.md#doc-process-material-properties-animation).
+  specifying [flipbook animation](particles/process_material_properties.md).
 
-![image](img/spatial_material9.webp)
+![](img/spatial_material9.webp)
 
 The **Particles Anim** section is only visible when the billboard mode is **Particle Billboard**.
 
@@ -636,12 +638,12 @@ Enables scaling a mesh in billboard mode.
 
 Grows the object vertices in the direction pointed by their normals:
 
-![image](img/spatial_material10.png)
+![](img/spatial_material10.png)
 
 This is commonly used to create cheap outlines. Add a second material pass,
 make it black and unshaded, reverse culling (Cull Front), and add some grow:
 
-![image](img/spatial_material11.png)
+![](img/spatial_material11.png)
 
 #### NOTE
 For Grow to work as expected, the mesh must have connected faces with shared
@@ -705,7 +707,7 @@ Godot allows materials to fade by proximity to each other as well as depending
 on the distance from the viewer. Proximity fade is useful for effects such as
 soft particles or a mass of water with a smooth blending to the shores.
 
-![image](img/spatial_material_proxfade.gif)
+![](img/spatial_material_proxfade.gif)
 
 Distance fade is useful for light shafts or indicators that are only present
 after a given distance.
@@ -724,17 +726,17 @@ To hide a character when they get too close to the camera, consider using
 with distance to the camera. This is the most effect, but forces the material
 into the transparency pipeline (which leads, for example, to no shadows).
 
-![image](img/standart_material_distance_fade_pixel_alpha_mode.webp)
+![](img/standart_material_distance_fade_pixel_alpha_mode.webp)
 
 **Pixel Dither** mode: What this does is sort of approximate the transparency
 by only having a fraction of the pixels rendered.
 
-![image](img/standart_material_distance_fade_pixel_dither_mode.webp)
+![](img/standart_material_distance_fade_pixel_dither_mode.webp)
 
 **Object Dither** mode: Like the previous mode, but the calculated transparency
 is the same across the entire object's surface.
 
-![image](img/standart_material_distance_fade_object_dither_mode.webp)
+![](img/standart_material_distance_fade_object_dither_mode.webp)
 
 ## Stencil
 
@@ -746,11 +748,11 @@ The **Outline** and **X-Ray** modes assign a preconfigured stencil material
 in the material's **Next Pass** property. The **Custom** mode can be used for
 advanced effects.
 
-![image](img/material_stencil.webp)
+![](img/material_stencil.webp)
 
 Materials that write to the stencil buffer are always drawn in the transparent pass,
 so they are subject to the usual
-[transparency limitations](3d_rendering_limitations.md#doc-3d-rendering-limitations-transparency-sorting).
+[transparency limitations](3d_rendering_limitations.md).
 
 #### NOTE
 Like with the Grow property, for the
@@ -770,20 +772,20 @@ The rendering order of objects can be changed, although this is mostly
 useful for transparent objects (or opaque objects that perform depth draw
 but no color draw, such as cracks on the floor).
 
-Objects are sorted by an opaque/transparent queue, then [render_priority](../../classes/class_material.md#class-material-property-render-priority),
+Objects are sorted by an opaque/transparent queue, then render_priority,
 with higher priority being drawn later. Transparent objects are also sorted by depth.
 
 Depth testing overrules priority. Priority alone cannot force opaque objects to be drawn over each other.
 
 ## Next Pass
 
-Setting [next_pass](../../classes/class_material.md#class-material-property-next-pass) on a material
+Setting next_pass on a material
 will cause an object to be rendered again with that next material.
 
-Materials are sorted by an opaque/transparent queue, then [render_priority](../../classes/class_material.md#class-material-property-render-priority),
+Materials are sorted by an opaque/transparent queue, then render_priority,
 with higher priority being drawn later.
 
-![image](img/next_pass.webp)
+![](img/next_pass.webp)
 
 Depth will test equal between both materials unless the grow setting or other vertex transformations are used.
-Multiple transparent passes should use [render_priority](../../classes/class_material.md#class-material-property-render-priority) to ensure correct ordering.
+Multiple transparent passes should use render_priority to ensure correct ordering.

@@ -69,14 +69,14 @@ Open the Project Settings, enable the **Advanced** toggle then enable
 #### WARNING
 When physical light units are enabled and if you have a WorldEnvironment
 node in your scene (i.e. the editor Environment is disabled), you **must**
-have a [CameraAttributes](../../classes/class_cameraattributes.md#class-cameraattributes) resource assigned to the
+have a CameraAttributes resource assigned to the
 WorldEnvironment node. Otherwise, the 3D editor viewport will appear
 extremely bright if you have a visible DirectionalLight3D node.
 
-On the Camera3D node, you can add a [CameraAttributes](../../classes/class_cameraattributes.md#class-cameraattributes)
+On the Camera3D node, you can add a CameraAttributes
 resource to its **Attributes** property. This resource is used to control the
 camera's depth of field and exposure. When using
-[CameraAttributesPhysical](../../classes/class_cameraattributesphysical.md#class-cameraattributesphysical), its focal length property is also used to
+CameraAttributesPhysical, its focal length property is also used to
 adjust the camera's field of view.
 
 When physical light units are enabled, the following additional properties
@@ -131,13 +131,13 @@ and indoor scenes will need adjustments to the DirectionalLight3D and
 WorldEnvironment background intensity to look correct. Otherwise, positional
 lights will be barely visible at their default intensity.
 
-If you haven't added a [WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment) and [Camera3D](../../classes/class_camera3d.md#class-camera3d)
+If you haven't added a WorldEnvironment and Camera3D
 node to the current scene yet, do so now by clicking the 3 vertical dots at the
 top of the 3D editor viewport. Click **Add Sun to Scene**, open the dialog again
 then click **Add Environment to Scene**.
 
 After enabling physical light units, a new property becomes available to edit in
-the [Environment](../../classes/class_environment.md#class-environment) resource:
+the Environment resource:
 
 - **Background Intensity:** The background sky's intensity in
   [nits](https://en.wikipedia.org/wiki/Candela_per_square_metre)
@@ -189,6 +189,8 @@ to around 1850 Kelvin.
 
 ![Color temperature chart from 1,000 Kelvin (left) to 12,500 Kelvin (right)](img/physical_light_units_color_temperature_chart.webp)
 
+*Color temperature chart from 1,000 Kelvin (left) to 12,500 Kelvin (right)*
+
 Other Light3D properties such as **Energy** and **Color** remain editable for
 animation purposes, and when you occasionally need to create lights with
 non-realistic properties.
@@ -197,7 +199,7 @@ non-realistic properties.
 
 Physical camera units can be enabled separately from physical light units.
 
-After adding a [CameraAttributesPhysical](../../classes/class_cameraattributesphysical.md#class-cameraattributesphysical) resource to the **Camera
+After adding a CameraAttributesPhysical resource to the **Camera
 Attributes** property of a Camera3D nodes, some properties such as **FOV** will
 no longer be editable. Instead, these properties are now governed by the
 CameraAttributesPhysical's properties, such as focal length and aperture.

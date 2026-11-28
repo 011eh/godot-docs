@@ -1,6 +1,6 @@
 # ENetConnection
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 A wrapper class for an [ENetHost](http://enet.bespin.org/group__host.html).
 
@@ -14,25 +14,26 @@ ENet's purpose is to provide a relatively thin, simple and robust network commun
 
 ## Methods
 
-|                                                                                                     | bandwidth_limit(in_bandwidth: [int](class_int.md#class-int) = 0, out_bandwidth: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                     |
-|-----------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                                     | broadcast(channel: [int](class_int.md#class-int), packet: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), flags: [int](class_int.md#class-int))                                                                                                                                                           |
-|                                                                                                     | channel_limit(limit: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                      |
-|                                                                                                     | compress(mode: CompressionMode)                                                                                                                                                                                                                                                       |
-| [ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer)                                      | connect_to_host(address: [String](class_string.md#class-string), port: [int](class_int.md#class-int), channels: [int](class_int.md#class-int) = 0, data: [int](class_int.md#class-int) = 0)                                                                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                               | create_host(max_peers: [int](class_int.md#class-int) = 32, max_channels: [int](class_int.md#class-int) = 0, in_bandwidth: [int](class_int.md#class-int) = 0, out_bandwidth: [int](class_int.md#class-int) = 0)                                                                                                             |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                               | create_host_bound(bind_address: [String](class_string.md#class-string), bind_port: [int](class_int.md#class-int), max_peers: [int](class_int.md#class-int) = 32, max_channels: [int](class_int.md#class-int) = 0, in_bandwidth: [int](class_int.md#class-int) = 0, out_bandwidth: [int](class_int.md#class-int) = 0) |
-|                                                                                                     | destroy()                                                                                                                                                                                                                                                                                                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                               | dtls_client_setup(hostname: [String](class_string.md#class-string), client_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions) = null)                                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                               | dtls_server_setup(server_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))                                                                                                                                                                                                                                |
-|                                                                                                     | flush()                                                                                                                                                                                                                                                                                                                          |
-| [int](class_int.md#class-int)                                                                       | get_local_port()                                                                                                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                                                       | get_max_channels()                                                                                                                                                                                                                                                                                                    |
-| [Array](class_array.md#class-array)[[ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer)] | get_peers()                                                                                                                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                                                 | pop_statistic(statistic: HostStatistic)                                                                                                                                                                                                                                            |
-|                                                                                                     | refuse_new_connections(refuse: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                |
-| [Array](class_array.md#class-array)                                                                 | service(timeout: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                            |
-|                                                                                                     | socket_send(destination_address: [String](class_string.md#class-string), destination_port: [int](class_int.md#class-int), packet: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                       |
+| | |
+|---|---|
+| void | bandwidth_limit(in_bandwidth: int = 0, out_bandwidth: int = 0) |
+| void | broadcast(channel: int, packet: PackedByteArray, flags: int) |
+| void | channel_limit(limit: int) |
+| void | compress(mode: CompressionMode) |
+| ENetPacketPeer | connect_to_host(address: String, port: int, channels: int = 0, data: int = 0) |
+| Error | create_host(max_peers: int = 32, max_channels: int = 0, in_bandwidth: int = 0, out_bandwidth: int = 0) |
+| Error | create_host_bound(bind_address: String, bind_port: int, max_peers: int = 32, max_channels: int = 0, in_bandwidth: int = 0, out_bandwidth: int = 0) |
+| void | destroy() |
+| Error | dtls_client_setup(hostname: String, client_options: TLSOptions = null) |
+| Error | dtls_server_setup(server_options: TLSOptions) |
+| void | flush() |
+| int | get_local_port() const |
+| int | get_max_channels() const |
+| Array[ENetPacketPeer] | get_peers() |
+| float | pop_statistic(statistic: HostStatistic) |
+| void | refuse_new_connections(refuse: bool) |
+| Array | service(timeout: int = 0) |
+| void | socket_send(destination_address: String, destination_port: int, packet: PackedByteArray) |
 
 ---
 
@@ -78,11 +79,11 @@ A connection request initiated by enet_host_connect has completed. The array wil
 
 EventType **EVENT_DISCONNECT** = `2`
 
-A peer has disconnected. This event is generated on a successful completion of a disconnect initiated by [ENetPacketPeer.peer_disconnect()](class_enetpacketpeer.md#class-enetpacketpeer-method-peer-disconnect), if a peer has timed out, or if a connection request initialized by connect_to_host() has timed out. The array will contain the peer which disconnected. The data field contains user supplied data describing the disconnection, or 0, if none is available.
+A peer has disconnected. This event is generated on a successful completion of a disconnect initiated by ENetPacketPeer.peer_disconnect(), if a peer has timed out, or if a connection request initialized by connect_to_host() has timed out. The array will contain the peer which disconnected. The data field contains user supplied data describing the disconnection, or 0, if none is available.
 
 EventType **EVENT_RECEIVE** = `3`
 
-A packet has been received from a peer. The array will contain the peer which sent the packet and the channel number upon which the packet was received. The received packet will be queued to the associated [ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer).
+A packet has been received from a peer. The array will contain the peer which sent the packet and the channel number upon which the packet was received. The received packet will be queued to the associated ENetPacketPeer.
 
 ---
 
@@ -108,25 +109,25 @@ Total UDP packets received.
 
 ## Method Descriptions
 
- **bandwidth_limit**(in_bandwidth: [int](class_int.md#class-int) = 0, out_bandwidth: [int](class_int.md#class-int) = 0)
+void **bandwidth_limit**(in_bandwidth: int = 0, out_bandwidth: int = 0)
 
 Adjusts the bandwidth limits of a host.
 
 ---
 
- **broadcast**(channel: [int](class_int.md#class-int), packet: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), flags: [int](class_int.md#class-int))
+void **broadcast**(channel: int, packet: PackedByteArray, flags: int)
 
-Queues a `packet` to be sent to all peers associated with the host over the specified `channel`. See [ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer) `FLAG_*` constants for available packet flags.
+Queues a `packet` to be sent to all peers associated with the host over the specified `channel`. See ENetPacketPeer `FLAG_*` constants for available packet flags.
 
 ---
 
- **channel_limit**(limit: [int](class_int.md#class-int))
+void **channel_limit**(limit: int)
 
 Limits the maximum allowed channels of future incoming connections.
 
 ---
 
- **compress**(mode: CompressionMode)
+void **compress**(mode: CompressionMode)
 
 Sets the compression method used for network packets. These have different tradeoffs of compression speed versus bandwidth, you may need to test which one works best for your use case if you use compression at all.
 
@@ -136,7 +137,7 @@ Sets the compression method used for network packets. These have different trade
 
 ---
 
-[ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer) **connect_to_host**(address: [String](class_string.md#class-string), port: [int](class_int.md#class-int), channels: [int](class_int.md#class-int) = 0, data: [int](class_int.md#class-int) = 0)
+ENetPacketPeer **connect_to_host**(address: String, port: int, channels: int = 0, data: int = 0)
 
 Initiates a connection to a foreign `address` using the specified `port` and allocating the requested `channels`. Optional `data` can be passed during connection in the form of a 32 bit integer.
 
@@ -144,7 +145,7 @@ Initiates a connection to a foreign `address` using the specified `port` and all
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **create_host**(max_peers: [int](class_int.md#class-int) = 32, max_channels: [int](class_int.md#class-int) = 0, in_bandwidth: [int](class_int.md#class-int) = 0, out_bandwidth: [int](class_int.md#class-int) = 0)
+Error **create_host**(max_peers: int = 32, max_channels: int = 0, in_bandwidth: int = 0, out_bandwidth: int = 0)
 
 Creates an ENetHost that allows up to `max_peers` connected peers, each allocating up to `max_channels` channels, optionally limiting bandwidth to `in_bandwidth` and `out_bandwidth` (if greater than zero).
 
@@ -154,7 +155,7 @@ This method binds a random available dynamic UDP port on the host machine at the
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **create_host_bound**(bind_address: [String](class_string.md#class-string), bind_port: [int](class_int.md#class-int), max_peers: [int](class_int.md#class-int) = 32, max_channels: [int](class_int.md#class-int) = 0, in_bandwidth: [int](class_int.md#class-int) = 0, out_bandwidth: [int](class_int.md#class-int) = 0)
+Error **create_host_bound**(bind_address: String, bind_port: int, max_peers: int = 32, max_channels: int = 0, in_bandwidth: int = 0, out_bandwidth: int = 0)
 
 Creates an ENetHost bound to the given `bind_address` and `bind_port` that allows up to `max_peers` connected peers, each allocating up to `max_channels` channels, optionally limiting bandwidth to `in_bandwidth` and `out_bandwidth` (if greater than zero).
 
@@ -162,43 +163,43 @@ Creates an ENetHost bound to the given `bind_address` and `bind_port` that allow
 
 ---
 
- **destroy**()
+void **destroy**()
 
 Destroys the host and all resources associated with it.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **dtls_client_setup**(hostname: [String](class_string.md#class-string), client_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions) = null)
+Error **dtls_client_setup**(hostname: String, client_options: TLSOptions = null)
 
-Configure this ENetHost to use the custom Godot extension allowing DTLS encryption for ENet clients. Call this before connect_to_host() to have ENet connect using DTLS validating the server certificate against `hostname`. You can pass the optional `client_options` parameter to customize the trusted certification authorities, or disable the common name verification. See [TLSOptions.client()](class_tlsoptions.md#class-tlsoptions-method-client) and [TLSOptions.client_unsafe()](class_tlsoptions.md#class-tlsoptions-method-client-unsafe).
-
----
-
-[Error](class_@globalscope.md#enum-globalscope-error) **dtls_server_setup**(server_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))
-
-Configure this ENetHost to use the custom Godot extension allowing DTLS encryption for ENet servers. Call this right after create_host_bound() to have ENet expect peers to connect using DTLS. See [TLSOptions.server()](class_tlsoptions.md#class-tlsoptions-method-server).
+Configure this ENetHost to use the custom Godot extension allowing DTLS encryption for ENet clients. Call this before connect_to_host() to have ENet connect using DTLS validating the server certificate against `hostname`. You can pass the optional `client_options` parameter to customize the trusted certification authorities, or disable the common name verification. See TLSOptions.client() and TLSOptions.client_unsafe().
 
 ---
 
- **flush**()
+Error **dtls_server_setup**(server_options: TLSOptions)
+
+Configure this ENetHost to use the custom Godot extension allowing DTLS encryption for ENet servers. Call this right after create_host_bound() to have ENet expect peers to connect using DTLS. See TLSOptions.server().
+
+---
+
+void **flush**()
 
 Sends any queued packets on the host specified to its designated peers.
 
 ---
 
-[int](class_int.md#class-int) **get_local_port**()
+int **get_local_port**() const
 
 Returns the local port to which this peer is bound.
 
 ---
 
-[int](class_int.md#class-int) **get_max_channels**()
+int **get_max_channels**() const
 
 Returns the maximum number of channels allowed for connected peers.
 
 ---
 
-[Array](class_array.md#class-array)[[ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer)] **get_peers**()
+Array[ENetPacketPeer] **get_peers**()
 
 Returns the list of peers associated with this host.
 
@@ -206,13 +207,13 @@ Returns the list of peers associated with this host.
 
 ---
 
-[float](class_float.md#class-float) **pop_statistic**(statistic: HostStatistic)
+float **pop_statistic**(statistic: HostStatistic)
 
 Returns and resets host statistics.
 
 ---
 
- **refuse_new_connections**(refuse: [bool](class_bool.md#class-bool))
+void **refuse_new_connections**(refuse: bool)
 
 Configures the DTLS server to automatically drop new connections.
 
@@ -220,9 +221,9 @@ Configures the DTLS server to automatically drop new connections.
 
 ---
 
-[Array](class_array.md#class-array) **service**(timeout: [int](class_int.md#class-int) = 0)
+Array **service**(timeout: int = 0)
 
-Waits for events on this connection and shuttles packets between the host and its peers, with the given `timeout` (in milliseconds). The returned [Array](class_array.md#class-array) will have 4 elements. An EventType, the [ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer) which generated the event, the event associated data (if any), the event associated channel (if any). If the generated event is EVENT_RECEIVE, the received packet will be queued to the associated [ENetPacketPeer](class_enetpacketpeer.md#class-enetpacketpeer).
+Waits for events on this connection and shuttles packets between the host and its peers, with the given `timeout` (in milliseconds). The returned Array will have 4 elements. An EventType, the ENetPacketPeer which generated the event, the event associated data (if any), the event associated channel (if any). If the generated event is EVENT_RECEIVE, the received packet will be queued to the associated ENetPacketPeer.
 
 Call this function regularly to handle connections, disconnections, and to receive new packets.
 
@@ -230,7 +231,7 @@ Call this function regularly to handle connections, disconnections, and to recei
 
 ---
 
- **socket_send**(destination_address: [String](class_string.md#class-string), destination_port: [int](class_int.md#class-int), packet: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+void **socket_send**(destination_address: String, destination_port: int, packet: PackedByteArray)
 
 Sends a `packet` toward a destination from the address and port currently bound by this ENetConnection instance.
 

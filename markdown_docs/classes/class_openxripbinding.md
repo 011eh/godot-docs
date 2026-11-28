@@ -1,57 +1,59 @@
 # OpenXRIPBinding
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Defines a binding between an [OpenXRAction](class_openxraction.md#class-openxraction) and an XR input or output.
+Defines a binding between an OpenXRAction and an XR input or output.
 
 ## Description
 
-This binding resource binds an [OpenXRAction](class_openxraction.md#class-openxraction) to an input or output. As most controllers have left hand and right versions that are handled by the same interaction profile we can specify multiple bindings. For instance an action "Fire" could be bound to both "/user/hand/left/input/trigger" and "/user/hand/right/input/trigger". This would require two binding entries.
+This binding resource binds an OpenXRAction to an input or output. As most controllers have left hand and right versions that are handled by the same interaction profile we can specify multiple bindings. For instance an action "Fire" could be bound to both "/user/hand/left/input/trigger" and "/user/hand/right/input/trigger". This would require two binding entries.
 
 ## Properties
 
-| [OpenXRAction](class_openxraction.md#class-openxraction)                | action                       |      |
-|-------------------------------------------------------------------------|------------------------------------------------------------------------|------|
-| [Array](class_array.md#class-array)                                     | binding_modifiers | `[]` |
-| [String](class_string.md#class-string)                                  | binding_path           | `""` |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | paths                         |      |
+| | | |
+|---|---|---|
+| OpenXRAction | action | |
+| Array | binding_modifiers | `[]` |
+| String | binding_path | `""` |
+| PackedStringArray | paths | |
 
 ## Methods
 
-|                                                                                                       | add_path(path: [String](class_string.md#class-string))                 |
-|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| [OpenXRActionBindingModifier](class_openxractionbindingmodifier.md#class-openxractionbindingmodifier) | get_binding_modifier(index: [int](class_int.md#class-int)) |
-| [int](class_int.md#class-int)                                                                         | get_binding_modifier_count()                         |
-| [int](class_int.md#class-int)                                                                         | get_path_count()                                                 |
-| [bool](class_bool.md#class-bool)                                                                      | has_path(path: [String](class_string.md#class-string))                 |
-|                                                                                                       | remove_path(path: [String](class_string.md#class-string))           |
+| | |
+|---|---|
+| void | add_path(path: String) |
+| OpenXRActionBindingModifier | get_binding_modifier(index: int) const |
+| int | get_binding_modifier_count() const |
+| int | get_path_count() const |
+| bool | has_path(path: String) const |
+| void | remove_path(path: String) |
 
 ---
 
 ## Property Descriptions
 
-[OpenXRAction](class_openxraction.md#class-openxraction) **action**
+OpenXRAction **action**
 
--  **set_action**(value: [OpenXRAction](class_openxraction.md#class-openxraction))
-- [OpenXRAction](class_openxraction.md#class-openxraction) **get_action**()
+- void **set_action**(value: OpenXRAction)
+- OpenXRAction **get_action**()
 
-[OpenXRAction](class_openxraction.md#class-openxraction) that is bound to binding_path.
+OpenXRAction that is bound to binding_path.
 
 ---
 
-[Array](class_array.md#class-array) **binding_modifiers** = `[]`
+Array **binding_modifiers** = `[]`
 
--  **set_binding_modifiers**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_binding_modifiers**()
+- void **set_binding_modifiers**(value: Array)
+- Array **get_binding_modifiers**()
 
 Binding modifiers for this binding.
 
 ---
 
-[String](class_string.md#class-string) **binding_path** = `""`
+String **binding_path** = `""`
 
--  **set_binding_path**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_binding_path**()
+- void **set_binding_path**(value: String)
+- String **get_binding_path**()
 
 Binding path that defines the input or output bound to action.
 
@@ -59,22 +61,22 @@ Binding path that defines the input or output bound to action.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **paths**
+PackedStringArray **paths**
 
--  **set_paths**(value: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
-- [PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_paths**()
+- void **set_paths**(value: PackedStringArray)
+- PackedStringArray **get_paths**()
 
 **Deprecated:** Use binding_path instead.
 
 Paths that define the inputs or outputs bound on the device.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedStringArray](class_packedstringarray.md#class-packedstringarray) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedStringArray for more details.
 
 ---
 
 ## Method Descriptions
 
- **add_path**(path: [String](class_string.md#class-string))
+void **add_path**(path: String)
 
 **Deprecated:** Binding is for a single path.
 
@@ -82,19 +84,19 @@ Add an input/output path to this binding.
 
 ---
 
-[OpenXRActionBindingModifier](class_openxractionbindingmodifier.md#class-openxractionbindingmodifier) **get_binding_modifier**(index: [int](class_int.md#class-int))
+OpenXRActionBindingModifier **get_binding_modifier**(index: int) const
 
-Get the [OpenXRBindingModifier](class_openxrbindingmodifier.md#class-openxrbindingmodifier) at this index.
+Get the OpenXRBindingModifier at this index.
 
 ---
 
-[int](class_int.md#class-int) **get_binding_modifier_count**()
+int **get_binding_modifier_count**() const
 
 Get the number of binding modifiers for this binding.
 
 ---
 
-[int](class_int.md#class-int) **get_path_count**()
+int **get_path_count**() const
 
 **Deprecated:** Binding is for a single path.
 
@@ -102,7 +104,7 @@ Get the number of input/output paths in this binding.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_path**(path: [String](class_string.md#class-string))
+bool **has_path**(path: String) const
 
 **Deprecated:** Binding is for a single path.
 
@@ -110,7 +112,7 @@ Returns `true` if this input/output path is part of this binding.
 
 ---
 
- **remove_path**(path: [String](class_string.md#class-string))
+void **remove_path**(path: String)
 
 **Deprecated:** Binding is for a single path.
 

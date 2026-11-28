@@ -7,37 +7,47 @@ While this is fast to render, unshaded scenes can look bland. Godot provides the
 ability to use real-time 2D lighting and shadows, which can greatly enhance the
 sense of depth in your project.
 
-![No 2D lights or shadows, scene is unshaded](img/2d_lights_and_shadows_disabled.webp)![2D lights enabled (without shadows)](img/2d_lights_and_shadows_enabled_no_shadows.webp)![2D lights and shadows enabled](img/2d_lights_and_shadows_enabled.webp)
+![No 2D lights or shadows, scene is unshaded](img/2d_lights_and_shadows_disabled.webp)
+
+*No 2D lights or shadows, scene is unshaded*
+
+![2D lights enabled (without shadows)](img/2d_lights_and_shadows_enabled_no_shadows.webp)
+
+*2D lights enabled (without shadows)*
+
+![2D lights and shadows enabled](img/2d_lights_and_shadows_enabled.webp)
+
+*2D lights and shadows enabled*
 
 ## Nodes
 
 There are several nodes involved in a complete 2D lighting setup:
 
-- [CanvasModulate](../../classes/class_canvasmodulate.md#class-canvasmodulate) (to darken the rest of the scene)
-- [PointLight2D](../../classes/class_pointlight2d.md#class-pointlight2d) (for omnidirectional or spot lights)
-- [DirectionalLight2D](../../classes/class_directionallight2d.md#class-directionallight2d) (for sunlight or moonlight)
-- [LightOccluder2D](../../classes/class_lightoccluder2d.md#class-lightoccluder2d) (for light shadow casters)
+- CanvasModulate (to darken the rest of the scene)
+- PointLight2D (for omnidirectional or spot lights)
+- DirectionalLight2D (for sunlight or moonlight)
+- LightOccluder2D (for light shadow casters)
 - Other 2D nodes that receive lighting, such as Sprite2D or TileMapLayer.
 
-[CanvasModulate](../../classes/class_canvasmodulate.md#class-canvasmodulate) is used to darken the scene by
+CanvasModulate is used to darken the scene by
 specifying a color that will act as the base "ambient" color. This is the final
 lighting color in areas that are *not* reached by any 2D light. Without a
 CanvasModulate node, the final scene would look too bright as 2D lights would
 only brighten the existing unshaded appearance (which appears fully lit).
 
-[Sprite2Ds](../../classes/class_sprite2d.md#class-sprite2d) are used to display the textures for the light
+Sprite2Ds are used to display the textures for the light
 blobs, the background, and for the shadow casters.
 
-[PointLight2Ds](../../classes/class_pointlight2d.md#class-pointlight2d) are used to light the scene. The way a
+PointLight2Ds are used to light the scene. The way a
 light typically works is by adding a selected texture over the rest of the scene
 to simulate lighting.
 
-[LightOccluder2Ds](../../classes/class_lightoccluder2d.md#class-lightoccluder2d) are used to tell the shader
+LightOccluder2Ds are used to tell the shader
 which parts of the scene cast shadows. These occluders can be placed as
 independent nodes or can be part of a TileMapLayer node.
 
-The shadows appear only on areas covered by the [PointLight2D](../../classes/class_pointlight2d.md#class-pointlight2d) and their direction is based on the center of the
-[Light](../../classes/class_pointlight2d.md#class-pointlight2d).
+The shadows appear only on areas covered by the PointLight2D and their direction is based on the center of the
+Light.
 
 #### NOTE
 The background color does **not** receive any lighting. If you want light to
@@ -76,6 +86,8 @@ If you don't have a pre-made texture to use in a light, you can use this "neutra
 point light texture (right-click > **Save Image As…**):
 
 ![Neutral point light texture](img/2d_lights_and_shadows_neutral_point_light.webp)
+
+*Neutral point light texture*
 
 If you need different falloff, you can procedurally create a texture by assigning
 a **New GradientTexture2D** on the light's **Texture** property. After creating
@@ -237,9 +249,19 @@ using `floor()` to round down to the nearest grid point, then multiplying back
 to convert to screen space. The result forces the engine to sample lighting from
 discrete grid positions, which creates the pixelated effect.
 
-For more information on canvas item shaders, see [CanvasItem shaders](../shaders/shader_reference/canvas_item_shader.md#doc-canvas-item-shader).
+For more information on canvas item shaders, see [CanvasItem shaders](../shaders/shader_reference/canvas_item_shader.md).
 
-![Hard shadows](img/2d_lights_and_shadows_hard_shadow.webp)![Soft shadows (PCF13, Filter Smooth 1.5)](img/2d_lights_and_shadows_soft_shadow.webp)![Soft shadows with streaking artifacts due to Filter Smooth being too high (PCF5, Filter Smooth 4)](img/2d_lights_and_shadows_soft_shadow_streaks.webp)
+![Hard shadows](img/2d_lights_and_shadows_hard_shadow.webp)
+
+*Hard shadows*
+
+![Soft shadows (PCF13, Filter Smooth 1.5)](img/2d_lights_and_shadows_soft_shadow.webp)
+
+*Soft shadows (PCF13, Filter Smooth 1.5)*
+
+![Soft shadows with streaking artifacts due to Filter Smooth being too high (PCF5, Filter Smooth 4)](img/2d_lights_and_shadows_soft_shadow_streaks.webp)
+
+*Soft shadows with streaking artifacts due to Filter Smooth being too high (PCF5, Filter Smooth 4)*
 
 ## Normal and specular maps
 
@@ -264,11 +286,18 @@ color, if the specular map contains color). Brighter values will result in a
 brighter reflection at that given spot on the texture. Specular maps are
 typically created with manual editing, using the diffuse texture as a base.
 
+#### TIP
+If you don't have normal or specular maps for your sprites, you can generate
+them using the free and open source [Laigter](https://azagaya.itch.io/laigter)
+tool.
+
 To set up normal maps and/or specular maps on a 2D node, create a new
 CanvasTexture resource for the property that draws the node's texture. For
 example, on a Sprite2D:
 
 ![Creating a CanvasTexture resource for a Sprite2D node](img/2d_lights_and_shadows_create_canvastexture.webp)
+
+*Creating a CanvasTexture resource for a Sprite2D node*
 
 Expand the newly created resource. You can find several properties you will need
 to adjust:

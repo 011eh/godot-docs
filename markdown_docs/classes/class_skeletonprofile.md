@@ -1,16 +1,16 @@
 # SkeletonProfile
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [SkeletonProfileHumanoid](class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid)
+**Inherited By:** SkeletonProfileHumanoid
 
 Base class for a profile of a virtual skeleton used as a target for retargeting.
 
 ## Description
 
-This resource is used in [EditorScenePostImport](class_editorscenepostimport.md#class-editorscenepostimport). Some parameters are referring to bones in [Skeleton3D](class_skeleton3d.md#class-skeleton3d), [Skin](class_skin.md#class-skin), [Animation](class_animation.md#class-animation), and some other nodes are rewritten based on the parameters of **SkeletonProfile**.
+This resource is used in EditorScenePostImport. Some parameters are referring to bones in Skeleton3D, Skin, Animation, and some other nodes are rewritten based on the parameters of **SkeletonProfile**.
 
-**Note:** These parameters need to be set only when creating a custom profile. In [SkeletonProfileHumanoid](class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid), they are defined internally as read-only values.
+**Note:** These parameters need to be set only when creating a custom profile. In SkeletonProfileHumanoid, they are defined internally as read-only values.
 
 ## Tutorials
 
@@ -18,36 +18,38 @@ This resource is used in [EditorScenePostImport](class_editorscenepostimport.md#
 
 ## Properties
 
-| [int](class_int.md#class-int)                      | bone_size             | `0`   |
-|----------------------------------------------------|--------------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)                      | group_size           | `0`   |
-| [StringName](class_stringname.md#class-stringname) | root_bone             | `&""` |
-| [StringName](class_stringname.md#class-stringname) | scale_base_bone | `&""` |
+| | | |
+|---|---|---|
+| int | bone_size | `0` |
+| int | group_size | `0` |
+| StringName | root_bone | `&""` |
+| StringName | scale_base_bone | `&""` |
 
 ## Methods
 
-| [int](class_int.md#class-int)                         | find_bone(bone_name: [StringName](class_stringname.md#class-stringname))                                                                   |
-|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [StringName](class_stringname.md#class-stringname)    | get_bone_name(bone_idx: [int](class_int.md#class-int))                                                                                 |
-| [StringName](class_stringname.md#class-stringname)    | get_bone_parent(bone_idx: [int](class_int.md#class-int))                                                                             |
-| [StringName](class_stringname.md#class-stringname)    | get_bone_tail(bone_idx: [int](class_int.md#class-int))                                                                                 |
-| [StringName](class_stringname.md#class-stringname)    | get_group(bone_idx: [int](class_int.md#class-int))                                                                                         |
-| [StringName](class_stringname.md#class-stringname)    | get_group_name(group_idx: [int](class_int.md#class-int))                                                                              |
-| [Vector2](class_vector2.md#class-vector2)             | get_handle_offset(bone_idx: [int](class_int.md#class-int))                                                                         |
-| [Transform3D](class_transform3d.md#class-transform3d) | get_reference_pose(bone_idx: [int](class_int.md#class-int))                                                                       |
-| TailDirection  | get_tail_direction(bone_idx: [int](class_int.md#class-int))                                                                       |
-| [Texture2D](class_texture2d.md#class-texture2d)       | get_texture(group_idx: [int](class_int.md#class-int))                                                                                    |
-| [bool](class_bool.md#class-bool)                      | is_required(bone_idx: [int](class_int.md#class-int))                                                                                     |
-|                                                       | set_bone_name(bone_idx: [int](class_int.md#class-int), bone_name: [StringName](class_stringname.md#class-stringname))                  |
-|                                                       | set_bone_parent(bone_idx: [int](class_int.md#class-int), bone_parent: [StringName](class_stringname.md#class-stringname))            |
-|                                                       | set_bone_tail(bone_idx: [int](class_int.md#class-int), bone_tail: [StringName](class_stringname.md#class-stringname))                  |
-|                                                       | set_group(bone_idx: [int](class_int.md#class-int), group: [StringName](class_stringname.md#class-stringname))                              |
-|                                                       | set_group_name(group_idx: [int](class_int.md#class-int), group_name: [StringName](class_stringname.md#class-stringname))              |
-|                                                       | set_handle_offset(bone_idx: [int](class_int.md#class-int), handle_offset: [Vector2](class_vector2.md#class-vector2))               |
-|                                                       | set_reference_pose(bone_idx: [int](class_int.md#class-int), bone_name: [Transform3D](class_transform3d.md#class-transform3d))     |
-|                                                       | set_required(bone_idx: [int](class_int.md#class-int), required: [bool](class_bool.md#class-bool))                                       |
-|                                                       | set_tail_direction(bone_idx: [int](class_int.md#class-int), tail_direction: TailDirection) |
-|                                                       | set_texture(group_idx: [int](class_int.md#class-int), texture: [Texture2D](class_texture2d.md#class-texture2d))                          |
+| | |
+|---|---|
+| int | find_bone(bone_name: StringName) const |
+| StringName | get_bone_name(bone_idx: int) const |
+| StringName | get_bone_parent(bone_idx: int) const |
+| StringName | get_bone_tail(bone_idx: int) const |
+| StringName | get_group(bone_idx: int) const |
+| StringName | get_group_name(group_idx: int) const |
+| Vector2 | get_handle_offset(bone_idx: int) const |
+| Transform3D | get_reference_pose(bone_idx: int) const |
+| TailDirection | get_tail_direction(bone_idx: int) const |
+| Texture2D | get_texture(group_idx: int) const |
+| bool | is_required(bone_idx: int) const |
+| void | set_bone_name(bone_idx: int, bone_name: StringName) |
+| void | set_bone_parent(bone_idx: int, bone_parent: StringName) |
+| void | set_bone_tail(bone_idx: int, bone_tail: StringName) |
+| void | set_group(bone_idx: int, group: StringName) |
+| void | set_group_name(group_idx: int, group_name: StringName) |
+| void | set_handle_offset(bone_idx: int, handle_offset: Vector2) |
+| void | set_reference_pose(bone_idx: int, bone_name: Transform3D) |
+| void | set_required(bone_idx: int, required: bool) |
+| void | set_tail_direction(bone_idx: int, tail_direction: TailDirection) |
+| void | set_texture(group_idx: int, texture: Texture2D) |
 
 ---
 
@@ -55,9 +57,9 @@ This resource is used in [EditorScenePostImport](class_editorscenepostimport.md#
 
 **profile_updated**()
 
-This signal is emitted when change the value in profile. This is used to update key name in the [BoneMap](class_bonemap.md#class-bonemap) and to redraw the [BoneMap](class_bonemap.md#class-bonemap) editor.
+This signal is emitted when change the value in profile. This is used to update key name in the BoneMap and to redraw the BoneMap editor.
 
-**Note:** This signal is not connected directly to editor to simplify the reference, instead it is passed on to editor through the [BoneMap](class_bonemap.md#class-bonemap).
+**Note:** This signal is not connected directly to editor to simplify the reference, instead it is passed on to editor through the BoneMap.
 
 ---
 
@@ -81,113 +83,113 @@ Direction is not calculated.
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **bone_size** = `0`
+int **bone_size** = `0`
 
--  **set_bone_size**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_bone_size**()
+- void **set_bone_size**(value: int)
+- int **get_bone_size**()
 
-The amount of bones in retargeting section's [BoneMap](class_bonemap.md#class-bonemap) editor. For example, [SkeletonProfileHumanoid](class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid) has 56 bones.
+The amount of bones in retargeting section's BoneMap editor. For example, SkeletonProfileHumanoid has 56 bones.
 
-The size of elements in [BoneMap](class_bonemap.md#class-bonemap) updates when changing this property in it's assigned **SkeletonProfile**.
+The size of elements in BoneMap updates when changing this property in it's assigned **SkeletonProfile**.
 
 ---
 
-[int](class_int.md#class-int) **group_size** = `0`
+int **group_size** = `0`
 
--  **set_group_size**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_group_size**()
+- void **set_group_size**(value: int)
+- int **get_group_size**()
 
-The amount of groups of bones in retargeting section's [BoneMap](class_bonemap.md#class-bonemap) editor. For example, [SkeletonProfileHumanoid](class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid) has 4 groups.
+The amount of groups of bones in retargeting section's BoneMap editor. For example, SkeletonProfileHumanoid has 4 groups.
 
 This property exists to separate the bone list into several sections in the editor.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **root_bone** = `&""`
+StringName **root_bone** = `&""`
 
--  **set_root_bone**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_root_bone**()
+- void **set_root_bone**(value: StringName)
+- StringName **get_root_bone**()
 
-A bone name that will be used as the root bone in [AnimationTree](class_animationtree.md#class-animationtree). This should be the bone of the parent of hips that exists at the world origin.
+A bone name that will be used as the root bone in AnimationTree. This should be the bone of the parent of hips that exists at the world origin.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **scale_base_bone** = `&""`
+StringName **scale_base_bone** = `&""`
 
--  **set_scale_base_bone**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_scale_base_bone**()
+- void **set_scale_base_bone**(value: StringName)
+- StringName **get_scale_base_bone**()
 
-A bone name which will use model's height as the coefficient for normalization. For example, [SkeletonProfileHumanoid](class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid) defines it as `Hips`.
+A bone name which will use model's height as the coefficient for normalization. For example, SkeletonProfileHumanoid defines it as `Hips`.
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **find_bone**(bone_name: [StringName](class_stringname.md#class-stringname))
+int **find_bone**(bone_name: StringName) const
 
 Returns the bone index that matches `bone_name` as its name.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_bone_name**(bone_idx: [int](class_int.md#class-int))
+StringName **get_bone_name**(bone_idx: int) const
 
-Returns the name of the bone at `bone_idx` that will be the key name in the [BoneMap](class_bonemap.md#class-bonemap).
+Returns the name of the bone at `bone_idx` that will be the key name in the BoneMap.
 
 In the retargeting process, the returned bone name is the bone name of the target skeleton.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_bone_parent**(bone_idx: [int](class_int.md#class-int))
+StringName **get_bone_parent**(bone_idx: int) const
 
 Returns the name of the bone which is the parent to the bone at `bone_idx`. The result is empty if the bone has no parent.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_bone_tail**(bone_idx: [int](class_int.md#class-int))
+StringName **get_bone_tail**(bone_idx: int) const
 
 Returns the name of the bone which is the tail of the bone at `bone_idx`.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_group**(bone_idx: [int](class_int.md#class-int))
+StringName **get_group**(bone_idx: int) const
 
 Returns the group of the bone at `bone_idx`.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_group_name**(group_idx: [int](class_int.md#class-int))
+StringName **get_group_name**(group_idx: int) const
 
-Returns the name of the group at `group_idx` that will be the drawing group in the [BoneMap](class_bonemap.md#class-bonemap) editor.
+Returns the name of the group at `group_idx` that will be the drawing group in the BoneMap editor.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_handle_offset**(bone_idx: [int](class_int.md#class-int))
+Vector2 **get_handle_offset**(bone_idx: int) const
 
-Returns the offset of the bone at `bone_idx` that will be the button position in the [BoneMap](class_bonemap.md#class-bonemap) editor.
+Returns the offset of the bone at `bone_idx` that will be the button position in the BoneMap editor.
 
 This is the offset with origin at the top left corner of the square.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **get_reference_pose**(bone_idx: [int](class_int.md#class-int))
+Transform3D **get_reference_pose**(bone_idx: int) const
 
 Returns the reference pose transform for bone `bone_idx`.
 
 ---
 
-TailDirection **get_tail_direction**(bone_idx: [int](class_int.md#class-int))
+TailDirection **get_tail_direction**(bone_idx: int) const
 
 Returns the tail direction of the bone at `bone_idx`.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **get_texture**(group_idx: [int](class_int.md#class-int))
+Texture2D **get_texture**(group_idx: int) const
 
-Returns the texture of the group at `group_idx` that will be the drawing group background image in the [BoneMap](class_bonemap.md#class-bonemap) editor.
+Returns the texture of the group at `group_idx` that will be the drawing group background image in the BoneMap editor.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_required**(bone_idx: [int](class_int.md#class-int))
+bool **is_required**(bone_idx: int) const
 
 Returns whether the bone at `bone_idx` is required for retargeting.
 
@@ -195,59 +197,59 @@ This value is used by the bone map editor. If this method returns `true`, and no
 
 ---
 
- **set_bone_name**(bone_idx: [int](class_int.md#class-int), bone_name: [StringName](class_stringname.md#class-stringname))
+void **set_bone_name**(bone_idx: int, bone_name: StringName)
 
-Sets the name of the bone at `bone_idx` that will be the key name in the [BoneMap](class_bonemap.md#class-bonemap).
+Sets the name of the bone at `bone_idx` that will be the key name in the BoneMap.
 
 In the retargeting process, the setting bone name is the bone name of the target skeleton.
 
 ---
 
- **set_bone_parent**(bone_idx: [int](class_int.md#class-int), bone_parent: [StringName](class_stringname.md#class-stringname))
+void **set_bone_parent**(bone_idx: int, bone_parent: StringName)
 
 Sets the bone with name `bone_parent` as the parent of the bone at `bone_idx`. If an empty string is passed, then the bone has no parent.
 
 ---
 
- **set_bone_tail**(bone_idx: [int](class_int.md#class-int), bone_tail: [StringName](class_stringname.md#class-stringname))
+void **set_bone_tail**(bone_idx: int, bone_tail: StringName)
 
 Sets the bone with name `bone_tail` as the tail of the bone at `bone_idx`.
 
 ---
 
- **set_group**(bone_idx: [int](class_int.md#class-int), group: [StringName](class_stringname.md#class-stringname))
+void **set_group**(bone_idx: int, group: StringName)
 
 Sets the group of the bone at `bone_idx`.
 
 ---
 
- **set_group_name**(group_idx: [int](class_int.md#class-int), group_name: [StringName](class_stringname.md#class-stringname))
+void **set_group_name**(group_idx: int, group_name: StringName)
 
-Sets the name of the group at `group_idx` that will be the drawing group in the [BoneMap](class_bonemap.md#class-bonemap) editor.
+Sets the name of the group at `group_idx` that will be the drawing group in the BoneMap editor.
 
 ---
 
- **set_handle_offset**(bone_idx: [int](class_int.md#class-int), handle_offset: [Vector2](class_vector2.md#class-vector2))
+void **set_handle_offset**(bone_idx: int, handle_offset: Vector2)
 
-Sets the offset of the bone at `bone_idx` that will be the button position in the [BoneMap](class_bonemap.md#class-bonemap) editor.
+Sets the offset of the bone at `bone_idx` that will be the button position in the BoneMap editor.
 
 This is the offset with origin at the top left corner of the square.
 
 ---
 
- **set_reference_pose**(bone_idx: [int](class_int.md#class-int), bone_name: [Transform3D](class_transform3d.md#class-transform3d))
+void **set_reference_pose**(bone_idx: int, bone_name: Transform3D)
 
 Sets the reference pose transform for bone `bone_idx`.
 
 ---
 
- **set_required**(bone_idx: [int](class_int.md#class-int), required: [bool](class_bool.md#class-bool))
+void **set_required**(bone_idx: int, required: bool)
 
 Sets the required status for bone `bone_idx` to `required`.
 
 ---
 
- **set_tail_direction**(bone_idx: [int](class_int.md#class-int), tail_direction: TailDirection)
+void **set_tail_direction**(bone_idx: int, tail_direction: TailDirection)
 
 Sets the tail direction of the bone at `bone_idx`.
 
@@ -255,6 +257,6 @@ Sets the tail direction of the bone at `bone_idx`.
 
 ---
 
- **set_texture**(group_idx: [int](class_int.md#class-int), texture: [Texture2D](class_texture2d.md#class-texture2d))
+void **set_texture**(group_idx: int, texture: Texture2D)
 
-Sets the texture of the group at `group_idx` that will be the drawing group background image in the [BoneMap](class_bonemap.md#class-bonemap) editor.
+Sets the texture of the group at `group_idx` that will be the drawing group background image in the BoneMap editor.

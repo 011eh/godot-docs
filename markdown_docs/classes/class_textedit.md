@@ -1,14 +1,14 @@
 # TextEdit
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [CodeEdit](class_codeedit.md#class-codeedit)
+**Inherited By:** CodeEdit
 
 A multiline text editor.
 
 ## Description
 
-A multiline text editor. It also has limited facilities for editing code, such as syntax highlighting support. For more advanced facilities for editing code, see [CodeEdit](class_codeedit.md#class-codeedit).
+A multiline text editor. It also has limited facilities for editing code, such as syntax highlighting support. For more advanced facilities for editing code, see CodeEdit.
 
 While entering text, it is possible to insert special characters using Unicode, OEM or Windows alt codes:
 
@@ -22,249 +22,252 @@ While entering text, it is possible to insert special characters using Unicode, 
 
 ## Properties
 
-| [AutowrapMode](class_textserver.md#enum-textserver-autowrapmode)                 | autowrap_mode                                                                 | `3`                                                                                           |
-|----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                                 | backspace_deletes_composite_character_enabled | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | caret_blink                                                                     | `false`                                                                                       |
-| [float](class_float.md#class-float)                                              | caret_blink_interval                                                   | `0.65`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | caret_draw_when_editable_disabled                         | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | caret_mid_grapheme                                                       | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | caret_move_on_right_click                                         | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | caret_multiple                                                               | `true`                                                                                        |
-| CaretType                                            | caret_type                                                                       | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                 | context_menu_enabled                                                   | `true`                                                                                        |
-| [String](class_string.md#class-string)                                           | custom_word_separators                                               | `""`                                                                                          |
-| [bool](class_bool.md#class-bool)                                                 | deselect_on_focus_loss_enabled                               | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | drag_and_drop_selection_enabled                             | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | draw_control_chars                                                       | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | draw_spaces                                                                     | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | draw_tabs                                                                         | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | editable                                                                           | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | emoji_menu_enabled                                                       | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | empty_selection_clipboard_enabled                         | `true`                                                                                        |
-| [FocusMode](class_control.md#enum-control-focusmode)                             | focus_mode                                                                                                              | `2` (overrides [Control](class_control.md#class-control-property-focus-mode))                 |
-| [bool](class_bool.md#class-bool)                                                 | highlight_all_occurrences                                         | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | highlight_current_line                                               | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | indent_wrapped_lines                                                   | `false`                                                                                       |
-| [String](class_string.md#class-string)                                           | language                                                                           | `""`                                                                                          |
-| [bool](class_bool.md#class-bool)                                                 | middle_mouse_paste_enabled                                       | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | minimap_draw                                                                   | `false`                                                                                       |
-| [int](class_int.md#class-int)                                                    | minimap_width                                                                 | `80`                                                                                          |
-| [CursorShape](class_control.md#enum-control-cursorshape)                         | mouse_default_cursor_shape                                                                                              | `1` (overrides [Control](class_control.md#class-control-property-mouse-default-cursor-shape)) |
-| [String](class_string.md#class-string)                                           | placeholder_text                                                           | `""`                                                                                          |
-| [bool](class_bool.md#class-bool)                                                 | scroll_fit_content_height                                         | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | scroll_fit_content_width                                           | `false`                                                                                       |
-| [int](class_int.md#class-int)                                                    | scroll_horizontal                                                         | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                 | scroll_past_end_of_file                                             | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | scroll_smooth                                                                 | `false`                                                                                       |
-| [float](class_float.md#class-float)                                              | scroll_v_scroll_speed                                                 | `80.0`                                                                                        |
-| [float](class_float.md#class-float)                                              | scroll_vertical                                                             | `0.0`                                                                                         |
-| [bool](class_bool.md#class-bool)                                                 | selecting_enabled                                                         | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | shortcut_keys_enabled                                                 | `true`                                                                                        |
-| [StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser) | structured_text_bidi_override                                 | `0`                                                                                           |
-| [Array](class_array.md#class-array)                                              | structured_text_bidi_override_options                 | `[]`                                                                                          |
-| [SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter)          | syntax_highlighter                                                       |                                                                                               |
-| [bool](class_bool.md#class-bool)                                                 | tab_input_mode                                                               | `true`                                                                                        |
-| [String](class_string.md#class-string)                                           | text                                                                                   | `""`                                                                                          |
-| [TextDirection](class_control.md#enum-control-textdirection)                     | text_direction                                                               | `0`                                                                                           |
-| [bool](class_bool.md#class-bool)                                                 | use_custom_word_separators                                       | `false`                                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | use_default_word_separators                                     | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | virtual_keyboard_enabled                                           | `true`                                                                                        |
-| [bool](class_bool.md#class-bool)                                                 | virtual_keyboard_show_on_focus                               | `true`                                                                                        |
-| LineWrappingMode                              | wrap_mode                                                                         | `0`                                                                                           |
+| | | |
+|---|---|---|
+| AutowrapMode | autowrap_mode | `3` |
+| bool | backspace_deletes_composite_character_enabled | `false` |
+| bool | caret_blink | `false` |
+| float | caret_blink_interval | `0.65` |
+| bool | caret_draw_when_editable_disabled | `false` |
+| bool | caret_mid_grapheme | `false` |
+| bool | caret_move_on_right_click | `true` |
+| bool | caret_multiple | `true` |
+| CaretType | caret_type | `0` |
+| bool | context_menu_enabled | `true` |
+| String | custom_word_separators | `""` |
+| bool | deselect_on_focus_loss_enabled | `true` |
+| bool | drag_and_drop_selection_enabled | `true` |
+| bool | draw_control_chars | `false` |
+| bool | draw_spaces | `false` |
+| bool | draw_tabs | `false` |
+| bool | editable | `true` |
+| bool | emoji_menu_enabled | `true` |
+| bool | empty_selection_clipboard_enabled | `true` |
+| FocusMode | focus_mode | `2` (overrides Control) |
+| bool | highlight_all_occurrences | `false` |
+| bool | highlight_current_line | `false` |
+| bool | indent_wrapped_lines | `false` |
+| String | language | `""` |
+| bool | middle_mouse_paste_enabled | `true` |
+| bool | minimap_draw | `false` |
+| int | minimap_width | `80` |
+| CursorShape | mouse_default_cursor_shape | `1` (overrides Control) |
+| String | placeholder_text | `""` |
+| bool | scroll_fit_content_height | `false` |
+| bool | scroll_fit_content_width | `false` |
+| int | scroll_horizontal | `0` |
+| bool | scroll_past_end_of_file | `false` |
+| bool | scroll_smooth | `false` |
+| float | scroll_v_scroll_speed | `80.0` |
+| float | scroll_vertical | `0.0` |
+| bool | selecting_enabled | `true` |
+| bool | shortcut_keys_enabled | `true` |
+| StructuredTextParser | structured_text_bidi_override | `0` |
+| Array | structured_text_bidi_override_options | `[]` |
+| SyntaxHighlighter | syntax_highlighter | |
+| bool | tab_input_mode | `true` |
+| String | text | `""` |
+| TextDirection | text_direction | `0` |
+| bool | use_custom_word_separators | `false` |
+| bool | use_default_word_separators | `true` |
+| bool | virtual_keyboard_enabled | `true` |
+| bool | virtual_keyboard_show_on_focus | `true` |
+| LineWrappingMode | wrap_mode | `0` |
 
 ## Methods
 
-|                                                                                   | \_backspace(caret_index: [int](class_int.md#class-int))                                                                                                                                                                                                           |
-|-----------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                   | \_copy(caret_index: [int](class_int.md#class-int))                                                                                                                                                                                                                     |
-|                                                                                   | \_cut(caret_index: [int](class_int.md#class-int))                                                                                                                                                                                                                       |
-|                                                                                   | \_handle_unicode_input(unicode_char: [int](class_int.md#class-int), caret_index: [int](class_int.md#class-int))                                                                                                                                        |
-|                                                                                   | \_paste(caret_index: [int](class_int.md#class-int))                                                                                                                                                                                                                   |
-|                                                                                   | \_paste_primary_clipboard(caret_index: [int](class_int.md#class-int))                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                     | add_caret(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))                                                                                                                                                                                     |
-|                                                                                   | add_caret_at_carets(below: [bool](class_bool.md#class-bool))                                                                                                                                                                                                    |
-|                                                                                   | add_gutter(at: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                       |
-|                                                                                   | add_selection_for_next_occurrence()                                                                                                                                                                                                               |
-|                                                                                   | adjust_carets_after_edit(caret: [int](class_int.md#class-int), from_line: [int](class_int.md#class-int), from_col: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int), to_col: [int](class_int.md#class-int))                           |
-|                                                                                   | adjust_viewport_to_caret(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                   |
-|                                                                                   | apply_ime()                                                                                                                                                                                                                                                               |
-|                                                                                   | backspace(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                |
-|                                                                                   | begin_complex_operation()                                                                                                                                                                                                                                   |
-|                                                                                   | begin_multicaret_edit()                                                                                                                                                                                                                                       |
-|                                                                                   | cancel_ime()                                                                                                                                                                                                                                                             |
-|                                                                                   | center_viewport_to_caret(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                   |
-|                                                                                   | clear()                                                                                                                                                                                                                                                                       |
-|                                                                                   | clear_undo_history()                                                                                                                                                                                                                                             |
-|                                                                                   | collapse_carets(from_line: [int](class_int.md#class-int), from_column: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int), to_column: [int](class_int.md#class-int), inclusive: [bool](class_bool.md#class-bool) = false)                        |
-|                                                                                   | copy(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                          |
-|                                                                                   | cut(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                            |
-|                                                                                   | delete_selection(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                  |
-|                                                                                   | deselect(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                  |
-|                                                                                   | end_action()                                                                                                                                                                                                                                                             |
-|                                                                                   | end_complex_operation()                                                                                                                                                                                                                                       |
-|                                                                                   | end_multicaret_edit()                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                                     | get_caret_column(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                                     | get_caret_count()                                                                                                                                                                                                                                                   |
-| [Vector2](class_vector2.md#class-vector2)                                         | get_caret_draw_pos(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                               |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)              | get_caret_index_edit_order()                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                     | get_caret_line(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                                     | get_caret_wrap_index(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                                     | get_first_non_whitespace_column(line: [int](class_int.md#class-int))                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                                     | get_first_visible_line()                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                     | get_gutter_count()                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                                            | get_gutter_name(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                              |
-| GutterType                                           | get_gutter_type(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                     | get_gutter_width(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                            |
-| [HScrollBar](class_hscrollbar.md#class-hscrollbar)                                | get_h_scroll_bar()                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                                     | get_indent_level(line: [int](class_int.md#class-int))                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                                     | get_last_full_visible_line()                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                     | get_last_full_visible_line_wrap_index()                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                                     | get_last_unhidden_line()                                                                                                                                                                                                                                     |
-| [String](class_string.md#class-string)                                            | get_line(line: [int](class_int.md#class-int))                                                                                                                                                                                                                              |
-| [Color](class_color.md#class-color)                                               | get_line_background_color(line: [int](class_int.md#class-int))                                                                                                                                                                                            |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | get_line_column_at_pos(position: [Vector2i](class_vector2i.md#class-vector2i), clamp_line: [bool](class_bool.md#class-bool) = true, clamp_column: [bool](class_bool.md#class-bool) = true)                                                                   |
-| [int](class_int.md#class-int)                                                     | get_line_count()                                                                                                                                                                                                                                                     |
-| [Texture2D](class_texture2d.md#class-texture2d)                                   | get_line_gutter_icon(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))                                                                                                                                                               |
-| [Color](class_color.md#class-color)                                               | get_line_gutter_item_color(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))                                                                                                                                                   |
-| [Variant](class_variant.md#class-variant)                                         | get_line_gutter_metadata(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))                                                                                                                                                       |
-| [String](class_string.md#class-string)                                            | get_line_gutter_text(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                     | get_line_height()                                                                                                                                                                                                                                                   |
-| [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] | get_line_ranges_from_carets(only_selections: [bool](class_bool.md#class-bool) = false, merge_adjacent: [bool](class_bool.md#class-bool) = true)                                                                                                         |
-| [int](class_int.md#class-int)                                                     | get_line_width(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                  |
-| [String](class_string.md#class-string)                                            | get_line_with_ime(line: [int](class_int.md#class-int))                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                                     | get_line_wrap_count(line: [int](class_int.md#class-int))                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                                     | get_line_wrap_index_at_column(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))                                                                                                                                             |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)           | get_line_wrapped_text(line: [int](class_int.md#class-int))                                                                                                                                                                                                    |
-| [Vector2](class_vector2.md#class-vector2)                                         | get_local_mouse_pos()                                                                                                                                                                                                                                           |
-| [PopupMenu](class_popupmenu.md#class-popupmenu)                                   | get_menu()                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                                     | get_minimap_line_at_pos(position: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                     | get_minimap_visible_lines()                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                     | get_next_composite_character_column(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))                                                                                                                                 |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | get_next_visible_line_index_offset_from(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int), visible_amount: [int](class_int.md#class-int))                                                                      |
-| [int](class_int.md#class-int)                                                     | get_next_visible_line_offset_from(line: [int](class_int.md#class-int), visible_amount: [int](class_int.md#class-int))                                                                                                                             |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | get_pos_at_line_column(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))                                                                                                                                                           |
-| [int](class_int.md#class-int)                                                     | get_previous_composite_character_column(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))                                                                                                                         |
-| [Rect2i](class_rect2i.md#class-rect2i)                                            | get_rect_at_line_column(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                     | get_saved_version()                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                               | get_scroll_pos_for_line(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)                                                                                                                                                 |
-| [String](class_string.md#class-string)                                            | get_selected_text(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                                     | get_selection_at_line_column(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int), include_edges: [bool](class_bool.md#class-bool) = true, only_selections: [bool](class_bool.md#class-bool) = true)                             |
-| [int](class_int.md#class-int)                                                     | get_selection_column(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                                     | get_selection_from_column(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                                     | get_selection_from_line(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                     | get_selection_line(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                               |
-| SelectionMode                                     | get_selection_mode()                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                     | get_selection_origin_column(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                     | get_selection_origin_line(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                                     | get_selection_to_column(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                     | get_selection_to_line(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                         |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)              | get_sorted_carets(include_ignored_carets: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                     | get_tab_size()                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                     | get_total_gutter_width()                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                     | get_total_visible_line_count()                                                                                                                                                                                                                         |
-| [VScrollBar](class_vscrollbar.md#class-vscrollbar)                                | get_v_scroll_bar()                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                                     | get_version()                                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                                     | get_visible_line_count()                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                     | get_visible_line_count_in_range(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))                                                                                                                                   |
-| [String](class_string.md#class-string)                                            | get_word_at_pos(position: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                |
-| [String](class_string.md#class-string)                                            | get_word_under_caret(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                                  | has_ime_text()                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                                  | has_redo()                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                  | has_selection(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                  | has_undo()                                                                                                                                                                                                                                                                 |
-|                                                                                   | insert_line_at(line: [int](class_int.md#class-int), text: [String](class_string.md#class-string))                                                                                                                                                                    |
-|                                                                                   | insert_text(text: [String](class_string.md#class-string), line: [int](class_int.md#class-int), column: [int](class_int.md#class-int), before_selection_begin: [bool](class_bool.md#class-bool) = true, before_selection_end: [bool](class_bool.md#class-bool) = false)  |
-|                                                                                   | insert_text_at_caret(text: [String](class_string.md#class-string), caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                            |
-| [bool](class_bool.md#class-bool)                                                  | is_caret_after_selection_origin(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                  | is_caret_visible(caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                  | is_dragging_cursor()                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                                  | is_gutter_clickable(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                  | is_gutter_drawn(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                                  | is_gutter_overwritable(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                                  | is_in_mulitcaret_edit()                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                  | is_line_gutter_clickable(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                  | is_line_in_viewport(line: [int](class_int.md#class-int))                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                  | is_line_wrapped(line: [int](class_int.md#class-int))                                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                                  | is_menu_visible()                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                  | is_mouse_over_selection(edges: [bool](class_bool.md#class-bool), caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                  | is_overtype_mode_enabled()                                                                                                                                                                                                                                 |
-|                                                                                   | menu_option(option: [int](class_int.md#class-int))                                                                                                                                                                                                                      |
-|                                                                                   | merge_gutters(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))                                                                                                                                                                       |
-|                                                                                   | merge_overlapping_carets()                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                  | multicaret_edit_ignore_caret(caret_index: [int](class_int.md#class-int))                                                                                                                                                                               |
-|                                                                                   | paste(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                        |
-|                                                                                   | paste_primary_clipboard(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                    |
-|                                                                                   | redo()                                                                                                                                                                                                                                                                         |
-|                                                                                   | remove_caret(caret: [int](class_int.md#class-int))                                                                                                                                                                                                                     |
-|                                                                                   | remove_gutter(gutter: [int](class_int.md#class-int))                                                                                                                                                                                                                  |
-|                                                                                   | remove_line_at(line: [int](class_int.md#class-int), move_carets_down: [bool](class_bool.md#class-bool) = true)                                                                                                                                                       |
-|                                                                                   | remove_secondary_carets()                                                                                                                                                                                                                                   |
-|                                                                                   | remove_text(from_line: [int](class_int.md#class-int), from_column: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int), to_column: [int](class_int.md#class-int))                                                                                     |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | search(text: [String](class_string.md#class-string), flags: [int](class_int.md#class-int), from_line: [int](class_int.md#class-int), from_column: [int](class_int.md#class-int))                                                                                             |
-|                                                                                   | select(origin_line: [int](class_int.md#class-int), origin_column: [int](class_int.md#class-int), caret_line: [int](class_int.md#class-int), caret_column: [int](class_int.md#class-int), caret_index: [int](class_int.md#class-int) = 0)                                     |
-|                                                                                   | select_all()                                                                                                                                                                                                                                                             |
-|                                                                                   | select_word_under_caret(caret_index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                    |
-|                                                                                   | set_caret_column(column: [int](class_int.md#class-int), adjust_viewport: [bool](class_bool.md#class-bool) = true, caret_index: [int](class_int.md#class-int) = 0)                                                                                                  |
-|                                                                                   | set_caret_line(line: [int](class_int.md#class-int), adjust_viewport: [bool](class_bool.md#class-bool) = true, can_be_hidden: [bool](class_bool.md#class-bool) = true, wrap_index: [int](class_int.md#class-int) = 0, caret_index: [int](class_int.md#class-int) = 0) |
-|                                                                                   | set_gutter_clickable(gutter: [int](class_int.md#class-int), clickable: [bool](class_bool.md#class-bool))                                                                                                                                                       |
-|                                                                                   | set_gutter_custom_draw(column: [int](class_int.md#class-int), draw_callback: [Callable](class_callable.md#class-callable))                                                                                                                                   |
-|                                                                                   | set_gutter_draw(gutter: [int](class_int.md#class-int), draw: [bool](class_bool.md#class-bool))                                                                                                                                                                      |
-|                                                                                   | set_gutter_name(gutter: [int](class_int.md#class-int), name: [String](class_string.md#class-string))                                                                                                                                                                |
-|                                                                                   | set_gutter_overwritable(gutter: [int](class_int.md#class-int), overwritable: [bool](class_bool.md#class-bool))                                                                                                                                              |
-|                                                                                   | set_gutter_type(gutter: [int](class_int.md#class-int), type: GutterType)                                                                                                                                                               |
-|                                                                                   | set_gutter_width(gutter: [int](class_int.md#class-int), width: [int](class_int.md#class-int))                                                                                                                                                                      |
-|                                                                                   | set_line(line: [int](class_int.md#class-int), new_text: [String](class_string.md#class-string))                                                                                                                                                                            |
-|                                                                                   | set_line_as_center_visible(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)                                                                                                                                           |
-|                                                                                   | set_line_as_first_visible(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)                                                                                                                                             |
-|                                                                                   | set_line_as_last_visible(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)                                                                                                                                               |
-|                                                                                   | set_line_background_color(line: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))                                                                                                                                                |
-|                                                                                   | set_line_gutter_clickable(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), clickable: [bool](class_bool.md#class-bool))                                                                                                        |
-|                                                                                   | set_line_gutter_icon(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), icon: [Texture2D](class_texture2d.md#class-texture2d))                                                                                                        |
-|                                                                                   | set_line_gutter_item_color(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))                                                                                                       |
-|                                                                                   | set_line_gutter_metadata(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), metadata: [Variant](class_variant.md#class-variant))                                                                                                  |
-|                                                                                   | set_line_gutter_text(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), text: [String](class_string.md#class-string))                                                                                                                 |
-|                                                                                   | set_overtype_mode_enabled(enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                      |
-|                                                                                   | set_search_flags(flags: [int](class_int.md#class-int))                                                                                                                                                                                                             |
-|                                                                                   | set_search_text(search_text: [String](class_string.md#class-string))                                                                                                                                                                                                |
-|                                                                                   | set_selection_mode(mode: SelectionMode)                                                                                                                                                                                          |
-|                                                                                   | set_selection_origin_column(column: [int](class_int.md#class-int), caret_index: [int](class_int.md#class-int) = 0)                                                                                                                                      |
-|                                                                                   | set_selection_origin_line(line: [int](class_int.md#class-int), can_be_hidden: [bool](class_bool.md#class-bool) = true, wrap_index: [int](class_int.md#class-int) = -1, caret_index: [int](class_int.md#class-int) = 0)                                    |
-|                                                                                   | set_tab_size(size: [int](class_int.md#class-int))                                                                                                                                                                                                                      |
-|                                                                                   | set_tooltip_request_func(callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                           |
-|                                                                                   | skip_selection_for_next_occurrence()                                                                                                                                                                                                             |
-|                                                                                   | start_action(action: EditAction)                                                                                                                                                                                                          |
-|                                                                                   | swap_lines(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))                                                                                                                                                                             |
-|                                                                                   | tag_saved_version()                                                                                                                                                                                                                                               |
-|                                                                                   | undo()                                                                                                                                                                                                                                                                         |
+| | |
+|---|---|
+| void | \_backspace(caret_index: int) virtual |
+| void | \_copy(caret_index: int) virtual |
+| void | \_cut(caret_index: int) virtual |
+| void | \_handle_unicode_input(unicode_char: int, caret_index: int) virtual |
+| void | \_paste(caret_index: int) virtual |
+| void | \_paste_primary_clipboard(caret_index: int) virtual |
+| int | add_caret(line: int, column: int) |
+| void | add_caret_at_carets(below: bool) |
+| void | add_gutter(at: int = -1) |
+| void | add_selection_for_next_occurrence() |
+| void | adjust_carets_after_edit(caret: int, from_line: int, from_col: int, to_line: int, to_col: int) |
+| void | adjust_viewport_to_caret(caret_index: int = 0) |
+| void | apply_ime() |
+| void | backspace(caret_index: int = -1) |
+| void | begin_complex_operation() |
+| void | begin_multicaret_edit() |
+| void | cancel_ime() |
+| void | center_viewport_to_caret(caret_index: int = 0) |
+| void | clear() |
+| void | clear_undo_history() |
+| void | collapse_carets(from_line: int, from_column: int, to_line: int, to_column: int, inclusive: bool = false) |
+| void | copy(caret_index: int = -1) |
+| void | cut(caret_index: int = -1) |
+| void | delete_selection(caret_index: int = -1) |
+| void | deselect(caret_index: int = -1) |
+| void | end_action() |
+| void | end_complex_operation() |
+| void | end_multicaret_edit() |
+| int | get_caret_column(caret_index: int = 0) const |
+| int | get_caret_count() const |
+| Vector2 | get_caret_draw_pos(caret_index: int = 0) const |
+| PackedInt32Array | get_caret_index_edit_order() |
+| int | get_caret_line(caret_index: int = 0) const |
+| int | get_caret_wrap_index(caret_index: int = 0) const |
+| int | get_first_non_whitespace_column(line: int) const |
+| int | get_first_visible_line() const |
+| int | get_gutter_count() const |
+| String | get_gutter_name(gutter: int) const |
+| GutterType | get_gutter_type(gutter: int) const |
+| int | get_gutter_width(gutter: int) const |
+| HScrollBar | get_h_scroll_bar() const |
+| int | get_indent_level(line: int) const |
+| int | get_last_full_visible_line() const |
+| int | get_last_full_visible_line_wrap_index() const |
+| int | get_last_unhidden_line() const |
+| String | get_line(line: int) const |
+| Color | get_line_background_color(line: int) const |
+| Vector2i | get_line_column_at_pos(position: Vector2i, clamp_line: bool = true, clamp_column: bool = true) const |
+| int | get_line_count() const |
+| Texture2D | get_line_gutter_icon(line: int, gutter: int) const |
+| Color | get_line_gutter_item_color(line: int, gutter: int) const |
+| Variant | get_line_gutter_metadata(line: int, gutter: int) const |
+| String | get_line_gutter_text(line: int, gutter: int) const |
+| int | get_line_height() const |
+| Array[Vector2i] | get_line_ranges_from_carets(only_selections: bool = false, merge_adjacent: bool = true) const |
+| int | get_line_width(line: int, wrap_index: int = -1) const |
+| String | get_line_with_ime(line: int) const |
+| int | get_line_wrap_count(line: int) const |
+| int | get_line_wrap_index_at_column(line: int, column: int) const |
+| PackedStringArray | get_line_wrapped_text(line: int) const |
+| Vector2 | get_local_mouse_pos() const |
+| PopupMenu | get_menu() const |
+| int | get_minimap_line_at_pos(position: Vector2i) const |
+| int | get_minimap_visible_lines() const |
+| int | get_next_composite_character_column(line: int, column: int) const |
+| Vector2i | get_next_visible_line_index_offset_from(line: int, wrap_index: int, visible_amount: int) const |
+| int | get_next_visible_line_offset_from(line: int, visible_amount: int) const |
+| Vector2i | get_pos_at_line_column(line: int, column: int) const |
+| int | get_previous_composite_character_column(line: int, column: int) const |
+| Rect2i | get_rect_at_line_column(line: int, column: int) const |
+| int | get_saved_version() const |
+| float | get_scroll_pos_for_line(line: int, wrap_index: int = 0) const |
+| String | get_selected_text(caret_index: int = -1) |
+| int | get_selection_at_line_column(line: int, column: int, include_edges: bool = true, only_selections: bool = true) const |
+| int | get_selection_column(caret_index: int = 0) const |
+| int | get_selection_from_column(caret_index: int = 0) const |
+| int | get_selection_from_line(caret_index: int = 0) const |
+| int | get_selection_line(caret_index: int = 0) const |
+| SelectionMode | get_selection_mode() const |
+| int | get_selection_origin_column(caret_index: int = 0) const |
+| int | get_selection_origin_line(caret_index: int = 0) const |
+| int | get_selection_to_column(caret_index: int = 0) const |
+| int | get_selection_to_line(caret_index: int = 0) const |
+| PackedInt32Array | get_sorted_carets(include_ignored_carets: bool = false) const |
+| int | get_tab_size() const |
+| int | get_total_gutter_width() const |
+| int | get_total_visible_line_count() const |
+| VScrollBar | get_v_scroll_bar() const |
+| int | get_version() const |
+| int | get_visible_line_count() const |
+| int | get_visible_line_count_in_range(from_line: int, to_line: int) const |
+| String | get_word_at_pos(position: Vector2) const |
+| String | get_word_under_caret(caret_index: int = -1) const |
+| bool | has_ime_text() const |
+| bool | has_redo() const |
+| bool | has_selection(caret_index: int = -1) const |
+| bool | has_undo() const |
+| void | insert_line_at(line: int, text: String) |
+| void | insert_text(text: String, line: int, column: int, before_selection_begin: bool = true, before_selection_end: bool = false) |
+| void | insert_text_at_caret(text: String, caret_index: int = -1) |
+| bool | is_caret_after_selection_origin(caret_index: int = 0) const |
+| bool | is_caret_visible(caret_index: int = 0) const |
+| bool | is_dragging_cursor() const |
+| bool | is_gutter_clickable(gutter: int) const |
+| bool | is_gutter_drawn(gutter: int) const |
+| bool | is_gutter_overwritable(gutter: int) const |
+| bool | is_in_mulitcaret_edit() const |
+| bool | is_line_gutter_clickable(line: int, gutter: int) const |
+| bool | is_line_in_viewport(line: int) const |
+| bool | is_line_wrapped(line: int) const |
+| bool | is_menu_visible() const |
+| bool | is_mouse_over_selection(edges: bool, caret_index: int = -1) const |
+| bool | is_overtype_mode_enabled() const |
+| void | menu_option(option: int) |
+| void | merge_gutters(from_line: int, to_line: int) |
+| void | merge_overlapping_carets() |
+| bool | multicaret_edit_ignore_caret(caret_index: int) const |
+| void | paste(caret_index: int = -1) |
+| void | paste_primary_clipboard(caret_index: int = -1) |
+| void | redo() |
+| void | remove_caret(caret: int) |
+| void | remove_gutter(gutter: int) |
+| void | remove_line_at(line: int, move_carets_down: bool = true) |
+| void | remove_secondary_carets() |
+| void | remove_text(from_line: int, from_column: int, to_line: int, to_column: int) |
+| Vector2i | search(text: String, flags: int, from_line: int, from_column: int) const |
+| void | select(origin_line: int, origin_column: int, caret_line: int, caret_column: int, caret_index: int = 0) |
+| void | select_all() |
+| void | select_word_under_caret(caret_index: int = -1) |
+| void | set_caret_column(column: int, adjust_viewport: bool = true, caret_index: int = 0) |
+| void | set_caret_line(line: int, adjust_viewport: bool = true, can_be_hidden: bool = true, wrap_index: int = 0, caret_index: int = 0) |
+| void | set_gutter_clickable(gutter: int, clickable: bool) |
+| void | set_gutter_custom_draw(column: int, draw_callback: Callable) |
+| void | set_gutter_draw(gutter: int, draw: bool) |
+| void | set_gutter_name(gutter: int, name: String) |
+| void | set_gutter_overwritable(gutter: int, overwritable: bool) |
+| void | set_gutter_type(gutter: int, type: GutterType) |
+| void | set_gutter_width(gutter: int, width: int) |
+| void | set_line(line: int, new_text: String) |
+| void | set_line_as_center_visible(line: int, wrap_index: int = 0) |
+| void | set_line_as_first_visible(line: int, wrap_index: int = 0) |
+| void | set_line_as_last_visible(line: int, wrap_index: int = 0) |
+| void | set_line_background_color(line: int, color: Color) |
+| void | set_line_gutter_clickable(line: int, gutter: int, clickable: bool) |
+| void | set_line_gutter_icon(line: int, gutter: int, icon: Texture2D) |
+| void | set_line_gutter_item_color(line: int, gutter: int, color: Color) |
+| void | set_line_gutter_metadata(line: int, gutter: int, metadata: Variant) |
+| void | set_line_gutter_text(line: int, gutter: int, text: String) |
+| void | set_overtype_mode_enabled(enabled: bool) |
+| void | set_search_flags(flags: int) |
+| void | set_search_text(search_text: String) |
+| void | set_selection_mode(mode: SelectionMode) |
+| void | set_selection_origin_column(column: int, caret_index: int = 0) |
+| void | set_selection_origin_line(line: int, can_be_hidden: bool = true, wrap_index: int = -1, caret_index: int = 0) |
+| void | set_tab_size(size: int) |
+| void | set_tooltip_request_func(callback: Callable) |
+| void | skip_selection_for_next_occurrence() |
+| void | start_action(action: EditAction) |
+| void | swap_lines(from_line: int, to_line: int) |
+| void | tag_saved_version() |
+| void | undo() |
 
 ## Theme Properties
 
-| [Color](class_color.md#class-color)             | background_color                     | `Color(0, 0, 0, 0)`               |
-|-------------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------|
-| [Color](class_color.md#class-color)             | caret_background_color         | `Color(0, 0, 0, 1)`               |
-| [Color](class_color.md#class-color)             | caret_color                               | `Color(0.875, 0.875, 0.875, 1)`   |
-| [Color](class_color.md#class-color)             | current_line_color                 | `Color(0.25, 0.25, 0.26, 0.8)`    |
-| [Color](class_color.md#class-color)             | font_color                                 | `Color(0.875, 0.875, 0.875, 1)`   |
-| [Color](class_color.md#class-color)             | font_outline_color                 | `Color(0, 0, 0, 1)`               |
-| [Color](class_color.md#class-color)             | font_placeholder_color         | `Color(0.875, 0.875, 0.875, 0.6)` |
-| [Color](class_color.md#class-color)             | font_readonly_color               | `Color(0.875, 0.875, 0.875, 0.5)` |
-| [Color](class_color.md#class-color)             | font_selected_color               | `Color(0, 0, 0, 0)`               |
-| [Color](class_color.md#class-color)             | search_result_border_color | `Color(0.3, 0.3, 0.3, 0.4)`       |
-| [Color](class_color.md#class-color)             | search_result_color               | `Color(0.3, 0.3, 0.3, 1)`         |
-| [Color](class_color.md#class-color)             | selection_color                       | `Color(0.5, 0.5, 0.5, 1)`         |
-| [Color](class_color.md#class-color)             | word_highlighted_color         | `Color(0.5, 0.5, 0.5, 0.25)`      |
-| [int](class_int.md#class-int)                   | caret_width                            | `1`                               |
-| [int](class_int.md#class-int)                   | line_spacing                          | `4`                               |
-| [int](class_int.md#class-int)                   | outline_size                          | `0`                               |
-| [int](class_int.md#class-int)                   | wrap_offset                            | `10`                              |
-| [Font](class_font.md#class-font)                | font                                              |                                   |
-| [int](class_int.md#class-int)                   | font_size                               |                                   |
-| [Texture2D](class_texture2d.md#class-texture2d) | space                                            |                                   |
-| [Texture2D](class_texture2d.md#class-texture2d) | tab                                                |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | focus                                           |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | normal                                         |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | read_only                                   |                                   |
+| | | |
+|---|---|---|
+| Color | background_color | `Color(0, 0, 0, 0)` |
+| Color | caret_background_color | `Color(0, 0, 0, 1)` |
+| Color | caret_color | `Color(0.875, 0.875, 0.875, 1)` |
+| Color | current_line_color | `Color(0.25, 0.25, 0.26, 0.8)` |
+| Color | font_color | `Color(0.875, 0.875, 0.875, 1)` |
+| Color | font_outline_color | `Color(0, 0, 0, 1)` |
+| Color | font_placeholder_color | `Color(0.875, 0.875, 0.875, 0.6)` |
+| Color | font_readonly_color | `Color(0.875, 0.875, 0.875, 0.5)` |
+| Color | font_selected_color | `Color(0, 0, 0, 0)` |
+| Color | search_result_border_color | `Color(0.3, 0.3, 0.3, 0.4)` |
+| Color | search_result_color | `Color(0.3, 0.3, 0.3, 1)` |
+| Color | selection_color | `Color(0.5, 0.5, 0.5, 1)` |
+| Color | word_highlighted_color | `Color(0.5, 0.5, 0.5, 0.25)` |
+| int | caret_width | `1` |
+| int | line_spacing | `4` |
+| int | outline_size | `0` |
+| int | wrap_offset | `10` |
+| Font | font | |
+| int | font_size | |
+| Texture2D | space | |
+| Texture2D | tab | |
+| StyleBox | focus | |
+| StyleBox | normal | |
+| StyleBox | read_only | |
 
 ---
 
@@ -282,7 +285,7 @@ Emitted when a gutter is added.
 
 ---
 
-**gutter_clicked**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))
+**gutter_clicked**(line: int, gutter: int)
 
 Emitted when a gutter is clicked.
 
@@ -294,7 +297,7 @@ Emitted when a gutter is removed.
 
 ---
 
-**lines_edited_from**(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))
+**lines_edited_from**(from_line: int, to_line: int)
 
 Emitted immediately when the text changes.
 
@@ -550,55 +553,55 @@ When a gutter is set to custom using set_gutter_type(), it is used to contain cu
 
 ## Property Descriptions
 
-[AutowrapMode](class_textserver.md#enum-textserver-autowrapmode) **autowrap_mode** = `3`
+AutowrapMode **autowrap_mode** = `3`
 
--  **set_autowrap_mode**(value: [AutowrapMode](class_textserver.md#enum-textserver-autowrapmode))
-- [AutowrapMode](class_textserver.md#enum-textserver-autowrapmode) **get_autowrap_mode**()
+- void **set_autowrap_mode**(value: AutowrapMode)
+- AutowrapMode **get_autowrap_mode**()
 
 If wrap_mode is set to LINE_WRAPPING_BOUNDARY, sets text wrapping mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **backspace_deletes_composite_character_enabled** = `false`
+bool **backspace_deletes_composite_character_enabled** = `false`
 
--  **set_backspace_deletes_composite_character_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_backspace_deletes_composite_character_enabled**()
+- void **set_backspace_deletes_composite_character_enabled**(value: bool)
+- bool **is_backspace_deletes_composite_character_enabled**()
 
 If `true` and caret_mid_grapheme is `false`, backspace deletes an entire composite character such as ❤️‍🩹, instead of deleting part of the composite character.
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_blink** = `false`
+bool **caret_blink** = `false`
 
--  **set_caret_blink_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_caret_blink_enabled**()
+- void **set_caret_blink_enabled**(value: bool)
+- bool **is_caret_blink_enabled**()
 
 If `true`, makes the caret blink.
 
 ---
 
-[float](class_float.md#class-float) **caret_blink_interval** = `0.65`
+float **caret_blink_interval** = `0.65`
 
--  **set_caret_blink_interval**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_caret_blink_interval**()
+- void **set_caret_blink_interval**(value: float)
+- float **get_caret_blink_interval**()
 
 The interval at which the caret blinks (in seconds).
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_draw_when_editable_disabled** = `false`
+bool **caret_draw_when_editable_disabled** = `false`
 
--  **set_draw_caret_when_editable_disabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_drawing_caret_when_editable_disabled**()
+- void **set_draw_caret_when_editable_disabled**(value: bool)
+- bool **is_drawing_caret_when_editable_disabled**()
 
 If `true`, caret will be visible when editable is disabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_mid_grapheme** = `false`
+bool **caret_mid_grapheme** = `false`
 
--  **set_caret_mid_grapheme_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_caret_mid_grapheme_enabled**()
+- void **set_caret_mid_grapheme_enabled**(value: bool)
+- bool **is_caret_mid_grapheme_enabled**()
 
 Allow moving caret, selecting and removing the individual composite character components.
 
@@ -606,10 +609,10 @@ Allow moving caret, selecting and removing the individual composite character co
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_move_on_right_click** = `true`
+bool **caret_move_on_right_click** = `true`
 
--  **set_move_caret_on_right_click_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_move_caret_on_right_click_enabled**()
+- void **set_move_caret_on_right_click_enabled**(value: bool)
+- bool **is_move_caret_on_right_click_enabled**()
 
 If `true`, a right-click moves the caret at the mouse position before displaying the context menu.
 
@@ -617,10 +620,10 @@ If `false`, the context menu ignores mouse location.
 
 ---
 
-[bool](class_bool.md#class-bool) **caret_multiple** = `true`
+bool **caret_multiple** = `true`
 
--  **set_multiple_carets_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_multiple_carets_enabled**()
+- void **set_multiple_carets_enabled**(value: bool)
+- bool **is_multiple_carets_enabled**()
 
 If `true`, multiple carets are allowed. Left-clicking with `Alt` adds a new caret. See add_caret() and get_caret_count().
 
@@ -628,143 +631,143 @@ If `true`, multiple carets are allowed. Left-clicking with `Alt` adds a new care
 
 CaretType **caret_type** = `0`
 
--  **set_caret_type**(value: CaretType)
+- void **set_caret_type**(value: CaretType)
 - CaretType **get_caret_type**()
 
 Set the type of caret to draw.
 
 ---
 
-[bool](class_bool.md#class-bool) **context_menu_enabled** = `true`
+bool **context_menu_enabled** = `true`
 
--  **set_context_menu_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_context_menu_enabled**()
+- void **set_context_menu_enabled**(value: bool)
+- bool **is_context_menu_enabled**()
 
 If `true`, a right-click displays the context menu.
 
 ---
 
-[String](class_string.md#class-string) **custom_word_separators** = `""`
+String **custom_word_separators** = `""`
 
--  **set_custom_word_separators**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_custom_word_separators**()
+- void **set_custom_word_separators**(value: String)
+- String **get_custom_word_separators**()
 
 The characters to consider as word delimiters if use_custom_word_separators is `true`. The characters should be defined without separation, for example `#_!`.
 
 ---
 
-[bool](class_bool.md#class-bool) **deselect_on_focus_loss_enabled** = `true`
+bool **deselect_on_focus_loss_enabled** = `true`
 
--  **set_deselect_on_focus_loss_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_deselect_on_focus_loss_enabled**()
+- void **set_deselect_on_focus_loss_enabled**(value: bool)
+- bool **is_deselect_on_focus_loss_enabled**()
 
 If `true`, the selected text will be deselected when focus is lost.
 
 ---
 
-[bool](class_bool.md#class-bool) **drag_and_drop_selection_enabled** = `true`
+bool **drag_and_drop_selection_enabled** = `true`
 
--  **set_drag_and_drop_selection_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_drag_and_drop_selection_enabled**()
+- void **set_drag_and_drop_selection_enabled**(value: bool)
+- bool **is_drag_and_drop_selection_enabled**()
 
 If `true`, allow drag and drop of selected text. Text can still be dropped from other sources.
 
 ---
 
-[bool](class_bool.md#class-bool) **draw_control_chars** = `false`
+bool **draw_control_chars** = `false`
 
--  **set_draw_control_chars**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_draw_control_chars**()
+- void **set_draw_control_chars**(value: bool)
+- bool **get_draw_control_chars**()
 
 If `true`, control characters are displayed.
 
 ---
 
-[bool](class_bool.md#class-bool) **draw_spaces** = `false`
+bool **draw_spaces** = `false`
 
--  **set_draw_spaces**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_drawing_spaces**()
+- void **set_draw_spaces**(value: bool)
+- bool **is_drawing_spaces**()
 
 If `true`, the "space" character will have a visible representation.
 
 ---
 
-[bool](class_bool.md#class-bool) **draw_tabs** = `false`
+bool **draw_tabs** = `false`
 
--  **set_draw_tabs**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_drawing_tabs**()
+- void **set_draw_tabs**(value: bool)
+- bool **is_drawing_tabs**()
 
 If `true`, the "tab" character will have a visible representation.
 
 ---
 
-[bool](class_bool.md#class-bool) **editable** = `true`
+bool **editable** = `true`
 
--  **set_editable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_editable**()
+- void **set_editable**(value: bool)
+- bool **is_editable**()
 
 If `false`, existing text cannot be modified and new text cannot be added.
 
 ---
 
-[bool](class_bool.md#class-bool) **emoji_menu_enabled** = `true`
+bool **emoji_menu_enabled** = `true`
 
--  **set_emoji_menu_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_emoji_menu_enabled**()
+- void **set_emoji_menu_enabled**(value: bool)
+- bool **is_emoji_menu_enabled**()
 
 If `true`, "Emoji and Symbols" menu is enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **empty_selection_clipboard_enabled** = `true`
+bool **empty_selection_clipboard_enabled** = `true`
 
--  **set_empty_selection_clipboard_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_empty_selection_clipboard_enabled**()
+- void **set_empty_selection_clipboard_enabled**(value: bool)
+- bool **is_empty_selection_clipboard_enabled**()
 
 If `true`, copying or cutting without a selection is performed on all lines with a caret. Otherwise, copy and cut require a selection.
 
 ---
 
-[bool](class_bool.md#class-bool) **highlight_all_occurrences** = `false`
+bool **highlight_all_occurrences** = `false`
 
--  **set_highlight_all_occurrences**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_highlight_all_occurrences_enabled**()
+- void **set_highlight_all_occurrences**(value: bool)
+- bool **is_highlight_all_occurrences_enabled**()
 
 If `true`, all occurrences of the selected text will be highlighted.
 
 ---
 
-[bool](class_bool.md#class-bool) **highlight_current_line** = `false`
+bool **highlight_current_line** = `false`
 
--  **set_highlight_current_line**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_highlight_current_line_enabled**()
+- void **set_highlight_current_line**(value: bool)
+- bool **is_highlight_current_line_enabled**()
 
 If `true`, the line containing the cursor is highlighted.
 
 ---
 
-[bool](class_bool.md#class-bool) **indent_wrapped_lines** = `false`
+bool **indent_wrapped_lines** = `false`
 
--  **set_indent_wrapped_lines**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_indent_wrapped_lines**()
+- void **set_indent_wrapped_lines**(value: bool)
+- bool **is_indent_wrapped_lines**()
 
 If `true`, all wrapped lines are indented to the same amount as the unwrapped line.
 
 ---
 
-[String](class_string.md#class-string) **language** = `""`
+String **language** = `""`
 
--  **set_language**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_language**()
+- void **set_language**(value: String)
+- String **get_language**()
 
 Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is used instead.
 
 ---
 
-[bool](class_bool.md#class-bool) **middle_mouse_paste_enabled** = `true`
+bool **middle_mouse_paste_enabled** = `true`
 
--  **set_middle_mouse_paste_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_middle_mouse_paste_enabled**()
+- void **set_middle_mouse_paste_enabled**(value: bool)
+- bool **is_middle_mouse_paste_enabled**()
 
 If `false`, using middle mouse button to paste clipboard will be disabled.
 
@@ -772,100 +775,100 @@ If `false`, using middle mouse button to paste clipboard will be disabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **minimap_draw** = `false`
+bool **minimap_draw** = `false`
 
--  **set_draw_minimap**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_drawing_minimap**()
+- void **set_draw_minimap**(value: bool)
+- bool **is_drawing_minimap**()
 
 If `true`, a minimap is shown, providing an outline of your source code. The minimap uses a fixed-width text size.
 
 ---
 
-[int](class_int.md#class-int) **minimap_width** = `80`
+int **minimap_width** = `80`
 
--  **set_minimap_width**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_minimap_width**()
+- void **set_minimap_width**(value: int)
+- int **get_minimap_width**()
 
 The width, in pixels, of the minimap.
 
 ---
 
-[String](class_string.md#class-string) **placeholder_text** = `""`
+String **placeholder_text** = `""`
 
--  **set_placeholder**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_placeholder**()
+- void **set_placeholder**(value: String)
+- String **get_placeholder**()
 
 Text shown when the **TextEdit** is empty. It is **not** the **TextEdit**'s default value (see text).
 
 ---
 
-[bool](class_bool.md#class-bool) **scroll_fit_content_height** = `false`
+bool **scroll_fit_content_height** = `false`
 
--  **set_fit_content_height_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_fit_content_height_enabled**()
+- void **set_fit_content_height_enabled**(value: bool)
+- bool **is_fit_content_height_enabled**()
 
-If `true`, **TextEdit** fits its minimum height to the number of visible lines instead of scrolling vertically. If a maximum height is set (for example via [Control.custom_maximum_size](class_control.md#class-control-property-custom-maximum-size)) and content exceeds it, a vertical scrollbar is shown.
-
----
-
-[bool](class_bool.md#class-bool) **scroll_fit_content_width** = `false`
-
--  **set_fit_content_width_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_fit_content_width_enabled**()
-
-If `true`, **TextEdit** fits its minimum width to the widest line instead of scrolling horizontally. If a maximum width is set (for example via [Control.custom_maximum_size](class_control.md#class-control-property-custom-maximum-size)) and content exceeds it, a horizontal scrollbar is shown.
+If `true`, **TextEdit** fits its minimum height to the number of visible lines instead of scrolling vertically. If a maximum height is set (for example via Control.custom_maximum_size) and content exceeds it, a vertical scrollbar is shown.
 
 ---
 
-[int](class_int.md#class-int) **scroll_horizontal** = `0`
+bool **scroll_fit_content_width** = `false`
 
--  **set_h_scroll**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_h_scroll**()
+- void **set_fit_content_width_enabled**(value: bool)
+- bool **is_fit_content_width_enabled**()
+
+If `true`, **TextEdit** fits its minimum width to the widest line instead of scrolling horizontally. If a maximum width is set (for example via Control.custom_maximum_size) and content exceeds it, a horizontal scrollbar is shown.
+
+---
+
+int **scroll_horizontal** = `0`
+
+- void **set_h_scroll**(value: int)
+- int **get_h_scroll**()
 
 If there is a horizontal scrollbar, this determines the current horizontal scroll value in pixels.
 
 ---
 
-[bool](class_bool.md#class-bool) **scroll_past_end_of_file** = `false`
+bool **scroll_past_end_of_file** = `false`
 
--  **set_scroll_past_end_of_file_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_scroll_past_end_of_file_enabled**()
+- void **set_scroll_past_end_of_file_enabled**(value: bool)
+- bool **is_scroll_past_end_of_file_enabled**()
 
 Allow scrolling past the last line into "virtual" space.
 
 ---
 
-[bool](class_bool.md#class-bool) **scroll_smooth** = `false`
+bool **scroll_smooth** = `false`
 
--  **set_smooth_scroll_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_smooth_scroll_enabled**()
+- void **set_smooth_scroll_enabled**(value: bool)
+- bool **is_smooth_scroll_enabled**()
 
 Scroll smoothly over the text rather than jumping to the next location.
 
 ---
 
-[float](class_float.md#class-float) **scroll_v_scroll_speed** = `80.0`
+float **scroll_v_scroll_speed** = `80.0`
 
--  **set_v_scroll_speed**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_v_scroll_speed**()
+- void **set_v_scroll_speed**(value: float)
+- float **get_v_scroll_speed**()
 
 Sets the scroll speed with the minimap or when scroll_smooth is enabled.
 
 ---
 
-[float](class_float.md#class-float) **scroll_vertical** = `0.0`
+float **scroll_vertical** = `0.0`
 
--  **set_v_scroll**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_v_scroll**()
+- void **set_v_scroll**(value: float)
+- float **get_v_scroll**()
 
 If there is a vertical scrollbar, this determines the current vertical scroll value in line numbers, starting at 0 for the top line.
 
 ---
 
-[bool](class_bool.md#class-bool) **selecting_enabled** = `true`
+bool **selecting_enabled** = `true`
 
--  **set_selecting_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_selecting_enabled**()
+- void **set_selecting_enabled**(value: bool)
+- bool **is_selecting_enabled**()
 
 If `true`, text can be selected.
 
@@ -873,102 +876,102 @@ If `false`, text can not be selected by the user or by the select() or select_al
 
 ---
 
-[bool](class_bool.md#class-bool) **shortcut_keys_enabled** = `true`
+bool **shortcut_keys_enabled** = `true`
 
--  **set_shortcut_keys_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_shortcut_keys_enabled**()
+- void **set_shortcut_keys_enabled**(value: bool)
+- bool **is_shortcut_keys_enabled**()
 
 If `true`, shortcut keys for context menu items are enabled, even if the context menu is disabled.
 
 ---
 
-[StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser) **structured_text_bidi_override** = `0`
+StructuredTextParser **structured_text_bidi_override** = `0`
 
--  **set_structured_text_bidi_override**(value: [StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser))
-- [StructuredTextParser](class_textserver.md#enum-textserver-structuredtextparser) **get_structured_text_bidi_override**()
+- void **set_structured_text_bidi_override**(value: StructuredTextParser)
+- StructuredTextParser **get_structured_text_bidi_override**()
 
 Set BiDi algorithm override for the structured text.
 
 ---
 
-[Array](class_array.md#class-array) **structured_text_bidi_override_options** = `[]`
+Array **structured_text_bidi_override_options** = `[]`
 
--  **set_structured_text_bidi_override_options**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_structured_text_bidi_override_options**()
+- void **set_structured_text_bidi_override_options**(value: Array)
+- Array **get_structured_text_bidi_override_options**()
 
 Set additional options for BiDi override.
 
 ---
 
-[SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter) **syntax_highlighter**
+SyntaxHighlighter **syntax_highlighter**
 
--  **set_syntax_highlighter**(value: [SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter))
-- [SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter) **get_syntax_highlighter**()
+- void **set_syntax_highlighter**(value: SyntaxHighlighter)
+- SyntaxHighlighter **get_syntax_highlighter**()
 
 The syntax highlighter to use.
 
-**Note:** A [SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter) instance should not be used across multiple **TextEdit** nodes.
+**Note:** A SyntaxHighlighter instance should not be used across multiple **TextEdit** nodes.
 
 ---
 
-[bool](class_bool.md#class-bool) **tab_input_mode** = `true`
+bool **tab_input_mode** = `true`
 
--  **set_tab_input_mode**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_tab_input_mode**()
+- void **set_tab_input_mode**(value: bool)
+- bool **get_tab_input_mode**()
 
-If `true`, [ProjectSettings.input/ui_text_indent](class_projectsettings.md#class-projectsettings-property-input-ui-text-indent) input `Tab` character, otherwise it moves keyboard focus to the next [Control](class_control.md#class-control) in the scene.
+If `true`, ProjectSettings.input/ui_text_indent input `Tab` character, otherwise it moves keyboard focus to the next Control in the scene.
 
 ---
 
-[String](class_string.md#class-string) **text** = `""`
+String **text** = `""`
 
--  **set_text**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_text**()
+- void **set_text**(value: String)
+- String **get_text**()
 
 String value of the **TextEdit**.
 
 ---
 
-[TextDirection](class_control.md#enum-control-textdirection) **text_direction** = `0`
+TextDirection **text_direction** = `0`
 
--  **set_text_direction**(value: [TextDirection](class_control.md#enum-control-textdirection))
-- [TextDirection](class_control.md#enum-control-textdirection) **get_text_direction**()
+- void **set_text_direction**(value: TextDirection)
+- TextDirection **get_text_direction**()
 
 Base text writing direction.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_custom_word_separators** = `false`
+bool **use_custom_word_separators** = `false`
 
--  **set_use_custom_word_separators**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_custom_word_separators_enabled**()
+- void **set_use_custom_word_separators**(value: bool)
+- bool **is_custom_word_separators_enabled**()
 
 If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will use the behavior of use_default_word_separators. If `true`, it will also stop the caret if a character within custom_word_separators is detected. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_default_word_separators** = `true`
+bool **use_default_word_separators** = `true`
 
--  **set_use_default_word_separators**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_default_word_separators_enabled**()
+- void **set_use_default_word_separators**(value: bool)
+- bool **is_default_word_separators_enabled**()
 
 If `false`, using `Ctrl + Left` or `Ctrl + Right` (`Cmd + Left` or `Cmd + Right` on macOS) bindings will stop moving caret only if a space or punctuation is detected. If `true`, it will also stop the caret if a character is part of `!"#$%&'()*+,-./:;<=>?@[\]^`{|}~`, the Unicode General Punctuation table, or the Unicode CJK Punctuation table. Useful for subword moving. This behavior also will be applied to the behavior of text selection.
 
 ---
 
-[bool](class_bool.md#class-bool) **virtual_keyboard_enabled** = `true`
+bool **virtual_keyboard_enabled** = `true`
 
--  **set_virtual_keyboard_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_virtual_keyboard_enabled**()
+- void **set_virtual_keyboard_enabled**(value: bool)
+- bool **is_virtual_keyboard_enabled**()
 
 If `true`, the native virtual keyboard is enabled on platforms that support it.
 
 ---
 
-[bool](class_bool.md#class-bool) **virtual_keyboard_show_on_focus** = `true`
+bool **virtual_keyboard_show_on_focus** = `true`
 
--  **set_virtual_keyboard_show_on_focus**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_virtual_keyboard_show_on_focus**()
+- void **set_virtual_keyboard_show_on_focus**(value: bool)
+- bool **get_virtual_keyboard_show_on_focus**()
 
 If `true`, the native virtual keyboard is shown on focus events on platforms that support it.
 
@@ -976,7 +979,7 @@ If `true`, the native virtual keyboard is shown on focus events on platforms tha
 
 LineWrappingMode **wrap_mode** = `0`
 
--  **set_line_wrapping_mode**(value: LineWrappingMode)
+- void **set_line_wrapping_mode**(value: LineWrappingMode)
 - LineWrappingMode **get_line_wrapping_mode**()
 
 Sets the line wrapping mode to use.
@@ -985,37 +988,37 @@ Sets the line wrapping mode to use.
 
 ## Method Descriptions
 
- **\_backspace**(caret_index: [int](class_int.md#class-int))
+void **\_backspace**(caret_index: int) virtual
 
 Override this method to define what happens when the user presses the backspace key.
 
 ---
 
- **\_copy**(caret_index: [int](class_int.md#class-int))
+void **\_copy**(caret_index: int) virtual
 
 Override this method to define what happens when the user performs a copy operation.
 
 ---
 
- **\_cut**(caret_index: [int](class_int.md#class-int))
+void **\_cut**(caret_index: int) virtual
 
 Override this method to define what happens when the user performs a cut operation.
 
 ---
 
- **\_handle_unicode_input**(unicode_char: [int](class_int.md#class-int), caret_index: [int](class_int.md#class-int))
+void **\_handle_unicode_input**(unicode_char: int, caret_index: int) virtual
 
 Override this method to define what happens when the user types in the provided key `unicode_char`.
 
 ---
 
- **\_paste**(caret_index: [int](class_int.md#class-int))
+void **\_paste**(caret_index: int) virtual
 
 Override this method to define what happens when the user performs a paste operation.
 
 ---
 
- **\_paste_primary_clipboard**(caret_index: [int](class_int.md#class-int))
+void **\_paste_primary_clipboard**(caret_index: int) virtual
 
 Override this method to define what happens when the user performs a paste operation with middle mouse button.
 
@@ -1023,31 +1026,31 @@ Override this method to define what happens when the user performs a paste opera
 
 ---
 
-[int](class_int.md#class-int) **add_caret**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))
+int **add_caret**(line: int, column: int)
 
 Adds a new caret at the given location. Returns the index of the new caret, or `-1` if the location is invalid.
 
 ---
 
- **add_caret_at_carets**(below: [bool](class_bool.md#class-bool))
+void **add_caret_at_carets**(below: bool)
 
 Adds an additional caret above or below every caret. If `below` is `true` the new caret will be added below and above otherwise.
 
 ---
 
- **add_gutter**(at: [int](class_int.md#class-int) = -1)
+void **add_gutter**(at: int = -1)
 
 Register a new gutter to this **TextEdit**. Use `at` to have a specific gutter order. A value of `-1` appends the gutter to the right.
 
 ---
 
- **add_selection_for_next_occurrence**()
+void **add_selection_for_next_occurrence**()
 
 Adds a selection and a caret for the next occurrence of the current selection. If there is no active selection, selects word under caret.
 
 ---
 
- **adjust_carets_after_edit**(caret: [int](class_int.md#class-int), from_line: [int](class_int.md#class-int), from_col: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int), to_col: [int](class_int.md#class-int))
+void **adjust_carets_after_edit**(caret: int, from_line: int, from_col: int, to_line: int, to_col: int)
 
 **Deprecated:** No longer necessary since methods now adjust carets themselves.
 
@@ -1055,31 +1058,31 @@ This method does nothing.
 
 ---
 
- **adjust_viewport_to_caret**(caret_index: [int](class_int.md#class-int) = 0)
+void **adjust_viewport_to_caret**(caret_index: int = 0)
 
 Adjust the viewport so the caret is visible.
 
 ---
 
- **apply_ime**()
+void **apply_ime**()
 
 Applies text from the [Input Method Editor](https://en.wikipedia.org/wiki/Input_method) (IME) to each caret and closes the IME if it is open.
 
 ---
 
- **backspace**(caret_index: [int](class_int.md#class-int) = -1)
+void **backspace**(caret_index: int = -1)
 
 Called when the user presses the backspace key. Can be overridden with \_backspace().
 
 ---
 
- **begin_complex_operation**()
+void **begin_complex_operation**()
 
 Starts a multipart edit. All edits will be treated as one action until end_complex_operation() is called.
 
 ---
 
- **begin_multicaret_edit**()
+void **begin_multicaret_edit**()
 
 Starts an edit for multiple carets. The edit must be ended with end_multicaret_edit(). Multicaret edits can be used to edit text at multiple carets and delay merging the carets until the end, so the caret indexes aren't affected immediately. begin_multicaret_edit() and end_multicaret_edit() can be nested, and the merge will happen at the last end_multicaret_edit().
 
@@ -1096,31 +1099,31 @@ end_complex_operation()
 
 ---
 
- **cancel_ime**()
+void **cancel_ime**()
 
 Closes the [Input Method Editor](https://en.wikipedia.org/wiki/Input_method) (IME) if it is open. Any text in the IME will be lost.
 
 ---
 
- **center_viewport_to_caret**(caret_index: [int](class_int.md#class-int) = 0)
+void **center_viewport_to_caret**(caret_index: int = 0)
 
 Centers the viewport on the line the editing caret is at. This also resets the scroll_horizontal value to `0`.
 
 ---
 
- **clear**()
+void **clear**()
 
 Performs a full reset of **TextEdit**, including undo history.
 
 ---
 
- **clear_undo_history**()
+void **clear_undo_history**()
 
 Clears the undo history.
 
 ---
 
- **collapse_carets**(from_line: [int](class_int.md#class-int), from_column: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int), to_column: [int](class_int.md#class-int), inclusive: [bool](class_bool.md#class-bool) = false)
+void **collapse_carets**(from_line: int, from_column: int, to_line: int, to_column: int, inclusive: bool = false)
 
 Collapse all carets in the given range to the `from_line` and `from_column` position.
 
@@ -1132,67 +1135,67 @@ merge_overlapping_carets() will be called if any carets were collapsed.
 
 ---
 
- **copy**(caret_index: [int](class_int.md#class-int) = -1)
+void **copy**(caret_index: int = -1)
 
 Copies the current text selection. Can be overridden with \_copy().
 
 ---
 
- **cut**(caret_index: [int](class_int.md#class-int) = -1)
+void **cut**(caret_index: int = -1)
 
 Cut's the current selection. Can be overridden with \_cut().
 
 ---
 
- **delete_selection**(caret_index: [int](class_int.md#class-int) = -1)
+void **delete_selection**(caret_index: int = -1)
 
 Deletes the selected text.
 
 ---
 
- **deselect**(caret_index: [int](class_int.md#class-int) = -1)
+void **deselect**(caret_index: int = -1)
 
 Deselects the current selection.
 
 ---
 
- **end_action**()
+void **end_action**()
 
 Marks the end of steps in the current action started with start_action().
 
 ---
 
- **end_complex_operation**()
+void **end_complex_operation**()
 
 Ends a multipart edit, started with begin_complex_operation(). If called outside a complex operation, the current operation is pushed onto the undo/redo stack.
 
 ---
 
- **end_multicaret_edit**()
+void **end_multicaret_edit**()
 
 Ends an edit for multiple carets, that was started with begin_multicaret_edit(). If this was the last end_multicaret_edit() and merge_overlapping_carets() was called, carets will be merged.
 
 ---
 
-[int](class_int.md#class-int) **get_caret_column**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_caret_column**(caret_index: int = 0) const
 
 Returns the column the editing caret is at.
 
 ---
 
-[int](class_int.md#class-int) **get_caret_count**()
+int **get_caret_count**() const
 
 Returns the number of carets in this **TextEdit**.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_caret_draw_pos**(caret_index: [int](class_int.md#class-int) = 0)
+Vector2 **get_caret_draw_pos**(caret_index: int = 0) const
 
 Returns the caret pixel draw position.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **get_caret_index_edit_order**()
+PackedInt32Array **get_caret_index_edit_order**()
 
 **Deprecated:** Carets no longer need to be edited in any specific order. If the carets need to be sorted, use get_sorted_carets() instead.
 
@@ -1200,97 +1203,97 @@ Returns a list of caret indexes in their edit order, this done from bottom to to
 
 ---
 
-[int](class_int.md#class-int) **get_caret_line**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_caret_line**(caret_index: int = 0) const
 
 Returns the line the editing caret is on.
 
 ---
 
-[int](class_int.md#class-int) **get_caret_wrap_index**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_caret_wrap_index**(caret_index: int = 0) const
 
 Returns the wrap index the editing caret is on.
 
 ---
 
-[int](class_int.md#class-int) **get_first_non_whitespace_column**(line: [int](class_int.md#class-int))
+int **get_first_non_whitespace_column**(line: int) const
 
 Returns the first column containing a non-whitespace character on the given line. If there is only whitespace, returns the number of characters.
 
 ---
 
-[int](class_int.md#class-int) **get_first_visible_line**()
+int **get_first_visible_line**() const
 
 Returns the first visible line.
 
 ---
 
-[int](class_int.md#class-int) **get_gutter_count**()
+int **get_gutter_count**() const
 
 Returns the number of gutters registered.
 
 ---
 
-[String](class_string.md#class-string) **get_gutter_name**(gutter: [int](class_int.md#class-int))
+String **get_gutter_name**(gutter: int) const
 
 Returns the name of the gutter at the given index.
 
 ---
 
-GutterType **get_gutter_type**(gutter: [int](class_int.md#class-int))
+GutterType **get_gutter_type**(gutter: int) const
 
 Returns the type of the gutter at the given index. Gutters can contain icons, text, or custom visuals.
 
 ---
 
-[int](class_int.md#class-int) **get_gutter_width**(gutter: [int](class_int.md#class-int))
+int **get_gutter_width**(gutter: int) const
 
 Returns the width of the gutter at the given index.
 
 ---
 
-[HScrollBar](class_hscrollbar.md#class-hscrollbar) **get_h_scroll_bar**()
+HScrollBar **get_h_scroll_bar**() const
 
-Returns the [HScrollBar](class_hscrollbar.md#class-hscrollbar) used by **TextEdit**.
+Returns the HScrollBar used by **TextEdit**.
 
 ---
 
-[int](class_int.md#class-int) **get_indent_level**(line: [int](class_int.md#class-int))
+int **get_indent_level**(line: int) const
 
 Returns the indent level of the given line. This is the number of spaces and tabs at the beginning of the line, with the tabs taking the tab size into account (see get_tab_size()).
 
 ---
 
-[int](class_int.md#class-int) **get_last_full_visible_line**()
+int **get_last_full_visible_line**() const
 
 Returns the last visible line. Use get_last_full_visible_line_wrap_index() for the wrap index.
 
 ---
 
-[int](class_int.md#class-int) **get_last_full_visible_line_wrap_index**()
+int **get_last_full_visible_line_wrap_index**() const
 
 Returns the last visible wrap index of the last visible line.
 
 ---
 
-[int](class_int.md#class-int) **get_last_unhidden_line**()
+int **get_last_unhidden_line**() const
 
 Returns the last unhidden line in the entire **TextEdit**.
 
 ---
 
-[String](class_string.md#class-string) **get_line**(line: [int](class_int.md#class-int))
+String **get_line**(line: int) const
 
 Returns the text of a specific line.
 
 ---
 
-[Color](class_color.md#class-color) **get_line_background_color**(line: [int](class_int.md#class-int))
+Color **get_line_background_color**(line: int) const
 
 Returns the custom background color of the given line. If no color is set, returns `Color(0, 0, 0, 0)`.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_line_column_at_pos**(position: [Vector2i](class_vector2i.md#class-vector2i), clamp_line: [bool](class_bool.md#class-bool) = true, clamp_column: [bool](class_bool.md#class-bool) = true)
+Vector2i **get_line_column_at_pos**(position: Vector2i, clamp_line: bool = true, clamp_column: bool = true) const
 
 Returns the line and column at the given position. In the returned vector, `x` is the column and `y` is the line.
 
@@ -1300,37 +1303,37 @@ If `clamp_column` is `false` and `position` is outside the column range of the l
 
 ---
 
-[int](class_int.md#class-int) **get_line_count**()
+int **get_line_count**() const
 
 Returns the number of lines in the text.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **get_line_gutter_icon**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))
+Texture2D **get_line_gutter_icon**(line: int, gutter: int) const
 
 Returns the icon currently in `gutter` at `line`. This only works when the gutter type is GUTTER_TYPE_ICON (see set_gutter_type()).
 
 ---
 
-[Color](class_color.md#class-color) **get_line_gutter_item_color**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))
+Color **get_line_gutter_item_color**(line: int, gutter: int) const
 
 Returns the color currently in `gutter` at `line`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_line_gutter_metadata**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))
+Variant **get_line_gutter_metadata**(line: int, gutter: int) const
 
 Returns the metadata currently in `gutter` at `line`.
 
 ---
 
-[String](class_string.md#class-string) **get_line_gutter_text**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))
+String **get_line_gutter_text**(line: int, gutter: int) const
 
 Returns the text currently in `gutter` at `line`. This only works when the gutter type is GUTTER_TYPE_STRING (see set_gutter_type()).
 
 ---
 
-[int](class_int.md#class-int) **get_line_height**()
+int **get_line_height**() const
 
 Returns the maximum value of the line height among all lines.
 
@@ -1338,53 +1341,53 @@ Returns the maximum value of the line height among all lines.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] **get_line_ranges_from_carets**(only_selections: [bool](class_bool.md#class-bool) = false, merge_adjacent: [bool](class_bool.md#class-bool) = true)
+Array[Vector2i] **get_line_ranges_from_carets**(only_selections: bool = false, merge_adjacent: bool = true) const
 
-Returns an [Array](class_array.md#class-array) of line ranges where `x` is the first line and `y` is the last line. All lines within these ranges will have a caret on them or be part of a selection. Each line will only be part of one line range, even if it has multiple carets on it.
+Returns an Array of line ranges where `x` is the first line and `y` is the last line. All lines within these ranges will have a caret on them or be part of a selection. Each line will only be part of one line range, even if it has multiple carets on it.
 
 If a selection's end column (get_selection_to_column()) is at column `0`, that line will not be included. If a selection begins on the line after another selection ends and `merge_adjacent` is `true`, or they begin and end on the same line, one line range will include both selections.
 
 ---
 
-[int](class_int.md#class-int) **get_line_width**(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = -1)
+int **get_line_width**(line: int, wrap_index: int = -1) const
 
 Returns the width in pixels of the `wrap_index` on `line`.
 
 ---
 
-[String](class_string.md#class-string) **get_line_with_ime**(line: [int](class_int.md#class-int))
+String **get_line_with_ime**(line: int) const
 
 Returns line text as it is currently displayed, including IME composition string.
 
 ---
 
-[int](class_int.md#class-int) **get_line_wrap_count**(line: [int](class_int.md#class-int))
+int **get_line_wrap_count**(line: int) const
 
 Returns the number of times the given line is wrapped.
 
 ---
 
-[int](class_int.md#class-int) **get_line_wrap_index_at_column**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))
+int **get_line_wrap_index_at_column**(line: int, column: int) const
 
 Returns the wrap index of the given column on the given line. This ranges from `0` to get_line_wrap_count().
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_line_wrapped_text**(line: [int](class_int.md#class-int))
+PackedStringArray **get_line_wrapped_text**(line: int) const
 
-Returns an array of [String](class_string.md#class-string)s representing each wrapped index.
+Returns an array of Strings representing each wrapped index.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_local_mouse_pos**()
+Vector2 **get_local_mouse_pos**() const
 
 Returns the local mouse position adjusted for the text direction.
 
 ---
 
-[PopupMenu](class_popupmenu.md#class-popupmenu) **get_menu**()
+PopupMenu **get_menu**() const
 
-Returns the [PopupMenu](class_popupmenu.md#class-popupmenu) of this **TextEdit**. By default, this menu is displayed when right-clicking on the **TextEdit**.
+Returns the PopupMenu of this **TextEdit**. By default, this menu is displayed when right-clicking on the **TextEdit**.
 
 You can add custom menu items or remove standard ones. Make sure your IDs don't conflict with the standard ones (see MenuItems). For example:
 
@@ -1430,23 +1433,23 @@ public void OnItemPressed(int id)
 }
 ```
 
-**Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to hide it or any of its children, use their [Window.visible](class_window.md#class-window-property-visible) property.
+**Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to hide it or any of its children, use their Window.visible property.
 
 ---
 
-[int](class_int.md#class-int) **get_minimap_line_at_pos**(position: [Vector2i](class_vector2i.md#class-vector2i))
+int **get_minimap_line_at_pos**(position: Vector2i) const
 
 Returns the equivalent minimap line at `position`.
 
 ---
 
-[int](class_int.md#class-int) **get_minimap_visible_lines**()
+int **get_minimap_visible_lines**() const
 
 Returns the number of lines that may be drawn on the minimap.
 
 ---
 
-[int](class_int.md#class-int) **get_next_composite_character_column**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))
+int **get_next_composite_character_column**(line: int, column: int) const
 
 Returns the correct column at the end of a composite character like ❤️‍🩹 (mending heart; Unicode: `U+2764 U+FE0F U+200D U+1FA79`) which is comprised of more than one Unicode code point, if the caret is at the start of the composite character. Also returns the correct column with the caret at mid grapheme and for non-composite characters.
 
@@ -1454,19 +1457,19 @@ Returns the correct column at the end of a composite character like ❤️‍�
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_next_visible_line_index_offset_from**(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int), visible_amount: [int](class_int.md#class-int))
+Vector2i **get_next_visible_line_index_offset_from**(line: int, wrap_index: int, visible_amount: int) const
 
 Similar to get_next_visible_line_offset_from(), but takes into account the line wrap indexes. In the returned vector, `x` is the line, `y` is the wrap index.
 
 ---
 
-[int](class_int.md#class-int) **get_next_visible_line_offset_from**(line: [int](class_int.md#class-int), visible_amount: [int](class_int.md#class-int))
+int **get_next_visible_line_offset_from**(line: int, visible_amount: int) const
 
 Returns the count to the next visible line from `line` to `line + visible_amount`. Can also count backwards. For example if a **TextEdit** has 5 lines with lines 2 and 3 hidden, calling this with `line = 1, visible_amount = 1` would return 3.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_pos_at_line_column**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))
+Vector2i **get_pos_at_line_column**(line: int, column: int) const
 
 Returns the local position for the given `line` and `column`. If `x` or `y` of the returned vector equal `-1`, the position is outside of the viewable area of the control.
 
@@ -1474,7 +1477,7 @@ Returns the local position for the given `line` and `column`. If `x` or `y` of t
 
 ---
 
-[int](class_int.md#class-int) **get_previous_composite_character_column**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))
+int **get_previous_composite_character_column**(line: int, column: int) const
 
 Returns the correct column at the start of a composite character like ❤️‍🩹 (mending heart; Unicode: `U+2764 U+FE0F U+200D U+1FA79`) which is comprised of more than one Unicode code point, if the caret is at the end of the composite character. Also returns the correct column with the caret at mid grapheme and for non-composite characters.
 
@@ -1482,7 +1485,7 @@ Returns the correct column at the start of a composite character like ❤️‍�
 
 ---
 
-[Rect2i](class_rect2i.md#class-rect2i) **get_rect_at_line_column**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int))
+Rect2i **get_rect_at_line_column**(line: int, column: int) const
 
 Returns the local position and size for the grapheme at the given `line` and `column`. If `x` or `y` position of the returned rect equal `-1`, the position is outside of the viewable area of the control.
 
@@ -1490,25 +1493,25 @@ Returns the local position and size for the grapheme at the given `line` and `co
 
 ---
 
-[int](class_int.md#class-int) **get_saved_version**()
+int **get_saved_version**() const
 
 Returns the last tagged saved version from tag_saved_version().
 
 ---
 
-[float](class_float.md#class-float) **get_scroll_pos_for_line**(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)
+float **get_scroll_pos_for_line**(line: int, wrap_index: int = 0) const
 
 Returns the scroll position for `wrap_index` of `line`.
 
 ---
 
-[String](class_string.md#class-string) **get_selected_text**(caret_index: [int](class_int.md#class-int) = -1)
+String **get_selected_text**(caret_index: int = -1)
 
 Returns the text inside the selection of a caret, or all the carets if `caret_index` is its default value `-1`.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_at_line_column**(line: [int](class_int.md#class-int), column: [int](class_int.md#class-int), include_edges: [bool](class_bool.md#class-bool) = true, only_selections: [bool](class_bool.md#class-bool) = true)
+int **get_selection_at_line_column**(line: int, column: int, include_edges: bool = true, only_selections: bool = true) const
 
 Returns the caret index of the selection at the given `line` and `column`, or `-1` if there is none.
 
@@ -1516,7 +1519,7 @@ If `include_edges` is `false`, the position must be inside the selection and not
 
 ---
 
-[int](class_int.md#class-int) **get_selection_column**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_column**(caret_index: int = 0) const
 
 **Deprecated:** Use get_selection_origin_column() instead.
 
@@ -1524,19 +1527,19 @@ Returns the original start column of the selection.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_from_column**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_from_column**(caret_index: int = 0) const
 
 Returns the selection begin column. Returns the caret column if there is no selection.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_from_line**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_from_line**(caret_index: int = 0) const
 
 Returns the selection begin line. Returns the caret line if there is no selection.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_line**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_line**(caret_index: int = 0) const
 
 **Deprecated:** Use get_selection_origin_line() instead.
 
@@ -1544,37 +1547,37 @@ Returns the original start line of the selection.
 
 ---
 
-SelectionMode **get_selection_mode**()
+SelectionMode **get_selection_mode**() const
 
 Returns the current selection mode.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_origin_column**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_origin_column**(caret_index: int = 0) const
 
 Returns the origin column of the selection. This is the opposite end from the caret.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_origin_line**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_origin_line**(caret_index: int = 0) const
 
 Returns the origin line of the selection. This is the opposite end from the caret.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_to_column**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_to_column**(caret_index: int = 0) const
 
 Returns the selection end column. Returns the caret column if there is no selection.
 
 ---
 
-[int](class_int.md#class-int) **get_selection_to_line**(caret_index: [int](class_int.md#class-int) = 0)
+int **get_selection_to_line**(caret_index: int = 0) const
 
 Returns the selection end line. Returns the caret line if there is no selection.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **get_sorted_carets**(include_ignored_carets: [bool](class_bool.md#class-bool) = false)
+PackedInt32Array **get_sorted_carets**(include_ignored_carets: bool = false) const
 
 Returns the carets sorted by selection beginning from lowest line and column to highest (from top to bottom of text).
 
@@ -1582,91 +1585,91 @@ If `include_ignored_carets` is `false`, carets from multicaret_edit_ignore_caret
 
 ---
 
-[int](class_int.md#class-int) **get_tab_size**()
+int **get_tab_size**() const
 
 Returns the **TextEdit**'s' tab size.
 
 ---
 
-[int](class_int.md#class-int) **get_total_gutter_width**()
+int **get_total_gutter_width**() const
 
 Returns the total width of all gutters and internal padding.
 
 ---
 
-[int](class_int.md#class-int) **get_total_visible_line_count**()
+int **get_total_visible_line_count**() const
 
-Returns the total number of lines in the text. This includes wrapped lines and excludes folded lines. If wrap_mode is set to LINE_WRAPPING_NONE and no lines are folded (see [CodeEdit.is_line_folded()](class_codeedit.md#class-codeedit-method-is-line-folded)) then this is equivalent to get_line_count(). See get_visible_line_count_in_range() for a limited range of lines.
-
----
-
-[VScrollBar](class_vscrollbar.md#class-vscrollbar) **get_v_scroll_bar**()
-
-Returns the [VScrollBar](class_vscrollbar.md#class-vscrollbar) of the **TextEdit**.
+Returns the total number of lines in the text. This includes wrapped lines and excludes folded lines. If wrap_mode is set to LINE_WRAPPING_NONE and no lines are folded (see CodeEdit.is_line_folded()) then this is equivalent to get_line_count(). See get_visible_line_count_in_range() for a limited range of lines.
 
 ---
 
-[int](class_int.md#class-int) **get_version**()
+VScrollBar **get_v_scroll_bar**() const
+
+Returns the VScrollBar of the **TextEdit**.
+
+---
+
+int **get_version**() const
 
 Returns the current version of the **TextEdit**. The version is a count of recorded operations by the undo/redo history.
 
 ---
 
-[int](class_int.md#class-int) **get_visible_line_count**()
+int **get_visible_line_count**() const
 
 Returns the number of lines that can visually fit, rounded down, based on this control's height.
 
 ---
 
-[int](class_int.md#class-int) **get_visible_line_count_in_range**(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))
+int **get_visible_line_count_in_range**(from_line: int, to_line: int) const
 
 Returns the total number of lines between `from_line` and `to_line` (inclusive) in the text. This includes wrapped lines and excludes folded lines. If the range covers all lines it is equivalent to get_total_visible_line_count().
 
 ---
 
-[String](class_string.md#class-string) **get_word_at_pos**(position: [Vector2](class_vector2.md#class-vector2))
+String **get_word_at_pos**(position: Vector2) const
 
 Returns the word at `position`.
 
 ---
 
-[String](class_string.md#class-string) **get_word_under_caret**(caret_index: [int](class_int.md#class-int) = -1)
+String **get_word_under_caret**(caret_index: int = -1) const
 
-Returns a [String](class_string.md#class-string) text with the word under the caret's location.
+Returns a String text with the word under the caret's location.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_ime_text**()
+bool **has_ime_text**() const
 
 Returns `true` if the user has text in the [Input Method Editor](https://en.wikipedia.org/wiki/Input_method) (IME).
 
 ---
 
-[bool](class_bool.md#class-bool) **has_redo**()
+bool **has_redo**() const
 
 Returns `true` if a "redo" action is available.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_selection**(caret_index: [int](class_int.md#class-int) = -1)
+bool **has_selection**(caret_index: int = -1) const
 
 Returns `true` if the user has selected text.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_undo**()
+bool **has_undo**() const
 
 Returns `true` if an "undo" action is available.
 
 ---
 
- **insert_line_at**(line: [int](class_int.md#class-int), text: [String](class_string.md#class-string))
+void **insert_line_at**(line: int, text: String)
 
 Inserts a new line with `text` at `line`.
 
 ---
 
- **insert_text**(text: [String](class_string.md#class-string), line: [int](class_int.md#class-int), column: [int](class_int.md#class-int), before_selection_begin: [bool](class_bool.md#class-bool) = true, before_selection_end: [bool](class_bool.md#class-bool) = false)
+void **insert_text**(text: String, line: int, column: int, before_selection_begin: bool = true, before_selection_end: bool = false)
 
 Inserts the `text` at `line` and `column`.
 
@@ -1676,19 +1679,19 @@ If `before_selection_end` is `true`, selections that end at `line` and `column` 
 
 ---
 
- **insert_text_at_caret**(text: [String](class_string.md#class-string), caret_index: [int](class_int.md#class-int) = -1)
+void **insert_text_at_caret**(text: String, caret_index: int = -1)
 
 Insert the specified text at the caret position.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_caret_after_selection_origin**(caret_index: [int](class_int.md#class-int) = 0)
+bool **is_caret_after_selection_origin**(caret_index: int = 0) const
 
 Returns `true` if the caret of the selection is after the selection origin. This can be used to determine the direction of the selection.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_caret_visible**(caret_index: [int](class_int.md#class-int) = 0)
+bool **is_caret_visible**(caret_index: int = 0) const
 
 Returns `true` if the caret is visible, `false` otherwise. A caret will be considered hidden if it is outside the scrollable area when scrolling is enabled.
 
@@ -1698,85 +1701,85 @@ Returns `true` if the caret is visible, `false` otherwise. A caret will be consi
 
 ---
 
-[bool](class_bool.md#class-bool) **is_dragging_cursor**()
+bool **is_dragging_cursor**() const
 
 Returns `true` if the user is dragging their mouse for scrolling, selecting, or text dragging.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_gutter_clickable**(gutter: [int](class_int.md#class-int))
+bool **is_gutter_clickable**(gutter: int) const
 
 Returns `true` if the gutter at the given index is clickable. See set_gutter_clickable().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_gutter_drawn**(gutter: [int](class_int.md#class-int))
+bool **is_gutter_drawn**(gutter: int) const
 
 Returns `true` if the gutter at the given index is currently drawn. See set_gutter_draw().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_gutter_overwritable**(gutter: [int](class_int.md#class-int))
+bool **is_gutter_overwritable**(gutter: int) const
 
 Returns `true` if the gutter at the given index is overwritable. See set_gutter_overwritable().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_in_mulitcaret_edit**()
+bool **is_in_mulitcaret_edit**() const
 
 Returns `true` if a begin_multicaret_edit() has been called and end_multicaret_edit() has not yet been called.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_line_gutter_clickable**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int))
+bool **is_line_gutter_clickable**(line: int, gutter: int) const
 
 Returns `true` if the gutter at the given index on the given line is clickable. See set_line_gutter_clickable().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_line_in_viewport**(line: [int](class_int.md#class-int))
+bool **is_line_in_viewport**(line: int) const
 
 Returns `true` if the given line is within the scope of the scrollable area of the viewport.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_line_wrapped**(line: [int](class_int.md#class-int))
+bool **is_line_wrapped**(line: int) const
 
 Returns if the given line is wrapped.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_menu_visible**()
+bool **is_menu_visible**() const
 
 Returns `true` if the menu is visible. Use this instead of `get_menu().visible` to improve performance (so the creation of the menu is avoided). See get_menu().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_mouse_over_selection**(edges: [bool](class_bool.md#class-bool), caret_index: [int](class_int.md#class-int) = -1)
+bool **is_mouse_over_selection**(edges: bool, caret_index: int = -1) const
 
 Returns `true` if the mouse is over a selection. If `edges` is `true`, the edges are considered part of the selection.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_overtype_mode_enabled**()
+bool **is_overtype_mode_enabled**() const
 
 Returns `true` if overtype mode is enabled. See set_overtype_mode_enabled().
 
 ---
 
- **menu_option**(option: [int](class_int.md#class-int))
+void **menu_option**(option: int)
 
 Executes a given action as defined in the MenuItems enum.
 
 ---
 
- **merge_gutters**(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))
+void **merge_gutters**(from_line: int, to_line: int)
 
 Merge the gutters from `from_line` into `to_line`. Only overwritable gutters will be copied. See set_gutter_overwritable().
 
 ---
 
- **merge_overlapping_carets**()
+void **merge_overlapping_carets**()
 
 Merges any overlapping carets. Will favor the newest caret, or the caret with a selection.
 
@@ -1786,7 +1789,7 @@ If is_in_mulitcaret_edit() is `true`, the merge will be queued to happen at the 
 
 ---
 
-[bool](class_bool.md#class-bool) **multicaret_edit_ignore_caret**(caret_index: [int](class_int.md#class-int))
+bool **multicaret_edit_ignore_caret**(caret_index: int) const
 
 Returns `true` if the given `caret_index` should be ignored as part of a multicaret edit. See begin_multicaret_edit() and end_multicaret_edit(). Carets that should be ignored are ones that were part of removed text and will likely be merged at the end of the edit, or carets that were added during the edit.
 
@@ -1794,25 +1797,25 @@ It is recommended to `continue` within a loop iterating on multiple carets if a 
 
 ---
 
- **paste**(caret_index: [int](class_int.md#class-int) = -1)
+void **paste**(caret_index: int = -1)
 
 Paste at the current location. Can be overridden with \_paste().
 
 ---
 
- **paste_primary_clipboard**(caret_index: [int](class_int.md#class-int) = -1)
+void **paste_primary_clipboard**(caret_index: int = -1)
 
 Pastes the primary clipboard.
 
 ---
 
- **redo**()
+void **redo**()
 
 Perform redo operation.
 
 ---
 
- **remove_caret**(caret: [int](class_int.md#class-int))
+void **remove_caret**(caret: int)
 
 Removes the given caret index.
 
@@ -1820,13 +1823,13 @@ Removes the given caret index.
 
 ---
 
- **remove_gutter**(gutter: [int](class_int.md#class-int))
+void **remove_gutter**(gutter: int)
 
 Removes the gutter at the given index.
 
 ---
 
- **remove_line_at**(line: [int](class_int.md#class-int), move_carets_down: [bool](class_bool.md#class-bool) = true)
+void **remove_line_at**(line: int, move_carets_down: bool = true)
 
 Removes the line of text at `line`. Carets on this line will attempt to match their previous visual x position.
 
@@ -1834,19 +1837,19 @@ If `move_carets_down` is `true` carets will move to the next line down, otherwis
 
 ---
 
- **remove_secondary_carets**()
+void **remove_secondary_carets**()
 
 Removes all additional carets.
 
 ---
 
- **remove_text**(from_line: [int](class_int.md#class-int), from_column: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int), to_column: [int](class_int.md#class-int))
+void **remove_text**(from_line: int, from_column: int, to_line: int, to_column: int)
 
 Removes text between the given positions.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **search**(text: [String](class_string.md#class-string), flags: [int](class_int.md#class-int), from_line: [int](class_int.md#class-int), from_column: [int](class_int.md#class-int))
+Vector2i **search**(text: String, flags: int, from_line: int, from_column: int) const
 
 Perform a search inside the text. Search flags can be specified in the SearchFlags enum.
 
@@ -1876,7 +1879,7 @@ if (result.X != -1)
 
 ---
 
- **select**(origin_line: [int](class_int.md#class-int), origin_column: [int](class_int.md#class-int), caret_line: [int](class_int.md#class-int), caret_column: [int](class_int.md#class-int), caret_index: [int](class_int.md#class-int) = 0)
+void **select**(origin_line: int, origin_column: int, caret_line: int, caret_column: int, caret_index: int = 0)
 
 Selects text from `origin_line` and `origin_column` to `caret_line` and `caret_column` for the given `caret_index`. This moves the selection origin and the caret. If the positions are the same, the selection will be deselected.
 
@@ -1886,7 +1889,7 @@ If selecting_enabled is `false`, no selection will occur.
 
 ---
 
- **select_all**()
+void **select_all**()
 
 Select all the text.
 
@@ -1894,13 +1897,13 @@ If selecting_enabled is `false`, no selection will occur.
 
 ---
 
- **select_word_under_caret**(caret_index: [int](class_int.md#class-int) = -1)
+void **select_word_under_caret**(caret_index: int = -1)
 
 Selects the word under the caret.
 
 ---
 
- **set_caret_column**(column: [int](class_int.md#class-int), adjust_viewport: [bool](class_bool.md#class-bool) = true, caret_index: [int](class_int.md#class-int) = 0)
+void **set_caret_column**(column: int, adjust_viewport: bool = true, caret_index: int = 0)
 
 Moves the caret to the specified `column` index.
 
@@ -1910,7 +1913,7 @@ If `adjust_viewport` is `true`, the viewport will center at the caret position a
 
 ---
 
- **set_caret_line**(line: [int](class_int.md#class-int), adjust_viewport: [bool](class_bool.md#class-bool) = true, can_be_hidden: [bool](class_bool.md#class-bool) = true, wrap_index: [int](class_int.md#class-int) = 0, caret_index: [int](class_int.md#class-int) = 0)
+void **set_caret_line**(line: int, adjust_viewport: bool = true, can_be_hidden: bool = true, wrap_index: int = 0, caret_index: int = 0)
 
 Moves the caret to the specified `line` index. The caret column will be moved to the same visual position it was at the last time set_caret_column() was called, or clamped to the end of the line.
 
@@ -1924,49 +1927,49 @@ If `wrap_index` is `-1`, the caret column will be clamped to the `line`'s length
 
 ---
 
- **set_gutter_clickable**(gutter: [int](class_int.md#class-int), clickable: [bool](class_bool.md#class-bool))
+void **set_gutter_clickable**(gutter: int, clickable: bool)
 
-If `true`, the mouse cursor will change to a pointing hand ([Control.CURSOR_POINTING_HAND](class_control.md#class-control-constant-cursor-pointing-hand)) when hovering over the gutter at the given index. See is_gutter_clickable() and set_line_gutter_clickable().
-
----
-
- **set_gutter_custom_draw**(column: [int](class_int.md#class-int), draw_callback: [Callable](class_callable.md#class-callable))
-
-Set a custom draw callback for the gutter at the given index. `draw_callback` must take the following arguments: A line index [int](class_int.md#class-int), a gutter index [int](class_int.md#class-int), and an area [Rect2](class_rect2.md#class-rect2). This callback only works when the gutter type is GUTTER_TYPE_CUSTOM (see set_gutter_type()).
+If `true`, the mouse cursor will change to a pointing hand (Control.CURSOR_POINTING_HAND) when hovering over the gutter at the given index. See is_gutter_clickable() and set_line_gutter_clickable().
 
 ---
 
- **set_gutter_draw**(gutter: [int](class_int.md#class-int), draw: [bool](class_bool.md#class-bool))
+void **set_gutter_custom_draw**(column: int, draw_callback: Callable)
+
+Set a custom draw callback for the gutter at the given index. `draw_callback` must take the following arguments: A line index int, a gutter index int, and an area Rect2. This callback only works when the gutter type is GUTTER_TYPE_CUSTOM (see set_gutter_type()).
+
+---
+
+void **set_gutter_draw**(gutter: int, draw: bool)
 
 If `true`, the gutter at the given index is drawn. The gutter type (set_gutter_type()) determines how it is drawn. See is_gutter_drawn().
 
 ---
 
- **set_gutter_name**(gutter: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+void **set_gutter_name**(gutter: int, name: String)
 
 Sets the name of the gutter at the given index.
 
 ---
 
- **set_gutter_overwritable**(gutter: [int](class_int.md#class-int), overwritable: [bool](class_bool.md#class-bool))
+void **set_gutter_overwritable**(gutter: int, overwritable: bool)
 
 If `true`, the line data of the gutter at the given index can be overridden when using merge_gutters(). See is_gutter_overwritable().
 
 ---
 
- **set_gutter_type**(gutter: [int](class_int.md#class-int), type: GutterType)
+void **set_gutter_type**(gutter: int, type: GutterType)
 
 Sets the type of gutter at the given index. Gutters can contain icons, text, or custom visuals.
 
 ---
 
- **set_gutter_width**(gutter: [int](class_int.md#class-int), width: [int](class_int.md#class-int))
+void **set_gutter_width**(gutter: int, width: int)
 
 Set the width of the gutter at the given index.
 
 ---
 
- **set_line**(line: [int](class_int.md#class-int), new_text: [String](class_string.md#class-string))
+void **set_line**(line: int, new_text: String)
 
 Sets the text for a specific `line`.
 
@@ -1974,91 +1977,91 @@ Carets on the line will attempt to keep their visual x position.
 
 ---
 
- **set_line_as_center_visible**(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)
+void **set_line_as_center_visible**(line: int, wrap_index: int = 0)
 
 Positions the `wrap_index` of `line` at the center of the viewport.
 
 ---
 
- **set_line_as_first_visible**(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)
+void **set_line_as_first_visible**(line: int, wrap_index: int = 0)
 
 Positions the `wrap_index` of `line` at the top of the viewport.
 
 ---
 
- **set_line_as_last_visible**(line: [int](class_int.md#class-int), wrap_index: [int](class_int.md#class-int) = 0)
+void **set_line_as_last_visible**(line: int, wrap_index: int = 0)
 
 Positions the `wrap_index` of `line` at the bottom of the viewport.
 
 ---
 
- **set_line_background_color**(line: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))
+void **set_line_background_color**(line: int, color: Color)
 
 Sets the custom background color of the given line. If transparent, this color is applied on top of the default background color (See background_color). If set to `Color(0, 0, 0, 0)`, no additional color is applied.
 
 ---
 
- **set_line_gutter_clickable**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), clickable: [bool](class_bool.md#class-bool))
+void **set_line_gutter_clickable**(line: int, gutter: int, clickable: bool)
 
 If `clickable` is `true`, makes the `gutter` on the given `line` clickable. This is like set_gutter_clickable(), but for a single line. If is_gutter_clickable() is `true`, this will not have any effect. See is_line_gutter_clickable() and gutter_clicked.
 
 ---
 
- **set_line_gutter_icon**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), icon: [Texture2D](class_texture2d.md#class-texture2d))
+void **set_line_gutter_icon**(line: int, gutter: int, icon: Texture2D)
 
 Sets the icon for `gutter` on `line` to `icon`. This only works when the gutter type is GUTTER_TYPE_ICON (see set_gutter_type()).
 
 ---
 
- **set_line_gutter_item_color**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))
+void **set_line_gutter_item_color**(line: int, gutter: int, color: Color)
 
 Sets the color for `gutter` on `line` to `color`.
 
 ---
 
- **set_line_gutter_metadata**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), metadata: [Variant](class_variant.md#class-variant))
+void **set_line_gutter_metadata**(line: int, gutter: int, metadata: Variant)
 
 Sets the metadata for `gutter` on `line` to `metadata`.
 
 ---
 
- **set_line_gutter_text**(line: [int](class_int.md#class-int), gutter: [int](class_int.md#class-int), text: [String](class_string.md#class-string))
+void **set_line_gutter_text**(line: int, gutter: int, text: String)
 
 Sets the text for `gutter` on `line` to `text`. This only works when the gutter type is GUTTER_TYPE_STRING (see set_gutter_type()).
 
 ---
 
- **set_overtype_mode_enabled**(enabled: [bool](class_bool.md#class-bool))
+void **set_overtype_mode_enabled**(enabled: bool)
 
-If `true`, enables overtype mode. In this mode, typing overrides existing text instead of inserting text. The [ProjectSettings.input/ui_text_toggle_insert_mode](class_projectsettings.md#class-projectsettings-property-input-ui-text-toggle-insert-mode) action toggles overtype mode. See is_overtype_mode_enabled().
+If `true`, enables overtype mode. In this mode, typing overrides existing text instead of inserting text. The ProjectSettings.input/ui_text_toggle_insert_mode action toggles overtype mode. See is_overtype_mode_enabled().
 
 ---
 
- **set_search_flags**(flags: [int](class_int.md#class-int))
+void **set_search_flags**(flags: int)
 
 Sets the search `flags`. This is used with set_search_text() to highlight occurrences of the searched text. Search flags can be specified from the SearchFlags enum.
 
 ---
 
- **set_search_text**(search_text: [String](class_string.md#class-string))
+void **set_search_text**(search_text: String)
 
 Sets the search text. See set_search_flags().
 
 ---
 
- **set_selection_mode**(mode: SelectionMode)
+void **set_selection_mode**(mode: SelectionMode)
 
 Sets the current selection mode.
 
 ---
 
- **set_selection_origin_column**(column: [int](class_int.md#class-int), caret_index: [int](class_int.md#class-int) = 0)
+void **set_selection_origin_column**(column: int, caret_index: int = 0)
 
 Sets the selection origin column to the `column` for the given `caret_index`. If the selection origin is moved to the caret position, the selection will deselect.
 
 ---
 
- **set_selection_origin_line**(line: [int](class_int.md#class-int), can_be_hidden: [bool](class_bool.md#class-bool) = true, wrap_index: [int](class_int.md#class-int) = -1, caret_index: [int](class_int.md#class-int) = 0)
+void **set_selection_origin_line**(line: int, can_be_hidden: bool = true, wrap_index: int = -1, caret_index: int = 0)
 
 Sets the selection origin line to the `line` for the given `caret_index`. If the selection origin is moved to the caret position, the selection will deselect.
 
@@ -2068,45 +2071,45 @@ If `wrap_index` is `-1`, the selection origin column will be clamped to the `lin
 
 ---
 
- **set_tab_size**(size: [int](class_int.md#class-int))
+void **set_tab_size**(size: int)
 
 Sets the tab size for the **TextEdit** to use.
 
 ---
 
- **set_tooltip_request_func**(callback: [Callable](class_callable.md#class-callable))
+void **set_tooltip_request_func**(callback: Callable)
 
 Provide custom tooltip text. The callback method must take the following args: `hovered_word: String`.
 
 ---
 
- **skip_selection_for_next_occurrence**()
+void **skip_selection_for_next_occurrence**()
 
 Moves a selection and a caret for the next occurrence of the current selection. If there is no active selection, moves to the next occurrence of the word under caret.
 
 ---
 
- **start_action**(action: EditAction)
+void **start_action**(action: EditAction)
 
 Starts an action, will end the current action if `action` is different.
 
-An action will also end after a call to end_action(), after [ProjectSettings.gui/timers/text_edit_idle_detect_sec](class_projectsettings.md#class-projectsettings-property-gui-timers-text-edit-idle-detect-sec) is triggered or a new undoable step outside the start_action() and end_action() calls.
+An action will also end after a call to end_action(), after ProjectSettings.gui/timers/text_edit_idle_detect_sec is triggered or a new undoable step outside the start_action() and end_action() calls.
 
 ---
 
- **swap_lines**(from_line: [int](class_int.md#class-int), to_line: [int](class_int.md#class-int))
+void **swap_lines**(from_line: int, to_line: int)
 
 Swaps the two lines. Carets will be swapped with the lines.
 
 ---
 
- **tag_saved_version**()
+void **tag_saved_version**()
 
 Tag the current version as saved.
 
 ---
 
- **undo**()
+void **undo**()
 
 Perform undo operation.
 
@@ -2114,146 +2117,146 @@ Perform undo operation.
 
 ## Theme Property Descriptions
 
-[Color](class_color.md#class-color) **background_color** = `Color(0, 0, 0, 0)`
+Color **background_color** = `Color(0, 0, 0, 0)`
 
-Sets the background [Color](class_color.md#class-color) of this **TextEdit**.
-
----
-
-[Color](class_color.md#class-color) **caret_background_color** = `Color(0, 0, 0, 1)`
-
-[Color](class_color.md#class-color) of the text behind the caret when using a block caret.
+Sets the background Color of this **TextEdit**.
 
 ---
 
-[Color](class_color.md#class-color) **caret_color** = `Color(0.875, 0.875, 0.875, 1)`
+Color **caret_background_color** = `Color(0, 0, 0, 1)`
 
-[Color](class_color.md#class-color) of the caret. This can be set to a fully transparent color to hide the caret entirely.
-
----
-
-[Color](class_color.md#class-color) **current_line_color** = `Color(0.25, 0.25, 0.26, 0.8)`
-
-Background [Color](class_color.md#class-color) of the line containing the caret.
+Color of the text behind the caret when using a block caret.
 
 ---
 
-[Color](class_color.md#class-color) **font_color** = `Color(0.875, 0.875, 0.875, 1)`
+Color **caret_color** = `Color(0.875, 0.875, 0.875, 1)`
 
-Sets the font [Color](class_color.md#class-color).
+Color of the caret. This can be set to a fully transparent color to hide the caret entirely.
 
 ---
 
-[Color](class_color.md#class-color) **font_outline_color** = `Color(0, 0, 0, 1)`
+Color **current_line_color** = `Color(0.25, 0.25, 0.26, 0.8)`
+
+Background Color of the line containing the caret.
+
+---
+
+Color **font_color** = `Color(0.875, 0.875, 0.875, 1)`
+
+Sets the font Color.
+
+---
+
+Color **font_outline_color** = `Color(0, 0, 0, 1)`
 
 The tint of text outline of the **TextEdit**.
 
 ---
 
-[Color](class_color.md#class-color) **font_placeholder_color** = `Color(0.875, 0.875, 0.875, 0.6)`
+Color **font_placeholder_color** = `Color(0.875, 0.875, 0.875, 0.6)`
 
 Font color for placeholder_text.
 
 ---
 
-[Color](class_color.md#class-color) **font_readonly_color** = `Color(0.875, 0.875, 0.875, 0.5)`
+Color **font_readonly_color** = `Color(0.875, 0.875, 0.875, 0.5)`
 
-Sets the font [Color](class_color.md#class-color) when editable is disabled.
-
----
-
-[Color](class_color.md#class-color) **font_selected_color** = `Color(0, 0, 0, 0)`
-
-Sets the [Color](class_color.md#class-color) of the selected text. If equal to `Color(0, 0, 0, 0)`, it will be ignored.
+Sets the font Color when editable is disabled.
 
 ---
 
-[Color](class_color.md#class-color) **search_result_border_color** = `Color(0.3, 0.3, 0.3, 0.4)`
+Color **font_selected_color** = `Color(0, 0, 0, 0)`
 
-[Color](class_color.md#class-color) of the border around text that matches the search query.
-
----
-
-[Color](class_color.md#class-color) **search_result_color** = `Color(0.3, 0.3, 0.3, 1)`
-
-[Color](class_color.md#class-color) behind the text that matches the search query.
+Sets the Color of the selected text. If equal to `Color(0, 0, 0, 0)`, it will be ignored.
 
 ---
 
-[Color](class_color.md#class-color) **selection_color** = `Color(0.5, 0.5, 0.5, 1)`
+Color **search_result_border_color** = `Color(0.3, 0.3, 0.3, 0.4)`
 
-Sets the highlight [Color](class_color.md#class-color) of text selections.
-
----
-
-[Color](class_color.md#class-color) **word_highlighted_color** = `Color(0.5, 0.5, 0.5, 0.25)`
-
-Sets the highlight [Color](class_color.md#class-color) of multiple occurrences. highlight_all_occurrences has to be enabled.
+Color of the border around text that matches the search query.
 
 ---
 
-[int](class_int.md#class-int) **caret_width** = `1`
+Color **search_result_color** = `Color(0.3, 0.3, 0.3, 1)`
+
+Color behind the text that matches the search query.
+
+---
+
+Color **selection_color** = `Color(0.5, 0.5, 0.5, 1)`
+
+Sets the highlight Color of text selections.
+
+---
+
+Color **word_highlighted_color** = `Color(0.5, 0.5, 0.5, 0.25)`
+
+Sets the highlight Color of multiple occurrences. highlight_all_occurrences has to be enabled.
+
+---
+
+int **caret_width** = `1`
 
 The caret's width in pixels. Greater values can be used to improve accessibility by ensuring the caret is easily visible, or to ensure consistency with a large font size. If set to `0` or lower, the caret width is automatically set to 1 pixel and multiplied by the display scaling factor.
 
 ---
 
-[int](class_int.md#class-int) **line_spacing** = `4`
+int **line_spacing** = `4`
 
 Additional vertical spacing between lines (in pixels), spacing is added to line descent. This value can be negative.
 
 ---
 
-[int](class_int.md#class-int) **outline_size** = `0`
+int **outline_size** = `0`
 
 The size of the text outline.
 
-**Note:** If using a font with [FontFile.multichannel_signed_distance_field](class_fontfile.md#class-fontfile-property-multichannel-signed-distance-field) enabled, its [FontFile.msdf_pixel_range](class_fontfile.md#class-fontfile-property-msdf-pixel-range) must be set to at least *twice* the value of outline_size for outline rendering to look correct. Otherwise, the outline may appear to be cut off earlier than intended.
+**Note:** If using a font with FontFile.multichannel_signed_distance_field enabled, its FontFile.msdf_pixel_range must be set to at least *twice* the value of outline_size for outline rendering to look correct. Otherwise, the outline may appear to be cut off earlier than intended.
 
 ---
 
-[int](class_int.md#class-int) **wrap_offset** = `10`
+int **wrap_offset** = `10`
 
 Sets an additional margin for line wrapping width.
 
 ---
 
-[Font](class_font.md#class-font) **font**
+Font **font**
 
-Sets the default [Font](class_font.md#class-font).
+Sets the default Font.
 
 ---
 
-[int](class_int.md#class-int) **font_size**
+int **font_size**
 
 Sets default font size.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **space**
+Texture2D **space**
 
-Sets a custom [Texture2D](class_texture2d.md#class-texture2d) for space text characters.
-
----
-
-[Texture2D](class_texture2d.md#class-texture2d) **tab**
-
-Sets a custom [Texture2D](class_texture2d.md#class-texture2d) for tab text characters.
+Sets a custom Texture2D for space text characters.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **focus**
+Texture2D **tab**
 
-Sets the [StyleBox](class_stylebox.md#class-stylebox) when in focus. The focus [StyleBox](class_stylebox.md#class-stylebox) is displayed *over* the base [StyleBox](class_stylebox.md#class-stylebox), so a partially transparent [StyleBox](class_stylebox.md#class-stylebox) should be used to ensure the base [StyleBox](class_stylebox.md#class-stylebox) remains visible. A [StyleBox](class_stylebox.md#class-stylebox) that represents an outline or an underline works well for this purpose. To disable the focus visual effect, assign a [StyleBoxEmpty](class_styleboxempty.md#class-styleboxempty) resource. Note that disabling the focus visual effect will harm keyboard/controller navigation usability, so this is not recommended for accessibility reasons.
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **normal**
-
-Sets the [StyleBox](class_stylebox.md#class-stylebox) of this **TextEdit**.
+Sets a custom Texture2D for tab text characters.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **read_only**
+StyleBox **focus**
 
-Sets the [StyleBox](class_stylebox.md#class-stylebox) of this **TextEdit** when editable is disabled.
+Sets the StyleBox when in focus. The focus StyleBox is displayed *over* the base StyleBox, so a partially transparent StyleBox should be used to ensure the base StyleBox remains visible. A StyleBox that represents an outline or an underline works well for this purpose. To disable the focus visual effect, assign a StyleBoxEmpty resource. Note that disabling the focus visual effect will harm keyboard/controller navigation usability, so this is not recommended for accessibility reasons.
+
+---
+
+StyleBox **normal**
+
+Sets the StyleBox of this **TextEdit**.
+
+---
+
+StyleBox **read_only**
+
+Sets the StyleBox of this **TextEdit** when editable is disabled.

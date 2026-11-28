@@ -1,44 +1,46 @@
 # SliderJoint3D
 
-**Inherits:** [Joint3D](class_joint3d.md#class-joint3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Joint3D **<** Node3D **<** Node **<** Object
 
 A physics joint that restricts the movement of a 3D physics body along an axis relative to another physics body.
 
 ## Description
 
-A physics joint that restricts the movement of a 3D physics body along an axis relative to another physics body. For example, Body A could be a [StaticBody3D](class_staticbody3d.md#class-staticbody3d) representing a piston base, while Body B could be a [RigidBody3D](class_rigidbody3d.md#class-rigidbody3d) representing the piston head, moving up and down.
+A physics joint that restricts the movement of a 3D physics body along an axis relative to another physics body. For example, Body A could be a StaticBody3D representing a piston base, while Body B could be a RigidBody3D representing the piston head, moving up and down.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | angular_limit/damping             | `0.0`   |
-|---------------------------------------|------------------------------------------------------------------------------------------|---------|
-| [float](class_float.md#class-float)   | angular_limit/lower_angle     | `0.0`   |
-| [float](class_float.md#class-float)   | angular_limit/restitution     | `0.7`   |
-| [float](class_float.md#class-float)   | angular_limit/softness           | `1.0`   |
-| [float](class_float.md#class-float)   | angular_limit/upper_angle     | `0.0`   |
-| [float](class_float.md#class-float)   | angular_motion/damping           | `1.0`   |
-| [float](class_float.md#class-float)   | angular_motion/restitution   | `0.7`   |
-| [float](class_float.md#class-float)   | angular_motion/softness         | `1.0`   |
-| [float](class_float.md#class-float)   | angular_ortho/damping             | `1.0`   |
-| [float](class_float.md#class-float)   | angular_ortho/restitution     | `0.7`   |
-| [float](class_float.md#class-float)   | angular_ortho/softness           | `1.0`   |
-| [float](class_float.md#class-float)   | linear_limit/damping               | `1.0`   |
-| [float](class_float.md#class-float)   | linear_limit/lower_distance | `-1.0`  |
-| [float](class_float.md#class-float)   | linear_limit/restitution       | `0.7`   |
-| [float](class_float.md#class-float)   | linear_limit/softness             | `1.0`   |
-| [float](class_float.md#class-float)   | linear_limit/upper_distance | `1.0`   |
-| [float](class_float.md#class-float)   | linear_motion/damping             | `0.0`   |
-| [float](class_float.md#class-float)   | linear_motion/restitution     | `0.7`   |
-| [float](class_float.md#class-float)   | linear_motion/softness           | `1.0`   |
-| [float](class_float.md#class-float)   | linear_ortho/damping               | `1.0`   |
-| [float](class_float.md#class-float)   | linear_ortho/restitution       | `0.7`   |
-| [float](class_float.md#class-float)   | linear_ortho/softness             | `1.0`   |
+| | | |
+|---|---|---|
+| float | angular_limit/damping | `0.0` |
+| float | angular_limit/lower_angle | `0.0` |
+| float | angular_limit/restitution | `0.7` |
+| float | angular_limit/softness | `1.0` |
+| float | angular_limit/upper_angle | `0.0` |
+| float | angular_motion/damping | `1.0` |
+| float | angular_motion/restitution | `0.7` |
+| float | angular_motion/softness | `1.0` |
+| float | angular_ortho/damping | `1.0` |
+| float | angular_ortho/restitution | `0.7` |
+| float | angular_ortho/softness | `1.0` |
+| float | linear_limit/damping | `1.0` |
+| float | linear_limit/lower_distance | `-1.0` |
+| float | linear_limit/restitution | `0.7` |
+| float | linear_limit/softness | `1.0` |
+| float | linear_limit/upper_distance | `1.0` |
+| float | linear_motion/damping | `0.0` |
+| float | linear_motion/restitution | `0.7` |
+| float | linear_motion/softness | `1.0` |
+| float | linear_ortho/damping | `1.0` |
+| float | linear_ortho/restitution | `0.7` |
+| float | linear_ortho/softness | `1.0` |
 
 ## Methods
 
-| [float](class_float.md#class-float)   | get_param(param: Param)                                             |
-|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-|                                       | set_param(param: Param, value: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| float | get_param(param: Param) const |
+| void | set_param(param: Param, value: float) |
 
 ---
 
@@ -142,10 +144,10 @@ Represents the size of the Param enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **angular_limit/damping** = `0.0`
+float **angular_limit/damping** = `0.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of damping of the rotation when the limit is surpassed.
 
@@ -153,19 +155,19 @@ A lower damping value allows a rotation initiated by body A to travel to body B 
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/lower_angle** = `0.0`
+float **angular_limit/lower_angle** = `0.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The lower limit of rotation in the slider.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/restitution** = `0.7`
+float **angular_limit/restitution** = `0.7`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of restitution of the rotation when the limit is surpassed.
 
@@ -173,10 +175,10 @@ Does not affect damping.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/softness** = `1.0`
+float **angular_limit/softness** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 A factor applied to the all rotation once the limit is surpassed.
 
@@ -184,163 +186,163 @@ Makes all rotation slower when between 0 and 1.
 
 ---
 
-[float](class_float.md#class-float) **angular_limit/upper_angle** = `0.0`
+float **angular_limit/upper_angle** = `0.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The upper limit of rotation in the slider.
 
 ---
 
-[float](class_float.md#class-float) **angular_motion/damping** = `1.0`
+float **angular_motion/damping** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of damping of the rotation in the limits.
 
 ---
 
-[float](class_float.md#class-float) **angular_motion/restitution** = `0.7`
+float **angular_motion/restitution** = `0.7`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of restitution of the rotation in the limits.
 
 ---
 
-[float](class_float.md#class-float) **angular_motion/softness** = `1.0`
+float **angular_motion/softness** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 A factor applied to the all rotation in the limits.
 
 ---
 
-[float](class_float.md#class-float) **angular_ortho/damping** = `1.0`
+float **angular_ortho/damping** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of damping of the rotation across axes orthogonal to the slider.
 
 ---
 
-[float](class_float.md#class-float) **angular_ortho/restitution** = `0.7`
+float **angular_ortho/restitution** = `0.7`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of restitution of the rotation across axes orthogonal to the slider.
 
 ---
 
-[float](class_float.md#class-float) **angular_ortho/softness** = `1.0`
+float **angular_ortho/softness** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 A factor applied to the all rotation across axes orthogonal to the slider.
 
 ---
 
-[float](class_float.md#class-float) **linear_limit/damping** = `1.0`
+float **linear_limit/damping** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of damping that happens once the limit defined by linear_limit/lower_distance and linear_limit/upper_distance is surpassed.
 
 ---
 
-[float](class_float.md#class-float) **linear_limit/lower_distance** = `-1.0`
+float **linear_limit/lower_distance** = `-1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The minimum difference between the pivot points on their X axis before damping happens.
 
 ---
 
-[float](class_float.md#class-float) **linear_limit/restitution** = `0.7`
+float **linear_limit/restitution** = `0.7`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of restitution once the limits are surpassed. The lower, the more velocity-energy gets lost.
 
 ---
 
-[float](class_float.md#class-float) **linear_limit/softness** = `1.0`
+float **linear_limit/softness** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 A factor applied to the movement across the slider axis once the limits get surpassed. The lower, the slower the movement.
 
 ---
 
-[float](class_float.md#class-float) **linear_limit/upper_distance** = `1.0`
+float **linear_limit/upper_distance** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The maximum difference between the pivot points on their X axis before damping happens.
 
 ---
 
-[float](class_float.md#class-float) **linear_motion/damping** = `0.0`
+float **linear_motion/damping** = `0.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of damping inside the slider limits.
 
 ---
 
-[float](class_float.md#class-float) **linear_motion/restitution** = `0.7`
+float **linear_motion/restitution** = `0.7`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of restitution inside the slider limits.
 
 ---
 
-[float](class_float.md#class-float) **linear_motion/softness** = `1.0`
+float **linear_motion/softness** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 A factor applied to the movement across the slider axis as long as the slider is in the limits. The lower, the slower the movement.
 
 ---
 
-[float](class_float.md#class-float) **linear_ortho/damping** = `1.0`
+float **linear_ortho/damping** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of damping when movement is across axes orthogonal to the slider.
 
 ---
 
-[float](class_float.md#class-float) **linear_ortho/restitution** = `0.7`
+float **linear_ortho/restitution** = `0.7`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The amount of restitution when movement is across axes orthogonal to the slider.
 
 ---
 
-[float](class_float.md#class-float) **linear_ortho/softness** = `1.0`
+float **linear_ortho/softness** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 A factor applied to the movement across axes orthogonal to the slider.
 
@@ -348,12 +350,12 @@ A factor applied to the movement across axes orthogonal to the slider.
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **get_param**(param: Param)
+float **get_param**(param: Param) const
 
 Returns the value of the given parameter.
 
 ---
 
- **set_param**(param: Param, value: [float](class_float.md#class-float))
+void **set_param**(param: Param, value: float)
 
 Assigns `value` to the given parameter.

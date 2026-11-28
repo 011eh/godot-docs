@@ -1,6 +1,6 @@
 # FastNoiseLite
 
-**Inherits:** [Noise](class_noise.md#class-noise) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Noise **<** Resource **<** RefCounted **<** Object
 
 Generates noise using the FastNoiseLite library.
 
@@ -12,28 +12,29 @@ Most generated noise values are in the range of `[-1, 1]`, but not always. Some 
 
 ## Properties
 
-| CellularDistanceFunction   | cellular_distance_function         | `0`                |
-|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|--------------------|
-| [float](class_float.md#class-float)                                        | cellular_jitter                               | `1.0`              |
-| CellularReturnType               | cellular_return_type                     | `1`                |
-| [float](class_float.md#class-float)                                        | domain_warp_amplitude                   | `30.0`             |
-| [bool](class_bool.md#class-bool)                                           | domain_warp_enabled                       | `false`            |
-| [float](class_float.md#class-float)                                        | domain_warp_fractal_gain             | `0.5`              |
-| [float](class_float.md#class-float)                                        | domain_warp_fractal_lacunarity | `6.0`              |
-| [int](class_int.md#class-int)                                              | domain_warp_fractal_octaves       | `5`                |
-| DomainWarpFractalType         | domain_warp_fractal_type             | `1`                |
-| [float](class_float.md#class-float)                                        | domain_warp_frequency                   | `0.05`             |
-| DomainWarpType                       | domain_warp_type                             | `0`                |
-| [float](class_float.md#class-float)                                        | fractal_gain                                     | `0.5`              |
-| [float](class_float.md#class-float)                                        | fractal_lacunarity                         | `2.0`              |
-| [int](class_int.md#class-int)                                              | fractal_octaves                               | `5`                |
-| [float](class_float.md#class-float)                                        | fractal_ping_pong_strength         | `2.0`              |
-| FractalType                             | fractal_type                                     | `1`                |
-| [float](class_float.md#class-float)                                        | fractal_weighted_strength           | `0.0`              |
-| [float](class_float.md#class-float)                                        | frequency                                           | `0.01`             |
-| NoiseType                                 | noise_type                                         | `1`                |
-| [Vector3](class_vector3.md#class-vector3)                                  | offset                                                 | `Vector3(0, 0, 0)` |
-| [int](class_int.md#class-int)                                              | seed                                                     | `0`                |
+| | | |
+|---|---|---|
+| CellularDistanceFunction | cellular_distance_function | `0` |
+| float | cellular_jitter | `1.0` |
+| CellularReturnType | cellular_return_type | `1` |
+| float | domain_warp_amplitude | `30.0` |
+| bool | domain_warp_enabled | `false` |
+| float | domain_warp_fractal_gain | `0.5` |
+| float | domain_warp_fractal_lacunarity | `6.0` |
+| int | domain_warp_fractal_octaves | `5` |
+| DomainWarpFractalType | domain_warp_fractal_type | `1` |
+| float | domain_warp_frequency | `0.05` |
+| DomainWarpType | domain_warp_type | `0` |
+| float | fractal_gain | `0.5` |
+| float | fractal_lacunarity | `2.0` |
+| int | fractal_octaves | `5` |
+| float | fractal_ping_pong_strength | `2.0` |
+| FractalType | fractal_type | `1` |
+| float | fractal_weighted_strength | `0.0` |
+| float | frequency | `0.01` |
+| NoiseType | noise_type | `1` |
+| Vector3 | offset | `Vector3(0, 0, 0)` |
+| int | seed | `0` |
 
 ---
 
@@ -177,17 +178,17 @@ Warping the space independently for each octave, resulting in a more chaotic dis
 
 CellularDistanceFunction **cellular_distance_function** = `0`
 
--  **set_cellular_distance_function**(value: CellularDistanceFunction)
+- void **set_cellular_distance_function**(value: CellularDistanceFunction)
 - CellularDistanceFunction **get_cellular_distance_function**()
 
 Determines how the distance to the nearest/second-nearest point is computed.
 
 ---
 
-[float](class_float.md#class-float) **cellular_jitter** = `1.0`
+float **cellular_jitter** = `1.0`
 
--  **set_cellular_jitter**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_cellular_jitter**()
+- void **set_cellular_jitter**(value: float)
+- float **get_cellular_jitter**()
 
 Maximum distance a point can move off of its grid position. Set to `0` for an even grid.
 
@@ -195,35 +196,35 @@ Maximum distance a point can move off of its grid position. Set to `0` for an ev
 
 CellularReturnType **cellular_return_type** = `1`
 
--  **set_cellular_return_type**(value: CellularReturnType)
+- void **set_cellular_return_type**(value: CellularReturnType)
 - CellularReturnType **get_cellular_return_type**()
 
 Return type from cellular noise calculations.
 
 ---
 
-[float](class_float.md#class-float) **domain_warp_amplitude** = `30.0`
+float **domain_warp_amplitude** = `30.0`
 
--  **set_domain_warp_amplitude**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_domain_warp_amplitude**()
+- void **set_domain_warp_amplitude**(value: float)
+- float **get_domain_warp_amplitude**()
 
 Sets the maximum warp distance from the origin.
 
 ---
 
-[bool](class_bool.md#class-bool) **domain_warp_enabled** = `false`
+bool **domain_warp_enabled** = `false`
 
--  **set_domain_warp_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_domain_warp_enabled**()
+- void **set_domain_warp_enabled**(value: bool)
+- bool **is_domain_warp_enabled**()
 
 If enabled, another FastNoiseLite instance is used to warp the space, resulting in a distortion of the noise.
 
 ---
 
-[float](class_float.md#class-float) **domain_warp_fractal_gain** = `0.5`
+float **domain_warp_fractal_gain** = `0.5`
 
--  **set_domain_warp_fractal_gain**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_domain_warp_fractal_gain**()
+- void **set_domain_warp_fractal_gain**(value: float)
+- float **get_domain_warp_fractal_gain**()
 
 Determines the strength of each subsequent layer of the noise which is used to warp the space.
 
@@ -231,19 +232,19 @@ A low value places more emphasis on the lower frequency base layers, while a hig
 
 ---
 
-[float](class_float.md#class-float) **domain_warp_fractal_lacunarity** = `6.0`
+float **domain_warp_fractal_lacunarity** = `6.0`
 
--  **set_domain_warp_fractal_lacunarity**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_domain_warp_fractal_lacunarity**()
+- void **set_domain_warp_fractal_lacunarity**(value: float)
+- float **get_domain_warp_fractal_lacunarity**()
 
 The change in frequency between octaves, also known as "lacunarity", of the fractal noise which warps the space. Increasing this value results in higher octaves, producing noise with finer details and a rougher appearance.
 
 ---
 
-[int](class_int.md#class-int) **domain_warp_fractal_octaves** = `5`
+int **domain_warp_fractal_octaves** = `5`
 
--  **set_domain_warp_fractal_octaves**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_domain_warp_fractal_octaves**()
+- void **set_domain_warp_fractal_octaves**(value: int)
+- int **get_domain_warp_fractal_octaves**()
 
 The number of noise layers that are sampled to get the final value for the fractal noise which warps the space.
 
@@ -251,17 +252,17 @@ The number of noise layers that are sampled to get the final value for the fract
 
 DomainWarpFractalType **domain_warp_fractal_type** = `1`
 
--  **set_domain_warp_fractal_type**(value: DomainWarpFractalType)
+- void **set_domain_warp_fractal_type**(value: DomainWarpFractalType)
 - DomainWarpFractalType **get_domain_warp_fractal_type**()
 
 The method for combining octaves into a fractal which is used to warp the space.
 
 ---
 
-[float](class_float.md#class-float) **domain_warp_frequency** = `0.05`
+float **domain_warp_frequency** = `0.05`
 
--  **set_domain_warp_frequency**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_domain_warp_frequency**()
+- void **set_domain_warp_frequency**(value: float)
+- float **get_domain_warp_frequency**()
 
 Frequency of the noise which warps the space. Low frequency results in smooth noise while high frequency results in rougher, more granular noise.
 
@@ -269,17 +270,17 @@ Frequency of the noise which warps the space. Low frequency results in smooth no
 
 DomainWarpType **domain_warp_type** = `0`
 
--  **set_domain_warp_type**(value: DomainWarpType)
+- void **set_domain_warp_type**(value: DomainWarpType)
 - DomainWarpType **get_domain_warp_type**()
 
 The warp algorithm.
 
 ---
 
-[float](class_float.md#class-float) **fractal_gain** = `0.5`
+float **fractal_gain** = `0.5`
 
--  **set_fractal_gain**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fractal_gain**()
+- void **set_fractal_gain**(value: float)
+- float **get_fractal_gain**()
 
 Determines the strength of each subsequent layer of noise in fractal noise.
 
@@ -287,28 +288,28 @@ A low value places more emphasis on the lower frequency base layers, while a hig
 
 ---
 
-[float](class_float.md#class-float) **fractal_lacunarity** = `2.0`
+float **fractal_lacunarity** = `2.0`
 
--  **set_fractal_lacunarity**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fractal_lacunarity**()
+- void **set_fractal_lacunarity**(value: float)
+- float **get_fractal_lacunarity**()
 
 Frequency multiplier between subsequent octaves. Increasing this value results in higher octaves producing noise with finer details and a rougher appearance.
 
 ---
 
-[int](class_int.md#class-int) **fractal_octaves** = `5`
+int **fractal_octaves** = `5`
 
--  **set_fractal_octaves**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_fractal_octaves**()
+- void **set_fractal_octaves**(value: int)
+- int **get_fractal_octaves**()
 
 The number of noise layers that are sampled to get the final value for fractal noise types.
 
 ---
 
-[float](class_float.md#class-float) **fractal_ping_pong_strength** = `2.0`
+float **fractal_ping_pong_strength** = `2.0`
 
--  **set_fractal_ping_pong_strength**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fractal_ping_pong_strength**()
+- void **set_fractal_ping_pong_strength**(value: float)
+- float **get_fractal_ping_pong_strength**()
 
 Sets the strength of the fractal ping pong type.
 
@@ -316,26 +317,26 @@ Sets the strength of the fractal ping pong type.
 
 FractalType **fractal_type** = `1`
 
--  **set_fractal_type**(value: FractalType)
+- void **set_fractal_type**(value: FractalType)
 - FractalType **get_fractal_type**()
 
 The method for combining octaves into a fractal.
 
 ---
 
-[float](class_float.md#class-float) **fractal_weighted_strength** = `0.0`
+float **fractal_weighted_strength** = `0.0`
 
--  **set_fractal_weighted_strength**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fractal_weighted_strength**()
+- void **set_fractal_weighted_strength**(value: float)
+- float **get_fractal_weighted_strength**()
 
 Higher weighting means higher octaves have less impact if lower octaves have a large impact.
 
 ---
 
-[float](class_float.md#class-float) **frequency** = `0.01`
+float **frequency** = `0.01`
 
--  **set_frequency**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_frequency**()
+- void **set_frequency**(value: float)
+- float **get_frequency**()
 
 The frequency for all noise types. Low frequency results in smooth noise while high frequency results in rougher, more granular noise.
 
@@ -343,25 +344,25 @@ The frequency for all noise types. Low frequency results in smooth noise while h
 
 NoiseType **noise_type** = `1`
 
--  **set_noise_type**(value: NoiseType)
+- void **set_noise_type**(value: NoiseType)
 - NoiseType **get_noise_type**()
 
 The noise algorithm used.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **offset** = `Vector3(0, 0, 0)`
+Vector3 **offset** = `Vector3(0, 0, 0)`
 
--  **set_offset**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_offset**()
+- void **set_offset**(value: Vector3)
+- Vector3 **get_offset**()
 
-Translate the noise input coordinates by the given [Vector3](class_vector3.md#class-vector3).
+Translate the noise input coordinates by the given Vector3.
 
 ---
 
-[int](class_int.md#class-int) **seed** = `0`
+int **seed** = `0`
 
--  **set_seed**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_seed**()
+- void **set_seed**(value: int)
+- int **get_seed**()
 
 The random number seed for all noise types.

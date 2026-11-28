@@ -4,14 +4,14 @@ This page gives an overview of the track types available for Godot's animation
 player node on top of the default property tracks.
 
 #### SEE ALSO
-We assume you already read [Introduction to the animation features](introduction.md#doc-introduction-animation), which covers
+We assume you already read [Introduction to the animation features](introduction.md), which covers
 the basics, including property tracks.
 
-![image](img/track_types.webp)
+![](img/track_types.webp)
 
 ## Property Track
 
-The most basic track type. See [Introduction to the animation features](introduction.md#doc-introduction-animation).
+The most basic track type. See [Introduction to the animation features](introduction.md).
 
 ## Position 3D / Rotation 3D / Scale 3D Track
 
@@ -23,7 +23,7 @@ It is designed for animations imported from external 3D models and can reduce re
 
 ## Blend Shape Track
 
-A blend shape track is optimized for animating blend shape in [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d).
+A blend shape track is optimized for animating blend shape in MeshInstance3D.
 
 It is designed for animations imported from external 3D models and can reduce resource capacity through compression.
 
@@ -42,22 +42,22 @@ the node's methods, right-click the timeline and select "Insert Key". A window
 opens with a list of available methods. Double-click one to finish creating the
 keyframe.
 
-![image](img/node_methods.webp)
+![](img/node_methods.webp)
 
 To change the method call or its arguments, click on the key and head to the
 inspector dock. There, you can change the method to call. If you expand the
 "Args" section, you will see a list of arguments you can edit.
 
-![image](img/node_method_args.webp)
+![](img/node_method_args.webp)
 
 To create such a track through code, pass a dictionary that contains the target method's name
 and parameters as the Variant for `key` in `Animation.track_insert_key()`. The keys and
 their expected values are as follows:
 
-| **Key**    | **Value**                                           |
-|------------|-----------------------------------------------------|
-| `"method"` | The name of the method as a `String`                |
-| `"args"`   | The arguments to pass to the function as an `Array` |
+| **Key** | **Value** |
+|---|---|
+| `"method"` | The name of the method as a `String` |
+| `"args"` | The arguments to pass to the function as an `Array` |
 
 GDScript
 
@@ -130,18 +130,24 @@ A bezier curve track is similar to a property track, except it allows you to
 animate a property's value using a bezier curve.
 
 #### NOTE
-Bezier curve track and property track cannot be blended in [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) and [AnimationTree](../../classes/class_animationtree.md#class-animationtree).
+Bezier curve track and property track cannot be blended in AnimationPlayer and AnimationTree.
 
 To create one, click "Add Track -> Bezier Curve Track". As with property tracks,
 you need to select a node and a property to animate. To open the bezier curve
 editor, click the curve icon to the right of the animation track.
 
-![image](img/bezier_curve_icon.webp)
+![](img/bezier_curve_icon.webp)
 
 In the editor, keys are represented by filled diamonds and the outlined
 diamonds connected to them by a line control curve's shape.
 
-![image](img/bezier_curves.webp)
+#### TIP
+For better precision while manually working with curves, you might want to alter
+the zoom levels of the editor. The slider on the bottom right of the editor can be used to
+zoom in and out on the time axis, you can also do that with `Ctrl + Shift + Mouse wheel`.
+Using `Ctrl + Alt + Mouse wheel` will zoom in and out on the Y axis
+
+![](img/bezier_curves.webp)
 
 While a keyframe is selected (not the handle), in the right click panel of the
 editor, you can select the handle mode:
@@ -154,7 +160,7 @@ editor, you can select the handle mode:
 - Mirrored: Makes the position of one manipulator perfectly mirror the other,
   including their distance to the key.
 
-![image](img/manipulator_modes.webp)
+![](img/manipulator_modes.webp)
 
 ## Audio Playback Track
 
@@ -167,14 +173,14 @@ To play a sound in your animation, drag and drop an audio file from the file
 system dock onto the animation track. You should see the waveform of your audio
 file in the track.
 
-![image](img/audio_track.webp)
+![](img/audio_track.webp)
 
 To remove a sound from the animation, you can right-click it and select "Delete
 Key(s)" or click on it and press the `Del` key.
 
-The blend mode allows you to choose whether or not to adjust the audio volume when blending in the [AnimationTree](../../classes/class_animationtree.md#class-animationtree).
+The blend mode allows you to choose whether or not to adjust the audio volume when blending in the AnimationTree.
 
-![image](img/blend_mode.webp)
+![](img/blend_mode.webp)
 
 ## Animation Playback Track
 
@@ -190,7 +196,7 @@ Then, select the animation player you want to associate with the track.
 To add an animation to the track, right-click on it and insert a key. Select the
 key you just created to select an animation in the inspector dock.
 
-![image](img/animation_player_animation.webp)
+![](img/animation_player_animation.webp)
 
 If an animation is already playing and you want to stop it early, you can create
 a key and have it set to [STOP] in the inspector.

@@ -10,7 +10,7 @@ do this in 2D and 3D.
 Godot stores all the low-level game information in servers, while the
 scene is only a frontend. As such, ray casting is generally a
 lower-level task. For simple raycasts, nodes like
-[RayCast3D](../../classes/class_raycast3d.md#class-raycast3d) and [RayCast2D](../../classes/class_raycast2d.md#class-raycast2d)
+RayCast3D and RayCast2D
 will work, as they return every frame what the result of a raycast
 is.
 
@@ -22,25 +22,25 @@ so a way to do this by code must exist.
 In the physics world, Godot stores all the low-level collision and
 physics information in a *space*. The current 2d space (for 2D Physics)
 can be obtained by accessing
-[CanvasItem.get_world_2d().space](../../classes/class_canvasitem.md#class-canvasitem-method-get-world-2d).
-For 3D, it's [Node3D.get_world_3d().space](../../classes/class_node3d.md#class-node3d-method-get-world-3d).
+CanvasItem.get_world_2d().space.
+For 3D, it's Node3D.get_world_3d().space.
 
-The resulting space [RID](../../classes/class_rid.md#class-rid) can be used in
-[PhysicsServer3D](../../classes/class_physicsserver3d.md#class-physicsserver3d) and
-[PhysicsServer2D](../../classes/class_physicsserver2d.md#class-physicsserver2d) respectively for 3D and 2D.
+The resulting space RID can be used in
+PhysicsServer3D and
+PhysicsServer2D respectively for 3D and 2D.
 
 ## Accessing space
 
 Godot physics runs by default in the same thread as game logic, but may
 be set to run on a separate thread to work more efficiently. Due to
 this, the only time accessing space is safe is during the
-[Node._physics_process()](../../classes/class_node.md#class-node-private-method-physics-process)
+Node._physics_process()
 callback. Accessing it from outside this function may result in an error
 due to space being *locked*.
 
 To perform queries into physics space, the
-[PhysicsDirectSpaceState2D](../../classes/class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d)
-and [PhysicsDirectSpaceState3D](../../classes/class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d)
+PhysicsDirectSpaceState2D
+and PhysicsDirectSpaceState3D
 must be used.
 
 Use the following code in 2D:
@@ -102,7 +102,7 @@ public override void _PhysicsProcess(double delta)
 ## Raycast query
 
 For performing a 2D raycast query, the method
-[PhysicsDirectSpaceState2D.intersect_ray()](../../classes/class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d-method-intersect-ray)
+PhysicsDirectSpaceState2D.intersect_ray()
 may be used. For example:
 
 GDScript
@@ -209,7 +209,7 @@ about the world around it. One problem with this is that the same character
 has a collider, so the ray will only detect its parent's collider,
 as shown in the following image:
 
-![image](img/raycast_falsepositive.webp)
+![](img/raycast_falsepositive.webp)
 
 To avoid self-intersection, the `intersect_ray()` parameters object can take an
 array of exceptions via its `exclude` property. This is an example of how to use it
@@ -285,23 +285,23 @@ public partial class MyCharacterBody2D : CharacterBody2D
 }
 ```
 
-See [Code example](physics_introduction.md#doc-physics-introduction-collision-layer-code-example) for details on how to set the collision mask.
+See [Code example](physics_introduction.md) for details on how to set the collision mask.
 
 ## 3D ray casting from screen
 
 Casting a ray from screen to 3D physics space is useful for object
 picking. There is not much need to do this because
-[CollisionObject3D](../../classes/class_collisionobject3d.md#class-collisionobject3d)
+CollisionObject3D
 has an "input_event" signal that will let you know when it was clicked,
 but in case there is any desire to do it manually, here's how.
 
-To cast a ray from the screen, you need a [Camera3D](../../classes/class_camera3d.md#class-camera3d)
+To cast a ray from the screen, you need a Camera3D
 node. A `Camera3D` can be in two projection modes: perspective and
 orthogonal. Because of this, both the ray origin and direction must be
 obtained. This is because `origin` changes in orthogonal mode, while
 `normal` changes in perspective mode:
 
-![image](img/raycast_projection.png)
+![](img/raycast_projection.png)
 
 To obtain it using a camera, the following code can be used:
 

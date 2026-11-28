@@ -5,7 +5,7 @@
 Godot has nodes to draw sprites, polygons, particles, text, and many other
 common game development needs. However, if you need something specific
 not covered with the standard nodes you can make any 2D node (for example,
-[Control](../../classes/class_control.md#class-control) or [Node2D](../../classes/class_node2d.md#class-node2d)-based)
+Control or Node2D-based)
 draw on screen using custom commands.
 
 Custom drawing in a 2D node is *really* useful. Here are some use cases:
@@ -21,10 +21,10 @@ Custom drawing in a 2D node is *really* useful. Here are some use cases:
 
 ## Drawing
 
-Add a script to any [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem)
-derived node, like [Control](../../classes/class_control.md#class-control) or
-[Node2D](../../classes/class_node2d.md#class-node2d). Then override the
-[\_draw()](../../classes/class_canvasitem.md#class-canvasitem-private-method-draw) function.
+Add a script to any CanvasItem
+derived node, like Control or
+Node2D. Then override the
+\_draw() function.
 
 GDScript
 
@@ -49,23 +49,23 @@ public partial class MyNode2D : Node2D
 }
 ```
 
-Draw commands are described in the [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem)
+Draw commands are described in the CanvasItem
 class reference. There are plenty of them and we will see some of them
 in the examples below.
 
 ## Updating
 
-The [\_draw](../../classes/class_canvasitem.md#class-canvasitem-private-method-draw) function is only called
+The \_draw function is only called
 once, and then the draw commands are cached and remembered, so further calls
 are unnecessary.
 
 If re-drawing is required because a variable or something else changed,
-call [CanvasItem.queue_redraw](../../classes/class_canvasitem.md#class-canvasitem-method-queue-redraw)
+call CanvasItem.queue_redraw
 in that same node and a new `_draw()` call will happen.
 
 Here is a little more complex example, where we have a texture variable
 that can be modified at any time, and using a
-[setter](../scripting/gdscript/gdscript_basics.md#doc-gdscript-basics-setters-getters), it forces a redraw
+[setter](../scripting/gdscript/gdscript_basics.md), it forces a redraw
 of the texture when modified:
 
 GDScript
@@ -120,8 +120,8 @@ When changing the `Texture` property value while the previous script is
 running, the texture will also change automatically.
 
 In some cases, we may need to redraw every frame. For this,
-call [queue_redraw](../../classes/class_canvasitem.md#class-canvasitem-method-queue-redraw)
-from the [\_process](../../classes/class_node.md#class-node-private-method-process) method, like this:
+call queue_redraw
+from the \_process method, like this:
 
 GDScript
 
@@ -160,15 +160,15 @@ The drawing API uses the CanvasItem's coordinate system, not necessarily pixel
 coordinates. This means `_draw()` uses the coordinate space created after
 applying the CanvasItem's transform. Additionally, you can apply a custom
 transform on top of it by using
-[draw_set_transform](../../classes/class_canvasitem.md#class-canvasitem-method-draw-set-transform) or
-[draw_set_transform_matrix](../../classes/class_canvasitem.md#class-canvasitem-method-draw-set-transform-matrix).
+draw_set_transform or
+draw_set_transform_matrix.
 
-When using [draw_line](../../classes/class_canvasitem.md#class-canvasitem-method-draw-line), you should
+When using draw_line, you should
 consider the width of the line. When using a width that is an odd size, the
 position of the start and end points should be shifted by `0.5` to keep the
 line centered, as shown below.
 
-![image](img/draw_line.png)
+![](img/draw_line.png)
 
 GDScript
 
@@ -190,10 +190,10 @@ public override void _Draw()
 }
 ```
 
-The same applies to the [draw_rect](../../classes/class_canvasitem.md#class-canvasitem-method-draw-rect)
+The same applies to the draw_rect
 method with `filled = false`.
 
-![image](img/draw_rect.png)
+![](img/draw_rect.png)
 
 GDScript
 
@@ -219,20 +219,20 @@ public override void _Draw()
 
 ## Antialiased drawing
 
-Godot offers method parameters in [draw_line](../../classes/class_canvasitem.md#class-canvasitem-method-draw-line)
+Godot offers method parameters in draw_line
 to enable antialiasing, but not all custom drawing methods offer this `antialiased`
 parameter.
 
 For custom drawing methods that don't provide an `antialiased` parameter,
 you can enable 2D MSAA instead, which affects rendering in the entire viewport.
 This provides high-quality antialiasing, but a higher performance cost and only
-on specific elements. See [2D antialiasing](2d_antialiasing.md#doc-2d-antialiasing) for more information.
+on specific elements. See [2D antialiasing](2d_antialiasing.md) for more information.
 
 Here is a comparison of a line of minimal width (`width=-1`) drawn with
 `antialiased=false`, `antialiased=true`, and `antialiased=false` with
 2D MSAA 2x, 4x, and 8x enabled.
 
-![image](img/draw_antialiasing_options.webp)
+![](img/draw_antialiasing_options.webp)
 
 ## Tools
 
@@ -240,10 +240,10 @@ Drawing your own nodes might also be desired while running them in the
 editor. This can be used as a preview or visualization of some feature or
 behavior.
 
-To do this, you can use the [tool annotation](../scripting/gdscript/gdscript_basics.md#doc-gdscript-tool-mode)
+To do this, you can use the [tool annotation](../scripting/gdscript/gdscript_basics.md)
 on both GDScript and C#. See
 the example below and
-[Running code in the editor](../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor) for more information.
+[Running code in the editor](../plugins/running_code_in_the_editor.md) for more information.
 
 ## Example 1: drawing a custom shape
 
@@ -257,13 +257,13 @@ You will have to code a function to perform this and draw it yourself.
 The following instructions use a fixed set of coordinates that could be too small
 for high resolution screens (larger than 1080p). If that is your case, and the
 drawing is too small consider increasing your window scale in the project setting
-[Display > Window > Stretch > Scale](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-stretch-scale)
+Display > Window > Stretch > Scale
 to adjust the project to a higher resolution (a 2 or 4 scale tends to work well).
 
 ### Drawing a custom polygon shape
 
 While there is a dedicated node to draw custom polygons (
-[Polygon2D](../../classes/class_polygon2d.md#class-polygon2d)), we will use in this case exclusively lower
+Polygon2D), we will use in this case exclusively lower
 level drawing functions to combine them on the same node and be able to create
 more complex shapes later on.
 
@@ -364,7 +364,7 @@ public override void _Ready()
 ```
 
 To finally draw our first shape, we will use the method
-[draw_polygon](../../classes/class_canvasitem.md#class-canvasitem-method-draw-polygon)
+draw_polygon
 and pass the points (as an array of Vector2 coordinates) and its color,
 like this:
 
@@ -392,7 +392,7 @@ public override void _Draw()
 
 When running it you should see something like this:
 
-![image](img/draw_godot_logo_polygon.webp)
+![](img/draw_godot_logo_polygon.webp)
 
 Note the lower part of the logo looks segmented- this is because a low
 amount of points were used to define that part. To simulate a smooth curve,
@@ -464,7 +464,7 @@ public override void _Ready()
 ```
 
 And finally we will use the method
-[draw_polyline](../../classes/class_canvasitem.md#class-canvasitem-method-draw-polyline) to actually
+draw_polyline to actually
 draw the line, like this:
 
 GDScript
@@ -499,7 +499,7 @@ public override void _Draw()
 
 You should get the following output:
 
-![image](img/draw_godot_logo_polyline.webp)
+![](img/draw_godot_logo_polyline.webp)
 
 Unlike `draw_polygon()`, polylines can only have a single unique color
 for all its points (the second argument). This method has 2 additional
@@ -512,7 +512,7 @@ resulting in the latest shapes hiding earlier ones if they overlap. In this
 case we want the mouth drawn over the head, so we put it afterwards.
 
 Notice how we can define colors in different ways, either with a hexadecimal
-code or a predefined color name. Check the class [Color](../../classes/class_color.md#class-color) for other
+code or a predefined color name. Check the class Color for other
 constants and ways to define Colors.
 
 ### Drawing circles
@@ -521,8 +521,8 @@ To create the eyes, we are going to add 4 additional calls to draw the eye
 shapes, in different sizes, colors and positions.
 
 To draw a circle, you position it based on its center using the
-[draw_circle](../../classes/class_canvasitem.md#class-canvasitem-method-draw-circle) method. The first
-parameter is a [Vector2](../../classes/class_vector2.md#class-vector2) with the coordinates of its center, the second is
+draw_circle method. The first
+parameter is a Vector2 with the coordinates of its center, the second is
 its radius, and the third is its color:
 
 GDScript
@@ -565,17 +565,17 @@ public override void _Draw()
 
 When executing it, you should have something like this:
 
-![image](img/draw_godot_logo_circle.webp)
+![](img/draw_godot_logo_circle.webp)
 
 For partial, unfilled arcs (portions of a circle shape between certain
 arbitrary angles), you can use the method
-[draw_arc](../../classes/class_canvasitem.md#class-canvasitem-method-draw-arc).
+draw_arc.
 
 ### Drawing lines
 
 To draw the final shape (the nose) we will use a line to approximate it.
 
-[draw_line](../../classes/class_canvasitem.md#class-canvasitem-method-draw-line) can be used to draw
+draw_line can be used to draw
 a single segment by providing its start and end coordinates as arguments,
 like this:
 
@@ -622,20 +622,20 @@ public override void _Draw()
 
 You should now be able to see the following shape on screen:
 
-![image](img/draw_godot_logo_line.webp)
+![](img/draw_godot_logo_line.webp)
 
 Note that if multiple unconnected lines are going to be drawn at the same time,
 you may get additional performance by drawing all of them in a single call, using
-the [draw_multiline](../../classes/class_canvasitem.md#class-canvasitem-method-draw-multiline) method.
+the draw_multiline method.
 
 ### Drawing text
 
-While using the [Label](../../classes/class_label.md#class-label) Node is the most common way to add
+While using the Label Node is the most common way to add
 text to your application, the low-level \_draw function includes functionality
 to add text to your custom Node drawing. We will use it to add the name "GODOT"
 under the robot head.
 
-We will use the [draw_string](../../classes/class_canvasitem.md#class-canvasitem-method-draw-string) method
+We will use the draw_string method
 to do it, like this:
 
 GDScript
@@ -693,10 +693,10 @@ parameters: font, position, text, horizontal alignment, width, and font size.
 
 You should see the following on your screen:
 
-![image](img/draw_godot_logo_text.webp)
+![](img/draw_godot_logo_text.webp)
 
 Additional parameters as well as other methods related to text and characters
-can be found on the [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) class reference.
+can be found on the CanvasItem class reference.
 
 ### Show the drawing while editing
 
@@ -706,7 +706,7 @@ also like to show your custom Node2D or control on the editor, to position
 and scale it appropriately, like most other nodes do.
 
 To show the logo directly on the editor (without running it), you can use the
-[@tool](../scripting/gdscript/gdscript_basics.md#doc-gdscript-tool-mode) annotation to request the custom drawing
+[@tool](../scripting/gdscript/gdscript_basics.md) annotation to request the custom drawing
 of the node to also appear while editing, like this:
 
 GDScript
@@ -781,7 +781,7 @@ While we could rewrite all of the points' coordinates to be centered around
 `(0, 0)`, including negative coordinates, that would be a lot of work.
 
 One possible way to work around this is to use the lower level
-[draw_set_transform](../../classes/class_canvasitem.md#class-canvasitem-method-draw-set-transform)
+draw_set_transform
 method to fix this issue, translating all points in the CanvasItem's own space,
 and then moving it back to its original place with a regular node transform,
 either in the editor or in code, like this:
@@ -818,13 +818,13 @@ public override void _Draw()
 
 This is the result, rotating around a pivot now on `(60, 60)`:
 
-![image](img/draw_godot_rotation.webp)
+![](img/draw_godot_rotation.webp)
 
 If what we wanted to animate was a property inside the `_draw()` call, we must remember to
 call `queue_redraw()` to force a refresh, as otherwise it would not be updated on screen.
 
 For example, this is how we can make the robot appear to open and close its mouth, by
-changing the width of its mouth line follow a sinusoidal ([sin](../../classes/class_@globalscope.md#class-globalscope-method-sin)) curve:
+changing the width of its mouth line follow a sinusoidal (sin) curve:
 
 GDScript
 
@@ -868,12 +868,12 @@ public override void _Draw()
 
 It will look somewhat like this when run:
 
-![image](img/draw_godot_mouth_animation.webp)
+![](img/draw_godot_mouth_animation.webp)
 
 Please note that `_mouth_width` is a user defined property like any other
 and it or any other used as a drawing argument can be animated using more
-standard and high-level methods such as a [Tween](../../classes/class_tween.md#class-tween) or an
-[AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) Node. The only difference is
+standard and high-level methods such as a Tween or an
+AnimationPlayer Node. The only difference is
 that a `queue_redraw()` call is needed to apply those changes so they get
 shown on screen.
 
@@ -884,10 +884,10 @@ custom shapes and animations. This could have some advantages, such as using
 exact coordinates and vectors for drawing, rather than bitmaps -which means
 they will scale well when transformed on screen. In some cases, similar results
 could be achieved composing higher level functionality with nodes such as
-[sprites](../../classes/class_sprite2d.md#class-sprite2d) or
-[AnimatedSprites](../../classes/class_animatedsprite2d.md#class-animatedsprite2d) loading SVG resources (which are
+sprites or
+AnimatedSprites loading SVG resources (which are
 also images defined with vectors) and the
-[AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) node.
+AnimationPlayer node.
 
 In other cases that will not be possible because we will not know what the
 resulting graphical representation will be before running the code. Here we
@@ -956,7 +956,7 @@ public partial class MyNode2DLine : Node2D
 
 In this example we obtain the position of the mouse in the default viewport
 every frame with the method
-[get_mouse_position](../../classes/class_viewport.md#class-viewport-method-get-mouse-position). If the
+get_mouse_position. If the
 position has changed since the last draw request (a small optimization to
 avoid redrawing on every frame)- we will schedule a redraw. Our `_draw()`
 method only has one line: requesting the drawing of a green line of
@@ -967,7 +967,7 @@ with the corresponding properties.
 
 It should look like this when run:
 
-![image](img/draw_line_between_2_points.webp)
+![](img/draw_line_between_2_points.webp)
 
 ### Drawing an arc between 2 points
 
@@ -1020,10 +1020,10 @@ public partial class MyNode2DLine : Node2D
 }
 ```
 
-![image](img/draw_dynamic_exported_properties.webp)
+![](img/draw_dynamic_exported_properties.webp)
 
 To draw the arc, we can use the method
-[draw_arc](../../classes/class_canvasitem.md#class-canvasitem-method-draw-arc). There are many
+draw_arc. There are many
 arcs that pass through 2 points, so we will chose for this example
 the semicircle that has its center in the middle point between the 2 initial
 points.
@@ -1084,7 +1084,7 @@ upside-down).
 The result should be something like this, with the arc going down and
 between the points:
 
-![image](img/draw_arc_between_2_points.webp)
+![](img/draw_arc_between_2_points.webp)
 
 Feel free to play with the parameters in the inspector to obtain different
 results: change the color, the width, the antialiasing, and increase the

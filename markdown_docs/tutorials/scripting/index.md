@@ -5,7 +5,7 @@ in Godot.
 
 Here, you will find information that is not already covered in more specific
 sections. For instance, to learn about inputs, we recommend you to read
-[Inputs](../inputs/index.md#toc-learn-features-inputs).
+[Inputs](../inputs/index.md).
 
 ### Programming languages
 

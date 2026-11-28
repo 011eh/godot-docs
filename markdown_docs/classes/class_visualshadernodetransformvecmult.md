@@ -1,8 +1,8 @@
 # VisualShaderNodeTransformVecMult
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-Multiplies a [Transform3D](class_transform3d.md#class-transform3d) and a [Vector3](class_vector3.md#class-vector3) within the visual shader graph.
+Multiplies a Transform3D and a Vector3 within the visual shader graph.
 
 ## Description
 
@@ -10,8 +10,9 @@ A multiplication operation on a transform (4×4 matrix) and a vector, with suppo
 
 ## Properties
 
-| Operator   | operator   | `0`   |
-|---------------------------------------------------------------|-------------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Operator | operator | `0` |
 
 ---
 
@@ -45,7 +46,7 @@ Represents the size of the Operator enum.
 
 Operator **operator** = `0`
 
--  **set_operator**(value: Operator)
+- void **set_operator**(value: Operator)
 - Operator **get_operator**()
 
 The multiplication type to be performed.

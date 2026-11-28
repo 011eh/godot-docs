@@ -2,7 +2,7 @@ import os, re, sys
 
 root = 'markdown_docs'
 imgroot = os.path.join(root, 'img')
-exts = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp')
+exts = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.webm', '.mp4', '.ogv')
 link_re = re.compile(r'!?\[[^\]]*\]\(([^)\s]+?)(?:\s+"[^"]*")?\)')
 
 on_disk = set(os.listdir(imgroot))

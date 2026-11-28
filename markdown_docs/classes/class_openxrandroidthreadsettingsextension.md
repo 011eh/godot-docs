@@ -1,6 +1,6 @@
 # OpenXRAndroidThreadSettingsExtension
 
-**Inherits:** [OpenXRExtensionWrapper](class_openxrextensionwrapper.md#class-openxrextensionwrapper) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRExtensionWrapper **<** Object
 
 Wraps the [XR_KHR_android_thread_settings](https://registry.khronos.org/OpenXR/specs/1.1/html/xrspec.html#XR_KHR_android_thread_settings) extension.
 
@@ -10,8 +10,9 @@ For XR to be comfortable, it is important for applications to deliver frames qui
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | set_application_thread_type(thread_type: ThreadType, thread_id: [int](class_int.md#class-int) = 0)   |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| bool | set_application_thread_type(thread_type: ThreadType, thread_id: int = 0) |
 
 ---
 
@@ -39,10 +40,10 @@ Hints to the XR runtime that the thread is doing background graphics device task
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **set_application_thread_type**(thread_type: ThreadType, thread_id: [int](class_int.md#class-int) = 0)
+bool **set_application_thread_type**(thread_type: ThreadType, thread_id: int = 0)
 
 Sets the thread type of the given thread, so that the XR runtime can adjust its scheduling priority accordingly.
 
 `thread_id` refers to the OS thread id (ie from `gettid()`). When `thread_id` is `0`, it will set the thread type of the current thread.
 
-**NOTE:** The id returned by [Thread.get_id()](class_thread.md#class-thread-method-get-id) is incompatible with `thread_id`.
+**NOTE:** The id returned by Thread.get_id() is incompatible with `thread_id`.

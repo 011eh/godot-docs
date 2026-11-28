@@ -65,13 +65,13 @@ pass.
 The first important change in the mobile renderer is that the mobile renderer
 does not use the RGBA16F texture formats that the desktop (Forward+) renderer does.
 Instead, it uses an R10G10B10A2 UNORM texture format unless the
-[rendering/viewport/hdr_2d](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d)
+rendering/viewport/hdr_2d
 project setting is enabled. This halves the bandwidth required and has further improvements,
 as mobile hardware often further optimizes for 32-bit formats.
 The tradeoff is that by default, the mobile renderer has limited HDR
 capabilities due to the reduced precision and maximum values in the color data.
 
-When the [rendering/viewport/hdr_2d](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d)
+When the rendering/viewport/hdr_2d
 project setting is enabled, the mobile renderer uses the same RGBA16F renderers as Forward+.
 This allows for full HDR support, but also increases bandwidth usage and can reduce
 performance on mobile GPUs or integrated graphics.
@@ -96,7 +96,7 @@ bandwidth usage. This is especially noticeable on low-end GPUs, integrated
 graphics or in VR applications.
 
 Given its low-end focus, this rendering method does not provide high-end
-rendering features such as SDFGI and [Volumetric fog and fog volumes](../../tutorials/3d/volumetric_fog.md#doc-volumetric-fog). Several
+rendering features such as SDFGI and [Volumetric fog and fog volumes](../../tutorials/3d/volumetric_fog.md). Several
 post-processing effects are also not available.
 
 ### Compatibility
@@ -185,8 +185,8 @@ used with Direct3D 12.
 
 Core shaders are shared with the
 Vulkan renderer. Shaders are transpiled from
- to
- using
+SPIR-V to
+DXIL using
 Mesa NIR ([more information](https://godotengine.org/article/d3d12-adventures-in-shaderland/)).
 
 **This driver is still experimental and only available in Godot 4.3 and later.**
@@ -205,7 +205,7 @@ Both the Forward+ and Mobile Rendering methods can be
 used with Metal.
 
 Core shaders are shared with the
-Vulkan renderer. Shaders are transpiled from GLSL to 
+Vulkan renderer. Shaders are transpiled from GLSL to MSL
 using SPIRV-Cross.
 
 Godot also supports Metal rendering via [MoltenVK](https://github.com/KhronosGroup/MoltenVK),
@@ -285,14 +285,14 @@ RenderingDevice presents a similar level of abstraction as WebGPU.
 
 This diagram represents the structure of rendering classes in Godot, including the RenderingDevice abstraction:
 
-![image](img/rendering_architecture_diagram.webp)
+![](img/rendering_architecture_diagram.webp)
 
 [View at full size](https://raw.githubusercontent.com/godotengine/godot-docs/master/engine_details/architecture/img/rendering_architecture_diagram.webp)
 
 ## Core shaders
 
 While shaders in Godot projects are written using a
-[custom language inspired by GLSL](../../tutorials/shaders/shader_reference/shading_language.md#doc-shading-language), core shaders are
+[custom language inspired by GLSL](../../tutorials/shaders/shader_reference/shading_language.md), core shaders are
 written directly in GLSL.
 
 These core shaders are embedded in the editor and export template binaries at
@@ -316,7 +316,7 @@ shaders must be kept as simple as possible to avoid performance issues and
 ensure shader compilation doesn't become too slow.
 
 If you use `if` branching in a shader, performance may decrease as
- usage will increase in the
+VGPR usage will increase in the
 shader. This happens even if all pixels evaluate to `true` or `false` in
 a given frame.
 
@@ -368,8 +368,8 @@ emulate this when using the Compatibility renderer, or to perform 2D
 resolution scaling.
 
 2D and 3D are rendered to separate buffers, as 2D rendering in Godot is performed
-in  sRGB-space while 3D rendering uses
- linear space.
+in LDR sRGB-space while 3D rendering uses
+HDR linear space.
 
 The color format used for 2D rendering is RGB8 (RGBA8 if the **Transparent**
 property on the Viewport is enabled). 3D rendering uses a 24-bit unsigned
@@ -483,7 +483,7 @@ technique.
 ### Shadow mapping
 
 Both Forward+ and Mobile methods use
- to filter shadow maps and create a
+PCF to filter shadow maps and create a
 soft penumbra. Instead of using a fixed PCF pattern, these methods use a vogel
 disk pattern which allows for changing the number of samples and smoothly
 changing the quality.
@@ -661,7 +661,7 @@ for more information.
 ### Sky rendering
 
 #### SEE ALSO
-[Sky shaders](../../tutorials/shaders/shader_reference/sky_shader.md#doc-sky-shader)
+[Sky shaders](../../tutorials/shaders/shader_reference/sky_shader.md)
 
 Godot supports using shaders to render the sky background. The radiance map
 (which is used to provide ambient light and reflections for PBR materials) is
@@ -689,7 +689,7 @@ article.
 Only available in the Forward+ renderer, not the Mobile or Compatibility renderers.
 
 #### SEE ALSO
-[Fog shaders](../../tutorials/shaders/shader_reference/fog_shader.md#doc-fog-shader)
+[Fog shaders](../../tutorials/shaders/shader_reference/fog_shader.md)
 
 Godot supports a frustum-aligned voxel (froxel) approach to volumetric fog
 rendering. As opposed to a post-processing filter, this approach is more

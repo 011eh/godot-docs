@@ -5,10 +5,10 @@ They work similar to how physics layers control collision between collision obje
 
 NavigationLayers can be named in the **ProjectSettings** the same as physics layers or visual layers.
 
-![image](img/navigationlayers_naming.png)
+![](img/navigationlayers_naming.png)
 
 If a region has not a single compatible navigation layer with the `navigation_layers` parameter of a path query this regions navigation mesh will be skipped in pathfinding.
-See [Using NavigationPaths](navigation_using_navigationpaths.md#doc-navigation-using-navigationpaths) for more information on querying the NavigationServer for paths.
+See [Using NavigationPaths](navigation_using_navigationpaths.md) for more information on querying the NavigationServer for paths.
 
 NavigationLayers are a single `int` value that is used as a **bitmask**.
 Many navigation related nodes have `set_navigation_layer_value()` and

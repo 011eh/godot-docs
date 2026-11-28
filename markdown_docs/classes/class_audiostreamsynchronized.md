@@ -1,6 +1,6 @@
 # AudioStreamSynchronized
 
-**Inherits:** [AudioStream](class_audiostream.md#class-audiostream) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStream **<** Resource **<** RefCounted **<** Object
 
 Stream that can be fitted with sub-streams, which will be played in-sync.
 
@@ -14,16 +14,18 @@ This is a stream that can be fitted with sub-streams, which will be played in-sy
 
 ## Properties
 
-| [int](class_int.md#class-int)   | stream_count   | `0`   |
-|---------------------------------|------------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | stream_count | `0` |
 
 ## Methods
 
-| [AudioStream](class_audiostream.md#class-audiostream)   | get_sync_stream(stream_index: [int](class_int.md#class-int))                                                                      |
-|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)                     | get_sync_stream_volume(stream_index: [int](class_int.md#class-int))                                                        |
-|                                                         | set_sync_stream(stream_index: [int](class_int.md#class-int), audio_stream: [AudioStream](class_audiostream.md#class-audiostream)) |
-|                                                         | set_sync_stream_volume(stream_index: [int](class_int.md#class-int), volume_db: [float](class_float.md#class-float))        |
+| | |
+|---|---|
+| AudioStream | get_sync_stream(stream_index: int) const |
+| float | get_sync_stream_volume(stream_index: int) const |
+| void | set_sync_stream(stream_index: int, audio_stream: AudioStream) |
+| void | set_sync_stream_volume(stream_index: int, volume_db: float) |
 
 ---
 
@@ -37,10 +39,10 @@ Maximum amount of streams that can be synchronized.
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **stream_count** = `0`
+int **stream_count** = `0`
 
--  **set_stream_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stream_count**()
+- void **set_stream_count**(value: int)
+- int **get_stream_count**()
 
 Set the total amount of streams that will be played back synchronized.
 
@@ -48,24 +50,24 @@ Set the total amount of streams that will be played back synchronized.
 
 ## Method Descriptions
 
-[AudioStream](class_audiostream.md#class-audiostream) **get_sync_stream**(stream_index: [int](class_int.md#class-int))
+AudioStream **get_sync_stream**(stream_index: int) const
 
 Get one of the synchronized streams, by index.
 
 ---
 
-[float](class_float.md#class-float) **get_sync_stream_volume**(stream_index: [int](class_int.md#class-int))
+float **get_sync_stream_volume**(stream_index: int) const
 
 Get the volume of one of the synchronized streams, by index.
 
 ---
 
- **set_sync_stream**(stream_index: [int](class_int.md#class-int), audio_stream: [AudioStream](class_audiostream.md#class-audiostream))
+void **set_sync_stream**(stream_index: int, audio_stream: AudioStream)
 
 Set one of the synchronized streams, by index.
 
 ---
 
- **set_sync_stream_volume**(stream_index: [int](class_int.md#class-int), volume_db: [float](class_float.md#class-float))
+void **set_sync_stream_volume**(stream_index: int, volume_db: float)
 
 Set the volume of one of the synchronized streams, by index.

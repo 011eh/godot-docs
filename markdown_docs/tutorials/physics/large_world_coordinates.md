@@ -48,27 +48,28 @@ floating-point number:
 - **Single-precision float range (represent all integers):** Between -16,777,216 and 16,777,216
 - **Double-precision float range (represent all integers):** Between -9 quadrillion and 9 quadrillion
 
-| Range            | Single step   | Double step           | Comment                                                                                                                                           |
-|------------------|---------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| [1; 2]           | ~0.0000001    | ~1e-15                | Precision becomes greater near 0.0 (this table is abbreviated).                                                                                   |
-| [2; 4]           | ~0.0000002    | ~1e-15                |                                                                                                                                                   |
-| [4; 8]           | ~0.0000005    | ~1e-15                |                                                                                                                                                   |
-| [8; 16]          | ~0.000001     | ~1e-14                |                                                                                                                                                   |
-| [16; 32]         | ~0.000002     | ~1e-14                |                                                                                                                                                   |
-| [32; 64]         | ~0.000004     | ~1e-14                |                                                                                                                                                   |
-| [64; 128]        | ~0.000008     | ~1e-13                |                                                                                                                                                   |
-| [128; 256]       | ~0.000015     | ~1e-13                |                                                                                                                                                   |
-| [256; 512]       | ~0.00003      | ~1e-13                |                                                                                                                                                   |
-| [512; 1024]      | ~0.00006      | ~1e-12                |                                                                                                                                                   |
-| [1024; 2048]     | ~0.0001       | ~1e-12                |                                                                                                                                                   |
-| [2048; 4096]     | ~0.0002       | ~1e-12                | Maximum *recommended* single-precision range for a first-person 3D game<br/>without rendering artifacts or physics glitches.                      |
-| [4096; 8192]     | ~0.0005       | ~1e-12                | Maximum *recommended* single-precision range for a third-person 3D game<br/>without rendering artifacts or physics glitches.                      |
-| [8192; 16384]    | ~0.001        | ~1e-12                |                                                                                                                                                   |
-| [16384; 32768]   | ~0.0019       | ~1e-11                | Maximum *recommended* single-precision range for a top-down 3D game<br/>without rendering artifacts or physics glitches.                          |
-| [32768; 65536]   | ~0.0039       | ~1e-11                | Maximum *recommended* single-precision range for any 3D game. Double<br/>precision (large world coordinates) is usually required past this point. |
-| [65536; 131072]  | ~0.0078       | ~1e-11                |                                                                                                                                                   |
-| [131072; 262144] | ~0.0156       | ~1e-10                |                                                                                                                                                   |
-| > 262144         | > ~0.0313     | ~1e-10 (0.0000000001) | Double-precision remains far more precise than single-precision<br/>past this value.                                                              |
+| | | | |
+|---|---|---|---|
+| Range | Single step | Double step | Comment |
+| [1; 2] | ~0.0000001 | ~1e-15 | Precision becomes greater near 0.0 (this table is abbreviated). |
+| [2; 4] | ~0.0000002 | ~1e-15 | |
+| [4; 8] | ~0.0000005 | ~1e-15 | |
+| [8; 16] | ~0.000001 | ~1e-14 | |
+| [16; 32] | ~0.000002 | ~1e-14 | |
+| [32; 64] | ~0.000004 | ~1e-14 | |
+| [64; 128] | ~0.000008 | ~1e-13 | |
+| [128; 256] | ~0.000015 | ~1e-13 | |
+| [256; 512] | ~0.00003 | ~1e-13 | |
+| [512; 1024] | ~0.00006 | ~1e-12 | |
+| [1024; 2048] | ~0.0001 | ~1e-12 | |
+| [2048; 4096] | ~0.0002 | ~1e-12 | Maximum *recommended* single-precision range for a first-person 3D game<br/>without rendering artifacts or physics glitches. |
+| [4096; 8192] | ~0.0005 | ~1e-12 | Maximum *recommended* single-precision range for a third-person 3D game<br/>without rendering artifacts or physics glitches. |
+| [8192; 16384] | ~0.001 | ~1e-12 | |
+| [16384; 32768] | ~0.0019 | ~1e-11 | Maximum *recommended* single-precision range for a top-down 3D game<br/>without rendering artifacts or physics glitches. |
+| [32768; 65536] | ~0.0039 | ~1e-11 | Maximum *recommended* single-precision range for any 3D game. Double<br/>precision (large world coordinates) is usually required past this point. |
+| [65536; 131072] | ~0.0078 | ~1e-11 | |
+| [131072; 262144] | ~0.0156 | ~1e-10 | |
+| > 262144 | > ~0.0313 | ~1e-10 (0.0000000001) | Double-precision remains far more precise than single-precision<br/>past this value. |
 
 When using single-precision floats, it is possible to go past the suggested
 ranges, but more visible artifacting will occur and physics glitches will be
@@ -83,8 +84,8 @@ article for more information.
 Large world coordinates (also known as **double-precision physics**) increase
 the precision level of all floating-point computations within the engine.
 
-By default, [float](../../classes/class_float.md#class-float) is 64-bit in GDScript, but [Vector2](../../classes/class_vector2.md#class-vector2),
-[Vector3](../../classes/class_vector3.md#class-vector3) and [Vector4](../../classes/class_vector4.md#class-vector4) are 32-bit. This means that the
+By default, float is 64-bit in GDScript, but Vector2,
+Vector3 and Vector4 are 32-bit. This means that the
 precision of vector types is much more limited. To resolve this, we can increase
 the number of bits used to represent a floating-point number in a Vector type.
 This results in an *exponential* increase in precision, which means the final
@@ -147,7 +148,7 @@ you can skip the compilation of debug export templates. In any case, you'll need
 to compile an editor build so you can test your large precision world without
 having to export the project every time.
 
-See the [Compiling](../../engine_details/development/compiling/index.md#toc-devel-compiling) section for compiling
+See the [Compiling](../../engine_details/development/compiling/index.md) section for compiling
 instructions for each target platform. You will need to add the `precision=double`
 SCons option when compiling the editor and export templates.
 
@@ -158,13 +159,13 @@ presets in the Export dialog.
 
 ## Compatibility between single-precision and double-precision builds
 
-When saving a *binary* resource using the [ResourceSaver](../../classes/class_resourcesaver.md#class-resourcesaver) singleton,
+When saving a *binary* resource using the ResourceSaver singleton,
 a special flag is stored in the file if the resource was saved using a build
 that uses double-precision numbers. As a result, all binary resources will
 change on disk when you switch to a double-precision build and save over them.
 
 Both single-precision and double-precision builds support using the
-[ResourceLoader](../../classes/class_resourceloader.md#class-resourceloader) singleton on resources that use this special flag.
+ResourceLoader singleton on resources that use this special flag.
 This means single-precision builds can load resources saved using
 double-precision builds and vice versa. Text-based resources don't store a
 double-precision flag, as they don't require such a flag for correct reading.
@@ -186,13 +187,13 @@ double-precision flag, as they don't require such a flag for correct reading.
 Since 3D rendering shaders don't actually use double-precision floats, there are
 some limitations when it comes to 3D rendering precision:
 
-- [Triplanar mapping](../3d/standard_material_3d.md#doc-standard-material-3d-triplanar-mapping) doesn't
+- [Triplanar mapping](../3d/standard_material_3d.md) doesn't
   benefit from increased precision. Materials using triplanar mapping will exhibit
   visible jittering when far away from the world origin.
-- [GPUParticles3D](../../classes/class_gpuparticles3d.md#class-gpuparticles3d) nodes with **Local Coords** disabled will not benefit
+- GPUParticles3D nodes with **Local Coords** disabled will not benefit
   from increased precision. This can cause visible particle snapping to occur
   when far away from the world origin. Nodes with **Local Coords** enabled,
-  as well as [CPUParticles3D](../../classes/class_cpuparticles3d.md#class-cpuparticles3d) nodes, will still benefit from increased precision.
+  as well as CPUParticles3D nodes, will still benefit from increased precision.
 - Shaders using the `skip_vertex_transform` or `world_vertex_coords` render modes
   don't benefit from increased precision.
 - In double-precision builds, world space coordinates in a shader `fragment()`
@@ -202,7 +203,7 @@ some limitations when it comes to 3D rendering precision:
   ```
 
   Instead, calculate the world space coordinates in the `vertex()` function and
-  pass them using a [varying](../shaders/shader_reference/shading_language.md#doc-shading-language-varyings), for example:
+  pass them using a [varying](../shaders/shader_reference/shading_language.md), for example:
   ```glsl
   varying vec3 world;
   void vertex() {

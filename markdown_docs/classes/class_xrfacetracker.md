@@ -2,7 +2,7 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [XRTracker](class_xrtracker.md#class-xrtracker) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRTracker **<** RefCounted **<** Object
 
 A tracked face.
 
@@ -10,7 +10,7 @@ A tracked face.
 
 An instance of this object represents a tracked face and its corresponding blend shapes. The blend shapes come from the [Unified Expressions](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/unified-blendshapes) standard, and contain extended details and visuals for each blend shape. Additionally the [Tracking Standard Comparison](https://docs.vrcft.io/docs/tutorial-avatars/tutorial-avatars-extras/compatibility/overview) page documents the relationship between Unified Expressions and other standards.
 
-As face trackers are turned on they are registered with the [XRServer](class_xrserver.md#class-xrserver).
+As face trackers are turned on they are registered with the XRServer.
 
 ## Tutorials
 
@@ -18,15 +18,17 @@ As face trackers are turned on they are registered with the [XRServer](class_xrs
 
 ## Properties
 
-| [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array)   | blend_shapes   | `PackedFloat32Array()`                                                         |
-|------------------------------------------------------------------------------|--------------------------------------------------------------|--------------------------------------------------------------------------------|
-| [TrackerType](class_xrserver.md#enum-xrserver-trackertype)                   | type                                                         | `64` (overrides [XRTracker](class_xrtracker.md#class-xrtracker-property-type)) |
+| | | |
+|---|---|---|
+| PackedFloat32Array | blend_shapes | `PackedFloat32Array()` |
+| TrackerType | type | `64` (overrides XRTracker) |
 
 ## Methods
 
-| [float](class_float.md#class-float)   | get_blend_shape(blend_shape: BlendShapeEntry)                                              |
-|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                       | set_blend_shape(blend_shape: BlendShapeEntry, weight: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| float | get_blend_shape(blend_shape: BlendShapeEntry) const |
+| void | set_blend_shape(blend_shape: BlendShapeEntry, weight: float) |
 
 ---
 
@@ -614,25 +616,25 @@ Represents the size of the BlendShapeEntry enum.
 
 ## Property Descriptions
 
-[PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) **blend_shapes** = `PackedFloat32Array()`
+PackedFloat32Array **blend_shapes** = `PackedFloat32Array()`
 
--  **set_blend_shapes**(value: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))
-- [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) **get_blend_shapes**()
+- void **set_blend_shapes**(value: PackedFloat32Array)
+- PackedFloat32Array **get_blend_shapes**()
 
 The array of face blend shape weights with indices corresponding to the BlendShapeEntry enum.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedFloat32Array for more details.
 
 ---
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **get_blend_shape**(blend_shape: BlendShapeEntry)
+float **get_blend_shape**(blend_shape: BlendShapeEntry) const
 
 Returns the requested face blend shape weight.
 
 ---
 
- **set_blend_shape**(blend_shape: BlendShapeEntry, weight: [float](class_float.md#class-float))
+void **set_blend_shape**(blend_shape: BlendShapeEntry, weight: float)
 
 Sets a face blend shape weight.

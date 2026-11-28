@@ -7,7 +7,7 @@ A simple demo is included in the official demo projects and will be used as
 support for this tutorial:
 [https://github.com/godotengine/godot-demo-projects/tree/master/audio/mic_record](https://github.com/godotengine/godot-demo-projects/tree/master/audio/mic_record).
 
-You will need to enable audio input in the [Audio > Driver > Enable Input](../../classes/class_projectsettings.md#class-projectsettings-property-audio-driver-enable-input) project setting, or you'll just get empty audio files.
+You will need to enable audio input in the Audio > Driver > Enable Input project setting, or you'll just get empty audio files.
 
 On iOS and iPadOS, it is also important to set the advanced **Audio > General > iOS > Session Category** setting to include **Record** or **Play and Record**.
 
@@ -20,7 +20,7 @@ We will focus on the audio part. In this demo, a bus named `Record` with the
 effect `Record` is created to handle the audio recording.
 An `AudioStreamPlayer` named `AudioStreamRecord` is used for recording.
 
-![image](img/record_bus.png)![image](img/record_stream_player.png)
+![](img/record_bus.png)![](img/record_stream_player.png)
 
 GDScript
 
@@ -53,11 +53,11 @@ public override void _Ready()
 }
 ```
 
-The audio recording is handled by the [AudioEffectRecord](../../classes/class_audioeffectrecord.md#class-audioeffectrecord) resource
+The audio recording is handled by the AudioEffectRecord resource
 which has three methods:
-[get_recording()](../../classes/class_audioeffectrecord.md#class-audioeffectrecord-method-get-recording),
-[is_recording_active()](../../classes/class_audioeffectrecord.md#class-audioeffectrecord-method-is-recording-active),
-and [set_recording_active()](../../classes/class_audioeffectrecord.md#class-audioeffectrecord-method-set-recording-active).
+get_recording(),
+is_recording_active(),
+and set_recording_active().
 
 GDScript
 

@@ -1,12 +1,12 @@
 # JavaScriptObject
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 A wrapper class for web native JavaScript objects.
 
 ## Description
 
-JavaScriptObject is used to interact with JavaScript objects retrieved or created via [JavaScriptBridge.get_interface()](class_javascriptbridge.md#class-javascriptbridge-method-get-interface), [JavaScriptBridge.create_object()](class_javascriptbridge.md#class-javascriptbridge-method-create-object), or [JavaScriptBridge.create_callback()](class_javascriptbridge.md#class-javascriptbridge-method-create-callback).
+JavaScriptObject is used to interact with JavaScript objects retrieved or created via JavaScriptBridge.get_interface(), JavaScriptBridge.create_object(), or JavaScriptBridge.create_callback().
 
 ```gdscript
 extends Node

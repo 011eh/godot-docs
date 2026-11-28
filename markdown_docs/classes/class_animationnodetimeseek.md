@@ -1,12 +1,12 @@
 # AnimationNodeTimeSeek
 
-**Inherits:** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-A time-seeking animation node used in [AnimationTree](class_animationtree.md#class-animationtree).
+A time-seeking animation node used in AnimationTree.
 
 ## Description
 
-This animation node can be used to cause a seek command to happen to any sub-children of the animation graph. Use to play an [Animation](class_animation.md#class-animation) from the start or a certain playback position inside the [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree).
+This animation node can be used to cause a seek command to happen to any sub-children of the animation graph. Use to play an Animation from the start or a certain playback position inside the AnimationNodeBlendTree.
 
 After setting the time and changing the animation playback, the time seek node automatically goes into sleep mode on the next process frame by setting its `seek_request` value to `-1.0`.
 
@@ -40,16 +40,17 @@ animationTree.Set("parameters/TimeSeek/seek_request", 12.0);
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | explicit_elapse   | `true`   |
-|------------------------------------|----------------------------------------------------------------------------|----------|
+| | | |
+|---|---|---|
+| bool | explicit_elapse | `true` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **explicit_elapse** = `true`
+bool **explicit_elapse** = `true`
 
--  **set_explicit_elapse**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_explicit_elapse**()
+- void **set_explicit_elapse**(value: bool)
+- bool **is_explicit_elapse**()
 
 If `true`, some processes are executed to handle keys between seeks, such as calculating root motion and finding the nearest discrete key.

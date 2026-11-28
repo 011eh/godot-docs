@@ -7,7 +7,7 @@ high level of flexibility.
 Unlike more abstract mathematical concepts, Bezier curves were created for
 industrial design. They are a popular tool in the graphics software industry.
 
-They rely on [interpolation](interpolation.md#doc-interpolation), which we saw in the
+They rely on [interpolation](interpolation.md), which we saw in the
 previous article, combining multiple steps to create smooth curves. To better
 understand how Bezier curves work, let's start from its simplest form: Quadratic
 Bezier.
@@ -16,7 +16,7 @@ Bezier.
 
 Take three points, the minimum required for Quadratic Bezier to work:
 
-![image](img/bezier_quadratic_points.png)
+![](img/bezier_quadratic_points.png)
 
 To draw a curve between them, we first interpolate gradually over the two
 vertices of each of the two segments formed by the three points, using values
@@ -60,7 +60,7 @@ return r;
 
 This type of curve is called a *Quadratic Bezier* curve.
 
-![image](img/bezier_quadratic_points2.gif)
+![](img/bezier_quadratic_points2.gif)
 
  *(Image credit: Wikipedia)*
 
@@ -69,7 +69,7 @@ This type of curve is called a *Quadratic Bezier* curve.
 Building upon the previous example, we can get more control by interpolating
 between four points.
 
-![image](img/bezier_cubic_points.png)
+![](img/bezier_cubic_points.png)
 
 We first use a function with four parameters to take four points as an input,
 `p0`, `p1`, `p2` and `p3`:
@@ -176,7 +176,7 @@ private Vector2 CubicBezier(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, floa
 
 The result will be a smooth curve interpolating between all four points:
 
-![image](img/bezier_cubic_points.gif)
+![](img/bezier_cubic_points.gif)
 
  *(Image credit: Wikipedia)*
 
@@ -199,18 +199,18 @@ This way, we have two points and two control points which are relative vectors
 to the respective points. If you've used graphics or animation software before,
 this might look familiar:
 
-![image](img/bezier_cubic_handles.png)
+![](img/bezier_cubic_handles.png)
 
 This is how graphics software presents Bezier curves to the users, and how they
 work and look in Godot.
 
 ## Curve2D, Curve3D, Path and Path2D
 
-There are two objects that contain curves: [Curve3D](../../classes/class_curve3d.md#class-curve3d) and [Curve2D](../../classes/class_curve2d.md#class-curve2d) (for 3D and 2D respectively).
+There are two objects that contain curves: Curve3D and Curve2D (for 3D and 2D respectively).
 
-They can contain several points, allowing for longer paths. It is also possible to set them to nodes: [Path3D](../../classes/class_path3d.md#class-path3d) and [Path2D](../../classes/class_path2d.md#class-path2d) (also for 3D and 2D respectively):
+They can contain several points, allowing for longer paths. It is also possible to set them to nodes: Path3D and Path2D (also for 3D and 2D respectively):
 
-![image](img/bezier_path_2d.png)
+![](img/bezier_path_2d.png)
 
 Using them, however, may not be completely obvious, so following is a description of the most common use cases for Bezier curves.
 
@@ -242,7 +242,7 @@ public override void _Process(double delta)
 }
 ```
 
-![image](img/bezier_interpolation_speed.gif)
+![](img/bezier_interpolation_speed.gif)
 
 As you can see, the speed (in pixels per second) of the circle varies, even though `t` is increased at constant speed. This makes beziers difficult to use for anything practical out of the box.
 
@@ -252,21 +252,21 @@ Drawing beziers (or objects based on the curve) is a very common use case, but i
 
 The reason is that some sections of a curve (specifically, corners) may require considerable amounts of points, while other sections may not:
 
-![image](img/bezier_point_amount.png)
+![](img/bezier_point_amount.png)
 
 Additionally, if both control points were `0, 0` (remember they are relative vectors), the Bezier curve would just be a straight line (so drawing a high amount of points would be wasteful).
 
 Before drawing Bezier curves, *tessellation* is required. This is often done with a recursive or divide and conquer function that splits the curve until the curvature amount becomes less than a certain threshold.
 
 The *Curve* classes provide this via the
-[Curve2D.tessellate()](../../classes/class_curve2d.md#class-curve2d-method-tessellate) function (which receives optional `stages` of recursion and angle `tolerance` arguments). This way, drawing something based on a curve is easier.
+Curve2D.tessellate() function (which receives optional `stages` of recursion and angle `tolerance` arguments). This way, drawing something based on a curve is easier.
 
 ## Traversal
 
 The last common use case for the curves is to traverse them. Because of what was mentioned before regarding constant speed, this is also difficult.
 
-To make this easier, the curves need to be *baked* into equidistant points. This way, they can be approximated with regular interpolation (which can be improved further with a cubic option). To do this, just use the [Curve3D.sample_baked()](../../classes/class_curve3d.md#class-curve3d-method-sample-baked) method together with
-[Curve2D.get_baked_length()](../../classes/class_curve2d.md#class-curve2d-method-get-baked-length). The first call to either of them will bake the curve internally.
+To make this easier, the curves need to be *baked* into equidistant points. This way, they can be approximated with regular interpolation (which can be improved further with a cubic option). To do this, just use the Curve3D.sample_baked() method together with
+Curve2D.get_baked_length(). The first call to either of them will bake the curve internally.
 
 Traversal at constant speed, then, can be done with the following pseudo-code:
 
@@ -294,4 +294,4 @@ public override void _Process(double delta)
 
 And the output will, then, move at constant speed:
 
-![image](img/bezier_interpolation_baked.gif)
+![](img/bezier_interpolation_baked.gif)

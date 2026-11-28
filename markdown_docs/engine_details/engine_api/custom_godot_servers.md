@@ -9,7 +9,7 @@ engine and other modules. In addition, the server claims ownership for
 its RID allocations.
 
 This guide assumes the reader knows how to create C++ modules and Godot
-data types. If not, refer to [Custom modules in C++](custom_modules_in_cpp.md#doc-custom-modules-in-cpp).
+data types. If not, refer to [Custom modules in C++](custom_modules_in_cpp.md).
 
 ### References
 
@@ -30,6 +30,8 @@ data types. If not, refer to [Custom modules in C++](custom_modules_in_cpp.md#do
 
 At minimum, a server must have a static instance, a sleep timer, a thread loop,
 an initialization state and a cleanup procedure.
+
+*hilbert_hotel.h*
 
 ```cpp
 #pragma once
@@ -81,6 +83,8 @@ public:
     HilbertHotel();
 };
 ```
+
+*hilbert_hotel.cpp*
 
 ```cpp
 #include "hilbert_hotel.h"
@@ -224,6 +228,8 @@ HilbertHotel::HilbertHotel() {
 }
 ```
 
+*prime_255.h*
+
 ```cpp
 const uint64_t PRIME[225] = {
         2,3,5,7,11,13,17,19,23,
@@ -261,6 +267,8 @@ Godot servers implement a mediator pattern. All data types inherit `RID_Data`.
 RID_Owner maintains a list of RIDs. In practice, RIDs are similar to writing
 object-oriented C code.
 
+*infinite_bus.h*
+
 ```cpp
 class InfiniteBus : public RID_Data {
     RID self;
@@ -297,7 +305,7 @@ public:
 
 ### References
 
-- [RID](../../classes/class_rid.md#class-rid)
+- RID
 - [core/templates/rid.h](https://github.com/godotengine/godot/blob/master/core/templates/rid.h)
 
 ## Registering the class in GDScript
@@ -313,11 +321,15 @@ class must be created to reference the proper Godot server.
 In `register_server_types()`, `Engine::get_singleton()->add_singleton`
 is used to register the dummy class in GDScript.
 
+*register_types.h*
+
 ```cpp
 /* Yes, the word in the middle must be the same as the module folder name */
 void register_hilbert_hotel_types();
 void unregister_hilbert_hotel_types();
 ```
+
+*register_types.cpp*
 
 ```cpp
 #include "register_types.h"

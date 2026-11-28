@@ -1,8 +1,8 @@
 # ResourceImporterCSVTranslation
 
-**Inherits:** [ResourceImporter](class_resourceimporter.md#class-resourceimporter) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** ResourceImporter **<** RefCounted **<** Object
 
-Imports comma-separated values as [Translation](class_translation.md#class-translation)s.
+Imports comma-separated values as Translations.
 
 ## Description
 
@@ -20,7 +20,7 @@ BYE,Goodbye,Adiós,さようなら
 QUOTE,"""Hello"" said the man.","""Hola"" dijo el hombre.",「こんにちは」男は言いました
 ```
 
-Although keys in the first column typically use uppercase string identifiers, it is not uncommon to directly use strings appearing in the game as keys. To avoid string ambiguity, you can use a special `?context` column to specify the context to use with [Object.tr()](class_object.md#class-object-method-tr).
+Although keys in the first column typically use uppercase string identifiers, it is not uncommon to directly use strings appearing in the game as keys. To avoid string ambiguity, you can use a special `?context` column to specify the context to use with Object.tr().
 
 ```text
 en,?context,fr,ja,zh
@@ -28,7 +28,7 @@ Letter,Alphabet,Lettre,字母,字母
 Letter,Message,Courrier,手紙,信件
 ```
 
-To set the plural form of a string to use with [Object.tr_n()](class_object.md#class-object-method-tr-n), add a special `?plural` column. After setting the plural form of the source string in this column, you can add additional rows to provide translations for more plural forms. The first column and all special columns in these plural form rows must be empty.
+To set the plural form of a string to use with Object.tr_n(), add a special `?plural` column. After setting the plural form of the source string in this column, you can add additional rows to provide translations for more plural forms. The first column and all special columns in these plural form rows must be empty.
 
 Godot includes built-in plural rules for some languages. You can also customize them using a special `?pluralrule` row. See [GNU gettext](https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html) for examples and more info.
 
@@ -46,35 +46,36 @@ There is %d apple,There are %d apples,Il y a %d pomme,Есть %d яблоко,�
 
 ## Properties
 
-| [int](class_int.md#class-int)    | compress                           | `1`     |
-|----------------------------------|-----------------------------------------------------------------------------------------------|---------|
-| [int](class_int.md#class-int)    | delimiter                         | `0`     |
-| [bool](class_bool.md#class-bool) | unescape_keys                 | `false` |
-| [bool](class_bool.md#class-bool) | unescape_translations | `true`  |
+| | | |
+|---|---|---|
+| int | compress | `1` |
+| int | delimiter | `0` |
+| bool | unescape_keys | `false` |
+| bool | unescape_translations | `true` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **compress** = `1`
+int **compress** = `1`
 
-- **Disabled**: Creates a [Translation](class_translation.md#class-translation).
-- **Auto**: Creates an [OptimizedTranslation](class_optimizedtranslation.md#class-optimizedtranslation) when possible. This makes the resulting file smaller at the cost of a small CPU overhead. Falls back to [Translation](class_translation.md#class-translation) for translations with context or plural forms.
+- **Disabled**: Creates a Translation.
+- **Auto**: Creates an OptimizedTranslation when possible. This makes the resulting file smaller at the cost of a small CPU overhead. Falls back to Translation for translations with context or plural forms.
 
 ---
 
-[int](class_int.md#class-int) **delimiter** = `0`
+int **delimiter** = `0`
 
 The delimiter to use in the CSV file. The default value matches the common CSV convention. Tab-separated values are sometimes called TSV files.
 
 ---
 
-[bool](class_bool.md#class-bool) **unescape_keys** = `false`
+bool **unescape_keys** = `false`
 
-If `true`, message keys in the CSV file are unescaped using [String.c_unescape()](class_string.md#class-string-method-c-unescape) during the import process.
+If `true`, message keys in the CSV file are unescaped using String.c_unescape() during the import process.
 
 ---
 
-[bool](class_bool.md#class-bool) **unescape_translations** = `true`
+bool **unescape_translations** = `true`
 
-If `true`, message translations in the CSV file are unescaped using [String.c_unescape()](class_string.md#class-string-method-c-unescape) during the import process.
+If `true`, message translations in the CSV file are unescaped using String.c_unescape() during the import process.

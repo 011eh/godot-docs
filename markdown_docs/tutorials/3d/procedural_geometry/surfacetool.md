@@ -1,7 +1,7 @@
 # Using the SurfaceTool
 
-The [SurfaceTool](../../../classes/class_surfacetool.md#class-surfacetool) provides a useful interface for constructing geometry.
-The interface is similar to the [ImmediateMesh](../../../classes/class_immediatemesh.md#class-immediatemesh) class. You
+The SurfaceTool provides a useful interface for constructing geometry.
+The interface is similar to the ImmediateMesh class. You
 set each per-vertex attribute (e.g. normal, uv, color) and then when you add a vertex it
 captures the attributes.
 
@@ -33,8 +33,8 @@ st.AddVertex(); // Captures normal and color above.
 st.SetNormal(); // Normal never added to a vertex.
 ```
 
-When finished generating your geometry with the [SurfaceTool](../../../classes/class_surfacetool.md#class-surfacetool),
-call `commit()` to finish generating the mesh. If an [ArrayMesh](../../../classes/class_arraymesh.md#class-arraymesh) is passed
+When finished generating your geometry with the SurfaceTool,
+call `commit()` to finish generating the mesh. If an ArrayMesh is passed
 to `commit()`, then it appends a new surface to the end of the ArrayMesh. While if nothing is passed
 in, `commit()` returns an ArrayMesh.
 

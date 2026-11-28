@@ -1,10 +1,10 @@
 # Using navigation meshes
 
-![image](img/nav_meshes.webp)
+![](img/nav_meshes.webp)
 
 2D and 3D versions of the navigation mesh are available as
-[NavigationPolygon](../../classes/class_navigationpolygon.md#class-navigationpolygon) and
-[NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh)  respectively.
+NavigationPolygon and
+NavigationMesh  respectively.
 
 #### NOTE
 A navigation mesh only describes a traversable area for an agent's center position. Any radius values an agent may have are ignored.
@@ -17,39 +17,46 @@ The process of factoring in navigation restrictions in navigation meshes is comm
 
 ![Navigation mesh polygon convex vs concave comparison](img/nav_mesh_vs_physics.webp)
 
+*A navigation mesh describes a surface that an agent can stand on safely with its center compared to physics shapes that describe outer collision bounds.*
+
 If you experience clipping or collision problems while following navigation paths, always remember that you need to tell the navigation system what your intentions are through an appropriate navigation mesh.
 By itself the navigation system will never know "this is a tree / rock / wall collision shape or visual mesh" because it only knows that "here I was told I can path safely because it is on a navigation mesh".
 
-Navigation mesh baking can be done either by using a [NavigationRegion2D](../../classes/class_navigationregion2d.md#class-navigationregion2d) or [NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d), or by using the
-[NavigationServer2D](../../classes/class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](../../classes/class_navigationserver3d.md#class-navigationserver3d) API directly.
+Navigation mesh baking can be done either by using a NavigationRegion2D or NavigationRegion3D, or by using the
+NavigationServer2D and NavigationServer3D API directly.
 
 ## Baking a navigation mesh with a NavigationRegion
 
 ![Navigation mesh baking steps](img/nav_mesh_baking_steps.gif)
 
+*Baking a navigation mesh with agent radius offset from geometry.*
+
 The navigation mesh baking is made more accessible with the NavigationRegion node. When baking with a NavigationRegion
 node, the individual parsing, baking, and region update steps are all combined into one function.
 
-The nodes are available in 2D and 3D as [NavigationRegion2D](../../classes/class_navigationregion2d.md#class-navigationregion2d) and [NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d) respectively.
+The nodes are available in 2D and 3D as NavigationRegion2D and NavigationRegion3D respectively.
+
+#### TIP
+The navigation mesh `source_geometry_mode` can be switched to parse specific node group names so nodes that should be baked can be placed anywhere in the scene.
 
 Baking with a NavigationRegion2D
 
 When a NavigationRegion2D node is selected in the Editor, bake options as well as polygon draw tools appear in the top bar of the Editor.
 
-![image](img/nav_region_baking_01.webp)
+![](img/nav_region_baking_01.webp)
 
-In order for the region to work a [NavigationPolygon](../../classes/class_navigationpolygon.md#class-navigationpolygon) resource needs to be added.
+In order for the region to work a NavigationPolygon resource needs to be added.
 
 The properties to parse and bake a navigation mesh are then part of the used resource and can be found in the resource Inspector.
 
-![image](img/nav_region_baking_02.webp)
+![](img/nav_region_baking_02.webp)
 
 The result of the source geometry parsing can be influenced with the following properties.
 
-- The `parsed_geometry_type` that filters if visual objects or physics objects or both should be parsed from the [SceneTree](../../classes/class_scenetree.md#class-scenetree).
+- The `parsed_geometry_type` that filters if visual objects or physics objects or both should be parsed from the SceneTree.
   For more details on what objects are parsed and how, see the section about parsing source geometry below.
 - The `collision_mask` filters which physics collision objects are included when the `parsed_geometry_type` includes static colliders.
-- The `source_geometry_mode` that defines on which node(s) to start the parsing, and how to traverse the [SceneTree](../../classes/class_scenetree.md#class-scenetree).
+- The `source_geometry_mode` that defines on which node(s) to start the parsing, and how to traverse the SceneTree.
 - The `source_geometry_group_name` is used when only a certain node group should be parsed. Depends on the selected `source_geometry_mode`.
 
 With the source geometry added, the result of the baking can be controlled with the following properties.
@@ -75,33 +82,33 @@ BakeNavigationPolygon(onThread);
 
 To quickly test the 2D baking with default settings:
 
-- Add a [NavigationRegion2D](../../classes/class_navigationregion2d.md#class-navigationregion2d).
-- Add a [NavigationPolygon](../../classes/class_navigationpolygon.md#class-navigationpolygon) resource to the NavigationRegion2D.
-- Add a [Polygon2D](../../classes/class_polygon2d.md#class-polygon2d) below the NavigationRegion2D.
+- Add a NavigationRegion2D.
+- Add a NavigationPolygon resource to the NavigationRegion2D.
+- Add a Polygon2D below the NavigationRegion2D.
 - Draw 1 NavigationPolygon outline with the selected NavigationRegion2D draw tool.
 - Draw 1 Polygon2D outline inside the NavigationPolygon outline with the selected Polygon2D draw tool.
 - Hit the Editor bake button and a navigation mesh should appear.
 
-![image](img/nav_region_baking_01.webp)![image](img/nav_mesh_mini_2d.webp)
+![](img/nav_region_baking_01.webp)![](img/nav_mesh_mini_2d.webp)
 
 Baking with a NavigationRegion3D
 
 When a NavigationRegion3D node is selected in the Editor, bake options appear in the top bar of the Editor.
 
-![image](img/nav_mesh_bake_toolbar.webp)
+![](img/nav_mesh_bake_toolbar.webp)
 
-In order for the region to work a [NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh) resource needs to be added.
+In order for the region to work a NavigationMesh resource needs to be added.
 
 The properties to parse and bake a navigation mesh are then part of the used resource and can be found in the resource Inspector.
 
-![image](img/nav_region3d_baking_01.webp)
+![](img/nav_region3d_baking_01.webp)
 
 The result of the source geometry parsing can be influenced with the following properties.
 
-- The `parsed_geometry_type` that filters if visual objects or physics objects or both should be parsed from the [SceneTree](../../classes/class_scenetree.md#class-scenetree).
+- The `parsed_geometry_type` that filters if visual objects or physics objects or both should be parsed from the SceneTree.
   For more details on what objects are parsed and how, see the section about parsing source geometry below.
 - The `collision_mask` filters which physics collision objects are included when the `parsed_geometry_type` includes static colliders.
-- The `source_geometry_mode` that defines on which node(s) to start the parsing, and how to traverse the [SceneTree](../../classes/class_scenetree.md#class-scenetree).
+- The `source_geometry_mode` that defines on which node(s) to start the parsing, and how to traverse the SceneTree.
 - The `source_geometry_group_name` is used when only a certain node group should be parsed. Depends on the selected `source_geometry_mode`.
 
 With the source geometry added, the result of the baking can be controlled with the following properties.
@@ -132,17 +139,17 @@ BakeNavigationMesh(onThread);
 
 To quickly test the 3D baking with default settings:
 
-- Add a [NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d).
-- Add a [NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh) resource to the NavigationRegion3D.
-- Add a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) below the NavigationRegion3D.
-- Add a [PlaneMesh](../../classes/class_planemesh.md#class-planemesh) to the MeshInstance3D.
+- Add a NavigationRegion3D.
+- Add a NavigationMesh resource to the NavigationRegion3D.
+- Add a MeshInstance3D below the NavigationRegion3D.
+- Add a PlaneMesh to the MeshInstance3D.
 - Hit the Editor bake button and a navigation mesh should appear.
 
-![image](img/nav_mesh_bake_toolbar.webp)![image](img/nav_mesh_mini_3d.webp)
+![](img/nav_mesh_bake_toolbar.webp)![](img/nav_mesh_mini_3d.webp)
 
 ## Baking a navigation mesh with the NavigationServer
 
-The [NavigationServer2D](../../classes/class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](../../classes/class_navigationserver3d.md#class-navigationserver3d) have API functions to call each step of the navigation mesh baking process individually.
+The NavigationServer2D and NavigationServer3D have API functions to call each step of the navigation mesh baking process individually.
 
 - `parse_source_geometry_data()` can be used to parse source geometry to a reusable and serializable resource.
 - `bake_from_source_geometry_data()` can be used to bake a navigation mesh from already parsed data e.g. to avoid runtime performance issues with (redundant) parsing.
@@ -163,8 +170,8 @@ Source geometry is geometry data that should be considered in a navigation mesh 
 Both navigation meshes for 2D and 3D are created by baking them from source geometry.
 
 2D and 3D versions of the source geometry resources are available as
-[NavigationMeshSourceGeometryData2D](../../classes/class_navigationmeshsourcegeometrydata2d.md#class-navigationmeshsourcegeometrydata2d) and
-[NavigationMeshSourceGeometryData3D](../../classes/class_navigationmeshsourcegeometrydata3d.md#class-navigationmeshsourcegeometrydata3d)  respectively.
+NavigationMeshSourceGeometryData2D and
+NavigationMeshSourceGeometryData3D  respectively.
 
 Source geometry can be geometry parsed from visual meshes, from physics collision,
 or procedural created arrays of data, like outlines (2D) and triangle faces (3D).
@@ -190,6 +197,8 @@ An example for nested geometry would be a smaller StaticBody2D shape placed comp
 
 ![Building navigation mesh chunks](img/navmesh_chunk_build.gif)
 
+*Building and updating individual navigation mesh chunks at runtime.*
+
 #### SEE ALSO
 You can see the navigation mesh chunk baking in action in the
 [Navigation Mesh Chunks 2D](https://github.com/godotengine/godot-demo-projects/tree/master/2d/navigation_mesh_chunks)
@@ -202,19 +211,23 @@ Together they can be used to ensure perfectly aligned edges between region chunk
 
 ![Navigation mesh chunk with bake bound and border size](img/navmesh_bound_bordersize.webp)
 
-The baking bound, which is an axis-aligned [Rect2](../../classes/class_rect2.md#class-rect2) for 2D and [AABB](../../classes/class_aabb.md#class-aabb) for 3D,
+*Navigation mesh chunk baked with bake bound or baked with additional border size.*
+
+The baking bound, which is an axis-aligned Rect2 for 2D and AABB for 3D,
 limits the used source geometry by discarding all the geometry that is outside of the bounds.
 
-The [NavigationPolygon](../../classes/class_navigationpolygon.md#class-navigationpolygon) properties `baking_rect` and `baking_rect_offset`
+The NavigationPolygon properties `baking_rect` and `baking_rect_offset`
 can be used to create and place the 2D baking bound.
 
-The [NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh) properties `filter_baking_aabb` and `filter_baking_aabb_offset`
+The NavigationMesh properties `filter_baking_aabb` and `filter_baking_aabb_offset`
 can be used to create and place the 3D baking bound.
 
 With only the baking bound set another problem still exists. The resulting navigation mesh will
 inevitably be affected by necessary offsets like the `agent_radius` which makes the edges not align properly.
 
 ![Navigation mesh chunks with gaps](img/navmesh_chunk_gaps.webp)
+
+*Navigation mesh chunks with noticeable gaps due to baked agent radius offset.*
 
 This is where the `border_size` property for navigation mesh comes in. The border size is an inward margin
 from the baking bound. The important characteristic of the border size is that it is unaffected by most
@@ -225,6 +238,8 @@ If the baking bound is large enough the border size can remove the problematic s
 parts so that only the intended chunk size is left.
 
 ![Navigation mesh chunks without gaps](img/navmesh_chunks.webp)
+
+*Navigation mesh chunks with aligned edges and without gaps.*
 
 #### NOTE
 The baking bounds need to be large enough to include a reasonable amount of source geometry from all the neighboring chunks.
@@ -258,9 +273,11 @@ There are some common user problems and important caveats to consider when creat
     Remove the geometry that is on the ground inside the other geometry. If that is not possible, add smaller "dummy" geometry inside with as few triangles as possible so the cells
     are occupied with something.
     <br/>
-    A [NavigationObstacle3D](../../classes/class_navigationobstacle3d.md#class-navigationobstacle3d) shape set to bake with navigation mesh can be used to discard geometry as well.
+    A NavigationObstacle3D shape set to bake with navigation mesh can be used to discard geometry as well.
 
 ![NavigationObstacle3D unwanted geometry discard](img/nav_mesh_obstacles_discard.webp)
+
+*A NavigationObstacle3D shape can be used to discard unwanted navigation mesh parts.*
 
 ## Navigation mesh script templates
 

@@ -12,7 +12,7 @@ a 2D game.
 #### NOTE
 This project is an introduction to the Godot engine. It assumes that
 you have some programming experience already. If you're new to
-programming entirely, you should start here: [Scripting languages](../step_by_step/scripting_languages.md#doc-scripting).
+programming entirely, you should start here: [Scripting languages](../step_by_step/scripting_languages.md).
 
 The game is called "Dodge the Creeps!". Your character must move and avoid the
 enemies for as long as possible.
@@ -44,7 +44,7 @@ You can find a completed version of this project at this location:
 ## Prerequisites
 
 This step-by-step tutorial is intended for beginners who followed the complete
-[Step by step](../step_by_step/index.md#doc-step-by-step).
+[Step by step](../step_by_step/index.md).
 
 If you're an experienced programmer, you can find the complete demo's source
 code here: [Dodge the Creeps source code](https://github.com/godotengine/godot-demo-projects/tree/master/2d/dodge_the_creeps).

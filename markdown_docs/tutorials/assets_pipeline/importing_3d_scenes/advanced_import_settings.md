@@ -5,14 +5,14 @@ models, the advanced import settings provides per object options, model previews
 and animation previews. To open it select the Advanced... button at the
 bottom of the import dock.
 
-![image](img/importing_3d_scenes_advanced_import_settings_button.webp)
+![](img/importing_3d_scenes_advanced_import_settings_button.webp)
 
 This is available for 3D models imported as scenes, as well as animation libraries.
 
 #### NOTE
 This page does not go over options also available in the import dock, or anything
 outside of the advanced import settings. For information on those please read the
-[Import configuration](import_configuration.md#doc-importing-3d-scenes-import-configuration) page.
+[Import configuration](import_configuration.md) page.
 
 ## Using the Advanced Import Settings dialog
 
@@ -23,12 +23,17 @@ then dragging the mouse. Zoom can be adjusted using the mouse wheel.
 
 ![Advanced Import Settings dialog (Scene tab)](img/importing_3d_scenes_advanced_import_settings_scene.webp)
 
+*Advanced Import Settings dialog (Scene tab).
+Credit: [Modern Arm Chair 01 - Poly Haven](https://polyhaven.com/a/modern_arm_chair_01)*
+
 ### Configuring node import options
 
 You can select individual nodes that compose the scene while in the **Scene**
 tab using the tree view at the left:
 
 ![Selecting a node in the Advanced Import Settings dialog (Scene tab)](img/importing_3d_scenes_advanced_import_settings_node.webp)
+
+*Selecting a node in the Advanced Import Settings dialog (Materials tab)*
 
 This exposes several per-node import options:
 
@@ -37,12 +42,12 @@ This exposes several per-node import options:
 - **Generate > Physics:** If checked, generates a PhysicsBody3D *parent* node
   with collision shapes that are *siblings* to the MeshInstance3D node.
 - **Generate > NavMesh:** If checked, generates a NavigationRegion3D *child*
-  node for [navigation](../../navigation/navigation_introduction_3d.md#doc-navigation-overview-3d). **Mesh + NavMesh**
+  node for [navigation](../../navigation/navigation_introduction_3d.md). **Mesh + NavMesh**
   will keep the original mesh visible, while **NavMesh Only** will only import
   the navigation mesh (without a visual representation). **NavMesh Only** is
   meant to be used when you've manually authored a simplified mesh for navigation.
 - **Generate > Occluder:** If checked, generates an OccluderInstance3D *sibling*
-  node for [occlusion culling](../../3d/occlusion_culling.md#doc-occlusion-culling) using the mesh's
+  node for [occlusion culling](../../3d/occlusion_culling.md) using the mesh's
   geometry as a basis for the occluder's shape. **Mesh + Occluder** will keep
   the original mesh visible, while **Occluder Only** will only import the
   occluder (without a visual representation). **Occluder Only** is meant to be
@@ -91,26 +96,28 @@ If you select a mesh, different options will appear in the panel on the right:
 
 ![Advanced Import Settings dialog (Meshes tab)](img/importing_3d_scenes_advanced_import_settings_meshes.webp)
 
+*Advanced Import Settings dialog (Meshes tab)*
+
 The options are as follows:
 
-- **Save to File:** Saves the [Mesh](../../../classes/class_mesh.md#class-mesh) *resource* to an external file
+- **Save to File:** Saves the Mesh *resource* to an external file
   (this isn't a scene file). You generally don't need to use this for placing
   the mesh in a 3D scene – instead, you should instance the 3D scene directly.
   However, having direct access to the Mesh resource is useful for specific
-  nodes, such as [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d), [MultiMeshInstance3D](../../../classes/class_multimeshinstance3d.md#class-multimeshinstance3d),
-  [GPUParticles3D](../../../classes/class_gpuparticles3d.md#class-gpuparticles3d) or [CPUParticles3D](../../../classes/class_cpuparticles3d.md#class-cpuparticles3d).
+  nodes, such as MeshInstance3D, MultiMeshInstance3D,
+  GPUParticles3D or CPUParticles3D.
   - You will also need to specify an output file path using the option that
   appears after enabling **Save to File**. It's recommended to use the `.res`
   output file extension for smaller file sizes and faster loading speeds, as
   `.tres` is inefficient for writing large amounts of data.
 - **Generate > Shadow Meshes:** Per-mesh override for the **Meshes > Create
   Shadow Meshes** scene-wide import option described in
-  [Using the Import dock](import_configuration.md#doc-importing-3d-scenes-using-the-import-dock). **Default** will use the
+  [Using the Import dock](import_configuration.md). **Default** will use the
   scene-wide import option, while **Enable** or **Disable** can forcibly enable
   or disable this behavior on a specific mesh.
 - **Generate > Lightmap UV:** Per-mesh override for the **Meshes > Light
   Baking** scene-wide import option described in
-  [Using the Import dock](import_configuration.md#doc-importing-3d-scenes-using-the-import-dock). **Default** will use the
+  [Using the Import dock](import_configuration.md). **Default** will use the
   scene-wide import option, while **Enable** or **Disable** can forcibly enable
   or disable this behavior on a specific mesh.
   - Setting this to **Enable** on a scene with the **Static** light baking mode
@@ -119,7 +126,7 @@ The options are as follows:
   equivalent to configuring this mesh to use **Static** instead.
 - **Generate > LODs:** Per-mesh override for the **Meshes > Generate LODs**
   scene-wide import option described in
-  [Using the Import dock](import_configuration.md#doc-importing-3d-scenes-using-the-import-dock). **Default** will use the
+  [Using the Import dock](import_configuration.md). **Default** will use the
   scene-wide import option, while **Enable** or **Disable** can forcibly enable
   or disable this behavior on a specific mesh.
 - **LODs > Normal Merge Angle:** The minimum angle difference between two
@@ -130,6 +137,8 @@ The options are as follows:
 If you select a material, only one option will appear in the panel on the right:
 
 ![Advanced Import Settings dialog (Materials tab)](img/importing_3d_scenes_advanced_import_settings_materials.webp)
+
+*Advanced Import Settings dialog (Materials tab)*
 
 When **Use External** is checked and an output path is specified, this lets you
 use an external material instead of the material that is included in the
@@ -154,10 +163,14 @@ In the top-left corner of the Advanced Import Settings dialog, choose
 
 ![Extracting all built-in materials to external resources in the Advanced Import Settings dialog](img/importing_3d_scenes_advanced_import_settings_extract_materials.webp)
 
+*Extracting all built-in materials to external resources in the Advanced Import Settings dialog*
+
 After choosing this option, select a folder to extract material `.tres` files
 to, then confirm the extraction:
 
 ![Confirming material extraction in the Advanced Import Settings subdialog](img/importing_3d_scenes_advanced_import_settings_extract_materials_confirm.webp)
+
+*Confirming material extraction in the Advanced Import Settings subdialog*
 
 #### NOTE
 After extracting materials, the 3D scene will automatically be configured to
@@ -183,7 +196,7 @@ material, enabling **Save to File**, then specifying the save path using the
 
 ## Animation options
 
-Several extra options are available for the generated [AnimationPlayer](../../../classes/class_animationplayer.md#class-animationplayer)
+Several extra options are available for the generated AnimationPlayer
 nodes, as well as their individual animations when they're selected in the
 **Scene** tab.
 

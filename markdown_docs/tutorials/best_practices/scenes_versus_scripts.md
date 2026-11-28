@@ -80,7 +80,7 @@ name.
 
 There are two systems for registering types:
 
-- [Custom Types](../plugins/editor/making_plugins.md#doc-making-plugins)
+- [Custom Types](../plugins/editor/making_plugins.md)
   > - Editor-only. Typenames are not accessible at runtime.
   > - Does not support inherited custom types.
   > - An initializer tool. Creates the node with the script. Nothing more.
@@ -88,8 +88,8 @@ There are two systems for registering types:
   >   to other engine types or scripts.
   > - Allows users to define an icon.
   > - Works for all scripting languages because it deals with Script resources in abstract.
-  > - Set up using [EditorPlugin.add_custom_type](../../classes/class_editorplugin.md#class-editorplugin-method-add-custom-type).
-- [Script Classes](../scripting/gdscript/gdscript_basics.md#doc-gdscript-basics-class-name)
+  > - Set up using EditorPlugin.add_custom_type.
+- [Script Classes](../scripting/gdscript/gdscript_basics.md)
   > - Editor and runtime accessible.
   > - Displays inheritance relationships in full.
   > - Creates the node with the script, but can also change types
@@ -169,7 +169,7 @@ Script code like this is much slower than engine-side C++ code. Each instruction
 makes a call to the scripting API which leads to many "lookups" on the back-end
 to find the logic to execute.
 
-Scenes help to avoid this performance issue. [PackedScene](../../classes/class_packedscene.md#class-packedscene), the base type that scenes inherit from, defines resources
+Scenes help to avoid this performance issue. PackedScene, the base type that scenes inherit from, defines resources
 that use serialized data to create objects. The engine can process scenes in
 batches on the back-end and provide much better performance than scripts.
 

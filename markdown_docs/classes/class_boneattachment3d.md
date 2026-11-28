@@ -1,88 +1,90 @@
 # BoneAttachment3D
 
-**Inherits:** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node3D **<** Node **<** Object
 
-А node that dynamically copies or overrides the 3D transform of a bone in its parent [Skeleton3D](class_skeleton3d.md#class-skeleton3d).
+А node that dynamically copies or overrides the 3D transform of a bone in its parent Skeleton3D.
 
 ## Description
 
-This node selects a bone in a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) and attaches to it. This means that the **BoneAttachment3D** node will either dynamically copy or override the 3D transform of the selected bone.
+This node selects a bone in a Skeleton3D and attaches to it. This means that the **BoneAttachment3D** node will either dynamically copy or override the 3D transform of the selected bone.
 
 ## Properties
 
-| [int](class_int.md#class-int)                                                | bone_idx                           | `-1`                                                                                 |
-|------------------------------------------------------------------------------|---------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)                                       | bone_name                         | `""`                                                                                 |
-| [NodePath](class_nodepath.md#class-nodepath)                                 | external_skeleton         |                                                                                      |
-| [bool](class_bool.md#class-bool)                                             | override_pose                 | `false`                                                                              |
-| [PhysicsInterpolationMode](class_node.md#enum-node-physicsinterpolationmode) | physics_interpolation_mode                                                      | `2` (overrides [Node](class_node.md#class-node-property-physics-interpolation-mode)) |
-| [bool](class_bool.md#class-bool)                                             | use_external_skeleton | `false`                                                                              |
+| | | |
+|---|---|---|
+| int | bone_idx | `-1` |
+| String | bone_name | `""` |
+| NodePath | external_skeleton | |
+| bool | override_pose | `false` |
+| PhysicsInterpolationMode | physics_interpolation_mode | `2` (overrides Node) |
+| bool | use_external_skeleton | `false` |
 
 ## Methods
 
-| [Skeleton3D](class_skeleton3d.md#class-skeleton3d)   | get_skeleton()             |
-|------------------------------------------------------|---------------------------------------------------------------------------|
-|                                                      | on_skeleton_update() |
+| | |
+|---|---|
+| Skeleton3D | get_skeleton() |
+| void | on_skeleton_update() |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **bone_idx** = `-1`
+int **bone_idx** = `-1`
 
--  **set_bone_idx**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_bone_idx**()
+- void **set_bone_idx**(value: int)
+- int **get_bone_idx**()
 
 The index of the attached bone.
 
 ---
 
-[String](class_string.md#class-string) **bone_name** = `""`
+String **bone_name** = `""`
 
--  **set_bone_name**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_bone_name**()
+- void **set_bone_name**(value: String)
+- String **get_bone_name**()
 
 The name of the attached bone.
 
 ---
 
-[NodePath](class_nodepath.md#class-nodepath) **external_skeleton**
+NodePath **external_skeleton**
 
--  **set_external_skeleton**(value: [NodePath](class_nodepath.md#class-nodepath))
-- [NodePath](class_nodepath.md#class-nodepath) **get_external_skeleton**()
+- void **set_external_skeleton**(value: NodePath)
+- NodePath **get_external_skeleton**()
 
-The [NodePath](class_nodepath.md#class-nodepath) to the external [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node.
+The NodePath to the external Skeleton3D node.
 
 ---
 
-[bool](class_bool.md#class-bool) **override_pose** = `false`
+bool **override_pose** = `false`
 
--  **set_override_pose**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_override_pose**()
+- void **set_override_pose**(value: bool)
+- bool **get_override_pose**()
 
 Whether the **BoneAttachment3D** node will override the bone pose of the bone it is attached to. When set to `true`, the **BoneAttachment3D** node can change the pose of the bone. When set to `false`, the **BoneAttachment3D** will always be set to the bone's transform.
 
-**Note:** This override performs interruptively in the skeleton update process using signals due to the old design. It may cause unintended behavior when used at the same time with [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d).
+**Note:** This override performs interruptively in the skeleton update process using signals due to the old design. It may cause unintended behavior when used at the same time with SkeletonModifier3D.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_external_skeleton** = `false`
+bool **use_external_skeleton** = `false`
 
--  **set_use_external_skeleton**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_use_external_skeleton**()
+- void **set_use_external_skeleton**(value: bool)
+- bool **get_use_external_skeleton**()
 
-Whether the **BoneAttachment3D** node will use an external [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node rather than attempting to use its parent node as the [Skeleton3D](class_skeleton3d.md#class-skeleton3d). When set to `true`, the **BoneAttachment3D** node will use the external [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node set in external_skeleton.
+Whether the **BoneAttachment3D** node will use an external Skeleton3D node rather than attempting to use its parent node as the Skeleton3D. When set to `true`, the **BoneAttachment3D** node will use the external Skeleton3D node set in external_skeleton.
 
 ---
 
 ## Method Descriptions
 
-[Skeleton3D](class_skeleton3d.md#class-skeleton3d) **get_skeleton**()
+Skeleton3D **get_skeleton**()
 
-Returns the parent or external [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node if it exists, otherwise returns `null`.
+Returns the parent or external Skeleton3D node if it exists, otherwise returns `null`.
 
 ---
 
- **on_skeleton_update**()
+void **on_skeleton_update**()
 
-A function that is called automatically when the [Skeleton3D](class_skeleton3d.md#class-skeleton3d) is updated. This function is where the **BoneAttachment3D** node updates its position so it is correctly bound when it is *not* set to override the bone pose.
+A function that is called automatically when the Skeleton3D is updated. This function is where the **BoneAttachment3D** node updates its position so it is correctly bound when it is *not* set to override the bone pose.

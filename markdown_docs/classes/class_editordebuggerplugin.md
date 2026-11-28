@@ -1,6 +1,6 @@
 # EditorDebuggerPlugin
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 A base class to implement debugger plugins.
 
@@ -8,11 +8,11 @@ A base class to implement debugger plugins.
 
 **EditorDebuggerPlugin** provides functions related to the editor side of the debugger.
 
-To interact with the debugger, an instance of this class must be added to the editor via [EditorPlugin.add_debugger_plugin()](class_editorplugin.md#class-editorplugin-method-add-debugger-plugin).
+To interact with the debugger, an instance of this class must be added to the editor via EditorPlugin.add_debugger_plugin().
 
-Once added, the \_setup_session() callback will be called for every [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) available to the plugin, and when new ones are created (the sessions may be inactive during this stage).
+Once added, the \_setup_session() callback will be called for every EditorDebuggerSession available to the plugin, and when new ones are created (the sessions may be inactive during this stage).
 
-You can retrieve the available [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession)s via get_sessions() or get a specific one via get_session().
+You can retrieve the available EditorDebuggerSessions via get_sessions() or get a specific one via get_session().
 
 GDScript
 
@@ -52,7 +52,7 @@ func _exit_tree():
     remove_debugger_plugin(debugger)
 ```
 
-To connect on the running game side, use the [EngineDebugger](class_enginedebugger.md#class-enginedebugger) singleton:
+To connect on the running game side, use the EngineDebugger singleton:
 
 GDScript
 
@@ -71,68 +71,69 @@ func _capture(message, data):
     return false
 ```
 
-**Note:** While the game is running, [@GlobalScope.print()](class_@globalscope.md#class-globalscope-method-print) and similar functions *called in the editor* do not print anything, the Output Log prints only game messages.
+**Note:** While the game is running, @GlobalScope.print() and similar functions *called in the editor* do not print anything, the Output Log prints only game messages.
 
 ## Methods
 
-|                                                                                     | \_breakpoint_set_in_tree(script: [Script](class_script.md#class-script), line: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))    |
-|-------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                     | \_breakpoints_cleared_in_tree()                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                    | \_capture(message: [String](class_string.md#class-string), data: [Array](class_array.md#class-array), session_id: [int](class_int.md#class-int))                           |
-|                                                                                     | \_goto_script_line(script: [Script](class_script.md#class-script), line: [int](class_int.md#class-int))                                                           |
-| [bool](class_bool.md#class-bool)                                                    | \_has_capture(capture: [String](class_string.md#class-string))                                                                                                         |
-|                                                                                     | \_setup_session(session_id: [int](class_int.md#class-int))                                                                                                           |
-| [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) | get_session(id: [int](class_int.md#class-int))                                                                                                                                 |
-| [Array](class_array.md#class-array)                                                 | get_sessions()                                                                                                                                                                |
+| | |
+|---|---|
+| void | \_breakpoint_set_in_tree(script: Script, line: int, enabled: bool) virtual |
+| void | \_breakpoints_cleared_in_tree() virtual |
+| bool | \_capture(message: String, data: Array, session_id: int) virtual |
+| void | \_goto_script_line(script: Script, line: int) virtual |
+| bool | \_has_capture(capture: String) virtual const |
+| void | \_setup_session(session_id: int) virtual |
+| EditorDebuggerSession | get_session(id: int) |
+| Array | get_sessions() |
 
 ---
 
 ## Method Descriptions
 
- **\_breakpoint_set_in_tree**(script: [Script](class_script.md#class-script), line: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **\_breakpoint_set_in_tree**(script: Script, line: int, enabled: bool) virtual
 
 Override this method to be notified when a breakpoint is set in the editor.
 
 ---
 
- **\_breakpoints_cleared_in_tree**()
+void **\_breakpoints_cleared_in_tree**() virtual
 
 Override this method to be notified when all breakpoints are cleared in the editor.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_capture**(message: [String](class_string.md#class-string), data: [Array](class_array.md#class-array), session_id: [int](class_int.md#class-int))
+bool **\_capture**(message: String, data: Array, session_id: int) virtual
 
-Override this method to process incoming messages. The `session_id` is the ID of the [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) that received the `message`. Use get_session() to retrieve the session. This method should return `true` if the message is recognized.
+Override this method to process incoming messages. The `session_id` is the ID of the EditorDebuggerSession that received the `message`. Use get_session() to retrieve the session. This method should return `true` if the message is recognized.
 
 ---
 
- **\_goto_script_line**(script: [Script](class_script.md#class-script), line: [int](class_int.md#class-int))
+void **\_goto_script_line**(script: Script, line: int) virtual
 
 Override this method to be notified when a breakpoint line has been clicked in the debugger breakpoint panel.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_capture**(capture: [String](class_string.md#class-string))
+bool **\_has_capture**(capture: String) virtual const
 
 Override this method to enable receiving messages from the debugger. If `capture` is "my_message" then messages starting with "my_message:" will be passed to the \_capture() method.
 
 ---
 
- **\_setup_session**(session_id: [int](class_int.md#class-int))
+void **\_setup_session**(session_id: int) virtual
 
-Override this method to be notified whenever a new [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) is created. Note that the session may be inactive during this stage.
-
----
-
-[EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) **get_session**(id: [int](class_int.md#class-int))
-
-Returns the [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) with the given `id`.
+Override this method to be notified whenever a new EditorDebuggerSession is created. Note that the session may be inactive during this stage.
 
 ---
 
-[Array](class_array.md#class-array) **get_sessions**()
+EditorDebuggerSession **get_session**(id: int)
 
-Returns an array of [EditorDebuggerSession](class_editordebuggersession.md#class-editordebuggersession) currently available to this debugger plugin.
+Returns the EditorDebuggerSession with the given `id`.
 
-**Note:** Sessions in the array may be inactive, check their state via [EditorDebuggerSession.is_active()](class_editordebuggersession.md#class-editordebuggersession-method-is-active).
+---
+
+Array **get_sessions**()
+
+Returns an array of EditorDebuggerSession currently available to this debugger plugin.
+
+**Note:** Sessions in the array may be inactive, check their state via EditorDebuggerSession.is_active().

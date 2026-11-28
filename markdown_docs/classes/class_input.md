@@ -1,14 +1,14 @@
 # Input
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 A singleton for handling inputs.
 
 ## Description
 
-The **Input** singleton handles key presses, mouse buttons and movement, gamepads, and input actions. Actions and their events can be set in the **Input Map** tab in **Project > Project Settings**, or with the [InputMap](class_inputmap.md#class-inputmap) class.
+The **Input** singleton handles key presses, mouse buttons and movement, gamepads, and input actions. Actions and their events can be set in the **Input Map** tab in **Project > Project Settings**, or with the InputMap class.
 
-**Note:** **Input**'s methods reflect the global input state and are not affected by [Control.accept_event()](class_control.md#class-control-method-accept-event) or [Viewport.set_input_as_handled()](class_viewport.md#class-viewport-method-set-input-as-handled), as those methods only deal with the way input is propagated in the [SceneTree](class_scenetree.md#class-scenetree).
+**Note:** **Input**'s methods reflect the global input state and are not affected by Control.accept_event() or Viewport.set_input_as_handled(), as those methods only deal with the way input is propagated in the SceneTree.
 
 ## Tutorials
 
@@ -18,89 +18,91 @@ The **Input** singleton handles key presses, mouse buttons and movement, gamepad
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | emulate_mouse_from_touch                             |
-|------------------------------------|--------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)   | emulate_touch_from_mouse                             |
-| [bool](class_bool.md#class-bool)   | ignore_joypad_on_unfocused_application |
-| MouseMode | mouse_mode                                                         |
-| [bool](class_bool.md#class-bool)   | use_accumulated_input                                   |
+| | |
+|---|---|
+| bool | emulate_mouse_from_touch |
+| bool | emulate_touch_from_mouse |
+| bool | ignore_joypad_on_unfocused_application |
+| MouseMode | mouse_mode |
+| bool | use_accumulated_input |
 
 ## Methods
 
-|                                                                             | action_press(action: [StringName](class_stringname.md#class-stringname), strength: [float](class_float.md#class-float) = 1.0)                                                                                                                                                                                                  |
-|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                             | action_release(action: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                                                                                   |
-|                                                                             | add_joy_mapping(mapping: [String](class_string.md#class-string), update_existing: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                                 |
-|                                                                             | clear_joy_motion_sensors_calibration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                            |
-|                                                                             | flush_buffered_events()                                                                                                                                                                                                                                                                                               |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_accelerometer()                                                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                         | get_action_raw_strength(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                          |
-| [float](class_float.md#class-float)                                         | get_action_strength(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                         | get_axis(negative_action: [StringName](class_stringname.md#class-stringname), positive_action: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                 |
-| [Array](class_array.md#class-array)[[int](class_int.md#class-int)]          | get_connected_joypads()                                                                                                                                                                                                                                                                                               |
-| CursorShape                                      | get_current_cursor_shape()                                                                                                                                                                                                                                                                                         |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_gravity()                                                                                                                                                                                                                                                                                                                   |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_gyroscope()                                                                                                                                                                                                                                                                                                               |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_joy_accelerometer(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                          |
-| [float](class_float.md#class-float)                                         | get_joy_axis(device: [int](class_int.md#class-int), axis: [JoyAxis](class_@globalscope.md#enum-globalscope-joyaxis))                                                                                                                                                                                                           |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_joy_gravity(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                      |
-| [String](class_string.md#class-string)                                      | get_joy_guid(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                            |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_joy_gyroscope(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                  |
-| [Dictionary](class_dictionary.md#class-dictionary)                          | get_joy_info(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                            |
-| [Dictionary](class_dictionary.md#class-dictionary)                          | get_joy_motion_sensors_calibration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                         | get_joy_motion_sensors_rate(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                              |
-| [String](class_string.md#class-string)                                      | get_joy_name(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)                                         | get_joy_vibration_duration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                         | get_joy_vibration_remaining_duration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                            |
-| [Vector2](class_vector2.md#class-vector2)                                   | get_joy_vibration_strength(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                |
-| [Vector2](class_vector2.md#class-vector2)                                   | get_last_mouse_screen_velocity()                                                                                                                                                                                                                                                                             |
-| [Vector2](class_vector2.md#class-vector2)                                   | get_last_mouse_velocity()                                                                                                                                                                                                                                                                                           |
-| [Vector3](class_vector3.md#class-vector3)                                   | get_magnetometer()                                                                                                                                                                                                                                                                                                         |
-| [[MouseButtonMask](class_@globalscope.md#enum-globalscope-mousebuttonmask)] | get_mouse_button_mask()                                                                                                                                                                                                                                                                                               |
-| [Vector2](class_vector2.md#class-vector2)                                   | get_vector(negative_x: [StringName](class_stringname.md#class-stringname), positive_x: [StringName](class_stringname.md#class-stringname), negative_y: [StringName](class_stringname.md#class-stringname), positive_y: [StringName](class_stringname.md#class-stringname), deadzone: [float](class_float.md#class-float) = -1.0) |
-| [bool](class_bool.md#class-bool)                                            | has_joy_light(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                            | has_joy_motion_sensors(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                            | has_joy_vibration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                            | is_action_just_pressed(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                            |
-| [bool](class_bool.md#class-bool)                                            | is_action_just_pressed_by_event(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                               |
-| [bool](class_bool.md#class-bool)                                            | is_action_just_released(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                            | is_action_just_released_by_event(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                             |
-| [bool](class_bool.md#class-bool)                                            | is_action_pressed(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                            | is_anything_pressed()                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                            | is_joy_button_pressed(device: [int](class_int.md#class-int), button: [JoyButton](class_@globalscope.md#enum-globalscope-joybutton))                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                            | is_joy_known(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                            |
-| [bool](class_bool.md#class-bool)                                            | is_joy_motion_sensors_calibrated(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                            | is_joy_motion_sensors_calibrating(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                            | is_joy_motion_sensors_enabled(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                            | is_joy_vibrating(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                            | is_key_label_pressed(keycode: [Key](class_@globalscope.md#enum-globalscope-key))                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                            | is_key_pressed(keycode: [Key](class_@globalscope.md#enum-globalscope-key))                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                            | is_mouse_button_pressed(button: [MouseButton](class_@globalscope.md#enum-globalscope-mousebutton))                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                            | is_physical_key_pressed(keycode: [Key](class_@globalscope.md#enum-globalscope-key))                                                                                                                                                                                                                                 |
-|                                                                             | parse_input_event(event: [InputEvent](class_inputevent.md#class-inputevent))                                                                                                                                                                                                                                              |
-|                                                                             | remove_joy_mapping(guid: [String](class_string.md#class-string))                                                                                                                                                                                                                                                         |
-|                                                                             | set_accelerometer(value: [Vector3](class_vector3.md#class-vector3))                                                                                                                                                                                                                                                       |
-|                                                                             | set_custom_mouse_cursor(image: [Resource](class_resource.md#class-resource), shape: CursorShape = 0, hotspot: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))                                                                                                                 |
-|                                                                             | set_default_cursor_shape(shape: CursorShape = 0)                                                                                                                                                                                                                                        |
-|                                                                             | set_gravity(value: [Vector3](class_vector3.md#class-vector3))                                                                                                                                                                                                                                                                   |
-|                                                                             | set_gyroscope(value: [Vector3](class_vector3.md#class-vector3))                                                                                                                                                                                                                                                               |
-|                                                                             | set_joy_light(device: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))                                                                                                                                                                                                                              |
-|                                                                             | set_joy_motion_sensors_calibration(device: [int](class_int.md#class-int), calibration_info: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                                                                          |
-|                                                                             | set_joy_motion_sensors_enabled(device: [int](class_int.md#class-int), enable: [bool](class_bool.md#class-bool))                                                                                                                                                                                              |
-|                                                                             | set_magnetometer(value: [Vector3](class_vector3.md#class-vector3))                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                            | should_ignore_device(vendor_id: [int](class_int.md#class-int), product_id: [int](class_int.md#class-int))                                                                                                                                                                                                              |
-|                                                                             | start_joy_motion_sensors_calibration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                            |
-|                                                                             | start_joy_vibration(device: [int](class_int.md#class-int), weak_magnitude: [float](class_float.md#class-float), strong_magnitude: [float](class_float.md#class-float), duration: [float](class_float.md#class-float) = 0)                                                                                               |
-|                                                                             | stop_joy_motion_sensors_calibration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                              |
-|                                                                             | stop_joy_vibration(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                |
-|                                                                             | vibrate_handheld(duration_ms: [int](class_int.md#class-int) = 500, amplitude: [float](class_float.md#class-float) = -1.0)                                                                                                                                                                                                  |
-|                                                                             | warp_mouse(position: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                                                  |
+| | |
+|---|---|
+| void | action_press(action: StringName, strength: float = 1.0) |
+| void | action_release(action: StringName) |
+| void | add_joy_mapping(mapping: String, update_existing: bool = false) |
+| void | clear_joy_motion_sensors_calibration(device: int) |
+| void | flush_buffered_events() |
+| Vector3 | get_accelerometer() const |
+| float | get_action_raw_strength(action: StringName, exact_match: bool = false) const |
+| float | get_action_strength(action: StringName, exact_match: bool = false) const |
+| float | get_axis(negative_action: StringName, positive_action: StringName) const |
+| Array[int] | get_connected_joypads() |
+| CursorShape | get_current_cursor_shape() const |
+| Vector3 | get_gravity() const |
+| Vector3 | get_gyroscope() const |
+| Vector3 | get_joy_accelerometer(device: int) const |
+| float | get_joy_axis(device: int, axis: JoyAxis) const |
+| Vector3 | get_joy_gravity(device: int) const |
+| String | get_joy_guid(device: int) const |
+| Vector3 | get_joy_gyroscope(device: int) const |
+| Dictionary | get_joy_info(device: int) const |
+| Dictionary | get_joy_motion_sensors_calibration(device: int) const |
+| float | get_joy_motion_sensors_rate(device: int) const |
+| String | get_joy_name(device: int) |
+| float | get_joy_vibration_duration(device: int) |
+| float | get_joy_vibration_remaining_duration(device: int) |
+| Vector2 | get_joy_vibration_strength(device: int) |
+| Vector2 | get_last_mouse_screen_velocity() |
+| Vector2 | get_last_mouse_velocity() |
+| Vector3 | get_magnetometer() const |
+| BitField[MouseButtonMask] | get_mouse_button_mask() const |
+| Vector2 | get_vector(negative_x: StringName, positive_x: StringName, negative_y: StringName, positive_y: StringName, deadzone: float = -1.0) const |
+| bool | has_joy_light(device: int) const |
+| bool | has_joy_motion_sensors(device: int) const |
+| bool | has_joy_vibration(device: int) const |
+| bool | is_action_just_pressed(action: StringName, exact_match: bool = false) const |
+| bool | is_action_just_pressed_by_event(action: StringName, event: InputEvent, exact_match: bool = false) const |
+| bool | is_action_just_released(action: StringName, exact_match: bool = false) const |
+| bool | is_action_just_released_by_event(action: StringName, event: InputEvent, exact_match: bool = false) const |
+| bool | is_action_pressed(action: StringName, exact_match: bool = false) const |
+| bool | is_anything_pressed() const |
+| bool | is_joy_button_pressed(device: int, button: JoyButton) const |
+| bool | is_joy_known(device: int) |
+| bool | is_joy_motion_sensors_calibrated(device: int) const |
+| bool | is_joy_motion_sensors_calibrating(device: int) const |
+| bool | is_joy_motion_sensors_enabled(device: int) const |
+| bool | is_joy_vibrating(device: int) |
+| bool | is_key_label_pressed(keycode: Key) const |
+| bool | is_key_pressed(keycode: Key) const |
+| bool | is_mouse_button_pressed(button: MouseButton) const |
+| bool | is_physical_key_pressed(keycode: Key) const |
+| void | parse_input_event(event: InputEvent) |
+| void | remove_joy_mapping(guid: String) |
+| void | set_accelerometer(value: Vector3) |
+| void | set_custom_mouse_cursor(image: Resource, shape: CursorShape = 0, hotspot: Vector2 = Vector2(0, 0)) |
+| void | set_default_cursor_shape(shape: CursorShape = 0) |
+| void | set_gravity(value: Vector3) |
+| void | set_gyroscope(value: Vector3) |
+| void | set_joy_light(device: int, color: Color) |
+| void | set_joy_motion_sensors_calibration(device: int, calibration_info: Dictionary) |
+| void | set_joy_motion_sensors_enabled(device: int, enable: bool) |
+| void | set_magnetometer(value: Vector3) |
+| bool | should_ignore_device(vendor_id: int, product_id: int) const |
+| void | start_joy_motion_sensors_calibration(device: int) |
+| void | start_joy_vibration(device: int, weak_magnitude: float, strong_magnitude: float, duration: float = 0) |
+| void | stop_joy_motion_sensors_calibration(device: int) |
+| void | stop_joy_vibration(device: int) |
+| void | vibrate_handheld(duration_ms: int = 500, amplitude: float = -1.0) |
+| void | warp_mouse(position: Vector2) |
 
 ---
 
 ## Signals
 
-**joy_connection_changed**(device: [int](class_int.md#class-int), connected: [bool](class_bool.md#class-bool))
+**joy_connection_changed**(device: int, connected: bool)
 
 Emitted when a joypad device has been connected or disconnected.
 
@@ -122,7 +124,7 @@ MouseMode **MOUSE_MODE_CAPTURED** = `2`
 
 Captures the mouse. The mouse will be hidden and its position locked at the center of the window manager's window.
 
-**Note:** If you want to process the mouse's movement in this mode, you need to use [InputEventMouseMotion.relative](class_inputeventmousemotion.md#class-inputeventmousemotion-property-relative).
+**Note:** If you want to process the mouse's movement in this mode, you need to use InputEventMouseMotion.relative.
 
 MouseMode **MOUSE_MODE_CONFINED** = `3`
 
@@ -214,28 +216,28 @@ Help cursor. Usually a question mark.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **emulate_mouse_from_touch**
+bool **emulate_mouse_from_touch**
 
--  **set_emulate_mouse_from_touch**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_emulating_mouse_from_touch**()
+- void **set_emulate_mouse_from_touch**(value: bool)
+- bool **is_emulating_mouse_from_touch**()
 
-If `true`, sends mouse input events when tapping or swiping on the touchscreen. See also [ProjectSettings.input_devices/pointing/emulate_mouse_from_touch](class_projectsettings.md#class-projectsettings-property-input-devices-pointing-emulate-mouse-from-touch).
-
----
-
-[bool](class_bool.md#class-bool) **emulate_touch_from_mouse**
-
--  **set_emulate_touch_from_mouse**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_emulating_touch_from_mouse**()
-
-If `true`, sends touch input events when clicking or dragging the mouse. See also [ProjectSettings.input_devices/pointing/emulate_touch_from_mouse](class_projectsettings.md#class-projectsettings-property-input-devices-pointing-emulate-touch-from-mouse).
+If `true`, sends mouse input events when tapping or swiping on the touchscreen. See also ProjectSettings.input_devices/pointing/emulate_mouse_from_touch.
 
 ---
 
-[bool](class_bool.md#class-bool) **ignore_joypad_on_unfocused_application**
+bool **emulate_touch_from_mouse**
 
--  **set_ignore_joypad_on_unfocused_application**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_ignoring_joypad_on_unfocused_application**()
+- void **set_emulate_touch_from_mouse**(value: bool)
+- bool **is_emulating_touch_from_mouse**()
+
+If `true`, sends touch input events when clicking or dragging the mouse. See also ProjectSettings.input_devices/pointing/emulate_touch_from_mouse.
+
+---
+
+bool **ignore_joypad_on_unfocused_application**
+
+- void **set_ignore_joypad_on_unfocused_application**(value: bool)
+- bool **is_ignoring_joypad_on_unfocused_application**()
 
 If `true`, joypad input (including motion sensors) and LED light changes will be ignored and joypad vibration will be stopped when the application is not focused.
 
@@ -243,17 +245,17 @@ If `true`, joypad input (including motion sensors) and LED light changes will be
 
 MouseMode **mouse_mode**
 
--  **set_mouse_mode**(value: MouseMode)
+- void **set_mouse_mode**(value: MouseMode)
 - MouseMode **get_mouse_mode**()
 
 Controls the mouse mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_accumulated_input**
+bool **use_accumulated_input**
 
--  **set_use_accumulated_input**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_accumulated_input**()
+- void **set_use_accumulated_input**(value: bool)
+- bool **is_using_accumulated_input**()
 
 If `true`, similar input events sent by the operating system are accumulated. When input accumulation is enabled, all input events generated during a frame will be merged and emitted when the frame is done rendering. Therefore, this limits the number of input method calls per second to the rendering FPS.
 
@@ -265,29 +267,29 @@ Input accumulation can be disabled to get slightly more precise/reactive input a
 
 ## Method Descriptions
 
- **action_press**(action: [StringName](class_stringname.md#class-stringname), strength: [float](class_float.md#class-float) = 1.0)
+void **action_press**(action: StringName, strength: float = 1.0)
 
 This will simulate pressing the specified action.
 
 The strength can be used for non-boolean actions, it's ranged between 0 and 1 representing the intensity of the given action.
 
-**Note:** This method will not cause any [Node._input()](class_node.md#class-node-private-method-input) calls. It is intended to be used with is_action_pressed() and is_action_just_pressed(). If you want to simulate `_input`, use parse_input_event() instead.
+**Note:** This method will not cause any Node._input() calls. It is intended to be used with is_action_pressed() and is_action_just_pressed(). If you want to simulate `_input`, use parse_input_event() instead.
 
 ---
 
- **action_release**(action: [StringName](class_stringname.md#class-stringname))
+void **action_release**(action: StringName)
 
 If the specified action is already pressed, this will release it.
 
 ---
 
- **add_joy_mapping**(mapping: [String](class_string.md#class-string), update_existing: [bool](class_bool.md#class-bool) = false)
+void **add_joy_mapping**(mapping: String, update_existing: bool = false)
 
 Adds a new mapping entry (in SDL2 format) to the mapping database. Optionally update already connected devices.
 
 ---
 
- **clear_joy_motion_sensors_calibration**(device: [int](class_int.md#class-int))
+void **clear_joy_motion_sensors_calibration**(device: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -299,43 +301,43 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
- **flush_buffered_events**()
+void **flush_buffered_events**()
 
-Sends all input events which are in the current buffer to the game loop. These events may have been buffered as a result of accumulated input (use_accumulated_input) or agile input flushing ([ProjectSettings.input_devices/buffering/agile_event_flushing](class_projectsettings.md#class-projectsettings-property-input-devices-buffering-agile-event-flushing)).
+Sends all input events which are in the current buffer to the game loop. These events may have been buffered as a result of accumulated input (use_accumulated_input) or agile input flushing (ProjectSettings.input_devices/buffering/agile_event_flushing).
 
 The engine will already do this itself at key execution points (at least once per frame). However, this can be useful in advanced cases where you want precise control over the timing of event handling.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_accelerometer**()
+Vector3 **get_accelerometer**() const
 
-Returns the acceleration in m/s² of the device's accelerometer sensor, if the device has one. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+Returns the acceleration in m/s² of the device's accelerometer sensor, if the device has one. Otherwise, the method returns Vector3.ZERO.
 
-Note this method returns an empty [Vector3](class_vector3.md#class-vector3) when running from the editor even when your device has an accelerometer. You must export your project to a supported device to read values from the accelerometer.
+Note this method returns an empty Vector3 when running from the editor even when your device has an accelerometer. You must export your project to a supported device to read values from the accelerometer.
 
-**Note:** This method only works on Android and iOS. On other platforms, it always returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+**Note:** This method only works on Android and iOS. On other platforms, it always returns Vector3.ZERO.
 
-**Note:** For Android, [ProjectSettings.input_devices/sensors/enable_accelerometer](class_projectsettings.md#class-projectsettings-property-input-devices-sensors-enable-accelerometer) must be enabled.
+**Note:** For Android, ProjectSettings.input_devices/sensors/enable_accelerometer must be enabled.
 
 ---
 
-[float](class_float.md#class-float) **get_action_raw_strength**(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)
+float **get_action_raw_strength**(action: StringName, exact_match: bool = false) const
 
 Returns a value between 0 and 1 representing the raw intensity of the given action, ignoring the action's deadzone. In most cases, you should use get_action_strength() instead.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 ---
 
-[float](class_float.md#class-float) **get_action_strength**(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)
+float **get_action_strength**(action: StringName, exact_match: bool = false) const
 
 Returns a value between 0 and 1 representing the intensity of the given action. In a joypad, for example, the further away the axis (analog sticks or L2, R2 triggers) is from the dead zone, the closer the value will be to 1. If the action is mapped to a control that has no axis such as the keyboard, the value returned will be 0 or 1.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 ---
 
-[float](class_float.md#class-float) **get_axis**(negative_action: [StringName](class_stringname.md#class-stringname), positive_action: [StringName](class_stringname.md#class-stringname))
+float **get_axis**(negative_action: StringName, positive_action: StringName) const
 
 Get axis input by specifying two actions, one negative and one positive.
 
@@ -343,45 +345,45 @@ This is a shorthand for writing `Input.get_action_strength("positive_action") - 
 
 ---
 
-[Array](class_array.md#class-array)[[int](class_int.md#class-int)] **get_connected_joypads**()
+Array[int] **get_connected_joypads**()
 
-Returns an [Array](class_array.md#class-array) containing the device IDs of all currently connected joypads.
+Returns an Array containing the device IDs of all currently connected joypads.
 
 **Note:** The order of connected joypads can not be guaranteed to be the same after a project and/or the editor is restarted, because Godot doesn't save the order of joypad connections. Joypads are registered in the order they are discovered by Godot.
 
 ---
 
-CursorShape **get_current_cursor_shape**()
+CursorShape **get_current_cursor_shape**() const
 
 Returns the currently assigned cursor shape.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_gravity**()
+Vector3 **get_gravity**() const
 
-Returns the gravity in m/s² of the device's accelerometer sensor, if the device has one. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+Returns the gravity in m/s² of the device's accelerometer sensor, if the device has one. Otherwise, the method returns Vector3.ZERO.
 
-**Note:** This method only works on Android and iOS. On other platforms, it always returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+**Note:** This method only works on Android and iOS. On other platforms, it always returns Vector3.ZERO.
 
-**Note:** For Android, [ProjectSettings.input_devices/sensors/enable_gravity](class_projectsettings.md#class-projectsettings-property-input-devices-sensors-enable-gravity) must be enabled.
-
----
-
-[Vector3](class_vector3.md#class-vector3) **get_gyroscope**()
-
-Returns the rotation rate in rad/s around a device's X, Y, and Z axes of the gyroscope sensor, if the device has one. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
-
-**Note:** This method only works on Android and iOS. On other platforms, it always returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
-
-**Note:** For Android, [ProjectSettings.input_devices/sensors/enable_gyroscope](class_projectsettings.md#class-projectsettings-property-input-devices-sensors-enable-gyroscope) must be enabled.
+**Note:** For Android, ProjectSettings.input_devices/sensors/enable_gravity must be enabled.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_joy_accelerometer**(device: [int](class_int.md#class-int))
+Vector3 **get_gyroscope**() const
+
+Returns the rotation rate in rad/s around a device's X, Y, and Z axes of the gyroscope sensor, if the device has one. Otherwise, the method returns Vector3.ZERO.
+
+**Note:** This method only works on Android and iOS. On other platforms, it always returns Vector3.ZERO.
+
+**Note:** For Android, ProjectSettings.input_devices/sensors/enable_gyroscope must be enabled.
+
+---
+
+Vector3 **get_joy_accelerometer**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Returns the acceleration, including the force of gravity, in m/s² of the joypad's accelerometer sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero). See also get_joy_gravity() and set_joy_motion_sensors_enabled().
+Returns the acceleration, including the force of gravity, in m/s² of the joypad's accelerometer sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns Vector3.ZERO. See also get_joy_gravity() and set_joy_motion_sensors_enabled().
 
 For a joypad held in front of you, the returned axes are defined as follows:
 
@@ -397,17 +399,17 @@ The gravity part value is measured as a vector with length of `9.8` away from th
 
 ---
 
-[float](class_float.md#class-float) **get_joy_axis**(device: [int](class_int.md#class-int), axis: [JoyAxis](class_@globalscope.md#enum-globalscope-joyaxis))
+float **get_joy_axis**(device: int, axis: JoyAxis) const
 
 Returns the current value of the joypad axis at index `axis`.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_joy_gravity**(device: [int](class_int.md#class-int))
+Vector3 **get_joy_gravity**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Returns the gravity in m/s² of the joypad's accelerometer sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero). See also get_joy_accelerometer() and set_joy_motion_sensors_enabled().
+Returns the gravity in m/s² of the joypad's accelerometer sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns Vector3.ZERO. See also get_joy_accelerometer() and set_joy_motion_sensors_enabled().
 
 For a joypad held in front of you, the returned axes are defined as follows:
 
@@ -423,7 +425,7 @@ The gravity part value is measured as a vector with length of `9.8` away from th
 
 ---
 
-[String](class_string.md#class-string) **get_joy_guid**(device: [int](class_int.md#class-int))
+String **get_joy_guid**(device: int) const
 
 Returns an SDL-compatible device GUID on platforms that use gamepad remapping, e.g. `030000004c050000c405000000010000`. Returns an empty string if it cannot be found. Godot uses SDL's internal mappings, supplemented by community-contributed mappings, to determine gamepad names and mappings based on this GUID.
 
@@ -431,11 +433,11 @@ On Windows, all XInput joypad GUIDs will be overridden by Godot to `__XINPUT_DEV
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_joy_gyroscope**(device: [int](class_int.md#class-int))
+Vector3 **get_joy_gyroscope**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Returns the rotation rate in rad/s around a joypad's X, Y, and Z axes of the gyroscope sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero). See also set_joy_motion_sensors_enabled().
+Returns the rotation rate in rad/s around a joypad's X, Y, and Z axes of the gyroscope sensor, if the joypad has one and it's currently enabled. Otherwise, the method returns Vector3.ZERO. See also set_joy_motion_sensors_enabled().
 
 The rotation is positive in the counter-clockwise direction.
 
@@ -453,7 +455,7 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad g
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_joy_info**(device: [int](class_int.md#class-int))
+Dictionary **get_joy_info**(device: int) const
 
 Returns a dictionary with extra platform-specific information about the device, e.g. the raw gamepad name from the OS or the Steam Input index.
 
@@ -477,15 +479,15 @@ The dictionary can also include the following fields under selected platforms:
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_joy_motion_sensors_calibration**(device: [int](class_int.md#class-int))
+Dictionary **get_joy_motion_sensors_calibration**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Returns the calibration information about the specified joypad's motion sensors in the form of a [Dictionary](class_dictionary.md#class-dictionary), if it has any and if they have been calibrated, otherwise returns an empty [Dictionary](class_dictionary.md#class-dictionary).
+Returns the calibration information about the specified joypad's motion sensors in the form of a Dictionary, if it has any and if they have been calibrated, otherwise returns an empty Dictionary.
 
 The dictionary contains the following fields:
 
-`gyroscope_offset`: average offset in gyroscope values from [Vector2.ZERO](class_vector2.md#class-vector2-constant-zero) in rad/s.
+`gyroscope_offset`: average offset in gyroscope values from Vector2.ZERO in rad/s.
 
 See start_joy_motion_sensors_calibration() for an example on how to use joypad motion sensors and calibration in your games.
 
@@ -493,7 +495,7 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
-[float](class_float.md#class-float) **get_joy_motion_sensors_rate**(device: [int](class_int.md#class-int))
+float **get_joy_motion_sensors_rate**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -503,13 +505,13 @@ Returns the joypad's motion sensor rate in Hz, if the joypad has motion sensors 
 
 ---
 
-[String](class_string.md#class-string) **get_joy_name**(device: [int](class_int.md#class-int))
+String **get_joy_name**(device: int)
 
 Returns the name of the joypad at the specified device index, e.g. `PS4 Controller`. Godot uses the [SDL2 game controller database](https://github.com/gabomdq/SDL_GameControllerDB) to determine gamepad names.
 
 ---
 
-[float](class_float.md#class-float) **get_joy_vibration_duration**(device: [int](class_int.md#class-int))
+float **get_joy_vibration_duration**(device: int)
 
 Returns the duration of the current vibration effect in seconds.
 
@@ -519,7 +521,7 @@ If you want to check if a joypad is still vibrating, use is_joy_vibrating() inst
 
 ---
 
-[float](class_float.md#class-float) **get_joy_vibration_remaining_duration**(device: [int](class_int.md#class-int))
+float **get_joy_vibration_remaining_duration**(device: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -527,7 +529,7 @@ Returns the remaining duration of the current vibration effect in seconds.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_joy_vibration_strength**(device: [int](class_int.md#class-int))
+Vector2 **get_joy_vibration_strength**(device: int)
 
 Returns the strength of the joypad vibration: x is the strength of the weak motor, and y is the strength of the strong motor.
 
@@ -537,35 +539,35 @@ If you want to check if a joypad is still vibrating, use is_joy_vibrating() inst
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_last_mouse_screen_velocity**()
+Vector2 **get_last_mouse_screen_velocity**()
 
 Returns the last mouse velocity in screen coordinates. To provide a precise and jitter-free velocity, mouse velocity is only calculated every 0.1s. Therefore, mouse velocity will lag mouse movements.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_last_mouse_velocity**()
+Vector2 **get_last_mouse_velocity**()
 
 Returns the last mouse velocity. To provide a precise and jitter-free velocity, mouse velocity is only calculated every 0.1s. Therefore, mouse velocity will lag mouse movements.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_magnetometer**()
+Vector3 **get_magnetometer**() const
 
-Returns the magnetic field strength in micro-Tesla for all axes of the device's magnetometer sensor, if the device has one. Otherwise, the method returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+Returns the magnetic field strength in micro-Tesla for all axes of the device's magnetometer sensor, if the device has one. Otherwise, the method returns Vector3.ZERO.
 
-**Note:** This method only works on Android and iOS. On other platforms, it always returns [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+**Note:** This method only works on Android and iOS. On other platforms, it always returns Vector3.ZERO.
 
-**Note:** For Android, [ProjectSettings.input_devices/sensors/enable_magnetometer](class_projectsettings.md#class-projectsettings-property-input-devices-sensors-enable-magnetometer) must be enabled.
-
----
-
-[[MouseButtonMask](class_@globalscope.md#enum-globalscope-mousebuttonmask)] **get_mouse_button_mask**()
-
-Returns mouse buttons as a bitmask. If multiple mouse buttons are pressed at the same time, the bits are added together. Equivalent to [DisplayServer.mouse_get_button_state()](class_displayserver.md#class-displayserver-method-mouse-get-button-state).
+**Note:** For Android, ProjectSettings.input_devices/sensors/enable_magnetometer must be enabled.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_vector**(negative_x: [StringName](class_stringname.md#class-stringname), positive_x: [StringName](class_stringname.md#class-stringname), negative_y: [StringName](class_stringname.md#class-stringname), positive_y: [StringName](class_stringname.md#class-stringname), deadzone: [float](class_float.md#class-float) = -1.0)
+BitField[MouseButtonMask] **get_mouse_button_mask**() const
+
+Returns mouse buttons as a bitmask. If multiple mouse buttons are pressed at the same time, the bits are added together. Equivalent to DisplayServer.mouse_get_button_state().
+
+---
+
+Vector2 **get_vector**(negative_x: StringName, positive_x: StringName, negative_y: StringName, positive_y: StringName, deadzone: float = -1.0) const
 
 Gets an input vector by specifying four actions for the positive and negative X and Y axes.
 
@@ -575,7 +577,7 @@ By default, the deadzone is automatically calculated from the average of the act
 
 ---
 
-[bool](class_bool.md#class-bool) **has_joy_light**(device: [int](class_int.md#class-int))
+bool **has_joy_light**(device: int) const
 
 Returns `true` if the joypad has an LED light that can change colors and/or brightness. See also set_joy_light().
 
@@ -583,7 +585,7 @@ Returns `true` if the joypad has an LED light that can change colors and/or brig
 
 ---
 
-[bool](class_bool.md#class-bool) **has_joy_motion_sensors**(device: [int](class_int.md#class-int))
+bool **has_joy_motion_sensors**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -595,7 +597,7 @@ Returns `true` if the joypad has motion sensors (accelerometer and gyroscope).
 
 ---
 
-[bool](class_bool.md#class-bool) **has_joy_vibration**(device: [int](class_int.md#class-int))
+bool **has_joy_vibration**(device: int) const
 
 Returns `true` if the joypad supports vibration. See also start_joy_vibration().
 
@@ -603,29 +605,29 @@ Returns `true` if the joypad supports vibration. See also start_joy_vibration().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_action_just_pressed**(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)
+bool **is_action_just_pressed**(action: StringName, exact_match: bool = false) const
 
 Returns `true` when the user has *started* pressing the action event in the current frame or physics tick. It will only return `true` on the frame or tick that the user pressed down the button.
 
 This is useful for code that needs to run only once when an action is pressed, instead of every frame while it's pressed.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 **Note:** Returning `true` does not imply that the action is *still* pressed. An action can be pressed and released again rapidly, and `true` will still be returned so as not to miss input.
 
 **Note:** Due to keyboard ghosting, is_action_just_pressed() may return `false` even if one of the action's keys is pressed. See [Input examples](../tutorials/inputs/input_examples.html#keyboard-events) in the documentation for more information.
 
-**Note:** During input handling (e.g. [Node._input()](class_node.md#class-node-private-method-input)), use [InputEvent.is_action_pressed()](class_inputevent.md#class-inputevent-method-is-action-pressed) instead to query the action state of the current event. See also is_action_just_pressed_by_event().
+**Note:** During input handling (e.g. Node._input()), use InputEvent.is_action_pressed() instead to query the action state of the current event. See also is_action_just_pressed_by_event().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_action_just_pressed_by_event**(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent), exact_match: [bool](class_bool.md#class-bool) = false)
+bool **is_action_just_pressed_by_event**(action: StringName, event: InputEvent, exact_match: bool = false) const
 
 Returns `true` when the user has *started* pressing the action event in the current frame or physics tick, and the first event that triggered action press in the current frame/physics tick was `event`. It will only return `true` on the frame or tick that the user pressed down the button.
 
-This is useful for code that needs to run only once when an action is pressed, and the action is processed during input handling (e.g. [Node._input()](class_node.md#class-node-private-method-input)).
+This is useful for code that needs to run only once when an action is pressed, and the action is processed during input handling (e.g. Node._input()).
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 **Note:** Returning `true` does not imply that the action is *still* pressed. An action can be pressed and released again rapidly, and `true` will still be returned so as not to miss input.
 
@@ -633,51 +635,51 @@ If `exact_match` is `false`, it ignores additional input modifiers for [InputEve
 
 ---
 
-[bool](class_bool.md#class-bool) **is_action_just_released**(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)
+bool **is_action_just_released**(action: StringName, exact_match: bool = false) const
 
 Returns `true` when the user *stops* pressing the action event in the current frame or physics tick. It will only return `true` on the frame or tick that the user releases the button.
 
 **Note:** Returning `true` does not imply that the action is *still* not pressed. An action can be released and pressed again rapidly, and `true` will still be returned so as not to miss input.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
-**Note:** During input handling (e.g. [Node._input()](class_node.md#class-node-private-method-input)), use [InputEvent.is_action_released()](class_inputevent.md#class-inputevent-method-is-action-released) instead to query the action state of the current event. See also is_action_just_released_by_event().
+**Note:** During input handling (e.g. Node._input()), use InputEvent.is_action_released() instead to query the action state of the current event. See also is_action_just_released_by_event().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_action_just_released_by_event**(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent), exact_match: [bool](class_bool.md#class-bool) = false)
+bool **is_action_just_released_by_event**(action: StringName, event: InputEvent, exact_match: bool = false) const
 
 Returns `true` when the user *stops* pressing the action event in the current frame or physics tick, and the first event that triggered action release in the current frame/physics tick was `event`. It will only return `true` on the frame or tick that the user releases the button.
 
-This is useful when an action is processed during input handling (e.g. [Node._input()](class_node.md#class-node-private-method-input)).
+This is useful when an action is processed during input handling (e.g. Node._input()).
 
 **Note:** Returning `true` does not imply that the action is *still* not pressed. An action can be released and pressed again rapidly, and `true` will still be returned so as not to miss input.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_action_pressed**(action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)
+bool **is_action_pressed**(action: StringName, exact_match: bool = false) const
 
 Returns `true` if you are pressing the action event.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 **Note:** Due to keyboard ghosting, is_action_pressed() may return `false` even if one of the action's keys is pressed. See [Input examples](../tutorials/inputs/input_examples.html#keyboard-events) in the documentation for more information.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_anything_pressed**()
+bool **is_anything_pressed**() const
 
 Returns `true` if any action, key, joypad button, or mouse button is being pressed. This will also return `true` if any action is simulated via code by calling action_press().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_joy_button_pressed**(device: [int](class_int.md#class-int), button: [JoyButton](class_@globalscope.md#enum-globalscope-joybutton))
+bool **is_joy_button_pressed**(device: int, button: JoyButton) const
 
 Returns `true` if you are pressing the joypad button at index `button`.
 
-**Note:** If you want to check if a joypad button was just pressed, use Godot's input action system with is_action_just_pressed() or use the [Node._input()](class_node.md#class-node-private-method-input) method like this instead:
+**Note:** If you want to check if a joypad button was just pressed, use Godot's input action system with is_action_just_pressed() or use the Node._input() method like this instead:
 
 GDScript
 
@@ -701,13 +703,13 @@ public override void _Input(InputEvent @event)
 
 ---
 
-[bool](class_bool.md#class-bool) **is_joy_known**(device: [int](class_int.md#class-int))
+bool **is_joy_known**(device: int)
 
 Returns `true` if the system knows the specified device. This means that it sets all button and axis indices. Unknown joypads are not expected to match these constants, but you can still retrieve events from them.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_joy_motion_sensors_calibrated**(device: [int](class_int.md#class-int))
+bool **is_joy_motion_sensors_calibrated**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -719,7 +721,7 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
-[bool](class_bool.md#class-bool) **is_joy_motion_sensors_calibrating**(device: [int](class_int.md#class-int))
+bool **is_joy_motion_sensors_calibrating**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -731,7 +733,7 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
-[bool](class_bool.md#class-bool) **is_joy_motion_sensors_enabled**(device: [int](class_int.md#class-int))
+bool **is_joy_motion_sensors_enabled**(device: int) const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -743,7 +745,7 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
-[bool](class_bool.md#class-bool) **is_joy_vibrating**(device: [int](class_int.md#class-int))
+bool **is_joy_vibrating**(device: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -753,11 +755,11 @@ Unlike get_joy_vibration_strength() and get_joy_vibration_duration(), this metho
 
 ---
 
-[bool](class_bool.md#class-bool) **is_key_label_pressed**(keycode: [Key](class_@globalscope.md#enum-globalscope-key))
+bool **is_key_label_pressed**(keycode: Key) const
 
-Returns `true` if you are pressing the key with the `keycode` printed on it. You can pass a [Key](class_@globalscope.md#enum-globalscope-key) constant or any Unicode character code.
+Returns `true` if you are pressing the key with the `keycode` printed on it. You can pass a Key constant or any Unicode character code.
 
-**Note:** If you want to check if a key was just pressed by using its label, use Godot's input action system with is_action_just_pressed() or use the [Node._input()](class_node.md#class-node-private-method-input) method like this instead:
+**Note:** If you want to check if a key was just pressed by using its label, use Godot's input action system with is_action_just_pressed() or use the Node._input() method like this instead:
 
 GDScript
 
@@ -781,15 +783,15 @@ public override void _Input(InputEvent @event)
 
 ---
 
-[bool](class_bool.md#class-bool) **is_key_pressed**(keycode: [Key](class_@globalscope.md#enum-globalscope-key))
+bool **is_key_pressed**(keycode: Key) const
 
-Returns `true` if you are pressing the Latin key in the current keyboard layout. You can pass a [Key](class_@globalscope.md#enum-globalscope-key) constant.
+Returns `true` if you are pressing the Latin key in the current keyboard layout. You can pass a Key constant.
 
 is_key_pressed() is only recommended over is_physical_key_pressed() in non-game applications. This ensures that shortcut keys behave as expected depending on the user's keyboard layout, as keyboard shortcuts are generally dependent on the keyboard layout in non-game applications. If in doubt, use is_physical_key_pressed().
 
 **Note:** Due to keyboard ghosting, is_key_pressed() may return `false` even if one of the action's keys is pressed. See [Input examples](../tutorials/inputs/input_examples.html#keyboard-events) in the documentation for more information.
 
-**Note:** If you want to check if a key was just pressed by using its keycode, use Godot's input action system with is_action_just_pressed() or use the [Node._input()](class_node.md#class-node-private-method-input) method like this instead:
+**Note:** If you want to check if a key was just pressed by using its keycode, use Godot's input action system with is_action_just_pressed() or use the Node._input() method like this instead:
 
 GDScript
 
@@ -813,11 +815,11 @@ public override void _Input(InputEvent @event)
 
 ---
 
-[bool](class_bool.md#class-bool) **is_mouse_button_pressed**(button: [MouseButton](class_@globalscope.md#enum-globalscope-mousebutton))
+bool **is_mouse_button_pressed**(button: MouseButton) const
 
-Returns `true` if you are pressing the mouse button specified with [MouseButton](class_@globalscope.md#enum-globalscope-mousebutton).
+Returns `true` if you are pressing the mouse button specified with MouseButton.
 
-**Note:** If you want to check if a mouse button was just pressed, use Godot's input action system with is_action_just_pressed() or use the [Node._input()](class_node.md#class-node-private-method-input) method like this instead:
+**Note:** If you want to check if a mouse button was just pressed, use Godot's input action system with is_action_just_pressed() or use the Node._input() method like this instead:
 
 GDScript
 
@@ -841,15 +843,15 @@ public override void _Input(InputEvent @event)
 
 ---
 
-[bool](class_bool.md#class-bool) **is_physical_key_pressed**(keycode: [Key](class_@globalscope.md#enum-globalscope-key))
+bool **is_physical_key_pressed**(keycode: Key) const
 
-Returns `true` if you are pressing the key in the physical location on the 101/102-key US QWERTY keyboard. You can pass a [Key](class_@globalscope.md#enum-globalscope-key) constant.
+Returns `true` if you are pressing the key in the physical location on the 101/102-key US QWERTY keyboard. You can pass a Key constant.
 
 is_physical_key_pressed() is recommended over is_key_pressed() for in-game actions, as it will make `W`/`A`/`S`/`D` layouts work regardless of the user's keyboard layout. is_physical_key_pressed() will also ensure that the top row number keys work on any keyboard layout. If in doubt, use is_physical_key_pressed().
 
 **Note:** Due to keyboard ghosting, is_physical_key_pressed() may return `false` even if one of the action's keys is pressed. See [Input examples](../tutorials/inputs/input_examples.html#keyboard-events) in the documentation for more information.
 
-**Note:** If you want to check if a key was just pressed by using its physical keycode, use Godot's input action system with is_action_just_pressed() or use the [Node._input()](class_node.md#class-node-private-method-input) method like this instead:
+**Note:** If you want to check if a key was just pressed by using its physical keycode, use Godot's input action system with is_action_just_pressed() or use the Node._input() method like this instead:
 
 GDScript
 
@@ -873,9 +875,9 @@ public override void _Input(InputEvent @event)
 
 ---
 
- **parse_input_event**(event: [InputEvent](class_inputevent.md#class-inputevent))
+void **parse_input_event**(event: InputEvent)
 
-Feeds an [InputEvent](class_inputevent.md#class-inputevent) to the game. Can be used to artificially trigger input events from code. Also generates [Node._input()](class_node.md#class-node-private-method-input) calls.
+Feeds an InputEvent to the game. Can be used to artificially trigger input events from code. Also generates Node._input() calls.
 
 GDScript
 
@@ -895,11 +897,11 @@ cancelEvent.Pressed = true;
 Input.ParseInputEvent(cancelEvent);
 ```
 
-**Note:** Calling this function has no influence on the operating system. So for example sending an [InputEventMouseMotion](class_inputeventmousemotion.md#class-inputeventmousemotion) will not move the OS mouse cursor to the specified position (use warp_mouse() instead) and sending `Alt/Cmd + Tab` as [InputEventKey](class_inputeventkey.md#class-inputeventkey) won't toggle between active windows.
+**Note:** Calling this function has no influence on the operating system. So for example sending an InputEventMouseMotion will not move the OS mouse cursor to the specified position (use warp_mouse() instead) and sending `Alt/Cmd + Tab` as InputEventKey won't toggle between active windows.
 
 ---
 
- **remove_joy_mapping**(guid: [String](class_string.md#class-string))
+void **remove_joy_mapping**(guid: String)
 
 Removes all mappings from the internal database that match the given GUID. All currently connected joypads that use this GUID will become unmapped.
 
@@ -907,7 +909,7 @@ On Android, Godot will map to an internal fallback mapping.
 
 ---
 
- **set_accelerometer**(value: [Vector3](class_vector3.md#class-vector3))
+void **set_accelerometer**(value: Vector3)
 
 Sets the acceleration value of the accelerometer sensor. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
 
@@ -915,15 +917,15 @@ Sets the acceleration value of the accelerometer sensor. Can be used for debuggi
 
 ---
 
- **set_custom_mouse_cursor**(image: [Resource](class_resource.md#class-resource), shape: CursorShape = 0, hotspot: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))
+void **set_custom_mouse_cursor**(image: Resource, shape: CursorShape = 0, hotspot: Vector2 = Vector2(0, 0))
 
 Sets a custom mouse cursor image, which is only visible inside the game window, for the given mouse `shape`. The hotspot can also be specified. Passing `null` to the image parameter resets to the system cursor.
 
-`image` can be either [Texture2D](class_texture2d.md#class-texture2d) or [Image](class_image.md#class-image) and its size must be lower than or equal to 256×256. To avoid rendering issues, sizes lower than or equal to 128×128 are recommended.
+`image` can be either Texture2D or Image and its size must be lower than or equal to 256×256. To avoid rendering issues, sizes lower than or equal to 128×128 are recommended.
 
 `hotspot` must be within `image`'s size.
 
-**Note:** [AnimatedTexture](class_animatedtexture.md#class-animatedtexture)s aren't supported as custom mouse cursors. If using an [AnimatedTexture](class_animatedtexture.md#class-animatedtexture), only the first frame will be displayed.
+**Note:** AnimatedTextures aren't supported as custom mouse cursors. If using an AnimatedTexture, only the first frame will be displayed.
 
 **Note:** The **Lossless**, **Lossy** or **Uncompressed** compression modes are recommended. The **Video RAM** compression mode can be used, but it will be decompressed on the CPU, which means loading times are slowed down and no memory is saved compared to lossless modes.
 
@@ -931,17 +933,17 @@ Sets a custom mouse cursor image, which is only visible inside the game window, 
 
 ---
 
- **set_default_cursor_shape**(shape: CursorShape = 0)
+void **set_default_cursor_shape**(shape: CursorShape = 0)
 
 Sets the default cursor shape to be used in the viewport instead of CURSOR_ARROW.
 
-**Note:** If you want to change the default cursor shape for [Control](class_control.md#class-control)'s nodes, use [Control.mouse_default_cursor_shape](class_control.md#class-control-property-mouse-default-cursor-shape) instead.
+**Note:** If you want to change the default cursor shape for Control's nodes, use Control.mouse_default_cursor_shape instead.
 
-**Note:** This method generates an [InputEventMouseMotion](class_inputeventmousemotion.md#class-inputeventmousemotion) to update cursor immediately.
+**Note:** This method generates an InputEventMouseMotion to update cursor immediately.
 
 ---
 
- **set_gravity**(value: [Vector3](class_vector3.md#class-vector3))
+void **set_gravity**(value: Vector3)
 
 Sets the gravity value of the accelerometer sensor. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
 
@@ -949,7 +951,7 @@ Sets the gravity value of the accelerometer sensor. Can be used for debugging on
 
 ---
 
- **set_gyroscope**(value: [Vector3](class_vector3.md#class-vector3))
+void **set_gyroscope**(value: Vector3)
 
 Sets the value of the rotation rate of the gyroscope sensor. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
 
@@ -957,7 +959,7 @@ Sets the value of the rotation rate of the gyroscope sensor. Can be used for deb
 
 ---
 
- **set_joy_light**(device: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))
+void **set_joy_light**(device: int, color: Color)
 
 Sets the joypad's LED light, if available, to the specified color. See also has_joy_light().
 
@@ -967,7 +969,7 @@ Sets the joypad's LED light, if available, to the specified color. See also has_
 
 ---
 
- **set_joy_motion_sensors_calibration**(device: [int](class_int.md#class-int), calibration_info: [Dictionary](class_dictionary.md#class-dictionary))
+void **set_joy_motion_sensors_calibration**(device: int, calibration_info: Dictionary)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -979,7 +981,7 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
- **set_joy_motion_sensors_enabled**(device: [int](class_int.md#class-int), enable: [bool](class_bool.md#class-bool))
+void **set_joy_motion_sensors_enabled**(device: int, enable: bool)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -993,7 +995,7 @@ It's recommended to disable the motion sensors when they're no longer being used
 
 ---
 
- **set_magnetometer**(value: [Vector3](class_vector3.md#class-vector3))
+void **set_magnetometer**(value: Vector3)
 
 Sets the value of the magnetic field of the magnetometer sensor. Can be used for debugging on devices without a hardware sensor, for example in an editor on a PC.
 
@@ -1001,7 +1003,7 @@ Sets the value of the magnetic field of the magnetometer sensor. Can be used for
 
 ---
 
-[bool](class_bool.md#class-bool) **should_ignore_device**(vendor_id: [int](class_int.md#class-int), product_id: [int](class_int.md#class-int))
+bool **should_ignore_device**(vendor_id: int, product_id: int) const
 
 Queries whether an input device should be ignored or not. Devices can be ignored by setting the environment variable `SDL_GAMECONTROLLER_IGNORE_DEVICES`. Read the [SDL documentation](https://wiki.libsdl.org/SDL2) for more information.
 
@@ -1009,13 +1011,13 @@ Queries whether an input device should be ignored or not. Devices can be ignored
 
 ---
 
- **start_joy_motion_sensors_calibration**(device: [int](class_int.md#class-int))
+void **start_joy_motion_sensors_calibration**(device: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
 Starts the process of calibrating the specified joypad's gyroscope, if it has one.
 
-Once a joypad's gyroscope has been calibrated correctly (e.g. laying still on a table without being rotated), get_joy_gyroscope() will return values close or equal to [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero) when the joypad is not being rotated.
+Once a joypad's gyroscope has been calibrated correctly (e.g. laying still on a table without being rotated), get_joy_gyroscope() will return values close or equal to Vector3.ZERO when the joypad is not being rotated.
 
 Here's an example of how to use joypad gyroscope and gyroscope calibration in your games:
 
@@ -1126,7 +1128,7 @@ private void MoveObject(double delta)
 
 ---
 
- **start_joy_vibration**(device: [int](class_int.md#class-int), weak_magnitude: [float](class_float.md#class-float), strong_magnitude: [float](class_float.md#class-float), duration: [float](class_float.md#class-float) = 0)
+void **start_joy_vibration**(device: int, weak_magnitude: float, strong_magnitude: float, duration: float = 0)
 
 Starts to vibrate the joypad. See also has_joy_vibration() and is_joy_vibrating().
 
@@ -1146,7 +1148,7 @@ See also get_joy_vibration_strength() and get_joy_vibration_duration().
 
 ---
 
- **stop_joy_motion_sensors_calibration**(device: [int](class_int.md#class-int))
+void **stop_joy_motion_sensors_calibration**(device: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -1158,13 +1160,13 @@ See start_joy_motion_sensors_calibration() for an example on how to use joypad m
 
 ---
 
- **stop_joy_vibration**(device: [int](class_int.md#class-int))
+void **stop_joy_vibration**(device: int)
 
 Stops the vibration of the joypad started with start_joy_vibration().
 
 ---
 
- **vibrate_handheld**(duration_ms: [int](class_int.md#class-int) = 500, amplitude: [float](class_float.md#class-float) = -1.0)
+void **vibrate_handheld**(duration_ms: int = 500, amplitude: float = -1.0)
 
 Vibrate the handheld device for the specified duration in milliseconds.
 
@@ -1184,7 +1186,7 @@ Vibrate the handheld device for the specified duration in milliseconds.
 
 ---
 
- **warp_mouse**(position: [Vector2](class_vector2.md#class-vector2))
+void **warp_mouse**(position: Vector2)
 
 Sets the mouse position to the specified vector, provided in pixels and relative to an origin at the upper left corner of the currently focused Window Manager game window.
 

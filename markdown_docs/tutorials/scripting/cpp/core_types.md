@@ -2,7 +2,7 @@
 
 godot-cpp's API is designed to be as similar as possible to Godot's internal API.
 
-This means that, in general, you can use the [Engine details](../../../engine_details/architecture/index.md#doc-engine-architecture) section to learn how to
+This means that, in general, you can use the [Engine details](../../../engine_details/architecture/index.md) section to learn how to
 work with godot-cpp. In addition, it can often be useful to browse the [engine's code](https://github.com/godotengine/godot)
 for examples for how to work with Godot's API.
 
@@ -10,12 +10,12 @@ That being said, there are some differences to be aware of, which are documented
 
 ## Common functions and macros
 
-Please refer to [Common engine methods and macros](../../../engine_details/architecture/common_engine_methods_and_macros.md#doc-common-engine-methods-and-macros) for information on this. The functions and macros documented
+Please refer to [Common engine methods and macros](../../../engine_details/architecture/common_engine_methods_and_macros.md) for information on this. The functions and macros documented
 there are also available in godot-cpp.
 
 ## Core types
 
-Godot's [Core types](../../../engine_details/architecture/core_types.md#doc-core-types) are also available in godot-cpp, and the same recommendations apply
+Godot's [Core types](../../../engine_details/architecture/core_types.md) are also available in godot-cpp, and the same recommendations apply
 as described in that article. The types are regularly synchronized with the Godot codebase.
 
 In your own code, you can also use [C++ STL types](https://en.cppreference.com/w/cpp/container.html), or types from
@@ -73,14 +73,14 @@ means you cannot rely on that the argument passed to you can be modified at the 
 
 ## Variant class
 
-Please refer to [Variant class](../../../engine_details/architecture/variant_class.md#doc-variant-class) to learn about how to work with `Variant`.
+Please refer to [Variant class](../../../engine_details/architecture/variant_class.md) to learn about how to work with `Variant`.
 
 Most importantly, you should be aware that all functions exposed through the GDExtension API must be compatible with
 `Variant`.
 
 ## Object class
 
-Please refer to [Object class](../../../engine_details/architecture/object_class.md#doc-object-class) to learn how to register and work with your own `Object` types.
+Please refer to [Object class](../../../engine_details/architecture/object_class.md) to learn how to register and work with your own `Object` types.
 
 We are not aware of any major differences between the godot-cpp `Object` API and Godot's internal `Object` API,
 except that some methods are available in Godot's internal API that are not available in godot-cpp.

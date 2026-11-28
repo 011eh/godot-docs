@@ -1,6 +1,6 @@
 # VisualShaderNodeFloatFunc
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A scalar floating-point function to be used within the visual shader graph.
 
@@ -10,8 +10,9 @@ Accept a floating-point scalar (`x`) to the input port and transform it accordin
 
 ## Properties
 
-| Function   | function   | `13`   |
-|--------------------------------------------------------|------------------------------------------------------------------|--------|
+| | | |
+|---|---|---|
+| Function | function | `13` |
 
 ---
 
@@ -157,7 +158,7 @@ Represents the size of the Function enum.
 
 Function **function** = `13`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 A function to be applied to the scalar.

@@ -1,6 +1,6 @@
 # AudioEffectEQ10
 
-**Inherits:** [AudioEffectEQ](class_audioeffecteq.md#class-audioeffecteq) **<** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffectEQ **<** AudioEffect **<** Resource **<** RefCounted **<** Object
 
 Adds a 10-band equalizer audio effect to an audio bus.
 
@@ -30,7 +30,7 @@ Band 9: 8000 Hz
 
 Band 10: 16000 Hz
 
-See also [AudioEffectEQ](class_audioeffecteq.md#class-audioeffecteq), [AudioEffectEQ6](class_audioeffecteq6.md#class-audioeffecteq6), [AudioEffectEQ21](class_audioeffecteq21.md#class-audioeffecteq21).
+See also AudioEffectEQ, AudioEffectEQ6, AudioEffectEQ21.
 
 ## Tutorials
 

@@ -556,16 +556,16 @@ These naming conventions follow the Godot Engine style. Breaking these will make
 your code clash with the built-in naming conventions, leading to inconsistent
 code. As a summary table:
 
-| Type         | Convention    | Example                     |
-|--------------|---------------|-----------------------------|
-| File names   | snake_case    | `yaml_parser.gd`            |
-| Class names  | PascalCase    | `class_name YAMLParser`     |
-| Node names   | PascalCase    | `Camera3D`, `Player`        |
-| Functions    | snake_case    | `func load_level():`        |
-| Variables    | snake_case    | `var particle_effect`       |
-| Signals      | snake_case    | `signal door_opened`        |
-| Constants    | CONSTANT_CASE | `const MAX_SPEED = 200`     |
-| Enum names   | PascalCase    | `enum Element`              |
+| Type | Convention | Example |
+|---|---|---|
+| File names | snake_case | `yaml_parser.gd` |
+| Class names | PascalCase | `class_name YAMLParser` |
+| Node names | PascalCase | `Camera3D`, `Player` |
+| Functions | snake_case | `func load_level():` |
+| Variables | snake_case | `var particle_effect` |
+| Signals | snake_case | `signal door_opened` |
+| Constants | CONSTANT_CASE | `const MAX_SPEED = 200` |
+| Enum names | PascalCase | `enum Element` |
 | Enum members | CONSTANT_CASE | `{EARTH, WATER, AIR, FIRE}` |
 
 ### File names
@@ -731,14 +731,14 @@ first line of the script.
 
 Follow with the optional `@icon` then the `class_name` if necessary. You can turn a
 GDScript file into a global type in your project using `class_name`. For more
-information, see [Registering named classes](gdscript_basics.md#doc-gdscript-basics-class-name). If the class is meant
-to be an [abstract class](gdscript_basics.md#doc-gdscript-basics-abstract-class),
+information, see [Registering named classes](gdscript_basics.md). If the class is meant
+to be an [abstract class](gdscript_basics.md),
 add `@abstract` *before* the `class_name` keyword.
 
 Then, add the `extends` keyword if the class extends a built-in type.
 
 Following that, you should have the class's optional
-[documentation comments](gdscript_documentation_comments.md#doc-gdscript-documentation-comments).
+[documentation comments](gdscript_documentation_comments.md).
 You can use that to explain the role of your class to your teammates, how it works,
 and how other developers should use it, for example.
 
@@ -871,7 +871,7 @@ func _on_state_changed(previous, new):
 
 ## Static typing
 
-GDScript supports [optional static typing](static_typing.md#doc-gdscript-static-typing).
+GDScript supports [optional static typing](static_typing.md).
 
 ### Declared types
 
@@ -948,6 +948,6 @@ that type will be used to infer the type of the var.
 ```
 
 #### NOTE
-This option is considered more [type-safe](static_typing.md#doc-gdscript-static-typing-safe-lines) than type hints,
+This option is considered more [type-safe](static_typing.md) than type hints,
 but also less null-safe as it silently casts the variable to `null` in case of a type mismatch at runtime,
 without an error/warning.

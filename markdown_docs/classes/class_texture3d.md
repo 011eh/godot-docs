@@ -1,14 +1,14 @@
 # Texture3D
 
-**Inherits:** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Texture **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [CompressedTexture3D](class_compressedtexture3d.md#class-compressedtexture3d), [ImageTexture3D](class_imagetexture3d.md#class-imagetexture3d), [NoiseTexture3D](class_noisetexture3d.md#class-noisetexture3d), [PlaceholderTexture3D](class_placeholdertexture3d.md#class-placeholdertexture3d), [Texture3DRD](class_texture3drd.md#class-texture3drd)
+**Inherited By:** CompressedTexture3D, ImageTexture3D, NoiseTexture3D, PlaceholderTexture3D, Texture3DRD
 
 Base class for 3-dimensional textures.
 
 ## Description
 
-Base class for [ImageTexture3D](class_imagetexture3d.md#class-imagetexture3d) and [CompressedTexture3D](class_compressedtexture3d.md#class-compressedtexture3d). Cannot be used directly, but contains all the functions necessary for accessing the derived resource types. **Texture3D** is the base class for all 3-dimensional texture types. See also [TextureLayered](class_texturelayered.md#class-texturelayered).
+Base class for ImageTexture3D and CompressedTexture3D. Cannot be used directly, but contains all the functions necessary for accessing the derived resource types. **Texture3D** is the base class for all 3-dimensional texture types. See also TextureLayered.
 
 All images need to have the same width, height and number of mipmap levels.
 
@@ -16,97 +16,98 @@ To create such a texture file yourself, reimport your image files using the Godo
 
 ## Methods
 
-| [Array](class_array.md#class-array)[[Image](class_image.md#class-image)]   | \_get_data()           |
-|----------------------------------------------------------------------------|--------------------------------------------------------------------|
-| [int](class_int.md#class-int)                                              | \_get_depth()         |
-| [Format](class_image.md#enum-image-format)                                 | \_get_format()       |
-| [int](class_int.md#class-int)                                              | \_get_height()       |
-| [int](class_int.md#class-int)                                              | \_get_width()         |
-| [bool](class_bool.md#class-bool)                                           | \_has_mipmaps()     |
-| [Resource](class_resource.md#class-resource)                               | create_placeholder() |
-| [Array](class_array.md#class-array)[[Image](class_image.md#class-image)]   | get_data()                     |
-| [int](class_int.md#class-int)                                              | get_depth()                   |
-| [Format](class_image.md#enum-image-format)                                 | get_format()                 |
-| [int](class_int.md#class-int)                                              | get_height()                 |
-| [int](class_int.md#class-int)                                              | get_width()                   |
-| [bool](class_bool.md#class-bool)                                           | has_mipmaps()               |
+| | |
+|---|---|
+| Array[Image] | \_get_data() virtual required const |
+| int | \_get_depth() virtual required const |
+| Format | \_get_format() virtual required const |
+| int | \_get_height() virtual required const |
+| int | \_get_width() virtual required const |
+| bool | \_has_mipmaps() virtual required const |
+| Resource | create_placeholder() const |
+| Array[Image] | get_data() const |
+| int | get_depth() const |
+| Format | get_format() const |
+| int | get_height() const |
+| int | get_width() const |
+| bool | has_mipmaps() const |
 
 ---
 
 ## Method Descriptions
 
-[Array](class_array.md#class-array)[[Image](class_image.md#class-image)] **\_get_data**()
+Array[Image] **\_get_data**() virtual required const
 
 Called when the **Texture3D**'s data is queried.
 
 ---
 
-[int](class_int.md#class-int) **\_get_depth**()
+int **\_get_depth**() virtual required const
 
 Called when the **Texture3D**'s depth is queried.
 
 ---
 
-[Format](class_image.md#enum-image-format) **\_get_format**()
+Format **\_get_format**() virtual required const
 
 Called when the **Texture3D**'s format is queried.
 
 ---
 
-[int](class_int.md#class-int) **\_get_height**()
+int **\_get_height**() virtual required const
 
 Called when the **Texture3D**'s height is queried.
 
 ---
 
-[int](class_int.md#class-int) **\_get_width**()
+int **\_get_width**() virtual required const
 
 Called when the **Texture3D**'s width is queried.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_mipmaps**()
+bool **\_has_mipmaps**() virtual required const
 
 Called when the presence of mipmaps in the **Texture3D** is queried.
 
 ---
 
-[Resource](class_resource.md#class-resource) **create_placeholder**()
+Resource **create_placeholder**() const
 
-Creates a placeholder version of this resource ([PlaceholderTexture3D](class_placeholdertexture3d.md#class-placeholdertexture3d)).
-
----
-
-[Array](class_array.md#class-array)[[Image](class_image.md#class-image)] **get_data**()
-
-Returns the **Texture3D**'s data as an array of [Image](class_image.md#class-image)s. Each [Image](class_image.md#class-image) represents a *slice* of the **Texture3D**, with different slices mapping to different depth (Z axis) levels.
+Creates a placeholder version of this resource (PlaceholderTexture3D).
 
 ---
 
-[int](class_int.md#class-int) **get_depth**()
+Array[Image] **get_data**() const
 
-Returns the **Texture3D**'s depth in pixels. Depth is typically represented by the Z axis (a dimension not present in [Texture2D](class_texture2d.md#class-texture2d)).
+Returns the **Texture3D**'s data as an array of Images. Each Image represents a *slice* of the **Texture3D**, with different slices mapping to different depth (Z axis) levels.
 
 ---
 
-[Format](class_image.md#enum-image-format) **get_format**()
+int **get_depth**() const
+
+Returns the **Texture3D**'s depth in pixels. Depth is typically represented by the Z axis (a dimension not present in Texture2D).
+
+---
+
+Format **get_format**() const
 
 Returns the current format being used by this texture.
 
 ---
 
-[int](class_int.md#class-int) **get_height**()
+int **get_height**() const
 
 Returns the **Texture3D**'s height in pixels. Width is typically represented by the Y axis.
 
 ---
 
-[int](class_int.md#class-int) **get_width**()
+int **get_width**() const
 
 Returns the **Texture3D**'s width in pixels. Width is typically represented by the X axis.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_mipmaps**()
+bool **has_mipmaps**() const
 
 Returns `true` if the **Texture3D** has generated mipmaps.

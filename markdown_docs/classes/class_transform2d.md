@@ -4,18 +4,18 @@ A 2×3 matrix representing a 2D transformation.
 
 ## Description
 
-The **Transform2D** built-in [Variant](class_variant.md#class-variant) type is a 2×3 [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) representing a transformation in 2D space. It contains three [Vector2](class_vector2.md#class-vector2) values: x, y, and origin. Together, they can represent translation, rotation, scale, and skew.
+The **Transform2D** built-in Variant type is a 2×3 [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) representing a transformation in 2D space. It contains three Vector2 values: x, y, and origin. Together, they can represent translation, rotation, scale, and skew.
 
-The x and y axes form a 2×2 matrix, known as the transform's **basis**. The length of each axis ([Vector2.length()](class_vector2.md#class-vector2-method-length)) influences the transform's scale, while the direction of all axes influence the rotation. Usually, both axes are perpendicular to one another. However, when you rotate one axis individually, the transform becomes skewed. Applying a skewed transform to a 2D sprite will make the sprite appear distorted.
+The x and y axes form a 2×2 matrix, known as the transform's **basis**. The length of each axis (Vector2.length()) influences the transform's scale, while the direction of all axes influence the rotation. Usually, both axes are perpendicular to one another. However, when you rotate one axis individually, the transform becomes skewed. Applying a skewed transform to a 2D sprite will make the sprite appear distorted.
 
 For a general introduction, see the [Matrices and transforms](../tutorials/math/matrices_and_transforms.md) tutorial.
 
-**Note:** Unlike [Transform3D](class_transform3d.md#class-transform3d), there is no 2D equivalent to the [Basis](class_basis.md#class-basis) type. All mentions of "basis" refer to the x and y components of **Transform2D**.
+**Note:** Unlike Transform3D, there is no 2D equivalent to the Basis type. All mentions of "basis" refer to the x and y components of **Transform2D**.
 
 **Note:** In a boolean context, a Transform2D will evaluate to `false` if it's equal to IDENTITY. Otherwise, a Transform2D will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -26,59 +26,63 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Properties
 
-| [Vector2](class_vector2.md#class-vector2)   | origin   | `Vector2(0, 0)`   |
-|---------------------------------------------|------------------------------------------------|-------------------|
-| [Vector2](class_vector2.md#class-vector2)   | x             | `Vector2(1, 0)`   |
-| [Vector2](class_vector2.md#class-vector2)   | y             | `Vector2(0, 1)`   |
+| | | |
+|---|---|---|
+| Vector2 | origin | `Vector2(0, 0)` |
+| Vector2 | x | `Vector2(1, 0)` |
+| Vector2 | y | `Vector2(0, 1)` |
 
 ## Constructors
 
-| Transform2D   | Transform2D()                                                                                                                                                                                                |
-|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Transform2D   | Transform2D(from: Transform2D)                                                                                                                                                         |
-| Transform2D   | Transform2D(rotation: [float](class_float.md#class-float), position: [Vector2](class_vector2.md#class-vector2))                                                                                              |
-| Transform2D   | Transform2D(rotation: [float](class_float.md#class-float), scale: [Vector2](class_vector2.md#class-vector2), skew: [float](class_float.md#class-float), position: [Vector2](class_vector2.md#class-vector2)) |
-| Transform2D   | Transform2D(x_axis: [Vector2](class_vector2.md#class-vector2), y_axis: [Vector2](class_vector2.md#class-vector2), origin: [Vector2](class_vector2.md#class-vector2))                                         |
+| | |
+|---|---|
+| Transform2D | Transform2D() |
+| Transform2D | Transform2D(from: Transform2D) |
+| Transform2D | Transform2D(rotation: float, position: Vector2) |
+| Transform2D | Transform2D(rotation: float, scale: Vector2, skew: float, position: Vector2) |
+| Transform2D | Transform2D(x_axis: Vector2, y_axis: Vector2, origin: Vector2) |
 
 ## Methods
 
-| Transform2D         | affine_inverse()                                                                                          |
-|-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Vector2](class_vector2.md#class-vector2) | basis_xform(v: [Vector2](class_vector2.md#class-vector2))                                                    |
-| [Vector2](class_vector2.md#class-vector2) | basis_xform_inv(v: [Vector2](class_vector2.md#class-vector2))                                            |
-| [float](class_float.md#class-float)       | determinant()                                                                                                |
-| [Vector2](class_vector2.md#class-vector2) | get_origin()                                                                                                  |
-| [float](class_float.md#class-float)       | get_rotation()                                                                                              |
-| [Vector2](class_vector2.md#class-vector2) | get_scale()                                                                                                    |
-| [float](class_float.md#class-float)       | get_skew()                                                                                                      |
-| Transform2D         | interpolate_with(xform: Transform2D, weight: [float](class_float.md#class-float)) |
-| Transform2D         | inverse()                                                                                                        |
-| [bool](class_bool.md#class-bool)          | is_conformal()                                                                                              |
-| [bool](class_bool.md#class-bool)          | is_equal_approx(xform: Transform2D)                                                |
-| [bool](class_bool.md#class-bool)          | is_finite()                                                                                                    |
-| Transform2D         | looking_at(target: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))                                 |
-| Transform2D         | orthonormalized()                                                                                        |
-| Transform2D         | rotated(angle: [float](class_float.md#class-float))                                                              |
-| Transform2D         | rotated_local(angle: [float](class_float.md#class-float))                                                  |
-| Transform2D         | scaled(scale: [Vector2](class_vector2.md#class-vector2))                                                          |
-| Transform2D         | scaled_local(scale: [Vector2](class_vector2.md#class-vector2))                                              |
-| Transform2D         | translated(offset: [Vector2](class_vector2.md#class-vector2))                                                 |
-| Transform2D         | translated_local(offset: [Vector2](class_vector2.md#class-vector2))                                     |
+| | |
+|---|---|
+| Transform2D | affine_inverse() const |
+| Vector2 | basis_xform(v: Vector2) const |
+| Vector2 | basis_xform_inv(v: Vector2) const |
+| float | determinant() const |
+| Vector2 | get_origin() const |
+| float | get_rotation() const |
+| Vector2 | get_scale() const |
+| float | get_skew() const |
+| Transform2D | interpolate_with(xform: Transform2D, weight: float) const |
+| Transform2D | inverse() const |
+| bool | is_conformal() const |
+| bool | is_equal_approx(xform: Transform2D) const |
+| bool | is_finite() const |
+| Transform2D | looking_at(target: Vector2 = Vector2(0, 0)) const |
+| Transform2D | orthonormalized() const |
+| Transform2D | rotated(angle: float) const |
+| Transform2D | rotated_local(angle: float) const |
+| Transform2D | scaled(scale: Vector2) const |
+| Transform2D | scaled_local(scale: Vector2) const |
+| Transform2D | translated(offset: Vector2) const |
+| Transform2D | translated_local(offset: Vector2) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)                                           | operator !=(right: Transform2D)                                                 |
-|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | operator \*(right: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array)) |
-| [Rect2](class_rect2.md#class-rect2)                                        | operator \*(right: [Rect2](class_rect2.md#class-rect2))                                                     |
-| Transform2D                                          | operator \*(right: Transform2D)                                                 |
-| [Vector2](class_vector2.md#class-vector2)                                  | operator \*(right: [Vector2](class_vector2.md#class-vector2))                                             |
-| Transform2D                                          | operator \*(right: [float](class_float.md#class-float))                                                     |
-| Transform2D                                          | operator \*(right: [int](class_int.md#class-int))                                                             |
-| Transform2D                                          | operator /(right: [float](class_float.md#class-float))                                                      |
-| Transform2D                                          | operator /(right: [int](class_int.md#class-int))                                                              |
-| [bool](class_bool.md#class-bool)                                           | operator ==(right: Transform2D)                                                  |
-| [Vector2](class_vector2.md#class-vector2)                                  | operator [](index: [int](class_int.md#class-int))                                                             |
+| | |
+|---|---|
+| bool | operator !=(right: Transform2D) |
+| PackedVector2Array | operator \*(right: PackedVector2Array) |
+| Rect2 | operator \*(right: Rect2) |
+| Transform2D | operator \*(right: Transform2D) |
+| Vector2 | operator \*(right: Vector2) |
+| Transform2D | operator \*(right: float) |
+| Transform2D | operator \*(right: int) |
+| Transform2D | operator /(right: float) |
+| Transform2D | operator /(right: int) |
+| bool | operator ==(right: Transform2D) |
+| Vector2 | operator [](index: int) |
 
 ---
 
@@ -86,10 +90,10 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 **IDENTITY** = `Transform2D(1, 0, 0, 1, 0, 0)`
 
-The identity **Transform2D**. This is a transform with no translation, no rotation, and a scale of [Vector2.ONE](class_vector2.md#class-vector2-constant-one). This also means that:
+The identity **Transform2D**. This is a transform with no translation, no rotation, and a scale of Vector2.ONE. This also means that:
 
-- The x points right ([Vector2.RIGHT](class_vector2.md#class-vector2-constant-right));
-- The y points down ([Vector2.DOWN](class_vector2.md#class-vector2-constant-down)).
+- The x points right (Vector2.RIGHT);
+- The y points down (Vector2.DOWN).
 
 ```gdscript
 var transform = Transform2D.IDENTITY
@@ -102,7 +106,7 @@ print("| %.f | %.f | %.f" % [transform.x.y, transform.y.y, transform.origin.y])
 # | 0 | 1 | 0
 ```
 
-If a [Vector2](class_vector2.md#class-vector2), a [Rect2](class_rect2.md#class-rect2), a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array), or another **Transform2D** is transformed (multiplied) by this constant, no transformation occurs.
+If a Vector2, a Rect2, a PackedVector2Array, or another **Transform2D** is transformed (multiplied) by this constant, no transformation occurs.
 
 **Note:** In GDScript, this constant is equivalent to creating a Transform2D without any arguments. It can be used to make your code clearer, and for consistency with C#.
 
@@ -110,37 +114,37 @@ If a [Vector2](class_vector2.md#class-vector2), a [Rect2](class_rect2.md#class-r
 
 When any transform is multiplied by FLIP_X, it negates all components of the x axis (the X column).
 
-When FLIP_X is multiplied by any transform, it negates the [Vector2.x](class_vector2.md#class-vector2-property-x) component of all axes (the X row).
+When FLIP_X is multiplied by any transform, it negates the Vector2.x component of all axes (the X row).
 
 **FLIP_Y** = `Transform2D(1, 0, 0, -1, 0, 0)`
 
 When any transform is multiplied by FLIP_Y, it negates all components of the y axis (the Y column).
 
-When FLIP_Y is multiplied by any transform, it negates the [Vector2.y](class_vector2.md#class-vector2-property-y) component of all axes (the Y row).
+When FLIP_Y is multiplied by any transform, it negates the Vector2.y component of all axes (the Y row).
 
 ---
 
 ## Property Descriptions
 
-[Vector2](class_vector2.md#class-vector2) **origin** = `Vector2(0, 0)`
+Vector2 **origin** = `Vector2(0, 0)`
 
 The translation offset of this transform, and the column `2` of the matrix. In 2D space, this can be seen as the position.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **x** = `Vector2(1, 0)`
+Vector2 **x** = `Vector2(1, 0)`
 
 The transform basis's X axis, and the column `0` of the matrix. Combined with y, this represents the transform's rotation, scale, and skew.
 
-On the identity transform, this vector points right ([Vector2.RIGHT](class_vector2.md#class-vector2-constant-right)).
+On the identity transform, this vector points right (Vector2.RIGHT).
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **y** = `Vector2(0, 1)`
+Vector2 **y** = `Vector2(0, 1)`
 
 The transform basis's Y axis, and the column `1` of the matrix. Combined with x, this represents the transform's rotation, scale, and skew.
 
-On the identity transform, this vector points down ([Vector2.DOWN](class_vector2.md#class-vector2-constant-down)).
+On the identity transform, this vector points down (Vector2.DOWN).
 
 ---
 
@@ -150,7 +154,7 @@ Transform2D **Transform2D**()
 
 Constructs a **Transform2D** identical to IDENTITY.
 
-**Note:** In C#, this constructs a **Transform2D** with all of its components set to [Vector2.ZERO](class_vector2.md#class-vector2-constant-zero).
+**Note:** In C#, this constructs a **Transform2D** with all of its components set to Vector2.ZERO.
 
 ---
 
@@ -160,27 +164,27 @@ Constructs a **Transform2D** as a copy of the given **Transform2D**.
 
 ---
 
-Transform2D **Transform2D**(rotation: [float](class_float.md#class-float), position: [Vector2](class_vector2.md#class-vector2))
+Transform2D **Transform2D**(rotation: float, position: Vector2)
 
 Constructs a **Transform2D** from a given angle (in radians) and position.
 
 ---
 
-Transform2D **Transform2D**(rotation: [float](class_float.md#class-float), scale: [Vector2](class_vector2.md#class-vector2), skew: [float](class_float.md#class-float), position: [Vector2](class_vector2.md#class-vector2))
+Transform2D **Transform2D**(rotation: float, scale: Vector2, skew: float, position: Vector2)
 
 Constructs a **Transform2D** from a given angle (in radians), scale, skew (in radians), and position.
 
 ---
 
-Transform2D **Transform2D**(x_axis: [Vector2](class_vector2.md#class-vector2), y_axis: [Vector2](class_vector2.md#class-vector2), origin: [Vector2](class_vector2.md#class-vector2))
+Transform2D **Transform2D**(x_axis: Vector2, y_axis: Vector2, origin: Vector2)
 
-Constructs a **Transform2D** from 3 [Vector2](class_vector2.md#class-vector2) values representing x, y, and the origin (the three matrix columns).
+Constructs a **Transform2D** from 3 Vector2 values representing x, y, and the origin (the three matrix columns).
 
 ---
 
 ## Method Descriptions
 
-Transform2D **affine_inverse**()
+Transform2D **affine_inverse**() const
 
 Returns the inverted version of this transform. Unlike inverse(), this method works with almost any basis, including non-uniform ones, but is slower.
 
@@ -188,13 +192,13 @@ Returns the inverted version of this transform. Unlike inverse(), this method wo
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **basis_xform**(v: [Vector2](class_vector2.md#class-vector2))
+Vector2 **basis_xform**(v: Vector2) const
 
 Returns a copy of the `v` vector, transformed (multiplied) by the transform basis's matrix. Unlike the multiplication operator (`*`), this method ignores the origin.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **basis_xform_inv**(v: [Vector2](class_vector2.md#class-vector2))
+Vector2 **basis_xform_inv**(v: Vector2) const
 
 Returns a copy of the `v` vector, transformed (multiplied) by the inverse transform basis's matrix (see inverse()). This method ignores the origin.
 
@@ -202,7 +206,7 @@ Returns a copy of the `v` vector, transformed (multiplied) by the inverse transf
 
 ---
 
-[float](class_float.md#class-float) **determinant**()
+float **determinant**() const
 
 Returns the [determinant](https://en.wikipedia.org/wiki/Determinant) of this transform basis's matrix. For advanced math, this number can be used to determine a few attributes:
 
@@ -213,21 +217,21 @@ Returns the [determinant](https://en.wikipedia.org/wiki/Determinant) of this tra
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_origin**()
+Vector2 **get_origin**() const
 
 Returns this transform's translation. Equivalent to origin.
 
 ---
 
-[float](class_float.md#class-float) **get_rotation**()
+float **get_rotation**() const
 
-Returns this transform's rotation (in radians). This is equivalent to x's angle (see [Vector2.angle()](class_vector2.md#class-vector2-method-angle)).
+Returns this transform's rotation (in radians). This is equivalent to x's angle (see Vector2.angle()).
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_scale**()
+Vector2 **get_scale**() const
 
-Returns the length of both x and y, as a [Vector2](class_vector2.md#class-vector2). If this transform's basis is not skewed, this value is the scaling factor. It is not affected by rotation.
+Returns the length of both x and y, as a Vector2. If this transform's basis is not skewed, this value is the scaling factor. It is not affected by rotation.
 
 GDScript
 
@@ -261,13 +265,13 @@ GD.Print(myTransform.GetScale()); // Prints (2, 4)
 
 ---
 
-[float](class_float.md#class-float) **get_skew**()
+float **get_skew**() const
 
 Returns this transform's skew (in radians).
 
 ---
 
-Transform2D **interpolate_with**(xform: Transform2D, weight: [float](class_float.md#class-float))
+Transform2D **interpolate_with**(xform: Transform2D, weight: float) const
 
 Returns the result of the linear interpolation between this transform and `xform` by the given `weight`.
 
@@ -275,7 +279,7 @@ The `weight` should be between `0.0` and `1.0` (inclusive). Values outside this 
 
 ---
 
-Transform2D **inverse**()
+Transform2D **inverse**() const
 
 Returns the [inverted version of this transform](https://en.wikipedia.org/wiki/Invertible_matrix).
 
@@ -283,37 +287,37 @@ Returns the [inverted version of this transform](https://en.wikipedia.org/wiki/I
 
 ---
 
-[bool](class_bool.md#class-bool) **is_conformal**()
+bool **is_conformal**() const
 
 Returns `true` if this transform's basis is conformal. A conformal basis is both *orthogonal* (the axes are perpendicular to each other) and *uniform* (the axes share the same length). This method can be especially useful during physics calculations.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_equal_approx**(xform: Transform2D)
+bool **is_equal_approx**(xform: Transform2D) const
 
-Returns `true` if this transform and `xform` are approximately equal, by running [@GlobalScope.is_equal_approx()](class_@globalscope.md#class-globalscope-method-is-equal-approx) on each component.
-
----
-
-[bool](class_bool.md#class-bool) **is_finite**()
-
-Returns `true` if this transform is finite, by calling [@GlobalScope.is_finite()](class_@globalscope.md#class-globalscope-method-is-finite) on each component.
+Returns `true` if this transform and `xform` are approximately equal, by running @GlobalScope.is_equal_approx() on each component.
 
 ---
 
-Transform2D **looking_at**(target: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))
+bool **is_finite**() const
+
+Returns `true` if this transform is finite, by calling @GlobalScope.is_finite() on each component.
+
+---
+
+Transform2D **looking_at**(target: Vector2 = Vector2(0, 0)) const
 
 Returns a copy of the transform rotated such that the rotated X-axis points towards the `target` position, in global space.
 
 ---
 
-Transform2D **orthonormalized**()
+Transform2D **orthonormalized**() const
 
 Returns a copy of this transform with its basis orthonormalized. An orthonormal basis is both *orthogonal* (the axes are perpendicular to each other) and *normalized* (the axes have a length of `1.0`), which also means it can only represent a rotation.
 
 ---
 
-Transform2D **rotated**(angle: [float](class_float.md#class-float))
+Transform2D **rotated**(angle: float) const
 
 Returns a copy of this transform rotated by the given `angle` (in radians).
 
@@ -325,7 +329,7 @@ This can be seen as transforming with respect to the global/parent frame.
 
 ---
 
-Transform2D **rotated_local**(angle: [float](class_float.md#class-float))
+Transform2D **rotated_local**(angle: float) const
 
 Returns a copy of the transform rotated by the given `angle` (in radians).
 
@@ -335,7 +339,7 @@ This can be seen as transforming with respect to the local frame.
 
 ---
 
-Transform2D **scaled**(scale: [Vector2](class_vector2.md#class-vector2))
+Transform2D **scaled**(scale: Vector2) const
 
 Returns a copy of the transform scaled by the given `scale` factor.
 
@@ -345,7 +349,7 @@ This can be seen as transforming with respect to the global/parent frame.
 
 ---
 
-Transform2D **scaled_local**(scale: [Vector2](class_vector2.md#class-vector2))
+Transform2D **scaled_local**(scale: Vector2) const
 
 Returns a copy of the transform scaled by the given `scale` factor.
 
@@ -355,7 +359,7 @@ This can be seen as transforming with respect to the local frame.
 
 ---
 
-Transform2D **translated**(offset: [Vector2](class_vector2.md#class-vector2))
+Transform2D **translated**(offset: Vector2) const
 
 Returns a copy of the transform translated by the given `offset`.
 
@@ -365,7 +369,7 @@ This can be seen as transforming with respect to the global/parent frame.
 
 ---
 
-Transform2D **translated_local**(offset: [Vector2](class_vector2.md#class-vector2))
+Transform2D **translated_local**(offset: Vector2) const
 
 Returns a copy of the transform translated by the given `offset`.
 
@@ -377,7 +381,7 @@ This can be seen as transforming with respect to the local frame.
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Transform2D)
+bool **operator !=**(right: Transform2D)
 
 Returns `true` if the components of both transforms are not equal.
 
@@ -385,17 +389,17 @@ Returns `true` if the components of both transforms are not equal.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **operator \***(right: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))
+PackedVector2Array **operator \***(right: PackedVector2Array)
 
-Transforms (multiplies) every [Vector2](class_vector2.md#class-vector2) element of the given [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) by this transformation matrix.
+Transforms (multiplies) every Vector2 element of the given PackedVector2Array by this transformation matrix.
 
-On larger arrays, this operation is much faster than transforming each [Vector2](class_vector2.md#class-vector2) individually.
+On larger arrays, this operation is much faster than transforming each Vector2 individually.
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **operator \***(right: [Rect2](class_rect2.md#class-rect2))
+Rect2 **operator \***(right: Rect2)
 
-Transforms (multiplies) the [Rect2](class_rect2.md#class-rect2) by this transformation matrix.
+Transforms (multiplies) the Rect2 by this transformation matrix.
 
 ---
 
@@ -403,7 +407,7 @@ Transform2D **operator \***(right: Transform2D)
 
 Transforms (multiplies) this transform by the `right` transform.
 
-This is the operation performed between parent and child [CanvasItem](class_canvasitem.md#class-canvasitem) nodes.
+This is the operation performed between parent and child CanvasItem nodes.
 
 **Note:** If you need to only modify one attribute of this transform, consider using one of the following methods, instead:
 
@@ -413,37 +417,37 @@ This is the operation performed between parent and child [CanvasItem](class_canv
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **operator \***(right: [Vector2](class_vector2.md#class-vector2))
+Vector2 **operator \***(right: Vector2)
 
-Transforms (multiplies) the [Vector2](class_vector2.md#class-vector2) by this transformation matrix.
-
----
-
-Transform2D **operator \***(right: [float](class_float.md#class-float))
-
-Multiplies all components of the **Transform2D** by the given [float](class_float.md#class-float), including the origin. This affects the transform's scale uniformly.
+Transforms (multiplies) the Vector2 by this transformation matrix.
 
 ---
 
-Transform2D **operator \***(right: [int](class_int.md#class-int))
+Transform2D **operator \***(right: float)
 
-Multiplies all components of the **Transform2D** by the given [int](class_int.md#class-int), including the origin. This affects the transform's scale uniformly.
-
----
-
-Transform2D **operator /**(right: [float](class_float.md#class-float))
-
-Divides all components of the **Transform2D** by the given [float](class_float.md#class-float), including the origin. This affects the transform's scale uniformly.
+Multiplies all components of the **Transform2D** by the given float, including the origin. This affects the transform's scale uniformly.
 
 ---
 
-Transform2D **operator /**(right: [int](class_int.md#class-int))
+Transform2D **operator \***(right: int)
 
-Divides all components of the **Transform2D** by the given [int](class_int.md#class-int), including the origin. This affects the transform's scale uniformly.
+Multiplies all components of the **Transform2D** by the given int, including the origin. This affects the transform's scale uniformly.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Transform2D)
+Transform2D **operator /**(right: float)
+
+Divides all components of the **Transform2D** by the given float, including the origin. This affects the transform's scale uniformly.
+
+---
+
+Transform2D **operator /**(right: int)
+
+Divides all components of the **Transform2D** by the given int, including the origin. This affects the transform's scale uniformly.
+
+---
+
+bool **operator ==**(right: Transform2D)
 
 Returns `true` if the components of both transforms are exactly equal.
 
@@ -451,6 +455,6 @@ Returns `true` if the components of both transforms are exactly equal.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **operator []**(index: [int](class_int.md#class-int))
+Vector2 **operator []**(index: int)
 
 Accesses each axis (column) of this transform by their index. Index `0` is the same as x, index `1` is the same as y, and index `2` is the same as origin.

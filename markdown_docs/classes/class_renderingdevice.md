@@ -1,16 +1,16 @@
 # RenderingDevice
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Abstraction for working with modern low-level graphics APIs.
 
 ## Description
 
-**RenderingDevice** is an abstraction for working with modern low-level graphics APIs such as Vulkan. Compared to [RenderingServer](class_renderingserver.md#class-renderingserver) (which works with Godot's own rendering subsystems), **RenderingDevice** is much lower-level and allows working more directly with the underlying graphics APIs. **RenderingDevice** is used in Godot to provide support for several modern low-level graphics APIs while reducing the amount of code duplication required. **RenderingDevice** can also be used in your own projects to perform things that are not exposed by [RenderingServer](class_renderingserver.md#class-renderingserver) or high-level nodes, such as using compute shaders.
+**RenderingDevice** is an abstraction for working with modern low-level graphics APIs such as Vulkan. Compared to RenderingServer (which works with Godot's own rendering subsystems), **RenderingDevice** is much lower-level and allows working more directly with the underlying graphics APIs. **RenderingDevice** is used in Godot to provide support for several modern low-level graphics APIs while reducing the amount of code duplication required. **RenderingDevice** can also be used in your own projects to perform things that are not exposed by RenderingServer or high-level nodes, such as using compute shaders.
 
-On startup, Godot creates a global **RenderingDevice** which can be retrieved using [RenderingServer.get_rendering_device()](class_renderingserver.md#class-renderingserver-method-get-rendering-device). This global **RenderingDevice** performs drawing to the screen.
+On startup, Godot creates a global **RenderingDevice** which can be retrieved using RenderingServer.get_rendering_device(). This global **RenderingDevice** performs drawing to the screen.
 
-**Local RenderingDevices:** Using [RenderingServer.create_local_rendering_device()](class_renderingserver.md#class-renderingserver-method-create-local-rendering-device), you can create "secondary" rendering devices to perform drawing and GPU compute operations on separate threads.
+**Local RenderingDevices:** Using RenderingServer.create_local_rendering_device(), you can create "secondary" rendering devices to perform drawing and GPU compute operations on separate threads.
 
 **Note:** **RenderingDevice** assumes intermediate knowledge of modern graphics APIs such as Vulkan, Direct3D 12, Metal or WebGPU. These graphics APIs are lower-level than OpenGL or Direct3D 11, requiring you to perform what was previously done by the graphics driver itself. If you have difficulty understanding the concepts used in this class, follow the [Vulkan Tutorial](https://vulkan-tutorial.com/) or [Vulkan Guide](https://vkguide.dev/). It's recommended to have existing modern OpenGL or Direct3D 11 knowledge before attempting to learn a low-level graphics API.
 
@@ -22,142 +22,143 @@ On startup, Godot creates a global **RenderingDevice** which can be retrieved us
 
 ## Methods
 
-|                                                                      | barrier(from: [BarrierMask] = 32767, to: [BarrierMask] = 32767)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)                | blas_build(blas: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [RID](class_rid.md#class-rid)                                        | blas_create(geometries: [Array](class_array.md#class-array)[[RDAccelerationStructureGeometry](class_rdaccelerationstructuregeometry.md#class-rdaccelerationstructuregeometry)], flags: [AccelerationStructureFlagBits])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | buffer_clear(buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int), size_bytes: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | buffer_copy(src_buffer: [RID](class_rid.md#class-rid), dst_buffer: [RID](class_rid.md#class-rid), src_offset: [int](class_int.md#class-int), dst_offset: [int](class_int.md#class-int), size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)    | buffer_get_data(buffer: [RID](class_rid.md#class-rid), offset_bytes: [int](class_int.md#class-int) = 0, size_bytes: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | buffer_get_data_async(buffer: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable), offset_bytes: [int](class_int.md#class-int) = 0, size_bytes: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                        | buffer_get_device_address(buffer: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | buffer_update(buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int), size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                                      | capture_timestamp(name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                                      | compute_list_add_barrier(compute_list: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                        | compute_list_begin()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                                      | compute_list_bind_compute_pipeline(compute_list: [int](class_int.md#class-int), compute_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|                                                                      | compute_list_bind_uniform_set(compute_list: [int](class_int.md#class-int), uniform_set: [RID](class_rid.md#class-rid), set_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                                      | compute_list_dispatch(compute_list: [int](class_int.md#class-int), x_groups: [int](class_int.md#class-int), y_groups: [int](class_int.md#class-int), z_groups: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|                                                                      | compute_list_dispatch_indirect(compute_list: [int](class_int.md#class-int), buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                      | compute_list_end()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|                                                                      | compute_list_set_push_constant(compute_list: [int](class_int.md#class-int), buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), size_bytes: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [RID](class_rid.md#class-rid)                                        | compute_pipeline_create(shader: [RID](class_rid.md#class-rid), specialization_constants: [Array](class_array.md#class-array)[[RDPipelineSpecializationConstant](class_rdpipelinespecializationconstant.md#class-rdpipelinespecializationconstant)] = [])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                     | compute_pipeline_is_valid(compute_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| RenderingDevice                            | create_local_device()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                      | draw_command_begin_label(name: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                      | draw_command_end_label()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                                      | draw_command_insert_label(name: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | draw_list_begin(framebuffer: [RID](class_rid.md#class-rid), draw_flags: [DrawFlags] = 0, clear_color_values: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) = PackedColorArray(), clear_depth_value: [float](class_float.md#class-float) = 1.0, clear_stencil_value: [int](class_int.md#class-int) = 0, region: [Rect2](class_rect2.md#class-rect2) = Rect2(0, 0, 0, 0), breadcrumb: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                        | draw_list_begin_for_screen(screen: [int](class_int.md#class-int) = 0, clear_color: [Color](class_color.md#class-color) = Color(0, 0, 0, 1))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array) | draw_list_begin_split(framebuffer: [RID](class_rid.md#class-rid), splits: [int](class_int.md#class-int), initial_color_action: InitialAction, final_color_action: FinalAction, initial_depth_action: InitialAction, final_depth_action: FinalAction, clear_color_values: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) = PackedColorArray(), clear_depth: [float](class_float.md#class-float) = 1.0, clear_stencil: [int](class_int.md#class-int) = 0, region: [Rect2](class_rect2.md#class-rect2) = Rect2(0, 0, 0, 0), storage_textures: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] = [])                                                                                                                                                                                                                                                                                           |
-|                                                                      | draw_list_bind_index_array(draw_list: [int](class_int.md#class-int), index_array: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                      | draw_list_bind_render_pipeline(draw_list: [int](class_int.md#class-int), render_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                                      | draw_list_bind_uniform_set(draw_list: [int](class_int.md#class-int), uniform_set: [RID](class_rid.md#class-rid), set_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                      | draw_list_bind_vertex_array(draw_list: [int](class_int.md#class-int), vertex_array: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                                      | draw_list_bind_vertex_buffers_format(draw_list: [int](class_int.md#class-int), vertex_format: [int](class_int.md#class-int), vertex_count: [int](class_int.md#class-int), vertex_buffers: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], offsets: [PackedInt64Array](class_packedint64array.md#class-packedint64array) = PackedInt64Array())                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|                                                                      | draw_list_disable_scissor(draw_list: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                                      | draw_list_draw(draw_list: [int](class_int.md#class-int), use_indices: [bool](class_bool.md#class-bool), instances: [int](class_int.md#class-int), procedural_vertex_count: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|                                                                      | draw_list_draw_indirect(draw_list: [int](class_int.md#class-int), use_indices: [bool](class_bool.md#class-bool), buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int) = 0, draw_count: [int](class_int.md#class-int) = 1, stride: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                                                                      | draw_list_enable_scissor(draw_list: [int](class_int.md#class-int), rect: [Rect2](class_rect2.md#class-rect2) = Rect2(0, 0, 0, 0))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|                                                                      | draw_list_end()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                                      | draw_list_set_blend_constants(draw_list: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                                      | draw_list_set_push_constant(draw_list: [int](class_int.md#class-int), buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), size_bytes: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                        | draw_list_switch_to_next_pass()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array) | draw_list_switch_to_next_pass_split(splits: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [RID](class_rid.md#class-rid)                                        | framebuffer_create(textures: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], validate_with_format: [int](class_int.md#class-int) = -1, view_count: [int](class_int.md#class-int) = 1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [RID](class_rid.md#class-rid)                                        | framebuffer_create_empty(size: [Vector2i](class_vector2i.md#class-vector2i), samples: TextureSamples = 0, validate_with_format: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                        | framebuffer_create_multipass(textures: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], passes: [Array](class_array.md#class-array)[[RDFramebufferPass](class_rdframebufferpass.md#class-rdframebufferpass)], validate_with_format: [int](class_int.md#class-int) = -1, view_count: [int](class_int.md#class-int) = 1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                        | framebuffer_format_create(attachments: [Array](class_array.md#class-array)[[RDAttachmentFormat](class_rdattachmentformat.md#class-rdattachmentformat)], view_count: [int](class_int.md#class-int) = 1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                        | framebuffer_format_create_empty(samples: TextureSamples = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                        | framebuffer_format_create_multipass(attachments: [Array](class_array.md#class-array)[[RDAttachmentFormat](class_rdattachmentformat.md#class-rdattachmentformat)], passes: [Array](class_array.md#class-array)[[RDFramebufferPass](class_rdframebufferpass.md#class-rdframebufferpass)], view_count: [int](class_int.md#class-int) = 1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| TextureSamples               | framebuffer_format_get_texture_samples(format: [int](class_int.md#class-int), render_pass: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                        | framebuffer_get_format(framebuffer: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                     | framebuffer_is_valid(framebuffer: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                      | free_rid(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                      | full_barrier()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                        | get_captured_timestamp_cpu_time(index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                        | get_captured_timestamp_gpu_time(index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                               | get_captured_timestamp_name(index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | get_captured_timestamps_count()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | get_captured_timestamps_frame()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | get_device_allocation_count()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | get_device_allocs_by_object_type(type: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                        | get_device_memory_by_object_type(type: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [String](class_string.md#class-string)                               | get_device_name()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                               | get_device_pipeline_cache_uuid()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                        | get_device_total_memory()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                               | get_device_vendor_name()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                        | get_driver_allocation_count()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | get_driver_allocs_by_object_type(type: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [String](class_string.md#class-string)                               | get_driver_and_device_memory_report()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | get_driver_memory_by_object_type(type: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                        | get_driver_resource(resource: DriverResource, rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                        | get_driver_total_memory()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                        | get_frame_delay()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                        | get_memory_usage(type: MemoryType)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                               | get_perf_report()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                               | get_tracked_object_name(type_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                        | get_tracked_object_type_count()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                     | has_feature(feature: Features)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [RID](class_rid.md#class-rid)                                        | hit_sbt_create(raytracing_pipeline: [RID](class_rid.md#class-rid), initial_hit_group_capacity: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)                                        | hit_sbt_range_alloc(hit_sbt: [RID](class_rid.md#class-rid), hit_group_count: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | hit_sbt_range_free(hit_sbt: [RID](class_rid.md#class-rid), range: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | hit_sbt_range_update(hit_sbt: [RID](class_rid.md#class-rid), range: [int](class_int.md#class-int), offset: [int](class_int.md#class-int), hit_group_indices: [PackedInt32Array](class_packedint32array.md#class-packedint32array))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | hit_sbt_set_pipeline(hit_sbt: [RID](class_rid.md#class-rid), raytracing_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [RID](class_rid.md#class-rid)                                        | index_array_create(index_buffer: [RID](class_rid.md#class-rid), index_offset: [int](class_int.md#class-int), index_count: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [RID](class_rid.md#class-rid)                                        | index_buffer_create(size_indices: [int](class_int.md#class-int), format: IndexBufferFormat, data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), use_restart_indices: [bool](class_bool.md#class-bool) = false, creation_bits: [BufferCreationBits] = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                        | limit_get(limit: Limit)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                        | raytracing_list_begin()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                                      | raytracing_list_bind_raytracing_pipeline(raytracing_list: [int](class_int.md#class-int), raytracing_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                      | raytracing_list_bind_uniform_set(raytracing_list: [int](class_int.md#class-int), uniform_set: [RID](class_rid.md#class-rid), set_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                                      | raytracing_list_end()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                      | raytracing_list_set_push_constant(raytracing_list: [int](class_int.md#class-int), buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), size_bytes: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                                      | raytracing_list_trace_rays(raytracing_list: [int](class_int.md#class-int), raygen_shader_index: [int](class_int.md#class-int), hit_sbt: [RID](class_rid.md#class-rid), width: [int](class_int.md#class-int), height: [int](class_int.md#class-int), depth: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                        | raytracing_pipeline_create(raygen_shaders: [Array](class_array.md#class-array)[[RDPipelineShader](class_rdpipelineshader.md#class-rdpipelineshader)], miss_shaders: [Array](class_array.md#class-array)[[RDPipelineShader](class_rdpipelineshader.md#class-rdpipelineshader)], hit_groups: [Array](class_array.md#class-array)[[RDHitGroup](class_rdhitgroup.md#class-rdhitgroup)], max_trace_recursion_depth: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                     | raytracing_pipeline_is_valid(raytracing_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                        | render_pipeline_create(shader: [RID](class_rid.md#class-rid), framebuffer_format: [int](class_int.md#class-int), vertex_format: [int](class_int.md#class-int), primitive: RenderPrimitive, rasterization_state: [RDPipelineRasterizationState](class_rdpipelinerasterizationstate.md#class-rdpipelinerasterizationstate), multisample_state: [RDPipelineMultisampleState](class_rdpipelinemultisamplestate.md#class-rdpipelinemultisamplestate), stencil_state: [RDPipelineDepthStencilState](class_rdpipelinedepthstencilstate.md#class-rdpipelinedepthstencilstate), color_blend_state: [RDPipelineColorBlendState](class_rdpipelinecolorblendstate.md#class-rdpipelinecolorblendstate), dynamic_state_flags: [PipelineDynamicStateFlags] = 0, for_render_pass: [int](class_int.md#class-int) = 0, specialization_constants: [Array](class_array.md#class-array)[[RDPipelineSpecializationConstant](class_rdpipelinespecializationconstant.md#class-rdpipelinespecializationconstant)] = []) |
-| [bool](class_bool.md#class-bool)                                     | render_pipeline_is_valid(render_pipeline: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [RID](class_rid.md#class-rid)                                        | sampler_create(state: [RDSamplerState](class_rdsamplerstate.md#class-rdsamplerstate))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                     | sampler_is_format_supported_for_filter(format: DataFormat, sampler_filter: SamplerFilter)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                        | screen_get_framebuffer_format(screen: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                        | screen_get_height(screen: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                        | screen_get_width(screen: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|                                                                      | set_resource_name(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)    | shader_compile_binary_from_spirv(spirv_data: [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv), name: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv)          | shader_compile_spirv_from_source(shader_source: [RDShaderSource](class_rdshadersource.md#class-rdshadersource), allow_cache: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [RID](class_rid.md#class-rid)                                        | shader_create_from_bytecode(binary_data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), placeholder_rid: [RID](class_rid.md#class-rid) = RID())                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [RID](class_rid.md#class-rid)                                        | shader_create_from_spirv(spirv_data: [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv), name: [String](class_string.md#class-string) = "")                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                        | shader_create_placeholder()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                        | shader_get_vertex_input_attribute_mask(shader: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                        | storage_buffer_create(size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), usage: [StorageBufferUsage] = 0, creation_bits: [BufferCreationBits] = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                      | submit()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                                      | sync()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [RID](class_rid.md#class-rid)                                        | texture_buffer_create(size_bytes: [int](class_int.md#class-int), format: DataFormat, data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray())                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | texture_clear(texture: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color), base_mipmap: [int](class_int.md#class-int), mipmap_count: [int](class_int.md#class-int), base_layer: [int](class_int.md#class-int), layer_count: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | texture_copy(from_texture: [RID](class_rid.md#class-rid), to_texture: [RID](class_rid.md#class-rid), from_pos: [Vector3](class_vector3.md#class-vector3), to_pos: [Vector3](class_vector3.md#class-vector3), size: [Vector3](class_vector3.md#class-vector3), src_mipmap: [int](class_int.md#class-int), dst_mipmap: [int](class_int.md#class-int), src_layer: [int](class_int.md#class-int), dst_layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                        | texture_create(format: [RDTextureFormat](class_rdtextureformat.md#class-rdtextureformat), view: [RDTextureView](class_rdtextureview.md#class-rdtextureview), data: [Array](class_array.md#class-array)[[PackedByteArray](class_packedbytearray.md#class-packedbytearray)] = [])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [RID](class_rid.md#class-rid)                                        | texture_create_from_extension(type: TextureType, format: DataFormat, samples: TextureSamples, usage_flags: [TextureUsageBits], image: [int](class_int.md#class-int), width: [int](class_int.md#class-int), height: [int](class_int.md#class-int), depth: [int](class_int.md#class-int), layers: [int](class_int.md#class-int), mipmaps: [int](class_int.md#class-int) = 1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [RID](class_rid.md#class-rid)                                        | texture_create_shared(view: [RDTextureView](class_rdtextureview.md#class-rdtextureview), with_texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [RID](class_rid.md#class-rid)                                        | texture_create_shared_from_slice(view: [RDTextureView](class_rdtextureview.md#class-rdtextureview), with_texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int), mipmap: [int](class_int.md#class-int), mipmaps: [int](class_int.md#class-int) = 1, slice_type: TextureSliceType = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)    | texture_get_data(texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | texture_get_data_async(texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [RDTextureFormat](class_rdtextureformat.md#class-rdtextureformat)    | texture_get_format(texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                        | texture_get_native_handle(texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                     | texture_is_discardable(texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                     | texture_is_format_supported_for_usage(format: DataFormat, usage_flags: [TextureUsageBits])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                     | texture_is_shared(texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                     | texture_is_valid(texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | texture_resolve_multisample(from_texture: [RID](class_rid.md#class-rid), to_texture: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                                      | texture_set_discardable(texture: [RID](class_rid.md#class-rid), discardable: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | texture_update(texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | tlas_build(tlas: [RID](class_rid.md#class-rid), instances: [Array](class_array.md#class-array)[[RDAccelerationStructureInstance](class_rdaccelerationstructureinstance.md#class-rdaccelerationstructureinstance)])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                        | tlas_create(max_instance_count: [int](class_int.md#class-int), flags: [AccelerationStructureFlagBits])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [RID](class_rid.md#class-rid)                                        | uniform_buffer_create(size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), creation_bits: [BufferCreationBits] = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [RID](class_rid.md#class-rid)                                        | uniform_set_create(uniforms: [Array](class_array.md#class-array)[[RDUniform](class_rduniform.md#class-rduniform)], shader: [RID](class_rid.md#class-rid), shader_set: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                     | uniform_set_is_valid(uniform_set: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [RID](class_rid.md#class-rid)                                        | vertex_array_create(vertex_count: [int](class_int.md#class-int), vertex_format: [int](class_int.md#class-int), src_buffers: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], offsets: [PackedInt64Array](class_packedint64array.md#class-packedint64array) = PackedInt64Array())                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [RID](class_rid.md#class-rid)                                        | vertex_buffer_create(size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), creation_bits: [BufferCreationBits] = 0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                        | vertex_format_create(vertex_descriptions: [Array](class_array.md#class-array)[[RDVertexAttribute](class_rdvertexattribute.md#class-rdvertexattribute)])                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| | |
+|---|---|
+| void | barrier(from: BitField[BarrierMask] = 32767, to: BitField[BarrierMask] = 32767) |
+| Error | blas_build(blas: RID) |
+| RID | blas_create(geometries: Array[RDAccelerationStructureGeometry], flags: BitField[AccelerationStructureFlagBits]) |
+| Error | buffer_clear(buffer: RID, offset: int, size_bytes: int) |
+| Error | buffer_copy(src_buffer: RID, dst_buffer: RID, src_offset: int, dst_offset: int, size: int) |
+| PackedByteArray | buffer_get_data(buffer: RID, offset_bytes: int = 0, size_bytes: int = 0) |
+| Error | buffer_get_data_async(buffer: RID, callback: Callable, offset_bytes: int = 0, size_bytes: int = 0) |
+| int | buffer_get_device_address(buffer: RID) |
+| Error | buffer_update(buffer: RID, offset: int, size_bytes: int, data: PackedByteArray) |
+| void | capture_timestamp(name: String) |
+| void | compute_list_add_barrier(compute_list: int) |
+| int | compute_list_begin() |
+| void | compute_list_bind_compute_pipeline(compute_list: int, compute_pipeline: RID) |
+| void | compute_list_bind_uniform_set(compute_list: int, uniform_set: RID, set_index: int) |
+| void | compute_list_dispatch(compute_list: int, x_groups: int, y_groups: int, z_groups: int) |
+| void | compute_list_dispatch_indirect(compute_list: int, buffer: RID, offset: int) |
+| void | compute_list_end() |
+| void | compute_list_set_push_constant(compute_list: int, buffer: PackedByteArray, size_bytes: int) |
+| RID | compute_pipeline_create(shader: RID, specialization_constants: Array[RDPipelineSpecializationConstant] = []) |
+| bool | compute_pipeline_is_valid(compute_pipeline: RID) |
+| RenderingDevice | create_local_device() |
+| void | draw_command_begin_label(name: String, color: Color) |
+| void | draw_command_end_label() |
+| void | draw_command_insert_label(name: String, color: Color) |
+| int | draw_list_begin(framebuffer: RID, draw_flags: BitField[DrawFlags] = 0, clear_color_values: PackedColorArray = PackedColorArray(), clear_depth_value: float = 1.0, clear_stencil_value: int = 0, region: Rect2 = Rect2(0, 0, 0, 0), breadcrumb: int = 0) |
+| int | draw_list_begin_for_screen(screen: int = 0, clear_color: Color = Color(0, 0, 0, 1)) |
+| PackedInt64Array | draw_list_begin_split(framebuffer: RID, splits: int, initial_color_action: InitialAction, final_color_action: FinalAction, initial_depth_action: InitialAction, final_depth_action: FinalAction, clear_color_values: PackedColorArray = PackedColorArray(), clear_depth: float = 1.0, clear_stencil: int = 0, region: Rect2 = Rect2(0, 0, 0, 0), storage_textures: Array[RID] = []) |
+| void | draw_list_bind_index_array(draw_list: int, index_array: RID) |
+| void | draw_list_bind_render_pipeline(draw_list: int, render_pipeline: RID) |
+| void | draw_list_bind_uniform_set(draw_list: int, uniform_set: RID, set_index: int) |
+| void | draw_list_bind_vertex_array(draw_list: int, vertex_array: RID) |
+| void | draw_list_bind_vertex_buffers_format(draw_list: int, vertex_format: int, vertex_count: int, vertex_buffers: Array[RID], offsets: PackedInt64Array = PackedInt64Array()) |
+| void | draw_list_disable_scissor(draw_list: int) |
+| void | draw_list_draw(draw_list: int, use_indices: bool, instances: int, procedural_vertex_count: int = 0) |
+| void | draw_list_draw_indirect(draw_list: int, use_indices: bool, buffer: RID, offset: int = 0, draw_count: int = 1, stride: int = 0) |
+| void | draw_list_enable_scissor(draw_list: int, rect: Rect2 = Rect2(0, 0, 0, 0)) |
+| void | draw_list_end() |
+| void | draw_list_set_blend_constants(draw_list: int, color: Color) |
+| void | draw_list_set_push_constant(draw_list: int, buffer: PackedByteArray, size_bytes: int) |
+| int | draw_list_switch_to_next_pass() |
+| PackedInt64Array | draw_list_switch_to_next_pass_split(splits: int) |
+| RID | framebuffer_create(textures: Array[RID], validate_with_format: int = -1, view_count: int = 1) |
+| RID | framebuffer_create_empty(size: Vector2i, samples: TextureSamples = 0, validate_with_format: int = -1) |
+| RID | framebuffer_create_multipass(textures: Array[RID], passes: Array[RDFramebufferPass], validate_with_format: int = -1, view_count: int = 1) |
+| int | framebuffer_format_create(attachments: Array[RDAttachmentFormat], view_count: int = 1) |
+| int | framebuffer_format_create_empty(samples: TextureSamples = 0) |
+| int | framebuffer_format_create_multipass(attachments: Array[RDAttachmentFormat], passes: Array[RDFramebufferPass], view_count: int = 1) |
+| TextureSamples | framebuffer_format_get_texture_samples(format: int, render_pass: int = 0) |
+| int | framebuffer_get_format(framebuffer: RID) |
+| bool | framebuffer_is_valid(framebuffer: RID) const |
+| void | free_rid(rid: RID) |
+| void | full_barrier() |
+| int | get_captured_timestamp_cpu_time(index: int) const |
+| int | get_captured_timestamp_gpu_time(index: int) const |
+| String | get_captured_timestamp_name(index: int) const |
+| int | get_captured_timestamps_count() const |
+| int | get_captured_timestamps_frame() const |
+| int | get_device_allocation_count() const |
+| int | get_device_allocs_by_object_type(type: int) const |
+| int | get_device_memory_by_object_type(type: int) const |
+| String | get_device_name() const |
+| String | get_device_pipeline_cache_uuid() const |
+| int | get_device_total_memory() const |
+| String | get_device_vendor_name() const |
+| int | get_driver_allocation_count() const |
+| int | get_driver_allocs_by_object_type(type: int) const |
+| String | get_driver_and_device_memory_report() const |
+| int | get_driver_memory_by_object_type(type: int) const |
+| int | get_driver_resource(resource: DriverResource, rid: RID, index: int) |
+| int | get_driver_total_memory() const |
+| int | get_frame_delay() const |
+| int | get_memory_usage(type: MemoryType) const |
+| String | get_perf_report() const |
+| String | get_tracked_object_name(type_index: int) const |
+| int | get_tracked_object_type_count() const |
+| bool | has_feature(feature: Features) const |
+| RID | hit_sbt_create(raytracing_pipeline: RID, initial_hit_group_capacity: int) |
+| int | hit_sbt_range_alloc(hit_sbt: RID, hit_group_count: int) |
+| Error | hit_sbt_range_free(hit_sbt: RID, range: int) |
+| Error | hit_sbt_range_update(hit_sbt: RID, range: int, offset: int, hit_group_indices: PackedInt32Array) |
+| Error | hit_sbt_set_pipeline(hit_sbt: RID, raytracing_pipeline: RID) |
+| RID | index_array_create(index_buffer: RID, index_offset: int, index_count: int) |
+| RID | index_buffer_create(size_indices: int, format: IndexBufferFormat, data: PackedByteArray = PackedByteArray(), use_restart_indices: bool = false, creation_bits: BitField[BufferCreationBits] = 0) |
+| int | limit_get(limit: Limit) const |
+| int | raytracing_list_begin() |
+| void | raytracing_list_bind_raytracing_pipeline(raytracing_list: int, raytracing_pipeline: RID) |
+| void | raytracing_list_bind_uniform_set(raytracing_list: int, uniform_set: RID, set_index: int) |
+| void | raytracing_list_end() |
+| void | raytracing_list_set_push_constant(raytracing_list: int, buffer: PackedByteArray, size_bytes: int) |
+| void | raytracing_list_trace_rays(raytracing_list: int, raygen_shader_index: int, hit_sbt: RID, width: int, height: int, depth: int) |
+| RID | raytracing_pipeline_create(raygen_shaders: Array[RDPipelineShader], miss_shaders: Array[RDPipelineShader], hit_groups: Array[RDHitGroup], max_trace_recursion_depth: int) |
+| bool | raytracing_pipeline_is_valid(raytracing_pipeline: RID) |
+| RID | render_pipeline_create(shader: RID, framebuffer_format: int, vertex_format: int, primitive: RenderPrimitive, rasterization_state: RDPipelineRasterizationState, multisample_state: RDPipelineMultisampleState, stencil_state: RDPipelineDepthStencilState, color_blend_state: RDPipelineColorBlendState, dynamic_state_flags: BitField[PipelineDynamicStateFlags] = 0, for_render_pass: int = 0, specialization_constants: Array[RDPipelineSpecializationConstant] = []) |
+| bool | render_pipeline_is_valid(render_pipeline: RID) |
+| RID | sampler_create(state: RDSamplerState) |
+| bool | sampler_is_format_supported_for_filter(format: DataFormat, sampler_filter: SamplerFilter) const |
+| int | screen_get_framebuffer_format(screen: int = 0) const |
+| int | screen_get_height(screen: int = 0) const |
+| int | screen_get_width(screen: int = 0) const |
+| void | set_resource_name(id: RID, name: String) |
+| PackedByteArray | shader_compile_binary_from_spirv(spirv_data: RDShaderSPIRV, name: String = "") |
+| RDShaderSPIRV | shader_compile_spirv_from_source(shader_source: RDShaderSource, allow_cache: bool = true) |
+| RID | shader_create_from_bytecode(binary_data: PackedByteArray, placeholder_rid: RID = RID()) |
+| RID | shader_create_from_spirv(spirv_data: RDShaderSPIRV, name: String = "") |
+| RID | shader_create_placeholder() |
+| int | shader_get_vertex_input_attribute_mask(shader: RID) |
+| RID | storage_buffer_create(size_bytes: int, data: PackedByteArray = PackedByteArray(), usage: BitField[StorageBufferUsage] = 0, creation_bits: BitField[BufferCreationBits] = 0) |
+| void | submit() |
+| void | sync() |
+| RID | texture_buffer_create(size_bytes: int, format: DataFormat, data: PackedByteArray = PackedByteArray()) |
+| Error | texture_clear(texture: RID, color: Color, base_mipmap: int, mipmap_count: int, base_layer: int, layer_count: int) |
+| Error | texture_copy(from_texture: RID, to_texture: RID, from_pos: Vector3, to_pos: Vector3, size: Vector3, src_mipmap: int, dst_mipmap: int, src_layer: int, dst_layer: int) |
+| RID | texture_create(format: RDTextureFormat, view: RDTextureView, data: Array[PackedByteArray] = []) |
+| RID | texture_create_from_extension(type: TextureType, format: DataFormat, samples: TextureSamples, usage_flags: BitField[TextureUsageBits], image: int, width: int, height: int, depth: int, layers: int, mipmaps: int = 1) |
+| RID | texture_create_shared(view: RDTextureView, with_texture: RID) |
+| RID | texture_create_shared_from_slice(view: RDTextureView, with_texture: RID, layer: int, mipmap: int, mipmaps: int = 1, slice_type: TextureSliceType = 0) |
+| PackedByteArray | texture_get_data(texture: RID, layer: int) |
+| Error | texture_get_data_async(texture: RID, layer: int, callback: Callable) |
+| RDTextureFormat | texture_get_format(texture: RID) |
+| int | texture_get_native_handle(texture: RID) |
+| bool | texture_is_discardable(texture: RID) |
+| bool | texture_is_format_supported_for_usage(format: DataFormat, usage_flags: BitField[TextureUsageBits]) const |
+| bool | texture_is_shared(texture: RID) |
+| bool | texture_is_valid(texture: RID) |
+| Error | texture_resolve_multisample(from_texture: RID, to_texture: RID) |
+| void | texture_set_discardable(texture: RID, discardable: bool) |
+| Error | texture_update(texture: RID, layer: int, data: PackedByteArray) |
+| Error | tlas_build(tlas: RID, instances: Array[RDAccelerationStructureInstance]) |
+| RID | tlas_create(max_instance_count: int, flags: BitField[AccelerationStructureFlagBits]) |
+| RID | uniform_buffer_create(size_bytes: int, data: PackedByteArray = PackedByteArray(), creation_bits: BitField[BufferCreationBits] = 0) |
+| RID | uniform_set_create(uniforms: Array[RDUniform], shader: RID, shader_set: int) |
+| bool | uniform_set_is_valid(uniform_set: RID) |
+| RID | vertex_array_create(vertex_count: int, vertex_format: int, src_buffers: Array[RID], offsets: PackedInt64Array = PackedInt64Array()) |
+| RID | vertex_buffer_create(size_bytes: int, data: PackedByteArray = PackedByteArray(), creation_bits: BitField[BufferCreationBits] = 0) |
+| int | vertex_format_create(vertex_descriptions: Array[RDVertexAttribute]) |
 
 ---
 
@@ -1312,7 +1313,7 @@ TextureType **TEXTURE_TYPE_3D** = `2`
 
 TextureType **TEXTURE_TYPE_CUBE** = `3`
 
-[Cubemap](class_cubemap.md#class-cubemap) texture.
+Cubemap texture.
 
 TextureType **TEXTURE_TYPE_1D_ARRAY** = `4`
 
@@ -1324,7 +1325,7 @@ Array of 2-dimensional textures.
 
 TextureType **TEXTURE_TYPE_CUBE_ARRAY** = `6`
 
-Array of [Cubemap](class_cubemap.md#class-cubemap) textures.
+Array of Cubemap textures.
 
 TextureType **TEXTURE_TYPE_MAX** = `7`
 
@@ -1496,7 +1497,7 @@ Sample with repeating disabled. When sampling outside the `[0.0, 1.0]` range, re
 
 SamplerRepeatMode **SAMPLER_REPEAT_MODE_CLAMP_TO_BORDER** = `3`
 
-Sample with repeating disabled. When sampling outside the `[0.0, 1.0]` range, return the specified [RDSamplerState.border_color](class_rdsamplerstate.md#class-rdsamplerstate-property-border-color).
+Sample with repeating disabled. When sampling outside the `[0.0, 1.0]` range, return the specified RDSamplerState.border_color.
 
 SamplerRepeatMode **SAMPLER_REPEAT_MODE_MIRROR_CLAMP_TO_EDGE** = `4`
 
@@ -2523,13 +2524,13 @@ Maximum viewport height (in pixels).
 
 Limit **LIMIT_METALFX_TEMPORAL_SCALER_MIN_SCALE** = `46`
 
-Returns the smallest value for [ProjectSettings.rendering/scaling_3d/scale](class_projectsettings.md#class-projectsettings-property-rendering-scaling-3d-scale) when using the MetalFX temporal upscaler.
+Returns the smallest value for ProjectSettings.rendering/scaling_3d/scale when using the MetalFX temporal upscaler.
 
 **Note:** The returned value is multiplied by a factor of `1000000` to preserve 6 digits of precision. It must be divided by `1000000.0` to convert the value to a floating point number.
 
 Limit **LIMIT_METALFX_TEMPORAL_SCALER_MAX_SCALE** = `47`
 
-Returns the largest value for [ProjectSettings.rendering/scaling_3d/scale](class_projectsettings.md#class-projectsettings-property-rendering-scaling-3d-scale) when using the MetalFX temporal upscaler.
+Returns the largest value for ProjectSettings.rendering/scaling_3d/scale when using the MetalFX temporal upscaler.
 
 **Note:** The returned value is multiplied by a factor of `1000000` to preserve 6 digits of precision. It must be divided by `1000000.0` to convert the value to a floating point number.
 
@@ -2733,7 +2734,7 @@ Returned by functions that return a format ID if a value is invalid.
 
 ## Method Descriptions
 
- **barrier**(from: [BarrierMask] = 32767, to: [BarrierMask] = 32767)
+void **barrier**(from: BitField[BarrierMask] = 32767, to: BitField[BarrierMask] = 32767)
 
 **Deprecated:** Barriers are automatically inserted by RenderingDevice.
 
@@ -2741,7 +2742,7 @@ This method does nothing.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **blas_build**(blas: [RID](class_rid.md#class-rid))
+Error **blas_build**(blas: RID)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -2749,7 +2750,7 @@ Builds the `blas`.
 
 ---
 
-[RID](class_rid.md#class-rid) **blas_create**(geometries: [Array](class_array.md#class-array)[[RDAccelerationStructureGeometry](class_rdaccelerationstructuregeometry.md#class-rdaccelerationstructuregeometry)], flags: [AccelerationStructureFlagBits])
+RID **blas_create**(geometries: Array[RDAccelerationStructureGeometry], flags: BitField[AccelerationStructureFlagBits])
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -2759,7 +2760,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **buffer_clear**(buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int), size_bytes: [int](class_int.md#class-int))
+Error **buffer_clear**(buffer: RID, offset: int, size_bytes: int)
 
 Clears the contents of the `buffer`, clearing `size_bytes` bytes, starting at `offset`.
 
@@ -2772,7 +2773,7 @@ Prints an error if:
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **buffer_copy**(src_buffer: [RID](class_rid.md#class-rid), dst_buffer: [RID](class_rid.md#class-rid), src_offset: [int](class_int.md#class-int), dst_offset: [int](class_int.md#class-int), size: [int](class_int.md#class-int))
+Error **buffer_copy**(src_buffer: RID, dst_buffer: RID, src_offset: int, dst_offset: int, size: int)
 
 Copies `size` bytes from the `src_buffer` at `src_offset` into `dst_buffer` at `dst_offset`.
 
@@ -2784,7 +2785,7 @@ Prints an error if:
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **buffer_get_data**(buffer: [RID](class_rid.md#class-rid), offset_bytes: [int](class_int.md#class-int) = 0, size_bytes: [int](class_int.md#class-int) = 0)
+PackedByteArray **buffer_get_data**(buffer: RID, offset_bytes: int = 0, size_bytes: int = 0)
 
 Returns a copy of the data of the specified `buffer`, optionally `offset_bytes` and `size_bytes` can be set to copy only a portion of the buffer.
 
@@ -2792,13 +2793,13 @@ Returns a copy of the data of the specified `buffer`, optionally `offset_bytes` 
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **buffer_get_data_async**(buffer: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable), offset_bytes: [int](class_int.md#class-int) = 0, size_bytes: [int](class_int.md#class-int) = 0)
+Error **buffer_get_data_async**(buffer: RID, callback: Callable, offset_bytes: int = 0, size_bytes: int = 0)
 
 Asynchronous version of buffer_get_data(). RenderingDevice will call `callback` in a certain amount of frames with the data the buffer had at the time of the request.
 
-**Note:** At the moment, the delay corresponds to the amount of frames specified by [ProjectSettings.rendering/rendering_device/vsync/frame_queue_size](class_projectsettings.md#class-projectsettings-property-rendering-rendering-device-vsync-frame-queue-size).
+**Note:** At the moment, the delay corresponds to the amount of frames specified by ProjectSettings.rendering/rendering_device/vsync/frame_queue_size.
 
-**Note:** Downloading large buffers can have a prohibitive cost for real-time even when using the asynchronous method due to hardware bandwidth limitations. When dealing with large resources, you can adjust settings such as [ProjectSettings.rendering/rendering_device/staging_buffer/block_size_kb](class_projectsettings.md#class-projectsettings-property-rendering-rendering-device-staging-buffer-block-size-kb) to improve the transfer speed at the cost of extra memory.
+**Note:** Downloading large buffers can have a prohibitive cost for real-time even when using the asynchronous method due to hardware bandwidth limitations. When dealing with large resources, you can adjust settings such as ProjectSettings.rendering/rendering_device/staging_buffer/block_size_kb to improve the transfer speed at the cost of extra memory.
 
 ```gdscript
 func _buffer_get_data_callback(array):
@@ -2811,7 +2812,7 @@ rd.buffer_get_data_async(buffer, _buffer_get_data_callback)
 
 ---
 
-[int](class_int.md#class-int) **buffer_get_device_address**(buffer: [RID](class_rid.md#class-rid))
+int **buffer_get_device_address**(buffer: RID)
 
 Returns the address of the given `buffer` which can be passed to shaders in any way to access underlying data. Buffer must have been created with this feature enabled.
 
@@ -2819,7 +2820,7 @@ Returns the address of the given `buffer` which can be passed to shaders in any 
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **buffer_update**(buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int), size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **buffer_update**(buffer: RID, offset: int, size_bytes: int, data: PackedByteArray)
 
 Updates a region of `size_bytes` bytes, starting at `offset`, in the buffer, with the specified `data`.
 
@@ -2831,19 +2832,19 @@ Prints an error if:
 
 ---
 
- **capture_timestamp**(name: [String](class_string.md#class-string))
+void **capture_timestamp**(name: String)
 
 Creates a timestamp marker with the specified `name`. This is used for performance reporting with the get_captured_timestamp_cpu_time(), get_captured_timestamp_gpu_time() and get_captured_timestamp_name() methods.
 
 ---
 
- **compute_list_add_barrier**(compute_list: [int](class_int.md#class-int))
+void **compute_list_add_barrier**(compute_list: int)
 
 Raises a Vulkan compute barrier in the specified `compute_list`.
 
 ---
 
-[int](class_int.md#class-int) **compute_list_begin**()
+int **compute_list_begin**()
 
 Starts a list of compute commands created with the `compute_*` methods. The returned value should be passed to other `compute_list_*` functions.
 
@@ -2869,43 +2870,43 @@ rd.compute_list_end()
 
 ---
 
- **compute_list_bind_compute_pipeline**(compute_list: [int](class_int.md#class-int), compute_pipeline: [RID](class_rid.md#class-rid))
+void **compute_list_bind_compute_pipeline**(compute_list: int, compute_pipeline: RID)
 
 Tells the GPU what compute pipeline to use when processing the compute list. If the shader has changed since the last time this function was called, Godot will unbind all descriptor sets and will re-bind them inside compute_list_dispatch().
 
 ---
 
- **compute_list_bind_uniform_set**(compute_list: [int](class_int.md#class-int), uniform_set: [RID](class_rid.md#class-rid), set_index: [int](class_int.md#class-int))
+void **compute_list_bind_uniform_set**(compute_list: int, uniform_set: RID, set_index: int)
 
 Binds the `uniform_set` to this `compute_list`. Godot ensures that all textures in the uniform set have the correct Vulkan access masks. If Godot had to change access masks of textures, it will raise a Vulkan image memory barrier.
 
 ---
 
- **compute_list_dispatch**(compute_list: [int](class_int.md#class-int), x_groups: [int](class_int.md#class-int), y_groups: [int](class_int.md#class-int), z_groups: [int](class_int.md#class-int))
+void **compute_list_dispatch**(compute_list: int, x_groups: int, y_groups: int, z_groups: int)
 
 Submits the compute list for processing on the GPU. This is the compute equivalent to draw_list_draw().
 
 ---
 
- **compute_list_dispatch_indirect**(compute_list: [int](class_int.md#class-int), buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int))
+void **compute_list_dispatch_indirect**(compute_list: int, buffer: RID, offset: int)
 
 Submits the compute list for processing on the GPU with the given group counts stored in the `buffer` at `offset`. Buffer must have been created with STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT flag.
 
 ---
 
- **compute_list_end**()
+void **compute_list_end**()
 
 Finishes a list of compute commands created with the `compute_*` methods.
 
 ---
 
- **compute_list_set_push_constant**(compute_list: [int](class_int.md#class-int), buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), size_bytes: [int](class_int.md#class-int))
+void **compute_list_set_push_constant**(compute_list: int, buffer: PackedByteArray, size_bytes: int)
 
-Sets the push constant data to `buffer` for the specified `compute_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the [PackedByteArray.size()](class_packedbytearray.md#class-packedbytearray-method-size) method on the passed `buffer`).
+Sets the push constant data to `buffer` for the specified `compute_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the PackedByteArray.size() method on the passed `buffer`).
 
 ---
 
-[RID](class_rid.md#class-rid) **compute_pipeline_create**(shader: [RID](class_rid.md#class-rid), specialization_constants: [Array](class_array.md#class-array)[[RDPipelineSpecializationConstant](class_rdpipelinespecializationconstant.md#class-rdpipelinespecializationconstant)] = [])
+RID **compute_pipeline_create**(shader: RID, specialization_constants: Array[RDPipelineSpecializationConstant] = [])
 
 Creates a new compute pipeline. It can be accessed with the RID that is returned.
 
@@ -2915,7 +2916,7 @@ This will be freed automatically when the `shader` is freed.
 
 ---
 
-[bool](class_bool.md#class-bool) **compute_pipeline_is_valid**(compute_pipeline: [RID](class_rid.md#class-rid))
+bool **compute_pipeline_is_valid**(compute_pipeline: RID)
 
 Returns `true` if the compute pipeline specified by the `compute_pipeline` RID is valid, `false` otherwise.
 
@@ -2927,7 +2928,7 @@ Create a new local **RenderingDevice**. This is most useful for performing compu
 
 ---
 
- **draw_command_begin_label**(name: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))
+void **draw_command_begin_label**(name: String, color: Color)
 
 Create a command buffer debug label region that can be displayed in third-party tools such as [RenderDoc](https://renderdoc.org/). All regions must be ended with a draw_command_end_label() call. When viewed from the linear series of submissions to a single queue, calls to draw_command_begin_label() and draw_command_end_label() must be matched and balanced.
 
@@ -2935,13 +2936,13 @@ The `VK_EXT_DEBUG_UTILS_EXTENSION_NAME` Vulkan extension must be available and e
 
 ---
 
- **draw_command_end_label**()
+void **draw_command_end_label**()
 
 Ends the command buffer debug label region started by a draw_command_begin_label() call.
 
 ---
 
- **draw_command_insert_label**(name: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))
+void **draw_command_insert_label**(name: String, color: Color)
 
 **Deprecated:** Inserting labels no longer applies due to command reordering.
 
@@ -2949,7 +2950,7 @@ This method does nothing.
 
 ---
 
-[int](class_int.md#class-int) **draw_list_begin**(framebuffer: [RID](class_rid.md#class-rid), draw_flags: [DrawFlags] = 0, clear_color_values: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) = PackedColorArray(), clear_depth_value: [float](class_float.md#class-float) = 1.0, clear_stencil_value: [int](class_int.md#class-int) = 0, region: [Rect2](class_rect2.md#class-rect2) = Rect2(0, 0, 0, 0), breadcrumb: [int](class_int.md#class-int) = 0)
+int **draw_list_begin**(framebuffer: RID, draw_flags: BitField[DrawFlags] = 0, clear_color_values: PackedColorArray = PackedColorArray(), clear_depth_value: float = 1.0, clear_stencil_value: int = 0, region: Rect2 = Rect2(0, 0, 0, 0), breadcrumb: int = 0)
 
 Starts a list of raster drawing commands created with the `draw_*` methods. The returned value should be passed to other `draw_list_*` functions.
 
@@ -2976,7 +2977,7 @@ rd.draw_list_draw(draw_list, false, 1, slice_triangle_count[i] * 3)
 rd.draw_list_end()
 ```
 
-The `draw_flags` indicates if the texture attachments of the framebuffer should be cleared or ignored. Only one of the two flags can be used for each individual attachment. Ignoring an attachment means that any contents that existed before the draw list will be completely discarded, reducing the memory bandwidth used by the render pass but producing garbage results if the pixels aren't replaced. The default behavior allows the engine to figure out the right operation to use if the texture is discardable, which can result in increased performance. See [RDTextureFormat](class_rdtextureformat.md#class-rdtextureformat) or texture_set_discardable().
+The `draw_flags` indicates if the texture attachments of the framebuffer should be cleared or ignored. Only one of the two flags can be used for each individual attachment. Ignoring an attachment means that any contents that existed before the draw list will be completely discarded, reducing the memory bandwidth used by the render pass but producing garbage results if the pixels aren't replaced. The default behavior allows the engine to figure out the right operation to use if the texture is discardable, which can result in increased performance. See RDTextureFormat or texture_set_discardable().
 
 The `breadcrumb` parameter can be an arbitrary 32-bit integer that is useful to diagnose GPU crashes. If Godot is built in dev or debug mode; when the GPU crashes Godot will dump all shaders that were being executed at the time of the crash and the breadcrumb is useful to diagnose what passes did those shaders belong to.
 
@@ -2988,7 +2989,7 @@ rd.draw_list_begin(fb[i], RenderingDevice.CLEAR_COLOR_ALL, clear_colors, true, 1
 
 ---
 
-[int](class_int.md#class-int) **draw_list_begin_for_screen**(screen: [int](class_int.md#class-int) = 0, clear_color: [Color](class_color.md#class-color) = Color(0, 0, 0, 1))
+int **draw_list_begin_for_screen**(screen: int = 0, clear_color: Color = Color(0, 0, 0, 1))
 
 High-level variant of draw_list_begin(), with the parameters automatically being adjusted for drawing onto the window specified by the `screen` ID.
 
@@ -2996,63 +2997,63 @@ High-level variant of draw_list_begin(), with the parameters automatically being
 
 ---
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **draw_list_begin_split**(framebuffer: [RID](class_rid.md#class-rid), splits: [int](class_int.md#class-int), initial_color_action: InitialAction, final_color_action: FinalAction, initial_depth_action: InitialAction, final_depth_action: FinalAction, clear_color_values: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) = PackedColorArray(), clear_depth: [float](class_float.md#class-float) = 1.0, clear_stencil: [int](class_int.md#class-int) = 0, region: [Rect2](class_rect2.md#class-rect2) = Rect2(0, 0, 0, 0), storage_textures: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] = [])
+PackedInt64Array **draw_list_begin_split**(framebuffer: RID, splits: int, initial_color_action: InitialAction, final_color_action: FinalAction, initial_depth_action: InitialAction, final_depth_action: FinalAction, clear_color_values: PackedColorArray = PackedColorArray(), clear_depth: float = 1.0, clear_stencil: int = 0, region: Rect2 = Rect2(0, 0, 0, 0), storage_textures: Array[RID] = [])
 
 **Deprecated:** Split draw lists are used automatically by RenderingDevice.
 
-This method does nothing and always returns an empty [PackedInt64Array](class_packedint64array.md#class-packedint64array).
+This method does nothing and always returns an empty PackedInt64Array.
 
 ---
 
- **draw_list_bind_index_array**(draw_list: [int](class_int.md#class-int), index_array: [RID](class_rid.md#class-rid))
+void **draw_list_bind_index_array**(draw_list: int, index_array: RID)
 
 Binds `index_array` to the specified `draw_list`.
 
 ---
 
- **draw_list_bind_render_pipeline**(draw_list: [int](class_int.md#class-int), render_pipeline: [RID](class_rid.md#class-rid))
+void **draw_list_bind_render_pipeline**(draw_list: int, render_pipeline: RID)
 
 Binds `render_pipeline` to the specified `draw_list`.
 
 ---
 
- **draw_list_bind_uniform_set**(draw_list: [int](class_int.md#class-int), uniform_set: [RID](class_rid.md#class-rid), set_index: [int](class_int.md#class-int))
+void **draw_list_bind_uniform_set**(draw_list: int, uniform_set: RID, set_index: int)
 
 Binds `uniform_set` to the specified `draw_list`. A `set_index` must also be specified, which is an identifier starting from `0` that must match the one expected by the draw list.
 
 ---
 
- **draw_list_bind_vertex_array**(draw_list: [int](class_int.md#class-int), vertex_array: [RID](class_rid.md#class-rid))
+void **draw_list_bind_vertex_array**(draw_list: int, vertex_array: RID)
 
 Binds `vertex_array` to the specified `draw_list`.
 
 ---
 
- **draw_list_bind_vertex_buffers_format**(draw_list: [int](class_int.md#class-int), vertex_format: [int](class_int.md#class-int), vertex_count: [int](class_int.md#class-int), vertex_buffers: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], offsets: [PackedInt64Array](class_packedint64array.md#class-packedint64array) = PackedInt64Array())
+void **draw_list_bind_vertex_buffers_format**(draw_list: int, vertex_format: int, vertex_count: int, vertex_buffers: Array[RID], offsets: PackedInt64Array = PackedInt64Array())
 
 Binds a set of `vertex_buffers` directly to the specified `draw_list` using `vertex_format` without creating a vertex array RID. Provide the number of vertices in `vertex_count`; optional per-buffer byte `offsets` may also be supplied.
 
 ---
 
- **draw_list_disable_scissor**(draw_list: [int](class_int.md#class-int))
+void **draw_list_disable_scissor**(draw_list: int)
 
 Removes and disables the scissor rectangle for the specified `draw_list`. See also draw_list_enable_scissor().
 
 ---
 
- **draw_list_draw**(draw_list: [int](class_int.md#class-int), use_indices: [bool](class_bool.md#class-bool), instances: [int](class_int.md#class-int), procedural_vertex_count: [int](class_int.md#class-int) = 0)
+void **draw_list_draw**(draw_list: int, use_indices: bool, instances: int, procedural_vertex_count: int = 0)
 
 Submits `draw_list` for rendering on the GPU. This is the raster equivalent to compute_list_dispatch().
 
 ---
 
- **draw_list_draw_indirect**(draw_list: [int](class_int.md#class-int), use_indices: [bool](class_bool.md#class-bool), buffer: [RID](class_rid.md#class-rid), offset: [int](class_int.md#class-int) = 0, draw_count: [int](class_int.md#class-int) = 1, stride: [int](class_int.md#class-int) = 0)
+void **draw_list_draw_indirect**(draw_list: int, use_indices: bool, buffer: RID, offset: int = 0, draw_count: int = 1, stride: int = 0)
 
 Submits `draw_list` for rendering on the GPU with the given parameters stored in the `buffer` at `offset`. Parameters being integers: vertex count, instance count, first vertex, first instance. And when using indices: index count, instance count, first index, vertex offset, first instance. Buffer must have been created with STORAGE_BUFFER_USAGE_DISPATCH_INDIRECT flag.
 
 ---
 
- **draw_list_enable_scissor**(draw_list: [int](class_int.md#class-int), rect: [Rect2](class_rect2.md#class-rect2) = Rect2(0, 0, 0, 0))
+void **draw_list_enable_scissor**(draw_list: int, rect: Rect2 = Rect2(0, 0, 0, 0))
 
 Creates a scissor rectangle and enables it for the specified `draw_list`. Scissor rectangles are used for clipping by discarding fragments that fall outside a specified rectangular portion of the screen. See also draw_list_disable_scissor().
 
@@ -3060,39 +3061,39 @@ Creates a scissor rectangle and enables it for the specified `draw_list`. Scisso
 
 ---
 
- **draw_list_end**()
+void **draw_list_end**()
 
 Finishes a list of raster drawing commands created with the `draw_*` methods.
 
 ---
 
- **draw_list_set_blend_constants**(draw_list: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))
+void **draw_list_set_blend_constants**(draw_list: int, color: Color)
 
 Sets blend constants for the specified `draw_list` to `color`. Blend constants are used only if the graphics pipeline is created with DYNAMIC_STATE_BLEND_CONSTANTS flag set.
 
 ---
 
- **draw_list_set_push_constant**(draw_list: [int](class_int.md#class-int), buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), size_bytes: [int](class_int.md#class-int))
+void **draw_list_set_push_constant**(draw_list: int, buffer: PackedByteArray, size_bytes: int)
 
-Sets the push constant data to `buffer` for the specified `draw_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the [PackedByteArray.size()](class_packedbytearray.md#class-packedbytearray-method-size) method on the passed `buffer`).
+Sets the push constant data to `buffer` for the specified `draw_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the PackedByteArray.size() method on the passed `buffer`).
 
 ---
 
-[int](class_int.md#class-int) **draw_list_switch_to_next_pass**()
+int **draw_list_switch_to_next_pass**()
 
 Switches to the next draw pass.
 
 ---
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **draw_list_switch_to_next_pass_split**(splits: [int](class_int.md#class-int))
+PackedInt64Array **draw_list_switch_to_next_pass_split**(splits: int)
 
 **Deprecated:** Split draw lists are used automatically by RenderingDevice.
 
-This method does nothing and always returns an empty [PackedInt64Array](class_packedint64array.md#class-packedint64array).
+This method does nothing and always returns an empty PackedInt64Array.
 
 ---
 
-[RID](class_rid.md#class-rid) **framebuffer_create**(textures: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], validate_with_format: [int](class_int.md#class-int) = -1, view_count: [int](class_int.md#class-int) = 1)
+RID **framebuffer_create**(textures: Array[RID], validate_with_format: int = -1, view_count: int = 1)
 
 Creates a new framebuffer. It can be accessed with the RID that is returned.
 
@@ -3102,7 +3103,7 @@ This will be freed automatically when any of the `textures` is freed.
 
 ---
 
-[RID](class_rid.md#class-rid) **framebuffer_create_empty**(size: [Vector2i](class_vector2i.md#class-vector2i), samples: TextureSamples = 0, validate_with_format: [int](class_int.md#class-int) = -1)
+RID **framebuffer_create_empty**(size: Vector2i, samples: TextureSamples = 0, validate_with_format: int = -1)
 
 Creates a new empty framebuffer. It can be accessed with the RID that is returned.
 
@@ -3110,7 +3111,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[RID](class_rid.md#class-rid) **framebuffer_create_multipass**(textures: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], passes: [Array](class_array.md#class-array)[[RDFramebufferPass](class_rdframebufferpass.md#class-rdframebufferpass)], validate_with_format: [int](class_int.md#class-int) = -1, view_count: [int](class_int.md#class-int) = 1)
+RID **framebuffer_create_multipass**(textures: Array[RID], passes: Array[RDFramebufferPass], validate_with_format: int = -1, view_count: int = 1)
 
 Creates a new multipass framebuffer. It can be accessed with the RID that is returned.
 
@@ -3120,7 +3121,7 @@ This will be freed automatically when any of the `textures` is freed.
 
 ---
 
-[int](class_int.md#class-int) **framebuffer_format_create**(attachments: [Array](class_array.md#class-array)[[RDAttachmentFormat](class_rdattachmentformat.md#class-rdattachmentformat)], view_count: [int](class_int.md#class-int) = 1)
+int **framebuffer_format_create**(attachments: Array[RDAttachmentFormat], view_count: int = 1)
 
 Creates a new framebuffer format with the specified `attachments` and `view_count`. Returns the new framebuffer's unique framebuffer format ID.
 
@@ -3128,43 +3129,43 @@ If `view_count` is greater than or equal to `2`, enables multiview which is used
 
 ---
 
-[int](class_int.md#class-int) **framebuffer_format_create_empty**(samples: TextureSamples = 0)
+int **framebuffer_format_create_empty**(samples: TextureSamples = 0)
 
 Creates a new empty framebuffer format with the specified number of `samples` and returns its ID.
 
 ---
 
-[int](class_int.md#class-int) **framebuffer_format_create_multipass**(attachments: [Array](class_array.md#class-array)[[RDAttachmentFormat](class_rdattachmentformat.md#class-rdattachmentformat)], passes: [Array](class_array.md#class-array)[[RDFramebufferPass](class_rdframebufferpass.md#class-rdframebufferpass)], view_count: [int](class_int.md#class-int) = 1)
+int **framebuffer_format_create_multipass**(attachments: Array[RDAttachmentFormat], passes: Array[RDFramebufferPass], view_count: int = 1)
 
 Creates a multipass framebuffer format with the specified `attachments`, `passes` and `view_count` and returns its ID. If `view_count` is greater than or equal to `2`, enables multiview which is used for VR rendering. This requires support for the Vulkan multiview extension.
 
 ---
 
-TextureSamples **framebuffer_format_get_texture_samples**(format: [int](class_int.md#class-int), render_pass: [int](class_int.md#class-int) = 0)
+TextureSamples **framebuffer_format_get_texture_samples**(format: int, render_pass: int = 0)
 
 Returns the number of texture samples used for the given framebuffer `format` ID (returned by framebuffer_get_format()).
 
 ---
 
-[int](class_int.md#class-int) **framebuffer_get_format**(framebuffer: [RID](class_rid.md#class-rid))
+int **framebuffer_get_format**(framebuffer: RID)
 
 Returns the format ID of the framebuffer specified by the `framebuffer` RID. This ID is guaranteed to be unique for the same formats and does not need to be freed.
 
 ---
 
-[bool](class_bool.md#class-bool) **framebuffer_is_valid**(framebuffer: [RID](class_rid.md#class-rid))
+bool **framebuffer_is_valid**(framebuffer: RID) const
 
 Returns `true` if the framebuffer specified by the `framebuffer` RID is valid, `false` otherwise.
 
 ---
 
- **free_rid**(rid: [RID](class_rid.md#class-rid))
+void **free_rid**(rid: RID)
 
 Tries to free an object in the RenderingDevice. To avoid memory leaks, this should be called after using an object as memory management does not occur automatically when using RenderingDevice directly.
 
 ---
 
- **full_barrier**()
+void **full_barrier**()
 
 **Deprecated:** Barriers are automatically inserted by RenderingDevice.
 
@@ -3172,37 +3173,37 @@ This method does nothing.
 
 ---
 
-[int](class_int.md#class-int) **get_captured_timestamp_cpu_time**(index: [int](class_int.md#class-int))
+int **get_captured_timestamp_cpu_time**(index: int) const
 
 Returns the timestamp in CPU time for the rendering step specified by `index` (in microseconds since the engine started). See also get_captured_timestamp_gpu_time() and capture_timestamp().
 
 ---
 
-[int](class_int.md#class-int) **get_captured_timestamp_gpu_time**(index: [int](class_int.md#class-int))
+int **get_captured_timestamp_gpu_time**(index: int) const
 
 Returns the timestamp in GPU time for the rendering step specified by `index` (in microseconds since the engine started). See also get_captured_timestamp_cpu_time() and capture_timestamp().
 
 ---
 
-[String](class_string.md#class-string) **get_captured_timestamp_name**(index: [int](class_int.md#class-int))
+String **get_captured_timestamp_name**(index: int) const
 
 Returns the timestamp's name for the rendering step specified by `index`. See also capture_timestamp().
 
 ---
 
-[int](class_int.md#class-int) **get_captured_timestamps_count**()
+int **get_captured_timestamps_count**() const
 
 Returns the total number of timestamps (rendering steps) available for profiling.
 
 ---
 
-[int](class_int.md#class-int) **get_captured_timestamps_frame**()
+int **get_captured_timestamps_frame**() const
 
 Returns the index of the last frame rendered that has rendering timestamps available for querying.
 
 ---
 
-[int](class_int.md#class-int) **get_device_allocation_count**()
+int **get_device_allocation_count**() const
 
 Returns how many allocations the GPU has performed for internal driver structures.
 
@@ -3210,7 +3211,7 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[int](class_int.md#class-int) **get_device_allocs_by_object_type**(type: [int](class_int.md#class-int))
+int **get_device_allocs_by_object_type**(type: int) const
 
 Same as get_device_allocation_count() but filtered for a given object type.
 
@@ -3220,7 +3221,7 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[int](class_int.md#class-int) **get_device_memory_by_object_type**(type: [int](class_int.md#class-int))
+int **get_device_memory_by_object_type**(type: int) const
 
 Same as get_device_total_memory() but filtered for a given object type.
 
@@ -3230,19 +3231,19 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[String](class_string.md#class-string) **get_device_name**()
+String **get_device_name**() const
 
-Returns the name of the video adapter (e.g. "GeForce GTX 1080/PCIe/SSE2"). Equivalent to [RenderingServer.get_video_adapter_name()](class_renderingserver.md#class-renderingserver-method-get-video-adapter-name). See also get_device_vendor_name().
+Returns the name of the video adapter (e.g. "GeForce GTX 1080/PCIe/SSE2"). Equivalent to RenderingServer.get_video_adapter_name(). See also get_device_vendor_name().
 
 ---
 
-[String](class_string.md#class-string) **get_device_pipeline_cache_uuid**()
+String **get_device_pipeline_cache_uuid**() const
 
 Returns the universally unique identifier for the pipeline cache. This is used to cache shader files on disk, which avoids shader recompilations on subsequent engine runs. This UUID varies depending on the graphics card model, but also the driver version. Therefore, updating graphics drivers will invalidate the shader cache.
 
 ---
 
-[int](class_int.md#class-int) **get_device_total_memory**()
+int **get_device_total_memory**() const
 
 Returns how much bytes the GPU is using.
 
@@ -3250,13 +3251,13 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[String](class_string.md#class-string) **get_device_vendor_name**()
+String **get_device_vendor_name**() const
 
-Returns the vendor of the video adapter (e.g. "NVIDIA Corporation"). Equivalent to [RenderingServer.get_video_adapter_vendor()](class_renderingserver.md#class-renderingserver-method-get-video-adapter-vendor). See also get_device_name().
+Returns the vendor of the video adapter (e.g. "NVIDIA Corporation"). Equivalent to RenderingServer.get_video_adapter_vendor(). See also get_device_name().
 
 ---
 
-[int](class_int.md#class-int) **get_driver_allocation_count**()
+int **get_driver_allocation_count**() const
 
 Returns how many allocations the GPU driver has performed for internal driver structures.
 
@@ -3264,7 +3265,7 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[int](class_int.md#class-int) **get_driver_allocs_by_object_type**(type: [int](class_int.md#class-int))
+int **get_driver_allocs_by_object_type**(type: int) const
 
 Same as get_driver_allocation_count() but filtered for a given object type.
 
@@ -3274,7 +3275,7 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[String](class_string.md#class-string) **get_driver_and_device_memory_report**()
+String **get_driver_and_device_memory_report**() const
 
 Returns string report in CSV format using the following methods:
 
@@ -3293,7 +3294,7 @@ This is only used by Vulkan in debug builds. Godot must also be started with the
 
 ---
 
-[int](class_int.md#class-int) **get_driver_memory_by_object_type**(type: [int](class_int.md#class-int))
+int **get_driver_memory_by_object_type**(type: int) const
 
 Same as get_driver_total_memory() but filtered for a given object type.
 
@@ -3303,13 +3304,13 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[int](class_int.md#class-int) **get_driver_resource**(resource: DriverResource, rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+int **get_driver_resource**(resource: DriverResource, rid: RID, index: int)
 
 Returns the unique identifier of the driver `resource` for the specified `rid`. Some driver resource types ignore the specified `rid`. `index` is always ignored but must be specified anyway.
 
 ---
 
-[int](class_int.md#class-int) **get_driver_total_memory**()
+int **get_driver_total_memory**() const
 
 Returns how much bytes the GPU driver is using for internal driver structures.
 
@@ -3317,25 +3318,25 @@ This is only used by Vulkan in debug builds and can return 0 when this informati
 
 ---
 
-[int](class_int.md#class-int) **get_frame_delay**()
+int **get_frame_delay**() const
 
 Returns the frame count kept by the graphics API. Higher values result in higher input lag, but with more consistent throughput. For the main **RenderingDevice**, frames are cycled (usually 3 with triple-buffered V-Sync enabled). However, local **RenderingDevice**s only have 1 frame.
 
 ---
 
-[int](class_int.md#class-int) **get_memory_usage**(type: MemoryType)
+int **get_memory_usage**(type: MemoryType) const
 
 Returns the memory usage in bytes corresponding to the given `type`. When using Vulkan, these statistics are calculated by [Vulkan Memory Allocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator).
 
 ---
 
-[String](class_string.md#class-string) **get_perf_report**()
+String **get_perf_report**() const
 
 Returns a string with a performance report from the past frame. Updates every frame.
 
 ---
 
-[String](class_string.md#class-string) **get_tracked_object_name**(type_index: [int](class_int.md#class-int))
+String **get_tracked_object_name**(type_index: int) const
 
 Returns the name of the type of object for the given `type_index`. This value must be in range `[0; get_tracked_object_type_count - 1]`. If get_tracked_object_type_count() is 0, then type argument is ignored and always returns the same string.
 
@@ -3352,7 +3353,7 @@ This is only used by Vulkan in debug builds. Godot must also be started with the
 
 ---
 
-[int](class_int.md#class-int) **get_tracked_object_type_count**()
+int **get_tracked_object_type_count**() const
 
 Returns how many types of trackable objects there are.
 
@@ -3360,13 +3361,13 @@ This is only used by Vulkan in debug builds. Godot must also be started with the
 
 ---
 
-[bool](class_bool.md#class-bool) **has_feature**(feature: Features)
+bool **has_feature**(feature: Features) const
 
 Returns `true` if the `feature` is supported by the GPU.
 
 ---
 
-[RID](class_rid.md#class-rid) **hit_sbt_create**(raytracing_pipeline: [RID](class_rid.md#class-rid), initial_hit_group_capacity: [int](class_int.md#class-int))
+RID **hit_sbt_create**(raytracing_pipeline: RID, initial_hit_group_capacity: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3380,17 +3381,17 @@ The hit SBT resizes itself as needed. `initial_hit_group_capacity` is used to al
 
 ---
 
-[int](class_int.md#class-int) **hit_sbt_range_alloc**(hit_sbt: [RID](class_rid.md#class-rid), hit_group_count: [int](class_int.md#class-int))
+int **hit_sbt_range_alloc**(hit_sbt: RID, hit_group_count: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
 Allocates a contiguous range of SBT entries from `hit_sbt`.
 
-The returned value should be assigned to [RDAccelerationStructureInstance.hit_sbt_range](class_rdaccelerationstructureinstance.md#class-rdaccelerationstructureinstance-property-hit-sbt-range).
+The returned value should be assigned to RDAccelerationStructureInstance.hit_sbt_range.
 
 During ray traversal, hit group index is computed as:
 
-(geometry index in [RDAccelerationStructureInstance.blas](class_rdaccelerationstructureinstance.md#class-rdaccelerationstructureinstance-property-blas))
+(geometry index in RDAccelerationStructureInstance.blas)
 
 × (SBT stride used in `traceRayEXT`)
 
@@ -3399,7 +3400,7 @@ During ray traversal, hit group index is computed as:
 
 `hit_group_count` must be large enough to cover all SBT entries that may be indexed by this equation. This typically corresponds to:
 
-(geometry count in [RDAccelerationStructureInstance.blas](class_rdaccelerationstructureinstance.md#class-rdaccelerationstructureinstance-property-blas))
+(geometry count in RDAccelerationStructureInstance.blas)
 
 × (SBT stride used in `traceRayEXT`)
 
@@ -3407,7 +3408,7 @@ The allocated range is uninitialized and must be filled using hit_sbt_range_upda
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **hit_sbt_range_free**(hit_sbt: [RID](class_rid.md#class-rid), range: [int](class_int.md#class-int))
+Error **hit_sbt_range_free**(hit_sbt: RID, range: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3417,7 +3418,7 @@ The range must not be in use by any acceleration structure after being freed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **hit_sbt_range_update**(hit_sbt: [RID](class_rid.md#class-rid), range: [int](class_int.md#class-int), offset: [int](class_int.md#class-int), hit_group_indices: [PackedInt32Array](class_packedint32array.md#class-packedint32array))
+Error **hit_sbt_range_update**(hit_sbt: RID, range: int, offset: int, hit_group_indices: PackedInt32Array)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3429,7 +3430,7 @@ The `offset` parameter specifies where within the allocated range the writing be
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **hit_sbt_set_pipeline**(hit_sbt: [RID](class_rid.md#class-rid), raytracing_pipeline: [RID](class_rid.md#class-rid))
+Error **hit_sbt_set_pipeline**(hit_sbt: RID, raytracing_pipeline: RID)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3441,7 +3442,7 @@ The previous pipeline must remain valid during the call.
 
 ---
 
-[RID](class_rid.md#class-rid) **index_array_create**(index_buffer: [RID](class_rid.md#class-rid), index_offset: [int](class_int.md#class-int), index_count: [int](class_int.md#class-int))
+RID **index_array_create**(index_buffer: RID, index_offset: int, index_count: int)
 
 Creates a new index array. It can be accessed with the RID that is returned.
 
@@ -3451,7 +3452,7 @@ This will be freed automatically when the `index_buffer` is freed.
 
 ---
 
-[RID](class_rid.md#class-rid) **index_buffer_create**(size_indices: [int](class_int.md#class-int), format: IndexBufferFormat, data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), use_restart_indices: [bool](class_bool.md#class-bool) = false, creation_bits: [BufferCreationBits] = 0)
+RID **index_buffer_create**(size_indices: int, format: IndexBufferFormat, data: PackedByteArray = PackedByteArray(), use_restart_indices: bool = false, creation_bits: BitField[BufferCreationBits] = 0)
 
 Creates a new index buffer. It can be accessed with the RID that is returned.
 
@@ -3459,7 +3460,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[int](class_int.md#class-int) **limit_get**(limit: Limit)
+int **limit_get**(limit: Limit) const
 
 Returns the value of the specified `limit`. This limit varies depending on the current graphics hardware (and sometimes the driver version). If the given limit is exceeded, rendering errors will occur.
 
@@ -3467,7 +3468,7 @@ Limits for various graphics hardware can be found in the [Vulkan Hardware Databa
 
 ---
 
-[int](class_int.md#class-int) **raytracing_list_begin**()
+int **raytracing_list_begin**()
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3526,7 +3527,7 @@ rd.raytracing_list_end()
 
 ---
 
- **raytracing_list_bind_raytracing_pipeline**(raytracing_list: [int](class_int.md#class-int), raytracing_pipeline: [RID](class_rid.md#class-rid))
+void **raytracing_list_bind_raytracing_pipeline**(raytracing_list: int, raytracing_pipeline: RID)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3534,7 +3535,7 @@ Binds `raytracing_pipeline` to the specified `raytracing_list`.
 
 ---
 
- **raytracing_list_bind_uniform_set**(raytracing_list: [int](class_int.md#class-int), uniform_set: [RID](class_rid.md#class-rid), set_index: [int](class_int.md#class-int))
+void **raytracing_list_bind_uniform_set**(raytracing_list: int, uniform_set: RID, set_index: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3542,7 +3543,7 @@ Binds the `uniform_set` to this `raytracing_list`.
 
 ---
 
- **raytracing_list_end**()
+void **raytracing_list_end**()
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3550,15 +3551,15 @@ Finishes a list of raytracing commands created with the `raytracing_*` methods.
 
 ---
 
- **raytracing_list_set_push_constant**(raytracing_list: [int](class_int.md#class-int), buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), size_bytes: [int](class_int.md#class-int))
+void **raytracing_list_set_push_constant**(raytracing_list: int, buffer: PackedByteArray, size_bytes: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Sets the push constant data to `buffer` for the specified `raytracing_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the [PackedByteArray.size()](class_packedbytearray.md#class-packedbytearray-method-size) method on the passed `buffer`).
+Sets the push constant data to `buffer` for the specified `raytracing_list`. The shader determines how this binary data is used. The buffer's size in bytes must also be specified in `size_bytes` (this can be obtained by calling the PackedByteArray.size() method on the passed `buffer`).
 
 ---
 
- **raytracing_list_trace_rays**(raytracing_list: [int](class_int.md#class-int), raygen_shader_index: [int](class_int.md#class-int), hit_sbt: [RID](class_rid.md#class-rid), width: [int](class_int.md#class-int), height: [int](class_int.md#class-int), depth: [int](class_int.md#class-int))
+void **raytracing_list_trace_rays**(raytracing_list: int, raygen_shader_index: int, hit_sbt: RID, width: int, height: int, depth: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3570,7 +3571,7 @@ Initializes a raytracing dispatch for `raytracing_list`, launching `width` × `h
 
 ---
 
-[RID](class_rid.md#class-rid) **raytracing_pipeline_create**(raygen_shaders: [Array](class_array.md#class-array)[[RDPipelineShader](class_rdpipelineshader.md#class-rdpipelineshader)], miss_shaders: [Array](class_array.md#class-array)[[RDPipelineShader](class_rdpipelineshader.md#class-rdpipelineshader)], hit_groups: [Array](class_array.md#class-array)[[RDHitGroup](class_rdhitgroup.md#class-rdhitgroup)], max_trace_recursion_depth: [int](class_int.md#class-int))
+RID **raytracing_pipeline_create**(raygen_shaders: Array[RDPipelineShader], miss_shaders: Array[RDPipelineShader], hit_groups: Array[RDHitGroup], max_trace_recursion_depth: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3588,7 +3589,7 @@ Input order defines stable indices used by the API:
 
 ---
 
-[bool](class_bool.md#class-bool) **raytracing_pipeline_is_valid**(raytracing_pipeline: [RID](class_rid.md#class-rid))
+bool **raytracing_pipeline_is_valid**(raytracing_pipeline: RID)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3596,7 +3597,7 @@ Returns `true` if the raytracing pipeline specified by the `raytracing_pipeline`
 
 ---
 
-[RID](class_rid.md#class-rid) **render_pipeline_create**(shader: [RID](class_rid.md#class-rid), framebuffer_format: [int](class_int.md#class-int), vertex_format: [int](class_int.md#class-int), primitive: RenderPrimitive, rasterization_state: [RDPipelineRasterizationState](class_rdpipelinerasterizationstate.md#class-rdpipelinerasterizationstate), multisample_state: [RDPipelineMultisampleState](class_rdpipelinemultisamplestate.md#class-rdpipelinemultisamplestate), stencil_state: [RDPipelineDepthStencilState](class_rdpipelinedepthstencilstate.md#class-rdpipelinedepthstencilstate), color_blend_state: [RDPipelineColorBlendState](class_rdpipelinecolorblendstate.md#class-rdpipelinecolorblendstate), dynamic_state_flags: [PipelineDynamicStateFlags] = 0, for_render_pass: [int](class_int.md#class-int) = 0, specialization_constants: [Array](class_array.md#class-array)[[RDPipelineSpecializationConstant](class_rdpipelinespecializationconstant.md#class-rdpipelinespecializationconstant)] = [])
+RID **render_pipeline_create**(shader: RID, framebuffer_format: int, vertex_format: int, primitive: RenderPrimitive, rasterization_state: RDPipelineRasterizationState, multisample_state: RDPipelineMultisampleState, stencil_state: RDPipelineDepthStencilState, color_blend_state: RDPipelineColorBlendState, dynamic_state_flags: BitField[PipelineDynamicStateFlags] = 0, for_render_pass: int = 0, specialization_constants: Array[RDPipelineSpecializationConstant] = [])
 
 Creates a new render pipeline. It can be accessed with the RID that is returned.
 
@@ -3606,13 +3607,13 @@ This will be freed automatically when the `shader` is freed.
 
 ---
 
-[bool](class_bool.md#class-bool) **render_pipeline_is_valid**(render_pipeline: [RID](class_rid.md#class-rid))
+bool **render_pipeline_is_valid**(render_pipeline: RID)
 
 Returns `true` if the render pipeline specified by the `render_pipeline` RID is valid, `false` otherwise.
 
 ---
 
-[RID](class_rid.md#class-rid) **sampler_create**(state: [RDSamplerState](class_rdsamplerstate.md#class-rdsamplerstate))
+RID **sampler_create**(state: RDSamplerState)
 
 Creates a new sampler. It can be accessed with the RID that is returned.
 
@@ -3620,63 +3621,63 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[bool](class_bool.md#class-bool) **sampler_is_format_supported_for_filter**(format: DataFormat, sampler_filter: SamplerFilter)
+bool **sampler_is_format_supported_for_filter**(format: DataFormat, sampler_filter: SamplerFilter) const
 
 Returns `true` if implementation supports using a texture of `format` with the given `sampler_filter`.
 
 ---
 
-[int](class_int.md#class-int) **screen_get_framebuffer_format**(screen: [int](class_int.md#class-int) = 0)
+int **screen_get_framebuffer_format**(screen: int = 0) const
 
 Returns the framebuffer format of the given screen.
 
-**Note:** Only the main **RenderingDevice** returned by [RenderingServer.get_rendering_device()](class_renderingserver.md#class-renderingserver-method-get-rendering-device) has a format. If called on a local **RenderingDevice**, this method prints an error and returns INVALID_ID.
+**Note:** Only the main **RenderingDevice** returned by RenderingServer.get_rendering_device() has a format. If called on a local **RenderingDevice**, this method prints an error and returns INVALID_ID.
 
 ---
 
-[int](class_int.md#class-int) **screen_get_height**(screen: [int](class_int.md#class-int) = 0)
+int **screen_get_height**(screen: int = 0) const
 
 Returns the window height matching the graphics API context for the given window ID (in pixels). Despite the parameter being named `screen`, this returns the *window* size. See also screen_get_width().
 
-**Note:** Only the main **RenderingDevice** returned by [RenderingServer.get_rendering_device()](class_renderingserver.md#class-renderingserver-method-get-rendering-device) has a height. If called on a local **RenderingDevice**, this method prints an error and returns INVALID_ID.
+**Note:** Only the main **RenderingDevice** returned by RenderingServer.get_rendering_device() has a height. If called on a local **RenderingDevice**, this method prints an error and returns INVALID_ID.
 
 ---
 
-[int](class_int.md#class-int) **screen_get_width**(screen: [int](class_int.md#class-int) = 0)
+int **screen_get_width**(screen: int = 0) const
 
 Returns the window width matching the graphics API context for the given window ID (in pixels). Despite the parameter being named `screen`, this returns the *window* size. See also screen_get_height().
 
-**Note:** Only the main **RenderingDevice** returned by [RenderingServer.get_rendering_device()](class_renderingserver.md#class-renderingserver-method-get-rendering-device) has a width. If called on a local **RenderingDevice**, this method prints an error and returns INVALID_ID.
+**Note:** Only the main **RenderingDevice** returned by RenderingServer.get_rendering_device() has a width. If called on a local **RenderingDevice**, this method prints an error and returns INVALID_ID.
 
 ---
 
- **set_resource_name**(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))
+void **set_resource_name**(id: RID, name: String)
 
 Sets the resource name for `id` to `name`. This is used for debugging with third-party tools such as [RenderDoc](https://renderdoc.org/).
 
 The following types of resources can be named: texture, sampler, vertex buffer, index buffer, uniform buffer, texture buffer, storage buffer, uniform set buffer, shader, render pipeline and compute pipeline. Framebuffers cannot be named. Attempting to name an incompatible resource type will print an error.
 
-**Note:** Resource names are only set when the engine runs in verbose mode ([OS.is_stdout_verbose()](class_os.md#class-os-method-is-stdout-verbose) = `true`), or when using an engine build compiled with the `dev_mode=yes` SCons option. The graphics driver must also support the `VK_EXT_DEBUG_UTILS_EXTENSION_NAME` Vulkan extension for named resources to work.
+**Note:** Resource names are only set when the engine runs in verbose mode (OS.is_stdout_verbose() = `true`), or when using an engine build compiled with the `dev_mode=yes` SCons option. The graphics driver must also support the `VK_EXT_DEBUG_UTILS_EXTENSION_NAME` Vulkan extension for named resources to work.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **shader_compile_binary_from_spirv**(spirv_data: [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv), name: [String](class_string.md#class-string) = "")
+PackedByteArray **shader_compile_binary_from_spirv**(spirv_data: RDShaderSPIRV, name: String = "")
 
-Compiles a binary shader from `spirv_data` and returns the compiled binary data as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This compiled shader is specific to the GPU model and driver version used; it will not work on different GPU models or even different driver versions. See also shader_compile_spirv_from_source().
+Compiles a binary shader from `spirv_data` and returns the compiled binary data as a PackedByteArray. This compiled shader is specific to the GPU model and driver version used; it will not work on different GPU models or even different driver versions. See also shader_compile_spirv_from_source().
 
 `name` is an optional human-readable name that can be given to the compiled shader for organizational purposes.
 
 ---
 
-[RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv) **shader_compile_spirv_from_source**(shader_source: [RDShaderSource](class_rdshadersource.md#class-rdshadersource), allow_cache: [bool](class_bool.md#class-bool) = true)
+RDShaderSPIRV **shader_compile_spirv_from_source**(shader_source: RDShaderSource, allow_cache: bool = true)
 
-Compiles a SPIR-V from the shader source code in `shader_source` and returns the SPIR-V as an [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv). This intermediate language shader is portable across different GPU models and driver versions, but cannot be run directly by GPUs until compiled into a binary shader using shader_compile_binary_from_spirv().
+Compiles a SPIR-V from the shader source code in `shader_source` and returns the SPIR-V as an RDShaderSPIRV. This intermediate language shader is portable across different GPU models and driver versions, but cannot be run directly by GPUs until compiled into a binary shader using shader_compile_binary_from_spirv().
 
 If `allow_cache` is `true`, make use of the shader cache generated by Godot. This avoids a potentially lengthy shader compilation step if the shader is already in cache. If `allow_cache` is `false`, Godot's shader cache is ignored and the shader will always be recompiled.
 
 ---
 
-[RID](class_rid.md#class-rid) **shader_create_from_bytecode**(binary_data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), placeholder_rid: [RID](class_rid.md#class-rid) = RID())
+RID **shader_create_from_bytecode**(binary_data: PackedByteArray, placeholder_rid: RID = RID())
 
 Creates a new shader instance from a binary compiled shader. It can be accessed with the RID that is returned.
 
@@ -3684,7 +3685,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[RID](class_rid.md#class-rid) **shader_create_from_spirv**(spirv_data: [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv), name: [String](class_string.md#class-string) = "")
+RID **shader_create_from_spirv**(spirv_data: RDShaderSPIRV, name: String = "")
 
 Creates a new shader instance from SPIR-V intermediate code. It can be accessed with the RID that is returned.
 
@@ -3692,19 +3693,19 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[RID](class_rid.md#class-rid) **shader_create_placeholder**()
+RID **shader_create_placeholder**()
 
 Create a placeholder RID by allocating an RID without initializing it for use in shader_create_from_bytecode(). This allows you to create an RID for a shader and pass it around, but defer compiling the shader to a later time.
 
 ---
 
-[int](class_int.md#class-int) **shader_get_vertex_input_attribute_mask**(shader: [RID](class_rid.md#class-rid))
+int **shader_get_vertex_input_attribute_mask**(shader: RID)
 
 Returns the internal vertex input mask. Internally, the vertex input mask is an unsigned integer consisting of the locations (specified in GLSL via. `layout(location = ...)`) of the input variables (specified in GLSL by the `in` keyword).
 
 ---
 
-[RID](class_rid.md#class-rid) **storage_buffer_create**(size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), usage: [StorageBufferUsage] = 0, creation_bits: [BufferCreationBits] = 0)
+RID **storage_buffer_create**(size_bytes: int, data: PackedByteArray = PackedByteArray(), usage: BitField[StorageBufferUsage] = 0, creation_bits: BitField[BufferCreationBits] = 0)
 
 Creates a [storage buffer](https://vkguide.dev/docs/chapter-4/storage_buffers/) with the specified `data` and `usage`. It can be accessed with the RID that is returned.
 
@@ -3712,7 +3713,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
- **submit**()
+void **submit**()
 
 Pushes the frame setup and draw command buffers then marks the local device as currently processing (which allows calling sync()).
 
@@ -3720,7 +3721,7 @@ Pushes the frame setup and draw command buffers then marks the local device as c
 
 ---
 
- **sync**()
+void **sync**()
 
 Forces a synchronization between the CPU and GPU, which may be required in certain cases. Only call this when needed, as CPU-GPU synchronization has a performance cost.
 
@@ -3730,7 +3731,7 @@ Forces a synchronization between the CPU and GPU, which may be required in certa
 
 ---
 
-[RID](class_rid.md#class-rid) **texture_buffer_create**(size_bytes: [int](class_int.md#class-int), format: DataFormat, data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray())
+RID **texture_buffer_create**(size_bytes: int, format: DataFormat, data: PackedByteArray = PackedByteArray())
 
 Creates a new texture buffer. It can be accessed with the RID that is returned.
 
@@ -3738,7 +3739,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **texture_clear**(texture: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color), base_mipmap: [int](class_int.md#class-int), mipmap_count: [int](class_int.md#class-int), base_layer: [int](class_int.md#class-int), layer_count: [int](class_int.md#class-int))
+Error **texture_clear**(texture: RID, color: Color, base_mipmap: int, mipmap_count: int, base_layer: int, layer_count: int)
 
 Clears the specified `texture` by replacing all of its pixels with the specified `color`. `base_mipmap` and `mipmap_count` determine which mipmaps of the texture are affected by this clear operation, while `base_layer` and `layer_count` determine which layers of a 3D texture (or texture array) are affected by this clear operation. For 2D textures (which only have one layer by design), `base_layer` must be `0` and `layer_count` must be `1`.
 
@@ -3746,9 +3747,9 @@ Clears the specified `texture` by replacing all of its pixels with the specified
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **texture_copy**(from_texture: [RID](class_rid.md#class-rid), to_texture: [RID](class_rid.md#class-rid), from_pos: [Vector3](class_vector3.md#class-vector3), to_pos: [Vector3](class_vector3.md#class-vector3), size: [Vector3](class_vector3.md#class-vector3), src_mipmap: [int](class_int.md#class-int), dst_mipmap: [int](class_int.md#class-int), src_layer: [int](class_int.md#class-int), dst_layer: [int](class_int.md#class-int))
+Error **texture_copy**(from_texture: RID, to_texture: RID, from_pos: Vector3, to_pos: Vector3, size: Vector3, src_mipmap: int, dst_mipmap: int, src_layer: int, dst_layer: int)
 
-Copies the `from_texture` to `to_texture` with the specified `from_pos`, `to_pos` and `size` coordinates. For 2-dimensional textures, `from_pos` and `to_pos` must have a Z axis of `0`, and `size` must have a Z axis of `1`. Source and destination mipmaps/layers must also be specified, with these parameters being `0` for textures without mipmaps or single-layer textures. Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if the texture copy was successful or [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) otherwise.
+Copies the `from_texture` to `to_texture` with the specified `from_pos`, `to_pos` and `size` coordinates. For 2-dimensional textures, `from_pos` and `to_pos` must have a Z axis of `0`, and `size` must have a Z axis of `1`. Source and destination mipmaps/layers must also be specified, with these parameters being `0` for textures without mipmaps or single-layer textures. Returns @GlobalScope.OK if the texture copy was successful or @GlobalScope.ERR_INVALID_PARAMETER otherwise.
 
 **Note:** `from_texture` texture can't be copied while a draw list that uses it as part of a framebuffer is being created. Ensure the draw list is finalized (and that the color/depth texture using it is not set to FINAL_ACTION_CONTINUE) to copy this texture.
 
@@ -3762,25 +3763,25 @@ Copies the `from_texture` to `to_texture` with the specified `from_pos`, `to_pos
 
 ---
 
-[RID](class_rid.md#class-rid) **texture_create**(format: [RDTextureFormat](class_rdtextureformat.md#class-rdtextureformat), view: [RDTextureView](class_rdtextureview.md#class-rdtextureview), data: [Array](class_array.md#class-array)[[PackedByteArray](class_packedbytearray.md#class-packedbytearray)] = [])
+RID **texture_create**(format: RDTextureFormat, view: RDTextureView, data: Array[PackedByteArray] = [])
 
 Creates a new texture. It can be accessed with the RID that is returned.
 
 Once finished with your RID, you will want to free the RID using the RenderingDevice's free_rid() method.
 
-**Note:** `data` takes an [Array](class_array.md#class-array) of [PackedByteArray](class_packedbytearray.md#class-packedbytearray)s. For TEXTURE_TYPE_1D, TEXTURE_TYPE_2D, and TEXTURE_TYPE_3D types, this array should only have one element, a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) containing all the data for the texture. For `_ARRAY` and `_CUBE` types, the length should be the same as the number of [RDTextureFormat.array_layers](class_rdtextureformat.md#class-rdtextureformat-property-array-layers) in `format`.
+**Note:** `data` takes an Array of PackedByteArrays. For TEXTURE_TYPE_1D, TEXTURE_TYPE_2D, and TEXTURE_TYPE_3D types, this array should only have one element, a PackedByteArray containing all the data for the texture. For `_ARRAY` and `_CUBE` types, the length should be the same as the number of RDTextureFormat.array_layers in `format`.
 
-**Note:** Not to be confused with [RenderingServer.texture_2d_create()](class_renderingserver.md#class-renderingserver-method-texture-2d-create), which creates the Godot-specific [Texture2D](class_texture2d.md#class-texture2d) resource as opposed to the graphics API's own texture type.
+**Note:** Not to be confused with RenderingServer.texture_2d_create(), which creates the Godot-specific Texture2D resource as opposed to the graphics API's own texture type.
 
 ---
 
-[RID](class_rid.md#class-rid) **texture_create_from_extension**(type: TextureType, format: DataFormat, samples: TextureSamples, usage_flags: [TextureUsageBits], image: [int](class_int.md#class-int), width: [int](class_int.md#class-int), height: [int](class_int.md#class-int), depth: [int](class_int.md#class-int), layers: [int](class_int.md#class-int), mipmaps: [int](class_int.md#class-int) = 1)
+RID **texture_create_from_extension**(type: TextureType, format: DataFormat, samples: TextureSamples, usage_flags: BitField[TextureUsageBits], image: int, width: int, height: int, depth: int, layers: int, mipmaps: int = 1)
 
 Returns an RID for an existing `image` (`VkImage`) with the given `type`, `format`, `samples`, `usage_flags`, `width`, `height`, `depth`, `layers`, and `mipmaps`. This can be used to allow Godot to render onto foreign images.
 
 ---
 
-[RID](class_rid.md#class-rid) **texture_create_shared**(view: [RDTextureView](class_rdtextureview.md#class-rdtextureview), with_texture: [RID](class_rid.md#class-rid))
+RID **texture_create_shared**(view: RDTextureView, with_texture: RID)
 
 Creates a shared texture using the specified `view` and the texture information from `with_texture`.
 
@@ -3788,7 +3789,7 @@ This will be freed automatically when the `with_texture` is freed.
 
 ---
 
-[RID](class_rid.md#class-rid) **texture_create_shared_from_slice**(view: [RDTextureView](class_rdtextureview.md#class-rdtextureview), with_texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int), mipmap: [int](class_int.md#class-int), mipmaps: [int](class_int.md#class-int) = 1, slice_type: TextureSliceType = 0)
+RID **texture_create_shared_from_slice**(view: RDTextureView, with_texture: RID, layer: int, mipmap: int, mipmaps: int = 1, slice_type: TextureSliceType = 0)
 
 Creates a shared texture using the specified `view` and the texture information from `with_texture`'s `layer` and `mipmap`. The number of included mipmaps from the original texture can be controlled using the `mipmaps` parameter. Only relevant for textures with multiple layers, such as 3D textures, texture arrays and cubemaps. For single-layer textures, use texture_create_shared().
 
@@ -3800,25 +3801,25 @@ This will be freed automatically when the `with_texture` is freed.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **texture_get_data**(texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int))
+PackedByteArray **texture_get_data**(texture: RID, layer: int)
 
 Returns the `texture` data for the specified `layer` as raw binary data. For 2D textures (which only have one layer), `layer` must be `0`.
 
-**Note:** `texture` can't be retrieved while a draw list that uses it as part of a framebuffer is being created. Ensure the draw list is finalized (and that the color/depth texture using it is not set to FINAL_ACTION_CONTINUE) to retrieve this texture. Otherwise, an error is printed and an empty [PackedByteArray](class_packedbytearray.md#class-packedbytearray) is returned.
+**Note:** `texture` can't be retrieved while a draw list that uses it as part of a framebuffer is being created. Ensure the draw list is finalized (and that the color/depth texture using it is not set to FINAL_ACTION_CONTINUE) to retrieve this texture. Otherwise, an error is printed and an empty PackedByteArray is returned.
 
-**Note:** `texture` requires the TEXTURE_USAGE_CAN_COPY_FROM_BIT to be retrieved. Otherwise, an error is printed and an empty [PackedByteArray](class_packedbytearray.md#class-packedbytearray) is returned.
+**Note:** `texture` requires the TEXTURE_USAGE_CAN_COPY_FROM_BIT to be retrieved. Otherwise, an error is printed and an empty PackedByteArray is returned.
 
 **Note:** This method will block the GPU from working until the data is retrieved. Refer to texture_get_data_async() for an alternative that returns the data in more performant way.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **texture_get_data_async**(texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable))
+Error **texture_get_data_async**(texture: RID, layer: int, callback: Callable)
 
 Asynchronous version of texture_get_data(). RenderingDevice will call `callback` in a certain amount of frames with the data the texture had at the time of the request.
 
-**Note:** At the moment, the delay corresponds to the amount of frames specified by [ProjectSettings.rendering/rendering_device/vsync/frame_queue_size](class_projectsettings.md#class-projectsettings-property-rendering-rendering-device-vsync-frame-queue-size).
+**Note:** At the moment, the delay corresponds to the amount of frames specified by ProjectSettings.rendering/rendering_device/vsync/frame_queue_size.
 
-**Note:** Downloading large textures can have a prohibitive cost for real-time even when using the asynchronous method due to hardware bandwidth limitations. When dealing with large resources, you can adjust settings such as [ProjectSettings.rendering/rendering_device/staging_buffer/texture_download_region_size_px](class_projectsettings.md#class-projectsettings-property-rendering-rendering-device-staging-buffer-texture-download-region-size-px) and [ProjectSettings.rendering/rendering_device/staging_buffer/block_size_kb](class_projectsettings.md#class-projectsettings-property-rendering-rendering-device-staging-buffer-block-size-kb) to improve the transfer speed at the cost of extra memory.
+**Note:** Downloading large textures can have a prohibitive cost for real-time even when using the asynchronous method due to hardware bandwidth limitations. When dealing with large resources, you can adjust settings such as ProjectSettings.rendering/rendering_device/staging_buffer/texture_download_region_size_px and ProjectSettings.rendering/rendering_device/staging_buffer/block_size_kb to improve the transfer speed at the cost of extra memory.
 
 ```gdscript
 func _texture_get_data_callback(array):
@@ -3831,13 +3832,13 @@ rd.texture_get_data_async(texture, 0, _texture_get_data_callback)
 
 ---
 
-[RDTextureFormat](class_rdtextureformat.md#class-rdtextureformat) **texture_get_format**(texture: [RID](class_rid.md#class-rid))
+RDTextureFormat **texture_get_format**(texture: RID)
 
 Returns the data format used to create this texture.
 
 ---
 
-[int](class_int.md#class-int) **texture_get_native_handle**(texture: [RID](class_rid.md#class-rid))
+int **texture_get_native_handle**(texture: RID)
 
 **Deprecated:** Use get_driver_resource() with DRIVER_RESOURCE_TEXTURE instead.
 
@@ -3847,33 +3848,33 @@ Returns the internal graphics handle for this texture object. For use when commu
 
 ---
 
-[bool](class_bool.md#class-bool) **texture_is_discardable**(texture: [RID](class_rid.md#class-rid))
+bool **texture_is_discardable**(texture: RID)
 
-Returns `true` if the `texture` is discardable, `false` otherwise. See [RDTextureFormat](class_rdtextureformat.md#class-rdtextureformat) or texture_set_discardable().
+Returns `true` if the `texture` is discardable, `false` otherwise. See RDTextureFormat or texture_set_discardable().
 
 ---
 
-[bool](class_bool.md#class-bool) **texture_is_format_supported_for_usage**(format: DataFormat, usage_flags: [TextureUsageBits])
+bool **texture_is_format_supported_for_usage**(format: DataFormat, usage_flags: BitField[TextureUsageBits]) const
 
 Returns `true` if the specified `format` is supported for the given `usage_flags`, `false` otherwise.
 
 ---
 
-[bool](class_bool.md#class-bool) **texture_is_shared**(texture: [RID](class_rid.md#class-rid))
+bool **texture_is_shared**(texture: RID)
 
-Returns `true` if the `texture` is shared, `false` otherwise. See [RDTextureView](class_rdtextureview.md#class-rdtextureview).
+Returns `true` if the `texture` is shared, `false` otherwise. See RDTextureView.
 
 ---
 
-[bool](class_bool.md#class-bool) **texture_is_valid**(texture: [RID](class_rid.md#class-rid))
+bool **texture_is_valid**(texture: RID)
 
 Returns `true` if the `texture` is valid, `false` otherwise.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **texture_resolve_multisample**(from_texture: [RID](class_rid.md#class-rid), to_texture: [RID](class_rid.md#class-rid))
+Error **texture_resolve_multisample**(from_texture: RID, to_texture: RID)
 
-Resolves the `from_texture` texture onto `to_texture` with multisample antialiasing enabled. This must be used when rendering a framebuffer for MSAA to work. Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if successful, [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) otherwise.
+Resolves the `from_texture` texture onto `to_texture` with multisample antialiasing enabled. This must be used when rendering a framebuffer for MSAA to work. Returns @GlobalScope.OK if successful, @GlobalScope.ERR_INVALID_PARAMETER otherwise.
 
 **Note:** `from_texture` and `to_texture` textures must have the same dimension, format and type (color or depth).
 
@@ -3891,7 +3892,7 @@ Resolves the `from_texture` texture onto `to_texture` with multisample antialias
 
 ---
 
- **texture_set_discardable**(texture: [RID](class_rid.md#class-rid), discardable: [bool](class_bool.md#class-bool))
+void **texture_set_discardable**(texture: RID, discardable: bool)
 
 Updates the discardable property of `texture`.
 
@@ -3901,9 +3902,9 @@ This information is used by **RenderingDevice** to figure out if a texture's con
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **texture_update**(texture: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **texture_update**(texture: RID, layer: int, data: PackedByteArray)
 
-Updates texture data with new data, replacing the previous data in place. The updated texture data must have the same dimensions and format. For 2D textures (which only have one layer), `layer` must be `0`. Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if the update was successful, [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) otherwise.
+Updates texture data with new data, replacing the previous data in place. The updated texture data must have the same dimensions and format. For 2D textures (which only have one layer), `layer` must be `0`. Returns @GlobalScope.OK if the update was successful, @GlobalScope.ERR_INVALID_PARAMETER otherwise.
 
 **Note:** Updating textures is forbidden during creation of a draw or compute list.
 
@@ -3913,13 +3914,13 @@ Updates texture data with new data, replacing the previous data in place. The up
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **tlas_build**(tlas: [RID](class_rid.md#class-rid), instances: [Array](class_array.md#class-array)[[RDAccelerationStructureInstance](class_rdaccelerationstructureinstance.md#class-rdaccelerationstructureinstance)])
+Error **tlas_build**(tlas: RID, instances: Array[RDAccelerationStructureInstance])
 
 **Experimental:** This method may be changed or removed in future versions.
 
 Builds the `tlas`. The contents of previous builds are discarded.
 
-Any BLAS provided through the [RDAccelerationStructureInstance.blas](class_rdaccelerationstructureinstance.md#class-rdaccelerationstructureinstance-property-blas) member must already have been built using the blas_build() method.
+Any BLAS provided through the RDAccelerationStructureInstance.blas member must already have been built using the blas_build() method.
 
 The number of instances can be equal to or smaller than the maximum instance count provided in the tlas_create() method.
 
@@ -3927,7 +3928,7 @@ The number of instances can be equal to or smaller than the maximum instance cou
 
 ---
 
-[RID](class_rid.md#class-rid) **tlas_create**(max_instance_count: [int](class_int.md#class-int), flags: [AccelerationStructureFlagBits])
+RID **tlas_create**(max_instance_count: int, flags: BitField[AccelerationStructureFlagBits])
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -3937,7 +3938,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[RID](class_rid.md#class-rid) **uniform_buffer_create**(size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), creation_bits: [BufferCreationBits] = 0)
+RID **uniform_buffer_create**(size_bytes: int, data: PackedByteArray = PackedByteArray(), creation_bits: BitField[BufferCreationBits] = 0)
 
 Creates a new uniform buffer. It can be accessed with the RID that is returned.
 
@@ -3945,7 +3946,7 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[RID](class_rid.md#class-rid) **uniform_set_create**(uniforms: [Array](class_array.md#class-array)[[RDUniform](class_rduniform.md#class-rduniform)], shader: [RID](class_rid.md#class-rid), shader_set: [int](class_int.md#class-int))
+RID **uniform_set_create**(uniforms: Array[RDUniform], shader: RID, shader_set: int)
 
 Creates a new uniform set. It can be accessed with the RID that is returned.
 
@@ -3955,13 +3956,13 @@ This will be freed automatically when the `shader` or any of the RIDs in the `un
 
 ---
 
-[bool](class_bool.md#class-bool) **uniform_set_is_valid**(uniform_set: [RID](class_rid.md#class-rid))
+bool **uniform_set_is_valid**(uniform_set: RID)
 
 Checks if the `uniform_set` is valid, i.e. is owned.
 
 ---
 
-[RID](class_rid.md#class-rid) **vertex_array_create**(vertex_count: [int](class_int.md#class-int), vertex_format: [int](class_int.md#class-int), src_buffers: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)], offsets: [PackedInt64Array](class_packedint64array.md#class-packedint64array) = PackedInt64Array())
+RID **vertex_array_create**(vertex_count: int, vertex_format: int, src_buffers: Array[RID], offsets: PackedInt64Array = PackedInt64Array())
 
 Creates a vertex array based on the specified buffers. Optionally, `offsets` (in bytes) may be defined for each buffer.
 
@@ -3971,7 +3972,7 @@ This will be freed automatically when any of the `src_buffers` is freed.
 
 ---
 
-[RID](class_rid.md#class-rid) **vertex_buffer_create**(size_bytes: [int](class_int.md#class-int), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray(), creation_bits: [BufferCreationBits] = 0)
+RID **vertex_buffer_create**(size_bytes: int, data: PackedByteArray = PackedByteArray(), creation_bits: BitField[BufferCreationBits] = 0)
 
 Creates a new vertex buffer. It can be accessed with the RID that is returned.
 
@@ -3979,6 +3980,6 @@ Once finished with your RID, you will want to free the RID using the RenderingDe
 
 ---
 
-[int](class_int.md#class-int) **vertex_format_create**(vertex_descriptions: [Array](class_array.md#class-array)[[RDVertexAttribute](class_rdvertexattribute.md#class-rdvertexattribute)])
+int **vertex_format_create**(vertex_descriptions: Array[RDVertexAttribute])
 
 Creates a new vertex format with the specified `vertex_descriptions`. Returns a unique vertex format ID corresponding to the newly created vertex format.

@@ -1,6 +1,6 @@
 # PortableCompressedTexture2D
 
-**Inherits:** [Texture2D](class_texture2d.md#class-texture2d) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Texture2D **<** Texture **<** Resource **<** RefCounted **<** Object
 
 Provides a compressed texture for disk and/or VRAM in a way that is portable.
 
@@ -18,19 +18,21 @@ This resource is intended to be created from code.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)          | keep_compressed_buffer   | `false`                                                                                           |
-|-------------------------------------------|------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)          | resource_local_to_scene                                                                        | `false` (overrides [Resource](class_resource.md#class-resource-property-resource-local-to-scene)) |
-| [Vector2](class_vector2.md#class-vector2) | size_override                     | `Vector2(0, 0)`                                                                                   |
+| | | |
+|---|---|---|
+| bool | keep_compressed_buffer | `false` |
+| bool | resource_local_to_scene | `false` (overrides Resource) |
+| Vector2 | size_override | `Vector2(0, 0)` |
 
 ## Methods
 
-|                                                                      | create_from_image(image: [Image](class_image.md#class-image), compression_mode: CompressionMode, normal_map: [bool](class_bool.md#class-bool) = false, lossy_quality: [float](class_float.md#class-float) = 0.8)   |
-|----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CompressionMode | get_compression_mode()                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                     | is_keeping_all_compressed_buffers()                                                                                                                                                                                                                     |
-|                                                                      | set_basisu_compressor_params(uastc_level: [int](class_int.md#class-int), rdo_quality_loss: [float](class_float.md#class-float))                                                                                                                              |
-|                                                                      | set_keep_all_compressed_buffers(keep: [bool](class_bool.md#class-bool))                                                                                                                                                                                   |
+| | |
+|---|---|
+| void | create_from_image(image: Image, compression_mode: CompressionMode, normal_map: bool = false, lossy_quality: float = 0.8) |
+| CompressionMode | get_compression_mode() const |
+| bool | is_keeping_all_compressed_buffers() static |
+| void | set_basisu_compressor_params(uastc_level: int, rdo_quality_loss: float) |
+| void | set_keep_all_compressed_buffers(keep: bool) static |
 
 ---
 
@@ -70,10 +72,10 @@ There is currently no description for this enum. Please help us by [contributing
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **keep_compressed_buffer** = `false`
+bool **keep_compressed_buffer** = `false`
 
--  **set_keep_compressed_buffer**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_keeping_compressed_buffer**()
+- void **set_keep_compressed_buffer**(value: bool)
+- bool **is_keeping_compressed_buffer**()
 
 If `true`, when running in the editor, this texture will keep the source-compressed data in memory, allowing the data to persist after loading. Otherwise, the source-compressed data is lost after loading and the texture can't be re-saved.
 
@@ -81,10 +83,10 @@ If `true`, when running in the editor, this texture will keep the source-compres
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **size_override** = `Vector2(0, 0)`
+Vector2 **size_override** = `Vector2(0, 0)`
 
--  **set_size_override**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_size_override**()
+- void **set_size_override**(value: Vector2)
+- Vector2 **get_size_override**()
 
 Allows overriding the texture's size (for 2D only).
 
@@ -92,7 +94,7 @@ Allows overriding the texture's size (for 2D only).
 
 ## Method Descriptions
 
- **create_from_image**(image: [Image](class_image.md#class-image), compression_mode: CompressionMode, normal_map: [bool](class_bool.md#class-bool) = false, lossy_quality: [float](class_float.md#class-float) = 0.8)
+void **create_from_image**(image: Image, compression_mode: CompressionMode, normal_map: bool = false, lossy_quality: float = 0.8)
 
 Initializes the compressed texture from a base image. The compression mode must be provided.
 
@@ -102,26 +104,26 @@ If lossy compression is requested, the quality setting can optionally be provide
 
 ---
 
-CompressionMode **get_compression_mode**()
+CompressionMode **get_compression_mode**() const
 
 Return the compression mode used (valid after initialized).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_keeping_all_compressed_buffers**()
+bool **is_keeping_all_compressed_buffers**() static
 
 Returns `true` if the flag is overridden for all textures of this type.
 
 ---
 
- **set_basisu_compressor_params**(uastc_level: [int](class_int.md#class-int), rdo_quality_loss: [float](class_float.md#class-float))
+void **set_basisu_compressor_params**(uastc_level: int, rdo_quality_loss: float)
 
-Sets the compressor parameters for Basis Universal compression. See also the settings in [ResourceImporterTexture](class_resourceimportertexture.md#class-resourceimportertexture).
+Sets the compressor parameters for Basis Universal compression. See also the settings in ResourceImporterTexture.
 
 **Note:** This method must be called before create_from_image() for this to work.
 
 ---
 
- **set_keep_all_compressed_buffers**(keep: [bool](class_bool.md#class-bool))
+void **set_keep_all_compressed_buffers**(keep: bool) static
 
 If `keep` is `true`, overrides the flag globally for all textures of this type. This is used primarily by the editor.

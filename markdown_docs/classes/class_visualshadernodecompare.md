@@ -1,6 +1,6 @@
 # VisualShaderNodeCompare
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A comparison function for common types within the visual shader graph.
 
@@ -10,10 +10,11 @@ Compares `a` and `b` of type by function. Returns a boolean scalar. Translates t
 
 ## Properties
 
-| Condition           | condition   | `0`   |
-|----------------------------------------------------------------|------------------------------------------------------------------|-------|
-| Function             | function     | `0`   |
-| ComparisonType | type             | `0`   |
+| | | |
+|---|---|---|
+| Condition | condition | `0` |
+| Function | function | `0` |
+| ComparisonType | type | `0` |
 
 ---
 
@@ -111,7 +112,7 @@ Represents the size of the Condition enum.
 
 Condition **condition** = `0`
 
--  **set_condition**(value: Condition)
+- void **set_condition**(value: Condition)
 - Condition **get_condition**()
 
 Extra condition which is applied if type is set to CTYPE_VECTOR_3D.
@@ -120,7 +121,7 @@ Extra condition which is applied if type is set to CTYPE_VECTOR_3D.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 A comparison function.
@@ -129,7 +130,7 @@ A comparison function.
 
 ComparisonType **type** = `0`
 
--  **set_comparison_type**(value: ComparisonType)
+- void **set_comparison_type**(value: ComparisonType)
 - ComparisonType **get_comparison_type**()
 
 The type to be used in the comparison.

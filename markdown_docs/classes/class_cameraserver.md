@@ -1,6 +1,6 @@
 # CameraServer
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Server keeping track of different cameras accessible in Godot.
 
@@ -10,35 +10,37 @@ The **CameraServer** keeps track of different cameras accessible in Godot. These
 
 It is notably used to provide AR modules with a video feed from the camera.
 
-**Note:** This class is currently only implemented on Linux, Android, macOS, and iOS. On other platforms no [CameraFeed](class_camerafeed.md#class-camerafeed)s will be available. To get a [CameraFeed](class_camerafeed.md#class-camerafeed) on iOS, enable [EditorExportPlatformIOS.modules/camera](class_editorexportplatformios.md#class-editorexportplatformios-property-modules-camera).
+**Note:** This class is currently only implemented on Linux, Android, macOS, and iOS. On other platforms no CameraFeeds will be available. To get a CameraFeed on iOS, enable EditorExportPlatformIOS.modules/camera.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | monitoring_feeds   | `false`   |
-|------------------------------------|---------------------------------------------------------------------|-----------|
+| | | |
+|---|---|---|
+| bool | monitoring_feeds | `false` |
 
 ## Methods
 
-|                                                                                         | add_feed(feed: [CameraFeed](class_camerafeed.md#class-camerafeed))       |
-|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| [Array](class_array.md#class-array)[[CameraFeed](class_camerafeed.md#class-camerafeed)] | feeds()                                                                     |
-| [CameraFeed](class_camerafeed.md#class-camerafeed)                                      | get_feed(index: [int](class_int.md#class-int))                           |
-| [int](class_int.md#class-int)                                                           | get_feed_count()                                                   |
-|                                                                                         | remove_feed(feed: [CameraFeed](class_camerafeed.md#class-camerafeed)) |
+| | |
+|---|---|
+| void | add_feed(feed: CameraFeed) |
+| Array[CameraFeed] | feeds() |
+| CameraFeed | get_feed(index: int) |
+| int | get_feed_count() |
+| void | remove_feed(feed: CameraFeed) |
 
 ---
 
 ## Signals
 
-**camera_feed_added**(id: [int](class_int.md#class-int))
+**camera_feed_added**(id: int)
 
-Emitted when a [CameraFeed](class_camerafeed.md#class-camerafeed) is added (e.g. a webcam is plugged in).
+Emitted when a CameraFeed is added (e.g. a webcam is plugged in).
 
 ---
 
-**camera_feed_removed**(id: [int](class_int.md#class-int))
+**camera_feed_removed**(id: int)
 
-Emitted when a [CameraFeed](class_camerafeed.md#class-camerafeed) is removed (e.g. a webcam is unplugged).
+Emitted when a CameraFeed is removed (e.g. a webcam is unplugged).
 
 ---
 
@@ -72,10 +74,10 @@ The CbCr component camera image.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **monitoring_feeds** = `false`
+bool **monitoring_feeds** = `false`
 
--  **set_monitoring_feeds**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_monitoring_feeds**()
+- void **set_monitoring_feeds**(value: bool)
+- bool **is_monitoring_feeds**()
 
 If `true`, the server is actively monitoring available camera feeds.
 
@@ -113,30 +115,30 @@ void OnCameraFeedsUpdated()
 
 ## Method Descriptions
 
- **add_feed**(feed: [CameraFeed](class_camerafeed.md#class-camerafeed))
+void **add_feed**(feed: CameraFeed)
 
 Adds the camera `feed` to the camera server.
 
 ---
 
-[Array](class_array.md#class-array)[[CameraFeed](class_camerafeed.md#class-camerafeed)] **feeds**()
+Array[CameraFeed] **feeds**()
 
-Returns an array of [CameraFeed](class_camerafeed.md#class-camerafeed)s.
-
----
-
-[CameraFeed](class_camerafeed.md#class-camerafeed) **get_feed**(index: [int](class_int.md#class-int))
-
-Returns the [CameraFeed](class_camerafeed.md#class-camerafeed) corresponding to the camera with the given `index`.
+Returns an array of CameraFeeds.
 
 ---
 
-[int](class_int.md#class-int) **get_feed_count**()
+CameraFeed **get_feed**(index: int)
 
-Returns the number of [CameraFeed](class_camerafeed.md#class-camerafeed)s registered.
+Returns the CameraFeed corresponding to the camera with the given `index`.
 
 ---
 
- **remove_feed**(feed: [CameraFeed](class_camerafeed.md#class-camerafeed))
+int **get_feed_count**()
+
+Returns the number of CameraFeeds registered.
+
+---
+
+void **remove_feed**(feed: CameraFeed)
 
 Removes the specified camera `feed`.

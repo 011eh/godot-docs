@@ -13,12 +13,12 @@ upgrading gives the following advantages:
 
 - Many bugs are fixed in 4.0, but cannot be resolved in 3.x for various reasons
   (such as graphics API differences or backwards compatibility).
-- 4.x will enjoy a longer [support period](../../about/release_policy.md#doc-release-policy). Godot 3.x
+- 4.x will enjoy a longer [support period](../../about/release_policy.md). Godot 3.x
   will continue to be supported for some time after 4.0 is released, but it will
   eventually stop receiving support.
 
-See [Documentation changelog](../../about/docs_changelog.md#doc-docs-changelog) for a list of pages documenting new features in
-Godot 4.0, and [List of features](../../about/list_of_features.md#doc-list-of-features) for a list of all features in Godot.
+See [Documentation changelog](../../about/docs_changelog.md) for a list of pages documenting new features in
+Godot 4.0, and [List of features](../../about/list_of_features.md) for a list of all features in Godot.
 
 ### Disadvantages of upgrading
 
@@ -30,10 +30,10 @@ Godot 3.x for the following reasons:
   implementation of some core optimizations.
 - Since Godot 4 includes more features than Godot 3, Godot 4's binary size for
   exported projects is larger. While this can be mitigated by
-  [optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size), a 4.0 build with
+  [optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md), a 4.0 build with
   a given set of enabled modules will remain larger compared to a 3.x build with
   the same modules. This can be an issue for
-  [exporting to the Web](../export/exporting_for_web.md#doc-exporting-for-web), as binary size directly
+  [exporting to the Web](../export/exporting_for_web.md), as binary size directly
   influences how fast the engine can initialize (regardless of download speed).
 - Godot 4 does not and will not have support for GLES2 rendering.
   (There is still support for GLES3 rendering using the new Compatibility renderer,
@@ -57,8 +57,8 @@ in future Godot releases:
   GDExtension.
 - By default, rendering in 2D is no longer performed in HDR, which means
   "overbright" modulate values have no visible effect. Since Godot 4.2, you can
-  enable the project setting [HDR 2D](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d)
-  to perform 2D rendering in HDR. See also [Using glow in 2D](../3d/environment_and_post_processing.md#doc-environment-and-post-processing-using-glow-in-2d).
+  enable the project setting HDR 2D
+  to perform 2D rendering in HDR. See also [Using glow in 2D](../3d/environment_and_post_processing.md).
 - While rendering still happens in HDR in 3D when using the Forward+ or Mobile
   renderers, Viewports cannot return HDR data anymore. This is planned to be
   restored at some point in the future.
@@ -75,7 +75,7 @@ You can find a more complete list of functional regressions by searching for
 ## Preparing before the upgrade (optional)
 
 If you want to be ready to upgrade to Godot 4 in the future, consider using
-[Tweener](../../classes/class_tweener.md#class-tweener) and the [Time](../../classes/class_time.md#class-time) singleton in your project. These
+Tweener and the Time singleton in your project. These
 classes are both available in Godot 3.5 and later.
 
 This way, you won't be relying on the deprecated Tween node and OS time
@@ -86,6 +86,13 @@ It's also a good idea to rename external shaders so that their extension is
 only `.gdshader` is supported in Godot 4.0.
 
 ## Running the project upgrade tool
+
+#### DANGER
+**Make a full backup of your project** before upgrading! The project upgrade
+tool will *not* perform any backups of the project that is being upgraded.
+
+You can backup a project by using version control, or by copying the project
+folder to another location.
 
 ### Using the Project Manager
 
@@ -112,7 +119,7 @@ you to override the converter's size limits.
 
 ### Using the command line
 
-To use the project upgrade tool from the [command line](../editor/command_line_tutorial.md#doc-command-line-tutorial),
+To use the project upgrade tool from the [command line](../editor/command_line_tutorial.md),
 it's recommended to validate the project conversion by running the Godot editor binary with the following arguments:
 
 ```gdscript
@@ -173,111 +180,123 @@ For ease of searching, this table lists all nodes and resources that were rename
 and are automatically converted, excluding the ones which only involved adding
 a `3D` suffix to the old name:
 
-| Old name (Godot 3.x)                    | New name (Godot 4)                        |
-|-----------------------------------------|-------------------------------------------|
-| AnimatedSprite                          | AnimatedSprite2D                          |
-| ARVRCamera                              | XRCamera3D                                |
-| ARVRController                          | XRController3D                            |
-| ARVRAnchor                              | XRAnchor3D                                |
-| ARVRInterface                           | XRInterface                               |
-| ARVROrigin                              | XROrigin3D                                |
-| ARVRPositionalTracker                   | XRPositionalTracker                       |
-| ARVRServer                              | XRServer                                  |
-| BoxShape                                | BoxShape3D                                |
-| CapsuleShape                            | CapsuleShape3D                            |
-| CubeMesh                                | BoxMesh                                   |
-| EditorSpatialGizmo                      | EditorNode3DGizmo                         |
-| EditorSpatialGizmoPlugin                | EditorNode3DGizmoPlugin                   |
-| GIProbe                                 | VoxelGI                                   |
-| GIProbeData                             | VoxelGIData                               |
-| GradientTexture                         | GradientTexture1D                         |
-| KinematicBody                           | CharacterBody3D                           |
-| KinematicBody2D                         | CharacterBody2D                           |
-| Light2D                                 | PointLight2D                              |
-| LineShape2D                             | WorldBoundaryShape2D                      |
-| Listener                                | AudioListener3D                           |
-| NavigationMeshInstance                  | NavigationRegion3D                        |
-| NavigationPolygonInstance               | NavigationRegion2D                        |
-| Navigation2DServer                      | NavigationServer2D                        |
-| PanoramaSky                             | Sky                                       |
-| Particles                               | GPUParticles3D                            |
-| Particles2D                             | GPUParticles2D                            |
-| ParticlesMaterial                       | ParticleProcessMaterial                   |
-| Physics2DDirectBodyState                | PhysicsDirectBodyState2D                  |
-| Physics2DDirectSpaceState               | PhysicsDirectSpaceState2D                 |
-| Physics2DServer                         | PhysicsServer2D                           |
-| Physics2DShapeQueryParameters           | PhysicsShapeQueryParameters2D             |
-| Physics2DTestMotionResult               | PhysicsTestMotionResult2D                 |
-| PlaneShape                              | WorldBoundaryShape3D                      |
-| Position2D                              | Marker2D                                  |
-| Position3D                              | Marker3D                                  |
-| ProceduralSky                           | Sky                                       |
-| RayShape                                | SeparationRayShape3D                      |
-| RayShape2D                              | SeparationRayShape2D                      |
-| ShortCut                                | Shortcut                                  |
-| Spatial                                 | Node3D                                    |
-| SpatialGizmo                            | Node3DGizmo                               |
-| SpatialMaterial                         | StandardMaterial3D                        |
-| Sprite                                  | Sprite2D                                  |
-| StreamTexture                           | CompressedTexture2D                       |
-| TextureProgress                         | TextureProgressBar                        |
-| VideoPlayer                             | VideoStreamPlayer                         |
-| ViewportContainer                       | SubViewportContainer                      |
-| Viewport                                | SubViewport                               |
-| VisibilityEnabler                       | VisibleOnScreenEnabler3D                  |
-| VisibilityNotifier                      | VisibleOnScreenNotifier3D                 |
-| VisibilityNotifier2D                    | VisibleOnScreenNotifier2D                 |
-| VisibilityNotifier3D                    | VisibleOnScreenNotifier3D                 |
-| VisualServer                            | RenderingServer                           |
-| VisualShaderNodeScalarConstant          | VisualShaderNodeFloatConstant             |
-| VisualShaderNodeScalarFunc              | VisualShaderNodeFloatFunc                 |
-| VisualShaderNodeScalarOp                | VisualShaderNodeFloatOp                   |
-| VisualShaderNodeScalarClamp             | VisualShaderNodeClamp                     |
-| VisualShaderNodeVectorClamp             | VisualShaderNodeClamp                     |
-| VisualShaderNodeScalarInterp            | VisualShaderNodeMix                       |
-| VisualShaderNodeVectorInterp            | VisualShaderNodeMix                       |
-| VisualShaderNodeVectorScalarMix         | VisualShaderNodeMix                       |
-| VisualShaderNodeScalarSmoothStep        | VisualShaderNodeSmoothStep                |
-| VisualShaderNodeVectorSmoothStep        | VisualShaderNodeSmoothStep                |
-| VisualShaderNodeVectorScalarSmoothStep  | VisualShaderNodeSmoothStep                |
-| VisualShaderNodeVectorScalarStep        | VisualShaderNodeStep                      |
-| VisualShaderNodeScalarSwitch            | VisualShaderNodeSwitch                    |
-| VisualShaderNodeScalarTransformMult     | VisualShaderNodeTransformOp               |
-| VisualShaderNodeScalarDerivativeFunc    | VisualShaderNodeDerivativeFunc            |
-| VisualShaderNodeVectorDerivativeFunc    | VisualShaderNodeDerivativeFunc            |
-| VisualShaderNodeBooleanUniform          | VisualShaderNodeBooleanParameter          |
-| VisualShaderNodeColorUniform            | VisualShaderNodeColorParameter            |
-| VisualShaderNodeScalarUniform           | VisualShaderNodeFloatParameter            |
-| VisualShaderNodeCubeMapUniform          | VisualShaderNodeCubeMapParameter          |
-| VisualShaderNodeTextureUniform          | VisualShaderNodeTexture2DParameter        |
+| Old name (Godot 3.x) | New name (Godot 4) |
+|---|---|
+| AnimatedSprite | AnimatedSprite2D |
+| ARVRCamera | XRCamera3D |
+| ARVRController | XRController3D |
+| ARVRAnchor | XRAnchor3D |
+| ARVRInterface | XRInterface |
+| ARVROrigin | XROrigin3D |
+| ARVRPositionalTracker | XRPositionalTracker |
+| ARVRServer | XRServer |
+| BoxShape | BoxShape3D |
+| CapsuleShape | CapsuleShape3D |
+| CubeMesh | BoxMesh |
+| EditorSpatialGizmo | EditorNode3DGizmo |
+| EditorSpatialGizmoPlugin | EditorNode3DGizmoPlugin |
+| GIProbe | VoxelGI |
+| GIProbeData | VoxelGIData |
+| GradientTexture | GradientTexture1D |
+| KinematicBody | CharacterBody3D |
+| KinematicBody2D | CharacterBody2D |
+| Light2D | PointLight2D |
+| LineShape2D | WorldBoundaryShape2D |
+| Listener | AudioListener3D |
+| NavigationMeshInstance | NavigationRegion3D |
+| NavigationPolygonInstance | NavigationRegion2D |
+| Navigation2DServer | NavigationServer2D |
+| PanoramaSky | Sky |
+| Particles | GPUParticles3D |
+| Particles2D | GPUParticles2D |
+| ParticlesMaterial | ParticleProcessMaterial |
+| Physics2DDirectBodyState | PhysicsDirectBodyState2D |
+| Physics2DDirectSpaceState | PhysicsDirectSpaceState2D |
+| Physics2DServer | PhysicsServer2D |
+| Physics2DShapeQueryParameters | PhysicsShapeQueryParameters2D |
+| Physics2DTestMotionResult | PhysicsTestMotionResult2D |
+| PlaneShape | WorldBoundaryShape3D |
+| Position2D | Marker2D |
+| Position3D | Marker3D |
+| ProceduralSky | Sky |
+| RayShape | SeparationRayShape3D |
+| RayShape2D | SeparationRayShape2D |
+| ShortCut | Shortcut |
+| Spatial | Node3D |
+| SpatialGizmo | Node3DGizmo |
+| SpatialMaterial | StandardMaterial3D |
+| Sprite | Sprite2D |
+| StreamTexture | CompressedTexture2D |
+| TextureProgress | TextureProgressBar |
+| VideoPlayer | VideoStreamPlayer |
+| ViewportContainer | SubViewportContainer |
+| Viewport | SubViewport |
+| VisibilityEnabler | VisibleOnScreenEnabler3D |
+| VisibilityNotifier | VisibleOnScreenNotifier3D |
+| VisibilityNotifier2D | VisibleOnScreenNotifier2D |
+| VisibilityNotifier3D | VisibleOnScreenNotifier3D |
+| VisualServer | RenderingServer |
+| VisualShaderNodeScalarConstant | VisualShaderNodeFloatConstant |
+| VisualShaderNodeScalarFunc | VisualShaderNodeFloatFunc |
+| VisualShaderNodeScalarOp | VisualShaderNodeFloatOp |
+| VisualShaderNodeScalarClamp | VisualShaderNodeClamp |
+| VisualShaderNodeVectorClamp | VisualShaderNodeClamp |
+| VisualShaderNodeScalarInterp | VisualShaderNodeMix |
+| VisualShaderNodeVectorInterp | VisualShaderNodeMix |
+| VisualShaderNodeVectorScalarMix | VisualShaderNodeMix |
+| VisualShaderNodeScalarSmoothStep | VisualShaderNodeSmoothStep |
+| VisualShaderNodeVectorSmoothStep | VisualShaderNodeSmoothStep |
+| VisualShaderNodeVectorScalarSmoothStep | VisualShaderNodeSmoothStep |
+| VisualShaderNodeVectorScalarStep | VisualShaderNodeStep |
+| VisualShaderNodeScalarSwitch | VisualShaderNodeSwitch |
+| VisualShaderNodeScalarTransformMult | VisualShaderNodeTransformOp |
+| VisualShaderNodeScalarDerivativeFunc | VisualShaderNodeDerivativeFunc |
+| VisualShaderNodeVectorDerivativeFunc | VisualShaderNodeDerivativeFunc |
+| VisualShaderNodeBooleanUniform | VisualShaderNodeBooleanParameter |
+| VisualShaderNodeColorUniform | VisualShaderNodeColorParameter |
+| VisualShaderNodeScalarUniform | VisualShaderNodeFloatParameter |
+| VisualShaderNodeCubeMapUniform | VisualShaderNodeCubeMapParameter |
+| VisualShaderNodeTextureUniform | VisualShaderNodeTexture2DParameter |
 | VisualShaderNodeTextureUniformTriplanar | VisualShaderNodeTextureParameterTriplanar |
-| VisualShaderNodeTransformUniform        | VisualShaderNodeTransformParameter        |
-| VisualShaderNodeVec3Uniform             | VisualShaderNodeVec3Parameter             |
-| VisualShaderNodeUniform                 | VisualShaderNodeParameter                 |
-| VisualShaderNodeUniformRef              | VisualShaderNodeParameterRef              |
+| VisualShaderNodeTransformUniform | VisualShaderNodeTransformParameter |
+| VisualShaderNodeVec3Uniform | VisualShaderNodeVec3Parameter |
+| VisualShaderNodeUniform | VisualShaderNodeParameter |
+| VisualShaderNodeUniformRef | VisualShaderNodeParameterRef |
 
 ### Manually renaming methods, properties, signals and constants
 
 Due to how the project upgrade tool works, not all
- renames can be performed automatically.
+API renames can be performed automatically.
 The list below contains all renames that must be performed manually using the script editor.
 
 If you cannot find a node or resource in the list below, refer to the above
 table to find its new name.
 
+#### TIP
+You can use the **Replace in Files** dialog to speed up replacement by pressing
+`Ctrl + Shift + R` while the script editor is open. However, be careful
+as the Replace in Files dialog doesn't offer any way to undo a replacement.
+Use version control to commit your upgrade work regularly.
+Command line tools such as [sd](https://github.com/chmln/sd) can also be used
+if you need something more flexible than the editor's Replace in Files dialog.
+
+If using C#, remember to search for outdated API usage with PascalCase
+notation in the project (and perform the replacement with PascalCase
+notation).
+
 **Methods**
 
-- File and Directory classes were replaced by [FileAccess](../../classes/class_fileaccess.md#class-fileaccess) and
-  [DirAccess](../../classes/class_diraccess.md#class-diraccess), which have an entirely different API. Several methods
+- File and Directory classes were replaced by FileAccess and
+  DirAccess, which have an entirely different API. Several methods
   are now static, which means you can call them directly on FileAccess or
   DirAccess without having to create an instance of that class.
-- Screen and window-related methods from the [OS](../../classes/class_os.md#class-os) singleton (such as
-  `OS.get_screen_size()`) were moved to the [DisplayServer](../../classes/class_displayserver.md#class-displayserver) singleton.
+- Screen and window-related methods from the OS singleton (such as
+  `OS.get_screen_size()`) were moved to the DisplayServer singleton.
   Method naming was also changed to use the
   `DisplayServer.<object>_<get/set>_property()` form instead. For example,
   `OS.get_screen_size()` becomes `DisplayServer.screen_get_size()`.
-- Time and date methods from the [OS](../../classes/class_os.md#class-os) singleton were moved to the
-  [Time](../../classes/class_time.md#class-time) singleton.
+- Time and date methods from the OS singleton were moved to the
+  Time singleton.
   (The Time singleton is also available in Godot 3.5 and later.)
 - You may have to replace some `instance()` calls with `instantiate()`. The
   converter *should* handle this automatically, but this relies on custom code that
@@ -285,7 +304,7 @@ table to find its new name.
 - AcceptDialog's `set_autowrap()` is now `set_autowrap_mode()`.
 - AnimationNode's `process()` is now `_process()`
   (note the leading underscore, which denotes a virtual method).
-- AnimationPlayer's `add_animation()` is now `add_animation_library()` and now uses an [AnimationLibrary](../../classes/class_animationlibrary.md#class-animationlibrary).
+- AnimationPlayer's `add_animation()` is now `add_animation_library()` and now uses an AnimationLibrary.
 - AnimationTree's `set_process_mode()` is now `set_process_callback()`.
 - Array's `empty()` is now `is_empty()`.
 - Array's `invert()` is now `reverse()`.
@@ -413,7 +432,7 @@ project settings as old Environment quality settings aren't converted
 automatically to project settings.
 
 If you have a graphics settings menu that changed environment properties in
-Godot 3.x, you will have to change its code to call [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver)
+Godot 3.x, you will have to change its code to call RenderingServer
 methods that affect environment effects' quality. Only the "base" toggle of each
 environment effect and its visual knobs remain within the Environment resource.
 
@@ -433,7 +452,7 @@ Some notable changes you will need to perform in shaders are:
   than the texture files themselves.
 - `hint_albedo` is now `source_color`.
 - `hint_color` is now `source_color`.
-- [Built in matrix variables were renamed.](../shaders/shader_reference/spatial_shader.md#doc-spatial-shader)
+- [Built in matrix variables were renamed.](../shaders/shader_reference/spatial_shader.md)
 - Particles shaders no longer use the `vertex()` processor function. Instead
   they use `start()` and `process()`.
 - In the Forward+ and Mobile renderers, normalized device coordinates now have a Z-range of `[0.0,1.0]`
@@ -447,7 +466,7 @@ Some notable changes you will need to perform in shaders are:
   may break advanced shaders. See
   [Introducing Reverse Z (AKA I'm sorry for breaking your shader)](https://godotengine.org/article/introducing-reverse-z/).
 
-See [Shading language](../shaders/shader_reference/shading_language.md#doc-shading-language) for more information.
+See [Shading language](../shaders/shader_reference/shading_language.md) for more information.
 
 This list is not exhaustive. If you made all the changes mentioned here and your
 shader still doesn't work, try asking for help in one of the [community channels](https://godotengine.org/community/).
@@ -463,22 +482,22 @@ The most notable examples of this are:
   implicitly call parent classes' functions that have the same name. Instead,
   you must use `super()` at the top of a lifecycle function in the child class
   so that the parent class function is called first.
-- Both [String](../../classes/class_string.md#class-string) and [StringName](../../classes/class_stringname.md#class-stringname) are now exposed to
+- Both String and StringName are now exposed to
   GDScript. This allows for greater optimization, as StringName is specifically
   designed to be used for "constant" strings that are created once and reused
   many times. These types are not strictly equivalent to each other, which means
   `is_same("example", &"example")` returns `false`. Although in most cases
   they are interchangeable (`"example" == &"example"` returns `true`),
   sometimes you may have to replace `"example"` with `&"example"`.
-- [GDScript setter and getter syntax](../scripting/gdscript/gdscript_basics.md#doc-gdscript-basics-setters-getters)
+- [GDScript setter and getter syntax](../scripting/gdscript/gdscript_basics.md)
   was changed, but it's only partially converted by the conversion tool. In most
   cases, manual changes are required to make setters and getters working again.
-- [GDScript signal connection syntax](../scripting/gdscript/gdscript_basics.md#doc-gdscript-signals) was changed.
+- [GDScript signal connection syntax](../scripting/gdscript/gdscript_basics.md) was changed.
   The conversion tool will use the string-based syntax which is still present in
-  Godot 4, but it's recommended to switch to the [Signal](../../classes/class_signal.md#class-signal)-based syntax
+  Godot 4, but it's recommended to switch to the Signal-based syntax
   described on the linked page. This way, strings are no longer involved,
   which avoids issues with signal name errors that can only be discovered at runtime.
-- Built-in scripts that are [tool scripts](../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor)
+- Built-in scripts that are [tool scripts](../plugins/running_code_in_the_editor.md)
   do not get the `tool` keyword converted to the `@tool` annotation.
 - The Tween node was removed in favor of Tweeners, which are also available in
   Godot 3.5 and later. See the
@@ -497,50 +516,50 @@ The most notable examples of this are:
   editor, which is automatically displayed as degrees in the Inspector
   dock. This may break animations, as the conversion is not handled automatically by the
   conversion tool.
-- [AABB](../../classes/class_aabb.md#class-aabb)'s `has_no_surface()` was inverted and renamed to `has_surface()`.
-- [AABB](../../classes/class_aabb.md#class-aabb) and [Rect2](../../classes/class_rect2.md#class-rect2)'s `has_no_area()` was inverted and
+- AABB's `has_no_surface()` was inverted and renamed to `has_surface()`.
+- AABB and Rect2's `has_no_area()` was inverted and
   renamed to `has_area()`.
-- [AnimatedTexture](../../classes/class_animatedtexture.md#class-animatedtexture)'s `fps` property was replaced by `speed_scale`,
+- AnimatedTexture's `fps` property was replaced by `speed_scale`,
   which works the same as AnimationPlayer's `playback_speed` property.
-- [AnimatedSprite2D](../../classes/class_animatedsprite2d.md#class-animatedsprite2d) and [AnimatedSprite3D](../../classes/class_animatedsprite3d.md#class-animatedsprite3d) now allow
+- AnimatedSprite2D and AnimatedSprite3D now allow
   negative `speed_scale` values. This may break animations if you relied on
   `speed_scale` being internally clamped to `0.0`.
-- [AnimatedSprite2D](../../classes/class_animatedsprite2d.md#class-animatedsprite2d) and [AnimatedSprite3D](../../classes/class_animatedsprite3d.md#class-animatedsprite3d)'s `playing`
+- AnimatedSprite2D and AnimatedSprite3D's `playing`
   property was removed. Use `play()`/`stop()` method instead OR configure
   `autoplay` animation via the SpriteFrames bottom panel (but not both at once).
-- [Array](../../classes/class_array.md#class-array)'s `slice()` second parameter (`end`) is now *exclusive*,
+- Array's `slice()` second parameter (`end`) is now *exclusive*,
   instead of being inclusive. For example, this means that
   `[1, 2, 3].slice(0, 1)` now returns `[1]` instead of `[1, 2]`.
-- [BaseButton](../../classes/class_basebutton.md#class-basebutton)'s signals are now `button_up` and `button_down`.
+- BaseButton's signals are now `button_up` and `button_down`.
   The `pressed` property is now `button_pressed`.
-- [Camera2D](../../classes/class_camera2d.md#class-camera2d)'s `rotating` property was replaced by
+- Camera2D's `rotating` property was replaced by
   `ignore_rotation`, which has inverted behavior.
 - Camera2D's `zoom` property was inverted: higher values are now more zoomed
   in, instead of less.
-- [Node](../../classes/class_node.md#class-node)'s `remove_and_skip()` method was removed.
+- Node's `remove_and_skip()` method was removed.
   If you need to reimplement it in a script, you can use the
   [old C++ implementation](https://github.com/godotengine/godot/blob/7936b3cc4c657e4b273b376068f095e1e0e4d82a/scene/main/node.cpp#L1910-L1945)
   as a reference.
 - `OS.get_system_time_secs()` should be converted to
   `Time.get_time_dict_from_system()["second"]`.
-- [ResourceSaver](../../classes/class_resourcesaver.md#class-resourcesaver)'s `save()` method now has its arguments swapped around
+- ResourceSaver's `save()` method now has its arguments swapped around
   (`resource: Resource, path: String`). This also applies to
-  [ResourceFormatSaver](../../classes/class_resourceformatsaver.md#class-resourceformatsaver)'s `_save()` method.
-- A [StreamPeerTCP](../../classes/class_streampeertcp.md#class-streampeertcp) must have `poll()` called on it to update its
+  ResourceFormatSaver's `_save()` method.
+- A StreamPeerTCP must have `poll()` called on it to update its
   state, instead of relying on `get_status()` automatically polling:
   [GH-59582](https://github.com/godotengine/godot/pull/59582)
-- [String](../../classes/class_string.md#class-string)'s `right()` method [has changed behavior](https://github.com/godotengine/godot/pull/36180):
+- String's `right()` method [has changed behavior](https://github.com/godotengine/godot/pull/36180):
   it now returns a number of characters from the right of the string, rather than
   the right side of the string from a given position. If you need the old behavior,
   you can use `substr()` instead.
 - `is_connected_to_host()` was removed from StreamPeerTCP and PacketPeerUDP as
   per [GH-59582](https://github.com/godotengine/godot/pull/59582).
   `get_status()` can be used in StreamPeerTCP instead.
-  `is_socket_connected()` can be used in [PacketPeerUDP](../../classes/class_packetpeerudp.md#class-packetpeerudp) instead.
+  `is_socket_connected()` can be used in PacketPeerUDP instead.
 - In `_get_property_list()`, the `or_lesser` property hint string is now `or_less`.
 - In `_get_property_list()`, the `noslider` property hint string is now `no_slider`.
-- VisualShaderNodeVec4Parameter now takes a [Vector4](../../classes/class_vector4.md#class-vector4) as parameter
-  instead of a [Quaternion](../../classes/class_quaternion.md#class-quaternion).
+- VisualShaderNodeVec4Parameter now takes a Vector4 as parameter
+  instead of a Quaternion.
 
 **Removed or replaced nodes/resources**
 
@@ -548,35 +567,35 @@ This lists all nodes that were replaced by another node requiring different
 configuration. The setup must be done from scratch again, as the project
 converter doesn't support updating existing setups:
 
-| Removed node        | Closest approximation   | Comment                                                                                                                                                                                                     |
-|---------------------|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| AnimationTreePlayer | AnimationTree           | AnimationTreePlayer was deprecated since Godot 3.1.                                                                                                                                                         |
-| BakedLightmap       | LightmapGI              | See [Using Lightmap global illumination](../3d/global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi).                                                                                             |
-| BakedLightmapData   | LightmapGIData          |                                                                                                                                                                                                             |
-| BitmapFont          | FontFile                | See [Using Fonts](../ui/gui_using_fonts.md#doc-gui-using-fonts).                                                                                                                                            |
-| DynamicFont         | FontFile                |                                                                                                                                                                                                             |
-| DynamicFontData     | FontFile                |                                                                                                                                                                                                             |
-| ClippedCamera       | Camera2D or Camera3D    | Camera's pyramid shape was moved to :ref:'class_Camera3D'.                                                                                                                                                  |
-| InterpolatedCamera  | Camera2D or Camera3D    |                                                                                                                                                                                                             |
-| Navigation2D        | Node2D                  | Replaced by [other 2D Navigation nodes](../navigation/navigation_introduction_2d.md#doc-navigation-overview-2d).                                                                                            |
-| Navigation3D        | Node3D                  | Replaced by [other 3D Navigation nodes](../navigation/navigation_introduction_3d.md#doc-navigation-overview-3d).                                                                                            |
-| OpenSimplexNoise    | FastNoiseLite           | Has different parameters and more noise types such as cellular. No<br/>support for 4D noise as it's absent from the FastNoiseLite library.                                                                  |
-| ToolButton          | Button                  | ToolButton was Button with the **Flat** property enabled by default.                                                                                                                                        |
-| YSort               | Node2D or Control       | CanvasItem has a new **Y Sort Enabled** property in 4.0.                                                                                                                                                    |
-| ProximityGroup      | Node3D                  | [VisibleOnScreenNotifier3D](../../classes/class_visibleonscreennotifier3d.md#class-visibleonscreennotifier3d) can act as a replacement.                                                                     |
-| Portal              | Node3D                  | Portal and room occlusion culling was replaced by raster<br/>[occlusion culling](../3d/occlusion_culling.md#doc-occlusion-culling)<br/>(OccluderInstance3D node), which requires a different setup process. |
-| Room                | Node3D                  |                                                                                                                                                                                                             |
-| RoomManager         | Node3D                  |                                                                                                                                                                                                             |
-| RoomGroup           | Node3D                  |                                                                                                                                                                                                             |
-| Occluder            | Node3D                  | Geometry occlusion culling was replaced by raster<br/>[occlusion culling](../3d/occlusion_culling.md#doc-occlusion-culling)<br/>(OccluderInstance3D node), which requires a different setup process.        |
-| OccluderShapeSphere | Resource                |                                                                                                                                                                                                             |
+| Removed node | Closest approximation | Comment |
+|---|---|---|
+| AnimationTreePlayer | AnimationTree | AnimationTreePlayer was deprecated since Godot 3.1. |
+| BakedLightmap | LightmapGI | See [Using Lightmap global illumination](../3d/global_illumination/using_lightmap_gi.md). |
+| BakedLightmapData | LightmapGIData | |
+| BitmapFont | FontFile | See [Using Fonts](../ui/gui_using_fonts.md). |
+| DynamicFont | FontFile | |
+| DynamicFontData | FontFile | |
+| ClippedCamera | Camera2D or Camera3D | Camera's pyramid shape was moved to :ref:'class_Camera3D'. |
+| InterpolatedCamera | Camera2D or Camera3D | |
+| Navigation2D | Node2D | Replaced by [other 2D Navigation nodes](../navigation/navigation_introduction_2d.md). |
+| Navigation3D | Node3D | Replaced by [other 3D Navigation nodes](../navigation/navigation_introduction_3d.md). |
+| OpenSimplexNoise | FastNoiseLite | Has different parameters and more noise types such as cellular. No<br/>support for 4D noise as it's absent from the FastNoiseLite library. |
+| ToolButton | Button | ToolButton was Button with the **Flat** property enabled by default. |
+| YSort | Node2D or Control | CanvasItem has a new **Y Sort Enabled** property in 4.0. |
+| ProximityGroup | Node3D | VisibleOnScreenNotifier3D can act as a replacement. |
+| Portal | Node3D | Portal and room occlusion culling was replaced by raster<br/>[occlusion culling](../3d/occlusion_culling.md)<br/>(OccluderInstance3D node), which requires a different setup process. |
+| Room | Node3D | |
+| RoomManager | Node3D | |
+| RoomGroup | Node3D | |
+| Occluder | Node3D | Geometry occlusion culling was replaced by raster<br/>[occlusion culling](../3d/occlusion_culling.md)<br/>(OccluderInstance3D node), which requires a different setup process. |
+| OccluderShapeSphere | Resource | |
 
 If loading an old project, the node will be replaced with its
 *Closest approximation* automatically (even if not using the project upgrade tool).
 
 **Threading changes**
 
-[Threading](../performance/using_multiple_threads.md#doc-using-multiple-threads) APIs have changed in 4.0. For
+[Threading](../performance/using_multiple_threads.md) APIs have changed in 4.0. For
 example, the following code snippet in Godot 3.x must be modified to work in 4.0:
 
 ```gdscript
@@ -614,7 +633,7 @@ Godot 3.x and 4.0 use different editor settings files. This means their settings
 can be changed independently from each other.
 
 If you wish to port over your Godot 3.x settings to Godot 4, open the
-[editor settings folder](../io/data_paths.md#doc-data-paths-editor-data-paths) and copy
+[editor settings folder](../io/data_paths.md) and copy
 `editor_settings-3.tres` to `editor_settings-4.tres` while the Godot 4
 editor is closed.
 
@@ -626,4 +645,4 @@ have to set their values again.
 ## Updating version control settings
 
 Godot 3.x and 4.x have entirely different lists of files and folders that should
-be ignored by your [version control system](../best_practices/version_control_systems.md#doc-version-control-systems).
+be ignored by your [version control system](../best_practices/version_control_systems.md).

@@ -1,8 +1,8 @@
 # Using NavigationMaps
 
-![image](img/nav_maps.png)
+![](img/nav_maps.png)
 
-A NavigationMap is an abstract navigation world on the NavigationServer identified by a NavigationServer [RID](../../classes/class_rid.md#class-rid).
+A NavigationMap is an abstract navigation world on the NavigationServer identified by a NavigationServer RID.
 
 A map can hold and connect a near infinite number of navigation regions with navigation meshes to build the traversable areas of a game world for pathfinding.
 
@@ -14,11 +14,11 @@ and avoidance agents can switch between different maps. Switches will become eff
 
 ## Default navigation maps
 
-By default Godot creates a navigation map for each [World2D](../../classes/class_world2d.md#class-world2d) and [World3D](../../classes/class_world3d.md#class-world3d) of the root viewport.
+By default Godot creates a navigation map for each World2D and World3D of the root viewport.
 
-The 2D default navigation map RID can be obtained with `get_world_2d().get_navigation_map()` from any [Node2D](../../classes/class_node2d.md#class-node2d) inheriting Node.
+The 2D default navigation map RID can be obtained with `get_world_2d().get_navigation_map()` from any Node2D inheriting Node.
 
-The 3D default navigation map RID can be obtained with `get_world_3d().get_navigation_map()` from any [Node3D](../../classes/class_node3d.md#class-node3d) inheriting Node.
+The 3D default navigation map RID can be obtained with `get_world_3d().get_navigation_map()` from any Node3D inheriting Node.
 
 2D GDScript
 
@@ -68,7 +68,7 @@ The NavigationServer can create and support as many navigation maps as required 
 Additional navigation maps are created and handled by using the NavigationServer API
 directly e.g. to support different avoidance agent or actor locomotion types.
 
-For example uses of different navigation maps see [Support different actor types](navigation_different_actor_types.md#doc-navigation-different-actor-types) and [Support different actor locomotion](navigation_different_actor_locomotion.md#doc-navigation-different-actor-locomotion).
+For example uses of different navigation maps see [Support different actor types](navigation_different_actor_types.md) and [Support different actor locomotion](navigation_different_actor_locomotion.md).
 
 Each navigation map individually synchronizes queued changes to its navigation regions and avoidance agents.
 A navigation map that has not received changes will consume little to no processing time.

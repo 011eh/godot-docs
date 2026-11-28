@@ -1,12 +1,12 @@
 # SkeletonProfileHumanoid
 
-**Inherits:** [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** SkeletonProfile **<** Resource **<** RefCounted **<** Object
 
-A humanoid [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) preset.
+A humanoid SkeletonProfile preset.
 
 ## Description
 
-A [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) as a preset that is optimized for the human form. This exists for standardization, so all parameters are read-only.
+A SkeletonProfile as a preset that is optimized for the human form. This exists for standardization, so all parameters are read-only.
 
 A humanoid skeleton profile contains 56 bones divided into 4 groups: `"Body"`, `"Face"`, `"LeftHand"`, and `"RightHand"`. It is structured as follows:
 
@@ -75,8 +75,9 @@ Root
 
 ## Properties
 
-| [int](class_int.md#class-int)                      | bone_size       | `56` (overrides [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile-property-bone-size))            |
-|----------------------------------------------------|-----------------|------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                      | group_size      | `4` (overrides [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile-property-group-size))            |
-| [StringName](class_stringname.md#class-stringname) | root_bone       | `&"Root"` (overrides [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile-property-root-bone))       |
-| [StringName](class_stringname.md#class-stringname) | scale_base_bone | `&"Hips"` (overrides [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile-property-scale-base-bone)) |
+| | | |
+|---|---|---|
+| int | bone_size | `56` (overrides SkeletonProfile) |
+| int | group_size | `4` (overrides SkeletonProfile) |
+| StringName | root_bone | `&"Root"` (overrides SkeletonProfile) |
+| StringName | scale_base_bone | `&"Hips"` (overrides SkeletonProfile) |

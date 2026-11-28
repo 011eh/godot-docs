@@ -1,12 +1,12 @@
 # CopyTransformModifier3D
 
-**Inherits:** [BoneConstraint3D](class_boneconstraint3d.md#class-boneconstraint3d) **<** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** BoneConstraint3D **<** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
-A [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) that apply transform to the bone which copied from reference.
+A SkeletonModifier3D that apply transform to the bone which copied from reference.
 
 ## Description
 
-Apply the copied transform of the bone set by [BoneConstraint3D.set_reference_bone()](class_boneconstraint3d.md#class-boneconstraint3d-method-set-reference-bone) to the bone set by [BoneConstraint3D.set_apply_bone()](class_boneconstraint3d.md#class-boneconstraint3d-method-set-apply-bone) with processing it with some masks and options.
+Apply the copied transform of the bone set by BoneConstraint3D.set_reference_bone() to the bone set by BoneConstraint3D.set_apply_bone() with processing it with some masks and options.
 
 There are 4 ways to apply the transform, depending on the combination of set_relative() and set_additive().
 
@@ -26,44 +26,46 @@ There are 4 ways to apply the transform, depending on the combination of set_rel
 
 - Extract reference pose absolutely and the apply bone's pose is replaced with it.
 
-**Note:** Relative option is available only in the case [BoneConstraint3D.get_reference_type()](class_boneconstraint3d.md#class-boneconstraint3d-method-get-reference-type) is [BoneConstraint3D.REFERENCE_TYPE_BONE](class_boneconstraint3d.md#class-boneconstraint3d-constant-reference-type-bone). See also [ReferenceType](class_boneconstraint3d.md#enum-boneconstraint3d-referencetype).
+**Note:** Relative option is available only in the case BoneConstraint3D.get_reference_type() is BoneConstraint3D.REFERENCE_TYPE_BONE. See also ReferenceType.
 
 ## Properties
 
-| [int](class_int.md#class-int)   | setting_count   | `0`   |
-|---------------------------------|--------------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | setting_count | `0` |
 
 ## Methods
 
-| [AxisFlag]           | get_axis_flags(index: [int](class_int.md#class-int))                                                                             |
-|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [TransformFlag] | get_copy_flags(index: [int](class_int.md#class-int))                                                                             |
-| [AxisFlag]           | get_invert_flags(index: [int](class_int.md#class-int))                                                                         |
-| [bool](class_bool.md#class-bool)                               | is_additive(index: [int](class_int.md#class-int))                                                                                   |
-| [bool](class_bool.md#class-bool)                               | is_axis_x_enabled(index: [int](class_int.md#class-int))                                                                       |
-| [bool](class_bool.md#class-bool)                               | is_axis_x_inverted(index: [int](class_int.md#class-int))                                                                     |
-| [bool](class_bool.md#class-bool)                               | is_axis_y_enabled(index: [int](class_int.md#class-int))                                                                       |
-| [bool](class_bool.md#class-bool)                               | is_axis_y_inverted(index: [int](class_int.md#class-int))                                                                     |
-| [bool](class_bool.md#class-bool)                               | is_axis_z_enabled(index: [int](class_int.md#class-int))                                                                       |
-| [bool](class_bool.md#class-bool)                               | is_axis_z_inverted(index: [int](class_int.md#class-int))                                                                     |
-| [bool](class_bool.md#class-bool)                               | is_position_copying(index: [int](class_int.md#class-int))                                                                   |
-| [bool](class_bool.md#class-bool)                               | is_relative(index: [int](class_int.md#class-int))                                                                                   |
-| [bool](class_bool.md#class-bool)                               | is_rotation_copying(index: [int](class_int.md#class-int))                                                                   |
-| [bool](class_bool.md#class-bool)                               | is_scale_copying(index: [int](class_int.md#class-int))                                                                         |
-|                                                                | set_additive(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                      |
-|                                                                | set_axis_flags(index: [int](class_int.md#class-int), axis_flags: [AxisFlag])           |
-|                                                                | set_axis_x_enabled(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                          |
-|                                                                | set_axis_x_inverted(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                        |
-|                                                                | set_axis_y_enabled(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                          |
-|                                                                | set_axis_y_inverted(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                        |
-|                                                                | set_axis_z_enabled(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                          |
-|                                                                | set_axis_z_inverted(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                        |
-|                                                                | set_copy_flags(index: [int](class_int.md#class-int), copy_flags: [TransformFlag]) |
-|                                                                | set_copy_position(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                            |
-|                                                                | set_copy_rotation(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                            |
-|                                                                | set_copy_scale(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                  |
-|                                                                | set_invert_flags(index: [int](class_int.md#class-int), axis_flags: [AxisFlag])       |
-|                                                                | set_relative(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                      |
+| | |
+|---|---|
+| BitField[AxisFlag] | get_axis_flags(index: int) const |
+| BitField[TransformFlag] | get_copy_flags(index: int) const |
+| BitField[AxisFlag] | get_invert_flags(index: int) const |
+| bool | is_additive(index: int) const |
+| bool | is_axis_x_enabled(index: int) const |
+| bool | is_axis_x_inverted(index: int) const |
+| bool | is_axis_y_enabled(index: int) const |
+| bool | is_axis_y_inverted(index: int) const |
+| bool | is_axis_z_enabled(index: int) const |
+| bool | is_axis_z_inverted(index: int) const |
+| bool | is_position_copying(index: int) const |
+| bool | is_relative(index: int) const |
+| bool | is_rotation_copying(index: int) const |
+| bool | is_scale_copying(index: int) const |
+| void | set_additive(index: int, enabled: bool) |
+| void | set_axis_flags(index: int, axis_flags: BitField[AxisFlag]) |
+| void | set_axis_x_enabled(index: int, enabled: bool) |
+| void | set_axis_x_inverted(index: int, enabled: bool) |
+| void | set_axis_y_enabled(index: int, enabled: bool) |
+| void | set_axis_y_inverted(index: int, enabled: bool) |
+| void | set_axis_z_enabled(index: int, enabled: bool) |
+| void | set_axis_z_inverted(index: int, enabled: bool) |
+| void | set_copy_flags(index: int, copy_flags: BitField[TransformFlag]) |
+| void | set_copy_position(index: int, enabled: bool) |
+| void | set_copy_rotation(index: int, enabled: bool) |
+| void | set_copy_scale(index: int, enabled: bool) |
+| void | set_invert_flags(index: int, axis_flags: BitField[AxisFlag]) |
+| void | set_relative(index: int, enabled: bool) |
 
 ---
 
@@ -111,10 +113,10 @@ If set, allows to process the all axes.
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **setting_count** = `0`
+int **setting_count** = `0`
 
--  **set_setting_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_setting_count**()
+- void **set_setting_count**(value: int)
+- int **get_setting_count**()
 
 The number of settings in the modifier.
 
@@ -122,93 +124,93 @@ The number of settings in the modifier.
 
 ## Method Descriptions
 
-[AxisFlag] **get_axis_flags**(index: [int](class_int.md#class-int))
+BitField[AxisFlag] **get_axis_flags**(index: int) const
 
 Returns the axis flags of the setting at `index`.
 
 ---
 
-[TransformFlag] **get_copy_flags**(index: [int](class_int.md#class-int))
+BitField[TransformFlag] **get_copy_flags**(index: int) const
 
 Returns the copy flags of the setting at `index`.
 
 ---
 
-[AxisFlag] **get_invert_flags**(index: [int](class_int.md#class-int))
+BitField[AxisFlag] **get_invert_flags**(index: int) const
 
 Returns the invert flags of the setting at `index`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_additive**(index: [int](class_int.md#class-int))
+bool **is_additive**(index: int) const
 
 Returns `true` if the additive option is enabled in the setting at `index`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_axis_x_enabled**(index: [int](class_int.md#class-int))
+bool **is_axis_x_enabled**(index: int) const
 
 Returns `true` if the enable flags has the flag for the X-axis in the setting at `index`. See also set_axis_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_axis_x_inverted**(index: [int](class_int.md#class-int))
+bool **is_axis_x_inverted**(index: int) const
 
 Returns `true` if the invert flags has the flag for the X-axis in the setting at `index`. See also set_invert_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_axis_y_enabled**(index: [int](class_int.md#class-int))
+bool **is_axis_y_enabled**(index: int) const
 
 Returns `true` if the enable flags has the flag for the Y-axis in the setting at `index`. See also set_axis_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_axis_y_inverted**(index: [int](class_int.md#class-int))
+bool **is_axis_y_inverted**(index: int) const
 
 Returns `true` if the invert flags has the flag for the Y-axis in the setting at `index`. See also set_invert_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_axis_z_enabled**(index: [int](class_int.md#class-int))
+bool **is_axis_z_enabled**(index: int) const
 
 Returns `true` if the enable flags has the flag for the Z-axis in the setting at `index`. See also set_axis_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_axis_z_inverted**(index: [int](class_int.md#class-int))
+bool **is_axis_z_inverted**(index: int) const
 
 Returns `true` if the invert flags has the flag for the Z-axis in the setting at `index`. See also set_invert_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_position_copying**(index: [int](class_int.md#class-int))
+bool **is_position_copying**(index: int) const
 
 Returns `true` if the copy flags has the flag for the position in the setting at `index`. See also set_copy_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_relative**(index: [int](class_int.md#class-int))
+bool **is_relative**(index: int) const
 
 Returns `true` if the relative option is enabled in the setting at `index`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_rotation_copying**(index: [int](class_int.md#class-int))
+bool **is_rotation_copying**(index: int) const
 
 Returns `true` if the copy flags has the flag for the rotation in the setting at `index`. See also set_copy_flags().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_scale_copying**(index: [int](class_int.md#class-int))
+bool **is_scale_copying**(index: int) const
 
 Returns `true` if the copy flags has the flag for the scale in the setting at `index`. See also set_copy_flags().
 
 ---
 
- **set_additive**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_additive**(index: int, enabled: bool)
 
-Sets additive option in the setting at `index` to `enabled`. This mainly affects the process of applying transform to the [BoneConstraint3D.set_apply_bone()](class_boneconstraint3d.md#class-boneconstraint3d-method-set-apply-bone).
+Sets additive option in the setting at `index` to `enabled`. This mainly affects the process of applying transform to the BoneConstraint3D.set_apply_bone().
 
 If sets `enabled` to `true`, the processed transform is added to the pose of the current apply bone.
 
@@ -216,49 +218,49 @@ If sets `enabled` to `false`, the pose of the current apply bone is replaced wit
 
 ---
 
- **set_axis_flags**(index: [int](class_int.md#class-int), axis_flags: [AxisFlag])
+void **set_axis_flags**(index: int, axis_flags: BitField[AxisFlag])
 
 Sets the flags to copy axes. If the flag is valid, the axis is copied.
 
 ---
 
- **set_axis_x_enabled**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_axis_x_enabled**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the X-axis will be copied.
 
 ---
 
- **set_axis_x_inverted**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_axis_x_inverted**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the X-axis will be inverted.
 
 ---
 
- **set_axis_y_enabled**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_axis_y_enabled**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the Y-axis will be copied.
 
 ---
 
- **set_axis_y_inverted**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_axis_y_inverted**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the Y-axis will be inverted.
 
 ---
 
- **set_axis_z_enabled**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_axis_z_enabled**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the Z-axis will be copied.
 
 ---
 
- **set_axis_z_inverted**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_axis_z_inverted**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the Z-axis will be inverted.
 
 ---
 
- **set_copy_flags**(index: [int](class_int.md#class-int), copy_flags: [TransformFlag])
+void **set_copy_flags**(index: int, copy_flags: BitField[TransformFlag])
 
 Sets the flags to process the transform operations. If the flag is valid, the transform operation is processed.
 
@@ -266,25 +268,25 @@ Sets the flags to process the transform operations. If the flag is valid, the tr
 
 ---
 
- **set_copy_position**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_copy_position**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the position will be copied.
 
 ---
 
- **set_copy_rotation**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_copy_rotation**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the rotation will be copied.
 
 ---
 
- **set_copy_scale**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_copy_scale**(index: int, enabled: bool)
 
 If sets `enabled` to `true`, the scale will be copied.
 
 ---
 
- **set_invert_flags**(index: [int](class_int.md#class-int), axis_flags: [AxisFlag])
+void **set_invert_flags**(index: int, axis_flags: BitField[AxisFlag])
 
 Sets the flags to inverte axes. If the flag is valid, the axis is copied.
 
@@ -294,7 +296,7 @@ Sets the flags to inverte axes. If the flag is valid, the axis is copied.
 
 ---
 
- **set_relative**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_relative**(index: int, enabled: bool)
 
 Sets relative option in the setting at `index` to `enabled`.
 

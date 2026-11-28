@@ -110,7 +110,7 @@ initialize it:
    // Child
    call(method_name); // Call parent-specified method (which child must own).
    ```
-3. Initialize a [Callable](../../classes/class_callable.md#class-callable) property. Safer than a method
+3. Initialize a Callable property. Safer than a method
    as ownership of the method is unnecessary. Used to start behavior.
 
    GDScript
@@ -318,8 +318,8 @@ dependent node ("child" above) into a tool script that implements
 Returning a non-empty PackedStringArray from it will make the Scene dock generate a
 warning icon with the string(s) as a tooltip by the node. This is the same icon
 that appears for nodes such as the
-[Area2D](../../classes/class_area2d.md#class-area2d) node when it has no child
-[CollisionShape2D](../../classes/class_collisionshape2d.md#class-collisionshape2d) nodes defined. The editor
+Area2D node when it has no child
+CollisionShape2D nodes defined. The editor
 then self-documents the scene through the script code. No content duplication
 via documentation is necessary.
 
@@ -379,7 +379,7 @@ the various menus and widgets the project needs.
   - Control "GUI" (gui.gd)
 
 When changing levels, you can then swap out the children of the "World" node.
-[Changing scenes manually](../scripting/change_scenes_manually.md#doc-change-scenes-manually) gives you full
+[Changing scenes manually](../scripting/change_scenes_manually.md) gives you full
 control over how your game world transitions.
 
 The next step is to consider what gameplay systems your project requires.
@@ -389,12 +389,12 @@ If you have a system that...
 2. should be globally accessible
 3. should exist in isolation
 
-... then you should create an [autoload 'singleton' node](../scripting/singletons_autoload.md#doc-singletons-autoload).
+... then you should create an [autoload 'singleton' node](../scripting/singletons_autoload.md).
 
 #### NOTE
 For smaller games, a simpler alternative with less control would be to have
 a "Game" singleton that simply calls the
-[SceneTree.change_scene_to_file()](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-file) method
+SceneTree.change_scene_to_file() method
 to swap out the main scene's content. This structure more or less keeps
 the "World" as the main game node.
 
@@ -404,7 +404,7 @@ GUI nodes would also delete themselves during scene transitions.
 
 If you have systems that modify other systems' data, you should define those as
 their own scripts or scenes, rather than autoloads. For more information, see
-[Autoloads versus regular nodes](autoloads_versus_regular_nodes.md#doc-autoloads-versus-regular-nodes).
+[Autoloads versus regular nodes](autoloads_versus_regular_nodes.md).
 
 Each subsystem within your game should have its own section within the
 SceneTree. You should use parent-child relationships only in cases where nodes
@@ -415,11 +415,11 @@ own place in the hierarchy as a sibling or some other relation.
 #### NOTE
 In some cases, you need these separated nodes to *also* position themselves
 relative to each other. You can use the
-[RemoteTransform](../../classes/class_remotetransform3d.md#class-remotetransform3d) /
-[RemoteTransform2D](../../classes/class_remotetransform2d.md#class-remotetransform2d) nodes for this purpose.
+RemoteTransform /
+RemoteTransform2D nodes for this purpose.
 They will allow a target node to conditionally inherit selected transform
 elements from the Remote\* node. To assign the `target`
-[NodePath](../../classes/class_nodepath.md#class-nodepath), use one of the following:
+NodePath, use one of the following:
 
 1. A reliable third party, likely a parent node, to mediate the assignment.
 2. A group, to pull a reference to the desired node (assuming there
@@ -462,12 +462,12 @@ the player somewhere else in the SceneTree entirely. This results in:
 In contrast, if you ever need a child node that does *not* inherit
 the transform of its parent, you have the following options:
 
-1. The **declarative** solution: place a [Node](../../classes/class_node.md#class-node) in between
+1. The **declarative** solution: place a Node in between
    them. Since it doesn't have a transform, they won't pass this information
    to its children.
 2. The **imperative** solution: Use the `top_level` property for the
-   [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem-property-top-level) or
-   [Node3D](../../classes/class_node3d.md#class-node3d-property-top-level) node. This will make
+   CanvasItem or
+   Node3D node. This will make
    the node ignore its inherited transform.
 
 #### NOTE

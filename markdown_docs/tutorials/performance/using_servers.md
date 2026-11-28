@@ -2,14 +2,14 @@
 
 Engines like Godot provide increased ease of use thanks to their high-level
 constructs and features. Most of them are accessed and used via the
-[scene system](../scripting/scene_tree.md#doc-scene-tree). Using nodes and resources simplifies
+[scene system](../scripting/scene_tree.md). Using nodes and resources simplifies
 project organization and asset management in complex games.
 
 There are several drawbacks to this:
 
 - There is an extra layer of complexity.
 - Performance is lower than when using simple APIs directly.
-- It is not possible to [use multiple threads](using_multiple_threads.md#doc-using-multiple-threads)
+- It is not possible to [use multiple threads](using_multiple_threads.md)
   to control them.
 - More memory is needed.
 
@@ -40,52 +40,52 @@ At the core, Godot uses the concept of Servers. They are low-level APIs to
 control rendering, physics, sound, etc. The scene system is built on top of them
 and uses them directly. The most common servers are:
 
-* [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver): Handles everything related to graphics.
-* [PhysicsServer3D](../../classes/class_physicsserver3d.md#class-physicsserver3d): Handles everything related to 3D physics.
-* [PhysicsServer2D](../../classes/class_physicsserver2d.md#class-physicsserver2d): Handles everything related to 2D physics.
-* [AudioServer](../../classes/class_audioserver.md#class-audioserver): Handles everything related to audio.
+* RenderingServer: Handles everything related to graphics.
+* PhysicsServer3D: Handles everything related to 3D physics.
+* PhysicsServer2D: Handles everything related to 2D physics.
+* AudioServer: Handles everything related to audio.
 
 Explore their APIs, and you will realize that all the functions provided are
 low-level implementations of everything Godot allows you to do using nodes.
 
 ## RIDs
 
-The key to using servers is understanding Resource ID ([RID](../../classes/class_rid.md#class-rid))
+The key to using servers is understanding Resource ID (RID)
 objects. These are opaque handles to the server implementation. They are
 allocated and freed manually. Almost every function in the servers requires RIDs
 to access the actual resource.
 
 Most Godot nodes and resources contain these RIDs from the servers internally,
 and they can be obtained with different functions. In fact, anything that
-inherits [Resource](../../classes/class_resource.md#class-resource) can be directly casted to an RID. Not
+inherits Resource can be directly casted to an RID. Not
 all resources contain an RID, though: in such cases, the RID will be empty. The
 resource can then be passed to server APIs as an RID.
 
 #### WARNING
-Resources are reference-counted (see [RefCounted](../../classes/class_refcounted.md#class-refcounted)),
+Resources are reference-counted (see RefCounted),
 and references to a resource's RID are *not* counted when determining whether
 the resource is still in use. Make sure to **keep a reference** to the resource
 outside the server. Otherwise, both the resource and its RID will be erased.
 
 For nodes, there are many functions available:
 
-- For CanvasItem, the [CanvasItem.get_canvas_item()](../../classes/class_canvasitem.md#class-canvasitem-method-get-canvas-item)
+- For CanvasItem, the CanvasItem.get_canvas_item()
   method will return the canvas item RID in the server.
-- For CanvasLayer, the [CanvasLayer.get_canvas()](../../classes/class_canvaslayer.md#class-canvaslayer-method-get-canvas)
+- For CanvasLayer, the CanvasLayer.get_canvas()
   method will return the canvas RID in the server.
-- For Viewport, the [Viewport.get_viewport_rid()](../../classes/class_viewport.md#class-viewport-method-get-viewport-rid)
+- For Viewport, the Viewport.get_viewport_rid()
   method will return the viewport RID in the server.
-- For 2D, the [World2D](../../classes/class_world2d.md#class-world2d) resource (obtainable in the [Viewport](../../classes/class_viewport.md#class-viewport)
-  and [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) nodes)
+- For 2D, the World2D resource (obtainable in the Viewport
+  and CanvasItem nodes)
   contains functions to get the *RenderingServer Canvas*, and the *PhysicsServer2D Space*. This
   allows creating 2D objects directly with the server API and using them.
-- For 3D, the [World3D](../../classes/class_world3d.md#class-world3d) resource (obtainable in the [Viewport](../../classes/class_viewport.md#class-viewport)
-  and [Node3D](../../classes/class_node3d.md#class-node3d) nodes)
+- For 3D, the World3D resource (obtainable in the Viewport
+  and Node3D nodes)
   contains functions to get the *RenderingServer Scenario*, and the *PhysicsServer Space*. This
   allows creating 3D objects directly with the server API and using them.
-- The [VisualInstance3D](../../classes/class_visualinstance3d.md#class-visualinstance3d) class, allows getting the scenario *instance* and
-  *instance base* via the [VisualInstance3D.get_instance()](../../classes/class_visualinstance3d.md#class-visualinstance3d-method-get-instance)
-  and [VisualInstance3D.get_base()](../../classes/class_visualinstance3d.md#class-visualinstance3d-method-get-base) respectively.
+- The VisualInstance3D class, allows getting the scenario *instance* and
+  *instance base* via the VisualInstance3D.get_instance()
+  and VisualInstance3D.get_base() respectively.
 
 Try exploring the nodes and resources you are familiar with and find the functions to obtain the server *RIDs*.
 
@@ -95,12 +95,12 @@ functions should always be used for creating and controlling new ones and intera
 ## Creating a sprite
 
 This is an example of how to create a sprite from code and move it using the low-level
-[CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) API.
+CanvasItem API.
 
 #### NOTE
 When creating canvas items using the RenderingServer, you should reset physics
 interpolation on the first frame using
-[RenderingServer.canvas_item_reset_physics_interpolation()](../../classes/class_renderingserver.md#class-renderingserver-method-canvas-item-reset-physics-interpolation).
+RenderingServer.canvas_item_reset_physics_interpolation().
 This ensures proper synchronization between the rendering and physics systems.
 
 If this is not done, the canvas item may appear to teleport in when the
@@ -239,8 +239,8 @@ public partial class MyNode3D : Node3D
 
 ## Creating a 2D RigidBody and moving a sprite with it
 
-This creates a [RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d) using the [PhysicsServer2D](../../classes/class_physicsserver2d.md#class-physicsserver2d) API,
-and moves a [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) when the body moves.
+This creates a RigidBody2D using the PhysicsServer2D API,
+and moves a CanvasItem when the body moves.
 
 GDScript
 
@@ -326,13 +326,13 @@ public partial class MyNode2D : Node2D
 ```
 
 The 3D version should be very similar, as the 2D and 3D physics servers are
-identical (using [RigidBody3D](../../classes/class_rigidbody3d.md#class-rigidbody3d) and [PhysicsServer3D](../../classes/class_physicsserver3d.md#class-physicsserver3d)
+identical (using RigidBody3D and PhysicsServer3D
 respectively).
 
 ## Getting data from the servers
 
-Try to **never** request any information from [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver),
-[PhysicsServer2D](../../classes/class_physicsserver2d.md#class-physicsserver2d), or [PhysicsServer3D](../../classes/class_physicsserver3d.md#class-physicsserver3d) by calling
+Try to **never** request any information from RenderingServer,
+PhysicsServer2D, or PhysicsServer3D by calling
 functions unless you know what you are doing. These servers will often run
 asynchronously for performance and calling any function that returns a value
 will stall them and force them to process anything pending until the function is

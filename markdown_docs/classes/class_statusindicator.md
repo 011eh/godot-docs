@@ -1,6 +1,6 @@
 # StatusIndicator
 
-**Inherits:** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node **<** Object
 
 Application status indicator (aka notification area icon).
 
@@ -8,22 +8,24 @@ Application status indicator (aka notification area icon).
 
 ## Properties
 
-| [Texture2D](class_texture2d.md#class-texture2d)   | icon       |                |
-|---------------------------------------------------|----------------------------------------------------|----------------|
-| [NodePath](class_nodepath.md#class-nodepath)      | menu       | `NodePath("")` |
-| [String](class_string.md#class-string)            | tooltip | `""`           |
-| [bool](class_bool.md#class-bool)                  | visible | `true`         |
+| | | |
+|---|---|---|
+| Texture2D | icon | |
+| NodePath | menu | `NodePath("")` |
+| String | tooltip | `""` |
+| bool | visible | `true` |
 
 ## Methods
 
-| [Rect2](class_rect2.md#class-rect2)   | get_rect()    |
-|---------------------------------------|---------------------------------------------------------|
+| | |
+|---|---|
+| Rect2 | get_rect() const |
 
 ---
 
 ## Signals
 
-**pressed**(mouse_button: [int](class_int.md#class-int), mouse_position: [Vector2i](class_vector2i.md#class-vector2i))
+**pressed**(mouse_button: int, mouse_position: Vector2i)
 
 Emitted when the status indicator is pressed.
 
@@ -31,39 +33,39 @@ Emitted when the status indicator is pressed.
 
 ## Property Descriptions
 
-[Texture2D](class_texture2d.md#class-texture2d) **icon**
+Texture2D **icon**
 
--  **set_icon**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_icon**()
+- void **set_icon**(value: Texture2D)
+- Texture2D **get_icon**()
 
 Status indicator icon.
 
 ---
 
-[NodePath](class_nodepath.md#class-nodepath) **menu** = `NodePath("")`
+NodePath **menu** = `NodePath("")`
 
--  **set_menu**(value: [NodePath](class_nodepath.md#class-nodepath))
-- [NodePath](class_nodepath.md#class-nodepath) **get_menu**()
+- void **set_menu**(value: NodePath)
+- NodePath **get_menu**()
 
 Status indicator native popup menu. If this is set, the pressed signal is not emitted.
 
-**Note:** Native popup is only supported if [NativeMenu](class_nativemenu.md#class-nativemenu) supports [NativeMenu.FEATURE_POPUP_MENU](class_nativemenu.md#class-nativemenu-constant-feature-popup-menu) feature.
+**Note:** Native popup is only supported if NativeMenu supports NativeMenu.FEATURE_POPUP_MENU feature.
 
 ---
 
-[String](class_string.md#class-string) **tooltip** = `""`
+String **tooltip** = `""`
 
--  **set_tooltip**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_tooltip**()
+- void **set_tooltip**(value: String)
+- String **get_tooltip**()
 
 Status indicator tooltip.
 
 ---
 
-[bool](class_bool.md#class-bool) **visible** = `true`
+bool **visible** = `true`
 
--  **set_visible**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_visible**()
+- void **set_visible**(value: bool)
+- bool **is_visible**()
 
 If `true`, the status indicator is visible.
 
@@ -71,6 +73,6 @@ If `true`, the status indicator is visible.
 
 ## Method Descriptions
 
-[Rect2](class_rect2.md#class-rect2) **get_rect**()
+Rect2 **get_rect**() const
 
-Returns the status indicator rectangle in screen coordinates. If this status indicator is not visible, returns an empty [Rect2](class_rect2.md#class-rect2).
+Returns the status indicator rectangle in screen coordinates. If this status indicator is not visible, returns an empty Rect2.

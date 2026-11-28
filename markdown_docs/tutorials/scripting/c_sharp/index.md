@@ -2,7 +2,7 @@
 
 C# is a high-level programming language developed by Microsoft. Godot supports
 C# as an option for a scripting language, alongside Godot's own
-[GDScript](../gdscript/index.md#doc-gdscript).
+[GDScript](../gdscript/index.md).
 
 The standard Godot executable does not contain C# support out of the box. Instead,
 to enable C# support for your project you need to [download a .NET version](https://godotengine.org/download/)
@@ -29,7 +29,7 @@ C# API may be different from GDScript.
 ## C# platform support
 
 #### SEE ALSO
-See [System requirements](../../../about/system_requirements.md#doc-system-requirements) for hardware and software version
+See [System requirements](../../../about/system_requirements.md) for hardware and software version
 requirements for the Godot engine.
 
 #### NOTE

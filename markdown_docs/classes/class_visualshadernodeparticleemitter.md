@@ -1,8 +1,8 @@
 # VisualShaderNodeParticleEmitter
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VisualShaderNodeParticleBoxEmitter](class_visualshadernodeparticleboxemitter.md#class-visualshadernodeparticleboxemitter), [VisualShaderNodeParticleMeshEmitter](class_visualshadernodeparticlemeshemitter.md#class-visualshadernodeparticlemeshemitter), [VisualShaderNodeParticleRingEmitter](class_visualshadernodeparticleringemitter.md#class-visualshadernodeparticleringemitter), [VisualShaderNodeParticleSphereEmitter](class_visualshadernodeparticlesphereemitter.md#class-visualshadernodeparticlesphereemitter)
+**Inherited By:** VisualShaderNodeParticleBoxEmitter, VisualShaderNodeParticleMeshEmitter, VisualShaderNodeParticleRingEmitter, VisualShaderNodeParticleSphereEmitter
 
 A base class for particle emitters.
 
@@ -12,16 +12,17 @@ Particle emitter nodes can be used in "start" step of particle shaders and they 
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | mode_2d   | `false`   |
-|------------------------------------|----------------------------------------------------------------------|-----------|
+| | | |
+|---|---|---|
+| bool | mode_2d | `false` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **mode_2d** = `false`
+bool **mode_2d** = `false`
 
--  **set_mode_2d**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_mode_2d**()
+- void **set_mode_2d**(value: bool)
+- bool **is_mode_2d**()
 
 If `true`, the result of this emitter is projected to 2D space. By default it is `false` and meant for use in 3D space.

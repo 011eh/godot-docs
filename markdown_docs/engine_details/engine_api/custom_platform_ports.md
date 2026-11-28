@@ -1,13 +1,13 @@
 # Custom platform ports
 
-Similar to [Custom modules in C++](custom_modules_in_cpp.md#doc-custom-modules-in-cpp), Godot's multi-platform architecture
+Similar to [Custom modules in C++](custom_modules_in_cpp.md), Godot's multi-platform architecture
 is designed in a way that allows creating platform ports without modifying any
 existing source code.
 
 An example of a custom platform port distributed independently from the engine
 is [FRT](https://github.com/efornara/frt), which targets single-board
 computers. Note that this platform port currently targets Godot 3.x; therefore,
-it does not use the [DisplayServer](../../classes/class_displayserver.md#class-displayserver) abstraction that is new in Godot 4.
+it does not use the DisplayServer abstraction that is new in Godot 4.
 
 Some reasons to create custom platform ports might be:
 
@@ -31,8 +31,8 @@ about 100 MB of RAM to run on Linux (50 MB in headless mode).
 
 If you want to run Godot on heavily memory-constrained platforms, older
 Godot versions have lower memory requirements. The porting process is
-similar, with the exception of [DisplayServer](../../classes/class_displayserver.md#class-displayserver) not being split
-from the [OS](../../classes/class_os.md#class-os) singleton.
+similar, with the exception of DisplayServer not being split
+from the OS singleton.
 
 ## Official platform ports
 
@@ -59,7 +59,7 @@ amount of work needed varies:
 
 ### Required features of a platform port
 
-At the very least, a platform port must have methods from the [OS](../../classes/class_os.md#class-os)
+At the very least, a platform port must have methods from the OS
 singleton implemented to be buildable and usable for headless operation.
 A `logo.svg` (32×32) vector image must also be present within the platform
 folder. This logo is displayed in the Export dialog for each export preset
@@ -139,13 +139,13 @@ games.
 - [Text-to-speech driver](https://github.com/godotengine/godot/blob/master/platform/linuxbsd/tts_linux.cpp)
   (for accessibility).
 - [Export handler](https://github.com/godotengine/godot/tree/master/platform/linuxbsd/export)
-  (for exporting from the editor, including [One-click deploy](../../tutorials/export/one-click_deploy.md#doc-one-click-deploy)).
+  (for exporting from the editor, including [One-click deploy](../../tutorials/export/one-click_deploy.md)).
   Not required if you intend to export only a PCK from the editor, then run the
   export template binary directly by renaming it to match the PCK file. See the
   [EditorExportPlatform header](https://github.com/godotengine/godot/blob/master/editor/export/editor_export_platform.h)
   for reference.
   `run_icon.svg` (16×16) should be present within the platform folder if
-  [One-click deploy](../../tutorials/export/one-click_deploy.md#doc-one-click-deploy) is implemented for the target platform. This icon
+  [One-click deploy](../../tutorials/export/one-click_deploy.md) is implemented for the target platform. This icon
   is displayed at the top of the editor when one-click deploy is set up for the
   target platform.
 
@@ -160,9 +160,14 @@ or OpenGL ES 3.0, you have two options:
 
 ## Distributing a custom platform port
 
+#### DANGER
+Before distributing a custom platform port, make sure you're allowed to
+distribute all the code that is being linked against. Console SDKs are
+typically under NDAs which prevent redistribution to the public.
+
 Platform ports are designed to be as self-contained as possible. Most of the
 code can be kept within a single folder located in `platform/`. Like
-[Custom modules in C++](custom_modules_in_cpp.md#doc-custom-modules-in-cpp), this allows for streamlining the build process
+[Custom modules in C++](custom_modules_in_cpp.md), this allows for streamlining the build process
 by making it possible to `git clone` a platform folder within a Godot repository
 clone's `platform/` folder, then run `scons platform=<name>`. No other steps are
 necessary for building, unless third-party platform-specific dependencies need

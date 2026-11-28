@@ -1,6 +1,6 @@
 # OpenXRInteractionProfile
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 Suggested bindings object for OpenXR.
 
@@ -12,45 +12,47 @@ For more information see the [interaction profiles info in the OpenXR specificat
 
 ## Properties
 
-| [Array](class_array.md#class-array)    | binding_modifiers               | `[]`   |
-|----------------------------------------|-----------------------------------------------------------------------------------------------|--------|
-| [Array](class_array.md#class-array)    | bindings                                 | `[]`   |
-| [String](class_string.md#class-string) | interaction_profile_path | `""`   |
+| | | |
+|---|---|---|
+| Array | binding_modifiers | `[]` |
+| Array | bindings | `[]` |
+| String | interaction_profile_path | `""` |
 
 ## Methods
 
-| [OpenXRIPBinding](class_openxripbinding.md#class-openxripbinding)                         | get_binding(index: [int](class_int.md#class-int))                   |
-|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                                                             | get_binding_count()                                           |
-| [OpenXRIPBindingModifier](class_openxripbindingmodifier.md#class-openxripbindingmodifier) | get_binding_modifier(index: [int](class_int.md#class-int)) |
-| [int](class_int.md#class-int)                                                             | get_binding_modifier_count()                         |
+| | |
+|---|---|
+| OpenXRIPBinding | get_binding(index: int) const |
+| int | get_binding_count() const |
+| OpenXRIPBindingModifier | get_binding_modifier(index: int) const |
+| int | get_binding_modifier_count() const |
 
 ---
 
 ## Property Descriptions
 
-[Array](class_array.md#class-array) **binding_modifiers** = `[]`
+Array **binding_modifiers** = `[]`
 
--  **set_binding_modifiers**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_binding_modifiers**()
+- void **set_binding_modifiers**(value: Array)
+- Array **get_binding_modifiers**()
 
 Binding modifiers for this interaction profile.
 
 ---
 
-[Array](class_array.md#class-array) **bindings** = `[]`
+Array **bindings** = `[]`
 
--  **set_bindings**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_bindings**()
+- void **set_bindings**(value: Array)
+- Array **get_bindings**()
 
 Action bindings for this interaction profile.
 
 ---
 
-[String](class_string.md#class-string) **interaction_profile_path** = `""`
+String **interaction_profile_path** = `""`
 
--  **set_interaction_profile_path**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_interaction_profile_path**()
+- void **set_interaction_profile_path**(value: String)
+- String **get_interaction_profile_path**()
 
 The interaction profile path identifying the XR device.
 
@@ -58,24 +60,24 @@ The interaction profile path identifying the XR device.
 
 ## Method Descriptions
 
-[OpenXRIPBinding](class_openxripbinding.md#class-openxripbinding) **get_binding**(index: [int](class_int.md#class-int))
+OpenXRIPBinding **get_binding**(index: int) const
 
 Retrieve the binding at this index.
 
 ---
 
-[int](class_int.md#class-int) **get_binding_count**()
+int **get_binding_count**() const
 
 Get the number of bindings in this interaction profile.
 
 ---
 
-[OpenXRIPBindingModifier](class_openxripbindingmodifier.md#class-openxripbindingmodifier) **get_binding_modifier**(index: [int](class_int.md#class-int))
+OpenXRIPBindingModifier **get_binding_modifier**(index: int) const
 
-Get the [OpenXRBindingModifier](class_openxrbindingmodifier.md#class-openxrbindingmodifier) at this index.
+Get the OpenXRBindingModifier at this index.
 
 ---
 
-[int](class_int.md#class-int) **get_binding_modifier_count**()
+int **get_binding_modifier_count**() const
 
 Get the number of binding modifiers in this interaction profile.

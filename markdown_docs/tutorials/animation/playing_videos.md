@@ -1,6 +1,6 @@
 # Playing videos
 
-Godot supports video playback with the [VideoStreamPlayer](../../classes/class_videostreamplayer.md#class-videostreamplayer) node.
+Godot supports video playback with the VideoStreamPlayer node.
 
 ## Supported playback formats
 
@@ -39,7 +39,7 @@ extensions are videos - some of them may only contain audio.
 ### Handling resizing and different aspect ratios
 
 By default, the VideoStreamPlayer will automatically be resized to match
-the video's resolution. You can make it follow usual [Control](../../classes/class_control.md#class-control) sizing
+the video's resolution. You can make it follow usual Control sizing
 by enabling **Expand** on the VideoStreamPlayer node.
 
 To adjust how the VideoStreamPlayer node resizes depending on window size,
@@ -47,7 +47,7 @@ adjust the anchors using the **Layout** menu at the top of the 2D editor
 viewport. However, this setup may not be powerful enough to handle all use
 cases, such as playing fullscreen videos without distorting the video (but with
 empty space on the edges instead). For more control, you can use an
-[AspectRatioContainer](../../classes/class_aspectratiocontainer.md#class-aspectratiocontainer) node, which is designed to handle this kind of
+AspectRatioContainer node, which is designed to handle this kind of
 use case:
 
 Add an AspectRatioContainer node. Make sure it is not a child of any other
@@ -59,25 +59,27 @@ a float. Otherwise, the division's result will always be an integer.
 
 ![AspectRatioContainer's Ratio property being modified in the editor inspector](img/playing_videos_aspect_ratio_container.png)
 
+*This will evaluate to (approximately) 1.777778*
+
 Once you've configured the AspectRatioContainer, reparent your VideoStreamPlayer
 node to be a child of the AspectRatioContainer node. Make sure **Expand** is
 enabled on the VideoStreamPlayer. Your video should now scale automatically
 to fit the whole screen while avoiding distortion.
 
 #### SEE ALSO
-See [Multiple resolutions](../rendering/multiple_resolutions.md#doc-multiple-resolutions) for more tips on supporting multiple
+See [Multiple resolutions](../rendering/multiple_resolutions.md) for more tips on supporting multiple
 aspect ratios in your project.
 
 ### Displaying a video on a 3D surface
 
-Using a VideoStreamPlayer node as a child of a [SubViewport](../../classes/class_subviewport.md#class-subviewport) node,
+Using a VideoStreamPlayer node as a child of a SubViewport node,
 it's possible to display any 2D node on a 3D surface. For example, this can be
 used to display animated billboards when frame-by-frame animation would require
 too much memory.
 
 This can be done with the following steps:
 
-1. Create a [SubViewport](../../classes/class_subviewport.md#class-subviewport) node. Set its size to match your video's size
+1. Create a SubViewport node. Set its size to match your video's size
    in pixels.
 2. Create a VideoStreamPlayer node *as a child of the SubViewport node* and specify
    a video path in it. Make sure **Expand** is disabled, and enable **Autoplay** if needed.
@@ -95,7 +97,7 @@ This can be done with the following steps:
 8. If the billboard is supposed to emit its own light,
    set **Shading Mode** to **Unshaded** to improve rendering performance.
 
-See [Using Viewports](../rendering/viewports.md#doc-viewports) and the
+See [Using Viewports](../rendering/viewports.md) and the
 [GUI in 3D demo](https://github.com/godotengine/godot-demo-projects/tree/master/viewport/gui_in_3d)
 for more information on setting this up.
 
@@ -237,7 +239,7 @@ ffmpeg -i input.mp4 -vf "scale=-1:720" -q:v 6 -q:a 6 -g:v 64 output.ogv
 
 Chroma key, commonly known as the "green screen" or "blue screen" effect, allows you to remove a specific color from an image or video and replace it with another background. This effect is widely used in video production to composite different elements together seamlessly.
 
-> ![image](img/chroma_key_video.webp)
+> ![](img/chroma_key_video.webp)
 
 We will achieve the chroma key effect by writing a custom shader in GDScript and using a VideoStreamPlayer node to display the video content.
 
@@ -245,7 +247,7 @@ We will achieve the chroma key effect by writing a custom shader in GDScript and
 
 Ensure that the scene contains a VideoStreamPlayer node to play the video and a Control node to hold the UI elements for controlling the chroma key effect.
 
-> ![image](img/chroma_key_scene.webp)
+> ![](img/chroma_key_scene.webp)
 
 ### Writing the Custom Shader
 
@@ -360,7 +362,7 @@ public partial class MyControl : Control
 
 also make sure that the range of the sliders are appropriate, our settings are :
 
-> ![image](img/slider_range.webp)
+> ![](img/slider_range.webp)
 
 ### Signal Handling
 

@@ -13,7 +13,7 @@ production work**. See Limitations below.
 The Web editor requires support for WebAssembly's SharedArrayBuffer. This
 is in turn required to support threading in the browser.
 
-See [System requirements](../../about/system_requirements.md#doc-system-requirements) for a list of supported web browsers.
+See [System requirements](../../about/system_requirements.md) for a list of supported web browsers.
 Mobile browsers are supported, but won't provide an ideal experience
 due to performance and input limitations.
 

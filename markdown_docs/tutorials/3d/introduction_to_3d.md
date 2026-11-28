@@ -10,9 +10,13 @@ which are almost identical to their 2D counterparts.
 
 ![An example 3D game demo created using Godot](img/godot-tps-demo.webp)
 
+*Godot Third Person Shooter (TPS) Demo, available on the
+[Github repository](https://github.com/godotengine/tps-demo) or the
+[Asset Library](../editor/project_manager.md).*
+
 In 3D, math is a little more complex than in 2D. For an introduction to the
 relevant math written for game developers, not mathemeticians or engineers,
-check out [Vector math](../math/vector_math.md#doc-vector-math) and [Using 3D transforms](using_transforms.md#doc-using-transforms).
+check out [Vector math](../math/vector_math.md) and [Using 3D transforms](using_transforms.md).
 
 ## 3D workspace
 
@@ -20,11 +24,11 @@ Editing 3D scenes is done in the 3D workspace. This workspace can be selected
 manually, but it will be automatically selected when a Node3D node is
 selected.
 
-![image](img/tuto_3d3.webp)
+![](img/tuto_3d3.webp)
 
 Similar to 2D, the tabs below the workspace selector are used to change between
 currently opened scenes or create a new one using the plus (+) button. The left and
-right docks should be familiar from [editor introduction](../editor/index.md#doc-editor-introduction).
+right docks should be familiar from [editor introduction](../editor/index.md).
 
 Below the scene selector, the main toolbar is visible, and beneath the main toolbar
 is the 3D viewport.
@@ -37,7 +41,7 @@ Some buttons may have additional functionality if another keypress is performed.
 of main functionality of each button with its default shortcut is provided below from
 left to right:
 
-![image](img/3d_toolbar.webp)
+![](img/3d_toolbar.webp)
 - **Transform Mode** (`Q`): Enables a combined move + rotation mode for the selected nodes.
 - **Move Mode** (`W`): Enables move (or translate) mode for the selected nodes.
   See Space and manipulation gizmos for more details.
@@ -92,13 +96,13 @@ left to right:
   >   (in percent) settings.
 - **View menu**: Controls the view options and enables additional viewports:
 
-![image](img/tuto_3d6.webp)
+![](img/tuto_3d6.webp)
 
 In this menu, you can also show/hide grids, which are set to 1x1 meter by default,
 and the origin, where the blue, green, and red axis lines intersect.
 Moreover, specific types of gizmos can be toggled in this menu.
 
-![image](img/tuto_3d6_2.webp)
+![](img/tuto_3d6_2.webp)
 
 An open eye means that the gizmo is visible, a closed eye means it is hidden.
 A half-open eye means that it is also visible through opaque surfaces.
@@ -119,7 +123,7 @@ Below the *Select* tool, in the 3D viewport, clicking on the three dots opens th
 Hiding all shown gizmos in the editor's 3D view can also be performed through
 this menu:
 
-![image](img/tuto_3d6_1.webp)
+![](img/tuto_3d6_1.webp)
 
 This menu also displays the current view type and enables quick adjustment of the
 viewport's viewing angle. Additionally, it offers options to modify the appearance of
@@ -152,6 +156,8 @@ See this chart for comparison with other 3D software:
 
 ![3D coordinate systems comparison chart](img/introduction_to_3d_coordinate_systems.webp)
 
+*Image by [Freya Holmér](https://twitter.com/FreyaHolmer)*
+
 ### Space and manipulation gizmos
 
 Moving, rotating, and scaling objects in the 3D view is done through the
@@ -161,7 +167,7 @@ respectively. This convention applies to the grid and other gizmos too
 (and also to the shader language, ordering of components for
 Vector3, Color, etc.).
 
-![image](img/tuto_3d5.webp)
+![](img/tuto_3d5.webp)
 
 Some useful keybindings:
 
@@ -191,7 +197,7 @@ similar to other tools in the Editor Settings. To change the controls
 to Maya or Modo controls, you can navigate to **Editor Settings > Editors > 3D**.
 Then, under *Navigation*, search for *Navigation Scheme*.
 
-![image](img/tuto_3d4.webp)
+![](img/tuto_3d4.webp)
 
 Using the default settings, the following shortcuts control how one can
 navigate in the viewport:
@@ -202,12 +208,12 @@ the center of what is on the screen.
 It is also possible to left-click and hold the manipulator gizmo located
 on the top right of the viewport to orbit around the center:
 
-![image](img/tuto_3d_gizmo.webp)
+![](img/tuto_3d_gizmo.webp)
 
 Left-clicking on one of the colored circles will set the view to the chosen
 orthogonal and the viewport's view menu will be updated accordingly.
 
-![image](img/tuto_3d_updated_view_menu.webp)
+![](img/tuto_3d_updated_view_menu.webp)
 
 If the *Perspective* view is enabled on the viewport (can be seen on the viewport's View menu,
 not the View menu on the main toolbar), holding down the right mouse button on the viewport
@@ -256,21 +262,21 @@ To use Blender-style transform shortcuts in Godot, go to the Editor Settings'
 
 ## Node3D node
 
-[Node2D](../../classes/class_node2d.md#class-node2d) is the base node for 2D.
-[Control](../../classes/class_control.md#class-control) is the base node for everything GUI.
-Following this reasoning, the 3D engine uses the [Node3D](../../classes/class_node3d.md#class-node3d)
+Node2D is the base node for 2D.
+Control is the base node for everything GUI.
+Following this reasoning, the 3D engine uses the Node3D
 node for everything 3D.
 
-![image](img/tuto_3d1.webp)
+![](img/tuto_3d1.webp)
 
 Node3Ds have a local transform, which is relative to the parent
 node (as long as the parent node is also of **or inherits from** the type
 Node3D). This transform can be accessed as a 3×4
-[Transform3D](../../classes/class_transform3d.md#class-transform3d), or as 3 [Vector3](../../classes/class_vector3.md#class-vector3)
+Transform3D, or as 3 Vector3
 members representing location, Euler rotation (X, Y and Z angles) and
 scale.
 
-![image](img/tuto_3d2.webp)
+![](img/tuto_3d2.webp)
 
 ## 3D content
 
@@ -288,14 +294,14 @@ the 3D modeling software), including animation, skeletal rigs, blend shapes, or
 as simple resources.
 
 #### SEE ALSO
-See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/index.md#doc-importing-3d-scenes) for more on importing.
+See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/index.md) for more on importing.
 
 ### Generated geometry
 
 It is possible to create custom geometry by using the
-[ArrayMesh](../../classes/class_arraymesh.md#class-arraymesh) resource directly. Simply create your arrays
-and use the [ArrayMesh.add_surface_from_arrays()](../../classes/class_arraymesh.md#class-arraymesh-method-add-surface-from-arrays)
-function. A helper class is also available, [SurfaceTool](../../classes/class_surfacetool.md#class-surfacetool),
+ArrayMesh resource directly. Simply create your arrays
+and use the ArrayMesh.add_surface_from_arrays()
+function. A helper class is also available, SurfaceTool,
 which provides a more straightforward API and helpers for indexing,
 generating normals, tangents, etc.
 
@@ -305,13 +311,13 @@ submitting them to the 3D API has a significant performance cost.
 
 #### NOTE
 To learn about prototyping inside Godot or using external tools, see
-[Prototyping levels with CSG](csg_tools.md#doc-csg-tools).
+[Prototyping levels with CSG](csg_tools.md).
 
 ### Immediate geometry
 
 If, instead, you need to generate simple geometry that will be updated often,
-Godot provides a special [ImmediateMesh](../../classes/class_immediatemesh.md#class-immediatemesh) resource
-that can be used in a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) node.
+Godot provides a special ImmediateMesh resource
+that can be used in a MeshInstance3D node.
 This provides an OpenGL 1.x-style immediate-mode API to create points, lines,
 triangles, etc.
 
@@ -320,8 +326,8 @@ triangles, etc.
 While Godot packs a powerful 2D engine, many types of games use 2D in a
 3D environment. By using a fixed camera (either orthogonal or
 perspective) that does not rotate, nodes such as
-[Sprite3D](../../classes/class_sprite3d.md#class-sprite3d) and
-[AnimatedSprite3D](../../classes/class_animatedsprite3d.md#class-animatedsprite3d)
+Sprite3D and
+AnimatedSprite3D
 can be used to create 2D games that take advantage of mixing with 3D
 backgrounds, more realistic parallax, lighting/shadow effects, etc.
 
@@ -332,15 +338,15 @@ of working in pixels.
 ## Environment
 
 Besides editing a scene, it is often common to edit the environment.
-Godot provides a [WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment)
+Godot provides a WorldEnvironment
 node that allows changing the background color, mode (as in, put a
 skybox), and applying several types of built-in post-processing effects.
 Environments can also be overridden in the Camera.
 
 ### Preview environment and light
 
-By default, any 3D scene that doesn't have a [WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment)
-node, or a [DirectionalLight3D](../../classes/class_directionallight3d.md#class-directionallight3d), will have
+By default, any 3D scene that doesn't have a WorldEnvironment
+node, or a DirectionalLight3D, will have
 a preview turned on for what it's missing to light the scene.
 
 The preview light and environment will only be visible in the scene while
@@ -350,12 +356,12 @@ affect the scene.
 The preview light and environment can be turned on or off from the top menu
 by clicking on their respective icon.
 
-![image](img/tuto_3d8.webp)
+![](img/tuto_3d8.webp)
 
 The three dots dropdown menu next to those icons can be used to adjust the properties
 of the preview environment and light if they are enabled.
 
-![image](img/tuto_3d9.webp)
+![](img/tuto_3d9.webp)
 
 The same preview sun and environment is used for every scene in the same project,
 So only make adjustments that would apply to all of the scenes you will need a preview
@@ -364,11 +370,11 @@ light and environment for.
 ### Cameras
 
 No matter how many objects are placed in the 3D space, nothing will be
-displayed unless a [Camera3D](../../classes/class_camera3d.md#class-camera3d) is
+displayed unless a Camera3D is
 also added to the scene. Cameras can work in either orthogonal or
 perspective projections:
 
-![image](img/tuto_3d10.webp)
+![](img/tuto_3d10.webp)
 
 Cameras are associated with (and only display to) a parent or grandparent
 viewport. Since the root of the scene tree is a viewport, cameras will
@@ -376,7 +382,7 @@ display on it by default, but if sub-viewports (either as render target
 or picture-in-picture) are desired, they need their own children cameras
 to display.
 
-![image](img/tuto_3d11.png)
+![](img/tuto_3d11.png)
 
 When dealing with multiple cameras, the following rules are enforced for
 each viewport:
@@ -398,4 +404,4 @@ quite dark unless the background environment is very bright.
 
 Most outdoor scenes have a directional light (the sun or moon), while indoor
 scenes typically have several positional lights (lamps, torches, …).
-See [3D lights and shadows](lights_and_shadows.md#doc-lights-and-shadows) for more information on setting up lights in Godot.
+See [3D lights and shadows](lights_and_shadows.md) for more information on setting up lights in Godot.

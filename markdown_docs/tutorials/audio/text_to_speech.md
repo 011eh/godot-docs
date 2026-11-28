@@ -64,7 +64,7 @@ DisplayServer.TtsSpeak("Goodbye!", voiceId);
 
 ## Requirements for functionality
 
-Godot includes text-to-speech functionality. You can find these under the [DisplayServer class](../../classes/class_displayserver.md#class-displayserver).
+Godot includes text-to-speech functionality. You can find these under the DisplayServer class.
 
 Godot depends on system libraries for text-to-speech functionality. These libraries are installed by default on Windows, macOS, Web, Android and iOS, but not on all Linux distributions. If they are not present, text-to-speech functionality will not work. Specifically, the `tts_get_voices()` method will return an empty list, indicating that there are no usable voices.
 
@@ -72,8 +72,9 @@ Both Godot users on Linux and end-users on Linux running Godot games need to ens
 
 ### Distro-specific one-liners
 
-| **Arch Linux**   | ```gdscript<br/>pacman -S speech-dispatcher festival espeakup<br/>```   |
-|------------------|-------------------------------------------------------------------------|
+| | |
+|---|---|
+| **Arch Linux** | ```gdscript<br/>pacman -S speech-dispatcher festival espeakup<br/>``` |
 
 ## Troubleshooting
 

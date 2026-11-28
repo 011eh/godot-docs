@@ -2,10 +2,10 @@
 
 #### SEE ALSO
 This page documents how to compile godot-cpp. If you're looking to compile Godot instead, see
-[Introduction to the buildsystem](../../../../engine_details/development/compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+[Introduction to the buildsystem](../../../../engine_details/development/compiling/introduction_to_the_buildsystem.md).
 
 [godot-cpp](https://github.com/godotengine/godot-cpp) uses [SCons](https://scons.org) as its main build system.
-It is modeled after [Godot's build system](../../../../engine_details/development/compiling/index.md#doc-compiling-index), and some commands available there are also
+It is modeled after [Godot's build system](../../../../engine_details/development/compiling/index.md), and some commands available there are also
 available in godot-cpp projects.
 
 ## Getting started
@@ -40,16 +40,16 @@ scons compiledb=yes
 scons compiledb=yes compile_commands.json
 ```
 
-For more information, please check out the [IDE configuration guides](../../../../engine_details/development/configuring_an_ide/index.md#doc-configuring-an-ide).
+For more information, please check out the [IDE configuration guides](../../../../engine_details/development/configuring_an_ide/index.md).
 Although written for Godot engine contributors, they are largely applicable to godot-cpp projects as well.
 
 ## Loading your GDExtension in Godot
 
-Godot loads GDExtensions by finding [.gdextension](../../../../engine_details/engine_api/gdextension/gdextension_file.md#doc-gdextension-file) files in the project directory.
+Godot loads GDExtensions by finding [.gdextension](../../../../engine_details/engine_api/gdextension/gdextension_file.md) files in the project directory.
 `.gdextension` files are used to select and load a binary compatible with the current computer / operating system.
 
 The [godot-cpp-template](https://github.com/godotengine/godot-cpp-template), as well as the
-[Getting Started section](../gdextension_cpp_example.md#doc-godot-cpp-getting-started), provide example `.gdextension` files for GDExtensions
+[Getting Started section](../gdextension_cpp_example.md), provide example `.gdextension` files for GDExtensions
 that are widely compatible to many different systems.
 
 ## Building for multiple platforms
@@ -77,7 +77,7 @@ with Godot version `4.3` and later).
 However, you may want to use a custom `extension_api.json`, for example:
 
 * If you want to use the latest APIs from Godot `master`.
-* If you [build Godot yourself](../../../../engine_details/development/compiling/index.md#doc-compiling-index) with different options than the official builds (e.g. `disable_3d=yes` or `precision=double`).
+* If you [build Godot yourself](../../../../engine_details/development/compiling/index.md) with different options than the official builds (e.g. `disable_3d=yes` or `precision=double`).
 * If you want to use APIs exposed by custom modules.
 
 To use a custom API file, you first have to generate it from the appropriate Godot

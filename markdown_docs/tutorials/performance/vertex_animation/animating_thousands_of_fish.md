@@ -4,8 +4,8 @@ This tutorial explores a technique used in the game [ABZU](https://www.gdcvault.
 for rendering and animating thousands of fish using vertex animation and
 static mesh instancing.
 
-In Godot, this can be accomplished with a custom [Shader](../../../classes/class_shader.md#class-shader) and
-a [MultiMeshInstance3D](../../../classes/class_multimeshinstance3d.md#class-multimeshinstance3d). Using the following technique you
+In Godot, this can be accomplished with a custom Shader and
+a MultiMeshInstance3D. Using the following technique you
 can render thousands of animated objects, even on low-end hardware.
 
 We will start by animating one fish. Then, we will see how to extend that animation to
@@ -13,19 +13,19 @@ thousands of fish.
 
 ## Animating one Fish
 
-We will start with a single fish. Load your fish model into a [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d)
-and add a new [ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial).
+We will start with a single fish. Load your fish model into a MeshInstance3D
+and add a new ShaderMaterial.
 
 Here is the fish we will be using for the example images, you can use any fish model you like.
 
-![image](img/fish.png)
+![](img/fish.png)
 
 #### NOTE
 The fish model in this tutorial is made by [QuaterniusDev](https://quaternius.com) and is
 shared with a creative commons license. CC0 1.0 Universal (CC0 1.0) Public Domain
 Dedication [https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/)
 
-Typically, you would use bones and a [Skeleton3D](../../../classes/class_skeleton3d.md#class-skeleton3d) to animate objects. However,
+Typically, you would use bones and a Skeleton3D to animate objects. However,
 bones are animated on the CPU and so you end having to calculate thousands of operations every
 frame and it becomes impossible to have thousands of objects. Using vertex animation in a vertex
 shader, you avoid using bones and can instead calculate the full animation in a few lines of code
@@ -65,7 +65,7 @@ VERTEX.x += cos(time) * side_to_side;
 
 The resulting animation should look something like this:
 
-![image](img/sidetoside.gif)
+![](img/sidetoside.gif)
 
 Next, we add the pivot. Because the fish is centered at (0, 0), all we have to do is multiply `VERTEX` by a
 rotation matrix for it to rotate around the center of the fish.
@@ -87,7 +87,7 @@ VERTEX.xz = rotation_matrix * VERTEX.xz;
 
 With only the pivot applied you should see something like this:
 
-![image](img/pivot.gif)
+![](img/pivot.gif)
 
 The next two motions need to pan down the spine of the fish. For that, we need a new variable, `body`.
 `body` is a float that is `0` at the tail of the fish and `1` at its head.
@@ -109,7 +109,7 @@ This looks very similar to the side to side motion we defined above, but in this
 using `body` to offset `cos` each vertex along the spine has a different position in
 the wave making it look like a wave is moving along the fish.
 
-![image](img/wave.gif)
+![](img/wave.gif)
 
 The last motion is the twist, which is a panning roll along the spine. Similarly to the pivot,
 we first construct a rotation matrix.
@@ -129,11 +129,11 @@ VERTEX.xy = twist_matrix * VERTEX.xy;
 
 Here is the fish with twist applied:
 
-![image](img/twist.gif)
+![](img/twist.gif)
 
 If we apply all these motions one after another, we get a fluid jelly-like motion.
 
-![image](img/all_motions.gif)
+![](img/all_motions.gif)
 
 Normal fish swim mostly with the back half of their body. Accordingly, we need to limit the
 panning motions to the back half of the fish. To do this, we create a new variable, `mask`.
@@ -148,7 +148,7 @@ float mask = smoothstep(mask_black, mask_white, 1.0 - body);
 
 Below is an image of the fish with `mask` used as `COLOR`:
 
-![image](img/mask.png)
+![](img/mask.png)
 
 For the wave, we multiply the motion by `mask` which will limit it to the back half.
 
@@ -170,7 +170,7 @@ VERTEX.xy = mix(VERTEX.xy, twist_matrix * VERTEX.xy, mask);
 
 Putting the four motions together gives us the final animation.
 
-![image](img/all_motions_mask.gif)
+![](img/all_motions_mask.gif)
 
 Go ahead and play with the uniforms in order to alter the swim cycle of the fish. You will
 find that you can create a wide variety of swim styles using these four motions.
@@ -183,12 +183,12 @@ A MultiMeshInstance3D node is created and used the same way you would make a Mes
 For this tutorial, we will name the MultiMeshInstance3D node `School`, because it will contain
 a school of fish.
 
-Once you have a MultiMeshInstance3D add a [MultiMesh](../../../classes/class_multimesh.md#class-multimesh), and to that
-MultiMesh add your [Mesh](../../../classes/class_mesh.md#class-mesh) with the shader from above.
+Once you have a MultiMeshInstance3D add a MultiMesh, and to that
+MultiMesh add your Mesh with the shader from above.
 
 MultiMeshes draw your Mesh with three additional per-instance properties: Transform (rotation,
 translation, scale), Color, and Custom. Custom is used to pass in 4 multi-use variables using
-a [Color](../../../classes/class_color.md#class-color).
+a Color.
 
 `instance_count` specifies how many instances of the mesh you want to draw. For now, leave
 `instance_count` at `0` because you cannot change any of the other parameters while
@@ -208,7 +208,7 @@ Now, set `instance_count` to the number of fish you want to have.
 Next we need to set the per-instance transforms.
 
 There are two ways to set per-instance transforms for MultiMeshes. The first is entirely in editor
-and is described in the [MultiMeshInstance3D tutorial](../../3d/using_multi_mesh_instance.md#doc-using-multi-mesh-instance).
+and is described in the [MultiMeshInstance3D tutorial](../../3d/using_multi_mesh_instance.md).
 
 The second is to loop over all the instances and set their transforms in code. Below, we use GDScript
 to loop over all the instances and set their transform to a random position.
@@ -267,5 +267,5 @@ moving. You can move them by updating the per-instance transform for each fish e
 doing so will be faster than moving thousands of MeshInstance3Ds per frame, it'll still likely be
 slow.
 
-In the next tutorial we will cover how to use [GPUParticles3D](../../../classes/class_gpuparticles3d.md#class-gpuparticles3d) to take advantage
+In the next tutorial we will cover how to use GPUParticles3D to take advantage
 of the GPU and move each fish around individually while still receiving the benefits of instancing.

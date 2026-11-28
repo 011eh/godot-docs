@@ -31,7 +31,7 @@ on the Create New Plugin button in the top-right.
 
 You will see the dialog appear, like so:
 
-![image](img/making_plugins-create_plugin_dialog.webp)
+![](img/making_plugins-create_plugin_dialog.webp)
 
 The placeholder text in each field describes how it affects the plugin's
 creation of the files and the config file's values.
@@ -69,7 +69,7 @@ enabled in the `Plugins` tab of `Project Settings`.
 
 You should end up with a directory structure like this:
 
-![image](img/making_plugins-my_custom_mode_folder.webp)
+![](img/making_plugins-my_custom_mode_folder.webp)
 
 `plugin.cfg` is an INI file with metadata about your plugin.
 The name and description help people understand what it does.
@@ -84,7 +84,7 @@ once it is active.
 Upon creation of the plugin, the dialog will automatically open the
 EditorPlugin script for you. The script has two requirements that you cannot
 change: it must be a `@tool` script, or else it will not load properly in the
-editor, and it must inherit from [EditorPlugin](../../../classes/class_editorplugin.md#class-editorplugin).
+editor, and it must inherit from EditorPlugin.
 
 #### WARNING
 In addition to the EditorPlugin script, any other GDScript that your plugin uses
@@ -93,8 +93,8 @@ will act like an empty file!
 
 It's important to deal with initialization and clean-up of resources.
 A good practice is to use the virtual function
-[\_enter_tree()](../../../classes/class_node.md#class-node-private-method-enter-tree) to initialize your plugin and
-[\_exit_tree()](../../../classes/class_node.md#class-node-private-method-exit-tree) to clean it up. Thankfully,
+\_enter_tree() to initialize your plugin and
+\_exit_tree() to clean it up. Thankfully,
 the dialog generates these callbacks for you. Your script should look something
 like this:
 
@@ -149,8 +149,8 @@ custom behavior.
 
 For this tutorial, we'll create a button that prints a message when
 clicked. For that, we'll need a script that extends from
-[Button](../../../classes/class_button.md#class-button). It could also extend
-[BaseButton](../../../classes/class_basebutton.md#class-basebutton) if you prefer:
+Button. It could also extend
+BaseButton if you prefer:
 
 GDScript
 
@@ -211,20 +211,27 @@ don't have one, you can grab the default one from the engine and save it in your
 addons/my_custom_node folder as icon.svg, or use the default Godot logo
 (@icon("res://icon.svg")).
 
-![image](img/making_plugins-custom_node_icon.png)
+#### TIP
+SVG images that are used as custom node icons should have the
+**Editor > Scale With Editor Scale** and **Editor > Convert Colors With Editor Theme**
+[import options](../../assets_pipeline/importing_images.md) enabled. This allows
+icons to follow the editor's scale and theming settings if the icons are designed with
+the same color palette as Godot's own icons.
+
+![](img/making_plugins-custom_node_icon.png)
 
 With that done, the plugin should already be available in the plugin list in the
 **Project Settings**, so activate it as explained in [Checking the results]().
 
 Then try it out by adding your new node:
 
-![image](img/making_plugins-custom_node_create.webp)
+![](img/making_plugins-custom_node_create.webp)
 
 When you add the node, you can see that it already has the script you created
 attached to it. Set a text to the button, save and run the scene. When you
 click the button, you can see some text in the console:
 
-![image](img/making_plugins-custom_node_console.webp)
+![](img/making_plugins-custom_node_console.webp)
 
 ## A custom dock
 
@@ -268,16 +275,16 @@ Since we're trying to add a new custom dock, we need to create the contents of
 the dock. This is nothing more than a standard Godot scene: just create
 a new scene in the editor then edit it.
 
-For an editor dock, the root node **must** be a [Control](../../../classes/class_control.md#class-control)
+For an editor dock, the root node **must** be a Control
 or one of its child classes. For this tutorial, you can create a single button.
 Don't forget to add some text to your button.
 
-![image](img/making_plugins-my_custom_dock_scene.webp)
+![](img/making_plugins-my_custom_dock_scene.webp)
 
 Save this scene as `my_dock.tscn`. Now, we need to grab the scene we created
 then add it as a dock in the editor. For this, you can rely on the function
-[add_dock()](../../../classes/class_editorplugin.md#class-editorplugin-method-add-dock) from the
-[EditorPlugin](../../../classes/class_editorplugin.md#class-editorplugin) class.
+add_dock() from the
+EditorPlugin class.
 
 You need to select a dock position and define the control to add
 (which is the scene you just created). Don't forget to
@@ -374,19 +381,19 @@ It's now time to check the results of your work. Open the **Project
 Settings** and click on the **Plugins** tab. Your plugin should be the only one
 on the list.
 
-![image](img/making_plugins-project_settings.webp)
+![](img/making_plugins-project_settings.webp)
 
 You can see the plugin is not enabled.
 Click the **Enable** checkbox to activate the plugin.
 The dock should become visible before you even close
 the settings window. You should now have a custom dock:
 
-![image](img/making_plugins-custom_dock.webp)
+![](img/making_plugins-custom_dock.webp)
 
 ## Registering autoloads/singletons in plugins
 
 It is possible for editor plugins to automatically register
-[autoloads](../../scripting/singletons_autoload.md#doc-singletons-autoload) when the plugin is enabled.
+[autoloads](../../scripting/singletons_autoload.md) when the plugin is enabled.
 This also includes unregistering the autoload when the plugin is disabled.
 
 This makes setting up plugins faster for users, as they no longer have to manually
@@ -448,11 +455,11 @@ Sub-plugins can be used for this.
 
 First create all plugins and sub plugins as normal plugins:
 
-![image](img/sub_plugin_creation.webp)
+![](img/sub_plugin_creation.webp)
 
 Then move the sub plugins into the main plugin folder:
 
-![image](img/sub_plugin_moved.webp)
+![](img/sub_plugin_moved.webp)
 
 Godot will hide sub-plugins from the plugin list, so that a user can't enable or disable them.
 Instead the main plugin script should enable and disable sub-plugins like this:

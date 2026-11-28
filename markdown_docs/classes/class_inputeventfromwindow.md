@@ -1,10 +1,10 @@
 # InputEventFromWindow
 
-**Inherits:** [InputEvent](class_inputevent.md#class-inputevent) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** InputEvent **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [InputEventScreenDrag](class_inputeventscreendrag.md#class-inputeventscreendrag), [InputEventScreenTouch](class_inputeventscreentouch.md#class-inputeventscreentouch), [InputEventWithModifiers](class_inputeventwithmodifiers.md#class-inputeventwithmodifiers)
+**Inherited By:** InputEventScreenDrag, InputEventScreenTouch, InputEventWithModifiers
 
-Abstract base class for [Viewport](class_viewport.md#class-viewport)-based input events.
+Abstract base class for Viewport-based input events.
 
 ## Description
 
@@ -12,16 +12,17 @@ InputEventFromWindow represents events specifically received by windows. This in
 
 ## Properties
 
-| [int](class_int.md#class-int)   | window_id   | `0`   |
-|---------------------------------|---------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | window_id | `0` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **window_id** = `0`
+int **window_id** = `0`
 
--  **set_window_id**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_window_id**()
+- void **set_window_id**(value: int)
+- int **get_window_id**()
 
-The ID of a [Window](class_window.md#class-window) that received this event.
+The ID of a Window that received this event.

@@ -1,6 +1,6 @@
 # AudioEffectDistortion
 
-**Inherits:** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffect **<** Resource **<** RefCounted **<** Object
 
 Adds a distortion audio effect to an audio bus.
 
@@ -18,7 +18,7 @@ Although distortion will always change frequency content, usually by introducing
 
 For games, it can help simulate sound coming from some saturated device or speaker very efficiently. It can also help the audio stand out in a mix, by introducing higher frequencies and increasing the volume.
 
-**Note:** Although usually imperceptible, an enabled distortion effect still changes the sound even when drive is set to 0. This is not a bug. If this behavior is undesirable, consider disabling the effect using [AudioServer.set_bus_effect_enabled()](class_audioserver.md#class-audioserver-method-set-bus-effect-enabled).
+**Note:** Although usually imperceptible, an enabled distortion effect still changes the sound even when drive is set to 0. This is not a bug. If this behavior is undesirable, consider disabling the effect using AudioServer.set_bus_effect_enabled().
 
 ## Tutorials
 
@@ -27,12 +27,13 @@ For games, it can help simulate sound coming from some saturated device or speak
 
 ## Properties
 
-| [float](class_float.md#class-float)      | drive           | `0.0`     |
-|------------------------------------------|----------------------------------------------------------------|-----------|
-| [float](class_float.md#class-float)      | keep_hf_hz | `16000.0` |
-| Mode | mode             | `0`       |
-| [float](class_float.md#class-float)      | post_gain   | `0.0`     |
-| [float](class_float.md#class-float)      | pre_gain     | `0.0`     |
+| | | |
+|---|---|---|
+| float | drive | `0.0` |
+| float | keep_hf_hz | `16000.0` |
+| Mode | mode | `0` |
+| float | post_gain | `0.0` |
+| float | pre_gain | `0.0` |
 
 ---
 
@@ -64,19 +65,19 @@ Flattens the waveform in a smooth manner, until it reaches a sharp peak at `driv
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **drive** = `0.0`
+float **drive** = `0.0`
 
--  **set_drive**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_drive**()
+- void **set_drive**(value: float)
+- float **get_drive**()
 
 Distortion intensity. Controls how much of the input audio is affected by the distortion curve by moving from a linear function to a nonlinear one. Value can range from 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **keep_hf_hz** = `16000.0`
+float **keep_hf_hz** = `16000.0`
 
--  **set_keep_hf_hz**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_keep_hf_hz**()
+- void **set_keep_hf_hz**(value: float)
+- float **get_keep_hf_hz**()
 
 High-pass filter, in Hz. Frequencies higher than this value will not be affected by the distortion. Value can range from 1 to 20000.
 
@@ -84,25 +85,25 @@ High-pass filter, in Hz. Frequencies higher than this value will not be affected
 
 Mode **mode** = `0`
 
--  **set_mode**(value: Mode)
+- void **set_mode**(value: Mode)
 - Mode **get_mode**()
 
 Distortion type. Changes the nonlinear function used to distort the waveform. See Mode.
 
 ---
 
-[float](class_float.md#class-float) **post_gain** = `0.0`
+float **post_gain** = `0.0`
 
--  **set_post_gain**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_post_gain**()
+- void **set_post_gain**(value: float)
+- float **get_post_gain**()
 
 Gain after the effect, in dB. Value can range from -80 to 24.
 
 ---
 
-[float](class_float.md#class-float) **pre_gain** = `0.0`
+float **pre_gain** = `0.0`
 
--  **set_pre_gain**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_pre_gain**()
+- void **set_pre_gain**(value: float)
+- float **get_pre_gain**()
 
 Gain before the effect, in dB. Value can range from -60 to 60.

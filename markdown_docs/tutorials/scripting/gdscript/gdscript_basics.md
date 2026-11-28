@@ -1,6 +1,6 @@
 # GDScript reference
 
-[GDScript](index.md#doc-gdscript) is a high-level, [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming), [imperative](https://en.wikipedia.org/wiki/Imperative_programming), and [gradually typed](https://en.wikipedia.org/wiki/Gradual_typing) programming language built for Godot.
+[GDScript](index.md) is a high-level, [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming), [imperative](https://en.wikipedia.org/wiki/Imperative_programming), and [gradually typed](https://en.wikipedia.org/wiki/Gradual_typing) programming language built for Godot.
 It uses an indentation-based syntax similar to languages like
 [Python](https://en.wikipedia.org/wiki/Python_%28programming_language%29).
 Its goal is to be optimized for and tightly integrated with Godot Engine,
@@ -12,7 +12,7 @@ GDScript is entirely independent from Python and is not based on it.
 
 #### NOTE
 Documentation about GDScript's history has been moved to the
-[Frequently Asked Questions](../../../about/faq.md#doc-faq-what-is-gdscript).
+[Frequently Asked Questions](../../../about/faq.md).
 
 ## Example of GDScript
 
@@ -107,7 +107,7 @@ func _init():
 
 If you have previous experience with statically typed languages such as
 C, C++, or C# but never used a dynamically typed one before, it is advised you
-read this tutorial: [GDScript: An introduction to dynamic languages](gdscript_advanced.md#doc-gdscript-more-efficiently).
+read this tutorial: [GDScript: An introduction to dynamic languages](gdscript_advanced.md).
 
 ## Identifiers
 
@@ -132,43 +132,43 @@ as listed in the following sections are also reserved.
 Keywords are defined in the [GDScript tokenizer](https://github.com/godotengine/godot/blob/master/modules/gdscript/gdscript_tokenizer.cpp)
 in case you want to take a look under the hood.
 
-| Keyword    | Description                                                                                                                                                                                                                   |
-|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| if         | See [if/else/elif]().                                                                                                                                                                                                         |
-| elif       | See [if/else/elif]().                                                                                                                                                                                                         |
-| else       | See [if/else/elif]().                                                                                                                                                                                                         |
-| for        | See [for]().                                                                                                                                                                                                                  |
-| while      | See [while]().                                                                                                                                                                                                                |
-| match      | See [match]().                                                                                                                                                                                                                |
-| when       | Used by [pattern guards]()<br/><br/><a id="pattern-guards"></a><br/> in `match` statements.                                                                                                                                   |
-| break      | Exits the execution of the current `for` or `while` loop.                                                                                                                                                                     |
-| continue   | Immediately skips to the next iteration of the `for` or `while` loop.                                                                                                                                                         |
-| pass       | Used where a statement is required syntactically but execution of code is undesired, e.g. in empty functions.                                                                                                                 |
-| return     | Returns a value from a function.                                                                                                                                                                                              |
-| class      | Defines an inner class. See [Inner classes]().                                                                                                                                                                                |
-| class_name | Defines the script as a globally accessible class with the specified name. See [Registering named classes]().                                                                                                                 |
-| extends    | Defines what class to extend with the current class.                                                                                                                                                                          |
-| is         | Tests whether a variable extends a given class, or is of a given built-in type.                                                                                                                                               |
-| in         | Tests whether a value is within a string, array, range, dictionary, or node. When used with `for`, it iterates through them instead of testing.                                                                               |
-| as         | Cast the value to a given type if possible.                                                                                                                                                                                   |
-| self       | Refers to current class instance. See [self]().                                                                                                                                                                               |
-| super      | Resolves the scope of the parent method. See [Inheritance]().                                                                                                                                                                 |
-| signal     | Defines a signal. See [Signals]().                                                                                                                                                                                            |
-| func       | Defines a function.  See [Functions]().                                                                                                                                                                                       |
-| static     | Defines a static function or a static member variable.                                                                                                                                                                        |
-| const      | Defines a constant. See [Constants]().                                                                                                                                                                                        |
-| enum       | Defines an enum. See [Enums]().                                                                                                                                                                                               |
-| var        | Defines a variable. See [Variables]().                                                                                                                                                                                        |
+| Keyword | Description |
+|---|---|
+| if | See [if/else/elif](). |
+| elif | See [if/else/elif](). |
+| else | See [if/else/elif](). |
+| for | See [for](). |
+| while | See [while](). |
+| match | See [match](). |
+| when | Used by [pattern guards]()<br/><br/><a id="pattern-guards"></a><br/> in `match` statements. |
+| break | Exits the execution of the current `for` or `while` loop. |
+| continue | Immediately skips to the next iteration of the `for` or `while` loop. |
+| pass | Used where a statement is required syntactically but execution of code is undesired, e.g. in empty functions. |
+| return | Returns a value from a function. |
+| class | Defines an inner class. See [Inner classes](). |
+| class_name | Defines the script as a globally accessible class with the specified name. See [Registering named classes](). |
+| extends | Defines what class to extend with the current class. |
+| is | Tests whether a variable extends a given class, or is of a given built-in type. |
+| in | Tests whether a value is within a string, array, range, dictionary, or node. When used with `for`, it iterates through them instead of testing. |
+| as | Cast the value to a given type if possible. |
+| self | Refers to current class instance. See [self](). |
+| super | Resolves the scope of the parent method. See [Inheritance](). |
+| signal | Defines a signal. See [Signals](). |
+| func | Defines a function.  See [Functions](). |
+| static | Defines a static function or a static member variable. |
+| const | Defines a constant. See [Constants](). |
+| enum | Defines an enum. See [Enums](). |
+| var | Defines a variable. See [Variables](). |
 | breakpoint | Editor helper for debugger breakpoints. Unlike breakpoints created by clicking in the gutter, `breakpoint` is stored in the script itself.<br/>This makes it persistent across different machines when using version control. |
-| preload    | Preloads a class or variable. See [Classes as resources]().                                                                                                                                                                   |
-| await      | Waits for a signal or a coroutine to finish. See [Awaiting signals or coroutines]().                                                                                                                                          |
-| yield      | Previously used for coroutines. Kept as keyword for transition.                                                                                                                                                               |
-| assert     | Asserts a condition, logs error on failure. Ignored in non-debug builds. See [Assert keyword]().                                                                                                                              |
-| void       | Used to represent that a function does not return any value.                                                                                                                                                                  |
-| PI         | PI constant.                                                                                                                                                                                                                  |
-| TAU        | TAU constant.                                                                                                                                                                                                                 |
-| INF        | Infinity constant. Used for comparisons and as result of calculations.                                                                                                                                                        |
-| NAN        | NAN (not a number) constant. Used as impossible result from calculations.                                                                                                                                                     |
+| preload | Preloads a class or variable. See [Classes as resources](). |
+| await | Waits for a signal or a coroutine to finish. See [Awaiting signals or coroutines](). |
+| yield | Previously used for coroutines. Kept as keyword for transition. |
+| assert | Asserts a condition, logs error on failure. Ignored in non-debug builds. See [Assert keyword](). |
+| void | Used to represent that a function does not return any value. |
+| PI | PI constant. |
+| TAU | TAU constant. |
+| INF | Infinity constant. Used for comparisons and as result of calculations. |
+| NAN | NAN (not a number) constant. Used as impossible result from calculations. |
 
 ## Operators
 
@@ -176,68 +176,70 @@ The following is the list of supported operators and their precedence. All binar
 including the `**` operator. This means that `2 ** 2 ** 3` is equal to `(2 ** 2) ** 3`. Use parentheses to explicitly specify precedence you need, for
 example `2 ** (2 ** 3)`. The ternary `if/else` operator is right-associative.
 
-| **Operator**                                                                                                                                                                                                                                                                      | **Description**                                                                                                                                                                                                                                                                                                                                     |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `(` `)`                                                                                                                                                                                                                                                                           | Grouping (highest priority)<br/><br/>Parentheses are not really an operator, but allow you to explicitly specify<br/>the precedence of an operation.                                                                                                                                                                                                |
-| `x[index]`                                                                                                                                                                                                                                                                        | Subscription                                                                                                                                                                                                                                                                                                                                        |
-| `x.attribute`                                                                                                                                                                                                                                                                     | Attribute reference                                                                                                                                                                                                                                                                                                                                 |
-| `foo()`                                                                                                                                                                                                                                                                           | Function call                                                                                                                                                                                                                                                                                                                                       |
-| `await x`                                                                                                                                                                                                                                                                         | [Awaiting signals or coroutines]()                                                                                                                                                                                                                                                                                                                  |
-| `x is Node`<br/><br/><br/>`x is not Node`<br/><br/>                                                                                                                                                                                                                               | Type checking<br/><br/>See also [is_instance_of()](../../../classes/class_@gdscript.md#class-gdscript-method-is-instance-of)<br/>function.                                                                                                                                                                                                          |
-| `x ** y`                                                                                                                                                                                                                                                                          | Power<br/><br/>Multiplies `x` by itself `y` times, similar to calling<br/>[pow()](../../../classes/class_@globalscope.md#class-globalscope-method-pow) function.                                                                                                                                                                                    |
-| `~x`                                                                                                                                                                                                                                                                              | Bitwise NOT                                                                                                                                                                                                                                                                                                                                         |
-| `+x`<br/><br/><br/>`-x`<br/><br/>                                                                                                                                                                                                                                                 | Identity / Negation                                                                                                                                                                                                                                                                                                                                 |
-| `x * y`<br/><br/><br/>`x / y`<br/><br/><br/>`x % y`<br/><br/>                                                                                                                                                                                                                     | Multiplication / Division / Remainder<br/><br/>The `%` operator is additionally used for<br/>[format strings](gdscript_format_string.md#doc-gdscript-printf).<br/><br/>**Note:** These operators have the same behavior as C++, which may be<br/>unexpected for users coming from Python, JavaScript, etc. See a detailed<br/>note after the table. |
-| `x + y`<br/><br/><br/>`x - y`<br/><br/>                                                                                                                                                                                                                                           | Addition (or Concatenation) / Subtraction                                                                                                                                                                                                                                                                                                           |
-| `x << y`<br/><br/><br/>`x >> y`<br/><br/>                                                                                                                                                                                                                                         | Bit shifting                                                                                                                                                                                                                                                                                                                                        |
-| `x & y`                                                                                                                                                                                                                                                                           | Bitwise AND                                                                                                                                                                                                                                                                                                                                         |
-| `x ^ y`                                                                                                                                                                                                                                                                           | Bitwise XOR                                                                                                                                                                                                                                                                                                                                         |
-| `x | y`                                                                                                                                                                                                                                                                           | Bitwise OR                                                                                                                                                                                                                                                                                                                                          |
-| `x == y`<br/><br/><br/>`x != y`<br/><br/><br/>`x < y`<br/><br/><br/>`x > y`<br/><br/><br/>`x <= y`<br/><br/><br/>`x >= y`<br/><br/>                                                                                                                                               | Comparison<br/><br/>See a detailed note after the table.                                                                                                                                                                                                                                                                                            |
-| `x in y`<br/><br/><br/>`x not in y`<br/><br/>                                                                                                                                                                                                                                     | Inclusion checking<br/><br/>`in` is also used with the [for]() keyword as part of the syntax.                                                                                                                                                                                                                                                       |
-| `not x`<br/><br/><br/>`!x`<br/><br/>                                                                                                                                                                                                                                              | Boolean NOT and its [unrecommended](gdscript_styleguide.md#boolean-operators) alias                                                                                                                                                                                                                                                                 |
-| `x and y`<br/><br/><br/>`x && y`<br/><br/>                                                                                                                                                                                                                                        | Boolean AND and its [unrecommended](gdscript_styleguide.md#boolean-operators) alias                                                                                                                                                                                                                                                                 |
-| `x or y`<br/><br/><br/>`x || y`<br/><br/>                                                                                                                                                                                                                                         | Boolean OR and its [unrecommended](gdscript_styleguide.md#boolean-operators) alias                                                                                                                                                                                                                                                                  |
-| `true_expr if cond else false_expr`                                                                                                                                                                                                                                               | Ternary if/else                                                                                                                                                                                                                                                                                                                                     |
-| `x as Node`                                                                                                                                                                                                                                                                       | [Type casting]()<br/><br/><a id="casting"></a>                                                                                                                                                                                                                                                                                                      |
-| `x = y`<br/><br/><br/>`x += y`<br/><br/><br/>`x -= y`<br/><br/><br/>`x *= y`<br/><br/><br/>`x /= y`<br/><br/><br/>`x **= y`<br/><br/><br/>`x %= y`<br/><br/><br/>`x &= y`<br/><br/><br/>`x |= y`<br/><br/><br/>`x ^= y`<br/><br/><br/>`x <<= y`<br/><br/><br/>`x >>= y`<br/><br/> | Assignment (lowest priority)<br/><br/>You cannot use an assignment operator inside an expression.                                                                                                                                                                                                                                                   |
+| **Operator** | **Description** |
+|---|---|
+| `(` `)` | Grouping (highest priority)<br/><br/>Parentheses are not really an operator, but allow you to explicitly specify<br/>the precedence of an operation. |
+| `x[index]` | Subscription |
+| `x.attribute` | Attribute reference |
+| `foo()` | Function call |
+| `await x` | [Awaiting signals or coroutines]() |
+| `x is Node`<br/><br/><br/>`x is not Node`<br/><br/> | Type checking<br/><br/>See also is_instance_of()<br/>function. |
+| `x ** y` | Power<br/><br/>Multiplies `x` by itself `y` times, similar to calling<br/>pow() function. |
+| `~x` | Bitwise NOT |
+| `+x`<br/><br/><br/>`-x`<br/><br/> | Identity / Negation |
+| `x * y`<br/><br/><br/>`x / y`<br/><br/><br/>`x % y`<br/><br/> | Multiplication / Division / Remainder<br/><br/>The `%` operator is additionally used for<br/>[format strings](gdscript_format_string.md).<br/><br/>**Note:** These operators have the same behavior as C++, which may be<br/>unexpected for users coming from Python, JavaScript, etc. See a detailed<br/>note after the table. |
+| `x + y`<br/><br/><br/>`x - y`<br/><br/> | Addition (or Concatenation) / Subtraction |
+| `x << y`<br/><br/><br/>`x >> y`<br/><br/> | Bit shifting |
+| `x & y` | Bitwise AND |
+| `x ^ y` | Bitwise XOR |
+| `x | y` | Bitwise OR |
+| `x == y`<br/><br/><br/>`x != y`<br/><br/><br/>`x < y`<br/><br/><br/>`x > y`<br/><br/><br/>`x <= y`<br/><br/><br/>`x >= y`<br/><br/> | Comparison<br/><br/>See a detailed note after the table. |
+| `x in y`<br/><br/><br/>`x not in y`<br/><br/> | Inclusion checking<br/><br/>`in` is also used with the [for]() keyword as part of the syntax. |
+| `not x`<br/><br/><br/>`!x`<br/><br/> | Boolean NOT and its [unrecommended](gdscript_styleguide.md) alias |
+| `x and y`<br/><br/><br/>`x && y`<br/><br/> | Boolean AND and its [unrecommended](gdscript_styleguide.md) alias |
+| `x or y`<br/><br/><br/>`x || y`<br/><br/> | Boolean OR and its [unrecommended](gdscript_styleguide.md) alias |
+| `true_expr if cond else false_expr` | Ternary if/else |
+| `x as Node` | [Type casting]()<br/><br/><a id="casting"></a> |
+| `x = y`<br/><br/><br/>`x += y`<br/><br/><br/>`x -= y`<br/><br/><br/>`x *= y`<br/><br/><br/>`x /= y`<br/><br/><br/>`x **= y`<br/><br/><br/>`x %= y`<br/><br/><br/>`x &= y`<br/><br/><br/>`x |= y`<br/><br/><br/>`x ^= y`<br/><br/><br/>`x <<= y`<br/><br/><br/>`x >>= y`<br/><br/> | Assignment (lowest priority)<br/><br/>You cannot use an assignment operator inside an expression. |
 
 #### NOTE
 The behavior of some operators may differ from what you expect:
 
-1. If both operands of the `/` operator are [int](../../../classes/class_int.md#class-int), then integer division is performed instead of fractional. For example `5 / 2 == 2`, not `2.5`.
-   If this is not desired, use at least one [float](../../../classes/class_float.md#class-float) literal (`x / 2.0`), cast (`float(x) / y`), or multiply by `1.0` (`x * 1.0 / y`).
-2. The `%` operator is only available for ints, for floats use the [fmod()](../../../classes/class_@globalscope.md#class-globalscope-method-fmod) function.
+1. If both operands of the `/` operator are int, then integer division is performed instead of fractional. For example `5 / 2 == 2`, not `2.5`.
+   If this is not desired, use at least one float literal (`x / 2.0`), cast (`float(x) / y`), or multiply by `1.0` (`x * 1.0 / y`).
+2. The `%` operator is only available for ints, for floats use the fmod() function.
 3. For negative values, the `%` operator and `fmod()` use [truncation](https://en.wikipedia.org/wiki/Truncation) instead of rounding towards negative infinity.
-   This means that the remainder has a sign. If you need the remainder in a mathematical sense, use the [posmod()](../../../classes/class_@globalscope.md#class-globalscope-method-posmod) and
-   [fposmod()](../../../classes/class_@globalscope.md#class-globalscope-method-fposmod) functions instead.
+   This means that the remainder has a sign. If you need the remainder in a mathematical sense, use the posmod() and
+   fposmod() functions instead.
 4. The `==` and `!=` operators sometimes allow you to compare values of different types (for example, `1 == 1.0` is true), but in other cases it can cause
-   a runtime error. If you're not sure about the types of the operands, you can safely use the [is_same()](../../../classes/class_@globalscope.md#class-globalscope-method-is-same) function
-   (but note that it is more strict about types and references). To compare floats, use the [is_equal_approx()](../../../classes/class_@globalscope.md#class-globalscope-method-is-equal-approx)
-   and [is_zero_approx()](../../../classes/class_@globalscope.md#class-globalscope-method-is-zero-approx) functions instead.
+   a runtime error. If you're not sure about the types of the operands, you can safely use the is_same() function
+   (but note that it is more strict about types and references). To compare floats, use the is_equal_approx()
+   and is_zero_approx() functions instead.
 
 ## Literals
 
-| **Example(s)**              | **Description**                                                     |
-|-----------------------------|---------------------------------------------------------------------|
-| `null`                      | Null value                                                          |
-| `false`, `true`             | Boolean values                                                      |
-| `45`                        | Base 10 integer                                                     |
-| `0x8f51`                    | Base 16 (hexadecimal) integer                                       |
-| `0b101010`                  | Base 2 (binary) integer                                             |
-| `3.14`, `58.1e-10`          | Floating-point number (real)                                        |
-| `"Hello"`, `'Hi'`           | Regular strings                                                     |
-| `"""Hello"""`, `'''Hi'''`   | Triple-quoted regular strings                                       |
-| `r"Hello"`, `r'Hi'`         | Raw strings                                                         |
-| `r"""Hello"""`, `r'''Hi'''` | Triple-quoted raw strings                                           |
-| `&"name"`                   | [StringName](../../../classes/class_stringname.md#class-stringname) |
-| `^"Node/Label"`             | [NodePath](../../../classes/class_nodepath.md#class-nodepath)       |
+| | |
+|---|---|
+| **Example(s)** | **Description** |
+| `null` | Null value |
+| `false`, `true` | Boolean values |
+| `45` | Base 10 integer |
+| `0x8f51` | Base 16 (hexadecimal) integer |
+| `0b101010` | Base 2 (binary) integer |
+| `3.14`, `58.1e-10` | Floating-point number (real) |
+| `"Hello"`, `'Hi'` | Regular strings |
+| `"""Hello"""`, `'''Hi'''` | Triple-quoted regular strings |
+| `r"Hello"`, `r'Hi'` | Raw strings |
+| `r"""Hello"""`, `r'''Hi'''` | Triple-quoted raw strings |
+| `&"name"` | StringName |
+| `^"Node/Label"` | NodePath |
 
 There are also two constructs that look like literals, but actually are not:
 
-| **Example**   | **Description**                         |
-|---------------|-----------------------------------------|
-| `$NodePath`   | Shorthand for `get_node("NodePath")`    |
+| | |
+|---|---|
+| **Example** | **Description** |
+| `$NodePath` | Shorthand for `get_node("NodePath")` |
 | `%UniqueNode` | Shorthand for `get_node("%UniqueNode")` |
 
 Integers and floats can have their numbers separated with `_` to make them more readable.
@@ -252,20 +254,21 @@ The following ways to write numbers are all valid:
 
 **Regular string literals** can contain the following escape sequences:
 
-| **Escape sequence**   | **Expands to**                                                            |
-|-----------------------|---------------------------------------------------------------------------|
-| `\n`                  | Newline (line feed)                                                       |
-| `\t`                  | Horizontal tab character                                                  |
-| `\r`                  | Carriage return                                                           |
-| `\a`                  | Alert (beep/bell)                                                         |
-| `\b`                  | Backspace                                                                 |
-| `\f`                  | Formfeed page break                                                       |
-| `\v`                  | Vertical tab character                                                    |
-| `\"`                  | Double quote                                                              |
-| `\'`                  | Single quote                                                              |
-| `\\`                  | Backslash                                                                 |
-| `\uXXXX`              | UTF-16 Unicode codepoint<br/>`XXXX`<br/>(hexadecimal, case-insensitive)   |
-| `\UXXXXXX`            | UTF-32 Unicode codepoint<br/>`XXXXXX`<br/>(hexadecimal, case-insensitive) |
+| | |
+|---|---|
+| **Escape sequence** | **Expands to** |
+| `\n` | Newline (line feed) |
+| `\t` | Horizontal tab character |
+| `\r` | Carriage return |
+| `\a` | Alert (beep/bell) |
+| `\b` | Backspace |
+| `\f` | Formfeed page break |
+| `\v` | Vertical tab character |
+| `\"` | Double quote |
+| `\'` | Single quote |
+| `\\` | Backslash |
+| `\uXXXX` | UTF-16 Unicode codepoint<br/>`XXXX`<br/>(hexadecimal, case-insensitive) |
+| `\UXXXXXX` | UTF-32 Unicode codepoint<br/>`XXXXXX`<br/>(hexadecimal, case-insensitive) |
 
 There are two ways to represent an escaped Unicode character above `0xFFFF`:
 
@@ -295,7 +298,7 @@ of backslashes at the end of a string or have an unescaped opening quote inside 
 However, in practice this doesn't matter since you can use a different quote type
 or use concatenation with a regular string literal.
 
-GDScript also supports [format strings](gdscript_format_string.md#doc-gdscript-printf).
+GDScript also supports [format strings](gdscript_format_string.md).
 
 ## Annotations
 
@@ -305,7 +308,7 @@ how the script is treated by the Godot editor and the GDScript compiler.
 
 Every annotation starts with the `@` character and is specified by a name. A
 detailed description and example for each annotation can be found inside the
-[GDScript class reference](../../../classes/class_@gdscript.md#class-gdscript).
+GDScript class reference.
 
 For instance, you can use it to export a value to the editor:
 
@@ -314,7 +317,7 @@ For instance, you can use it to export a value to the editor:
 var ranged_var: int = 50
 ```
 
-For more information about exporting properties, read the [GDScript exports](gdscript_exports.md#doc-gdscript-exports)
+For more information about exporting properties, read the [GDScript exports](gdscript_exports.md)
 article.
 
 Any constant expression compatible with the required argument type can be passed as an annotation argument value:
@@ -397,12 +400,36 @@ considered a comment.
 # This is a comment.
 ```
 
+#### TIP
+In the Godot script editor, special keywords are highlighted within comments
+to bring the user's attention to specific comments:
+
+- **Critical**  *(appears in red)*: `ALERT`, `ATTENTION`, `CAUTION`,
+  `CRITICAL`, `DANGER`, `SECURITY`
+- **Warning**  *(appears in yellow)*: `BUG`, `DEPRECATED`, `FIXME`,
+  `HACK`, `TASK`, `TBD`, `TODO`, `WARNING`
+- **Notice**  *(appears in green)*: `INFO`, `NOTE`, `NOTICE`, `TEST`,
+  `TESTING`
+
+These keywords are case-sensitive, so they must be written in uppercase for them
+to be recognized:
+
+```gdscript
+# In the example below, "TODO" will appear in yellow by default.
+# The `:` symbol after the keyword is not required, but it's often used.
+
+# TODO: Add more items for the player to choose from.
+```
+
+The list of highlighted keywords and their colors can be changed in the **Text
+Editor > Theme > Comment Markers** section of the Editor Settings.
+
 Use two hash symbols (`##`) instead of one (`#`) to add a *documentation
 comment*, which will appear in the script documentation and in the inspector
 description of an exported variable. Documentation comments must be placed
 directly *above* a documentable item (such as a member variable), or at the top
 of a file. Dedicated formatting options are also available. See
-[GDScript documentation comments](gdscript_documentation_comments.md#doc-gdscript-documentation-comments) for details.
+[GDScript documentation comments](gdscript_documentation_comments.md) for details.
 
 ```gdscript
 ## This comment will appear in the script documentation.
@@ -435,6 +462,13 @@ The syntax is as follows:
 ...
 #endregion
 ```
+
+#### TIP
+To create a code region quickly, select several lines in the script editor,
+right-click the selection then choose **Create Code Region**. The region
+description will be selected automatically for editing.
+
+It is possible to nest code regions within other code regions.
 
 Here's a concrete usage example of code regions:
 
@@ -510,117 +544,117 @@ be assigned any other value.
 
 Only types that inherit from Object can have a `null` value
 (Object is therefore called a "nullable" type).
-[Variant types](../../../engine_details/architecture/variant_class.md#doc-variant-class) must have a valid value at all times,
+[Variant types](../../../engine_details/architecture/variant_class.md) must have a valid value at all times,
 and therefore cannot have a `null` value.
 
-#### [bool](../../../classes/class_bool.md#class-bool)
+#### bool
 
 Short for "boolean", it can only contain `true` or `false`.
 
-#### [int](../../../classes/class_int.md#class-int)
+#### int
 
 Short for "integer", it stores whole numbers (positive and negative).
 It is stored as a 64-bit value, equivalent to `int64_t` in C++.
 
-#### [float](../../../classes/class_float.md#class-float)
+#### float
 
 Stores real numbers, including decimals, using floating-point values.
 It is stored as a 64-bit value, equivalent to `double` in C++.
 Note: Currently, data structures such as `Vector2`, `Vector3`, and
 `PackedFloat32Array` store 32-bit single-precision `float` values.
 
-#### [String](../../../classes/class_string.md#class-string)
+#### String
 
 A sequence of characters in [Unicode format](https://en.wikipedia.org/wiki/Unicode).
 
-#### [StringName](../../../classes/class_stringname.md#class-stringname)
+#### StringName
 
 An immutable string that allows only one instance of each name. They are slower to
 create and may result in waiting for locks when multithreading. In exchange, they're
 very fast to compare, which makes them good candidates for dictionary keys.
 
-#### [NodePath](../../../classes/class_nodepath.md#class-nodepath)
+#### NodePath
 
 A pre-parsed path to a node or a node property.  It can be
 easily assigned to, and from, a String. They are useful to interact with
-the tree to get a node, or affecting properties like with [Tweens](../../../classes/class_tween.md#class-tween).
+the tree to get a node, or affecting properties like with Tweens.
 
 ### Vector built-in types
 
-#### [Vector2](../../../classes/class_vector2.md#class-vector2)
+#### Vector2
 
 2D vector type containing `x` and `y` fields. Can also be
 accessed as an array.
 
-#### [Vector2i](../../../classes/class_vector2i.md#class-vector2i)
+#### Vector2i
 
 Same as a Vector2 but the components are integers. Useful for representing
 items in a 2D grid.
 
-#### [Rect2](../../../classes/class_rect2.md#class-rect2)
+#### Rect2
 
 2D Rectangle type containing two vectors fields: `position` and `size`.
 Also contains an `end` field which is `position + size`.
 
-#### [Vector3](../../../classes/class_vector3.md#class-vector3)
+#### Vector3
 
 3D vector type containing `x`, `y` and `z` fields. This can also
 be accessed as an array.
 
-#### [Vector3i](../../../classes/class_vector3i.md#class-vector3i)
+#### Vector3i
 
 Same as Vector3 but the components are integers. Can be use for indexing items
 in a 3D grid.
 
-#### [Transform2D](../../../classes/class_transform2d.md#class-transform2d)
+#### Transform2D
 
 3×2 matrix used for 2D transforms.
 
-#### [Plane](../../../classes/class_plane.md#class-plane)
+#### Plane
 
 3D Plane type in normalized form that contains a `normal` vector field
 and a `d` scalar distance.
 
-#### [Quaternion](../../../classes/class_quaternion.md#class-quaternion)
+#### Quaternion
 
 Quaternion is a datatype used for representing a 3D rotation. It's
 useful for interpolating rotations.
 
-#### [AABB](../../../classes/class_aabb.md#class-aabb)
+#### AABB
 
 Axis-aligned bounding box (or 3D box) contains 2 vectors fields: `position`
 and `size`. Also contains an `end` field which is
 `position + size`.
 
-#### [Basis](../../../classes/class_basis.md#class-basis)
+#### Basis
 
 3x3 matrix used for 3D rotation and scale. It contains 3 vector fields
 (`x`, `y` and `z`) and can also be accessed as an array of 3D
 vectors.
 
-#### [Transform3D](../../../classes/class_transform3d.md#class-transform3d)
+#### Transform3D
 
 3D Transform contains a Basis field `basis` and a Vector3 field
 `origin`.
 
 ### Engine built-in types
 
-#### [Color](../../../classes/class_color.md#class-color)
+#### Color
 
 Color data type contains `r`, `g`, `b`, and `a` fields. It can
 also be accessed as `h`, `s`, and `v` for hue/saturation/value.
 
-#### [RID](../../../classes/class_rid.md#class-rid)
+#### RID
 
 Resource ID (RID). Servers use generic RIDs to reference opaque data.
 
-#### [Object](../../../classes/class_object.md#class-object)
+#### Object
 
 Base class for anything that is not a built-in type.
 
 ### Container built-in types
 
-#### [Array](../../../classes/class_array.md#class-array)
+#### Array
 
 Generic sequence of arbitrary object types, including other arrays or dictionaries (see below).
 The array can resize dynamically. Arrays are indexed starting from index `0`.
@@ -663,7 +697,7 @@ that it can reference to. Therefore, you **cannot** assign an array with a diffe
 even if the type is a subtype of the required type.
 
 If you want to *convert* a typed array, you can create a new array and use the
-[Array.assign()](../../../classes/class_array.md#class-array-method-assign) method:
+Array.assign() method:
 
 ```gdscript
 var a: Array[Node2D] = [Node2D.new()]
@@ -688,8 +722,8 @@ PackedArrays are generally faster to iterate on and modify compared to a typed
 Array of the same type (e.g. PackedInt64Array versus Array[int]) and consume
 less memory. In the worst case, they are expected to be as fast as an untyped
 Array. Conversely, non-Packed Arrays (typed or not) have extra convenience
-methods such as [Array.map](../../../classes/class_array.md#class-array-method-map) that PackedArrays
-lack. Consult the [class reference](../../../classes/class_packedfloat32array.md#class-packedfloat32array) for details
+methods such as Array.map that PackedArrays
+lack. Consult the class reference for details
 on the methods available. Typed Arrays are generally faster to iterate on and
 modify than untyped Arrays.
 
@@ -705,18 +739,18 @@ operations a lot). If the data you will store is of a known type (including
 your own defined classes), prefer to use a typed Array as it may yield better
 performance in iteration and modification compared to an untyped Array.
 
-- [PackedByteArray](../../../classes/class_packedbytearray.md#class-packedbytearray): An array of bytes (integers from 0 to 255).
-- [PackedInt32Array](../../../classes/class_packedint32array.md#class-packedint32array): An array of 32-bit integers.
-- [PackedInt64Array](../../../classes/class_packedint64array.md#class-packedint64array): An array of 64-bit integers.
-- [PackedFloat32Array](../../../classes/class_packedfloat32array.md#class-packedfloat32array): An array of 32-bit floats.
-- [PackedFloat64Array](../../../classes/class_packedfloat64array.md#class-packedfloat64array): An array of 64-bit floats.
-- [PackedStringArray](../../../classes/class_packedstringarray.md#class-packedstringarray): An array of strings.
-- [PackedVector2Array](../../../classes/class_packedvector2array.md#class-packedvector2array): An array of [Vector2](../../../classes/class_vector2.md#class-vector2) values.
-- [PackedVector3Array](../../../classes/class_packedvector3array.md#class-packedvector3array): An array of [Vector3](../../../classes/class_vector3.md#class-vector3) values.
-- [PackedVector4Array](../../../classes/class_packedvector4array.md#class-packedvector4array): An array of [Vector4](../../../classes/class_vector4.md#class-vector4) values.
-- [PackedColorArray](../../../classes/class_packedcolorarray.md#class-packedcolorarray): An array of [Color](../../../classes/class_color.md#class-color) values.
+- PackedByteArray: An array of bytes (integers from 0 to 255).
+- PackedInt32Array: An array of 32-bit integers.
+- PackedInt64Array: An array of 64-bit integers.
+- PackedFloat32Array: An array of 32-bit floats.
+- PackedFloat64Array: An array of 64-bit floats.
+- PackedStringArray: An array of strings.
+- PackedVector2Array: An array of Vector2 values.
+- PackedVector3Array: An array of Vector3 values.
+- PackedVector4Array: An array of Vector4 values.
+- PackedColorArray: An array of Color values.
 
-#### [Dictionary](../../../classes/class_dictionary.md#class-dictionary)
+#### Dictionary
 
 Associative container which contains values referenced by unique keys.
 
@@ -763,10 +797,10 @@ print(d[test])
 
 #### NOTE
 The bracket syntax can be used to access properties of any
-[Object](../../../classes/class_object.md#class-object), not just Dictionaries. Keep in mind it will cause a
+Object, not just Dictionaries. Keep in mind it will cause a
 script error when attempting to index a non-existing property. To avoid
-this, use the [Object.get()](../../../classes/class_object.md#class-object-method-get) and
-[Object.set()](../../../classes/class_object.md#class-object-method-set) methods instead.
+this, use the Object.get() and
+Object.set() methods instead.
 
 #### Typed dictionaries
 
@@ -794,14 +828,14 @@ var f: Dictionary[Variant, bool]
 
 `Dictionary` and `Dictionary[Variant, Variant]` are the same thing.
 
-#### [Signal](../../../classes/class_signal.md#class-signal)
+#### Signal
 
 A signal is a message that can be emitted by an object to those who want to
 listen to it. The Signal type can be used for passing the emitter around.
 
 Signals are better used by getting them from actual objects, e.g. `$Button.button_up`.
 
-#### [Callable](../../../classes/class_callable.md#class-callable)
+#### Callable
 
 Contains an object and a function, which is useful for passing functions as
 values (e.g. when connecting to signals).
@@ -864,7 +898,7 @@ at all. Therefore, inference is not allowed by default for `Variant`,
 since it's likely a mistake.
 
 You can turn off this check, or make it only a warning, by changing it in
-the project settings. See [GDScript warning system](warning_system.md#doc-gdscript-warning-system) for details.
+the project settings. See [GDScript warning system](warning_system.md) for details.
 
 ### Initialization order
 
@@ -1001,7 +1035,7 @@ func _ready():
 #### NOTE
 When referencing a static variable from a tool script, the other script
 containing the static variable **must** also be a tool script.
-See [Running code in the editor](../../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor-important-information)
+See [Running code in the editor](../../plugins/running_code_in_the_editor.md)
 for details.
 
 ### `@static_unload` annotation
@@ -1009,7 +1043,7 @@ for details.
 Since GDScript classes are resources, having static variables in a script prevents it from being unloaded
 even if there are no more instances of that class and no other references left. This can be important
 if static variables store large amounts of data or hold references to other project resources, such as scenes.
-You should clean up this data manually, or use the [@static_unload](../../../classes/class_@gdscript.md#class-gdscript-annotation-static-unload)
+You should clean up this data manually, or use the @static_unload
 annotation if static variables don't store important data and can be reset.
 
 #### WARNING
@@ -1116,7 +1150,7 @@ const TILE_TELEPORT = 3
 ```
 
 If you pass a name to the enum, it will put all the keys inside a constant
-[Dictionary](../../../classes/class_dictionary.md#class-dictionary) of that name. This means all constant methods of
+Dictionary of that name. This means all constant methods of
 a dictionary can also be used with a named enum. This only works for
 GDScript enums, not for enums from built-in classes.
 
@@ -1232,7 +1266,7 @@ valid value to return.
 
 ### Referencing functions
 
-Functions are first-class values in terms of the [Callable](../../../classes/class_callable.md#class-callable) object.
+Functions are first-class values in terms of the Callable object.
 Referencing a function by name without calling it will automatically generate the proper
 callable. This can be used to pass functions as arguments.
 
@@ -1253,14 +1287,14 @@ func _ready() -> void:
 ```
 
 #### NOTE
-Callables **must** be called with the [call()](../../../classes/class_callable.md#class-callable-method-call) method.
+Callables **must** be called with the call() method.
 You cannot use the `()` operator directly. This behavior is implemented to avoid
 performance issues on direct function calls.
 
 ### Lambda functions
 
 Lambda functions allow you to declare functions that do not belong to a class. Instead, a
-[Callable](../../../classes/class_callable.md#class-callable) object is created and assigned to a variable directly.
+Callable object is created and assigned to a variable directly.
 This can be useful to create callables to pass around without polluting the class scope.
 
 ```gdscript
@@ -1268,7 +1302,7 @@ var lambda = func (x):
     print(x)
 ```
 
-To call the created lambda you can use the [call()](../../../classes/class_callable.md#class-callable-method-call) method:
+To call the created lambda you can use the call() method:
 
 ```gdscript
 lambda.call(42) # Prints `42`.
@@ -1459,8 +1493,8 @@ an assignment.
 directly referring to symbols available in the current script. However, `self`
 also allows you to access properties, methods, and other names that are defined
 dynamically (i.e. are expected to exist in subtypes of the current class, or are
-provided using [\_set()](../../../classes/class_object.md#class-object-private-method-set) and/or
-[\_get()](../../../classes/class_object.md#class-object-private-method-get)).
+provided using \_set() and/or
+\_get()).
 
 ```gdscript
 extends Node
@@ -1830,7 +1864,14 @@ class_name Item
 extends Node
 ```
 
-![image](img/class_name_editor_register_example.png)
+![](img/class_name_editor_register_example.png)
+
+#### TIP
+SVG images that are used as custom node icons should have the
+**Editor > Scale With Editor Scale** and **Editor > Convert Icons With Editor Theme**
+[import options](../../assets_pipeline/importing_images.md) enabled. This allows
+icons to follow the editor's scale and theming settings if the icons are designed with
+the same color palette as Godot's own icons.
 
 Here's a class file example:
 
@@ -1900,6 +1941,10 @@ or the inheriting class must be marked as abstract. If a class has at least one
 abstract method (either its own or an unimplemented inherited one),
 then it must also be marked as abstract. However, the reverse is not true:
 an abstract class is allowed to have no abstract methods.
+
+#### TIP
+If you want to declare a method as optional to be overridden, you should use
+a non-abstract method and provide a default implementation.
 
 For example, you could have an abstract class called `Shape` that defines
 an abstract method called `draw()`. You can then create subclasses like `Circle`
@@ -1985,7 +2030,7 @@ extends "somefile.gd".SomeInnerClass
 
 #### NOTE
 If inheritance is not explicitly defined, the class will default to inheriting
-[RefCounted](../../../classes/class_refcounted.md#class-refcounted).
+RefCounted.
 
 To check if a given instance inherits from a given class,
 the `is` keyword can be used:
@@ -2142,7 +2187,7 @@ func _init():
 
 ### Classes as resources
 
-Classes stored as files are treated as [GDScripts](../../../classes/class_gdscript.md#class-gdscript). They
+Classes stored as files are treated as GDScripts. They
 must be loaded from disk to access them in other classes. This is done using
 either the `load` or `preload` functions (see below). Instancing of a loaded
 class resource is done by calling the `new` function on the class object:
@@ -2163,7 +2208,7 @@ func _init():
 ## Exports
 
 #### NOTE
-Documentation about exports has been moved to [GDScript exported properties](gdscript_exports.md#doc-gdscript-exports).
+Documentation about exports has been moved to [GDScript exported properties](gdscript_exports.md).
 
 ## Properties (setters and getters)
 
@@ -2271,7 +2316,7 @@ func _ready():
     print("Hello")
 ```
 
-See [Running code in the editor](../../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor) for more information.
+See [Running code in the editor](../../plugins/running_code_in_the_editor.md) for more information.
 
 #### WARNING
 Be cautious when freeing nodes with `queue_free()` or `free()`
@@ -2283,20 +2328,20 @@ crashing the editor.
 
 Godot implements reference counting to free certain instances that are no longer
 used, instead of a garbage collector, or requiring purely manual management.
-Any instance of the [RefCounted](../../../classes/class_refcounted.md#class-refcounted) class (or any class that inherits
-it, such as [Resource](../../../classes/class_resource.md#class-resource)) will be freed automatically when no longer
-in use. For an instance of any class that is not a [RefCounted](../../../classes/class_refcounted.md#class-refcounted)
-(such as [Node](../../../classes/class_node.md#class-node) or the base [Object](../../../classes/class_object.md#class-object) type), it will
+Any instance of the RefCounted class (or any class that inherits
+it, such as Resource) will be freed automatically when no longer
+in use. For an instance of any class that is not a RefCounted
+(such as Node or the base Object type), it will
 remain in memory until it is deleted with `free()` (or `queue_free()`
 for Nodes).
 
 #### NOTE
-If a [Node](../../../classes/class_node.md#class-node) is deleted via `free()` or `queue_free()`,
+If a Node is deleted via `free()` or `queue_free()`,
 all of its children will also recursively be deleted.
 
-To avoid reference cycles that can't be freed, a [WeakRef](../../../classes/class_weakref.md#class-weakref)
+To avoid reference cycles that can't be freed, a WeakRef
 function is provided for creating weak references, which allow access
-to the object without preventing a [RefCounted](../../../classes/class_refcounted.md#class-refcounted) from freeing.
+to the object without preventing a RefCounted from freeing.
 Here is an example:
 
 ```gdscript
@@ -2342,7 +2387,7 @@ pattern. For more information, read the [Observer tutorial](https://gameprogramm
 Game Programming Patterns ebook.
 
 You can connect these signals to methods the same way you connect built-in
-signals of nodes like [Button](../../../classes/class_button.md#class-button) or [RigidBody3D](../../../classes/class_rigidbody3d.md#class-rigidbody3d).
+signals of nodes like Button or RigidBody3D.
 
 In the example below, we connect the `health_depleted` signal from a
 `Character` node to a `Game` node. When the `Character` node emits the
@@ -2367,9 +2412,9 @@ to react to health changes with an animation, but we want to keep the user
 interface separate from the player in our scene tree.
 
 In our `character.gd` script, we define a `health_changed` signal and emit
-it with [Signal.emit()](../../../classes/class_signal.md#class-signal-method-emit), and from
+it with Signal.emit(), and from
 a `Game` node higher up our scene tree, we connect it to the `Lifebar` using
-the [Signal.connect()](../../../classes/class_signal.md#class-signal-method-connect) method:
+the Signal.connect() method:
 
 ```gdscript
 # character.gd
@@ -2435,10 +2480,10 @@ These arguments show up in the editor's Signals dock, and Godot can use them to
 generate callback functions for you. However, you can still emit any number of
 arguments when you emit signals; it's up to you to emit the correct values.
 
-![image](img/gdscript_basics_signals_node_tab_1.png)
+![](img/gdscript_basics_signals_node_tab_1.png)
 
 You can also create copies of GDScript Callable objects which accept additional
-arguments using [Callable.bind()](../../../classes/class_callable.md#class-callable-method-bind). This
+arguments using Callable.bind(). This
 allows you to add extra information to the connection if the emitted signal
 itself doesn't give you access to all the data that you need.
 

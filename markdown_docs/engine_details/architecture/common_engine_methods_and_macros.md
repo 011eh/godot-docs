@@ -40,7 +40,7 @@ described below.
 
 ## Format a string
 
-The `vformat()` function returns a formatted [String](../../classes/class_string.md#class-string). It behaves
+The `vformat()` function returns a formatted String. It behaves
 in a way similar to C's `sprintf()`:
 
 ```cpp

@@ -2,12 +2,12 @@
 
 When adding custom full screen effects to your XR application, one approach is
 using a full screen quad and applying effects to that quad's shader.
-Add a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) node
-to your scene as a child of your [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d),
-and set the `mesh` property to a [QuadMesh](../../classes/class_quadmesh.md#class-quadmesh).
+Add a MeshInstance3D node
+to your scene as a child of your XRCamera3D,
+and set the `mesh` property to a QuadMesh.
 Set the width and height of the quad to `2`.
 
-![image](img/xr_full_screen_effects_starting_quad.webp)
+![](img/xr_full_screen_effects_starting_quad.webp)
 
 You can then add a shader to your quad to make it cover the screen. This is done by setting the
 vertex shader's `POSITION` built-in to `vec4(VERTEX.xy, 1.0, 1.0)`.
@@ -19,7 +19,7 @@ The left captures are an unmodified shader; the right captures adjust the full s
 While the capture on the left is centered in the render target, it is off-center in the headset view.
 But, after applying the projection matrix, we see that the effect is centered in the headset itself.
 
-![image](img/xr_full_screen_effects_vignette_before_after.webp)
+![](img/xr_full_screen_effects_vignette_before_after.webp)
 
 ## Applying the projection matrix
 
@@ -28,7 +28,7 @@ needs to take the asymmetric field of view into account. To do this while also e
 has full coverage of the entire render target, we can subdivide the quad and apply the projection matrix
 to the inner vertices. Let's increase the subdivide width and depth of the quad.
 
-![image](img/xr_full_screen_effects_ending_quad.webp)
+![](img/xr_full_screen_effects_ending_quad.webp)
 
 Then, in the vertex function of our shader, we apply an offset from the projection matrix to
 the inner vertices. Here's an example of how you might do this with the above simple vignette shader:

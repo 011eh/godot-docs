@@ -1,7 +1,7 @@
 # Mesh level of detail (LOD)
 
 Level of detail (LOD) is one of the most important ways to optimize rendering
-performance in a 3D project, along with [Occlusion culling](occlusion_culling.md#doc-occlusion-culling).
+performance in a 3D project, along with [Occlusion culling](occlusion_culling.md).
 
 On this page, you'll learn:
 
@@ -41,13 +41,17 @@ will be used when the camera is far away from the object:
 
 ![From most detailed (left) to least detailed (right), shaded view](img/mesh_lod_comparison_shaded.png)
 
+*From most detailed (left) to least detailed (right), shaded view*
+
 Here's the same image with wireframe rendering to make the decimation easier to see:
 
 ![From most detailed (left) to least detailed (right), wireframe view](img/mesh_lod_comparison_wireframe.png)
 
+*From most detailed (left) to least detailed (right), wireframe view*
+
 #### SEE ALSO
 If you need to manually configure level of detail with artist-created meshes,
-use [Visibility ranges (HLOD)](visibility_ranges.md#doc-visibility-ranges) instead of automatic mesh LOD.
+use [Visibility ranges (HLOD)](visibility_ranges.md) instead of automatic mesh LOD.
 
 ## Generating mesh LOD
 
@@ -67,6 +71,8 @@ click **Reimport**:
 
 ![Changing the import type on an OBJ file in the Import dock](img/mesh_lod_obj_import.png)
 
+*Changing the import type on an OBJ file in the Import dock*
+
 This will require restarting the editor after clicking **Reimport**.
 
 #### NOTE
@@ -79,7 +85,7 @@ generation for it in the Import dock. This will also speed up resource
 importing. This can be done globally in the 3D scene's import options, or on
 a per-mesh basis using the Advanced Import Settings dialog.
 
-See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/import_configuration.md#doc-importing-3d-scenes-using-the-import-dock)
+See [Importing 3D scenes](../assets_pipeline/importing_3d_scenes/import_configuration.md)
 for more information.
 
 ## Comparing mesh LOD visuals and performance
@@ -90,6 +96,8 @@ in the top-left corner of the 3D viewport (labeled **Perspective** or
 **Orthogonal** depending on camera mode):
 
 ![Disabling mesh LOD in the 3D viewport's top-left menu](img/mesh_lod_disable_lod.png)
+
+*Disabling mesh LOD in the 3D viewport's top-left menu*
 
 Enable **View Frame Time** in the same menu to view FPS in the top-right corner.
 Also enable **View Information** in the same menu to view the number of primitives
@@ -150,13 +158,13 @@ resolution into account. Higher camera FOV and lower viewport resolutions
 will make LOD selection more aggressive; the engine will display heavily
 decimated models earlier when the camera moves away.
 
-As a result, unlike [Visibility ranges (HLOD)](visibility_ranges.md#doc-visibility-ranges), you don't need to do
+As a result, unlike [Visibility ranges (HLOD)](visibility_ranges.md), you don't need to do
 anything specific in your project to take camera FOV and viewport resolution
 into account.
 
 ## Using mesh LOD with MultiMesh and particles
 
-For LOD selection, the point of the node's 
+For LOD selection, the point of the node's AABB
 that is the closest to the camera is used as a basis. This applies to any kind
 of mesh LOD (including for individual MeshInstance3D)s, but this has some implications
 for nodes that display multiple meshes at once, such as MultiMeshInstance3D,

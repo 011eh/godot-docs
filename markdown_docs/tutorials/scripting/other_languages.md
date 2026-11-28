@@ -2,9 +2,9 @@
 
 The Godot developers officially support the following languages for Godot:
 
-- [GDScript (all versions)](gdscript/index.md#doc-gdscript)
-- [C# (.NET version)](c_sharp/index.md#doc-c-sharp)
-- [C++ (via GDExtension)](cpp/index.md#doc-godot-cpp)
+- [GDScript (all versions)](gdscript/index.md)
+- [C# (.NET version)](c_sharp/index.md)
+- [C++ (via GDExtension)](cpp/index.md)
 
 #### NOTE
 There are no plans to support additional languages officially.

@@ -1,14 +1,14 @@
 # CSGMesh3D
 
-**Inherits:** [CSGPrimitive3D](class_csgprimitive3d.md#class-csgprimitive3d) **<** [CSGShape3D](class_csgshape3d.md#class-csgshape3d) **<** [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d) **<** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** CSGPrimitive3D **<** CSGShape3D **<** GeometryInstance3D **<** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 A CSG Mesh shape that uses a mesh resource.
 
 ## Description
 
-This CSG node allows you to use any mesh resource as a CSG shape, provided it is *manifold*. A manifold shape is closed, does not self-intersect, does not contain internal faces and has no edges that connect to more than two faces. See also [CSGPolygon3D](class_csgpolygon3d.md#class-csgpolygon3d) for drawing 2D extruded polygons to be used as CSG nodes.
+This CSG node allows you to use any mesh resource as a CSG shape, provided it is *manifold*. A manifold shape is closed, does not self-intersect, does not contain internal faces and has no edges that connect to more than two faces. See also CSGPolygon3D for drawing 2D extruded polygons to be used as CSG nodes.
 
-**Note:** CSG nodes are intended to be used for level prototyping. Creating CSG nodes has a significant CPU cost compared to creating a [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) with a [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh). Moving a CSG node within another CSG node also has a significant CPU cost, so it should be avoided during gameplay.
+**Note:** CSG nodes are intended to be used for level prototyping. Creating CSG nodes has a significant CPU cost compared to creating a MeshInstance3D with a PrimitiveMesh. Moving a CSG node within another CSG node also has a significant CPU cost, so it should be avoided during gameplay.
 
 ## Tutorials
 
@@ -16,32 +16,33 @@ This CSG node allows you to use any mesh resource as a CSG shape, provided it is
 
 ## Properties
 
-| [Material](class_material.md#class-material)   | material   |
-|------------------------------------------------|--------------------------------------------------|
-| [Mesh](class_mesh.md#class-mesh)               | mesh           |
+| | |
+|---|---|
+| Material | material |
+| Mesh | mesh |
 
 ---
 
 ## Property Descriptions
 
-[Material](class_material.md#class-material) **material**
+Material **material**
 
--  **set_material**(value: [Material](class_material.md#class-material))
-- [Material](class_material.md#class-material) **get_material**()
+- void **set_material**(value: Material)
+- Material **get_material**()
 
-The [Material](class_material.md#class-material) used in drawing the CSG shape.
+The Material used in drawing the CSG shape.
 
 ---
 
-[Mesh](class_mesh.md#class-mesh) **mesh**
+Mesh **mesh**
 
--  **set_mesh**(value: [Mesh](class_mesh.md#class-mesh))
-- [Mesh](class_mesh.md#class-mesh) **get_mesh**()
+- void **set_mesh**(value: Mesh)
+- Mesh **get_mesh**()
 
-The [Mesh](class_mesh.md#class-mesh) resource to use as a CSG shape.
+The Mesh resource to use as a CSG shape.
 
-**Note:** Some [Mesh](class_mesh.md#class-mesh) types such as [PlaneMesh](class_planemesh.md#class-planemesh), [PointMesh](class_pointmesh.md#class-pointmesh), [QuadMesh](class_quadmesh.md#class-quadmesh), and [RibbonTrailMesh](class_ribbontrailmesh.md#class-ribbontrailmesh) are excluded from the type hint for this property, as these primitives are non-*manifold* and thus not compatible with the CSG algorithm.
+**Note:** Some Mesh types such as PlaneMesh, PointMesh, QuadMesh, and RibbonTrailMesh are excluded from the type hint for this property, as these primitives are non-*manifold* and thus not compatible with the CSG algorithm.
 
-**Note:** When using an [ArrayMesh](class_arraymesh.md#class-arraymesh), all vertex attributes except [Mesh.ARRAY_VERTEX](class_mesh.md#class-mesh-constant-array-vertex), [Mesh.ARRAY_NORMAL](class_mesh.md#class-mesh-constant-array-normal) and [Mesh.ARRAY_TEX_UV](class_mesh.md#class-mesh-constant-array-tex-uv) are left unused. Only [Mesh.ARRAY_VERTEX](class_mesh.md#class-mesh-constant-array-vertex) and [Mesh.ARRAY_TEX_UV](class_mesh.md#class-mesh-constant-array-tex-uv) will be passed to the GPU.
+**Note:** When using an ArrayMesh, all vertex attributes except Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL and Mesh.ARRAY_TEX_UV are left unused. Only Mesh.ARRAY_VERTEX and Mesh.ARRAY_TEX_UV will be passed to the GPU.
 
-[Mesh.ARRAY_NORMAL](class_mesh.md#class-mesh-constant-array-normal) is only used to determine which faces require the use of flat shading. By default, CSGMesh will ignore the mesh's vertex normals, recalculate them for each vertex and use a smooth shader. If a flat shader is required for a face, ensure that all vertex normals of the face are approximately equal.
+Mesh.ARRAY_NORMAL is only used to determine which faces require the use of flat shading. By default, CSGMesh will ignore the mesh's vertex normals, recalculate them for each vertex and use a smooth shader. If a flat shader is required for a face, ensure that all vertex normals of the face are approximately equal.

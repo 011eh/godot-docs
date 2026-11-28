@@ -1,16 +1,16 @@
 # HTTPRequest
 
-**Inherits:** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node **<** Object
 
 A node with the ability to send HTTP(S) requests.
 
 ## Description
 
-A node with the ability to send HTTP requests. Uses [HTTPClient](class_httpclient.md#class-httpclient) internally.
+A node with the ability to send HTTP requests. Uses HTTPClient internally.
 
 Can be used to make HTTP requests, i.e. download or upload files or web content via HTTP.
 
-**Warning:** See the notes and warnings on [HTTPClient](class_httpclient.md#class-httpclient) for limitations, especially regarding TLS security.
+**Warning:** See the notes and warnings on HTTPClient for limitations, especially regarding TLS security.
 
 **Note:** When exporting to Android, make sure to enable the `INTERNET` permission in the Android export preset before exporting the project or using one-click deploy. Otherwise, network communication of any kind will be blocked by Android.
 
@@ -175,33 +175,35 @@ private void HttpRequestCompleted(long result, long responseCode, string[] heade
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)       | accept_gzip                 | `true`   |
-|----------------------------------------|------------------------------------------------------------------------|----------|
-| [int](class_int.md#class-int)          | body_size_limit         | `-1`     |
-| [int](class_int.md#class-int)          | download_chunk_size | `65536`  |
-| [String](class_string.md#class-string) | download_file             | `""`     |
-| [int](class_int.md#class-int)          | max_redirects             | `8`      |
-| [float](class_float.md#class-float)    | timeout                         | `0.0`    |
-| [bool](class_bool.md#class-bool)       | use_threads                 | `false`  |
+| | | |
+|---|---|---|
+| bool | accept_gzip | `true` |
+| int | body_size_limit | `-1` |
+| int | download_chunk_size | `65536` |
+| String | download_file | `""` |
+| int | max_redirects | `8` |
+| float | timeout | `0.0` |
+| bool | use_threads | `false` |
 
 ## Methods
 
-|                                                       | cancel_request()                                                                                                                                                                                                                                                                                                                                |
-|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                         | get_body_size()                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                         | get_downloaded_bytes()                                                                                                                                                                                                                                                                                                                    |
-| [Status](class_httpclient.md#enum-httpclient-status)  | get_http_client_status()                                                                                                                                                                                                                                                                                                                |
-| [Error](class_@globalscope.md#enum-globalscope-error) | request(url: [String](class_string.md#class-string), custom_headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray(), method: [Method](class_httpclient.md#enum-httpclient-method) = 0, request_data: [String](class_string.md#class-string) = "")                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error) | request_raw(url: [String](class_string.md#class-string), custom_headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray(), method: [Method](class_httpclient.md#enum-httpclient-method) = 0, request_data_raw: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray()) |
-|                                                       | set_http_proxy(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))                                                                                                                                                                                                                                               |
-|                                                       | set_https_proxy(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))                                                                                                                                                                                                                                             |
-|                                                       | set_tls_options(client_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))                                                                                                                                                                                                                                                            |
+| | |
+|---|---|
+| void | cancel_request() |
+| int | get_body_size() const |
+| int | get_downloaded_bytes() const |
+| Status | get_http_client_status() const |
+| Error | request(url: String, custom_headers: PackedStringArray = PackedStringArray(), method: Method = 0, request_data: String = "") |
+| Error | request_raw(url: String, custom_headers: PackedStringArray = PackedStringArray(), method: Method = 0, request_data_raw: PackedByteArray = PackedByteArray()) |
+| void | set_http_proxy(host: String, port: int) |
+| void | set_https_proxy(host: String, port: int) |
+| void | set_tls_options(client_options: TLSOptions) |
 
 ---
 
 ## Signals
 
-**request_completed**(result: [int](class_int.md#class-int), response_code: [int](class_int.md#class-int), headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), body: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+**request_completed**(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray)
 
 Emitted when a request is completed.
 
@@ -271,10 +273,10 @@ Request failed due to a timeout. If you expect requests to take a long time, try
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **accept_gzip** = `true`
+bool **accept_gzip** = `true`
 
--  **set_accept_gzip**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_accepting_gzip**()
+- void **set_accept_gzip**(value: bool)
+- bool **is_accepting_gzip**()
 
 If `true`, this header will be added to each request: `Accept-Encoding: gzip, deflate` telling servers that it's okay to compress response bodies.
 
@@ -286,59 +288,59 @@ If `false` no header will be added, and no decompression will be performed on re
 
 ---
 
-[int](class_int.md#class-int) **body_size_limit** = `-1`
+int **body_size_limit** = `-1`
 
--  **set_body_size_limit**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_body_size_limit**()
+- void **set_body_size_limit**(value: int)
+- int **get_body_size_limit**()
 
 Maximum allowed size for response bodies. If the response body is compressed, this will be used as the maximum allowed size for the decompressed body.
 
 ---
 
-[int](class_int.md#class-int) **download_chunk_size** = `65536`
+int **download_chunk_size** = `65536`
 
--  **set_download_chunk_size**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_download_chunk_size**()
+- void **set_download_chunk_size**(value: int)
+- int **get_download_chunk_size**()
 
-The size of the buffer used and maximum bytes to read per iteration. See [HTTPClient.read_chunk_size](class_httpclient.md#class-httpclient-property-read-chunk-size).
+The size of the buffer used and maximum bytes to read per iteration. See HTTPClient.read_chunk_size.
 
 Set this to a lower value (e.g. 4096 for 4 KiB) when downloading small files to decrease memory usage at the cost of download speeds.
 
 ---
 
-[String](class_string.md#class-string) **download_file** = `""`
+String **download_file** = `""`
 
--  **set_download_file**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_download_file**()
+- void **set_download_file**(value: String)
+- String **get_download_file**()
 
 The file to download into. Will output any received file into it.
 
 ---
 
-[int](class_int.md#class-int) **max_redirects** = `8`
+int **max_redirects** = `8`
 
--  **set_max_redirects**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_redirects**()
+- void **set_max_redirects**(value: int)
+- int **get_max_redirects**()
 
 Maximum number of allowed redirects.
 
 ---
 
-[float](class_float.md#class-float) **timeout** = `0.0`
+float **timeout** = `0.0`
 
--  **set_timeout**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_timeout**()
+- void **set_timeout**(value: float)
+- float **get_timeout**()
 
-The duration to wait before a request times out, in seconds (independent of [Engine.time_scale](class_engine.md#class-engine-property-time-scale)). If timeout is set to `0.0`, the request will never time out.
+The duration to wait before a request times out, in seconds (independent of Engine.time_scale). If timeout is set to `0.0`, the request will never time out.
 
 For simple requests, such as communication with a REST API, it is recommended to set timeout to a value suitable for the server response time (commonly between `1.0` and `10.0`). This will help prevent unwanted timeouts caused by variation in response times while still allowing the application to detect when a request has timed out. For larger requests such as file downloads, it is recommended to set timeout to `0.0`, disabling the timeout functionality. This will help prevent large transfers from failing due to exceeding the timeout value.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_threads** = `false`
+bool **use_threads** = `false`
 
--  **set_use_threads**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_threads**()
+- void **set_use_threads**(value: bool)
+- bool **is_using_threads**()
 
 If `true`, multithreading is used to improve performance.
 
@@ -346,13 +348,13 @@ If `true`, multithreading is used to improve performance.
 
 ## Method Descriptions
 
- **cancel_request**()
+void **cancel_request**()
 
 Cancels the current request.
 
 ---
 
-[int](class_int.md#class-int) **get_body_size**()
+int **get_body_size**() const
 
 Returns the response body length.
 
@@ -360,39 +362,39 @@ Returns the response body length.
 
 ---
 
-[int](class_int.md#class-int) **get_downloaded_bytes**()
+int **get_downloaded_bytes**() const
 
 Returns the number of bytes this HTTPRequest downloaded.
 
 ---
 
-[Status](class_httpclient.md#enum-httpclient-status) **get_http_client_status**()
+Status **get_http_client_status**() const
 
-Returns the current status of the underlying [HTTPClient](class_httpclient.md#class-httpclient).
+Returns the current status of the underlying HTTPClient.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **request**(url: [String](class_string.md#class-string), custom_headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray(), method: [Method](class_httpclient.md#enum-httpclient-method) = 0, request_data: [String](class_string.md#class-string) = "")
+Error **request**(url: String, custom_headers: PackedStringArray = PackedStringArray(), method: Method = 0, request_data: String = "")
 
-Creates request on the underlying [HTTPClient](class_httpclient.md#class-httpclient). If there is no configuration errors, it tries to connect using [HTTPClient.connect_to_host()](class_httpclient.md#class-httpclient-method-connect-to-host) and passes parameters onto [HTTPClient.request()](class_httpclient.md#class-httpclient-method-request).
+Creates request on the underlying HTTPClient. If there is no configuration errors, it tries to connect using HTTPClient.connect_to_host() and passes parameters onto HTTPClient.request().
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if request is successfully created. (Does not imply that the server has responded), [@GlobalScope.ERR_UNCONFIGURED](class_@globalscope.md#class-globalscope-constant-err-unconfigured) if not in the tree, [@GlobalScope.ERR_BUSY](class_@globalscope.md#class-globalscope-constant-err-busy) if still processing previous request, [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) if given string is not a valid URL format, or [@GlobalScope.ERR_CANT_CONNECT](class_@globalscope.md#class-globalscope-constant-err-cant-connect) if not using thread and the [HTTPClient](class_httpclient.md#class-httpclient) cannot connect to host.
+Returns @GlobalScope.OK if request is successfully created. (Does not imply that the server has responded), @GlobalScope.ERR_UNCONFIGURED if not in the tree, @GlobalScope.ERR_BUSY if still processing previous request, @GlobalScope.ERR_INVALID_PARAMETER if given string is not a valid URL format, or @GlobalScope.ERR_CANT_CONNECT if not using thread and the HTTPClient cannot connect to host.
 
-**Note:** When `method` is [HTTPClient.METHOD_GET](class_httpclient.md#class-httpclient-constant-method-get), the payload sent via `request_data` might be ignored by the server or even cause the server to reject the request (check [RFC 7231 section 4.3.1](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.1) for more details). As a workaround, you can send data as a query string in the URL (see [String.uri_encode()](class_string.md#class-string-method-uri-encode) for an example).
+**Note:** When `method` is HTTPClient.METHOD_GET, the payload sent via `request_data` might be ignored by the server or even cause the server to reject the request (check [RFC 7231 section 4.3.1](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.1) for more details). As a workaround, you can send data as a query string in the URL (see String.uri_encode() for an example).
 
 **Note:** It's recommended to use transport encryption (TLS) and to avoid sending sensitive information (such as login credentials) in HTTP GET URL parameters. Consider using HTTP POST requests or HTTP headers for such information instead.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **request_raw**(url: [String](class_string.md#class-string), custom_headers: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray(), method: [Method](class_httpclient.md#enum-httpclient-method) = 0, request_data_raw: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray())
+Error **request_raw**(url: String, custom_headers: PackedStringArray = PackedStringArray(), method: Method = 0, request_data_raw: PackedByteArray = PackedByteArray())
 
-Creates request on the underlying [HTTPClient](class_httpclient.md#class-httpclient) using a raw array of bytes for the request body. If there is no configuration errors, it tries to connect using [HTTPClient.connect_to_host()](class_httpclient.md#class-httpclient-method-connect-to-host) and passes parameters onto [HTTPClient.request()](class_httpclient.md#class-httpclient-method-request).
+Creates request on the underlying HTTPClient using a raw array of bytes for the request body. If there is no configuration errors, it tries to connect using HTTPClient.connect_to_host() and passes parameters onto HTTPClient.request().
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if request is successfully created. (Does not imply that the server has responded), [@GlobalScope.ERR_UNCONFIGURED](class_@globalscope.md#class-globalscope-constant-err-unconfigured) if not in the tree, [@GlobalScope.ERR_BUSY](class_@globalscope.md#class-globalscope-constant-err-busy) if still processing previous request, [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) if given string is not a valid URL format, or [@GlobalScope.ERR_CANT_CONNECT](class_@globalscope.md#class-globalscope-constant-err-cant-connect) if not using thread and the [HTTPClient](class_httpclient.md#class-httpclient) cannot connect to host.
+Returns @GlobalScope.OK if request is successfully created. (Does not imply that the server has responded), @GlobalScope.ERR_UNCONFIGURED if not in the tree, @GlobalScope.ERR_BUSY if still processing previous request, @GlobalScope.ERR_INVALID_PARAMETER if given string is not a valid URL format, or @GlobalScope.ERR_CANT_CONNECT if not using thread and the HTTPClient cannot connect to host.
 
 ---
 
- **set_http_proxy**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))
+void **set_http_proxy**(host: String, port: int)
 
 Sets the proxy server for HTTP requests.
 
@@ -400,7 +402,7 @@ The proxy server is unset if `host` is empty or `port` is -1.
 
 ---
 
- **set_https_proxy**(host: [String](class_string.md#class-string), port: [int](class_int.md#class-int))
+void **set_https_proxy**(host: String, port: int)
 
 Sets the proxy server for HTTPS requests.
 
@@ -408,6 +410,6 @@ The proxy server is unset if `host` is empty or `port` is -1.
 
 ---
 
- **set_tls_options**(client_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))
+void **set_tls_options**(client_options: TLSOptions)
 
-Sets the [TLSOptions](class_tlsoptions.md#class-tlsoptions) to be used when connecting to an HTTPS server. See [TLSOptions.client()](class_tlsoptions.md#class-tlsoptions-method-client).
+Sets the TLSOptions to be used when connecting to an HTTPS server. See TLSOptions.client().

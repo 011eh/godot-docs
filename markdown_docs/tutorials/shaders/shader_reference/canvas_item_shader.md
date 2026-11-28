@@ -4,23 +4,23 @@ CanvasItem shaders are used to draw all 2D elements in Godot. These include
 all nodes that inherit from CanvasItems, and all GUI elements.
 
 CanvasItem shaders contain fewer built-in variables and functionality than
-[Spatial shaders](spatial_shader.md#doc-spatial-shader), but they maintain the same basic structure
+[Spatial shaders](spatial_shader.md), but they maintain the same basic structure
 with vertex, fragment, and light processor functions.
 
 ## Render modes
 
-| Render mode               | Description                                                               |
-|---------------------------|---------------------------------------------------------------------------|
-| **blend_mix**             | Mix blend mode (alpha is transparency), default.                          |
-| **blend_add**             | Additive blend mode.                                                      |
-| **blend_sub**             | Subtractive blend mode.                                                   |
-| **blend_mul**             | Multiplicative blend mode.                                                |
-| **blend_premul_alpha**    | Pre-multiplied alpha blend mode.                                          |
-| **blend_disabled**        | Disable blending, values (including alpha) are written as-is.             |
-| **unshaded**              | Result is just albedo. No lighting/shading happens in material.           |
-| **light_only**            | Only draw in the light pass.                                              |
+| Render mode | Description |
+|---|---|
+| **blend_mix** | Mix blend mode (alpha is transparency), default. |
+| **blend_add** | Additive blend mode. |
+| **blend_sub** | Subtractive blend mode. |
+| **blend_mul** | Multiplicative blend mode. |
+| **blend_premul_alpha** | Pre-multiplied alpha blend mode. |
+| **blend_disabled** | Disable blending, values (including alpha) are written as-is. |
+| **unshaded** | Result is just albedo. No lighting/shading happens in material. |
+| **light_only** | Only draw in the light pass. |
 | **skip_vertex_transform** | `VERTEX` needs to be transformed manually in the `vertex()`<br/>function. |
-| **world_vertex_coords**   | `VERTEX` is modified in world coordinates instead of local.               |
+| **world_vertex_coords** | `VERTEX` is modified in world coordinates instead of local. |
 
 ## Built-ins
 
@@ -29,19 +29,19 @@ not necessarily contain sensible values. Values marked as `inout` provide a sens
 value, and can optionally be written to. Samplers cannot be written to so they are not marked.
 
 Not all built-ins are available in all processing functions. To access a vertex
-built-in from the `fragment()` function, you can use a [varying](shading_language.md#doc-shading-language-varyings).
+built-in from the `fragment()` function, you can use a [varying](shading_language.md).
 The same applies for accessing fragment built-ins from the `light()` function.
 
 ## Global built-ins
 
 Global built-ins are available everywhere, including custom functions.
 
-| Built-in          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| in float **TIME** | Global time since the engine has started, in seconds. It repeats after every `3,600`<br/>seconds (which can be changed with the<br/>[rollover](../../../classes/class_projectsettings.md#class-projectsettings-property-rendering-limits-time-time-rollover-secs)<br/>setting). It's affected by<br/>[time_scale](../../../classes/class_engine.md#class-engine-property-time-scale) but not by pausing. If you need a<br/>`TIME` variable that is not affected by time scale, add your own<br/>[global shader uniform](shading_language.md#doc-shading-language-global-uniforms) and update it each<br/>frame. |
-| in float **PI**   | A `PI` constant (`3.141592`).<br/>The ratio of a circle's circumference to its diameter and the number of radians in a half turn.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| in float **TAU**  | A `TAU` constant (`6.283185`).<br/>Equivalent to `PI * 2` and the number of radians in a full turn.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| in float **E**    | An `E` constant (`2.718281`).<br/>Euler's number, the base of the natural logarithm.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Built-in | Description |
+|---|---|
+| in float **TIME** | Global time since the engine has started, in seconds. It repeats after every `3,600`<br/>seconds (which can be changed with the<br/>rollover<br/>setting). It's affected by<br/>time_scale but not by pausing. If you need a<br/>`TIME` variable that is not affected by time scale, add your own<br/>[global shader uniform](shading_language.md) and update it each<br/>frame. |
+| in float **PI** | A `PI` constant (`3.141592`).<br/>The ratio of a circle's circumference to its diameter and the number of radians in a half turn. |
+| in float **TAU** | A `TAU` constant (`6.283185`).<br/>Equivalent to `PI * 2` and the number of radians in a full turn. |
+| in float **E** | An `E` constant (`2.718281`).<br/>Euler's number, the base of the natural logarithm. |
 
 ## Vertex built-ins
 
@@ -70,22 +70,22 @@ is usually:
 * **y**: Phase during lifetime (`0.0` to `1.0`).
 * **z**: Animation frame.
 
-| Built-in                       | Description                                                                                                                                                                                                                                                                          |
-|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| in mat4 **MODEL_MATRIX**       | Local space to world space transform. World space<br/>is the coordinates you normally use in the editor.                                                                                                                                                                             |
-| in mat4 **CANVAS_MATRIX**      | World space to canvas space transform. In canvas<br/>space the origin is the upper-left corner of the<br/>screen and coordinates range from `(0.0, 0.0)`<br/>to viewport size.                                                                                                       |
-| in mat4 **SCREEN_MATRIX**      | Canvas space to clip space transform. In clip space<br/>coordinates range from `(-1.0, -1.0)` to<br/>`(1.0, 1.0).`                                                                                                                                                                   |
-| in int  **INSTANCE_ID**        | Instance ID for instancing.                                                                                                                                                                                                                                                          |
-| in vec4 **INSTANCE_CUSTOM**    | Instance custom data.                                                                                                                                                                                                                                                                |
-| in bool **AT_LIGHT_PASS**      | Always `false`.                                                                                                                                                                                                                                                                      |
-| in vec2 **TEXTURE_PIXEL_SIZE** | Normalized pixel size of the default 2D texture.<br/>For a Sprite2D with a texture of size 64×32 pixels,<br/>`TEXTURE_PIXEL_SIZE` = `vec2(1.0 / 64.0, 1.0 / 32.0)`.                                                                                                                  |
-| inout vec2 **VERTEX**          | Vertex position, in local space.                                                                                                                                                                                                                                                     |
-| in int **VERTEX_ID**           | The index of the current vertex in the vertex<br/>buffer.                                                                                                                                                                                                                            |
-| inout vec2 **UV**              | Normalized texture coordinates. Range from `0.0`<br/>to `1.0`.                                                                                                                                                                                                                       |
-| inout vec4 **COLOR**           | Color from vertex primitive multiplied by the CanvasItem's<br/>[modulate](../../../classes/class_canvasitem.md#class-canvasitem-property-modulate)<br/>multiplied by CanvasItem's<br/>[self_modulate](../../../classes/class_canvasitem.md#class-canvasitem-property-self-modulate). |
-| inout float **POINT_SIZE**     | Point size for point drawing.                                                                                                                                                                                                                                                        |
-| in vec4 **CUSTOM0**            | Custom value from vertex primitive.                                                                                                                                                                                                                                                  |
-| in vec4 **CUSTOM1**            | Custom value from vertex primitive.                                                                                                                                                                                                                                                  |
+| Built-in | Description |
+|---|---|
+| in mat4 **MODEL_MATRIX** | Local space to world space transform. World space<br/>is the coordinates you normally use in the editor. |
+| in mat4 **CANVAS_MATRIX** | World space to canvas space transform. In canvas<br/>space the origin is the upper-left corner of the<br/>screen and coordinates range from `(0.0, 0.0)`<br/>to viewport size. |
+| in mat4 **SCREEN_MATRIX** | Canvas space to clip space transform. In clip space<br/>coordinates range from `(-1.0, -1.0)` to<br/>`(1.0, 1.0).` |
+| in int  **INSTANCE_ID** | Instance ID for instancing. |
+| in vec4 **INSTANCE_CUSTOM** | Instance custom data. |
+| in bool **AT_LIGHT_PASS** | Always `false`. |
+| in vec2 **TEXTURE_PIXEL_SIZE** | Normalized pixel size of the default 2D texture.<br/>For a Sprite2D with a texture of size 64×32 pixels,<br/>`TEXTURE_PIXEL_SIZE` = `vec2(1.0 / 64.0, 1.0 / 32.0)`. |
+| inout vec2 **VERTEX** | Vertex position, in local space. |
+| in int **VERTEX_ID** | The index of the current vertex in the vertex<br/>buffer. |
+| inout vec2 **UV** | Normalized texture coordinates. Range from `0.0`<br/>to `1.0`. |
+| inout vec4 **COLOR** | Color from vertex primitive multiplied by the CanvasItem's<br/>modulate<br/>multiplied by CanvasItem's<br/>self_modulate. |
+| inout float **POINT_SIZE** | Point size for point drawing. |
+| in vec4 **CUSTOM0** | Custom value from vertex primitive. |
+| in vec4 **CUSTOM1** | Custom value from vertex primitive. |
 
 ## Fragment built-ins
 
@@ -95,14 +95,14 @@ The built-in variable `COLOR` is used for a few things:
 
 > - In the `vertex()` function, `COLOR` contains the color from the vertex
 >   primitive multiplied by the CanvasItem's
->   [modulate](../../../classes/class_canvasitem.md#class-canvasitem-property-modulate) multiplied by the
->   CanvasItem's [self_modulate](../../../classes/class_canvasitem.md#class-canvasitem-property-self-modulate).
+>   modulate multiplied by the
+>   CanvasItem's self_modulate.
 > - In the `fragment()` function, the input value `COLOR` is that same value
 >   multiplied by the color from the default `TEXTURE` (if present).
 > - In the `fragment()` function, `COLOR` is also the final output.
 
-Certain nodes (for example, [Sprite2D](../../../classes/class_sprite2d.md#class-sprite2d)) display a texture
-by default, for example [texture](../../../classes/class_sprite2d.md#class-sprite2d-property-texture). When
+Certain nodes (for example, Sprite2D) display a texture
+by default, for example texture. When
 using a custom `fragment()` function, you have a few options on how to sample
 this texture.
 
@@ -138,7 +138,7 @@ void fragment() {
 
 ### NORMAL
 
-Similarly, if a normal map is used in the [CanvasTexture](../../../classes/class_canvastexture.md#class-canvastexture), Godot uses
+Similarly, if a normal map is used in the CanvasTexture, Godot uses
 it by default and assigns its value to the built-in `NORMAL` variable. If you are using a normal
 map meant for use in 3D, it will appear inverted. In order to use it in your shader, you must assign
 it to the `NORMAL_MAP` property. Godot will handle converting it for use in 2D and overwriting `NORMAL`.
@@ -147,28 +147,28 @@ it to the `NORMAL_MAP` property. Godot will handle converting it for use in 2D a
 NORMAL_MAP = texture(NORMAL_TEXTURE, UV).rgb;
 ```
 
-| Built-in                                 | Description                                                                                                                                                                                                                                                                                                                                                                                                         |
-|------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| in vec4 **FRAGCOORD**                    | Coordinate of pixel center. In screen space. `xy` specifies<br/>position in viewport. Upper-left of the viewport is the<br/>origin, `(0.0, 0.0)`. Bottom-right of the viewport is<br/>`(1.0, 1.0)`.                                                                                                                                                                                                                 |
-| in vec2 **SCREEN_PIXEL_SIZE**            | Size of individual pixels. Equal to the inverse of resolution.                                                                                                                                                                                                                                                                                                                                                      |
-| in vec4 **REGION_RECT**                  | Visible area of the sprite region in format<br/>`(x, y, width, height)`. Varies according to<br/>Sprite2D's `region_enabled` property. Values are<br/>normalized; for example, a 600×400 region on a 1000×800<br/>texture with a 100×100 offset would be<br/>`vec4(0.1, 0.125, 0.6, 0.5)`. Values may exceed the 0.0 to<br/>1.0 range if the X/Y offset is negative, or if the size<br/>exceeds the texture's size. |
-| in vec2 **POINT_COORD**                  | Coordinate for drawing points in the 0.0 to 1.0 range.                                                                                                                                                                                                                                                                                                                                                              |
-| sampler2D **TEXTURE**                    | Default 2D texture.                                                                                                                                                                                                                                                                                                                                                                                                 |
-| in vec2 **TEXTURE_PIXEL_SIZE**           | Normalized pixel size of the default 2D texture.<br/>For a Sprite2D with a texture of size 64×32 pixels,<br/>`TEXTURE_PIXEL_SIZE` = `vec2(1.0 / 64.0, 1.0 / 32.0)`.                                                                                                                                                                                                                                                 |
-| in bool **AT_LIGHT_PASS**                | Always `false`.                                                                                                                                                                                                                                                                                                                                                                                                     |
-| sampler2D **SPECULAR_SHININESS_TEXTURE** | Specular shininess texture of this object.                                                                                                                                                                                                                                                                                                                                                                          |
-| in vec4 **SPECULAR_SHININESS**           | Specular shininess color, as sampled from the texture.                                                                                                                                                                                                                                                                                                                                                              |
-| in vec2 **UV**                           | UV from the `vertex()` function.<br/>For a Sprite2D with region enabled, this will sample the<br/>entire texture. Use `REGION_RECT` instead to sample only<br/>the region defined in the Sprite2D's properties.                                                                                                                                                                                                     |
-| in vec2 **SCREEN_UV**                    | Screen UV coordinate for the current pixel.                                                                                                                                                                                                                                                                                                                                                                         |
-| sampler2D **SCREEN_TEXTURE**             | Removed in Godot 4. Use a `sampler2D` with<br/>`hint_screen_texture` instead.                                                                                                                                                                                                                                                                                                                                       |
-| inout vec3 **NORMAL**                    | Normal read from `NORMAL_TEXTURE`. Writable.                                                                                                                                                                                                                                                                                                                                                                        |
-| sampler2D **NORMAL_TEXTURE**             | Default 2D normal texture.                                                                                                                                                                                                                                                                                                                                                                                          |
-| out vec3 **NORMAL_MAP**                  | Configures normal maps meant for 3D for use in 2D. If used,<br/>overrides `NORMAL`.                                                                                                                                                                                                                                                                                                                                 |
-| out float **NORMAL_MAP_DEPTH**           | Normal map depth for scaling.                                                                                                                                                                                                                                                                                                                                                                                       |
-| inout vec2 **VERTEX**                    | Pixel position in screen space.                                                                                                                                                                                                                                                                                                                                                                                     |
-| inout vec2 **SHADOW_VERTEX**             | Same as `VERTEX` but can be written to alter shadows.                                                                                                                                                                                                                                                                                                                                                               |
-| inout vec3 **LIGHT_VERTEX**              | Same as `VERTEX` but can be written to alter lighting.<br/>Z component represents height.                                                                                                                                                                                                                                                                                                                           |
-| inout vec4 **COLOR**                     | `COLOR` from the `vertex()` function multiplied by the<br/>`TEXTURE` color. Also output color value.                                                                                                                                                                                                                                                                                                                |
+| Built-in | Description |
+|---|---|
+| in vec4 **FRAGCOORD** | Coordinate of pixel center. In screen space. `xy` specifies<br/>position in viewport. Upper-left of the viewport is the<br/>origin, `(0.0, 0.0)`. Bottom-right of the viewport is<br/>`(1.0, 1.0)`. |
+| in vec2 **SCREEN_PIXEL_SIZE** | Size of individual pixels. Equal to the inverse of resolution. |
+| in vec4 **REGION_RECT** | Visible area of the sprite region in format<br/>`(x, y, width, height)`. Varies according to<br/>Sprite2D's `region_enabled` property. Values are<br/>normalized; for example, a 600×400 region on a 1000×800<br/>texture with a 100×100 offset would be<br/>`vec4(0.1, 0.125, 0.6, 0.5)`. Values may exceed the 0.0 to<br/>1.0 range if the X/Y offset is negative, or if the size<br/>exceeds the texture's size. |
+| in vec2 **POINT_COORD** | Coordinate for drawing points in the 0.0 to 1.0 range. |
+| sampler2D **TEXTURE** | Default 2D texture. |
+| in vec2 **TEXTURE_PIXEL_SIZE** | Normalized pixel size of the default 2D texture.<br/>For a Sprite2D with a texture of size 64×32 pixels,<br/>`TEXTURE_PIXEL_SIZE` = `vec2(1.0 / 64.0, 1.0 / 32.0)`. |
+| in bool **AT_LIGHT_PASS** | Always `false`. |
+| sampler2D **SPECULAR_SHININESS_TEXTURE** | Specular shininess texture of this object. |
+| in vec4 **SPECULAR_SHININESS** | Specular shininess color, as sampled from the texture. |
+| in vec2 **UV** | UV from the `vertex()` function.<br/>For a Sprite2D with region enabled, this will sample the<br/>entire texture. Use `REGION_RECT` instead to sample only<br/>the region defined in the Sprite2D's properties. |
+| in vec2 **SCREEN_UV** | Screen UV coordinate for the current pixel. |
+| sampler2D **SCREEN_TEXTURE** | Removed in Godot 4. Use a `sampler2D` with<br/>`hint_screen_texture` instead. |
+| inout vec3 **NORMAL** | Normal read from `NORMAL_TEXTURE`. Writable. |
+| sampler2D **NORMAL_TEXTURE** | Default 2D normal texture. |
+| out vec3 **NORMAL_MAP** | Configures normal maps meant for 3D for use in 2D. If used,<br/>overrides `NORMAL`. |
+| out float **NORMAL_MAP_DEPTH** | Normal map depth for scaling. |
+| inout vec2 **VERTEX** | Pixel position in screen space. |
+| inout vec2 **SHADOW_VERTEX** | Same as `VERTEX` but can be written to alter shadows. |
+| inout vec3 **LIGHT_VERTEX** | Same as `VERTEX` but can be written to alter lighting.<br/>Z component represents height. |
+| inout vec4 **COLOR** | `COLOR` from the `vertex()` function multiplied by the<br/>`TEXTURE` color. Also output color value. |
 
 ## Light built-ins
 
@@ -193,25 +193,25 @@ void light() {
 }
 ```
 
-| Built-in                         | Description                                                                                                                                                                                                                                                                                                                                                      |
-|----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| in vec4 **FRAGCOORD**            | Coordinate of pixel center. In screen space. `xy` specifies<br/>position in viewport. Upper-left of the viewport is the origin,<br/>`(0.0, 0.0)`. Bottom-right of the viewport is `(1.0, 1.0)`.                                                                                                                                                                  |
-| in vec3 **NORMAL**               | Input normal.                                                                                                                                                                                                                                                                                                                                                    |
-| in vec4 **COLOR**                | Input color. This is the output of the `fragment()` function.                                                                                                                                                                                                                                                                                                    |
-| in vec2 **UV**                   | UV from the `vertex()` function, equivalent to the UV in the<br/>`fragment()` function.                                                                                                                                                                                                                                                                          |
-| sampler2D **TEXTURE**            | Current texture in use for the CanvasItem.                                                                                                                                                                                                                                                                                                                       |
-| in vec2 **TEXTURE_PIXEL_SIZE**   | Normalized pixel size of `TEXTURE`.<br/>For a Sprite2D with a `TEXTURE` of size 64×32 pixels,<br/>`TEXTURE_PIXEL_SIZE` = `vec2(1.0 / 64.0, 1.0 / 32.0)`.                                                                                                                                                                                                         |
-| in vec2 **SCREEN_UV**            | Screen UV coordinate for the current pixel.                                                                                                                                                                                                                                                                                                                      |
-| in vec2 **POINT_COORD**          | UV for Point Sprite.                                                                                                                                                                                                                                                                                                                                             |
-| in vec4 **LIGHT_COLOR**          | [Color](../../../classes/class_light2d.md#class-light2d-property-color) of the [Light2D](../../../classes/class_light2d.md#class-light2d).<br/>If the light is a [PointLight2D](../../../classes/class_pointlight2d.md#class-pointlight2d), multiplied by the light's<br/>[texture](../../../classes/class_pointlight2d.md#class-pointlight2d-property-texture). |
-| in float **LIGHT_ENERGY**        | [Energy multiplier](../../../classes/class_light2d.md#class-light2d-property-energy) of the<br/>[Light2D](../../../classes/class_light2d.md#class-light2d).                                                                                                                                                                                                      |
-| in vec3 **LIGHT_POSITION**       | Position of the [Light2D](../../../classes/class_light2d.md#class-light2d) in screen space. If using a<br/>[DirectionalLight2D](../../../classes/class_directionallight2d.md#class-directionallight2d) this is always `(0.0, 0.0, 0.0)`.                                                                                                                         |
-| in vec3 **LIGHT_DIRECTION**      | Direction of the [Light2D](../../../classes/class_light2d.md#class-light2d) in screen space.                                                                                                                                                                                                                                                                     |
-| in bool **LIGHT_IS_DIRECTIONAL** | `true` if this pass is a [DirectionalLight2D](../../../classes/class_directionallight2d.md#class-directionallight2d).                                                                                                                                                                                                                                            |
-| in vec3 **LIGHT_VERTEX**         | Pixel position, in screen space as modified in the `fragment()` function.                                                                                                                                                                                                                                                                                        |
-| inout vec4 **LIGHT**             | Output color for this [Light2D](../../../classes/class_light2d.md#class-light2d).                                                                                                                                                                                                                                                                                |
-| in vec4 **SPECULAR_SHININESS**   | Specular shininess, as set in the object's texture.                                                                                                                                                                                                                                                                                                              |
-| out vec4 **SHADOW_MODULATE**     | Multiply shadows cast at this point by this color.                                                                                                                                                                                                                                                                                                               |
+| Built-in | Description |
+|---|---|
+| in vec4 **FRAGCOORD** | Coordinate of pixel center. In screen space. `xy` specifies<br/>position in viewport. Upper-left of the viewport is the origin,<br/>`(0.0, 0.0)`. Bottom-right of the viewport is `(1.0, 1.0)`. |
+| in vec3 **NORMAL** | Input normal. |
+| in vec4 **COLOR** | Input color. This is the output of the `fragment()` function. |
+| in vec2 **UV** | UV from the `vertex()` function, equivalent to the UV in the<br/>`fragment()` function. |
+| sampler2D **TEXTURE** | Current texture in use for the CanvasItem. |
+| in vec2 **TEXTURE_PIXEL_SIZE** | Normalized pixel size of `TEXTURE`.<br/>For a Sprite2D with a `TEXTURE` of size 64×32 pixels,<br/>`TEXTURE_PIXEL_SIZE` = `vec2(1.0 / 64.0, 1.0 / 32.0)`. |
+| in vec2 **SCREEN_UV** | Screen UV coordinate for the current pixel. |
+| in vec2 **POINT_COORD** | UV for Point Sprite. |
+| in vec4 **LIGHT_COLOR** | Color of the Light2D.<br/>If the light is a PointLight2D, multiplied by the light's<br/>texture. |
+| in float **LIGHT_ENERGY** | Energy multiplier of the<br/>Light2D. |
+| in vec3 **LIGHT_POSITION** | Position of the Light2D in screen space. If using a<br/>DirectionalLight2D this is always `(0.0, 0.0, 0.0)`. |
+| in vec3 **LIGHT_DIRECTION** | Direction of the Light2D in screen space. |
+| in bool **LIGHT_IS_DIRECTIONAL** | `true` if this pass is a DirectionalLight2D. |
+| in vec3 **LIGHT_VERTEX** | Pixel position, in screen space as modified in the `fragment()` function. |
+| inout vec4 **LIGHT** | Output color for this Light2D. |
+| in vec4 **SPECULAR_SHININESS** | Specular shininess, as set in the object's texture. |
+| out vec4 **SHADOW_MODULATE** | Multiply shadows cast at this point by this color. |
 
 ## SDF functions
 
@@ -220,14 +220,14 @@ generated Signed Distance Field texture. These functions are available in the `f
 and `light()` functions of CanvasItem shaders. Custom functions may also use them as long
 as they are called from supported functions.
 
-The signed distance field is generated from [LightOccluder2D](../../../classes/class_lightoccluder2d.md#class-lightoccluder2d) nodes
+The signed distance field is generated from LightOccluder2D nodes
 present in the scene with the **SDF Collision** property enabled (which is the
-default). See the [2D lights and shadows](../../2d/2d_lights_and_shadows.md#doc-2d-lights-and-shadows-setting-up-shadows)
+default). See the [2D lights and shadows](../../2d/2d_lights_and_shadows.md)
 documentation for more information.
 
-| Function                                   | Description                               |
-|--------------------------------------------|-------------------------------------------|
-| float **texture_sdf** (vec2 sdf_pos)       | Performs an SDF texture lookup.           |
+| Function | Description |
+|---|---|
+| float **texture_sdf** (vec2 sdf_pos) | Performs an SDF texture lookup. |
 | vec2 **texture_sdf_normal** (vec2 sdf_pos) | Calculates a normal from the SDF texture. |
-| vec2 **sdf_to_screen_uv** (vec2 sdf_pos)   | Converts an SDF to screen UV.             |
-| vec2 **screen_uv_to_sdf** (vec2 uv)        | Converts screen UV to an SDF.             |
+| vec2 **sdf_to_screen_uv** (vec2 sdf_pos) | Converts an SDF to screen UV. |
+| vec2 **screen_uv_to_sdf** (vec2 uv) | Converts screen UV to an SDF. |

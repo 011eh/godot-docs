@@ -1,8 +1,8 @@
 # Container
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [AspectRatioContainer](class_aspectratiocontainer.md#class-aspectratiocontainer), [BoxContainer](class_boxcontainer.md#class-boxcontainer), [CenterContainer](class_centercontainer.md#class-centercontainer), [EditorProperty](class_editorproperty.md#class-editorproperty), [FlowContainer](class_flowcontainer.md#class-flowcontainer), [FoldableContainer](class_foldablecontainer.md#class-foldablecontainer), [GraphElement](class_graphelement.md#class-graphelement), [GridContainer](class_gridcontainer.md#class-gridcontainer), [MarginContainer](class_margincontainer.md#class-margincontainer), [PanelContainer](class_panelcontainer.md#class-panelcontainer), [ScrollContainer](class_scrollcontainer.md#class-scrollcontainer), [SplitContainer](class_splitcontainer.md#class-splitcontainer), [SubViewportContainer](class_subviewportcontainer.md#class-subviewportcontainer), [TabContainer](class_tabcontainer.md#class-tabcontainer)
+**Inherited By:** AspectRatioContainer, BoxContainer, CenterContainer, EditorProperty, FlowContainer, FoldableContainer, GraphElement, GridContainer, MarginContainer, PanelContainer, ScrollContainer, SplitContainer, SubViewportContainer, TabContainer
 
 Base class for all GUI containers.
 
@@ -16,18 +16,20 @@ Base class for all GUI containers. A **Container** automatically arranges its ch
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                         | accessibility_region   | `false`                                                                                      |
-|----------------------------------------------------------|--------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| [MouseFilter](class_control.md#enum-control-mousefilter) | mouse_filter                                                             | `1` (overrides [Control](class_control.md#class-control-property-mouse-filter))              |
-| [bool](class_bool.md#class-bool)                         | propagate_maximum_size                                                   | `true` (overrides [Control](class_control.md#class-control-property-propagate-maximum-size)) |
+| | | |
+|---|---|---|
+| bool | accessibility_region | `false` |
+| MouseFilter | mouse_filter | `1` (overrides Control) |
+| bool | propagate_maximum_size | `true` (overrides Control) |
 
 ## Methods
 
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)   | \_get_allowed_size_flags_horizontal()                                                  |
-|------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)   | \_get_allowed_size_flags_vertical()                                                      |
-|                                                                        | fit_child_in_rect(child: [Control](class_control.md#class-control), rect: [Rect2](class_rect2.md#class-rect2)) |
-|                                                                        | queue_sort()                                                                                                          |
+| | |
+|---|---|
+| PackedInt32Array | \_get_allowed_size_flags_horizontal() virtual const |
+| PackedInt32Array | \_get_allowed_size_flags_vertical() virtual const |
+| void | fit_child_in_rect(child: Control, rect: Rect2) |
+| void | queue_sort() |
 
 ---
 
@@ -59,39 +61,39 @@ Notification for when sorting the children, it must be obeyed immediately.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **accessibility_region** = `false`
+bool **accessibility_region** = `false`
 
--  **set_accessibility_region**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_accessibility_region**()
+- void **set_accessibility_region**(value: bool)
+- bool **is_accessibility_region**()
 
-If `true`, this container is marked as a region for accessibility. Use [Control.accessibility_name](class_control.md#class-control-property-accessibility-name) to give the region a descriptive name. Screen readers can navigate between regions using landmark navigation.
+If `true`, this container is marked as a region for accessibility. Use Control.accessibility_name to give the region a descriptive name. Screen readers can navigate between regions using landmark navigation.
 
 ---
 
 ## Method Descriptions
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **\_get_allowed_size_flags_horizontal**()
+PackedInt32Array **\_get_allowed_size_flags_horizontal**() virtual const
 
-Implement to return a list of allowed horizontal [SizeFlags](class_control.md#enum-control-sizeflags) for child nodes. This doesn't technically prevent the usages of any other size flags, if your implementation requires that. This only limits the options available to the user in the Inspector dock.
+Implement to return a list of allowed horizontal SizeFlags for child nodes. This doesn't technically prevent the usages of any other size flags, if your implementation requires that. This only limits the options available to the user in the Inspector dock.
 
-**Note:** Having no size flags is equal to having [Control.SIZE_SHRINK_BEGIN](class_control.md#class-control-constant-size-shrink-begin). As such, this value is always implicitly allowed.
-
----
-
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **\_get_allowed_size_flags_vertical**()
-
-Implement to return a list of allowed vertical [SizeFlags](class_control.md#enum-control-sizeflags) for child nodes. This doesn't technically prevent the usages of any other size flags, if your implementation requires that. This only limits the options available to the user in the Inspector dock.
-
-**Note:** Having no size flags is equal to having [Control.SIZE_SHRINK_BEGIN](class_control.md#class-control-constant-size-shrink-begin). As such, this value is always implicitly allowed.
+**Note:** Having no size flags is equal to having Control.SIZE_SHRINK_BEGIN. As such, this value is always implicitly allowed.
 
 ---
 
- **fit_child_in_rect**(child: [Control](class_control.md#class-control), rect: [Rect2](class_rect2.md#class-rect2))
+PackedInt32Array **\_get_allowed_size_flags_vertical**() virtual const
+
+Implement to return a list of allowed vertical SizeFlags for child nodes. This doesn't technically prevent the usages of any other size flags, if your implementation requires that. This only limits the options available to the user in the Inspector dock.
+
+**Note:** Having no size flags is equal to having Control.SIZE_SHRINK_BEGIN. As such, this value is always implicitly allowed.
+
+---
+
+void **fit_child_in_rect**(child: Control, rect: Rect2)
 
 Fit a child control in a given rect. This is mainly a helper for creating custom container classes.
 
 ---
 
- **queue_sort**()
+void **queue_sort**()
 
 Queue resort of the contained children. This is called automatically anyway, but can be called upon request.

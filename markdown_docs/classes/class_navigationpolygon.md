@@ -2,13 +2,13 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 A 2D navigation mesh that describes a traversable surface for pathfinding.
 
 ## Description
 
-A navigation mesh can be created either by baking it with the help of the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d), or by adding vertices and convex polygon indices arrays manually.
+A navigation mesh can be created either by baking it with the help of the NavigationServer2D, or by adding vertices and convex polygon indices arrays manually.
 
 To bake a navigation mesh at least one outline needs to be added that defines the outer bounds of the baked area.
 
@@ -63,39 +63,41 @@ GetNode<NavigationRegion2D>("NavigationRegion2D").NavigationPolygon = newNavigat
 
 ## Properties
 
-| [float](class_float.md#class-float)                                | agent_radius                             | `10.0`                                        |
-|--------------------------------------------------------------------|--------------------------------------------------------------------------------------------|-----------------------------------------------|
-| [Rect2](class_rect2.md#class-rect2)                                | baking_rect                               | `Rect2(0, 0, 0, 0)`                           |
-| [Vector2](class_vector2.md#class-vector2)                          | baking_rect_offset                 | `Vector2(0, 0)`                               |
-| [float](class_float.md#class-float)                                | border_size                               | `0.0`                                         |
-| [float](class_float.md#class-float)                                | cell_size                                   | `1.0`                                         |
-| [int](class_int.md#class-int)                                      | parsed_collision_mask           | `4294967295`                                  |
-| ParsedGeometryType   | parsed_geometry_type             | `2`                                           |
-| SamplePartitionType | sample_partition_type           | `0`                                           |
-| [StringName](class_stringname.md#class-stringname)                 | source_geometry_group_name | `&"navigation_polygon_source_geometry_group"` |
-| SourceGeometryMode   | source_geometry_mode             | `0`                                           |
+| | | |
+|---|---|---|
+| float | agent_radius | `10.0` |
+| Rect2 | baking_rect | `Rect2(0, 0, 0, 0)` |
+| Vector2 | baking_rect_offset | `Vector2(0, 0)` |
+| float | border_size | `0.0` |
+| float | cell_size | `1.0` |
+| int | parsed_collision_mask | `4294967295` |
+| ParsedGeometryType | parsed_geometry_type | `2` |
+| SamplePartitionType | sample_partition_type | `0` |
+| StringName | source_geometry_group_name | `&"navigation_polygon_source_geometry_group"` |
+| SourceGeometryMode | source_geometry_mode | `0` |
 
 ## Methods
 
-|                                                                            | add_outline(outline: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))                                                         |
-|----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                            | add_outline_at_index(outline: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array), index: [int](class_int.md#class-int)) |
-|                                                                            | add_polygon(polygon: [PackedInt32Array](class_packedint32array.md#class-packedint32array))                                                               |
-|                                                                            | clear()                                                                                                                                                        |
-|                                                                            | clear_outlines()                                                                                                                                      |
-|                                                                            | clear_polygons()                                                                                                                                      |
-| [NavigationMesh](class_navigationmesh.md#class-navigationmesh)             | get_navigation_mesh()                                                                                                                            |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | get_outline(idx: [int](class_int.md#class-int))                                                                                                          |
-| [int](class_int.md#class-int)                                              | get_outline_count()                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                           | get_parsed_collision_mask_value(layer_number: [int](class_int.md#class-int))                                                         |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)       | get_polygon(idx: [int](class_int.md#class-int))                                                                                                          |
-| [int](class_int.md#class-int)                                              | get_polygon_count()                                                                                                                                |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | get_vertices()                                                                                                                                          |
-|                                                                            | make_polygons_from_outlines()                                                                                                            |
-|                                                                            | remove_outline(idx: [int](class_int.md#class-int))                                                                                                    |
-|                                                                            | set_outline(idx: [int](class_int.md#class-int), outline: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))                     |
-|                                                                            | set_parsed_collision_mask_value(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))                |
-|                                                                            | set_vertices(vertices: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))                                                      |
+| | |
+|---|---|
+| void | add_outline(outline: PackedVector2Array) |
+| void | add_outline_at_index(outline: PackedVector2Array, index: int) |
+| void | add_polygon(polygon: PackedInt32Array) |
+| void | clear() |
+| void | clear_outlines() |
+| void | clear_polygons() |
+| NavigationMesh | get_navigation_mesh() |
+| PackedVector2Array | get_outline(idx: int) const |
+| int | get_outline_count() const |
+| bool | get_parsed_collision_mask_value(layer_number: int) const |
+| PackedInt32Array | get_polygon(idx: int) |
+| int | get_polygon_count() const |
+| PackedVector2Array | get_vertices() const |
+| void | make_polygons_from_outlines() |
+| void | remove_outline(idx: int) |
+| void | set_outline(idx: int, outline: PackedVector2Array) |
+| void | set_parsed_collision_mask_value(layer_number: int, value: bool) |
+| void | set_vertices(vertices: PackedVector2Array) |
 
 ---
 
@@ -121,13 +123,13 @@ enum **ParsedGeometryType**:
 
 ParsedGeometryType **PARSED_GEOMETRY_MESH_INSTANCES** = `0`
 
-Parses mesh instances as obstruction geometry. This includes [Polygon2D](class_polygon2d.md#class-polygon2d), [MeshInstance2D](class_meshinstance2d.md#class-meshinstance2d), [MultiMeshInstance2D](class_multimeshinstance2d.md#class-multimeshinstance2d), and [TileMap](class_tilemap.md#class-tilemap) nodes.
+Parses mesh instances as obstruction geometry. This includes Polygon2D, MeshInstance2D, MultiMeshInstance2D, and TileMap nodes.
 
 Meshes are only parsed when they use a 2D vertices surface format.
 
 ParsedGeometryType **PARSED_GEOMETRY_STATIC_COLLIDERS** = `1`
 
-Parses [StaticBody2D](class_staticbody2d.md#class-staticbody2d) and [TileMap](class_tilemap.md#class-tilemap) colliders as obstruction geometry. The collider should be in any of the layers specified by parsed_collision_mask.
+Parses StaticBody2D and TileMap colliders as obstruction geometry. The collider should be in any of the layers specified by parsed_collision_mask.
 
 ParsedGeometryType **PARSED_GEOMETRY_BOTH** = `2`
 
@@ -161,10 +163,10 @@ Represents the size of the SourceGeometryMode enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **agent_radius** = `10.0`
+float **agent_radius** = `10.0`
 
--  **set_agent_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_agent_radius**()
+- void **set_agent_radius**(value: float)
+- float **get_agent_radius**()
 
 The distance to erode/shrink the walkable surface when baking the navigation mesh.
 
@@ -172,48 +174,48 @@ The distance to erode/shrink the walkable surface when baking the navigation mes
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **baking_rect** = `Rect2(0, 0, 0, 0)`
+Rect2 **baking_rect** = `Rect2(0, 0, 0, 0)`
 
--  **set_baking_rect**(value: [Rect2](class_rect2.md#class-rect2))
-- [Rect2](class_rect2.md#class-rect2) **get_baking_rect**()
+- void **set_baking_rect**(value: Rect2)
+- Rect2 **get_baking_rect**()
 
-If the baking [Rect2](class_rect2.md#class-rect2) has an area the navigation mesh baking will be restricted to its enclosing area.
-
----
-
-[Vector2](class_vector2.md#class-vector2) **baking_rect_offset** = `Vector2(0, 0)`
-
--  **set_baking_rect_offset**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_baking_rect_offset**()
-
-The position offset applied to the baking_rect [Rect2](class_rect2.md#class-rect2).
+If the baking Rect2 has an area the navigation mesh baking will be restricted to its enclosing area.
 
 ---
 
-[float](class_float.md#class-float) **border_size** = `0.0`
+Vector2 **baking_rect_offset** = `Vector2(0, 0)`
 
--  **set_border_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_border_size**()
+- void **set_baking_rect_offset**(value: Vector2)
+- Vector2 **get_baking_rect_offset**()
 
-The size of the non-navigable border around the bake bounding area defined by the baking_rect [Rect2](class_rect2.md#class-rect2).
+The position offset applied to the baking_rect Rect2.
+
+---
+
+float **border_size** = `0.0`
+
+- void **set_border_size**(value: float)
+- float **get_border_size**()
+
+The size of the non-navigable border around the bake bounding area defined by the baking_rect Rect2.
 
 In conjunction with the baking_rect the border size can be used to bake tile aligned navigation meshes without the tile edges being shrunk by agent_radius.
 
 ---
 
-[float](class_float.md#class-float) **cell_size** = `1.0`
+float **cell_size** = `1.0`
 
--  **set_cell_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_cell_size**()
+- void **set_cell_size**(value: float)
+- float **get_cell_size**()
 
 The cell size used to rasterize the navigation mesh vertices. Must match with the cell size on the navigation map.
 
 ---
 
-[int](class_int.md#class-int) **parsed_collision_mask** = `4294967295`
+int **parsed_collision_mask** = `4294967295`
 
--  **set_parsed_collision_mask**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_parsed_collision_mask**()
+- void **set_parsed_collision_mask**(value: int)
+- int **get_parsed_collision_mask**()
 
 The physics layers to scan for static colliders.
 
@@ -223,7 +225,7 @@ Only used when parsed_geometry_type is PARSED_GEOMETRY_STATIC_COLLIDERS or PARSE
 
 ParsedGeometryType **parsed_geometry_type** = `2`
 
--  **set_parsed_geometry_type**(value: ParsedGeometryType)
+- void **set_parsed_geometry_type**(value: ParsedGeometryType)
 - ParsedGeometryType **get_parsed_geometry_type**()
 
 Determines which type of nodes will be parsed as geometry.
@@ -232,17 +234,17 @@ Determines which type of nodes will be parsed as geometry.
 
 SamplePartitionType **sample_partition_type** = `0`
 
--  **set_sample_partition_type**(value: SamplePartitionType)
+- void **set_sample_partition_type**(value: SamplePartitionType)
 - SamplePartitionType **get_sample_partition_type**()
 
 Partitioning algorithm for creating the navigation mesh polys.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **source_geometry_group_name** = `&"navigation_polygon_source_geometry_group"`
+StringName **source_geometry_group_name** = `&"navigation_polygon_source_geometry_group"`
 
--  **set_source_geometry_group_name**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_source_geometry_group_name**()
+- void **set_source_geometry_group_name**(value: StringName)
+- StringName **get_source_geometry_group_name**()
 
 The group name of nodes that should be parsed for baking source geometry.
 
@@ -252,7 +254,7 @@ Only used when source_geometry_mode is SOURCE_GEOMETRY_GROUPS_WITH_CHILDREN or S
 
 SourceGeometryMode **source_geometry_mode** = `0`
 
--  **set_source_geometry_mode**(value: SourceGeometryMode)
+- void **set_source_geometry_mode**(value: SourceGeometryMode)
 - SourceGeometryMode **get_source_geometry_mode**()
 
 The source of the geometry used when baking.
@@ -261,110 +263,110 @@ The source of the geometry used when baking.
 
 ## Method Descriptions
 
- **add_outline**(outline: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))
+void **add_outline**(outline: PackedVector2Array)
 
-Appends a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) that contains the vertices of an outline to the internal array that contains all the outlines.
-
----
-
- **add_outline_at_index**(outline: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array), index: [int](class_int.md#class-int))
-
-Adds a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) that contains the vertices of an outline to the internal array that contains all the outlines at a fixed position.
+Appends a PackedVector2Array that contains the vertices of an outline to the internal array that contains all the outlines.
 
 ---
 
- **add_polygon**(polygon: [PackedInt32Array](class_packedint32array.md#class-packedint32array))
+void **add_outline_at_index**(outline: PackedVector2Array, index: int)
+
+Adds a PackedVector2Array that contains the vertices of an outline to the internal array that contains all the outlines at a fixed position.
+
+---
+
+void **add_polygon**(polygon: PackedInt32Array)
 
 Adds a polygon using the indices of the vertices you get when calling get_vertices().
 
 ---
 
- **clear**()
+void **clear**()
 
 Clears the internal arrays for vertices and polygon indices.
 
 ---
 
- **clear_outlines**()
+void **clear_outlines**()
 
 Clears the array of the outlines, but it doesn't clear the vertices and the polygons that were created by them.
 
 ---
 
- **clear_polygons**()
+void **clear_polygons**()
 
 Clears the array of polygons, but it doesn't clear the array of outlines and vertices.
 
 ---
 
-[NavigationMesh](class_navigationmesh.md#class-navigationmesh) **get_navigation_mesh**()
+NavigationMesh **get_navigation_mesh**()
 
-Returns the [NavigationMesh](class_navigationmesh.md#class-navigationmesh) resulting from this navigation polygon. This navigation mesh can be used to update the navigation mesh of a region with the [NavigationServer3D.region_set_navigation_mesh()](class_navigationserver3d.md#class-navigationserver3d-method-region-set-navigation-mesh) API directly.
-
----
-
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **get_outline**(idx: [int](class_int.md#class-int))
-
-Returns a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) containing the vertices of an outline that was created in the editor or by script.
+Returns the NavigationMesh resulting from this navigation polygon. This navigation mesh can be used to update the navigation mesh of a region with the NavigationServer3D.region_set_navigation_mesh() API directly.
 
 ---
 
-[int](class_int.md#class-int) **get_outline_count**()
+PackedVector2Array **get_outline**(idx: int) const
+
+Returns a PackedVector2Array containing the vertices of an outline that was created in the editor or by script.
+
+---
+
+int **get_outline_count**() const
 
 Returns the number of outlines that were created in the editor or by script.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_parsed_collision_mask_value**(layer_number: [int](class_int.md#class-int))
+bool **get_parsed_collision_mask_value**(layer_number: int) const
 
 Returns whether or not the specified layer of the parsed_collision_mask is enabled, given a `layer_number` between 1 and 32.
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **get_polygon**(idx: [int](class_int.md#class-int))
+PackedInt32Array **get_polygon**(idx: int)
 
-Returns a [PackedInt32Array](class_packedint32array.md#class-packedint32array) containing the indices of the vertices of a created polygon.
+Returns a PackedInt32Array containing the indices of the vertices of a created polygon.
 
 ---
 
-[int](class_int.md#class-int) **get_polygon_count**()
+int **get_polygon_count**() const
 
 Returns the count of all polygons.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **get_vertices**()
+PackedVector2Array **get_vertices**() const
 
-Returns a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) containing all the vertices being used to create the polygons.
+Returns a PackedVector2Array containing all the vertices being used to create the polygons.
 
 ---
 
- **make_polygons_from_outlines**()
+void **make_polygons_from_outlines**()
 
-**Deprecated:** Use [NavigationServer2D.parse_source_geometry_data()](class_navigationserver2d.md#class-navigationserver2d-method-parse-source-geometry-data) and [NavigationServer2D.bake_from_source_geometry_data()](class_navigationserver2d.md#class-navigationserver2d-method-bake-from-source-geometry-data) instead.
+**Deprecated:** Use NavigationServer2D.parse_source_geometry_data() and NavigationServer2D.bake_from_source_geometry_data() instead.
 
 Creates polygons from the outlines added in the editor or by script.
 
 ---
 
- **remove_outline**(idx: [int](class_int.md#class-int))
+void **remove_outline**(idx: int)
 
 Removes an outline created in the editor or by script. You have to call make_polygons_from_outlines() for the polygons to update.
 
 ---
 
- **set_outline**(idx: [int](class_int.md#class-int), outline: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))
+void **set_outline**(idx: int, outline: PackedVector2Array)
 
 Changes an outline created in the editor or by script. You have to call make_polygons_from_outlines() for the polygons to update.
 
 ---
 
- **set_parsed_collision_mask_value**(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))
+void **set_parsed_collision_mask_value**(layer_number: int, value: bool)
 
 Based on `value`, enables or disables the specified layer in the parsed_collision_mask, given a `layer_number` between 1 and 32.
 
 ---
 
- **set_vertices**(vertices: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))
+void **set_vertices**(vertices: PackedVector2Array)
 
 Sets the vertices that can be then indexed to create polygons with the add_polygon() method.

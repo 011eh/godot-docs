@@ -35,22 +35,27 @@ Autoloading nodes and scripts can give us these characteristics.
 Godot won't make an Autoload a "true" singleton as per the singleton design
 pattern. It may still be instanced more than once by the user if desired.
 
+#### TIP
+If you're creating an autoload as part of an editor plugin, consider
+[registering it automatically in the Project Settings](../plugins/editor/making_plugins.md)
+when the plugin is enabled.
+
 ## Autoload
 
 You can create an Autoload to load a scene or a script that inherits from
-[Node](../../classes/class_node.md#class-node).
+Node.
 
 #### NOTE
-When autoloading a script, a [Node](../../classes/class_node.md#class-node) will be created and the script will be
+When autoloading a script, a Node will be created and the script will be
 attached to it. This node will be added to the root viewport before any
 other scenes are loaded.
 
-![image](img/singleton.webp)
+![](img/singleton.webp)
 
 To autoload a scene or script, start from the menu and navigate to
 **Project > Project Settings > Globals > Autoload**.
 
-![image](img/autoload_tab.webp)
+![](img/autoload_tab.webp)
 
 Here you can add any number of scenes or scripts. Each entry in the list
 requires a name, which is assigned as the node's `name` property. The order of
@@ -58,7 +63,7 @@ the entries as they are added to the global scene tree can be manipulated using
 the up/down arrow keys. Like regular scenes, the engine will read these nodes
 in top-to-bottom order.
 
-![image](img/autoload_example.webp)
+![](img/autoload_example.webp)
 
 If the **Enable** column is checked (which is the default), then the singleton can
 be accessed directly in GDScript:
@@ -102,7 +107,7 @@ Note that autoload objects (scripts and/or scenes) are accessed just like any
 other node in the scene tree. In fact, if you look at the running scene tree,
 you'll see the autoloaded nodes appear:
 
-![image](img/autoload_runtime.webp)
+![](img/autoload_runtime.webp)
 
 #### WARNING
 Autoloads must **not** be removed using `free()` or `queue_free()` at
@@ -112,8 +117,8 @@ runtime, or the engine will crash.
 
 This tutorial will demonstrate building a scene switcher using autoloads.
 For basic scene switching, you can use the
-[SceneTree.change_scene_to_file()](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-file)
-method (see [Using SceneTree](scene_tree.md#doc-scene-tree) for details). However, if you need more
+SceneTree.change_scene_to_file()
+method (see [Using SceneTree](scene_tree.md) for details). However, if you need more
 complex behavior when changing scenes, this method provides more functionality.
 
 To begin, download the template from here:
@@ -133,7 +138,7 @@ scene contains a label displaying the scene name and a button with its
 Open the **Script** window and create a new script called `global.gd`.
 Make sure it inherits from `Node`:
 
-![image](img/autoload_script.webp)
+![](img/autoload_script.webp)
 
 The next step is to add this script to the autoload list.
 Starting from the menu, open
@@ -143,7 +148,7 @@ select the script by clicking the browse button or typing its path:
 and name it "Global", which is required for scripts to access it
 by the name "Global":
 
-![image](img/autoload_tutorial1.webp)
+![](img/autoload_tutorial1.webp)
 
 Now whenever we run any scene in the project, this script will always be loaded.
 
@@ -255,7 +260,7 @@ public void DeferredGotoScene(string path)
 }
 ```
 
-Using [Object.call_deferred()](../../classes/class_object.md#class-object-method-call-deferred),
+Using Object.call_deferred(),
 the second function will only run once all code from the current scene has
 completed. Thus, the current scene will not be removed while it is
 still being used (i.e. its code is still running).
@@ -312,7 +317,7 @@ the button.
 #### NOTE
 When scenes are small, the transition is instantaneous. However, if your
 scenes are more complex, they may take a noticeable amount of time to appear.
-To learn how to handle this, see the next tutorial: [Background loading](../io/background_loading.md#doc-background-loading).
+To learn how to handle this, see the next tutorial: [Background loading](../io/background_loading.md).
 
 Alternatively, if the loading time is relatively short (less than 3 seconds or so),
 you can display a "loading plaque" by showing some kind of 2D element just before

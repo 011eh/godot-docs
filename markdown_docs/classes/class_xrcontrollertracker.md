@@ -1,6 +1,6 @@
 # XRControllerTracker
 
-**Inherits:** [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker) **<** [XRTracker](class_xrtracker.md#class-xrtracker) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRPositionalTracker **<** XRTracker **<** RefCounted **<** Object
 
 A tracked controller.
 
@@ -8,9 +8,9 @@ A tracked controller.
 
 An instance of this object represents a controller that is tracked.
 
-As controllers are turned on and the [XRInterface](class_xrinterface.md#class-xrinterface) detects them, instances of this object are automatically added to this list of active tracking objects accessible through the [XRServer](class_xrserver.md#class-xrserver).
+As controllers are turned on and the XRInterface detects them, instances of this object are automatically added to this list of active tracking objects accessible through the XRServer.
 
-The [XRController3D](class_xrcontroller3d.md#class-xrcontroller3d) consumes objects of this type and should be used in your project.
+The XRController3D consumes objects of this type and should be used in your project.
 
 ## Tutorials
 
@@ -18,5 +18,6 @@ The [XRController3D](class_xrcontroller3d.md#class-xrcontroller3d) consumes obje
 
 ## Properties
 
-| [TrackerType](class_xrserver.md#enum-xrserver-trackertype)   | type   | `2` (overrides [XRTracker](class_xrtracker.md#class-xrtracker-property-type))   |
-|--------------------------------------------------------------|--------|---------------------------------------------------------------------------------|
+| | | |
+|---|---|---|
+| TrackerType | type | `2` (overrides XRTracker) |

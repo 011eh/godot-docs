@@ -1,8 +1,8 @@
 # PhysicsServer2D
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-**Inherited By:** [PhysicsServer2DExtension](class_physicsserver2dextension.md#class-physicsserver2dextension)
+**Inherited By:** PhysicsServer2DExtension
 
 A server interface for low-level 2D physics access.
 
@@ -22,126 +22,127 @@ Physics objects in **PhysicsServer2D** may be created and manipulated independen
 
 ## Methods
 
-|                                                                                                 | area_add_shape(area: [RID](class_rid.md#class-rid), shape: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d) = Transform2D(1, 0, 0, 1, 0, 0), disabled: [bool](class_bool.md#class-bool) = false)                                                                           |
-|-------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                                 | area_attach_canvas_instance_id(area: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))                                                                                                                                                                                                    |
-|                                                                                                 | area_attach_object_instance_id(area: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))                                                                                                                                                                                                    |
-|                                                                                                 | area_clear_shapes(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                 |
-| [RID](class_rid.md#class-rid)                                                                   | area_create()                                                                                                                                                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                                                   | area_get_canvas_instance_id(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                                   | area_get_collision_layer(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                                                   | area_get_collision_mask(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                                                   | area_get_object_instance_id(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                             |
-| [Variant](class_variant.md#class-variant)                                                       | area_get_param(area: [RID](class_rid.md#class-rid), param: AreaParameter)                                                                                                                                                                                                          |
-| [RID](class_rid.md#class-rid)                                                                   | area_get_shape(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                                   | area_get_shape_count(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                           |
-| [Transform2D](class_transform2d.md#class-transform2d)                                           | area_get_shape_transform(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))                                                                                                                                                                                                         |
-| [RID](class_rid.md#class-rid)                                                                   | area_get_space(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                       |
-| [Transform2D](class_transform2d.md#class-transform2d)                                           | area_get_transform(area: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                               |
-|                                                                                                 | area_remove_shape(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))                                                                                                                                                                                                                       |
-|                                                                                                 | area_set_area_monitor_callback(area: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                               |
-|                                                                                                 | area_set_collision_layer(area: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int))                                                                                                                                                                                                             |
-|                                                                                                 | area_set_collision_mask(area: [RID](class_rid.md#class-rid), mask: [int](class_int.md#class-int))                                                                                                                                                                                                                |
-|                                                                                                 | area_set_monitor_callback(area: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                         |
-|                                                                                                 | area_set_monitorable(area: [RID](class_rid.md#class-rid), monitorable: [bool](class_bool.md#class-bool))                                                                                                                                                                                                            |
-|                                                                                                 | area_set_param(area: [RID](class_rid.md#class-rid), param: AreaParameter, value: [Variant](class_variant.md#class-variant))                                                                                                                                                        |
-|                                                                                                 | area_set_shape(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), shape: [RID](class_rid.md#class-rid))                                                                                                                                                                                       |
-|                                                                                                 | area_set_shape_disabled(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool))                                                                                                                                                               |
-|                                                                                                 | area_set_shape_transform(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), transform: [Transform2D](class_transform2d.md#class-transform2d))                                                                                                                                       |
-|                                                                                                 | area_set_space(area: [RID](class_rid.md#class-rid), space: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                 |
-|                                                                                                 | area_set_transform(area: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d))                                                                                                                                                                                             |
-|                                                                                                 | body_add_collision_exception(body: [RID](class_rid.md#class-rid), excepted_body: [RID](class_rid.md#class-rid))                                                                                                                                                                                             |
-|                                                                                                 | body_add_constant_central_force(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                   |
-|                                                                                                 | body_add_constant_force(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))                                                                                                                              |
-|                                                                                                 | body_add_constant_torque(body: [RID](class_rid.md#class-rid), torque: [float](class_float.md#class-float))                                                                                                                                                                                                      |
-|                                                                                                 | body_add_shape(body: [RID](class_rid.md#class-rid), shape: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d) = Transform2D(1, 0, 0, 1, 0, 0), disabled: [bool](class_bool.md#class-bool) = false)                                                                           |
-|                                                                                                 | body_apply_central_force(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                 |
-|                                                                                                 | body_apply_central_impulse(body: [RID](class_rid.md#class-rid), impulse: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                           |
-|                                                                                                 | body_apply_force(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))                                                                                                                                            |
-|                                                                                                 | body_apply_impulse(body: [RID](class_rid.md#class-rid), impulse: [Vector2](class_vector2.md#class-vector2), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))                                                                                                                                      |
-|                                                                                                 | body_apply_torque(body: [RID](class_rid.md#class-rid), torque: [float](class_float.md#class-float))                                                                                                                                                                                                                    |
-|                                                                                                 | body_apply_torque_impulse(body: [RID](class_rid.md#class-rid), impulse: [float](class_float.md#class-float))                                                                                                                                                                                                   |
-|                                                                                                 | body_attach_canvas_instance_id(body: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))                                                                                                                                                                                                    |
-|                                                                                                 | body_attach_object_instance_id(body: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))                                                                                                                                                                                                    |
-|                                                                                                 | body_clear_shapes(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                 |
-| [RID](class_rid.md#class-rid)                                                                   | body_create()                                                                                                                                                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                                                   | body_get_canvas_instance_id(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                                   | body_get_collision_layer(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                                                   | body_get_collision_mask(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                                             | body_get_collision_priority(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                             |
-| [Vector2](class_vector2.md#class-vector2)                                                       | body_get_constant_force(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                                             | body_get_constant_torque(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                   |
-| CCDMode                                                        | body_get_continuous_collision_detection_mode(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                           |
-| [PhysicsDirectBodyState2D](class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d)    | body_get_direct_state(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                                   | body_get_max_contacts_reported(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                       |
-| BodyMode                                                      | body_get_mode(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                                                   | body_get_object_instance_id(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                             |
-| [Variant](class_variant.md#class-variant)                                                       | body_get_param(body: [RID](class_rid.md#class-rid), param: BodyParameter)                                                                                                                                                                                                          |
-| [RID](class_rid.md#class-rid)                                                                   | body_get_shape(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                                                   | body_get_shape_count(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                           |
-| [Transform2D](class_transform2d.md#class-transform2d)                                           | body_get_shape_transform(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))                                                                                                                                                                                                         |
-| [RID](class_rid.md#class-rid)                                                                   | body_get_space(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                       |
-| [Variant](class_variant.md#class-variant)                                                       | body_get_state(body: [RID](class_rid.md#class-rid), state: BodyState)                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                                                | body_is_omitting_force_integration(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                               |
-|                                                                                                 | body_remove_collision_exception(body: [RID](class_rid.md#class-rid), excepted_body: [RID](class_rid.md#class-rid))                                                                                                                                                                                       |
-|                                                                                                 | body_remove_shape(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))                                                                                                                                                                                                                       |
-|                                                                                                 | body_reset_mass_properties(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                               |
-|                                                                                                 | body_set_axis_velocity(body: [RID](class_rid.md#class-rid), axis_velocity: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                             |
-|                                                                                                 | body_set_collision_layer(body: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int))                                                                                                                                                                                                             |
-|                                                                                                 | body_set_collision_mask(body: [RID](class_rid.md#class-rid), mask: [int](class_int.md#class-int))                                                                                                                                                                                                                |
-|                                                                                                 | body_set_collision_priority(body: [RID](class_rid.md#class-rid), priority: [float](class_float.md#class-float))                                                                                                                                                                                              |
-|                                                                                                 | body_set_constant_force(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                   |
-|                                                                                                 | body_set_constant_torque(body: [RID](class_rid.md#class-rid), torque: [float](class_float.md#class-float))                                                                                                                                                                                                      |
-|                                                                                                 | body_set_continuous_collision_detection_mode(body: [RID](class_rid.md#class-rid), mode: CCDMode)                                                                                                                                                           |
-|                                                                                                 | body_set_force_integration_callback(body: [RID](class_rid.md#class-rid), callable: [Callable](class_callable.md#class-callable), userdata: [Variant](class_variant.md#class-variant) = null)                                                                                                         |
-|                                                                                                 | body_set_max_contacts_reported(body: [RID](class_rid.md#class-rid), amount: [int](class_int.md#class-int))                                                                                                                                                                                                |
-|                                                                                                 | body_set_mode(body: [RID](class_rid.md#class-rid), mode: BodyMode)                                                                                                                                                                                                                       |
-|                                                                                                 | body_set_omit_force_integration(body: [RID](class_rid.md#class-rid), enable: [bool](class_bool.md#class-bool))                                                                                                                                                                                           |
-|                                                                                                 | body_set_param(body: [RID](class_rid.md#class-rid), param: BodyParameter, value: [Variant](class_variant.md#class-variant))                                                                                                                                                        |
-|                                                                                                 | body_set_shape(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), shape: [RID](class_rid.md#class-rid))                                                                                                                                                                                       |
-|                                                                                                 | body_set_shape_as_one_way_collision(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), enable: [bool](class_bool.md#class-bool), margin: [float](class_float.md#class-float), direction: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 1))                      |
-|                                                                                                 | body_set_shape_disabled(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool))                                                                                                                                                               |
-|                                                                                                 | body_set_shape_transform(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), transform: [Transform2D](class_transform2d.md#class-transform2d))                                                                                                                                       |
-|                                                                                                 | body_set_space(body: [RID](class_rid.md#class-rid), space: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                 |
-|                                                                                                 | body_set_state(body: [RID](class_rid.md#class-rid), state: BodyState, value: [Variant](class_variant.md#class-variant))                                                                                                                                                                |
-|                                                                                                 | body_set_state_sync_callback(body: [RID](class_rid.md#class-rid), callable: [Callable](class_callable.md#class-callable))                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                                | body_test_motion(body: [RID](class_rid.md#class-rid), parameters: [PhysicsTestMotionParameters2D](class_physicstestmotionparameters2d.md#class-physicstestmotionparameters2d), result: [PhysicsTestMotionResult2D](class_physicstestmotionresult2d.md#class-physicstestmotionresult2d) = null)                          |
-| [RID](class_rid.md#class-rid)                                                                   | capsule_shape_create()                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                                                   | circle_shape_create()                                                                                                                                                                                                                                                                                                |
-| [RID](class_rid.md#class-rid)                                                                   | concave_polygon_shape_create()                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                                                   | convex_polygon_shape_create()                                                                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                                             | damped_spring_joint_get_param(joint: [RID](class_rid.md#class-rid), param: DampedSpringParam)                                                                                                                                                                   |
-|                                                                                                 | damped_spring_joint_set_param(joint: [RID](class_rid.md#class-rid), param: DampedSpringParam, value: [float](class_float.md#class-float))                                                                                                                       |
-|                                                                                                 | free_rid(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                                   | get_process_info(process_info: ProcessInfo)                                                                                                                                                                                                                                        |
-|                                                                                                 | joint_clear(joint: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                            |
-| [RID](class_rid.md#class-rid)                                                                   | joint_create()                                                                                                                                                                                                                                                                                                              |
-|                                                                                                 | joint_disable_collisions_between_bodies(joint: [RID](class_rid.md#class-rid), disable: [bool](class_bool.md#class-bool))                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                                             | joint_get_param(joint: [RID](class_rid.md#class-rid), param: JointParam)                                                                                                                                                                                                             |
-| JointType                                                    | joint_get_type(joint: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                                | joint_is_disabled_collisions_between_bodies(joint: [RID](class_rid.md#class-rid))                                                                                                                                                                                                            |
-|                                                                                                 | joint_make_damped_spring(joint: [RID](class_rid.md#class-rid), anchor_a: [Vector2](class_vector2.md#class-vector2), anchor_b: [Vector2](class_vector2.md#class-vector2), body_a: [RID](class_rid.md#class-rid), body_b: [RID](class_rid.md#class-rid) = RID())                                                  |
-|                                                                                                 | joint_make_groove(joint: [RID](class_rid.md#class-rid), groove1_a: [Vector2](class_vector2.md#class-vector2), groove2_a: [Vector2](class_vector2.md#class-vector2), anchor_b: [Vector2](class_vector2.md#class-vector2), body_a: [RID](class_rid.md#class-rid) = RID(), body_b: [RID](class_rid.md#class-rid) = RID()) |
-|                                                                                                 | joint_make_pin(joint: [RID](class_rid.md#class-rid), anchor: [Vector2](class_vector2.md#class-vector2), body_a: [RID](class_rid.md#class-rid), body_b: [RID](class_rid.md#class-rid) = RID())                                                                                                                             |
-|                                                                                                 | joint_set_param(joint: [RID](class_rid.md#class-rid), param: JointParam, value: [float](class_float.md#class-float))                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                                | pin_joint_get_flag(joint: [RID](class_rid.md#class-rid), flag: PinJointFlag)                                                                                                                                                                                                    |
-| [float](class_float.md#class-float)                                                             | pin_joint_get_param(joint: [RID](class_rid.md#class-rid), param: PinJointParam)                                                                                                                                                                                               |
-|                                                                                                 | pin_joint_set_flag(joint: [RID](class_rid.md#class-rid), flag: PinJointFlag, enabled: [bool](class_bool.md#class-bool))                                                                                                                                                         |
-|                                                                                                 | pin_joint_set_param(joint: [RID](class_rid.md#class-rid), param: PinJointParam, value: [float](class_float.md#class-float))                                                                                                                                                   |
-| [RID](class_rid.md#class-rid)                                                                   | rectangle_shape_create()                                                                                                                                                                                                                                                                                          |
-| [RID](class_rid.md#class-rid)                                                                   | segment_shape_create()                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                                                   | separation_ray_shape_create()                                                                                                                                                                                                                                                                                |
-|                                                                                                 | set_active(active: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                          |
-| [Variant](class_variant.md#class-variant)                                                       | shape_get_data(shape: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                      |
-| ShapeType                                                    | shape_get_type(shape: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                      |
-|                                                                                                 | shape_set_data(shape: [RID](class_rid.md#class-rid), data: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                                                   | space_create()                                                                                                                                                                                                                                                                                                              |
-| [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d) | space_get_direct_state(space: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                      |
-| [float](class_float.md#class-float)                                                             | space_get_param(space: [RID](class_rid.md#class-rid), param: SpaceParameter)                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                                | space_is_active(space: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                    |
-|                                                                                                 | space_set_active(space: [RID](class_rid.md#class-rid), active: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                        |
-|                                                                                                 | space_set_param(space: [RID](class_rid.md#class-rid), param: SpaceParameter, value: [float](class_float.md#class-float))                                                                                                                                                         |
-| [RID](class_rid.md#class-rid)                                                                   | world_boundary_shape_create()                                                                                                                                                                                                                                                                                |
+| | |
+|---|---|
+| void | area_add_shape(area: RID, shape: RID, transform: Transform2D = Transform2D(1, 0, 0, 1, 0, 0), disabled: bool = false) |
+| void | area_attach_canvas_instance_id(area: RID, id: int) |
+| void | area_attach_object_instance_id(area: RID, id: int) |
+| void | area_clear_shapes(area: RID) |
+| RID | area_create() |
+| int | area_get_canvas_instance_id(area: RID) const |
+| int | area_get_collision_layer(area: RID) const |
+| int | area_get_collision_mask(area: RID) const |
+| int | area_get_object_instance_id(area: RID) const |
+| Variant | area_get_param(area: RID, param: AreaParameter) const |
+| RID | area_get_shape(area: RID, shape_idx: int) const |
+| int | area_get_shape_count(area: RID) const |
+| Transform2D | area_get_shape_transform(area: RID, shape_idx: int) const |
+| RID | area_get_space(area: RID) const |
+| Transform2D | area_get_transform(area: RID) const |
+| void | area_remove_shape(area: RID, shape_idx: int) |
+| void | area_set_area_monitor_callback(area: RID, callback: Callable) |
+| void | area_set_collision_layer(area: RID, layer: int) |
+| void | area_set_collision_mask(area: RID, mask: int) |
+| void | area_set_monitor_callback(area: RID, callback: Callable) |
+| void | area_set_monitorable(area: RID, monitorable: bool) |
+| void | area_set_param(area: RID, param: AreaParameter, value: Variant) |
+| void | area_set_shape(area: RID, shape_idx: int, shape: RID) |
+| void | area_set_shape_disabled(area: RID, shape_idx: int, disabled: bool) |
+| void | area_set_shape_transform(area: RID, shape_idx: int, transform: Transform2D) |
+| void | area_set_space(area: RID, space: RID) |
+| void | area_set_transform(area: RID, transform: Transform2D) |
+| void | body_add_collision_exception(body: RID, excepted_body: RID) |
+| void | body_add_constant_central_force(body: RID, force: Vector2) |
+| void | body_add_constant_force(body: RID, force: Vector2, position: Vector2 = Vector2(0, 0)) |
+| void | body_add_constant_torque(body: RID, torque: float) |
+| void | body_add_shape(body: RID, shape: RID, transform: Transform2D = Transform2D(1, 0, 0, 1, 0, 0), disabled: bool = false) |
+| void | body_apply_central_force(body: RID, force: Vector2) |
+| void | body_apply_central_impulse(body: RID, impulse: Vector2) |
+| void | body_apply_force(body: RID, force: Vector2, position: Vector2 = Vector2(0, 0)) |
+| void | body_apply_impulse(body: RID, impulse: Vector2, position: Vector2 = Vector2(0, 0)) |
+| void | body_apply_torque(body: RID, torque: float) |
+| void | body_apply_torque_impulse(body: RID, impulse: float) |
+| void | body_attach_canvas_instance_id(body: RID, id: int) |
+| void | body_attach_object_instance_id(body: RID, id: int) |
+| void | body_clear_shapes(body: RID) |
+| RID | body_create() |
+| int | body_get_canvas_instance_id(body: RID) const |
+| int | body_get_collision_layer(body: RID) const |
+| int | body_get_collision_mask(body: RID) const |
+| float | body_get_collision_priority(body: RID) const |
+| Vector2 | body_get_constant_force(body: RID) const |
+| float | body_get_constant_torque(body: RID) const |
+| CCDMode | body_get_continuous_collision_detection_mode(body: RID) const |
+| PhysicsDirectBodyState2D | body_get_direct_state(body: RID) |
+| int | body_get_max_contacts_reported(body: RID) const |
+| BodyMode | body_get_mode(body: RID) const |
+| int | body_get_object_instance_id(body: RID) const |
+| Variant | body_get_param(body: RID, param: BodyParameter) const |
+| RID | body_get_shape(body: RID, shape_idx: int) const |
+| int | body_get_shape_count(body: RID) const |
+| Transform2D | body_get_shape_transform(body: RID, shape_idx: int) const |
+| RID | body_get_space(body: RID) const |
+| Variant | body_get_state(body: RID, state: BodyState) const |
+| bool | body_is_omitting_force_integration(body: RID) const |
+| void | body_remove_collision_exception(body: RID, excepted_body: RID) |
+| void | body_remove_shape(body: RID, shape_idx: int) |
+| void | body_reset_mass_properties(body: RID) |
+| void | body_set_axis_velocity(body: RID, axis_velocity: Vector2) |
+| void | body_set_collision_layer(body: RID, layer: int) |
+| void | body_set_collision_mask(body: RID, mask: int) |
+| void | body_set_collision_priority(body: RID, priority: float) |
+| void | body_set_constant_force(body: RID, force: Vector2) |
+| void | body_set_constant_torque(body: RID, torque: float) |
+| void | body_set_continuous_collision_detection_mode(body: RID, mode: CCDMode) |
+| void | body_set_force_integration_callback(body: RID, callable: Callable, userdata: Variant = null) |
+| void | body_set_max_contacts_reported(body: RID, amount: int) |
+| void | body_set_mode(body: RID, mode: BodyMode) |
+| void | body_set_omit_force_integration(body: RID, enable: bool) |
+| void | body_set_param(body: RID, param: BodyParameter, value: Variant) |
+| void | body_set_shape(body: RID, shape_idx: int, shape: RID) |
+| void | body_set_shape_as_one_way_collision(body: RID, shape_idx: int, enable: bool, margin: float, direction: Vector2 = Vector2(0, 1)) |
+| void | body_set_shape_disabled(body: RID, shape_idx: int, disabled: bool) |
+| void | body_set_shape_transform(body: RID, shape_idx: int, transform: Transform2D) |
+| void | body_set_space(body: RID, space: RID) |
+| void | body_set_state(body: RID, state: BodyState, value: Variant) |
+| void | body_set_state_sync_callback(body: RID, callable: Callable) |
+| bool | body_test_motion(body: RID, parameters: PhysicsTestMotionParameters2D, result: PhysicsTestMotionResult2D = null) |
+| RID | capsule_shape_create() |
+| RID | circle_shape_create() |
+| RID | concave_polygon_shape_create() |
+| RID | convex_polygon_shape_create() |
+| float | damped_spring_joint_get_param(joint: RID, param: DampedSpringParam) const |
+| void | damped_spring_joint_set_param(joint: RID, param: DampedSpringParam, value: float) |
+| void | free_rid(rid: RID) |
+| int | get_process_info(process_info: ProcessInfo) |
+| void | joint_clear(joint: RID) |
+| RID | joint_create() |
+| void | joint_disable_collisions_between_bodies(joint: RID, disable: bool) |
+| float | joint_get_param(joint: RID, param: JointParam) const |
+| JointType | joint_get_type(joint: RID) const |
+| bool | joint_is_disabled_collisions_between_bodies(joint: RID) const |
+| void | joint_make_damped_spring(joint: RID, anchor_a: Vector2, anchor_b: Vector2, body_a: RID, body_b: RID = RID()) |
+| void | joint_make_groove(joint: RID, groove1_a: Vector2, groove2_a: Vector2, anchor_b: Vector2, body_a: RID = RID(), body_b: RID = RID()) |
+| void | joint_make_pin(joint: RID, anchor: Vector2, body_a: RID, body_b: RID = RID()) |
+| void | joint_set_param(joint: RID, param: JointParam, value: float) |
+| bool | pin_joint_get_flag(joint: RID, flag: PinJointFlag) const |
+| float | pin_joint_get_param(joint: RID, param: PinJointParam) const |
+| void | pin_joint_set_flag(joint: RID, flag: PinJointFlag, enabled: bool) |
+| void | pin_joint_set_param(joint: RID, param: PinJointParam, value: float) |
+| RID | rectangle_shape_create() |
+| RID | segment_shape_create() |
+| RID | separation_ray_shape_create() |
+| void | set_active(active: bool) |
+| Variant | shape_get_data(shape: RID) const |
+| ShapeType | shape_get_type(shape: RID) const |
+| void | shape_set_data(shape: RID, data: Variant) |
+| RID | space_create() |
+| PhysicsDirectSpaceState2D | space_get_direct_state(space: RID) |
+| float | space_get_param(space: RID, param: SpaceParameter) const |
+| bool | space_is_active(space: RID) const |
+| void | space_set_active(space: RID, active: bool) |
+| void | space_set_param(space: RID, param: SpaceParameter, value: float) |
+| RID | world_boundary_shape_create() |
 
 ---
 
@@ -151,39 +152,39 @@ enum **SpaceParameter**:
 
 SpaceParameter **SPACE_PARAM_CONTACT_RECYCLE_RADIUS** = `0`
 
-Constant to set/get the maximum distance a pair of bodies has to move before their collision status has to be recalculated. The default value of this parameter is [ProjectSettings.physics/2d/solver/contact_recycle_radius](class_projectsettings.md#class-projectsettings-property-physics-2d-solver-contact-recycle-radius).
+Constant to set/get the maximum distance a pair of bodies has to move before their collision status has to be recalculated. The default value of this parameter is ProjectSettings.physics/2d/solver/contact_recycle_radius.
 
 SpaceParameter **SPACE_PARAM_CONTACT_MAX_SEPARATION** = `1`
 
-Constant to set/get the maximum distance a shape can be from another before they are considered separated and the contact is discarded. The default value of this parameter is [ProjectSettings.physics/2d/solver/contact_max_separation](class_projectsettings.md#class-projectsettings-property-physics-2d-solver-contact-max-separation).
+Constant to set/get the maximum distance a shape can be from another before they are considered separated and the contact is discarded. The default value of this parameter is ProjectSettings.physics/2d/solver/contact_max_separation.
 
 SpaceParameter **SPACE_PARAM_CONTACT_MAX_ALLOWED_PENETRATION** = `2`
 
-Constant to set/get the maximum distance a shape can penetrate another shape before it is considered a collision. The default value of this parameter is [ProjectSettings.physics/2d/solver/contact_max_allowed_penetration](class_projectsettings.md#class-projectsettings-property-physics-2d-solver-contact-max-allowed-penetration).
+Constant to set/get the maximum distance a shape can penetrate another shape before it is considered a collision. The default value of this parameter is ProjectSettings.physics/2d/solver/contact_max_allowed_penetration.
 
 SpaceParameter **SPACE_PARAM_CONTACT_DEFAULT_BIAS** = `3`
 
-Constant to set/get the default solver bias for all physics contacts. A solver bias is a factor controlling how much two objects "rebound", after overlapping, to avoid leaving them in that state because of numerical imprecision. The default value of this parameter is [ProjectSettings.physics/2d/solver/default_contact_bias](class_projectsettings.md#class-projectsettings-property-physics-2d-solver-default-contact-bias).
+Constant to set/get the default solver bias for all physics contacts. A solver bias is a factor controlling how much two objects "rebound", after overlapping, to avoid leaving them in that state because of numerical imprecision. The default value of this parameter is ProjectSettings.physics/2d/solver/default_contact_bias.
 
 SpaceParameter **SPACE_PARAM_BODY_LINEAR_VELOCITY_SLEEP_THRESHOLD** = `4`
 
-Constant to set/get the threshold linear velocity of activity. A body marked as potentially inactive for both linear and angular velocity will be put to sleep after the time given. The default value of this parameter is [ProjectSettings.physics/2d/sleep_threshold_linear](class_projectsettings.md#class-projectsettings-property-physics-2d-sleep-threshold-linear).
+Constant to set/get the threshold linear velocity of activity. A body marked as potentially inactive for both linear and angular velocity will be put to sleep after the time given. The default value of this parameter is ProjectSettings.physics/2d/sleep_threshold_linear.
 
 SpaceParameter **SPACE_PARAM_BODY_ANGULAR_VELOCITY_SLEEP_THRESHOLD** = `5`
 
-Constant to set/get the threshold angular velocity of activity. A body marked as potentially inactive for both linear and angular velocity will be put to sleep after the time given. The default value of this parameter is [ProjectSettings.physics/2d/sleep_threshold_angular](class_projectsettings.md#class-projectsettings-property-physics-2d-sleep-threshold-angular).
+Constant to set/get the threshold angular velocity of activity. A body marked as potentially inactive for both linear and angular velocity will be put to sleep after the time given. The default value of this parameter is ProjectSettings.physics/2d/sleep_threshold_angular.
 
 SpaceParameter **SPACE_PARAM_BODY_TIME_TO_SLEEP** = `6`
 
-Constant to set/get the maximum time of activity. A body marked as potentially inactive for both linear and angular velocity will be put to sleep after this time. The default value of this parameter is [ProjectSettings.physics/2d/time_before_sleep](class_projectsettings.md#class-projectsettings-property-physics-2d-time-before-sleep).
+Constant to set/get the maximum time of activity. A body marked as potentially inactive for both linear and angular velocity will be put to sleep after this time. The default value of this parameter is ProjectSettings.physics/2d/time_before_sleep.
 
 SpaceParameter **SPACE_PARAM_CONSTRAINT_DEFAULT_BIAS** = `7`
 
-Constant to set/get the default solver bias for all physics constraints. A solver bias is a factor controlling how much two objects "rebound", after violating a constraint, to avoid leaving them in that state because of numerical imprecision. The default value of this parameter is [ProjectSettings.physics/2d/solver/default_constraint_bias](class_projectsettings.md#class-projectsettings-property-physics-2d-solver-default-constraint-bias).
+Constant to set/get the default solver bias for all physics constraints. A solver bias is a factor controlling how much two objects "rebound", after violating a constraint, to avoid leaving them in that state because of numerical imprecision. The default value of this parameter is ProjectSettings.physics/2d/solver/default_constraint_bias.
 
 SpaceParameter **SPACE_PARAM_SOLVER_ITERATIONS** = `8`
 
-Constant to set/get the number of solver iterations for all contacts and constraints. The greater the number of iterations, the more accurate the collisions will be. However, a greater number of iterations requires more CPU power, which can decrease performance. The default value of this parameter is [ProjectSettings.physics/2d/solver/solver_iterations](class_projectsettings.md#class-projectsettings-property-physics-2d-solver-solver-iterations).
+Constant to set/get the number of solver iterations for all contacts and constraints. The greater the number of iterations, the more accurate the collisions will be. However, a greater number of iterations requires more CPU power, which can decrease performance. The default value of this parameter is ProjectSettings.physics/2d/solver/solver_iterations.
 
 ---
 
@@ -540,110 +541,110 @@ Constant to get the number of space regions where a collision could occur.
 
 ## Method Descriptions
 
- **area_add_shape**(area: [RID](class_rid.md#class-rid), shape: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d) = Transform2D(1, 0, 0, 1, 0, 0), disabled: [bool](class_bool.md#class-bool) = false)
+void **area_add_shape**(area: RID, shape: RID, transform: Transform2D = Transform2D(1, 0, 0, 1, 0, 0), disabled: bool = false)
 
 Adds a shape to the area, with the given local transform. The shape (together with its `transform` and `disabled` properties) is added to an array of shapes, and the shapes of an area are usually referenced by their index in this array.
 
 ---
 
- **area_attach_canvas_instance_id**(area: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))
+void **area_attach_canvas_instance_id**(area: RID, id: int)
 
-Attaches the `ObjectID` of a canvas to the area. Use [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id) to get the `ObjectID` of a [CanvasLayer](class_canvaslayer.md#class-canvaslayer).
-
----
-
- **area_attach_object_instance_id**(area: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))
-
-Attaches the `ObjectID` of an [Object](class_object.md#class-object) to the area. Use [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id) to get the `ObjectID` of a [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d).
+Attaches the `ObjectID` of a canvas to the area. Use Object.get_instance_id() to get the `ObjectID` of a CanvasLayer.
 
 ---
 
- **area_clear_shapes**(area: [RID](class_rid.md#class-rid))
+void **area_attach_object_instance_id**(area: RID, id: int)
+
+Attaches the `ObjectID` of an Object to the area. Use Object.get_instance_id() to get the `ObjectID` of a CollisionObject2D.
+
+---
+
+void **area_clear_shapes**(area: RID)
 
 Removes all shapes from the area. This does not delete the shapes themselves, so they can continue to be used elsewhere or added back later.
 
 ---
 
-[RID](class_rid.md#class-rid) **area_create**()
+RID **area_create**()
 
-Creates a 2D area object in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. The default settings for the created area include a collision layer and mask set to `1`, and `monitorable` set to `false`.
+Creates a 2D area object in the physics server, and returns the RID that identifies it. The default settings for the created area include a collision layer and mask set to `1`, and `monitorable` set to `false`.
 
 Use area_add_shape() to add shapes to it, use area_set_transform() to set its transform, and use area_set_space() to add the area to a space. If you want the area to be detectable use area_set_monitorable().
 
 ---
 
-[int](class_int.md#class-int) **area_get_canvas_instance_id**(area: [RID](class_rid.md#class-rid))
+int **area_get_canvas_instance_id**(area: RID) const
 
-Returns the `ObjectID` of the canvas attached to the area. Use [@GlobalScope.instance_from_id()](class_@globalscope.md#class-globalscope-method-instance-from-id) to retrieve a [CanvasLayer](class_canvaslayer.md#class-canvaslayer) from a nonzero `ObjectID`.
+Returns the `ObjectID` of the canvas attached to the area. Use @GlobalScope.instance_from_id() to retrieve a CanvasLayer from a nonzero `ObjectID`.
 
 ---
 
-[int](class_int.md#class-int) **area_get_collision_layer**(area: [RID](class_rid.md#class-rid))
+int **area_get_collision_layer**(area: RID) const
 
 Returns the physics layer or layers the area belongs to, as a bitmask.
 
 ---
 
-[int](class_int.md#class-int) **area_get_collision_mask**(area: [RID](class_rid.md#class-rid))
+int **area_get_collision_mask**(area: RID) const
 
 Returns the physics layer or layers the area can contact with, as a bitmask.
 
 ---
 
-[int](class_int.md#class-int) **area_get_object_instance_id**(area: [RID](class_rid.md#class-rid))
+int **area_get_object_instance_id**(area: RID) const
 
-Returns the `ObjectID` attached to the area. Use [@GlobalScope.instance_from_id()](class_@globalscope.md#class-globalscope-method-instance-from-id) to retrieve an [Object](class_object.md#class-object) from a nonzero `ObjectID`.
+Returns the `ObjectID` attached to the area. Use @GlobalScope.instance_from_id() to retrieve an Object from a nonzero `ObjectID`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **area_get_param**(area: [RID](class_rid.md#class-rid), param: AreaParameter)
+Variant **area_get_param**(area: RID, param: AreaParameter) const
 
 Returns the value of the given area parameter.
 
 ---
 
-[RID](class_rid.md#class-rid) **area_get_shape**(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))
+RID **area_get_shape**(area: RID, shape_idx: int) const
 
-Returns the [RID](class_rid.md#class-rid) of the shape with the given index in the area's array of shapes.
+Returns the RID of the shape with the given index in the area's array of shapes.
 
 ---
 
-[int](class_int.md#class-int) **area_get_shape_count**(area: [RID](class_rid.md#class-rid))
+int **area_get_shape_count**(area: RID) const
 
 Returns the number of shapes added to the area.
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **area_get_shape_transform**(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))
+Transform2D **area_get_shape_transform**(area: RID, shape_idx: int) const
 
 Returns the local transform matrix of the shape with the given index in the area's array of shapes.
 
 ---
 
-[RID](class_rid.md#class-rid) **area_get_space**(area: [RID](class_rid.md#class-rid))
+RID **area_get_space**(area: RID) const
 
-Returns the [RID](class_rid.md#class-rid) of the space assigned to the area. Returns an empty [RID](class_rid.md#class-rid) if no space is assigned.
+Returns the RID of the space assigned to the area. Returns an empty RID if no space is assigned.
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **area_get_transform**(area: [RID](class_rid.md#class-rid))
+Transform2D **area_get_transform**(area: RID) const
 
 Returns the transform matrix of the area.
 
 ---
 
- **area_remove_shape**(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))
+void **area_remove_shape**(area: RID, shape_idx: int)
 
 Removes the shape with the given index from the area's array of shapes. The shape itself is not deleted, so it can continue to be used elsewhere or added back later. As a result of this operation, the area's shapes which used to have indices higher than `shape_idx` will have their index decreased by one.
 
 ---
 
- **area_set_area_monitor_callback**(area: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))
+void **area_set_area_monitor_callback**(area: RID, callback: Callable)
 
 Sets the area's area monitor callback. This callback will be called when any other (shape of an) area enters or exits (a shape of) the given area, and must take the following five parameters:
 
 1. an integer `status`: either AREA_BODY_ADDED or AREA_BODY_REMOVED depending on whether the other area's shape entered or exited the area,
-2. an [RID](class_rid.md#class-rid) `area_rid`: the [RID](class_rid.md#class-rid) of the other area that entered or exited the area,
+2. an RID `area_rid`: the RID of the other area that entered or exited the area,
 3. an integer `instance_id`: the `ObjectID` attached to the other area,
 4. an integer `area_shape_idx`: the index of the shape of the other area that entered or exited the area,
 5. an integer `self_shape_idx`: the index of the shape of the area where the other area entered or exited.
@@ -652,24 +653,24 @@ By counting (or keeping track of) the shapes that enter and exit, it can be dete
 
 ---
 
- **area_set_collision_layer**(area: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int))
+void **area_set_collision_layer**(area: RID, layer: int)
 
 Assigns the area to one or many physics layers, via a bitmask.
 
 ---
 
- **area_set_collision_mask**(area: [RID](class_rid.md#class-rid), mask: [int](class_int.md#class-int))
+void **area_set_collision_mask**(area: RID, mask: int)
 
 Sets which physics layers the area will monitor, via a bitmask.
 
 ---
 
- **area_set_monitor_callback**(area: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))
+void **area_set_monitor_callback**(area: RID, callback: Callable)
 
 Sets the area's body monitor callback. This callback will be called when any other (shape of a) body enters or exits (a shape of) the given area, and must take the following five parameters:
 
 1. an integer `status`: either AREA_BODY_ADDED or AREA_BODY_REMOVED depending on whether the other body shape entered or exited the area,
-2. an [RID](class_rid.md#class-rid) `body_rid`: the [RID](class_rid.md#class-rid) of the body that entered or exited the area,
+2. an RID `body_rid`: the RID of the body that entered or exited the area,
 3. an integer `instance_id`: the `ObjectID` attached to the body,
 4. an integer `body_shape_idx`: the index of the shape of the body that entered or exited the area,
 5. an integer `self_shape_idx`: the index of the shape of the area where the body entered or exited.
@@ -678,37 +679,37 @@ By counting (or keeping track of) the shapes that enter and exit, it can be dete
 
 ---
 
- **area_set_monitorable**(area: [RID](class_rid.md#class-rid), monitorable: [bool](class_bool.md#class-bool))
+void **area_set_monitorable**(area: RID, monitorable: bool)
 
 Sets whether the area is monitorable or not. If `monitorable` is `true`, the area monitoring callback of other areas will be called when this area enters or exits them.
 
 ---
 
- **area_set_param**(area: [RID](class_rid.md#class-rid), param: AreaParameter, value: [Variant](class_variant.md#class-variant))
+void **area_set_param**(area: RID, param: AreaParameter, value: Variant)
 
 Sets the value of the given area parameter.
 
 ---
 
- **area_set_shape**(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), shape: [RID](class_rid.md#class-rid))
+void **area_set_shape**(area: RID, shape_idx: int, shape: RID)
 
 Replaces the area's shape at the given index by another shape, while not affecting the `transform` and `disabled` properties at the same index.
 
 ---
 
- **area_set_shape_disabled**(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool))
+void **area_set_shape_disabled**(area: RID, shape_idx: int, disabled: bool)
 
 Sets the disabled property of the area's shape with the given index. If `disabled` is `true`, then the shape will not detect any other shapes entering or exiting it.
 
 ---
 
- **area_set_shape_transform**(area: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), transform: [Transform2D](class_transform2d.md#class-transform2d))
+void **area_set_shape_transform**(area: RID, shape_idx: int, transform: Transform2D)
 
 Sets the local transform matrix of the area's shape with the given index.
 
 ---
 
- **area_set_space**(area: [RID](class_rid.md#class-rid), space: [RID](class_rid.md#class-rid))
+void **area_set_space**(area: RID, space: RID)
 
 Adds the area to the given space, after removing the area from the previously assigned space (if any).
 
@@ -716,19 +717,19 @@ Adds the area to the given space, after removing the area from the previously as
 
 ---
 
- **area_set_transform**(area: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d))
+void **area_set_transform**(area: RID, transform: Transform2D)
 
 Sets the transform matrix of the area.
 
 ---
 
- **body_add_collision_exception**(body: [RID](class_rid.md#class-rid), excepted_body: [RID](class_rid.md#class-rid))
+void **body_add_collision_exception**(body: RID, excepted_body: RID)
 
 Adds `excepted_body` to the body's list of collision exceptions, so that collisions with it are ignored.
 
 ---
 
- **body_add_constant_central_force**(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2))
+void **body_add_constant_central_force**(body: RID, force: Vector2)
 
 Adds a constant directional force to the body. The force does not affect rotation. The force remains applied over time until cleared with `PhysicsServer2D.body_set_constant_force(body, Vector2(0, 0))`.
 
@@ -736,7 +737,7 @@ This is equivalent to using body_add_constant_force() at the body's center of ma
 
 ---
 
- **body_add_constant_force**(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))
+void **body_add_constant_force**(body: RID, force: Vector2, position: Vector2 = Vector2(0, 0))
 
 Adds a constant positioned force to the body. The force can affect rotation if `position` is different from the body's center of mass. The force remains applied over time until cleared with `PhysicsServer2D.body_set_constant_force(body, Vector2(0, 0))`.
 
@@ -744,19 +745,19 @@ Adds a constant positioned force to the body. The force can affect rotation if `
 
 ---
 
- **body_add_constant_torque**(body: [RID](class_rid.md#class-rid), torque: [float](class_float.md#class-float))
+void **body_add_constant_torque**(body: RID, torque: float)
 
 Adds a constant rotational force to the body. The force does not affect position. The force remains applied over time until cleared with `PhysicsServer2D.body_set_constant_torque(body, 0)`.
 
 ---
 
- **body_add_shape**(body: [RID](class_rid.md#class-rid), shape: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d) = Transform2D(1, 0, 0, 1, 0, 0), disabled: [bool](class_bool.md#class-bool) = false)
+void **body_add_shape**(body: RID, shape: RID, transform: Transform2D = Transform2D(1, 0, 0, 1, 0, 0), disabled: bool = false)
 
 Adds a shape to the area, with the given local transform. The shape (together with its `transform` and `disabled` properties) is added to an array of shapes, and the shapes of a body are usually referenced by their index in this array.
 
 ---
 
- **body_apply_central_force**(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2))
+void **body_apply_central_force**(body: RID, force: Vector2)
 
 Applies a directional force to the body, at the body's center of mass. The force does not affect rotation. A force is time dependent and meant to be applied every physics update.
 
@@ -764,7 +765,7 @@ This is equivalent to using body_apply_force() at the body's center of mass.
 
 ---
 
- **body_apply_central_impulse**(body: [RID](class_rid.md#class-rid), impulse: [Vector2](class_vector2.md#class-vector2))
+void **body_apply_central_impulse**(body: RID, impulse: Vector2)
 
 Applies a directional impulse to the body, at the body's center of mass. The impulse does not affect rotation.
 
@@ -774,7 +775,7 @@ This is equivalent to using body_apply_impulse() at the body's center of mass.
 
 ---
 
- **body_apply_force**(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))
+void **body_apply_force**(body: RID, force: Vector2, position: Vector2 = Vector2(0, 0))
 
 Applies a positioned force to the body. The force can affect rotation if `position` is different from the body's center of mass. A force is time dependent and meant to be applied every physics update.
 
@@ -782,7 +783,7 @@ Applies a positioned force to the body. The force can affect rotation if `positi
 
 ---
 
- **body_apply_impulse**(body: [RID](class_rid.md#class-rid), impulse: [Vector2](class_vector2.md#class-vector2), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))
+void **body_apply_impulse**(body: RID, impulse: Vector2, position: Vector2 = Vector2(0, 0))
 
 Applies a positioned impulse to the body. The impulse can affect rotation if `position` is different from the body's center of mass.
 
@@ -792,13 +793,13 @@ An impulse is time-independent! Applying an impulse every frame would result in 
 
 ---
 
- **body_apply_torque**(body: [RID](class_rid.md#class-rid), torque: [float](class_float.md#class-float))
+void **body_apply_torque**(body: RID, torque: float)
 
 Applies a rotational force to the body. The force does not affect position. A force is time dependent and meant to be applied every physics update.
 
 ---
 
- **body_apply_torque_impulse**(body: [RID](class_rid.md#class-rid), impulse: [float](class_float.md#class-float))
+void **body_apply_torque_impulse**(body: RID, impulse: float)
 
 Applies a rotational impulse to the body. The impulse does not affect position.
 
@@ -806,57 +807,57 @@ An impulse is time-independent! Applying an impulse every frame would result in 
 
 ---
 
- **body_attach_canvas_instance_id**(body: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))
+void **body_attach_canvas_instance_id**(body: RID, id: int)
 
-Attaches the `ObjectID` of a canvas to the body. Use [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id) to get the `ObjectID` of a [CanvasLayer](class_canvaslayer.md#class-canvaslayer).
-
----
-
- **body_attach_object_instance_id**(body: [RID](class_rid.md#class-rid), id: [int](class_int.md#class-int))
-
-Attaches the `ObjectID` of an [Object](class_object.md#class-object) to the body. Use [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id) to get the `ObjectID` of a [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d).
+Attaches the `ObjectID` of a canvas to the body. Use Object.get_instance_id() to get the `ObjectID` of a CanvasLayer.
 
 ---
 
- **body_clear_shapes**(body: [RID](class_rid.md#class-rid))
+void **body_attach_object_instance_id**(body: RID, id: int)
+
+Attaches the `ObjectID` of an Object to the body. Use Object.get_instance_id() to get the `ObjectID` of a CollisionObject2D.
+
+---
+
+void **body_clear_shapes**(body: RID)
 
 Removes all shapes from the body. This does not delete the shapes themselves, so they can continue to be used elsewhere or added back later.
 
 ---
 
-[RID](class_rid.md#class-rid) **body_create**()
+RID **body_create**()
 
-Creates a 2D body object in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. The default settings for the created area include a collision layer and mask set to `1`, and body mode set to BODY_MODE_RIGID.
+Creates a 2D body object in the physics server, and returns the RID that identifies it. The default settings for the created area include a collision layer and mask set to `1`, and body mode set to BODY_MODE_RIGID.
 
 Use body_add_shape() to add shapes to it, use body_set_state() to set its transform, and use body_set_space() to add the body to a space.
 
 ---
 
-[int](class_int.md#class-int) **body_get_canvas_instance_id**(body: [RID](class_rid.md#class-rid))
+int **body_get_canvas_instance_id**(body: RID) const
 
-Returns the `ObjectID` of the canvas attached to the body. Use [@GlobalScope.instance_from_id()](class_@globalscope.md#class-globalscope-method-instance-from-id) to retrieve a [CanvasLayer](class_canvaslayer.md#class-canvaslayer) from a nonzero `ObjectID`.
+Returns the `ObjectID` of the canvas attached to the body. Use @GlobalScope.instance_from_id() to retrieve a CanvasLayer from a nonzero `ObjectID`.
 
 ---
 
-[int](class_int.md#class-int) **body_get_collision_layer**(body: [RID](class_rid.md#class-rid))
+int **body_get_collision_layer**(body: RID) const
 
 Returns the physics layer or layers the body belongs to, as a bitmask.
 
 ---
 
-[int](class_int.md#class-int) **body_get_collision_mask**(body: [RID](class_rid.md#class-rid))
+int **body_get_collision_mask**(body: RID) const
 
 Returns the physics layer or layers the body can collide with, as a bitmask.
 
 ---
 
-[float](class_float.md#class-float) **body_get_collision_priority**(body: [RID](class_rid.md#class-rid))
+float **body_get_collision_priority**(body: RID) const
 
 Returns the body's collision priority. This is used in the depenetration phase of body_test_motion(). The higher the priority is, the lower the penetration into the body will be.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **body_get_constant_force**(body: [RID](class_rid.md#class-rid))
+Vector2 **body_get_constant_force**(body: RID) const
 
 Returns the body's total constant positional force applied during each physics update.
 
@@ -864,7 +865,7 @@ See body_add_constant_force() and body_add_constant_central_force().
 
 ---
 
-[float](class_float.md#class-float) **body_get_constant_torque**(body: [RID](class_rid.md#class-rid))
+float **body_get_constant_torque**(body: RID) const
 
 Returns the body's total constant rotational force applied during each physics update.
 
@@ -872,121 +873,121 @@ See body_add_constant_torque().
 
 ---
 
-CCDMode **body_get_continuous_collision_detection_mode**(body: [RID](class_rid.md#class-rid))
+CCDMode **body_get_continuous_collision_detection_mode**(body: RID) const
 
 Returns the body's continuous collision detection mode.
 
 ---
 
-[PhysicsDirectBodyState2D](class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d) **body_get_direct_state**(body: [RID](class_rid.md#class-rid))
+PhysicsDirectBodyState2D **body_get_direct_state**(body: RID)
 
-Returns the [PhysicsDirectBodyState2D](class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d) of the body. Returns `null` if the body is destroyed or not assigned to a space.
+Returns the PhysicsDirectBodyState2D of the body. Returns `null` if the body is destroyed or not assigned to a space.
 
 ---
 
-[int](class_int.md#class-int) **body_get_max_contacts_reported**(body: [RID](class_rid.md#class-rid))
+int **body_get_max_contacts_reported**(body: RID) const
 
 Returns the maximum number of contacts that the body can report. See body_set_max_contacts_reported().
 
 ---
 
-BodyMode **body_get_mode**(body: [RID](class_rid.md#class-rid))
+BodyMode **body_get_mode**(body: RID) const
 
 Returns the body's mode.
 
 ---
 
-[int](class_int.md#class-int) **body_get_object_instance_id**(body: [RID](class_rid.md#class-rid))
+int **body_get_object_instance_id**(body: RID) const
 
-Returns the `ObjectID` attached to the body. Use [@GlobalScope.instance_from_id()](class_@globalscope.md#class-globalscope-method-instance-from-id) to retrieve an [Object](class_object.md#class-object) from a nonzero `ObjectID`.
+Returns the `ObjectID` attached to the body. Use @GlobalScope.instance_from_id() to retrieve an Object from a nonzero `ObjectID`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **body_get_param**(body: [RID](class_rid.md#class-rid), param: BodyParameter)
+Variant **body_get_param**(body: RID, param: BodyParameter) const
 
 Returns the value of the given body parameter.
 
 ---
 
-[RID](class_rid.md#class-rid) **body_get_shape**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))
+RID **body_get_shape**(body: RID, shape_idx: int) const
 
-Returns the [RID](class_rid.md#class-rid) of the shape with the given index in the body's array of shapes.
+Returns the RID of the shape with the given index in the body's array of shapes.
 
 ---
 
-[int](class_int.md#class-int) **body_get_shape_count**(body: [RID](class_rid.md#class-rid))
+int **body_get_shape_count**(body: RID) const
 
 Returns the number of shapes added to the body.
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **body_get_shape_transform**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))
+Transform2D **body_get_shape_transform**(body: RID, shape_idx: int) const
 
 Returns the local transform matrix of the shape with the given index in the area's array of shapes.
 
 ---
 
-[RID](class_rid.md#class-rid) **body_get_space**(body: [RID](class_rid.md#class-rid))
+RID **body_get_space**(body: RID) const
 
-Returns the [RID](class_rid.md#class-rid) of the space assigned to the body. Returns an empty [RID](class_rid.md#class-rid) if no space is assigned.
+Returns the RID of the space assigned to the body. Returns an empty RID if no space is assigned.
 
 ---
 
-[Variant](class_variant.md#class-variant) **body_get_state**(body: [RID](class_rid.md#class-rid), state: BodyState)
+Variant **body_get_state**(body: RID, state: BodyState) const
 
 Returns the value of the given state of the body.
 
 ---
 
-[bool](class_bool.md#class-bool) **body_is_omitting_force_integration**(body: [RID](class_rid.md#class-rid))
+bool **body_is_omitting_force_integration**(body: RID) const
 
 Returns `true` if the body is omitting the standard force integration. See body_set_omit_force_integration().
 
 ---
 
- **body_remove_collision_exception**(body: [RID](class_rid.md#class-rid), excepted_body: [RID](class_rid.md#class-rid))
+void **body_remove_collision_exception**(body: RID, excepted_body: RID)
 
 Removes `excepted_body` from the body's list of collision exceptions, so that collisions with it are no longer ignored.
 
 ---
 
- **body_remove_shape**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int))
+void **body_remove_shape**(body: RID, shape_idx: int)
 
 Removes the shape with the given index from the body's array of shapes. The shape itself is not deleted, so it can continue to be used elsewhere or added back later. As a result of this operation, the body's shapes which used to have indices higher than `shape_idx` will have their index decreased by one.
 
 ---
 
- **body_reset_mass_properties**(body: [RID](class_rid.md#class-rid))
+void **body_reset_mass_properties**(body: RID)
 
 Restores the default inertia and center of mass of the body based on its shapes. This undoes any custom values previously set using body_set_param().
 
 ---
 
- **body_set_axis_velocity**(body: [RID](class_rid.md#class-rid), axis_velocity: [Vector2](class_vector2.md#class-vector2))
+void **body_set_axis_velocity**(body: RID, axis_velocity: Vector2)
 
 Modifies the body's linear velocity so that its projection to the axis `axis_velocity.normalized()` is exactly `axis_velocity.length()`. This is useful for jumping behavior.
 
 ---
 
- **body_set_collision_layer**(body: [RID](class_rid.md#class-rid), layer: [int](class_int.md#class-int))
+void **body_set_collision_layer**(body: RID, layer: int)
 
 Sets the physics layer or layers the body belongs to, via a bitmask.
 
 ---
 
- **body_set_collision_mask**(body: [RID](class_rid.md#class-rid), mask: [int](class_int.md#class-int))
+void **body_set_collision_mask**(body: RID, mask: int)
 
 Sets the physics layer or layers the body can collide with, via a bitmask.
 
 ---
 
- **body_set_collision_priority**(body: [RID](class_rid.md#class-rid), priority: [float](class_float.md#class-float))
+void **body_set_collision_priority**(body: RID, priority: float)
 
 Sets the body's collision priority. This is used in the depenetration phase of body_test_motion(). The higher the priority is, the lower the penetration into the body will be.
 
 ---
 
- **body_set_constant_force**(body: [RID](class_rid.md#class-rid), force: [Vector2](class_vector2.md#class-vector2))
+void **body_set_constant_force**(body: RID, force: Vector2)
 
 Sets the body's total constant positional force applied during each physics update.
 
@@ -994,7 +995,7 @@ See body_add_constant_force() and body_add_constant_central_force().
 
 ---
 
- **body_set_constant_torque**(body: [RID](class_rid.md#class-rid), torque: [float](class_float.md#class-float))
+void **body_set_constant_torque**(body: RID, torque: float)
 
 Sets the body's total constant rotational force applied during each physics update.
 
@@ -1002,7 +1003,7 @@ See body_add_constant_torque().
 
 ---
 
- **body_set_continuous_collision_detection_mode**(body: [RID](class_rid.md#class-rid), mode: CCDMode)
+void **body_set_continuous_collision_detection_mode**(body: RID, mode: CCDMode)
 
 Sets the continuous collision detection mode.
 
@@ -1010,72 +1011,72 @@ Continuous collision detection tries to predict where a moving body would collid
 
 ---
 
- **body_set_force_integration_callback**(body: [RID](class_rid.md#class-rid), callable: [Callable](class_callable.md#class-callable), userdata: [Variant](class_variant.md#class-variant) = null)
+void **body_set_force_integration_callback**(body: RID, callable: Callable, userdata: Variant = null)
 
-Sets the body's custom force integration callback function to `callable`. Use an empty [Callable](class_callable.md#class-callable) (`Callable()`) to clear the custom callback.
+Sets the body's custom force integration callback function to `callable`. Use an empty Callable (`Callable()`) to clear the custom callback.
 
 The function `callable` will be called every physics tick, before the standard force integration (see body_set_omit_force_integration()). It can be used for example to update the body's linear and angular velocity based on contact with other bodies.
 
 If `userdata` is not `null`, the function `callable` must take the following two parameters:
 
-1. `state`: a [PhysicsDirectBodyState2D](class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d) used to retrieve and modify the body's state,
-2. `userdata`: a [Variant](class_variant.md#class-variant); its value will be the `userdata` passed into this method.
+1. `state`: a PhysicsDirectBodyState2D used to retrieve and modify the body's state,
+2. `userdata`: a Variant; its value will be the `userdata` passed into this method.
 
 If `userdata` is `null`, then `callable` must take only the `state` parameter.
 
 ---
 
- **body_set_max_contacts_reported**(body: [RID](class_rid.md#class-rid), amount: [int](class_int.md#class-int))
+void **body_set_max_contacts_reported**(body: RID, amount: int)
 
 Sets the maximum number of contacts that the body can report. If `amount` is greater than zero, then the body will keep track of at most this many contacts with other bodies.
 
 ---
 
- **body_set_mode**(body: [RID](class_rid.md#class-rid), mode: BodyMode)
+void **body_set_mode**(body: RID, mode: BodyMode)
 
 Sets the body's mode.
 
 ---
 
- **body_set_omit_force_integration**(body: [RID](class_rid.md#class-rid), enable: [bool](class_bool.md#class-bool))
+void **body_set_omit_force_integration**(body: RID, enable: bool)
 
 Sets whether the body omits the standard force integration. If `enable` is `true`, the body will not automatically use applied forces, torques, and damping to update the body's linear and angular velocity. In this case, body_set_force_integration_callback() can be used to manually update the linear and angular velocity instead.
 
-This method is called when the property [RigidBody2D.custom_integrator](class_rigidbody2d.md#class-rigidbody2d-property-custom-integrator) is set.
+This method is called when the property RigidBody2D.custom_integrator is set.
 
 ---
 
- **body_set_param**(body: [RID](class_rid.md#class-rid), param: BodyParameter, value: [Variant](class_variant.md#class-variant))
+void **body_set_param**(body: RID, param: BodyParameter, value: Variant)
 
 Sets the value of the given body parameter.
 
 ---
 
- **body_set_shape**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), shape: [RID](class_rid.md#class-rid))
+void **body_set_shape**(body: RID, shape_idx: int, shape: RID)
 
 Replaces the body's shape at the given index by another shape, while not affecting the `transform`, `disabled`, and one-way collision properties at the same index.
 
 ---
 
- **body_set_shape_as_one_way_collision**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), enable: [bool](class_bool.md#class-bool), margin: [float](class_float.md#class-float), direction: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 1))
+void **body_set_shape_as_one_way_collision**(body: RID, shape_idx: int, enable: bool, margin: float, direction: Vector2 = Vector2(0, 1))
 
 Sets the one-way collision properties of the body's shape with the given index. If `enable` is `true`, the one-way collision direction given by `direction` in the shape's local space (that is `body_get_shape_transform(body, shape_idx).basis_xform(direction).normalized()` in the body's local space) will be used to ignore collisions with the shape in the opposite direction, and to ensure depenetration of kinematic bodies happens in this direction.
 
 ---
 
- **body_set_shape_disabled**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool))
+void **body_set_shape_disabled**(body: RID, shape_idx: int, disabled: bool)
 
 Sets the disabled property of the body's shape with the given index. If `disabled` is `true`, then the shape will be ignored in all collision detection.
 
 ---
 
- **body_set_shape_transform**(body: [RID](class_rid.md#class-rid), shape_idx: [int](class_int.md#class-int), transform: [Transform2D](class_transform2d.md#class-transform2d))
+void **body_set_shape_transform**(body: RID, shape_idx: int, transform: Transform2D)
 
 Sets the local transform matrix of the body's shape with the given index.
 
 ---
 
- **body_set_space**(body: [RID](class_rid.md#class-rid), space: [RID](class_rid.md#class-rid))
+void **body_set_space**(body: RID, space: RID)
 
 Adds the body to the given space, after removing the body from the previously assigned space (if any). If the body's mode is set to BODY_MODE_RIGID, then adding the body to a space will have the following additional effects:
 
@@ -1086,7 +1087,7 @@ Adds the body to the given space, after removing the body from the previously as
 
 ---
 
- **body_set_state**(body: [RID](class_rid.md#class-rid), state: BodyState, value: [Variant](class_variant.md#class-variant))
+void **body_set_state**(body: RID, state: BodyState, value: Variant)
 
 Sets the value of a body's state.
 
@@ -1094,245 +1095,245 @@ Sets the value of a body's state.
 
 ---
 
- **body_set_state_sync_callback**(body: [RID](class_rid.md#class-rid), callable: [Callable](class_callable.md#class-callable))
+void **body_set_state_sync_callback**(body: RID, callable: Callable)
 
-Sets the body's state synchronization callback function to `callable`. Use an empty [Callable](class_callable.md#class-callable) (`Callable()`) to clear the callback.
+Sets the body's state synchronization callback function to `callable`. Use an empty Callable (`Callable()`) to clear the callback.
 
 The function `callable` will be called every physics frame, assuming that the body was active during the previous physics tick, and can be used to fetch the latest state from the physics server.
 
 The function `callable` must take the following parameters:
 
-1. `state`: a [PhysicsDirectBodyState2D](class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d), used to retrieve the body's state.
+1. `state`: a PhysicsDirectBodyState2D, used to retrieve the body's state.
 
 ---
 
-[bool](class_bool.md#class-bool) **body_test_motion**(body: [RID](class_rid.md#class-rid), parameters: [PhysicsTestMotionParameters2D](class_physicstestmotionparameters2d.md#class-physicstestmotionparameters2d), result: [PhysicsTestMotionResult2D](class_physicstestmotionresult2d.md#class-physicstestmotionresult2d) = null)
+bool **body_test_motion**(body: RID, parameters: PhysicsTestMotionParameters2D, result: PhysicsTestMotionResult2D = null)
 
-Returns `true` if a collision would result from moving the body along a motion vector from a given point in space. See [PhysicsTestMotionParameters2D](class_physicstestmotionparameters2d.md#class-physicstestmotionparameters2d) for the available motion parameters. Optionally a [PhysicsTestMotionResult2D](class_physicstestmotionresult2d.md#class-physicstestmotionresult2d) object can be passed, which will be used to store the information about the resulting collision.
-
----
-
-[RID](class_rid.md#class-rid) **capsule_shape_create**()
-
-Creates a 2D capsule shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the capsule's height and radius.
+Returns `true` if a collision would result from moving the body along a motion vector from a given point in space. See PhysicsTestMotionParameters2D for the available motion parameters. Optionally a PhysicsTestMotionResult2D object can be passed, which will be used to store the information about the resulting collision.
 
 ---
 
-[RID](class_rid.md#class-rid) **circle_shape_create**()
+RID **capsule_shape_create**()
 
-Creates a 2D circle shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the circle's radius.
-
----
-
-[RID](class_rid.md#class-rid) **concave_polygon_shape_create**()
-
-Creates a 2D concave polygon shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the concave polygon's segments.
+Creates a 2D capsule shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the capsule's height and radius.
 
 ---
 
-[RID](class_rid.md#class-rid) **convex_polygon_shape_create**()
+RID **circle_shape_create**()
 
-Creates a 2D convex polygon shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the convex polygon's points.
+Creates a 2D circle shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the circle's radius.
 
 ---
 
-[float](class_float.md#class-float) **damped_spring_joint_get_param**(joint: [RID](class_rid.md#class-rid), param: DampedSpringParam)
+RID **concave_polygon_shape_create**()
+
+Creates a 2D concave polygon shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the concave polygon's segments.
+
+---
+
+RID **convex_polygon_shape_create**()
+
+Creates a 2D convex polygon shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the convex polygon's points.
+
+---
+
+float **damped_spring_joint_get_param**(joint: RID, param: DampedSpringParam) const
 
 Returns the value of the given damped spring joint parameter.
 
 ---
 
- **damped_spring_joint_set_param**(joint: [RID](class_rid.md#class-rid), param: DampedSpringParam, value: [float](class_float.md#class-float))
+void **damped_spring_joint_set_param**(joint: RID, param: DampedSpringParam, value: float)
 
 Sets the value of the given damped spring joint parameter.
 
 ---
 
- **free_rid**(rid: [RID](class_rid.md#class-rid))
+void **free_rid**(rid: RID)
 
-Destroys any of the objects created by PhysicsServer2D. If the [RID](class_rid.md#class-rid) passed is not one of the objects that can be created by PhysicsServer2D, an error will be printed to the console.
+Destroys any of the objects created by PhysicsServer2D. If the RID passed is not one of the objects that can be created by PhysicsServer2D, an error will be printed to the console.
 
 ---
 
-[int](class_int.md#class-int) **get_process_info**(process_info: ProcessInfo)
+int **get_process_info**(process_info: ProcessInfo)
 
 Returns the value of a physics engine state specified by `process_info`.
 
 ---
 
- **joint_clear**(joint: [RID](class_rid.md#class-rid))
+void **joint_clear**(joint: RID)
 
-Destroys the joint with the given [RID](class_rid.md#class-rid), creates a new uninitialized joint, and makes the [RID](class_rid.md#class-rid) refer to this new joint.
-
----
-
-[RID](class_rid.md#class-rid) **joint_create**()
-
-Creates a 2D joint in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. To set the joint type, use joint_make_damped_spring(), joint_make_groove() or joint_make_pin(). Use joint_set_param() to set generic joint parameters.
+Destroys the joint with the given RID, creates a new uninitialized joint, and makes the RID refer to this new joint.
 
 ---
 
- **joint_disable_collisions_between_bodies**(joint: [RID](class_rid.md#class-rid), disable: [bool](class_bool.md#class-bool))
+RID **joint_create**()
 
-Sets whether the bodies attached to the [Joint2D](class_joint2d.md#class-joint2d) will collide with each other.
+Creates a 2D joint in the physics server, and returns the RID that identifies it. To set the joint type, use joint_make_damped_spring(), joint_make_groove() or joint_make_pin(). Use joint_set_param() to set generic joint parameters.
 
 ---
 
-[float](class_float.md#class-float) **joint_get_param**(joint: [RID](class_rid.md#class-rid), param: JointParam)
+void **joint_disable_collisions_between_bodies**(joint: RID, disable: bool)
+
+Sets whether the bodies attached to the Joint2D will collide with each other.
+
+---
+
+float **joint_get_param**(joint: RID, param: JointParam) const
 
 Returns the value of the given joint parameter.
 
 ---
 
-JointType **joint_get_type**(joint: [RID](class_rid.md#class-rid))
+JointType **joint_get_type**(joint: RID) const
 
 Returns the joint's type.
 
 ---
 
-[bool](class_bool.md#class-bool) **joint_is_disabled_collisions_between_bodies**(joint: [RID](class_rid.md#class-rid))
+bool **joint_is_disabled_collisions_between_bodies**(joint: RID) const
 
-Returns whether the bodies attached to the [Joint2D](class_joint2d.md#class-joint2d) will collide with each other.
+Returns whether the bodies attached to the Joint2D will collide with each other.
 
 ---
 
- **joint_make_damped_spring**(joint: [RID](class_rid.md#class-rid), anchor_a: [Vector2](class_vector2.md#class-vector2), anchor_b: [Vector2](class_vector2.md#class-vector2), body_a: [RID](class_rid.md#class-rid), body_b: [RID](class_rid.md#class-rid) = RID())
+void **joint_make_damped_spring**(joint: RID, anchor_a: Vector2, anchor_b: Vector2, body_a: RID, body_b: RID = RID())
 
 Makes the joint a damped spring joint, attached at the point `anchor_a` (given in global coordinates) on the body `body_a` and at the point `anchor_b` (given in global coordinates) on the body `body_b`. To set the parameters which are specific to the damped spring, see damped_spring_joint_set_param().
 
 ---
 
- **joint_make_groove**(joint: [RID](class_rid.md#class-rid), groove1_a: [Vector2](class_vector2.md#class-vector2), groove2_a: [Vector2](class_vector2.md#class-vector2), anchor_b: [Vector2](class_vector2.md#class-vector2), body_a: [RID](class_rid.md#class-rid) = RID(), body_b: [RID](class_rid.md#class-rid) = RID())
+void **joint_make_groove**(joint: RID, groove1_a: Vector2, groove2_a: Vector2, anchor_b: Vector2, body_a: RID = RID(), body_b: RID = RID())
 
 Makes the joint a groove joint.
 
 ---
 
- **joint_make_pin**(joint: [RID](class_rid.md#class-rid), anchor: [Vector2](class_vector2.md#class-vector2), body_a: [RID](class_rid.md#class-rid), body_b: [RID](class_rid.md#class-rid) = RID())
+void **joint_make_pin**(joint: RID, anchor: Vector2, body_a: RID, body_b: RID = RID())
 
-Makes the joint a pin joint. If `body_b` is an empty [RID](class_rid.md#class-rid), then `body_a` is pinned to the point `anchor` (given in global coordinates); otherwise, `body_a` is pinned to `body_b` at the point `anchor` (given in global coordinates). To set the parameters which are specific to the pin joint, see pin_joint_set_param().
+Makes the joint a pin joint. If `body_b` is an empty RID, then `body_a` is pinned to the point `anchor` (given in global coordinates); otherwise, `body_a` is pinned to `body_b` at the point `anchor` (given in global coordinates). To set the parameters which are specific to the pin joint, see pin_joint_set_param().
 
 ---
 
- **joint_set_param**(joint: [RID](class_rid.md#class-rid), param: JointParam, value: [float](class_float.md#class-float))
+void **joint_set_param**(joint: RID, param: JointParam, value: float)
 
 Sets the value of the given joint parameter.
 
 ---
 
-[bool](class_bool.md#class-bool) **pin_joint_get_flag**(joint: [RID](class_rid.md#class-rid), flag: PinJointFlag)
+bool **pin_joint_get_flag**(joint: RID, flag: PinJointFlag) const
 
 Gets a pin joint flag.
 
 ---
 
-[float](class_float.md#class-float) **pin_joint_get_param**(joint: [RID](class_rid.md#class-rid), param: PinJointParam)
+float **pin_joint_get_param**(joint: RID, param: PinJointParam) const
 
 Returns the value of a pin joint parameter.
 
 ---
 
- **pin_joint_set_flag**(joint: [RID](class_rid.md#class-rid), flag: PinJointFlag, enabled: [bool](class_bool.md#class-bool))
+void **pin_joint_set_flag**(joint: RID, flag: PinJointFlag, enabled: bool)
 
 Sets a pin joint flag.
 
 ---
 
- **pin_joint_set_param**(joint: [RID](class_rid.md#class-rid), param: PinJointParam, value: [float](class_float.md#class-float))
+void **pin_joint_set_param**(joint: RID, param: PinJointParam, value: float)
 
 Sets a pin joint parameter.
 
 ---
 
-[RID](class_rid.md#class-rid) **rectangle_shape_create**()
+RID **rectangle_shape_create**()
 
-Creates a 2D rectangle shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the rectangle's half-extents.
-
----
-
-[RID](class_rid.md#class-rid) **segment_shape_create**()
-
-Creates a 2D segment shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the segment's start and end points.
+Creates a 2D rectangle shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the rectangle's half-extents.
 
 ---
 
-[RID](class_rid.md#class-rid) **separation_ray_shape_create**()
+RID **segment_shape_create**()
 
-Creates a 2D separation ray shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the shape's `length` and `slide_on_slope` properties.
+Creates a 2D segment shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the segment's start and end points.
 
 ---
 
- **set_active**(active: [bool](class_bool.md#class-bool))
+RID **separation_ray_shape_create**()
+
+Creates a 2D separation ray shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the shape's `length` and `slide_on_slope` properties.
+
+---
+
+void **set_active**(active: bool)
 
 Activates or deactivates the 2D physics server. If `active` is `false`, then the physics server will not do anything in its physics step.
 
 ---
 
-[Variant](class_variant.md#class-variant) **shape_get_data**(shape: [RID](class_rid.md#class-rid))
+Variant **shape_get_data**(shape: RID) const
 
 Returns the shape data that defines the configuration of the shape, such as the half-extents of a rectangle or the segments of a concave shape. See shape_set_data() for the precise format of this data in each case.
 
 ---
 
-ShapeType **shape_get_type**(shape: [RID](class_rid.md#class-rid))
+ShapeType **shape_get_type**(shape: RID) const
 
 Returns the shape's type.
 
 ---
 
- **shape_set_data**(shape: [RID](class_rid.md#class-rid), data: [Variant](class_variant.md#class-variant))
+void **shape_set_data**(shape: RID, data: Variant)
 
 Sets the shape data that defines the configuration of the shape. The `data` to be passed depends on the shape's type (see shape_get_type()):
 
-- SHAPE_WORLD_BOUNDARY: an array of length two containing a [Vector2](class_vector2.md#class-vector2) `normal` direction and a [float](class_float.md#class-float) distance `d`,
-- SHAPE_SEPARATION_RAY: a dictionary containing the key `length` with a [float](class_float.md#class-float) value and the key `slide_on_slope` with a [bool](class_bool.md#class-bool) value,
-- SHAPE_SEGMENT: a [Rect2](class_rect2.md#class-rect2) `rect` containing the first point of the segment in `rect.position` and the second point of the segment in `rect.size`,
-- SHAPE_CIRCLE: a [float](class_float.md#class-float) `radius`,
-- SHAPE_RECTANGLE: a [Vector2](class_vector2.md#class-vector2) `half_extents`,
-- SHAPE_CAPSULE: an array of length two (or a [Vector2](class_vector2.md#class-vector2)) containing a [float](class_float.md#class-float) `height` and a [float](class_float.md#class-float) `radius`,
-- SHAPE_CONVEX_POLYGON: either a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) of points defining a convex polygon in counterclockwise order (the clockwise outward normal of each segment formed by consecutive points is calculated internally), or a [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) of length divisible by four so that every 4-tuple of [float](class_float.md#class-float)s contains the coordinates of a point followed by the coordinates of the clockwise outward normal vector to the segment between the current point and the next point,
-- SHAPE_CONCAVE_POLYGON: a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) of length divisible by two (each pair of points forms one segment).
+- SHAPE_WORLD_BOUNDARY: an array of length two containing a Vector2 `normal` direction and a float distance `d`,
+- SHAPE_SEPARATION_RAY: a dictionary containing the key `length` with a float value and the key `slide_on_slope` with a bool value,
+- SHAPE_SEGMENT: a Rect2 `rect` containing the first point of the segment in `rect.position` and the second point of the segment in `rect.size`,
+- SHAPE_CIRCLE: a float `radius`,
+- SHAPE_RECTANGLE: a Vector2 `half_extents`,
+- SHAPE_CAPSULE: an array of length two (or a Vector2) containing a float `height` and a float `radius`,
+- SHAPE_CONVEX_POLYGON: either a PackedVector2Array of points defining a convex polygon in counterclockwise order (the clockwise outward normal of each segment formed by consecutive points is calculated internally), or a PackedFloat32Array of length divisible by four so that every 4-tuple of floats contains the coordinates of a point followed by the coordinates of the clockwise outward normal vector to the segment between the current point and the next point,
+- SHAPE_CONCAVE_POLYGON: a PackedVector2Array of length divisible by two (each pair of points forms one segment).
 
-**Warning:** In the case of SHAPE_CONVEX_POLYGON, this method does not check if the points supplied actually form a convex polygon (unlike the [CollisionPolygon2D.polygon](class_collisionpolygon2d.md#class-collisionpolygon2d-property-polygon) property).
-
----
-
-[RID](class_rid.md#class-rid) **space_create**()
-
-Creates a 2D space in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. A space contains bodies and areas, and controls the stepping of the physics simulation of the objects in it.
+**Warning:** In the case of SHAPE_CONVEX_POLYGON, this method does not check if the points supplied actually form a convex polygon (unlike the CollisionPolygon2D.polygon property).
 
 ---
 
-[PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d) **space_get_direct_state**(space: [RID](class_rid.md#class-rid))
+RID **space_create**()
 
-Returns the state of a space, a [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d). This object can be used for collision/intersection queries.
+Creates a 2D space in the physics server, and returns the RID that identifies it. A space contains bodies and areas, and controls the stepping of the physics simulation of the objects in it.
 
 ---
 
-[float](class_float.md#class-float) **space_get_param**(space: [RID](class_rid.md#class-rid), param: SpaceParameter)
+PhysicsDirectSpaceState2D **space_get_direct_state**(space: RID)
+
+Returns the state of a space, a PhysicsDirectSpaceState2D. This object can be used for collision/intersection queries.
+
+---
+
+float **space_get_param**(space: RID, param: SpaceParameter) const
 
 Returns the value of the given space parameter.
 
 ---
 
-[bool](class_bool.md#class-bool) **space_is_active**(space: [RID](class_rid.md#class-rid))
+bool **space_is_active**(space: RID) const
 
 Returns `true` if the space is active.
 
 ---
 
- **space_set_active**(space: [RID](class_rid.md#class-rid), active: [bool](class_bool.md#class-bool))
+void **space_set_active**(space: RID, active: bool)
 
 Activates or deactivates the space. If `active` is `false`, then the physics server will not do anything with this space in its physics step.
 
 ---
 
- **space_set_param**(space: [RID](class_rid.md#class-rid), param: SpaceParameter, value: [float](class_float.md#class-float))
+void **space_set_param**(space: RID, param: SpaceParameter, value: float)
 
 Sets the value of the given space parameter.
 
 ---
 
-[RID](class_rid.md#class-rid) **world_boundary_shape_create**()
+RID **world_boundary_shape_create**()
 
-Creates a 2D world boundary shape in the physics server, and returns the [RID](class_rid.md#class-rid) that identifies it. Use shape_set_data() to set the shape's normal direction and distance properties.
+Creates a 2D world boundary shape in the physics server, and returns the RID that identifies it. Use shape_set_data() to set the shape's normal direction and distance properties.

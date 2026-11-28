@@ -3,9 +3,9 @@
 Different NavigationMeshes are automatically merged by the NavigationServer
 when at least two vertex positions of one edge exactly overlap.
 
-To connect over arbitrary distances see [Using NavigationLinks](navigation_using_navigationlinks.md#doc-navigation-using-navigationlinks).
+To connect over arbitrary distances see [Using NavigationLinks](navigation_using_navigationlinks.md).
 
-![image](img/navigation_vertex_merge.png)
+![](img/navigation_vertex_merge.png)
 
 The same is true for multiple NavigationPolygon resources. As long as their
 outline points overlap exactly the NavigationServer will merge them.
@@ -16,7 +16,7 @@ will fail the navigation mesh creation. Overlapping or intersecting
 outlines from different NavigationPolygons will often fail to create the
 navigation region edge connections on the NavigationServer and should be avoided.
 
-![image](img/navigation_vertex_merge2.png)
+![](img/navigation_vertex_merge2.png)
 
 #### WARNING
 Exactly means exactly for the vertex position merge. Small float errors
@@ -28,10 +28,10 @@ to each other. The connection distance is defined by the  `edge_connection_margi
 navigation map. In many cases navigation mesh edges cannot properly connect when they partly overlap.
 Better avoid any navigation mesh overlap at all time for a consistent merge behavior.
 
-![image](img/navigation_edge_connection.png)
+![](img/navigation_edge_connection.png)
 
 If navigation debug is enabled and the NavigationServer active the established navigation mesh connections will be visualized.
-See [Navigation debug tools](navigation_debug_tools.md#doc-navigation-debug-tools) for more info about navigation debug options.
+See [Navigation debug tools](navigation_debug_tools.md) for more info about navigation debug options.
 
 The default 2D `edge_connection_margin` can be changed in the ProjectSettings under `navigation/2d/default_edge_connection_margin`.
 

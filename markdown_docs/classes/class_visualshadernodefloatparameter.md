@@ -1,6 +1,6 @@
 # VisualShaderNodeFloatParameter
 
-**Inherits:** [VisualShaderNodeParameter](class_visualshadernodeparameter.md#class-visualshadernodeparameter) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeParameter **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A scalar float parameter to be used within the visual shader graph.
 
@@ -10,13 +10,14 @@ Translated to `uniform float` in the shader language.
 
 ## Properties
 
-| [float](class_float.md#class-float)               | default_value                 | `0.0`   |
-|---------------------------------------------------|-----------------------------------------------------------------------------------------------|---------|
-| [bool](class_bool.md#class-bool)                  | default_value_enabled | `false` |
-| Hint | hint                                   | `0`     |
-| [float](class_float.md#class-float)               | max                                     | `1.0`   |
-| [float](class_float.md#class-float)               | min                                     | `0.0`   |
-| [float](class_float.md#class-float)               | step                                   | `0.1`   |
+| | | |
+|---|---|---|
+| float | default_value | `0.0` |
+| bool | default_value_enabled | `false` |
+| Hint | hint | `0` |
+| float | max | `1.0` |
+| float | min | `0.0` |
+| float | step | `0.1` |
 
 ---
 
@@ -44,19 +45,19 @@ Represents the size of the Hint enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **default_value** = `0.0`
+float **default_value** = `0.0`
 
--  **set_default_value**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_default_value**()
+- void **set_default_value**(value: float)
+- float **get_default_value**()
 
 A default value to be assigned within the shader.
 
 ---
 
-[bool](class_bool.md#class-bool) **default_value_enabled** = `false`
+bool **default_value_enabled** = `false`
 
--  **set_default_value_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_default_value_enabled**()
+- void **set_default_value_enabled**(value: bool)
+- bool **is_default_value_enabled**()
 
 Enables usage of the default_value.
 
@@ -64,34 +65,34 @@ Enables usage of the default_value.
 
 Hint **hint** = `0`
 
--  **set_hint**(value: Hint)
+- void **set_hint**(value: Hint)
 - Hint **get_hint**()
 
 A hint applied to the uniform, which controls the values it can take when set through the Inspector.
 
 ---
 
-[float](class_float.md#class-float) **max** = `1.0`
+float **max** = `1.0`
 
--  **set_max**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_max**()
+- void **set_max**(value: float)
+- float **get_max**()
 
 Minimum value for range hints. Used if hint is set to HINT_RANGE or HINT_RANGE_STEP.
 
 ---
 
-[float](class_float.md#class-float) **min** = `0.0`
+float **min** = `0.0`
 
--  **set_min**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_min**()
+- void **set_min**(value: float)
+- float **get_min**()
 
 Maximum value for range hints. Used if hint is set to HINT_RANGE or HINT_RANGE_STEP.
 
 ---
 
-[float](class_float.md#class-float) **step** = `0.1`
+float **step** = `0.1`
 
--  **set_step**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_step**()
+- void **set_step**(value: float)
+- float **get_step**()
 
 Step (increment) value for the range hint with step. Used if hint is set to HINT_RANGE_STEP.

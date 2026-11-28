@@ -14,7 +14,7 @@ even when applied on complex meshes.
 
 While decals cannot add actual geometry detail onto the projected surface,
 decals can still make use of physically-based rendering to provide similar
-properties to full-blown  materials.
+properties to full-blown PBR materials.
 
 On this page, you'll learn:
 
@@ -27,7 +27,7 @@ The Godot demo projects repository contains a
 [3D decals demo](https://github.com/godotengine/godot-demo-projects/tree/master/3d/decals).
 
 If you're looking to write arbitrary 3D text on top of a surface, use
-[3D text](3d_text.md#doc-3d-text) placed close to a surface instead of a Decal node.
+[3D text](3d_text.md) placed close to a surface instead of a Decal node.
 
 ## Use cases
 
@@ -40,11 +40,13 @@ scenes and make patterns look more natural. On a smaller scale, decals can also
 be used to create detail variations for objects. For example, decals can be used
 to add nuts and bolts on top of hard-surface geometry.
 
-Since decals can inject their own 
+Since decals can inject their own PBR
 properties on top of the projected surfaces, they can also be used to create
 footprints or wet puddles.
 
 ![Dirt added on top of level geometry using decals](img/decals_dirt.webp)
+
+*Dirt added on top of level geometry using decals*
 
 ### Dynamic gameplay elements
 
@@ -74,6 +76,8 @@ to its screen-space nature. For example, vehicles' underside shadows are
 well-represented using blob shadows.
 
 ![Blob shadow under object comparison](img/decals_blob_shadow.webp)
+
+*Blob shadow under object comparison*
 
 ## Quick start guide
 
@@ -131,7 +135,7 @@ well-represented using blob shadows.
   underlying surface. Set this to `0.0` when creating normal/ORM-only decals
   such as footsteps or wet puddles.
 - **Normal Fade:** Fades the Decal if the angle between the Decal's
-   and the target surface becomes too large.
+  AABB and the target surface becomes too large.
   A value of `0.0` projects the decal regardless of angle, while a value of `0.999`
   limits the decal to surfaces that are nearly perpendicular. Setting **Normal
   Fade** to a value greater than `0.0` has a small performance cost due to the
@@ -140,15 +144,15 @@ well-represented using blob shadows.
 ### Vertical Fade
 
 - **Upper Fade:** The curve over which the decal will fade as the surface gets
-  further from the center of the 
+  further from the center of the AABB
   (towards the decal's projection angle). Only positive values are valid.
 - **Lower Fade:** The curve over which the decal will fade as the surface gets
-  further from the center of the  (away
+  further from the center of the AABB (away
   from the decal's projection angle). Only positive values are valid.
 
 ### Distance Fade
 
-- **Enabled:** Controls whether distance fade (a form of )
+- **Enabled:** Controls whether distance fade (a form of LOD)
   is enabled. The decal will fade out over **Begin + Length**, after which it
   will be culled and not sent to the shader at all. Use this to reduce the number
   of active decals in a scene and thus improve performance.
@@ -169,7 +173,7 @@ well-represented using blob shadows.
 
 ## Decal rendering order
 
-By default, decals are ordered based on the size of their  and the distance to the camera. AABBs that are
+By default, decals are ordered based on the size of their AABB and the distance to the camera. AABBs that are
 closer to the camera are rendered first, which means that decal rendering order
 can sometimes appear to change depending on camera position if some decals are
 positioned at the same location.
@@ -189,6 +193,8 @@ negative value.
 
 ![VisualInstance3D Sorting Offset comparison on Decals](img/decals_sorting_offset.webp)
 
+*VisualInstance3D Sorting Offset comparison on Decals*
+
 ## Tweaking performance and quality
 
 Decal rendering performance is mostly determined by their screen coverage, but
@@ -203,7 +209,7 @@ rendering). Using node groups, you can also prevent non-essential decorative
 decals from spawning based on user configuration.
 
 The way decals are rendered also has an impact on performance. The
-[Rendering > Textures > Decals > Filter](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-textures-decals-filter)
+Rendering > Textures > Decals > Filter
 advanced project setting lets you control how decal
 textures should be filtered. **Nearest/Linear** does not use mipmaps. However,
 decals will look grainy at a distance. **Nearest/Linear Mipmaps** will look
@@ -230,8 +236,8 @@ decal rendering. As many decals as desired can be added (as long as
 performance allows). However, there's still a default limit of 512 *clustered
 elements* that can be present in the current camera view. A clustered element is
 an omni light, a spot light, a decal or a
-[reflection probe](global_illumination/reflection_probes.md#doc-reflection-probes). This limit can be increased by adjusting
-[Max Clustered Elements](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-limits-cluster-builder-max-clustered-elements)
+[reflection probe](global_illumination/reflection_probes.md). This limit can be increased by adjusting
+Max Clustered Elements
 in **Project Settings > Rendering > Limits > Cluster Builder**.
 
 When using the Mobile renderer, only 8 decals can be applied on each

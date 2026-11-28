@@ -3,8 +3,8 @@
 The Android platform has numerous APIs as well as a rich ecosystem of third-party libraries with wide and
 diverse functionality, like push notifications, analytics, authentication, ads, etc...
 
-These don't make sense in Godot core itself so Godot has long provided an [Android plugin system](android_plugin.md#doc-android-plugin).
-The [Android plugin system](android_plugin.md#doc-android-plugin) enables developers to create Godot Android plugins using Java or Kotlin code,
+These don't make sense in Godot core itself so Godot has long provided an [Android plugin system](android_plugin.md).
+The [Android plugin system](android_plugin.md) enables developers to create Godot Android plugins using Java or Kotlin code,
 which provides an interface to access and use Android APIs or third-party libraries in Godot projects from GDScript, C# or GDExtension.
 
 ```kotlin
@@ -24,7 +24,7 @@ To address this, we've introduced a couple of tools in **Godot 4.4** to simplify
 
 ## JavaClassWrapper (Godot singleton)
 
-`JavaClassWrapper` is a [Godot singleton](../../../classes/class_javaclasswrapper.md#class-javaclasswrapper) which allows
+`JavaClassWrapper` is a Godot singleton which allows
 creating instances of Java / Kotlin classes, implementing Java / Kotlin interfaces, and calling methods on them using only GDScript, C# or GDExtension.
 
 ```gdscript
@@ -50,10 +50,10 @@ var printer_object = JavaClassWrapper.create_proxy(print_proxy, ["android.util.P
 printer_object.println("Hello Godot World!")
 ```
 
-In the code snippet above, `JavaClassWrapper` is used to implement the Java `android.util.Printer` interface from GDScript using a [Object](../../../classes/class_object.md#class-object) as the implementation.
+In the code snippet above, `JavaClassWrapper` is used to implement the Java `android.util.Printer` interface from GDScript using a Object as the implementation.
 The instantiated proxy can then be passed to Java methods that accept a `android.util.Printer` parameter.
 
-Check out the [JavaClassWrapper documentation](../../../classes/class_javaclasswrapper.md#class-javaclasswrapper) to learn more about its API.
+Check out the JavaClassWrapper documentation to learn more about its API.
 
 ## AndroidRuntime plugin
 

@@ -1,6 +1,6 @@
 # EditorCommandPalette
 
-**Inherits:** [ConfirmationDialog](class_confirmationdialog.md#class-confirmationdialog) **<** [AcceptDialog](class_acceptdialog.md#class-acceptdialog) **<** [Window](class_window.md#class-window) **<** [Viewport](class_viewport.md#class-viewport) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** ConfirmationDialog **<** AcceptDialog **<** Window **<** Viewport **<** Node **<** Object
 
 Godot editor's command palette.
 
@@ -28,31 +28,32 @@ Callable commandCallable = new Callable(this, MethodName.ExternalCommand);
 commandPalette.AddCommand("command", "test/command", commandCallable)
 ```
 
-**Note:** This class shouldn't be instantiated directly. Instead, access the singleton using [EditorInterface.get_command_palette()](class_editorinterface.md#class-editorinterface-method-get-command-palette).
+**Note:** This class shouldn't be instantiated directly. Instead, access the singleton using EditorInterface.get_command_palette().
 
 ## Methods
 
-|    | add_command(command_name: [String](class_string.md#class-string), key_name: [String](class_string.md#class-string), binded_callable: [Callable](class_callable.md#class-callable), shortcut_text: [String](class_string.md#class-string) = "None")   |
-|----|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    | remove_command(key_name: [String](class_string.md#class-string))                                                                                                                                                                                  |
+| | |
+|---|---|
+| void | add_command(command_name: String, key_name: String, binded_callable: Callable, shortcut_text: String = "None") |
+| void | remove_command(key_name: String) |
 
 ---
 
 ## Method Descriptions
 
- **add_command**(command_name: [String](class_string.md#class-string), key_name: [String](class_string.md#class-string), binded_callable: [Callable](class_callable.md#class-callable), shortcut_text: [String](class_string.md#class-string) = "None")
+void **add_command**(command_name: String, key_name: String, binded_callable: Callable, shortcut_text: String = "None")
 
 Adds a custom command to EditorCommandPalette.
 
-- `command_name`: [String](class_string.md#class-string) (Name of the **Command**. This is displayed to the user.)
-- `key_name`: [String](class_string.md#class-string) (Name of the key for a particular **Command**. This is used to uniquely identify the **Command**.)
-- `binded_callable`: [Callable](class_callable.md#class-callable) (Callable of the **Command**. This will be executed when the **Command** is selected.)
-- `shortcut_text`: [String](class_string.md#class-string) (Shortcut text of the **Command** if available.)
+- `command_name`: String (Name of the **Command**. This is displayed to the user.)
+- `key_name`: String (Name of the key for a particular **Command**. This is used to uniquely identify the **Command**.)
+- `binded_callable`: Callable (Callable of the **Command**. This will be executed when the **Command** is selected.)
+- `shortcut_text`: String (Shortcut text of the **Command** if available.)
 
 ---
 
- **remove_command**(key_name: [String](class_string.md#class-string))
+void **remove_command**(key_name: String)
 
 Removes the custom command from EditorCommandPalette.
 
-- `key_name`: [String](class_string.md#class-string) (Name of the key for a particular **Command**.)
+- `key_name`: String (Name of the key for a particular **Command**.)

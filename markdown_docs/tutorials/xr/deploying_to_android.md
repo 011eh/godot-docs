@@ -10,7 +10,7 @@ Before following the OpenXR-specific instructions here, you'll need to first set
 - Installing Android Studio
 - Configuring the location of the Android SDK in Godot
 
-See [Exporting for Android](../export/exporting_for_android.md#doc-exporting-for-android) for the full details, and return here when you've finished these steps.
+See [Exporting for Android](../export/exporting_for_android.md) for the full details, and return here when you've finished these steps.
 
 #### WARNING
 While the Mobile Vulkan renderer has many optimizations targeted at mobile devices, we're still working out the kinks.
@@ -26,18 +26,18 @@ In order to include the vendor-specific OpenXR loader into your project, you wil
 
 Select **Install Android Build Template...** from the **Project** menu:
 
-![image](img/android_gradle_build.webp)
+![](img/android_gradle_build.webp)
 
 This will create a folder called **android** inside of your project that contains all the runtime files needed on Android. You can now customize this installation. Godot won't show this in the editor but you can find it with a file browser.
 
-You can read more about gradle builds here: [Gradle builds for Android](../export/android_gradle_build.md#doc-android-gradle-build).
+You can read more about gradle builds here: [Gradle builds for Android](../export/android_gradle_build.md).
 
 ## Installing the vendors plugin
 
 The vendors plugin can be downloaded from the Asset Store, search for "OpenXR
 vendors".
 
-![image](img/openxr_loader_asset_lib.webp)
+![](img/openxr_loader_asset_lib.webp)
 
 You will find the installed files inside the **addons** folder. Alternatively you
 can manually install the vendors plugin by downloading it [from the release page here](https://github.com/GodotVR/godot_openxr_vendors/releases).
@@ -67,7 +67,7 @@ If you've installed the vendor plugin you will also find entries for the differe
 Select the entry for your headset, if you see one.
 Otherwise, enable the Khronos plugin.
 
-![image](img/android_meta_quest.webp)
+![](img/android_meta_quest.webp)
 
 Scroll to the bottom of the list and you'll find additional XR feature sections,
 currently only **Meta XR Features**, **Pico XR Features**, **Magicleap XR Features**
@@ -76,12 +76,12 @@ appropriate settings if you wish to use these features.
 
 ## Running on your device from the Godot editor
 
-If you've setup your export settings as described above, and your headset is connected to your computer and correctly recognized, you can launch it directly from the Godot editor using [One-click deploy](../export/one-click_deploy.md#doc-one-click-deploy):
+If you've setup your export settings as described above, and your headset is connected to your computer and correctly recognized, you can launch it directly from the Godot editor using [One-click deploy](../export/one-click_deploy.md):
 
-![image](img/android_one_click_deploy.webp)
+![](img/android_one_click_deploy.webp)
 
 For some devices on some platforms, you may need to perform some extra steps in order for your device to be recognized correctly, so be sure to check the developer documentation from your headset vendor.
 
 For example, with the Meta Quest 2, you need to enable developer mode on the headset, and if you're on Windows, you'll need to install special ADB drivers. See the [official Meta Quest developer documentation](https://developer.oculus.com/documentation/native/android/mobile-device-setup/) for more details.
 
-If you're having any issues with one-click deploy, check the [Troubleshooting section](../export/one-click_deploy.md#doc-one-click-deploy-troubleshooting).
+If you're having any issues with one-click deploy, check the [Troubleshooting section](../export/one-click_deploy.md).

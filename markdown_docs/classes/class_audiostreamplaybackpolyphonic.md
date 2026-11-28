@@ -1,21 +1,22 @@
 # AudioStreamPlaybackPolyphonic
 
-**Inherits:** [AudioStreamPlayback](class_audiostreamplayback.md#class-audiostreamplayback) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStreamPlayback **<** RefCounted **<** Object
 
-Playback instance for [AudioStreamPolyphonic](class_audiostreampolyphonic.md#class-audiostreampolyphonic).
+Playback instance for AudioStreamPolyphonic.
 
 ## Description
 
-Playback instance for [AudioStreamPolyphonic](class_audiostreampolyphonic.md#class-audiostreampolyphonic). After setting the `stream` property of [AudioStreamPlayer](class_audiostreamplayer.md#class-audiostreamplayer), [AudioStreamPlayer2D](class_audiostreamplayer2d.md#class-audiostreamplayer2d), or [AudioStreamPlayer3D](class_audiostreamplayer3d.md#class-audiostreamplayer3d), the playback instance can be obtained by calling [AudioStreamPlayer.get_stream_playback()](class_audiostreamplayer.md#class-audiostreamplayer-method-get-stream-playback), [AudioStreamPlayer2D.get_stream_playback()](class_audiostreamplayer2d.md#class-audiostreamplayer2d-method-get-stream-playback) or [AudioStreamPlayer3D.get_stream_playback()](class_audiostreamplayer3d.md#class-audiostreamplayer3d-method-get-stream-playback) methods.
+Playback instance for AudioStreamPolyphonic. After setting the `stream` property of AudioStreamPlayer, AudioStreamPlayer2D, or AudioStreamPlayer3D, the playback instance can be obtained by calling AudioStreamPlayer.get_stream_playback(), AudioStreamPlayer2D.get_stream_playback() or AudioStreamPlayer3D.get_stream_playback() methods.
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | is_stream_playing(stream: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                           |
-|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)      | play_stream(stream: [AudioStream](class_audiostream.md#class-audiostream), from_offset: [float](class_float.md#class-float) = 0, volume_db: [float](class_float.md#class-float) = 0, pitch_scale: [float](class_float.md#class-float) = 1.0, playback_type: [PlaybackType](class_audioserver.md#enum-audioserver-playbacktype) = 0, bus: [StringName](class_stringname.md#class-stringname) = &"Master") |
-|                                    | set_stream_pitch_scale(stream: [int](class_int.md#class-int), pitch_scale: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                               |
-|                                    | set_stream_volume(stream: [int](class_int.md#class-int), volume_db: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                           |
-|                                    | stop_stream(stream: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                       |
+| | |
+|---|---|
+| bool | is_stream_playing(stream: int) const |
+| int | play_stream(stream: AudioStream, from_offset: float = 0, volume_db: float = 0, pitch_scale: float = 1.0, playback_type: PlaybackType = 0, bus: StringName = &"Master") |
+| void | set_stream_pitch_scale(stream: int, pitch_scale: float) |
+| void | set_stream_volume(stream: int, volume_db: float) |
+| void | stop_stream(stream: int) |
 
 ---
 
@@ -29,36 +30,36 @@ Returned by play_stream() in case it could not allocate a stream for playback.
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **is_stream_playing**(stream: [int](class_int.md#class-int))
+bool **is_stream_playing**(stream: int) const
 
 Returns `true` if the stream associated with the given integer ID is still playing. Check play_stream() for information on when this ID becomes invalid.
 
 ---
 
-[int](class_int.md#class-int) **play_stream**(stream: [AudioStream](class_audiostream.md#class-audiostream), from_offset: [float](class_float.md#class-float) = 0, volume_db: [float](class_float.md#class-float) = 0, pitch_scale: [float](class_float.md#class-float) = 1.0, playback_type: [PlaybackType](class_audioserver.md#enum-audioserver-playbacktype) = 0, bus: [StringName](class_stringname.md#class-stringname) = &"Master")
+int **play_stream**(stream: AudioStream, from_offset: float = 0, volume_db: float = 0, pitch_scale: float = 1.0, playback_type: PlaybackType = 0, bus: StringName = &"Master")
 
-Play an [AudioStream](class_audiostream.md#class-audiostream) at a given offset, volume, pitch scale, playback type, and bus. Playback starts immediately.
+Play an AudioStream at a given offset, volume, pitch scale, playback type, and bus. Playback starts immediately.
 
 The return value is a unique integer ID that is associated to this playback stream and which can be used to control it.
 
 This ID becomes invalid when the stream ends (if it does not loop), when the **AudioStreamPlaybackPolyphonic** is stopped, or when stop_stream() is called.
 
-This function returns INVALID_ID if the amount of streams currently playing equals [AudioStreamPolyphonic.polyphony](class_audiostreampolyphonic.md#class-audiostreampolyphonic-property-polyphony). If you need a higher amount of maximum polyphony, raise this value.
+This function returns INVALID_ID if the amount of streams currently playing equals AudioStreamPolyphonic.polyphony. If you need a higher amount of maximum polyphony, raise this value.
 
 ---
 
- **set_stream_pitch_scale**(stream: [int](class_int.md#class-int), pitch_scale: [float](class_float.md#class-float))
+void **set_stream_pitch_scale**(stream: int, pitch_scale: float)
 
 Change the stream pitch scale. The `stream` argument is an integer ID returned by play_stream().
 
 ---
 
- **set_stream_volume**(stream: [int](class_int.md#class-int), volume_db: [float](class_float.md#class-float))
+void **set_stream_volume**(stream: int, volume_db: float)
 
 Change the stream volume (in db). The `stream` argument is an integer ID returned by play_stream().
 
 ---
 
- **stop_stream**(stream: [int](class_int.md#class-int))
+void **stop_stream**(stream: int)
 
 Stop a stream. The `stream` argument is an integer ID returned by play_stream(), which becomes invalid after calling this function.

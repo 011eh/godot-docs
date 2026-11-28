@@ -1,6 +1,6 @@
 # EditorToaster
 
-**Inherits:** [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer) **<** [BoxContainer](class_boxcontainer.md#class-boxcontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** HBoxContainer **<** BoxContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
 Manages toast notifications within the editor.
 
@@ -8,12 +8,13 @@ Manages toast notifications within the editor.
 
 This object manages the functionality and display of toast notifications within the editor, ensuring immediate and informative alerts are presented to the user.
 
-**Note:** This class shouldn't be instantiated directly. Instead, access the singleton using [EditorInterface.get_editor_toaster()](class_editorinterface.md#class-editorinterface-method-get-editor-toaster).
+**Note:** This class shouldn't be instantiated directly. Instead, access the singleton using EditorInterface.get_editor_toaster().
 
 ## Methods
 
-|    | push_toast(message: [String](class_string.md#class-string), severity: Severity = 0, tooltip: [String](class_string.md#class-string) = "")   |
-|----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| void | push_toast(message: String, severity: Severity = 0, tooltip: String = "") |
 
 ---
 
@@ -37,6 +38,6 @@ Toast will display with an ERROR severity and have a corresponding color.
 
 ## Method Descriptions
 
- **push_toast**(message: [String](class_string.md#class-string), severity: Severity = 0, tooltip: [String](class_string.md#class-string) = "")
+void **push_toast**(message: String, severity: Severity = 0, tooltip: String = "")
 
 Pushes a toast notification to the editor for display.

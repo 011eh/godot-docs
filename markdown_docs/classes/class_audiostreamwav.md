@@ -1,14 +1,14 @@
 # AudioStreamWAV
 
-**Inherits:** [AudioStream](class_audiostream.md#class-audiostream) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStream **<** Resource **<** RefCounted **<** Object
 
 Stores audio data loaded from WAV files.
 
 ## Description
 
-AudioStreamWAV stores sound samples loaded from WAV files. To play the stored sound, use an [AudioStreamPlayer](class_audiostreamplayer.md#class-audiostreamplayer) (for non-positional audio) or [AudioStreamPlayer2D](class_audiostreamplayer2d.md#class-audiostreamplayer2d)/[AudioStreamPlayer3D](class_audiostreamplayer3d.md#class-audiostreamplayer3d) (for positional audio). The sound can be looped.
+AudioStreamWAV stores sound samples loaded from WAV files. To play the stored sound, use an AudioStreamPlayer (for non-positional audio) or AudioStreamPlayer2D/AudioStreamPlayer3D (for positional audio). The sound can be looped.
 
-This class can also be used to store dynamically-generated PCM audio data. See also [AudioStreamGenerator](class_audiostreamgenerator.md#class-audiostreamgenerator) for procedural audio generation.
+This class can also be used to store dynamically-generated PCM audio data. See also AudioStreamGenerator for procedural audio generation.
 
 ## Tutorials
 
@@ -17,22 +17,24 @@ This class can also be used to store dynamically-generated PCM audio data. See a
 
 ## Properties
 
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)   | data             | `PackedByteArray()`   |
-|---------------------------------------------------------------------|---------------------------------------------------------|-----------------------|
-| Format                               | format         | `0`                   |
-| [int](class_int.md#class-int)                                       | loop_begin | `0`                   |
-| [int](class_int.md#class-int)                                       | loop_end     | `0`                   |
-| LoopMode                           | loop_mode   | `0`                   |
-| [int](class_int.md#class-int)                                       | mix_rate     | `44100`               |
-| [bool](class_bool.md#class-bool)                                    | stereo         | `false`               |
-| [Dictionary](class_dictionary.md#class-dictionary)                  | tags             | `{}`                  |
+| | | |
+|---|---|---|
+| PackedByteArray | data | `PackedByteArray()` |
+| Format | format | `0` |
+| int | loop_begin | `0` |
+| int | loop_end | `0` |
+| LoopMode | loop_mode | `0` |
+| int | mix_rate | `44100` |
+| bool | stereo | `false` |
+| Dictionary | tags | `{}` |
 
 ## Methods
 
-| AudioStreamWAV               | load_from_buffer(stream_data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), options: [Dictionary](class_dictionary.md#class-dictionary) = {})    |
-|-------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| AudioStreamWAV               | load_from_file(path: [String](class_string.md#class-string), options: [Dictionary](class_dictionary.md#class-dictionary) = {})                                          |
-| [Error](class_@globalscope.md#enum-globalscope-error) | save_to_wav(path: [String](class_string.md#class-string))                                                                                                                  |
+| | |
+|---|---|
+| AudioStreamWAV | load_from_buffer(stream_data: PackedByteArray, options: Dictionary = {}) static |
+| AudioStreamWAV | load_from_file(path: String, options: Dictionary = {}) static |
+| Error | save_to_wav(path: String) |
 
 ---
 
@@ -80,10 +82,10 @@ Audio loops the data between loop_begin and loop_end, playing backward only.
 
 ## Property Descriptions
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **data** = `PackedByteArray()`
+PackedByteArray **data** = `PackedByteArray()`
 
--  **set_data**(value: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
-- [PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_data**()
+- void **set_data**(value: PackedByteArray)
+- PackedByteArray **get_data**()
 
 Contains the audio data in bytes.
 
@@ -91,32 +93,32 @@ Contains the audio data in bytes.
 
 **Note:** If format is set to FORMAT_QOA, this property expects data from a full QOA file.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedByteArray](class_packedbytearray.md#class-packedbytearray) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedByteArray for more details.
 
 ---
 
 Format **format** = `0`
 
--  **set_format**(value: Format)
+- void **set_format**(value: Format)
 - Format **get_format**()
 
 Audio format.
 
 ---
 
-[int](class_int.md#class-int) **loop_begin** = `0`
+int **loop_begin** = `0`
 
--  **set_loop_begin**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_loop_begin**()
+- void **set_loop_begin**(value: int)
+- int **get_loop_begin**()
 
 The loop start point (in number of samples, relative to the beginning of the stream).
 
 ---
 
-[int](class_int.md#class-int) **loop_end** = `0`
+int **loop_end** = `0`
 
--  **set_loop_end**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_loop_end**()
+- void **set_loop_end**(value: int)
+- int **get_loop_end**()
 
 The loop end point (in number of samples, relative to the beginning of the stream).
 
@@ -124,17 +126,17 @@ The loop end point (in number of samples, relative to the beginning of the strea
 
 LoopMode **loop_mode** = `0`
 
--  **set_loop_mode**(value: LoopMode)
+- void **set_loop_mode**(value: LoopMode)
 - LoopMode **get_loop_mode**()
 
 The loop mode.
 
 ---
 
-[int](class_int.md#class-int) **mix_rate** = `44100`
+int **mix_rate** = `44100`
 
--  **set_mix_rate**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_mix_rate**()
+- void **set_mix_rate**(value: int)
+- int **get_mix_rate**()
 
 The sample rate for mixing this audio. Higher values require more storage space, but result in better quality.
 
@@ -144,19 +146,19 @@ According to the [Nyquist-Shannon sampling theorem](https://en.wikipedia.org/wik
 
 ---
 
-[bool](class_bool.md#class-bool) **stereo** = `false`
+bool **stereo** = `false`
 
--  **set_stereo**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_stereo**()
+- void **set_stereo**(value: bool)
+- bool **is_stereo**()
 
 If `true`, audio is stereo.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **tags** = `{}`
+Dictionary **tags** = `{}`
 
--  **set_tags**(value: [Dictionary](class_dictionary.md#class-dictionary))
-- [Dictionary](class_dictionary.md#class-dictionary) **get_tags**()
+- void **set_tags**(value: Dictionary)
+- Dictionary **get_tags**()
 
 Contains user-defined tags if found in the WAV data.
 
@@ -170,19 +172,19 @@ Commonly used tags include `title`, `artist`, `album`, `tracknumber`, and `date`
 
 ## Method Descriptions
 
-AudioStreamWAV **load_from_buffer**(stream_data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), options: [Dictionary](class_dictionary.md#class-dictionary) = {})
+AudioStreamWAV **load_from_buffer**(stream_data: PackedByteArray, options: Dictionary = {}) static
 
 Creates a new **AudioStreamWAV** instance from the given buffer. The buffer must contain WAV data.
 
-The keys and values of `options` match the properties of [ResourceImporterWAV](class_resourceimporterwav.md#class-resourceimporterwav). The usage of `options` is identical to load_from_file().
+The keys and values of `options` match the properties of ResourceImporterWAV. The usage of `options` is identical to load_from_file().
 
 ---
 
-AudioStreamWAV **load_from_file**(path: [String](class_string.md#class-string), options: [Dictionary](class_dictionary.md#class-dictionary) = {})
+AudioStreamWAV **load_from_file**(path: String, options: Dictionary = {}) static
 
 Creates a new **AudioStreamWAV** instance from the given file path. The file must be in WAV format.
 
-The keys and values of `options` match the properties of [ResourceImporterWAV](class_resourceimporterwav.md#class-resourceimporterwav).
+The keys and values of `options` match the properties of ResourceImporterWAV.
 
 **Example:** Load the first file dropped as a WAV and play it:
 
@@ -203,7 +205,7 @@ func _on_files_dropped(files):
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save_to_wav**(path: [String](class_string.md#class-string))
+Error **save_to_wav**(path: String)
 
 Saves the AudioStreamWAV as a WAV file to `path`. Samples with IMA ADPCM or Quite OK Audio formats can't be saved.
 

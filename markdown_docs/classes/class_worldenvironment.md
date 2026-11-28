@@ -1,14 +1,14 @@
 # WorldEnvironment
 
-**Inherits:** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node **<** Object
 
 Default environment properties for the entire scene (post-processing effects, lighting and background settings).
 
 ## Description
 
-The **WorldEnvironment** node is used to configure the default [Environment](class_environment.md#class-environment) for the scene.
+The **WorldEnvironment** node is used to configure the default Environment for the scene.
 
-The parameters defined in the **WorldEnvironment** can be overridden by an [Environment](class_environment.md#class-environment) node set on the current [Camera3D](class_camera3d.md#class-camera3d). Additionally, only one **WorldEnvironment** may be instantiated in a given scene at a time.
+The parameters defined in the **WorldEnvironment** can be overridden by an Environment node set on the current Camera3D. Additionally, only one **WorldEnvironment** may be instantiated in a given scene at a time.
 
 The **WorldEnvironment** allows the user to specify default lighting parameters (e.g. ambient lighting), various post-processing effects (e.g. SSAO, DOF, Tonemapping), and how to draw the background (e.g. solid color, skybox). Usually, these are added in order to improve the realism/color balance of the scene.
 
@@ -20,36 +20,37 @@ The **WorldEnvironment** allows the user to specify default lighting parameters 
 
 ## Properties
 
-| [CameraAttributes](class_cameraattributes.md#class-cameraattributes)   | camera_attributes   |
-|------------------------------------------------------------------------|---------------------------------------------------------------------------|
-| [Compositor](class_compositor.md#class-compositor)                     | compositor                 |
-| [Environment](class_environment.md#class-environment)                  | environment               |
+| | |
+|---|---|
+| CameraAttributes | camera_attributes |
+| Compositor | compositor |
+| Environment | environment |
 
 ---
 
 ## Property Descriptions
 
-[CameraAttributes](class_cameraattributes.md#class-cameraattributes) **camera_attributes**
+CameraAttributes **camera_attributes**
 
--  **set_camera_attributes**(value: [CameraAttributes](class_cameraattributes.md#class-cameraattributes))
-- [CameraAttributes](class_cameraattributes.md#class-cameraattributes) **get_camera_attributes**()
+- void **set_camera_attributes**(value: CameraAttributes)
+- CameraAttributes **get_camera_attributes**()
 
-The default [CameraAttributes](class_cameraattributes.md#class-cameraattributes) resource to use if none set on the [Camera3D](class_camera3d.md#class-camera3d).
-
----
-
-[Compositor](class_compositor.md#class-compositor) **compositor**
-
--  **set_compositor**(value: [Compositor](class_compositor.md#class-compositor))
-- [Compositor](class_compositor.md#class-compositor) **get_compositor**()
-
-The default [Compositor](class_compositor.md#class-compositor) resource to use if none set on the [Camera3D](class_camera3d.md#class-camera3d).
+The default CameraAttributes resource to use if none set on the Camera3D.
 
 ---
 
-[Environment](class_environment.md#class-environment) **environment**
+Compositor **compositor**
 
--  **set_environment**(value: [Environment](class_environment.md#class-environment))
-- [Environment](class_environment.md#class-environment) **get_environment**()
+- void **set_compositor**(value: Compositor)
+- Compositor **get_compositor**()
 
-The [Environment](class_environment.md#class-environment) resource used by this **WorldEnvironment**, defining the default properties.
+The default Compositor resource to use if none set on the Camera3D.
+
+---
+
+Environment **environment**
+
+- void **set_environment**(value: Environment)
+- Environment **get_environment**()
+
+The Environment resource used by this **WorldEnvironment**, defining the default properties.

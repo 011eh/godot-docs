@@ -7,8 +7,8 @@ that progress is being made, or you may want to load additional resources
 during gameplay.
 
 The standard load method
-([ResourceLoader.load](../../classes/class_resourceloader.md#class-resourceloader-method-load) or GDScript's simpler
-[load](../../classes/class_@gdscript.md#class-gdscript-method-load)) blocks your
+(ResourceLoader.load or GDScript's simpler
+load) blocks your
 thread, making your game appear unresponsive while the resource is being loaded.
 
 One way around this is using `ResourceLoader` to load resources asynchronously
@@ -17,16 +17,16 @@ in background threads.
 ## Using ResourceLoader
 
 Generally, you queue requests to load resources for a path using
-[ResourceLoader.load_threaded_request](../../classes/class_resourceloader.md#class-resourceloader-method-load-threaded-request),
+ResourceLoader.load_threaded_request,
 which will then be loaded in threads in the background.
 
 You can check the status with
-[ResourceLoader.load_threaded_get_status](../../classes/class_resourceloader.md#class-resourceloader-method-load-threaded-get-status).
+ResourceLoader.load_threaded_get_status.
 Progress can be obtained by passing an array variable via progress which will return
 a one element array containing the percentage.
 
 Finally, you retrieve loaded resources by calling
-[ResourceLoader.load_threaded_get](../../classes/class_resourceloader.md#class-resourceloader-method-load-threaded-get).
+ResourceLoader.load_threaded_get.
 
 Once you call `load_threaded_get()`, either the resource finished loading in
 the background and will be returned instantly or the load will block at this point like

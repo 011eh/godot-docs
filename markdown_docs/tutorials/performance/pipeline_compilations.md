@@ -18,6 +18,9 @@ GPU.
 
 ![Flowchart showing the entire compilation process for a shader: VisualShader and Standard Material to Godot Shading Language to GLSL to Intermediate Format (SPIR-V) to Pipeline. Shader Compilation is the GLSL to Intermediate Format step. Pipeline Compilation is the Intermediate Format to Pipeline step.](img/pipeline_compilations_shader_compilation_diagram.webp)
 
+*Shaders and materials in Godot go through several steps before they can be run
+by the GPU.*
+
 In more precise terms, *shader compilation* involves the translation of the GLSL
 code that Godot generates into an intermediate format that can be shared across
 systems (such as SPIR-V when using Vulkan). However, this format can't be used
@@ -88,6 +91,8 @@ yourself without deleting your driver cache or testing on a weaker system.
 
 ![Screenshot of the Godot pipeline compilations monitor](img/pipeline_compilations_monitors.webp)
 
+*Pipeline compilations of one of the demo projects.*
+
 #### NOTE
 We can see the pipelines compiled during gameplay and
 verify which steps could possibly cause stuttters. Note
@@ -135,8 +140,8 @@ If your game makes use of these features, **make sure to have a scene that uses
 them as early as possible** before loading the majority of the assets. This
 scene can be very simple and will do the job as long as it uses the features the
 game plans to use. It can even be rendered off-screen for at least one frame if
-necessary, e.g. by covering it with a [ColorRect](../../classes/class_colorrect.md#class-colorrect) node or
-using a [SubViewport](../../classes/class_subviewport.md#class-subviewport) located outside the window bounds.
+necessary, e.g. by covering it with a ColorRect node or
+using a SubViewport located outside the window bounds.
 
 You should also keep in mind that changing any of these features during gameplay
 will result in immediate stutters. Make sure to only change these features from
@@ -156,7 +161,7 @@ the changes are applied.
   compositor effect that requires motion vectors (such as motion blur).
 - **Normal and Roughness**: Enabled when using SDFGI, VoxelGI, screen-space
   reflections, SSAO, SSIL, or using the `normal_roughness_buffer` in a custom
-  shader or [CompositorEffect](../../classes/class_compositoreffect.md#class-compositoreffect).
+  shader or CompositorEffect.
 - **Lightmaps**: Enabled when a LightmapGI node is placed on the scene and a
   node uses a baked lightmap.
 - **VoxelGI**: Enabled when a VoxelGI node is placed on the scene.
@@ -188,6 +193,9 @@ precompile these pipelines as long as the scene is instantiated at least once on
 the scene, even if it's completely invisible or outside of the camera's view.
 
 ![Screenshot of an example of a hidden Node for an effect](img/pipeline_compilations_hidden_node.webp)
+
+*Hidden bullet node attached to the player in one of the demo projects. This
+helps the engine precompile the effect's pipelines ahead of time.*
 
 If you're aware of any effects that are added to the scene dynamically during
 gameplay and are seeing sudden increases on the compilations monitor when these
@@ -249,5 +257,5 @@ This also means the shader baker is not supported on the web platform,
 as the web platform only supports the Compatibility renderer.
 
 Additionally, the shader baker is not supported when exporting a project
-using the `--headless` [command line argument](../editor/command_line_tutorial.md#doc-command-line-tutorial),
+using the `--headless` [command line argument](../editor/command_line_tutorial.md),
 as Godot cannot access the GPU when running in headless mode.

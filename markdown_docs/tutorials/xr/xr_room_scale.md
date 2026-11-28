@@ -14,12 +14,12 @@ In this mode the issues with developing for room scale don't show themselves unt
 The advice here is to start testing while standing up and walking around as early as possible.
 Once you are happy your foundation is solid, you can develop in comfort while remaining seated.
 
-In traditional first person games a player is represented by a [CharacterBody3D](../../classes/class_characterbody3d.md#class-characterbody3d) node.
+In traditional first person games a player is represented by a CharacterBody3D node.
 This node is moved by processing traditional controller, mouse or keyboard input.
 A camera is attached to this node at a location roughly where the player's head will be.
 
-Applying this model to the XR setup, we add an [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node as a child of the character body,
-and add an [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) as a child of the origin node. At face value this seems to work.
+Applying this model to the XR setup, we add an XROrigin3D node as a child of the character body,
+and add an XRCamera3D as a child of the origin node. At face value this seems to work.
 However, upon closer examination this model does not take into account that there are two forms of movement in XR.
 The movement through controller input, and the physical movement of the player in the real world.
 
@@ -30,23 +30,23 @@ In game this translates to the camera node's position being updated accordingly.
 For all intents and purposes, we are tracking a disembodied head.
 Unless body tracking is available, we have no knowledge of the position or orientation of the player's body.
 
-![image](img/XRRoomCenterWalk.gif)
+![](img/XRRoomCenterWalk.gif)
 
 The first problem this causes is fairly obvious.
 When the player moves with controller input, we can use the same approach in normal games and move the player in a forward direction.
 However the player isn't where we think they are and as we move forward we're checking collisions in the wrong location.
 
-![image](img/XRRoomWalkOffCliff.gif)
+![](img/XRRoomWalkOffCliff.gif)
 
 The second problem really shows itself when the player walks further away from the center of the tracking space and uses controller input to turn.
 If we rotate our character body, the player will be moved around the room in a circular fashion.
 
-![image](img/XRRoomRotateOrigin.gif)
+![](img/XRRoomRotateOrigin.gif)
 
 If we fix the above issues, we will find a third issue.
 When the path for the player is blocked in the virtual world, the player can still physically move forward.
 
-![image](img/XRRoomWalkWall.gif)
+![](img/XRRoomWalkWall.gif)
 
 We will look at solving the first two problem with two separate solutions, and then discuss dealing with the third.
 
@@ -55,7 +55,7 @@ We will look at solving the first two problem with two separate solutions, and t
 Looking at the first approach for solving this we are going to change our structure.
 This is the approach currently implemented in XR Tools.
 
-![image](img/xr_room_scale_origin_body.webp)
+![](img/xr_room_scale_origin_body.webp)
 
 In this setup we mark the character body as top level so it does not move with the origin.
 
@@ -204,7 +204,7 @@ func _physics_process(delta):
 
 In this setup we are going to keep our character body as our root node and as such is easier to combine with traditional game mechanics.
 
-![image](img/xr_room_scale_character_body.webp)
+![](img/xr_room_scale_character_body.webp)
 
 Here we have a standard character body with collision shape, and our XR origin node and camera as normal children.
 We also have our neck helper node.

@@ -10,24 +10,26 @@ of [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Usin
 
 The `Engine` class provides methods for loading and starting exported projects on the Web. For default export
 settings, this is already part of the exported HTML page. To understand practical use of the `Engine` class,
-see [Custom HTML page for Web export](customizing_html5_shell.md#doc-customizing-html5-shell).
+see [Custom HTML page for Web export](customizing_html5_shell.md).
 
 ### Static Methods
 
-| Promise   | `load` **(** string basePath **)**                                      |
-|-----------|-----------------------------------------------------------------------------------------|
-| void      | `unload` **(** **)**                                                  |
-| boolean   | `isWebGLAvailable` **(**  *[ number majorVersion=1 ]* **)** |
+| | |
+|---|---|
+| Promise | `load` **(** string basePath **)** |
+| void | `unload` **(** **)** |
+| boolean | `isWebGLAvailable` **(**  *[ number majorVersion=1 ]* **)** |
 
 ### Instance Methods
 
-| Promise   | `init` **(**  *[ string basePath ]* **)**                                    |
-|-----------|--------------------------------------------------------------------------------------------------------|
-| Promise   | `preloadFile` **(** string|ArrayBuffer file  *[, string path ]* **)** |
-| Promise   | `start` **(** EngineConfig override **)**                                   |
-| Promise   | `startGame` **(** EngineConfig override **)**                           |
-| void      | `copyToFS` **(** string path, ArrayBuffer buffer **)**                   |
-| void      | `requestQuit` **(** **)**                                             |
+| | |
+|---|---|
+| Promise | `init` **(**  *[ string basePath ]* **)** |
+| Promise | `preloadFile` **(** string|ArrayBuffer file  *[, string path ]* **)** |
+| Promise | `start` **(** EngineConfig override **)** |
+| Promise | `startGame` **(** EngineConfig override **)** |
+| void | `copyToFS` **(** string path, ArrayBuffer buffer **)** |
+| void | `requestQuit` **(** **)** |
 
 ### *class* Engine(initConfig)
 
@@ -55,7 +57,7 @@ Unload the engine to free memory.
 
 This method will be called automatically depending on the configuration. See `unloadAfterInit`.
 
-### Engine.isWebGLAvailable()
+### Engine.isWebGLAvailable(majorVersion=1)
 
 Check whether WebGL is available. Optionally, specify a particular version of WebGL to check for.
 
@@ -68,7 +70,7 @@ Check whether WebGL is available. Optionally, specify a particular version of We
 
 **Instance Methods**
 
-### Engine.prototype.init()
+### Engine.prototype.init(basePath)
 
 Initialize the engine instance. Optionally, pass the base path to the engine to load it,
 if it hasn't been loaded yet. See `Engine.load()`.
@@ -80,7 +82,7 @@ if it hasn't been loaded yet. See `Engine.load()`.
 * **Return type:**
   Promise
 
-### Engine.prototype.preloadFile(file)
+### Engine.prototype.preloadFile(file, path)
 
 Load a file so it is available in the instance's file system once it runs. Must be called **before** starting the
 instance.
@@ -158,20 +160,21 @@ templates if needed.
 
 ### Properties
 
-| type              | name                                        |
-|-------------------|---------------------------------------------|
-| boolean           | `unloadAfterInit`       |
-| HTMLCanvasElement | `canvas`                         |
-| string            | `executable`                 |
-| string            | `mainPack`                     |
-| string            | `locale`                         |
-| number            | `canvasResizePolicy` |
-| Array.<string>    | `args`                             |
-| function          | `onExecute`                   |
-| function          | `onExit`                         |
-| function          | `onProgress`                 |
-| function          | `onPrint`                       |
-| function          | `onPrintError`             |
+| | |
+|---|---|
+| type | name |
+| boolean | `unloadAfterInit` |
+| HTMLCanvasElement | `canvas` |
+| string | `executable` |
+| string | `mainPack` |
+| string | `locale` |
+| number | `canvasResizePolicy` |
+| Array.<string> | `args` |
+| function | `onExecute` |
+| function | `onExit` |
+| function | `onProgress` |
+| function | `onPrint` |
+| function | `onPrintError` |
 
 ### EngineConfig
 
@@ -224,7 +227,7 @@ An alternative name for the game pck to load. The executable name is used otherw
 Specify a language code to select the proper localization for the game.
 
 The browser locale will be used if none is specified. See complete list of
-[supported locales](../../i18n/locales.md#doc-locales).
+[supported locales](../../i18n/locales.md).
 
 * **Type:**
   string
@@ -251,7 +254,7 @@ javascript code in your template.
 
 The arguments to be passed as command line arguments on startup.
 
-See [command line tutorial](../../editor/command_line_tutorial.md#doc-command-line-tutorial).
+See [command line tutorial](../../editor/command_line_tutorial.md).
 
 **Note**: `startGame` will always add the `--main-pack` argument.
 
@@ -297,7 +300,7 @@ Possible reasons include:
   * **current** (`number()`) -- The current amount of downloaded bytes so far.
   * **total** (`number()`) -- The total amount of bytes to be downloaded.
 
-### onPrint()
+### onPrint(...var_args)
 
 A callback function for handling the standard output stream. This method should usually only be used in debug pages.
 
@@ -306,7 +309,7 @@ By default, `console.log()` is used.
 * **Arguments:**
   * **var_args** (`*()`) -- A variadic number of arguments to be printed.
 
-### onPrintError()
+### onPrintError(...var_args)
 
 A callback function for handling the standard error stream. This method should usually only be used in debug pages.
 

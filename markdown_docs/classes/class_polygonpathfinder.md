@@ -1,56 +1,57 @@
 # PolygonPathFinder
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ## Methods
 
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array)   | find_path(from: [Vector2](class_vector2.md#class-vector2), to: [Vector2](class_vector2.md#class-vector2))                                                                |
-|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Rect2](class_rect2.md#class-rect2)                                          | get_bounds()                                                                                                                                                            |
-| [Vector2](class_vector2.md#class-vector2)                                    | get_closest_point(point: [Vector2](class_vector2.md#class-vector2))                                                                                              |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array)   | get_intersections(from: [Vector2](class_vector2.md#class-vector2), to: [Vector2](class_vector2.md#class-vector2))                                                |
-| [float](class_float.md#class-float)                                          | get_point_penalty(idx: [int](class_int.md#class-int))                                                                                                            |
-| [bool](class_bool.md#class-bool)                                             | is_point_inside(point: [Vector2](class_vector2.md#class-vector2))                                                                                                  |
-|                                                                              | set_point_penalty(idx: [int](class_int.md#class-int), penalty: [float](class_float.md#class-float))                                                              |
-|                                                                              | setup(points: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array), connections: [PackedInt32Array](class_packedint32array.md#class-packedint32array)) |
+| | |
+|---|---|
+| PackedVector2Array | find_path(from: Vector2, to: Vector2) |
+| Rect2 | get_bounds() const |
+| Vector2 | get_closest_point(point: Vector2) const |
+| PackedVector2Array | get_intersections(from: Vector2, to: Vector2) const |
+| float | get_point_penalty(idx: int) const |
+| bool | is_point_inside(point: Vector2) const |
+| void | set_point_penalty(idx: int, penalty: float) |
+| void | setup(points: PackedVector2Array, connections: PackedInt32Array) |
 
 ---
 
 ## Method Descriptions
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **find_path**(from: [Vector2](class_vector2.md#class-vector2), to: [Vector2](class_vector2.md#class-vector2))
+PackedVector2Array **find_path**(from: Vector2, to: Vector2)
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **get_bounds**()
+Rect2 **get_bounds**() const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_closest_point**(point: [Vector2](class_vector2.md#class-vector2))
+Vector2 **get_closest_point**(point: Vector2) const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **get_intersections**(from: [Vector2](class_vector2.md#class-vector2), to: [Vector2](class_vector2.md#class-vector2))
+PackedVector2Array **get_intersections**(from: Vector2, to: Vector2) const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[float](class_float.md#class-float) **get_point_penalty**(idx: [int](class_int.md#class-int))
+float **get_point_penalty**(idx: int) const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **is_point_inside**(point: [Vector2](class_vector2.md#class-vector2))
+bool **is_point_inside**(point: Vector2) const
 
 Returns `true` if `point` falls inside the polygon area.
 
@@ -83,13 +84,13 @@ GD.Print(polygonPathFinder.IsPointInside(new Vector2(1.0f, 1.0f))); // Prints Fa
 
 ---
 
- **set_point_penalty**(idx: [int](class_int.md#class-int), penalty: [float](class_float.md#class-float))
+void **set_point_penalty**(idx: int, penalty: float)
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **setup**(points: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array), connections: [PackedInt32Array](class_packedint32array.md#class-packedint32array))
+void **setup**(points: PackedVector2Array, connections: PackedInt32Array)
 
 Sets up **PolygonPathFinder** with an array of points that define the vertices of the polygon, and an array of indices that determine the edges of the polygon.
 

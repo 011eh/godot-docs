@@ -1,15 +1,15 @@
 # Using Lightmap global illumination
 
 Baked lightmaps are a workflow for adding indirect (or fully baked)
-lighting to a scene. Unlike the [VoxelGI](using_voxel_gi.md#doc-using-voxel-gi) and
-[SDFGI](using_sdfgi.md#doc-using-sdfgi) approaches, baked lightmaps work fine on low-end PCs
+lighting to a scene. Unlike the [VoxelGI](using_voxel_gi.md) and
+[SDFGI](using_sdfgi.md) approaches, baked lightmaps work fine on low-end PCs
 and mobile devices, as they consume almost no resources at runtime. Also unlike
 VoxelGI and SDFGI, baked lightmaps can optionally be used to store direct
 lighting, which provides even further performance gains.
 
 Unlike VoxelGI and SDFGI, baked lightmaps are completely static. Once baked, they
 can't be modified at all. They also don't provide the scene with reflections, so
-using [Reflection probes](reflection_probes.md#doc-reflection-probes) together with it on interiors (or using a Sky
+using [Reflection probes](reflection_probes.md) together with it on interiors (or using a Sky
 on exteriors) is a requirement to get good quality.
 
 As they are baked, they have fewer problems than VoxelGI and SDFGI regarding
@@ -23,7 +23,7 @@ mid-range or high-end dedicated GPU.
 
 Baking lightmaps will also reserve baked materials' UV2 slot, which means you can
 no longer use it for other purposes in materials (either in the built-in
-[Standard Material 3D and ORM Material 3D](../standard_material_3d.md#doc-standard-material-3d) or in custom shaders).
+[Standard Material 3D and ORM Material 3D](../standard_material_3d.md) or in custom shaders).
 
 Despite their lack of flexibility, baked lightmaps typically offer both the best
 quality *and* performance at the same time in (mostly) static scenes. This makes
@@ -32,12 +32,25 @@ oldest technique for global illumination in video games.
 
 #### SEE ALSO
 Not sure if LightmapGI is suited to your needs?
-See [Which global illumination technique should I use?](introduction_to_global_illumination.md#doc-introduction-to-global-illumination-comparison)
+See [Which global illumination technique should I use?](introduction_to_global_illumination.md)
 for a comparison of GI techniques available in Godot 4.
 
 ## Visual comparison
 
-![LightmapGI disabled.](img/gi_none.webp)![LightmapGI enabled (with indirect light baked only).](img/gi_lightmap_gi_indirect_only.webp)![LightmapGI enabled (with direct and indirect light baked).](img/gi_lightmap_gi_direct_and_indirect.webp)
+![LightmapGI disabled.](img/gi_none.webp)
+
+*LightmapGI disabled.*
+
+![LightmapGI enabled (with indirect light baked only).](img/gi_lightmap_gi_indirect_only.webp)
+
+*LightmapGI enabled (with indirect light baked only). Direct light is still
+real-time, allowing for subtle changes during gameplay.*
+
+![LightmapGI enabled (with direct and indirect light baked).](img/gi_lightmap_gi_direct_and_indirect.webp)
+
+*LightmapGI enabled (with direct and indirect light baked). Best performance,
+but lower quality visuals. Notice the blurrier sun shadow in the top-right
+corner.*
 
 Here are some comparisons of how LightmapGI vs. VoxelGI look. Notice that
 lightmaps are more accurate, but also suffer from the fact
@@ -45,7 +58,7 @@ that lighting is on an unwrapped texture, so transitions and resolution may not
 be that good. VoxelGI looks less accurate (as it's an approximation), but
 smoother overall.
 
-![image](img/lightmap_gi_comparison.png)
+![](img/lightmap_gi_comparison.png)
 
 SDFGI is also less accurate compared to LightmapGI. However, SDFGI can support
 large open worlds without any need for baking.
@@ -79,11 +92,11 @@ cache the UV2 across reimports, so it will only be regenerated when needed.
 Select the imported scene in the filesystem dock, then go to the **Import** dock.
 There, the following option can be modified:
 
-![image](img/lightmap_gi_import.webp)
+![](img/lightmap_gi_import.webp)
 
 The **Meshes > Light Baking** option must be set to **Static Lightmaps (VoxelGI/SDFGI/LightmapGI)**:
 
-![image](img/lightmap_gi_mesh_import_meshes.webp)
+![](img/lightmap_gi_mesh_import_meshes.webp)
 
 When unwrapping on import, you can adjust the texture size using the **Meshes > Lightmap
 Texel Size** option. *Lower* values will result in more detailed lightmaps,
@@ -120,7 +133,7 @@ Godot has an option to unwrap meshes and visualize the UV channels. After
 selecting a MeshInstance3D node, it can be found in the **Mesh** menu at the top
 of the 3D editor viewport:
 
-![image](img/lightmap_gi_mesh_menu.webp)
+![](img/lightmap_gi_mesh_menu.webp)
 
 This will generate a second set of UV2 coordinates which can be used for baking.
 It will also set the texture size automatically.
@@ -135,12 +148,12 @@ it unwrapped before import can be faster.
 
 Simply do an unwrap on the second UV2 layer.
 
-![image](img/lightmap_gi_blender.webp)
+![](img/lightmap_gi_blender.webp)
 
 Then import the 3D scene normally. Remember you will need to set the texture
 size on the mesh after import.
 
-![image](img/lightmap_gi_lmsize.webp)
+![](img/lightmap_gi_lmsize.webp)
 
 If you use external meshes on import, the size will be kept. Be wary that most
 unwrappers in 3D modeling software are not quality-oriented, as they are meant
@@ -150,8 +163,8 @@ better unwrapping.
 ### Generating UV2 for primitive meshes
 
 #### NOTE
-This option is only available for primitive meshes such as [BoxMesh](../../../classes/class_boxmesh.md#class-boxmesh),
-[CylinderMesh](../../../classes/class_cylindermesh.md#class-cylindermesh), [PlaneMesh](../../../classes/class_planemesh.md#class-planemesh), etc.
+This option is only available for primitive meshes such as BoxMesh,
+CylinderMesh, PlaneMesh, etc.
 
 Enabling UV2 on primitive meshes allows you to make them receive and contribute
 to baked lighting. This can be used in certain lighting setups. For instance,
@@ -174,7 +187,7 @@ any modifications will be lost when the scene is reloaded.
 ### Generating UV2 for CSG nodes
 
 Since Godot 4.4, you can
-[convert a CSG node and its children to a MeshInstance3D](../csg_tools.md#doc-csg-tools-converting-to-mesh-instance-3d).
+[convert a CSG node and its children to a MeshInstance3D](../csg_tools.md).
 This can be used to bake lightmaps on a CSG node by following these steps:
 
 - Select the root CSG node and choose **CSG > Bake Mesh Instance** at the top of the 3D editor viewport.
@@ -182,12 +195,18 @@ This can be used to bake lightmaps on a CSG node by following these steps:
 - Select the newly created MeshInstance3D node and choose **Mesh > Unwrap UV2 for Lightmap/AO**.
 - Bake lightmaps.
 
+#### TIP
+Remember to keep the original CSG node in the scene tree, so that you can
+perform changes to the geometry later if needed. To make changes to the
+geometry, remove the MeshInstance3D node and make the root CSG node visible
+again.
+
 ### Checking UV2
 
 In the **Mesh** menu mentioned before, the UV2 texture coordinates can be visualized.
 If something is failing, double-check that the meshes have these UV2 coordinates:
 
-![image](img/lightmap_gi_uvchannel.webp)
+![](img/lightmap_gi_uvchannel.webp)
 
 ## Setting up the scene
 
@@ -195,7 +214,7 @@ Before anything is done, a **LightmapGI** node needs to be added to a scene.
 This will enable light baking on all nodes (and sub-nodes) in that scene, even
 on instanced scenes.
 
-![image](img/lightmap_gi_scene.webp)
+![](img/lightmap_gi_scene.webp)
 
 A sub-scene can be instanced several times, as this is supported by the baker.
 Each instance will be assigned a lightmap of its own. To avoid issues with
@@ -208,7 +227,7 @@ For a **MeshInstance3D** node to take part in the baking process, it needs to ha
 its bake mode set to **Static**. Meshes that have their bake mode set to **Disabled**
 or **Dynamic** will be ignored by the lightmapper.
 
-![image](img/lightmap_gi_use.webp)
+![](img/lightmap_gi_use.webp)
 
 When auto-generating lightmaps on scene import, this is enabled automatically.
 
@@ -221,7 +240,7 @@ that light will be baked.
 Lights can be disabled (no bake) or be fully baked (direct and indirect). This
 can be controlled from the **Bake Mode** menu in lights:
 
-![image](img/lightmap_gi_bake_mode.webp)
+![](img/lightmap_gi_bake_mode.webp)
 
 The modes are:
 
@@ -277,14 +296,14 @@ the shadow increases. This also has a lower performance cost compared to
 real-time PCSS shadows, as only dynamic objects have real-time shadows rendered
 on them.
 
-![image](img/lightmap_gi_omnilight_size.png)
+![](img/lightmap_gi_omnilight_size.png)
 
 ## Baking
 
 To begin the bake process, click the **Bake Lightmaps** button at the top of the
 3D editor viewport when selecting the LightmapGI node:
 
-![image](img/lightmap_gi_bake.webp)
+![](img/lightmap_gi_bake.webp)
 
 This can take from seconds to minutes (or hours) depending on scene size, bake
 method and quality selected.
@@ -344,8 +363,8 @@ set to a high enough value.
 - **Denoiser Strength:** The strength of denoising step applied to the generated
   lightmaps. Higher values are more effective at removing noise, but can reduce
   shadow detail for static shadows. Only effective if denoising is enabled and
-  the denoising method is 
-  ( does not have a denoiser strength setting).
+  the denoising method is JNLM
+  (OIDN does not have a denoiser strength setting).
 - **Bias:** The offset value to use for shadows in 3D units. You generally don't
   need to change this value, except if you run into issues with light bleeding or
   dark spots in your lightmap after baking. This setting does not affect real-time
@@ -419,6 +438,8 @@ illumination mode:
 
 ![Comparison between shadowmask modes](img/lightmap_gi_shadowmask.webp)
 
+*Comparison between shadowmask modes*
+
 #### NOTE
 It is possible to switch between the **Replace** and **Overlay** shadowmask
 modes without having to bake lightmaps again.
@@ -445,6 +466,8 @@ but doing so will increase bake times significantly.
 
 ![Comparison between denoising disabled and enabled](img/lightmap_gi_denoiser_comparison.webp)
 
+*Comparison between denoising disabled and enabled (with the default JNLM denoiser).*
+
 To combat noise without increasing bake times too much, a denoiser can be used.
 A denoiser is an algorithm that runs on the final baked lightmap, detects patterns of
 noise and softens them while attempting to best preserve detail.
@@ -462,6 +485,8 @@ is visible when **Use Denoiser** enabled. Higher values can be more effective at
 removing noise, at the cost of suppressing shadow detail for static shadows.
 
 ![Comparison between JNLM denoiser strength values](img/lightmap_gi_denoiser_jnlm_strength.webp)
+
+*Comparison between JNLM denoiser strength values. Higher values can reduce detail.*
 
 ### OIDN (Open Image Denoise)
 
@@ -506,6 +531,9 @@ consistent results.
 
 ![Comparison between JNLM and OIDN denoisers](img/lightmap_gi_denoiser_jnlm_vs_oidn.webp)
 
+*Comparison between JNLM and OIDN denoisers.
+Notice how OIDN better preserves detail and reduces seams across different objects.*
+
 ## Dynamic objects
 
 Unlike VoxelGI and SDFGI, dynamic objects receive indirect lighting differently
@@ -526,7 +554,7 @@ There are 2 ways to add light probes to a scene:
   to improve precision at the cost of longer bake times and larger output file
   size.
 - **Manual:** In addition or as an alternative to generating probes
-  automatically, you can add light probes manually by adding [LightmapProbe](../../../classes/class_lightmapprobe.md#class-lightmapprobe)
+  automatically, you can add light probes manually by adding LightmapProbe
   nodes to the scene. This can be used to improve lighting detail in areas frequently
   travelled by dynamic objects. After placing LightmapProbe nodes in the scene,
   you must bake lightmaps again for them to be effective.
@@ -548,6 +576,11 @@ capture data for dynamic objects, which can be heavy. If you are using a scene
 in `.tscn` format, you should save this resource to an external binary
 `.lmbake` file to avoid bloating the `.tscn` scene with binary data encoded
 in Base64.
+
+#### TIP
+The generated EXR file can be viewed and even edited using an image editor
+to perform post-processing if needed. However, keep in mind that changes to
+the EXR file will be lost when baking lightmaps again.
 
 ## Reducing LightmapGI artifacts
 

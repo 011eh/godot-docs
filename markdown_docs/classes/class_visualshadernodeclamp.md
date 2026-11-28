@@ -1,6 +1,6 @@
 # VisualShaderNodeClamp
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Clamps a value within the visual shader graph.
 
@@ -10,8 +10,9 @@ Constrains a value to lie between `min` and `max` values.
 
 ## Properties
 
-| OpType   | op_type   | `0`   |
-|------------------------------------------------|------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| OpType | op_type | `0` |
 
 ---
 
@@ -53,7 +54,7 @@ Represents the size of the OpType enum.
 
 OpType **op_type** = `0`
 
--  **set_op_type**(value: OpType)
+- void **set_op_type**(value: OpType)
 - OpType **get_op_type**()
 
 A type of operands and returned value.

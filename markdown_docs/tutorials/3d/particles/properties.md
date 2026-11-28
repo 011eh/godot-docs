@@ -2,7 +2,7 @@
 
 ## Emitter properties
 
-![image](img/particle_props_emitter.webp)
+![](img/particle_props_emitter.webp)
 
 The checkbox next to the `Emitting` property activates and deactivates the particle system. Particles will
 only be processed and rendered if the box is checked. You can set this property at runtime if you
@@ -18,12 +18,12 @@ cause the particle system to restart. It's useful for making effects where the n
 varies over time.
 
 You can set another particle node as a `Sub Emitter`, which will be spawned as a child of each
-particle. See the [Sub-emitters](subemitters.md#doc-3d-particles-subemitters) section in this manual for a detailed explanation of how
+particle. See the [Sub-emitters](subemitters.md) section in this manual for a detailed explanation of how
 to add a sub-emitter to a particle system.
 
 ## Time properties
 
-![image](img/particle_props_time.webp)
+![](img/particle_props_time.webp)
 
 The `Lifetime` property controls how long each particle exists before it disappears again. It
 is measured in seconds. A lot of particle properties can be set to change over the particle's
@@ -61,13 +61,17 @@ become noticeable. This can be seen in the video on the left. Compare that to th
 right where the particle system is preprocessed for `4` seconds. The dust is fully visible from
 the very beginning because we skipped the first four seconds of "setup" time.
 
-![image](img/particle_preprocess.webp)
+![](img/particle_preprocess.webp)
+
+*No preprocess (left) vs. 4 seconds of preprocess (right)*
 
 You can slow down or speed up the particle system with the `Speed Scale` property. This applies
 to processing the data as well as rendering the particles. Set it to `0` to pause the particle
 system completely or set it to something like `2` to make it move twice as fast.
 
-![image](img/particle_speed_scale.webp)
+![](img/particle_speed_scale.webp)
+
+*Different speed scale values: 0.1 (left), 0.5 (middle), 1.0 (right)*
 
 The `Explosiveness` property controls whether particles are emitted sequentially or simultaneously.
 A value of `0` means that particles emit one after the other.
@@ -83,6 +87,8 @@ property has no effect.
 
 ![Particles running at low FPS](img/particle_interpolate.webp)
 
+*Interpolation off (left) vs. on (right)*
+
 The `Fixed FPS` property limits how often the particle system is processed. This includes
 property updates as well as collision and attractors. This can improve performance a lot,
 especially in scenes that make heavy use of particle collision. Note that this does not
@@ -97,7 +103,7 @@ updates so that even a particle system running at `10` FPS appears as smooth as
 running at `60`.
 
 #### NOTE
-When using [particle collision](collision.md#doc-3d-particles-collision), tunneling can occur
+When using [particle collision](collision.md), tunneling can occur
 if the particles move fast and colliders are thin. This can be remedied by increasing
 `Fixed FPS` (at a performance cost).
 
@@ -105,7 +111,7 @@ if the particles move fast and colliders are thin. This can be remedied by incre
 
 #### SEE ALSO
 Setting up particle collision requires following further steps described in
-[3D Particle collisions](collision.md#doc-3d-particles-collision).
+[3D Particle collisions](collision.md).
 
 The `Base Size` property defines each particle's default collision size, which is used
 to check whether a particle is currently colliding with the environment. You would usually want this
@@ -134,7 +140,9 @@ Up and down, for example, would follow the particle system's or its parent node'
 When the property is unchecked, the global world space is used for these calculations:
 Down will always be -Y in world space, regardless of the particle system's rotation.
 
-![image](img/particle_coords.webp)
+![](img/particle_coords.webp)
+
+*Local space coordinates (left) vs. world space coordinates (right)*
 
 The `Draw Order` property controls the order in which individual particles are drawn. `Index` means
 that they are drawn in the order of emission: particles that are spawned later are drawn
@@ -147,7 +155,7 @@ The `Transform Align` property controls the particle's default rotation. `Disabl
 means they don't align in any
 particular way. Instead, their rotation is determined by the values set in the process
 material. `Z-Billboard` means that the particles will always face the camera. This is
-similar to the `Billboard` property in the [Standard Material](../standard_material_3d.md#doc-standard-material-3d).
+similar to the `Billboard` property in the [Standard Material](../standard_material_3d.md).
 `Y to Velocity` means that each particle's Y-axis aligns with its movement
 direction. This can be useful for things like bullets or arrows, where you want particles
 to always point "forward". `Z-Billboard + Y to Velocity` combines the previous two modes.
@@ -158,11 +166,13 @@ their velocity.
 
 ![Particle trails](img/particle_trail.webp)
 
+*Particle trail properties*
+
 The `Enabled` property controls whether particles are rendered as trails. The box needs
 to be checked if you want to make use of particle trails.
 
 The `Length Secs` property controls for how long a trail should be emitted. The longer
 this duration is, the longer the trail will be.
 
-See the [Particle trails](trails.md#doc-3d-particles-trails) section in this manual for a detailed
+See the [Particle trails](trails.md) section in this manual for a detailed
 explanation of how particle trails work and how to set them up.

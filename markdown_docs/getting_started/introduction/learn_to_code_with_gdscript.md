@@ -19,7 +19,7 @@ To learn GDScript, you can use the app Learn GDScript From Zero. It is a
 complete beginner course with interactive practices you can do right in your
 browser.
 
-![image](img/learn_gdscript_app.webp)
+![](img/learn_gdscript_app.webp)
 
 Click here to access the app: [Learn GDScript From Zero app](https://gdquest.github.io/learn-gdscript/?ref=godot-docs)
 

@@ -18,6 +18,8 @@ you may want to use [FuncGodot](https://github.com/func-godot/func_godot_plugin)
 or [Cyclops Level Builder](https://github.com/blackears/cyclopsLevelBuilder)
 instead.
 
+[Video: CSG being used to subtract a torus shape from a box](img/csg_tools.webm)
+
 #### SEE ALSO
 You can check how to use CSG nodes to build various shapes (such as stairs or roads) using the
 [Constructive Solid Geometry demo project](https://github.com/godotengine/godot-demo-projects/tree/master/3d/csg).
@@ -27,15 +29,15 @@ You can check how to use CSG nodes to build various shapes (such as stairs or ro
 Like other features of Godot, CSG is supported in the form of nodes. These are
 the CSG nodes:
 
-- [CSGBox3D](../../classes/class_csgbox3d.md#class-csgbox3d)
-- [CSGCylinder3D](../../classes/class_csgcylinder3d.md#class-csgcylinder3d) (also supports cone)
-- [CSGSphere3D](../../classes/class_csgsphere3d.md#class-csgsphere3d)
-- [CSGTorus3D](../../classes/class_csgtorus3d.md#class-csgtorus3d)
-- [CSGPolygon3D](../../classes/class_csgpolygon3d.md#class-csgpolygon3d)
-- [CSGMesh3D](../../classes/class_csgmesh3d.md#class-csgmesh3d)
-- [CSGCombiner3D](../../classes/class_csgcombiner3d.md#class-csgcombiner3d)
+- CSGBox3D
+- CSGCylinder3D (also supports cone)
+- CSGSphere3D
+- CSGTorus3D
+- CSGPolygon3D
+- CSGMesh3D
+- CSGCombiner3D
 
-![image](img/csg_nodes.png)![image](img/csg_mesh.png)
+![](img/csg_nodes.png)![](img/csg_mesh.png)
 
 ### CSG tools features
 
@@ -47,11 +49,11 @@ Every CSG node supports 3 kinds of boolean operations:
 - **Subtraction:** The second shape is subtracted from the first, leaving a dent
   with its shape.
 
-![image](img/csg_operation_menu.png)![image](img/csg_operation.png)
+![](img/csg_operation_menu.png)![](img/csg_operation.png)
 
 ### CSGPolygon
 
-The [CSGPolygon3D](../../classes/class_csgpolygon3d.md#class-csgpolygon3d) node extrude along a Polygon drawn in
+The CSGPolygon3D node extrude along a Polygon drawn in
 2D (in X, Y coordinates) in the following ways:
 
 - **Depth:** Extruded back a given amount.
@@ -59,16 +61,16 @@ The [CSGPolygon3D](../../classes/class_csgpolygon3d.md#class-csgpolygon3d) node 
 - **Path:** Extruded along a Path node. This operation is commonly called
   lofting.
 
-![image](img/csg_poly_mode.png)![image](img/csg_poly.png)
+![](img/csg_poly_mode.png)![](img/csg_poly.png)
 
 #### NOTE
-The **Path** mode must be provided with a [Path3D](../../classes/class_path3d.md#class-path3d)
+The **Path** mode must be provided with a Path3D
 node to work. In the Path node, draw the path and the polygon in
 CSGPolygon3D will extrude along the given path.
 
 ### Custom meshes
 
-Custom meshes can be used for [CSGMesh3D](../../classes/class_csgmesh3d.md#class-csgmesh3d) as long as the
+Custom meshes can be used for CSGMesh3D as long as the
 mesh is *manifold*. The mesh can be modeled in other software and imported into
 Godot. Multiple materials are supported.
 
@@ -92,7 +94,7 @@ the following, adapted from that library's [definition of "manifold"](https://gi
 > exactly one other triangle edge, and the start and end vertices must switch
 > places between these two edges. The triangle vertices must appear in clockwise
 > order when viewed from the outside of the Godot Engine manifold mesh.
-![image](img/csg_custom_mesh.png)
+![](img/csg_custom_mesh.png)
 
 #### Making an existing mesh manifold with Blender
 
@@ -105,17 +107,17 @@ addon.
 
 Select the mesh you want to make manifold. Open the sidebar by clicking on the arrow:
 
-![image](img/csg_manifold_step_1.webp)
+![](img/csg_manifold_step_1.webp)
 
 In the **3D Print** tab, under **Clean Up**, click the **Make Manifold** button:
 
-![image](img/csg_manifold_step_2.webp)
+![](img/csg_manifold_step_2.webp)
 
 The mesh should now be manifold, and can be used as a custom mesh.
 
 ### CSGCombiner3D
 
-The [CSGCombiner3D](../../classes/class_csgcombiner3d.md#class-csgcombiner3d) node is an empty shape used for
+The CSGCombiner3D node is an empty shape used for
 organization. It will only combine children nodes.
 
 ### Processing order
@@ -136,6 +138,10 @@ Only use binary operations where you actually need them.
 
 We will prototype a room to practice the use of CSG tools.
 
+#### TIP
+Working in **Orthogonal** projection gives a better view when combining
+the CSG shapes.
+
 Our level will contain these objects:
 
 - a room,
@@ -146,12 +152,18 @@ Our level will contain these objects:
 
 Create a scene with a Node3D node as root node.
 
-![image](img/csg_overdraw.png)
+#### TIP
+The default lighting of the environment doesn't provide clear shading
+at some angles. Change the display mode using **Display Overdraw** in
+the 3D viewport menu, or add a DirectionalLight node to help you see
+clearly.
+
+![](img/csg_overdraw.png)
 
 Create a CSGBox3D and name it `room`, enable **Invert Faces** and change the
 dimensions of your room.
 
-![image](img/csg_room.png)![image](img/csg_room_invert.png)
+![](img/csg_room.png)![](img/csg_room_invert.png)
 
 Next, create a CSGCombiner3D and name it `desk`.
 
@@ -164,7 +176,7 @@ A desk has one surface and 4 legs:
 
 Adjust their placement to resemble a desk.
 
-![image](img/csg_desk.png)
+![](img/csg_desk.png)
 
 #### NOTE
 CSG nodes inside a CSGCombiner3D will only process their operation
@@ -177,22 +189,22 @@ Our bed consists of 3 parts: the bed, the mattress and a pillow. Create a CSGBox
 and adjust its dimension for the bed. Create another CSGBox3D and adjust its
 dimension for the mattress.
 
-![image](img/csg_bed_mat.png)
+![](img/csg_bed_mat.png)
 
 We will create another CSGCombiner3D named `pillow` as the child of  `bed`.
 The scene tree should look like this:
 
-![image](img/csg_bed_tree.png)
+![](img/csg_bed_tree.png)
 
 We will combine 3 CSGSphere3D nodes in **Union** mode to form a pillow. Scale the
 Y axis of the spheres and enable **Smooth Faces**.
 
-![image](img/csg_pillow_smooth.png)
+![](img/csg_pillow_smooth.png)
 
 Select the `pillow` node and switch the mode to **Subtraction**; the combined
 spheres will cut a hole into the mattress.
 
-![image](img/csg_pillow_hole.png)
+![](img/csg_pillow_hole.png)
 
 Try to re-parent the `pillow` node to the root `Node3D` node; the hole will
 disappear.
@@ -206,7 +218,7 @@ organize the CSG scene.
 Undo the re-parent after observing the effect. The bed you've built should look
 like this:
 
-![image](img/csg_bed.png)
+![](img/csg_bed.png)
 
 Create a CSGCombiner3D and name it `lamp`.
 
@@ -214,40 +226,40 @@ A lamp consists of 3 parts: the stand, the pole and the lampshade.
 Create a CSGCylinder3D, enable the **Cone** option and make it the stand. Create
 another CSGCylinder3D and adjust the dimensions to use it as a pole.
 
-![image](img/csg_lamp_pole_stand.png)
+![](img/csg_lamp_pole_stand.png)
 
 We will use a CSGPolygon3D for the lampshade. Use the **Spin** mode for the
 CSGPolygon3D and draw a [trapezoid](https://en.wikipedia.org/wiki/Trapezoid)
 while in **Front View** (numeric keypad 1); this shape will extrude around the
 origin and form the lampshade.
 
-![image](img/csg_lamp_spin.png)![image](img/csg_lamp_polygon.png)![image](img/csg_lamp_extrude.png)
+![](img/csg_lamp_spin.png)![](img/csg_lamp_polygon.png)![](img/csg_lamp_extrude.png)
 
 Adjust the placement of the 3 parts to make it look like a lamp.
 
-![image](img/csg_lamp.png)
+![](img/csg_lamp.png)
 
 Create a CSGCombiner3D and name it `bookshelf`.
 
 We will use 3 CSGBox3D nodes for the bookshelf. Create a CSGBox3D and adjust its
 dimensions; this will be the size of the bookshelf.
 
-![image](img/csg_shelf_big.png)
+![](img/csg_shelf_big.png)
 
 Duplicate the CSGBox3D and shorten the dimensions of each axis and change the mode
 to **Subtraction**.
 
-![image](img/csg_shelf_subtract.png)![image](img/csg_shelf_subtract_menu.png)
+![](img/csg_shelf_subtract.png)![](img/csg_shelf_subtract_menu.png)
 
 You've almost built a shelf. Create one more CSGBox3D for dividing the shelf into
 two levels.
 
-![image](img/csg_shelf.png)
+![](img/csg_shelf.png)
 
 Position your furniture in your room as you like and your scene should look
 this:
 
-![image](img/csg_room_result.png)
+![](img/csg_room_result.png)
 
 You've successfully prototyped a room level with the CSG tools in Godot.
 CSG tools can be used for designing all kinds of levels, such as a maze
@@ -255,7 +267,7 @@ or a city; explore its limitations when designing your game.
 
 ## Using prototype textures
 
-Godot's [Standard Material 3D and ORM Material 3D](standard_material_3d.md#doc-standard-material-3d) supports *triplanar mapping*, which can be
+Godot's [Standard Material 3D and ORM Material 3D](standard_material_3d.md) supports *triplanar mapping*, which can be
 used to automatically apply a texture to arbitrary objects without distortion.
 This is handy when using CSG as Godot doesn't support editing UV maps on CSG
 nodes yet. Triplanar mapping is relatively slow, which usually restricts its
@@ -285,9 +297,16 @@ into the **Texture** property. Now, unfold the **Uv1** section and check
 playing with the **Scale** and **Offset** properties just above. Higher values
 in the **Scale** property will cause the texture to repeat more often.
 
+#### TIP
+You can copy a StandardMaterial3D to reuse it across CSG nodes. To do so,
+click the dropdown arrow next to a material property in the Inspector
+and choose **Copy**. To paste it, select the node you'd like to apply
+the material onto, click the dropdown arrow next to its material
+property then choose **Paste**.
+
 ## Converting to MeshInstance3D
 
-Since Godot 4.4, you can convert a CSG node and its children to a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) node.
+Since Godot 4.4, you can convert a CSG node and its children to a MeshInstance3D node.
 
 This has several benefits:
 
@@ -303,8 +322,14 @@ automatically, so remember to hide it to prevent its geometry from overlapping w
 MeshInstance3D.
 
 You can also create a trimesh collision shape using **CSG > Bake Collision Shape**.
-The generated [CollisionShape3D](../../classes/class_collisionshape3d.md#class-collisionshape3d) node must be a child of a [StaticBody3D](../../classes/class_staticbody3d.md#class-staticbody3d)
-or [AnimatableBody3D](../../classes/class_animatablebody3d.md#class-animatablebody3d) node to be effective.
+The generated CollisionShape3D node must be a child of a StaticBody3D
+or AnimatableBody3D node to be effective.
+
+#### TIP
+Remember to keep the original CSG node in the scene tree, so that you can
+perform changes to the geometry later if needed. To make changes to the
+geometry, remove the MeshInstance3D node and make the root CSG node visible
+again.
 
 ## Exporting as glTF
 
@@ -312,4 +337,4 @@ It can be useful to block out a level using CSG, then export it as a 3d model, t
 import into 3D modeling software. You can do this by selecting **Scene > Export As... >
 glTF 2.0 Scene**.
 
-![image](img/export_as_gltf.webp)
+![](img/export_as_gltf.webp)

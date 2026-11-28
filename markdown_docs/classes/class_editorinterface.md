@@ -1,12 +1,12 @@
 # EditorInterface
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Godot editor's interface.
 
 ## Description
 
-**EditorInterface** gives you control over Godot editor's window. It allows customizing the window, saving and (re-)loading scenes, rendering mesh previews, inspecting and editing resources and objects, and provides access to [EditorSettings](class_editorsettings.md#class-editorsettings), [EditorFileSystem](class_editorfilesystem.md#class-editorfilesystem), [EditorResourcePreview](class_editorresourcepreview.md#class-editorresourcepreview), [ScriptEditor](class_scripteditor.md#class-scripteditor), the editor viewport, and information about scenes.
+**EditorInterface** gives you control over Godot editor's window. It allows customizing the window, saving and (re-)loading scenes, rendering mesh previews, inspecting and editing resources and objects, and provides access to EditorSettings, EditorFileSystem, EditorResourcePreview, ScriptEditor, the editor viewport, and information about scenes.
 
 **Note:** This class shouldn't be instantiated directly. Instead, access the singleton directly by its name.
 
@@ -25,136 +25,138 @@ EditorSettings settings = EditorInterface.Singleton.GetEditorSettings();
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | distraction_free_mode   |
-|------------------------------------|----------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)   | movie_maker_enabled       |
+| | |
+|---|---|
+| bool | distraction_free_mode |
+| bool | movie_maker_enabled |
 
 ## Methods
 
-|                                                                                      | add_root_node(node: [Node](class_node.md#class-node))                                                                                                                                                                                                                                                                                                                                     |
-|--------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)                                | close_scene()                                                                                                                                                                                                                                                                                                                                                                               |
-|                                                                                      | edit_node(node: [Node](class_node.md#class-node))                                                                                                                                                                                                                                                                                                                                             |
-|                                                                                      | edit_resource(resource: [Resource](class_resource.md#class-resource))                                                                                                                                                                                                                                                                                                                     |
-|                                                                                      | edit_script(script: [Script](class_script.md#class-script), line: [int](class_int.md#class-int) = -1, column: [int](class_int.md#class-int) = 0, grab_focus: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                       |
-| [Control](class_control.md#class-control)                                            | get_base_control()                                                                                                                                                                                                                                                                                                                                                                     |
-| [EditorCommandPalette](class_editorcommandpalette.md#class-editorcommandpalette)     | get_command_palette()                                                                                                                                                                                                                                                                                                                                                               |
-| [String](class_string.md#class-string)                                               | get_current_directory()                                                                                                                                                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                               | get_current_feature_profile()                                                                                                                                                                                                                                                                                                                                               |
-| [String](class_string.md#class-string)                                               | get_current_path()                                                                                                                                                                                                                                                                                                                                                                     |
-| [Node](class_node.md#class-node)                                                     | get_edited_scene_root()                                                                                                                                                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                               | get_editor_language()                                                                                                                                                                                                                                                                                                                                                               |
-| [VBoxContainer](class_vboxcontainer.md#class-vboxcontainer)                          | get_editor_main_screen()                                                                                                                                                                                                                                                                                                                                                         |
-| [EditorPaths](class_editorpaths.md#class-editorpaths)                                | get_editor_paths()                                                                                                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                                  | get_editor_scale()                                                                                                                                                                                                                                                                                                                                                                     |
-| [EditorSettings](class_editorsettings.md#class-editorsettings)                       | get_editor_settings()                                                                                                                                                                                                                                                                                                                                                               |
-| [Theme](class_theme.md#class-theme)                                                  | get_editor_theme()                                                                                                                                                                                                                                                                                                                                                                     |
-| [EditorToaster](class_editortoaster.md#class-editortoaster)                          | get_editor_toaster()                                                                                                                                                                                                                                                                                                                                                                 |
-| [EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager)  | get_editor_undo_redo()                                                                                                                                                                                                                                                                                                                                                             |
-| [SubViewport](class_subviewport.md#class-subviewport)                                | get_editor_viewport_2d()                                                                                                                                                                                                                                                                                                                                                         |
-| [SubViewport](class_subviewport.md#class-subviewport)                                | get_editor_viewport_3d(idx: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                                   |
-| [FileSystemDock](class_filesystemdock.md#class-filesystemdock)                       | get_file_system_dock()                                                                                                                                                                                                                                                                                                                                                             |
-| [EditorInspector](class_editorinspector.md#class-editorinspector)                    | get_inspector()                                                                                                                                                                                                                                                                                                                                                                           |
-| [float](class_float.md#class-float)                                                  | get_node_3d_rotate_snap()                                                                                                                                                                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                                  | get_node_3d_scale_snap()                                                                                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                                  | get_node_3d_translate_snap()                                                                                                                                                                                                                                                                                                                                                 |
-| [Array](class_array.md#class-array)[[Node](class_node.md#class-node)]                | get_open_scene_roots()                                                                                                                                                                                                                                                                                                                                                             |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)              | get_open_scenes()                                                                                                                                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                                               | get_playing_scene()                                                                                                                                                                                                                                                                                                                                                                   |
-| [EditorFileSystem](class_editorfilesystem.md#class-editorfilesystem)                 | get_resource_filesystem()                                                                                                                                                                                                                                                                                                                                                       |
-| [EditorResourcePreview](class_editorresourcepreview.md#class-editorresourcepreview)  | get_resource_previewer()                                                                                                                                                                                                                                                                                                                                                         |
-| [ScriptEditor](class_scripteditor.md#class-scripteditor)                             | get_script_editor()                                                                                                                                                                                                                                                                                                                                                                   |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)              | get_selected_paths()                                                                                                                                                                                                                                                                                                                                                                 |
-| [EditorSelection](class_editorselection.md#class-editorselection)                    | get_selection()                                                                                                                                                                                                                                                                                                                                                                           |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)              | get_unsaved_scenes()                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                                                      | inspect_object(object: [Object](class_object.md#class-object), for_property: [String](class_string.md#class-string) = "", inspector_only: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                     | is_multi_window_enabled()                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                     | is_node_3d_snap_enabled()                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                     | is_object_edited(object: [Object](class_object.md#class-object))                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                     | is_playing_scene()                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                     | is_plugin_enabled(plugin: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                     |
-| [Array](class_array.md#class-array)[[Texture2D](class_texture2d.md#class-texture2d)] | make_mesh_previews(meshes: [Array](class_array.md#class-array)[[Mesh](class_mesh.md#class-mesh)], preview_size: [int](class_int.md#class-int))                                                                                                                                                                                                                                       |
-|                                                                                      | mark_scene_as_unsaved()                                                                                                                                                                                                                                                                                                                                                           |
-|                                                                                      | open_scene_from_path(scene_filepath: [String](class_string.md#class-string), set_inherited: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                                                                              |
-|                                                                                      | play_current_scene()                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                                                      | play_custom_scene(scene_filepath: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                             |
-|                                                                                      | play_main_scene()                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                                      | popup_create_dialog(callback: [Callable](class_callable.md#class-callable), base_type: [StringName](class_stringname.md#class-stringname) = "", current_type: [String](class_string.md#class-string) = "", dialog_title: [String](class_string.md#class-string) = "", type_blocklist: [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] = []) |
-|                                                                                      | popup_dialog(dialog: [Window](class_window.md#class-window), rect: [Rect2i](class_rect2i.md#class-rect2i) = Rect2i(0, 0, 0, 0))                                                                                                                                                                                                                                                            |
-|                                                                                      | popup_dialog_centered(dialog: [Window](class_window.md#class-window), minsize: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(0, 0))                                                                                                                                                                                                                                     |
-|                                                                                      | popup_dialog_centered_clamped(dialog: [Window](class_window.md#class-window), minsize: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(0, 0), fallback_ratio: [float](class_float.md#class-float) = 0.75)                                                                                                                                                         |
-|                                                                                      | popup_dialog_centered_ratio(dialog: [Window](class_window.md#class-window), ratio: [float](class_float.md#class-float) = 0.8)                                                                                                                                                                                                                                               |
-|                                                                                      | popup_method_selector(object: [Object](class_object.md#class-object), callback: [Callable](class_callable.md#class-callable), current_value: [String](class_string.md#class-string) = "")                                                                                                                                                                                         |
-|                                                                                      | popup_node_selector(callback: [Callable](class_callable.md#class-callable), valid_types: [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] = [], current_value: [Node](class_node.md#class-node) = null)                                                                                                                                      |
-|                                                                                      | popup_property_selector(object: [Object](class_object.md#class-object), callback: [Callable](class_callable.md#class-callable), type_filter: [PackedInt32Array](class_packedint32array.md#class-packedint32array) = PackedInt32Array(), current_value: [String](class_string.md#class-string) = "")                                                                             |
-|                                                                                      | popup_quick_open(callback: [Callable](class_callable.md#class-callable), base_types: [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] = [])                                                                                                                                                                                                     |
-|                                                                                      | reload_scene_from_path(scene_filepath: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                   |
-|                                                                                      | restart_editor(save: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                                                                                                            |
-|                                                                                      | save_all_scenes()                                                                                                                                                                                                                                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                | save_scene()                                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                                                      | save_scene_as(path: [String](class_string.md#class-string), with_preview: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                                                        |
-|                                                                                      | select_file(file: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                   |
-|                                                                                      | set_current_feature_profile(profile_name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                           |
-|                                                                                      | set_main_screen_editor(name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                             |
-|                                                                                      | set_object_edited(object: [Object](class_object.md#class-object), edited: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                           |
-|                                                                                      | set_plugin_enabled(plugin: [String](class_string.md#class-string), enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                        |
-|                                                                                      | stop_playing_scene()                                                                                                                                                                                                                                                                                                                                                                 |
+| | |
+|---|---|
+| void | add_root_node(node: Node) |
+| Error | close_scene() |
+| void | edit_node(node: Node) |
+| void | edit_resource(resource: Resource) |
+| void | edit_script(script: Script, line: int = -1, column: int = 0, grab_focus: bool = true) |
+| Control | get_base_control() const |
+| EditorCommandPalette | get_command_palette() const |
+| String | get_current_directory() const |
+| String | get_current_feature_profile() const |
+| String | get_current_path() const |
+| Node | get_edited_scene_root() const |
+| String | get_editor_language() const |
+| VBoxContainer | get_editor_main_screen() const |
+| EditorPaths | get_editor_paths() const |
+| float | get_editor_scale() const |
+| EditorSettings | get_editor_settings() const |
+| Theme | get_editor_theme() const |
+| EditorToaster | get_editor_toaster() const |
+| EditorUndoRedoManager | get_editor_undo_redo() const |
+| SubViewport | get_editor_viewport_2d() const |
+| SubViewport | get_editor_viewport_3d(idx: int = 0) const |
+| FileSystemDock | get_file_system_dock() const |
+| EditorInspector | get_inspector() const |
+| float | get_node_3d_rotate_snap() const |
+| float | get_node_3d_scale_snap() const |
+| float | get_node_3d_translate_snap() const |
+| Array[Node] | get_open_scene_roots() const |
+| PackedStringArray | get_open_scenes() const |
+| String | get_playing_scene() const |
+| EditorFileSystem | get_resource_filesystem() const |
+| EditorResourcePreview | get_resource_previewer() const |
+| ScriptEditor | get_script_editor() const |
+| PackedStringArray | get_selected_paths() const |
+| EditorSelection | get_selection() const |
+| PackedStringArray | get_unsaved_scenes() const |
+| void | inspect_object(object: Object, for_property: String = "", inspector_only: bool = false) |
+| bool | is_multi_window_enabled() const |
+| bool | is_node_3d_snap_enabled() const |
+| bool | is_object_edited(object: Object) const |
+| bool | is_playing_scene() const |
+| bool | is_plugin_enabled(plugin: String) const |
+| Array[Texture2D] | make_mesh_previews(meshes: Array[Mesh], preview_size: int) |
+| void | mark_scene_as_unsaved() |
+| void | open_scene_from_path(scene_filepath: String, set_inherited: bool = false) |
+| void | play_current_scene() |
+| void | play_custom_scene(scene_filepath: String) |
+| void | play_main_scene() |
+| void | popup_create_dialog(callback: Callable, base_type: StringName = "", current_type: String = "", dialog_title: String = "", type_blocklist: Array[StringName] = []) |
+| void | popup_dialog(dialog: Window, rect: Rect2i = Rect2i(0, 0, 0, 0)) |
+| void | popup_dialog_centered(dialog: Window, minsize: Vector2i = Vector2i(0, 0)) |
+| void | popup_dialog_centered_clamped(dialog: Window, minsize: Vector2i = Vector2i(0, 0), fallback_ratio: float = 0.75) |
+| void | popup_dialog_centered_ratio(dialog: Window, ratio: float = 0.8) |
+| void | popup_method_selector(object: Object, callback: Callable, current_value: String = "") |
+| void | popup_node_selector(callback: Callable, valid_types: Array[StringName] = [], current_value: Node = null) |
+| void | popup_property_selector(object: Object, callback: Callable, type_filter: PackedInt32Array = PackedInt32Array(), current_value: String = "") |
+| void | popup_quick_open(callback: Callable, base_types: Array[StringName] = []) |
+| void | reload_scene_from_path(scene_filepath: String) |
+| void | restart_editor(save: bool = true) |
+| void | save_all_scenes() |
+| Error | save_scene() |
+| void | save_scene_as(path: String, with_preview: bool = true) |
+| void | select_file(file: String) |
+| void | set_current_feature_profile(profile_name: String) |
+| void | set_main_screen_editor(name: String) |
+| void | set_object_edited(object: Object, edited: bool) |
+| void | set_plugin_enabled(plugin: String, enabled: bool) |
+| void | stop_playing_scene() |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **distraction_free_mode**
+bool **distraction_free_mode**
 
--  **set_distraction_free_mode**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_distraction_free_mode_enabled**()
+- void **set_distraction_free_mode**(value: bool)
+- bool **is_distraction_free_mode_enabled**()
 
 If `true`, enables distraction-free mode which hides side docks to increase the space available for the main view.
 
 ---
 
-[bool](class_bool.md#class-bool) **movie_maker_enabled**
+bool **movie_maker_enabled**
 
--  **set_movie_maker_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_movie_maker_enabled**()
+- void **set_movie_maker_enabled**(value: bool)
+- bool **is_movie_maker_enabled**()
 
-If `true`, the Movie Maker mode is enabled in the editor. See [MovieWriter](class_moviewriter.md#class-moviewriter) for more information.
+If `true`, the Movie Maker mode is enabled in the editor. See MovieWriter for more information.
 
 ---
 
 ## Method Descriptions
 
- **add_root_node**(node: [Node](class_node.md#class-node))
+void **add_root_node**(node: Node)
 
 Makes `node` root of the currently opened scene. Only works if the scene is empty. If the `node` is a scene instance, an inheriting scene will be created.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **close_scene**()
+Error **close_scene**()
 
-Closes the currently active scene, discarding any pending changes in the process. Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success or [@GlobalScope.ERR_DOES_NOT_EXIST](class_@globalscope.md#class-globalscope-constant-err-does-not-exist) if there is no scene to close.
-
----
-
- **edit_node**(node: [Node](class_node.md#class-node))
-
-Edits the given [Node](class_node.md#class-node). The node will be also selected if it's inside the scene tree.
+Closes the currently active scene, discarding any pending changes in the process. Returns @GlobalScope.OK on success or @GlobalScope.ERR_DOES_NOT_EXIST if there is no scene to close.
 
 ---
 
- **edit_resource**(resource: [Resource](class_resource.md#class-resource))
+void **edit_node**(node: Node)
 
-Edits the given [Resource](class_resource.md#class-resource). If the resource is a [Script](class_script.md#class-script) you can also edit it with edit_script() to specify the line and column position.
-
----
-
- **edit_script**(script: [Script](class_script.md#class-script), line: [int](class_int.md#class-int) = -1, column: [int](class_int.md#class-int) = 0, grab_focus: [bool](class_bool.md#class-bool) = true)
-
-Edits the given [Script](class_script.md#class-script). The line and column on which to open the script can also be specified. The script will be open with the user-configured editor for the script's language which may be an external editor.
+Edits the given Node. The node will be also selected if it's inside the scene tree.
 
 ---
 
-[Control](class_control.md#class-control) **get_base_control**()
+void **edit_resource**(resource: Resource)
+
+Edits the given Resource. If the resource is a Script you can also edit it with edit_script() to specify the line and column position.
+
+---
+
+void **edit_script**(script: Script, line: int = -1, column: int = 0, grab_focus: bool = true)
+
+Edits the given Script. The line and column on which to open the script can also be specified. The script will be open with the user-configured editor for the script's language which may be an external editor.
+
+---
+
+Control **get_base_control**() const
 
 Returns the main container of Godot editor's window. For example, you can use it to retrieve the size of the container and place your controls accordingly.
 
@@ -162,285 +164,285 @@ Returns the main container of Godot editor's window. For example, you can use it
 
 ---
 
-[EditorCommandPalette](class_editorcommandpalette.md#class-editorcommandpalette) **get_command_palette**()
+EditorCommandPalette **get_command_palette**() const
 
-Returns the editor's [EditorCommandPalette](class_editorcommandpalette.md#class-editorcommandpalette) instance.
+Returns the editor's EditorCommandPalette instance.
 
 **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
 
 ---
 
-[String](class_string.md#class-string) **get_current_directory**()
+String **get_current_directory**() const
 
-Returns the current directory being viewed in the [FileSystemDock](class_filesystemdock.md#class-filesystemdock). If a file is selected, its base directory will be returned using [String.get_base_dir()](class_string.md#class-string-method-get-base-dir) instead.
+Returns the current directory being viewed in the FileSystemDock. If a file is selected, its base directory will be returned using String.get_base_dir() instead.
 
 ---
 
-[String](class_string.md#class-string) **get_current_feature_profile**()
+String **get_current_feature_profile**() const
 
 Returns the name of the currently activated feature profile. If the default profile is currently active, an empty string is returned instead.
 
-In order to get a reference to the [EditorFeatureProfile](class_editorfeatureprofile.md#class-editorfeatureprofile), you must load the feature profile using [EditorFeatureProfile.load_from_file()](class_editorfeatureprofile.md#class-editorfeatureprofile-method-load-from-file).
+In order to get a reference to the EditorFeatureProfile, you must load the feature profile using EditorFeatureProfile.load_from_file().
 
-**Note:** Feature profiles created via the user interface are loaded from the `feature_profiles` directory, as a file with the `.profile` extension. The editor configuration folder can be found by using [EditorPaths.get_config_dir()](class_editorpaths.md#class-editorpaths-method-get-config-dir).
-
----
-
-[String](class_string.md#class-string) **get_current_path**()
-
-Returns the current path being viewed in the [FileSystemDock](class_filesystemdock.md#class-filesystemdock).
+**Note:** Feature profiles created via the user interface are loaded from the `feature_profiles` directory, as a file with the `.profile` extension. The editor configuration folder can be found by using EditorPaths.get_config_dir().
 
 ---
 
-[Node](class_node.md#class-node) **get_edited_scene_root**()
+String **get_current_path**() const
 
-Returns the edited (current) scene's root [Node](class_node.md#class-node).
+Returns the current path being viewed in the FileSystemDock.
 
 ---
 
-[String](class_string.md#class-string) **get_editor_language**()
+Node **get_edited_scene_root**() const
+
+Returns the edited (current) scene's root Node.
+
+---
+
+String **get_editor_language**() const
 
 Returns the language currently used for the editor interface.
 
 ---
 
-[VBoxContainer](class_vboxcontainer.md#class-vboxcontainer) **get_editor_main_screen**()
+VBoxContainer **get_editor_main_screen**() const
 
-Returns the editor control responsible for main screen plugins and tools. Use it with plugins that implement [EditorPlugin._has_main_screen()](class_editorplugin.md#class-editorplugin-private-method-has-main-screen).
+Returns the editor control responsible for main screen plugins and tools. Use it with plugins that implement EditorPlugin._has_main_screen().
 
-**Note:** This node is a [VBoxContainer](class_vboxcontainer.md#class-vboxcontainer), which means that if you add a [Control](class_control.md#class-control) child to it, you need to set the child's [Control.size_flags_vertical](class_control.md#class-control-property-size-flags-vertical) to [Control.SIZE_EXPAND_FILL](class_control.md#class-control-constant-size-expand-fill) to make it use the full available space.
+**Note:** This node is a VBoxContainer, which means that if you add a Control child to it, you need to set the child's Control.size_flags_vertical to Control.SIZE_EXPAND_FILL to make it use the full available space.
 
 **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
 
 ---
 
-[EditorPaths](class_editorpaths.md#class-editorpaths) **get_editor_paths**()
+EditorPaths **get_editor_paths**() const
 
-Returns the [EditorPaths](class_editorpaths.md#class-editorpaths) singleton.
+Returns the EditorPaths singleton.
 
 ---
 
-[float](class_float.md#class-float) **get_editor_scale**()
+float **get_editor_scale**() const
 
 Returns the actual scale of the editor UI (`1.0` being 100% scale). This can be used to adjust position and dimensions of the UI added by plugins.
 
-**Note:** This value is set via the [EditorSettings.interface/editor/appearance/display_scale](class_editorsettings.md#class-editorsettings-property-interface-editor-appearance-display-scale) and [EditorSettings.interface/editor/appearance/custom_display_scale](class_editorsettings.md#class-editorsettings-property-interface-editor-appearance-custom-display-scale) settings. The editor must be restarted for changes to be properly applied.
+**Note:** This value is set via the EditorSettings.interface/editor/appearance/display_scale and EditorSettings.interface/editor/appearance/custom_display_scale settings. The editor must be restarted for changes to be properly applied.
 
 ---
 
-[EditorSettings](class_editorsettings.md#class-editorsettings) **get_editor_settings**()
+EditorSettings **get_editor_settings**() const
 
-Returns the editor's [EditorSettings](class_editorsettings.md#class-editorsettings) instance.
+Returns the editor's EditorSettings instance.
 
 ---
 
-[Theme](class_theme.md#class-theme) **get_editor_theme**()
+Theme **get_editor_theme**() const
 
-Returns the editor's [Theme](class_theme.md#class-theme).
+Returns the editor's Theme.
 
 **Note:** When creating custom editor UI, prefer accessing theme items directly from your GUI nodes using the `get_theme_*` methods.
 
 ---
 
-[EditorToaster](class_editortoaster.md#class-editortoaster) **get_editor_toaster**()
+EditorToaster **get_editor_toaster**() const
 
-Returns the editor's [EditorToaster](class_editortoaster.md#class-editortoaster).
-
----
-
-[EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager) **get_editor_undo_redo**()
-
-Returns the editor's [EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager).
+Returns the editor's EditorToaster.
 
 ---
 
-[SubViewport](class_subviewport.md#class-subviewport) **get_editor_viewport_2d**()
+EditorUndoRedoManager **get_editor_undo_redo**() const
 
-Returns the 2D editor [SubViewport](class_subviewport.md#class-subviewport). It does not have a camera. Instead, the view transforms are done directly and can be accessed with [Viewport.global_canvas_transform](class_viewport.md#class-viewport-property-global-canvas-transform).
-
----
-
-[SubViewport](class_subviewport.md#class-subviewport) **get_editor_viewport_3d**(idx: [int](class_int.md#class-int) = 0)
-
-Returns the specified 3D editor [SubViewport](class_subviewport.md#class-subviewport), from `0` to `3`. The viewport can be used to access the active editor cameras with [Viewport.get_camera_3d()](class_viewport.md#class-viewport-method-get-camera-3d).
+Returns the editor's EditorUndoRedoManager.
 
 ---
 
-[FileSystemDock](class_filesystemdock.md#class-filesystemdock) **get_file_system_dock**()
+SubViewport **get_editor_viewport_2d**() const
 
-Returns the editor's [FileSystemDock](class_filesystemdock.md#class-filesystemdock) instance.
+Returns the 2D editor SubViewport. It does not have a camera. Instead, the view transforms are done directly and can be accessed with Viewport.global_canvas_transform.
+
+---
+
+SubViewport **get_editor_viewport_3d**(idx: int = 0) const
+
+Returns the specified 3D editor SubViewport, from `0` to `3`. The viewport can be used to access the active editor cameras with Viewport.get_camera_3d().
+
+---
+
+FileSystemDock **get_file_system_dock**() const
+
+Returns the editor's FileSystemDock instance.
 
 **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
 
 ---
 
-[EditorInspector](class_editorinspector.md#class-editorinspector) **get_inspector**()
+EditorInspector **get_inspector**() const
 
-Returns the editor's [EditorInspector](class_editorinspector.md#class-editorinspector) instance.
+Returns the editor's EditorInspector instance.
 
 **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
 
 ---
 
-[float](class_float.md#class-float) **get_node_3d_rotate_snap**()
+float **get_node_3d_rotate_snap**() const
 
 Returns the amount of degrees the 3D editor's rotational snapping is set to.
 
 ---
 
-[float](class_float.md#class-float) **get_node_3d_scale_snap**()
+float **get_node_3d_scale_snap**() const
 
 Returns the amount of units the 3D editor's scale snapping is set to.
 
 ---
 
-[float](class_float.md#class-float) **get_node_3d_translate_snap**()
+float **get_node_3d_translate_snap**() const
 
 Returns the amount of units the 3D editor's translation snapping is set to.
 
 ---
 
-[Array](class_array.md#class-array)[[Node](class_node.md#class-node)] **get_open_scene_roots**()
+Array[Node] **get_open_scene_roots**() const
 
 Returns an array with references to the root nodes of the currently opened scenes.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_open_scenes**()
+PackedStringArray **get_open_scenes**() const
 
 Returns an array with the file paths of the currently opened scenes.
 
 ---
 
-[String](class_string.md#class-string) **get_playing_scene**()
+String **get_playing_scene**() const
 
 Returns the name of the scene that is being played. If no scene is currently being played, returns an empty string.
 
 ---
 
-[EditorFileSystem](class_editorfilesystem.md#class-editorfilesystem) **get_resource_filesystem**()
+EditorFileSystem **get_resource_filesystem**() const
 
-Returns the editor's [EditorFileSystem](class_editorfilesystem.md#class-editorfilesystem) instance.
-
----
-
-[EditorResourcePreview](class_editorresourcepreview.md#class-editorresourcepreview) **get_resource_previewer**()
-
-Returns the editor's [EditorResourcePreview](class_editorresourcepreview.md#class-editorresourcepreview) instance.
+Returns the editor's EditorFileSystem instance.
 
 ---
 
-[ScriptEditor](class_scripteditor.md#class-scripteditor) **get_script_editor**()
+EditorResourcePreview **get_resource_previewer**() const
 
-Returns the editor's [ScriptEditor](class_scripteditor.md#class-scripteditor) instance.
+Returns the editor's EditorResourcePreview instance.
+
+---
+
+ScriptEditor **get_script_editor**() const
+
+Returns the editor's ScriptEditor instance.
 
 **Warning:** Removing and freeing this node will render a part of the editor useless and may cause a crash.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_selected_paths**()
+PackedStringArray **get_selected_paths**() const
 
-Returns an array containing the paths of the currently selected files (and directories) in the [FileSystemDock](class_filesystemdock.md#class-filesystemdock).
-
----
-
-[EditorSelection](class_editorselection.md#class-editorselection) **get_selection**()
-
-Returns the editor's [EditorSelection](class_editorselection.md#class-editorselection) instance.
+Returns an array containing the paths of the currently selected files (and directories) in the FileSystemDock.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_unsaved_scenes**()
+EditorSelection **get_selection**() const
+
+Returns the editor's EditorSelection instance.
+
+---
+
+PackedStringArray **get_unsaved_scenes**() const
 
 Returns an array of file paths of currently unsaved scenes.
 
 ---
 
- **inspect_object**(object: [Object](class_object.md#class-object), for_property: [String](class_string.md#class-string) = "", inspector_only: [bool](class_bool.md#class-bool) = false)
+void **inspect_object**(object: Object, for_property: String = "", inspector_only: bool = false)
 
 Shows the given property on the given `object` in the editor's Inspector dock. If `inspector_only` is `true`, plugins will not attempt to edit `object`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_multi_window_enabled**()
+bool **is_multi_window_enabled**() const
 
 Returns `true` if multiple window support is enabled in the editor. Multiple window support is enabled if *all* of these statements are true:
 
-- [EditorSettings.interface/multi_window/enable](class_editorsettings.md#class-editorsettings-property-interface-multi-window-enable) is `true`.
-- [EditorSettings.interface/editor/display/single_window_mode](class_editorsettings.md#class-editorsettings-property-interface-editor-display-single-window-mode) is `false`.
-- [Viewport.gui_embed_subwindows](class_viewport.md#class-viewport-property-gui-embed-subwindows) is `false`. This is forced to `true` on platforms that don't support multiple windows such as Web, or when the `--single-window` [command line argument](../tutorials/editor/command_line_tutorial.md) is used.
+- EditorSettings.interface/multi_window/enable is `true`.
+- EditorSettings.interface/editor/display/single_window_mode is `false`.
+- Viewport.gui_embed_subwindows is `false`. This is forced to `true` on platforms that don't support multiple windows such as Web, or when the `--single-window` [command line argument](../tutorials/editor/command_line_tutorial.md) is used.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_node_3d_snap_enabled**()
+bool **is_node_3d_snap_enabled**() const
 
 Returns `true` if the 3D editor currently has snapping mode enabled, and `false` otherwise.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_object_edited**(object: [Object](class_object.md#class-object))
+bool **is_object_edited**(object: Object) const
 
 Returns `true` if the object has been marked as edited through set_object_edited().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_playing_scene**()
+bool **is_playing_scene**() const
 
 Returns `true` if a scene is currently being played, `false` otherwise. Paused scenes are considered as being played.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_plugin_enabled**(plugin: [String](class_string.md#class-string))
+bool **is_plugin_enabled**(plugin: String) const
 
 Returns `true` if the specified `plugin` is enabled. The plugin name is the same as its directory name.
 
 ---
 
-[Array](class_array.md#class-array)[[Texture2D](class_texture2d.md#class-texture2d)] **make_mesh_previews**(meshes: [Array](class_array.md#class-array)[[Mesh](class_mesh.md#class-mesh)], preview_size: [int](class_int.md#class-int))
+Array[Texture2D] **make_mesh_previews**(meshes: Array[Mesh], preview_size: int)
 
-Returns mesh previews rendered at the given size as an [Array](class_array.md#class-array) of [Texture2D](class_texture2d.md#class-texture2d)s.
+Returns mesh previews rendered at the given size as an Array of Texture2Ds.
 
 ---
 
- **mark_scene_as_unsaved**()
+void **mark_scene_as_unsaved**()
 
 Marks the current scene tab as unsaved.
 
 ---
 
- **open_scene_from_path**(scene_filepath: [String](class_string.md#class-string), set_inherited: [bool](class_bool.md#class-bool) = false)
+void **open_scene_from_path**(scene_filepath: String, set_inherited: bool = false)
 
 Opens the scene at the given path. If `set_inherited` is `true`, creates a new inherited scene.
 
 ---
 
- **play_current_scene**()
+void **play_current_scene**()
 
 Plays the currently active scene.
 
 ---
 
- **play_custom_scene**(scene_filepath: [String](class_string.md#class-string))
+void **play_custom_scene**(scene_filepath: String)
 
 Plays the scene specified by its filepath.
 
 ---
 
- **play_main_scene**()
+void **play_main_scene**()
 
 Plays the main scene.
 
 ---
 
- **popup_create_dialog**(callback: [Callable](class_callable.md#class-callable), base_type: [StringName](class_stringname.md#class-stringname) = "", current_type: [String](class_string.md#class-string) = "", dialog_title: [String](class_string.md#class-string) = "", type_blocklist: [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] = [])
+void **popup_create_dialog**(callback: Callable, base_type: StringName = "", current_type: String = "", dialog_title: String = "", type_blocklist: Array[StringName] = [])
 
 **Experimental:** This method may be changed or removed in future versions.
 
 Pops up an editor dialog for creating an object.
 
-The `callback` must take a single argument of type [String](class_string.md#class-string), which will contain the type name of the selected object (or the script path of the type, if the type is created from a script), or be an empty string if no item is selected.
+The `callback` must take a single argument of type String, which will contain the type name of the selected object (or the script path of the type, if the type is created from a script), or be an empty string if no item is selected.
 
-The `base_type` specifies the base type of objects to display. For example, if you set this to "Resource", all types derived from [Resource](class_resource.md#class-resource) will display in the create dialog.
+The `base_type` specifies the base type of objects to display. For example, if you set this to "Resource", all types derived from Resource will display in the create dialog.
 
 The `current_type` will be passed in the search box of the create dialog, and the specified type can be immediately selected when the dialog pops up. If the `current_type` is not derived from `base_type`, there will be no result of the type in the dialog.
 
@@ -452,47 +454,47 @@ The `type_blocklist` contains a list of type names, and the types in the blockli
 
 ---
 
- **popup_dialog**(dialog: [Window](class_window.md#class-window), rect: [Rect2i](class_rect2i.md#class-rect2i) = Rect2i(0, 0, 0, 0))
+void **popup_dialog**(dialog: Window, rect: Rect2i = Rect2i(0, 0, 0, 0))
 
-Pops up the `dialog` in the editor UI with [Window.popup_exclusive()](class_window.md#class-window-method-popup-exclusive). The dialog must have no current parent, otherwise the method fails.
+Pops up the `dialog` in the editor UI with Window.popup_exclusive(). The dialog must have no current parent, otherwise the method fails.
 
-See also [Window.set_unparent_when_invisible()](class_window.md#class-window-method-set-unparent-when-invisible).
-
----
-
- **popup_dialog_centered**(dialog: [Window](class_window.md#class-window), minsize: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(0, 0))
-
-Pops up the `dialog` in the editor UI with [Window.popup_exclusive_centered()](class_window.md#class-window-method-popup-exclusive-centered). The dialog must have no current parent, otherwise the method fails.
-
-See also [Window.set_unparent_when_invisible()](class_window.md#class-window-method-set-unparent-when-invisible).
+See also Window.set_unparent_when_invisible().
 
 ---
 
- **popup_dialog_centered_clamped**(dialog: [Window](class_window.md#class-window), minsize: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(0, 0), fallback_ratio: [float](class_float.md#class-float) = 0.75)
+void **popup_dialog_centered**(dialog: Window, minsize: Vector2i = Vector2i(0, 0))
 
-Pops up the `dialog` in the editor UI with [Window.popup_exclusive_centered_clamped()](class_window.md#class-window-method-popup-exclusive-centered-clamped). The dialog must have no current parent, otherwise the method fails.
+Pops up the `dialog` in the editor UI with Window.popup_exclusive_centered(). The dialog must have no current parent, otherwise the method fails.
 
-See also [Window.set_unparent_when_invisible()](class_window.md#class-window-method-set-unparent-when-invisible).
-
----
-
- **popup_dialog_centered_ratio**(dialog: [Window](class_window.md#class-window), ratio: [float](class_float.md#class-float) = 0.8)
-
-Pops up the `dialog` in the editor UI with [Window.popup_exclusive_centered_ratio()](class_window.md#class-window-method-popup-exclusive-centered-ratio). The dialog must have no current parent, otherwise the method fails.
-
-See also [Window.set_unparent_when_invisible()](class_window.md#class-window-method-set-unparent-when-invisible).
+See also Window.set_unparent_when_invisible().
 
 ---
 
- **popup_method_selector**(object: [Object](class_object.md#class-object), callback: [Callable](class_callable.md#class-callable), current_value: [String](class_string.md#class-string) = "")
+void **popup_dialog_centered_clamped**(dialog: Window, minsize: Vector2i = Vector2i(0, 0), fallback_ratio: float = 0.75)
 
-Pops up an editor dialog for selecting a method from `object`. The `callback` must take a single argument of type [String](class_string.md#class-string) which will contain the name of the selected method or be empty if the dialog is canceled. If `current_value` is provided, the method will be selected automatically in the method list, if it exists.
+Pops up the `dialog` in the editor UI with Window.popup_exclusive_centered_clamped(). The dialog must have no current parent, otherwise the method fails.
+
+See also Window.set_unparent_when_invisible().
 
 ---
 
- **popup_node_selector**(callback: [Callable](class_callable.md#class-callable), valid_types: [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] = [], current_value: [Node](class_node.md#class-node) = null)
+void **popup_dialog_centered_ratio**(dialog: Window, ratio: float = 0.8)
 
-Pops up an editor dialog for selecting a [Node](class_node.md#class-node) from the edited scene. The `callback` must take a single argument of type [NodePath](class_nodepath.md#class-nodepath). It is called on the selected [NodePath](class_nodepath.md#class-nodepath) or the empty path `^""` if the dialog is canceled. If `valid_types` is provided, the dialog will only show Nodes that match one of the listed Node types. If `current_value` is provided, the Node will be automatically selected in the tree, if it exists.
+Pops up the `dialog` in the editor UI with Window.popup_exclusive_centered_ratio(). The dialog must have no current parent, otherwise the method fails.
+
+See also Window.set_unparent_when_invisible().
+
+---
+
+void **popup_method_selector**(object: Object, callback: Callable, current_value: String = "")
+
+Pops up an editor dialog for selecting a method from `object`. The `callback` must take a single argument of type String which will contain the name of the selected method or be empty if the dialog is canceled. If `current_value` is provided, the method will be selected automatically in the method list, if it exists.
+
+---
+
+void **popup_node_selector**(callback: Callable, valid_types: Array[StringName] = [], current_value: Node = null)
+
+Pops up an editor dialog for selecting a Node from the edited scene. The `callback` must take a single argument of type NodePath. It is called on the selected NodePath or the empty path `^""` if the dialog is canceled. If `valid_types` is provided, the dialog will only show Nodes that match one of the listed Node types. If `current_value` is provided, the Node will be automatically selected in the tree, if it exists.
 
 **Example:** Display the node selection dialog as soon as this node is added to the tree for the first time:
 
@@ -510,9 +512,9 @@ func _on_node_selected(node_path):
 
 ---
 
- **popup_property_selector**(object: [Object](class_object.md#class-object), callback: [Callable](class_callable.md#class-callable), type_filter: [PackedInt32Array](class_packedint32array.md#class-packedint32array) = PackedInt32Array(), current_value: [String](class_string.md#class-string) = "")
+void **popup_property_selector**(object: Object, callback: Callable, type_filter: PackedInt32Array = PackedInt32Array(), current_value: String = "")
 
-Pops up an editor dialog for selecting properties from `object`. The `callback` must take a single argument of type [NodePath](class_nodepath.md#class-nodepath). It is called on the selected property path (see [NodePath.get_as_property_path()](class_nodepath.md#class-nodepath-method-get-as-property-path)) or the empty path `^""` if the dialog is canceled. If `type_filter` is provided, the dialog will only show properties that match one of the listed [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) values. If `current_value` is provided, the property will be selected automatically in the property list, if it exists.
+Pops up an editor dialog for selecting properties from `object`. The `callback` must take a single argument of type NodePath. It is called on the selected property path (see NodePath.get_as_property_path()) or the empty path `^""` if the dialog is canceled. If `type_filter` is provided, the dialog will only show properties that match one of the listed Variant.Type values. If `current_value` is provided, the property will be selected automatically in the property list, if it exists.
 
 ```gdscript
 func _ready():
@@ -528,80 +530,80 @@ func _on_property_selected(property_path):
 
 ---
 
- **popup_quick_open**(callback: [Callable](class_callable.md#class-callable), base_types: [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] = [])
+void **popup_quick_open**(callback: Callable, base_types: Array[StringName] = [])
 
-Pops up an editor dialog for quick selecting a resource file. The `callback` must take a single argument of type [String](class_string.md#class-string) which will contain the path of the selected resource or be empty if the dialog is canceled. If `base_types` is provided, the dialog will only show resources that match these types. Only types deriving from [Resource](class_resource.md#class-resource) are supported.
+Pops up an editor dialog for quick selecting a resource file. The `callback` must take a single argument of type String which will contain the path of the selected resource or be empty if the dialog is canceled. If `base_types` is provided, the dialog will only show resources that match these types. Only types deriving from Resource are supported.
 
 ---
 
- **reload_scene_from_path**(scene_filepath: [String](class_string.md#class-string))
+void **reload_scene_from_path**(scene_filepath: String)
 
 Reloads the scene at the given path. Fails if the scene is not open.
 
 ---
 
- **restart_editor**(save: [bool](class_bool.md#class-bool) = true)
+void **restart_editor**(save: bool = true)
 
 Restarts the editor. This closes the editor and then opens the same project. If `save` is `true`, the project will be saved before restarting.
 
 ---
 
- **save_all_scenes**()
+void **save_all_scenes**()
 
 Saves all opened scenes in the editor.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save_scene**()
+Error **save_scene**()
 
-Saves the currently active scene. Returns either [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) or [@GlobalScope.ERR_CANT_CREATE](class_@globalscope.md#class-globalscope-constant-err-cant-create).
+Saves the currently active scene. Returns either @GlobalScope.OK or @GlobalScope.ERR_CANT_CREATE.
 
 ---
 
- **save_scene_as**(path: [String](class_string.md#class-string), with_preview: [bool](class_bool.md#class-bool) = true)
+void **save_scene_as**(path: String, with_preview: bool = true)
 
 Saves the currently active scene as a file at `path`.
 
 ---
 
- **select_file**(file: [String](class_string.md#class-string))
+void **select_file**(file: String)
 
 Selects the file, with the path provided by `file`, in the FileSystem dock.
 
 ---
 
- **set_current_feature_profile**(profile_name: [String](class_string.md#class-string))
+void **set_current_feature_profile**(profile_name: String)
 
 Selects and activates the specified feature profile with the given `profile_name`. Set `profile_name` to an empty string to reset to the default feature profile.
 
-A feature profile can be created programmatically using the [EditorFeatureProfile](class_editorfeatureprofile.md#class-editorfeatureprofile) class.
+A feature profile can be created programmatically using the EditorFeatureProfile class.
 
-**Note:** The feature profile that gets activated must be located in the `feature_profiles` directory, as a file with the `.profile` extension. If a profile could not be found, an error occurs. The editor configuration folder can be found by using [EditorPaths.get_config_dir()](class_editorpaths.md#class-editorpaths-method-get-config-dir).
+**Note:** The feature profile that gets activated must be located in the `feature_profiles` directory, as a file with the `.profile` extension. If a profile could not be found, an error occurs. The editor configuration folder can be found by using EditorPaths.get_config_dir().
 
 ---
 
- **set_main_screen_editor**(name: [String](class_string.md#class-string))
+void **set_main_screen_editor**(name: String)
 
 Sets the editor's current main screen to the one specified in `name`. `name` must match the title of the tab in question exactly (e.g. `2D`, `3D`, `Script`, `Game`, or `Asset Store` for default tabs).
 
 ---
 
- **set_object_edited**(object: [Object](class_object.md#class-object), edited: [bool](class_bool.md#class-bool))
+void **set_object_edited**(object: Object, edited: bool)
 
 If `edited` is `true`, the object is marked as edited.
 
-**Note:** This is primarily used by the editor for [Resource](class_resource.md#class-resource) based objects to track their modified state. For example, any changes to an open scene, a resource in the inspector, or an edited script will cause this method to be called with `true`. Saving the scene, script, or resource resets the edited state by calling this method with `false`.
+**Note:** This is primarily used by the editor for Resource based objects to track their modified state. For example, any changes to an open scene, a resource in the inspector, or an edited script will cause this method to be called with `true`. Saving the scene, script, or resource resets the edited state by calling this method with `false`.
 
 **Note:** Each call to this method increments the object's edited version. This is used to track changes in the editor and to trigger when thumbnails should be regenerated for resources.
 
 ---
 
- **set_plugin_enabled**(plugin: [String](class_string.md#class-string), enabled: [bool](class_bool.md#class-bool))
+void **set_plugin_enabled**(plugin: String, enabled: bool)
 
 Sets the enabled status of a plugin. The plugin name is the same as its directory name.
 
 ---
 
- **stop_playing_scene**()
+void **stop_playing_scene**()
 
 Stops the scene that is currently playing.

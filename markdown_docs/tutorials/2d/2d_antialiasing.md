@@ -2,20 +2,22 @@
 
 #### SEE ALSO
 Godot also supports antialiasing in 3D rendering. This is covered on the
-[3D antialiasing](../3d/3d_antialiasing.md#doc-3d-antialiasing) page.
+[3D antialiasing](../3d/3d_antialiasing.md) page.
 
 ## Introduction
 
 Due to their limited resolution, scenes rendered in 2D can exhibit aliasing
 artifacts. These artifacts usually manifest in the form of a "staircase" effect on
-geometry edges, and are most noticeable when using nodes such as [Line2D](../../classes/class_line2d.md#class-line2d),
-[Polygon2D](../../classes/class_polygon2d.md#class-polygon2d) or [TextureProgressBar](../../classes/class_textureprogressbar.md#class-textureprogressbar). [Custom drawing in 2D](custom_drawing_in_2d.md#doc-custom-drawing-in-2d)
+geometry edges, and are most noticeable when using nodes such as Line2D,
+Polygon2D or TextureProgressBar. [Custom drawing in 2D](custom_drawing_in_2d.md)
 can also have aliasing artifacts for methods that don't support antialiasing.
 
 In the example below, you can notice how
 edges have a blocky appearance:
 
 ![Image is scaled by 2× with nearest-neighbor filtering to make aliasing more noticeable.](img/antialiasing_none_scaled_1.webp)
+
+*Image is scaled by 2× with nearest-neighbor filtering to make aliasing more noticeable.*
 
 To combat this, Godot supports several methods of enabling antialiasing on 2D rendering.
 
@@ -24,7 +26,7 @@ To combat this, Godot supports several methods of enabling antialiasing on 2D re
 This is the recommended method, as it has a lower performance impact in most cases.
 
 Line2D has an **Antialiased** property which you can enable in the inspector.
-Also, several methods for [Custom drawing in 2D](custom_drawing_in_2d.md#doc-custom-drawing-in-2d) support an optional
+Also, several methods for [Custom drawing in 2D](custom_drawing_in_2d.md) support an optional
 `antialiased` parameter, which can be set to `true` when calling the
 function.
 
@@ -65,7 +67,7 @@ affect** the following kinds of aliasing in any way:
 - Aliasing in font rendering.
 
 MSAA can be enabled in the Project Settings by changing the value of the
-[Rendering > Anti Aliasing > Quality > MSAA 2D](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-anti-aliasing-quality-msaa-2d)
+Rendering > Anti Aliasing > Quality > MSAA 2D
 setting. It's important to change the value of the **MSAA 2D** setting and not **MSAA 3D**, as these are entirely
 separate settings.
 
@@ -75,4 +77,4 @@ TextureProgressBar nodes. The bottom contains 8 pixel art sprites, with 4 of
 them touching the edges (green background) and 4 of them not touching the edges
 (Godot logo):
 
-![image](img/antialiasing_msaa_2x_1.webp)![image](img/antialiasing_msaa_4x_1.webp)![image](img/antialiasing_msaa_8x_1.webp)
+![](img/antialiasing_msaa_2x_1.webp)![](img/antialiasing_msaa_4x_1.webp)![](img/antialiasing_msaa_8x_1.webp)

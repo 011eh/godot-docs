@@ -1,6 +1,6 @@
 # HSplitContainer
 
-**Inherits:** [SplitContainer](class_splitcontainer.md#class-splitcontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** SplitContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
 A container that splits two child controls horizontally and provides a grabber for adjusting the split ratio.
 

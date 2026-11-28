@@ -1,6 +1,6 @@
 # EditorFileSystemImportFormatSupportQuery
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Used to query and configure import format support.
 
@@ -10,27 +10,28 @@ This class is used to query and configure a certain import format. It is used in
 
 ## Methods
 
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)   | \_get_file_extensions()      |
-|---------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                          | \_is_active()                          |
-| [bool](class_bool.md#class-bool)                                          | \_query()                                  |
+| | |
+|---|---|
+| PackedStringArray | \_get_file_extensions() virtual required const |
+| bool | \_is_active() virtual required const |
+| bool | \_query() virtual required const |
 
 ---
 
 ## Method Descriptions
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_file_extensions**()
+PackedStringArray **\_get_file_extensions**() virtual required const
 
 Return the file extensions supported.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_active**()
+bool **\_is_active**() virtual required const
 
 Return whether this importer is active.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_query**()
+bool **\_query**() virtual required const
 
 Query support. Return `false` if import must not continue.

@@ -1,20 +1,21 @@
 # MultiMeshInstance2D
 
-**Inherits:** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node2D **<** CanvasItem **<** Node **<** Object
 
-Node that instances a [MultiMesh](class_multimesh.md#class-multimesh) in 2D.
+Node that instances a MultiMesh in 2D.
 
 ## Description
 
-**MultiMeshInstance2D** is a specialized node to instance a [MultiMesh](class_multimesh.md#class-multimesh) resource in 2D. This can be faster to render compared to displaying many [Sprite2D](class_sprite2d.md#class-sprite2d) nodes with large transparent areas, especially if the nodes take up a lot of space on screen at high viewport resolutions. This is because using a mesh designed to fit the sprites' opaque areas will reduce GPU fill rate utilization (at the cost of increased vertex processing utilization).
+**MultiMeshInstance2D** is a specialized node to instance a MultiMesh resource in 2D. This can be faster to render compared to displaying many Sprite2D nodes with large transparent areas, especially if the nodes take up a lot of space on screen at high viewport resolutions. This is because using a mesh designed to fit the sprites' opaque areas will reduce GPU fill rate utilization (at the cost of increased vertex processing utilization).
 
-Usage is the same as [MultiMeshInstance3D](class_multimeshinstance3d.md#class-multimeshinstance3d).
+Usage is the same as MultiMeshInstance3D.
 
 ## Properties
 
-| [MultiMesh](class_multimesh.md#class-multimesh)   | multimesh   |
-|---------------------------------------------------|--------------------------------------------------------------|
-| [Texture2D](class_texture2d.md#class-texture2d)   | texture       |
+| | |
+|---|---|
+| MultiMesh | multimesh |
+| Texture2D | texture |
 
 ---
 
@@ -28,18 +29,18 @@ Emitted when the texture is changed.
 
 ## Property Descriptions
 
-[MultiMesh](class_multimesh.md#class-multimesh) **multimesh**
+MultiMesh **multimesh**
 
--  **set_multimesh**(value: [MultiMesh](class_multimesh.md#class-multimesh))
-- [MultiMesh](class_multimesh.md#class-multimesh) **get_multimesh**()
+- void **set_multimesh**(value: MultiMesh)
+- MultiMesh **get_multimesh**()
 
-The [MultiMesh](class_multimesh.md#class-multimesh) that will be drawn by the **MultiMeshInstance2D**.
+The MultiMesh that will be drawn by the **MultiMeshInstance2D**.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
-The [Texture2D](class_texture2d.md#class-texture2d) that will be used if using the default [CanvasItemMaterial](class_canvasitemmaterial.md#class-canvasitemmaterial). Can be accessed as `TEXTURE` in CanvasItem shader.
+The Texture2D that will be used if using the default CanvasItemMaterial. Can be accessed as `TEXTURE` in CanvasItem shader.

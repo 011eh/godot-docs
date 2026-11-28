@@ -2,7 +2,7 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [EditorSceneFormatImporter](class_editorsceneformatimporter.md#class-editorsceneformatimporter) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** EditorSceneFormatImporter **<** RefCounted **<** Object
 
 Import FBX files using the ufbx library.
 

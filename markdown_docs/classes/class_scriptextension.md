@@ -1,270 +1,271 @@
 # ScriptExtension
 
-**Inherits:** [Script](class_script.md#class-script) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Script **<** Resource **<** RefCounted **<** Object
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                                        | \_can_instantiate()                                                                                             |
-|-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                                        | \_editor_can_reload_from_file()                                                                     |
-| [Script](class_script.md#class-script)                                                  | \_get_base_script()                                                                                             |
-| [String](class_string.md#class-string)                                                  | \_get_class_icon_path()                                                                                     |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | \_get_constants()                                                                                                 |
-| [StringName](class_stringname.md#class-stringname)                                      | \_get_doc_class_name()                                                                                       |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_documentation()                                                                                         |
-| [StringName](class_stringname.md#class-stringname)                                      | \_get_global_name()                                                                                             |
-| [StringName](class_stringname.md#class-stringname)                                      | \_get_instance_base_type()                                                                               |
-| [ScriptLanguage](class_scriptlanguage.md#class-scriptlanguage)                          | \_get_language()                                                                                                   |
-| [int](class_int.md#class-int)                                                           | \_get_member_line(member: [StringName](class_stringname.md#class-stringname))                                   |
-| [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] | \_get_members()                                                                                                     |
-| [Dictionary](class_dictionary.md#class-dictionary)                                      | \_get_method_info(method: [StringName](class_stringname.md#class-stringname))                                   |
-| [Variant](class_variant.md#class-variant)                                               | \_get_property_default_value(property: [StringName](class_stringname.md#class-stringname))           |
-| [Variant](class_variant.md#class-variant)                                               | \_get_rpc_config()                                                                                               |
-| [Variant](class_variant.md#class-variant)                                               | \_get_script_method_argument_count(method: [StringName](class_stringname.md#class-stringname)) |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_script_method_list()                                                                               |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_script_property_list()                                                                           |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_script_signal_list()                                                                               |
-| [String](class_string.md#class-string)                                                  | \_get_source_code()                                                                                             |
-| [bool](class_bool.md#class-bool)                                                        | \_has_method(method: [StringName](class_stringname.md#class-stringname))                                             |
-| [bool](class_bool.md#class-bool)                                                        | \_has_property_default_value(property: [StringName](class_stringname.md#class-stringname))           |
-| [bool](class_bool.md#class-bool)                                                        | \_has_script_signal(signal: [StringName](class_stringname.md#class-stringname))                               |
-| [bool](class_bool.md#class-bool)                                                        | \_has_source_code()                                                                                             |
-| [bool](class_bool.md#class-bool)                                                        | \_has_static_method(method: [StringName](class_stringname.md#class-stringname))                               |
-| [bool](class_bool.md#class-bool)                                                        | \_inherits_script(script: [Script](class_script.md#class-script))                                               |
-| `void*`                                                                                 | \_instance_create(for_object: [Object](class_object.md#class-object))                                           |
-| [bool](class_bool.md#class-bool)                                                        | \_instance_has(object: [Object](class_object.md#class-object))                                                     |
-| [bool](class_bool.md#class-bool)                                                        | \_is_abstract()                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | \_is_placeholder_fallback_enabled()                                                             |
-| [bool](class_bool.md#class-bool)                                                        | \_is_tool()                                                                                                             |
-| [bool](class_bool.md#class-bool)                                                        | \_is_valid()                                                                                                           |
-|                                                                                         | \_placeholder_erased(placeholder: `void*`)                                                                   |
-| `void*`                                                                                 | \_placeholder_instance_create(for_object: [Object](class_object.md#class-object))                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_reload(keep_state: [bool](class_bool.md#class-bool))                                                                   |
-|                                                                                         | \_set_source_code(code: [String](class_string.md#class-string))                                                 |
-|                                                                                         | \_update_exports()                                                                                               |
+| | |
+|---|---|
+| bool | \_can_instantiate() virtual required const |
+| bool | \_editor_can_reload_from_file() virtual required |
+| Script | \_get_base_script() virtual required const |
+| String | \_get_class_icon_path() virtual const |
+| Dictionary | \_get_constants() virtual required const |
+| StringName | \_get_doc_class_name() virtual required const |
+| Array[Dictionary] | \_get_documentation() virtual required const |
+| StringName | \_get_global_name() virtual required const |
+| StringName | \_get_instance_base_type() virtual required const |
+| ScriptLanguage | \_get_language() virtual required const |
+| int | \_get_member_line(member: StringName) virtual required const |
+| Array[StringName] | \_get_members() virtual required const |
+| Dictionary | \_get_method_info(method: StringName) virtual required const |
+| Variant | \_get_property_default_value(property: StringName) virtual required const |
+| Variant | \_get_rpc_config() virtual required const |
+| Variant | \_get_script_method_argument_count(method: StringName) virtual const |
+| Array[Dictionary] | \_get_script_method_list() virtual required const |
+| Array[Dictionary] | \_get_script_property_list() virtual required const |
+| Array[Dictionary] | \_get_script_signal_list() virtual required const |
+| String | \_get_source_code() virtual required const |
+| bool | \_has_method(method: StringName) virtual required const |
+| bool | \_has_property_default_value(property: StringName) virtual required const |
+| bool | \_has_script_signal(signal: StringName) virtual required const |
+| bool | \_has_source_code() virtual required const |
+| bool | \_has_static_method(method: StringName) virtual required const |
+| bool | \_inherits_script(script: Script) virtual required const |
+| `void*` | \_instance_create(for_object: Object) virtual required const |
+| bool | \_instance_has(object: Object) virtual const |
+| bool | \_is_abstract() virtual const |
+| bool | \_is_placeholder_fallback_enabled() virtual required const |
+| bool | \_is_tool() virtual required const |
+| bool | \_is_valid() virtual required const |
+| void | \_placeholder_erased(placeholder: `void*`) virtual |
+| `void*` | \_placeholder_instance_create(for_object: Object) virtual required const |
+| Error | \_reload(keep_state: bool) virtual required |
+| void | \_set_source_code(code: String) virtual required |
+| void | \_update_exports() virtual required |
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **\_can_instantiate**()
+bool **\_can_instantiate**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_editor_can_reload_from_file**()
+bool **\_editor_can_reload_from_file**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Script](class_script.md#class-script) **\_get_base_script**()
+Script **\_get_base_script**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[String](class_string.md#class-string) **\_get_class_icon_path**()
+String **\_get_class_icon_path**() virtual const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **\_get_constants**()
+Dictionary **\_get_constants**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **\_get_doc_class_name**()
+StringName **\_get_doc_class_name**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_documentation**()
+Array[Dictionary] **\_get_documentation**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **\_get_global_name**()
+StringName **\_get_global_name**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **\_get_instance_base_type**()
+StringName **\_get_instance_base_type**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[ScriptLanguage](class_scriptlanguage.md#class-scriptlanguage) **\_get_language**()
+ScriptLanguage **\_get_language**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_member_line**(member: [StringName](class_stringname.md#class-stringname))
+int **\_get_member_line**(member: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] **\_get_members**()
+Array[StringName] **\_get_members**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **\_get_method_info**(method: [StringName](class_stringname.md#class-stringname))
+Dictionary **\_get_method_info**(method: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Variant](class_variant.md#class-variant) **\_get_property_default_value**(property: [StringName](class_stringname.md#class-stringname))
+Variant **\_get_property_default_value**(property: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Variant](class_variant.md#class-variant) **\_get_rpc_config**()
+Variant **\_get_rpc_config**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Variant](class_variant.md#class-variant) **\_get_script_method_argument_count**(method: [StringName](class_stringname.md#class-stringname))
+Variant **\_get_script_method_argument_count**(method: StringName) virtual const
 
 Return the expected argument count for the given `method`, or `null` if it can't be determined (which will then fall back to the default behavior).
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_script_method_list**()
+Array[Dictionary] **\_get_script_method_list**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_script_property_list**()
+Array[Dictionary] **\_get_script_property_list**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_script_signal_list**()
+Array[Dictionary] **\_get_script_signal_list**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[String](class_string.md#class-string) **\_get_source_code**()
+String **\_get_source_code**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_method**(method: [StringName](class_stringname.md#class-stringname))
+bool **\_has_method**(method: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_property_default_value**(property: [StringName](class_stringname.md#class-stringname))
+bool **\_has_property_default_value**(property: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_script_signal**(signal: [StringName](class_stringname.md#class-stringname))
+bool **\_has_script_signal**(signal: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_source_code**()
+bool **\_has_source_code**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_static_method**(method: [StringName](class_stringname.md#class-stringname))
+bool **\_has_static_method**(method: StringName) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_inherits_script**(script: [Script](class_script.md#class-script))
+bool **\_inherits_script**(script: Script) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-`void*` **\_instance_create**(for_object: [Object](class_object.md#class-object))
+`void*` **\_instance_create**(for_object: Object) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_instance_has**(object: [Object](class_object.md#class-object))
+bool **\_instance_has**(object: Object) virtual const
 
 **Deprecated:** This method is not called by the engine.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_abstract**()
+bool **\_is_abstract**() virtual const
 
 Returns `true` if the script is an abstract script. Abstract scripts cannot be instantiated directly, instead other scripts should inherit them. Abstract scripts will be either unselectable or hidden in the Create New Node dialog (unselectable if there are non-abstract classes inheriting it, otherwise hidden).
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_placeholder_fallback_enabled**()
+bool **\_is_placeholder_fallback_enabled**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_tool**()
+bool **\_is_tool**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_valid**()
+bool **\_is_valid**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_placeholder_erased**(placeholder: `void*`)
+void **\_placeholder_erased**(placeholder: `void*`) virtual
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-`void*` **\_placeholder_instance_create**(for_object: [Object](class_object.md#class-object))
+`void*` **\_placeholder_instance_create**(for_object: Object) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_reload**(keep_state: [bool](class_bool.md#class-bool))
+Error **\_reload**(keep_state: bool) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_source_code**(code: [String](class_string.md#class-string))
+void **\_set_source_code**(code: String) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_update_exports**()
+void **\_update_exports**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!

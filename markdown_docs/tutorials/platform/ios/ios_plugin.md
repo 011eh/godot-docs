@@ -12,7 +12,7 @@ An iOS plugin requires a `.gdip` configuration file, a binary file which can be 
 2. The Godot editor automatically detects and imports `.gdip` files inside `res://ios/plugins` and its subdirectories.
 3. You can find and activate detected plugins by going to Project -> Export... -> iOS and in the Options tab, scrolling to the Plugins section.
 
-![image](img/ios_export_preset_plugins_section.png)
+![](img/ios_export_preset_plugins_section.png)
 
 When a plugin is active, you can access it in your code using `Engine.get_singleton()`:
 
@@ -46,7 +46,7 @@ To build an iOS plugin:
 1. Create an Objective-C static library for your plugin inside Xcode.
 2. Add the Godot engine header files as a dependency for your plugin library in `HEADER_SEARCH_PATHS`. You can find the setting inside the `Build Settings` tab:
    > - Download the Godot engine source from the [Godot GitHub page](https://github.com/godotengine/godot).
-   > - Run SCons to generate headers. You can learn the process by reading [Compiling for iOS](../../../engine_details/development/compiling/compiling_for_ios.md#doc-compiling-for-ios). You don't have to wait for compilation to complete to move forward as headers are generated before the engine starts to compile.
+   > - Run SCons to generate headers. You can learn the process by reading [Compiling for iOS](../../../engine_details/development/compiling/compiling_for_ios.md). You don't have to wait for compilation to complete to move forward as headers are generated before the engine starts to compile.
    > - You should use the same header files for iOS plugins and for the iOS export template.
 3. In the `Build Settings` tab, specify the compilation flags for your static library in `OTHER_CFLAGS`. The most important ones are `-fcxx-modules`, `-fmodules`, and `-DDEBUG` if you need debug support. Other flags should be the same you use to compile Godot. For instance:
 

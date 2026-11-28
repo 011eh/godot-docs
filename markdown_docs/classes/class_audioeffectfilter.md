@@ -1,8 +1,8 @@
 # AudioEffectFilter
 
-**Inherits:** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffect **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [AudioEffectBandLimitFilter](class_audioeffectbandlimitfilter.md#class-audioeffectbandlimitfilter), [AudioEffectBandPassFilter](class_audioeffectbandpassfilter.md#class-audioeffectbandpassfilter), [AudioEffectHighPassFilter](class_audioeffecthighpassfilter.md#class-audioeffecthighpassfilter), [AudioEffectHighShelfFilter](class_audioeffecthighshelffilter.md#class-audioeffecthighshelffilter), [AudioEffectLowPassFilter](class_audioeffectlowpassfilter.md#class-audioeffectlowpassfilter), [AudioEffectLowShelfFilter](class_audioeffectlowshelffilter.md#class-audioeffectlowshelffilter), [AudioEffectNotchFilter](class_audioeffectnotchfilter.md#class-audioeffectnotchfilter)
+**Inherited By:** AudioEffectBandLimitFilter, AudioEffectBandPassFilter, AudioEffectHighPassFilter, AudioEffectHighShelfFilter, AudioEffectLowPassFilter, AudioEffectLowShelfFilter, AudioEffectNotchFilter
 
 Base class for filters. Use effects that inherit this class instead of using it directly.
 
@@ -12,11 +12,11 @@ A "filter" controls the gain of frequencies, using cutoff_hz as a frequency thre
 
 There are different types of filter that inherit this class:
 
-Shelf filters: [AudioEffectLowShelfFilter](class_audioeffectlowshelffilter.md#class-audioeffectlowshelffilter) and [AudioEffectHighShelfFilter](class_audioeffecthighshelffilter.md#class-audioeffecthighshelffilter)
+Shelf filters: AudioEffectLowShelfFilter and AudioEffectHighShelfFilter
 
-Band-pass and notch filters: [AudioEffectBandPassFilter](class_audioeffectbandpassfilter.md#class-audioeffectbandpassfilter), [AudioEffectBandLimitFilter](class_audioeffectbandlimitfilter.md#class-audioeffectbandlimitfilter), and [AudioEffectNotchFilter](class_audioeffectnotchfilter.md#class-audioeffectnotchfilter)
+Band-pass and notch filters: AudioEffectBandPassFilter, AudioEffectBandLimitFilter, and AudioEffectNotchFilter
 
-Low/high-pass filters: [AudioEffectLowPassFilter](class_audioeffectlowpassfilter.md#class-audioeffectlowpassfilter) and [AudioEffectHighPassFilter](class_audioeffecthighpassfilter.md#class-audioeffecthighpassfilter)
+Low/high-pass filters: AudioEffectLowPassFilter and AudioEffectHighPassFilter
 
 ## Tutorials
 
@@ -25,11 +25,12 @@ Low/high-pass filters: [AudioEffectLowPassFilter](class_audioeffectlowpassfilter
 
 ## Properties
 
-| [float](class_float.md#class-float)          | cutoff_hz   | `2000.0`   |
-|----------------------------------------------|------------------------------------------------------------|------------|
-| FilterDB | db                 | `0`        |
-| [float](class_float.md#class-float)          | gain             | `1.0`      |
-| [float](class_float.md#class-float)          | resonance   | `0.5`      |
+| | | |
+|---|---|---|
+| float | cutoff_hz | `2000.0` |
+| FilterDB | db | `0` |
+| float | gain | `1.0` |
+| float | resonance | `0.5` |
 
 ---
 
@@ -57,10 +58,10 @@ Cutting off at 24 dB per octave. One octave is twice the frequency above cutoff_
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **cutoff_hz** = `2000.0`
+float **cutoff_hz** = `2000.0`
 
--  **set_cutoff**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_cutoff**()
+- void **set_cutoff**(value: float)
+- float **get_cutoff**()
 
 Frequency threshold for the filter, in Hz. Value can range from 1 to 20500.
 
@@ -68,26 +69,26 @@ Frequency threshold for the filter, in Hz. Value can range from 1 to 20500.
 
 FilterDB **db** = `0`
 
--  **set_db**(value: FilterDB)
+- void **set_db**(value: FilterDB)
 - FilterDB **get_db**()
 
 Steepness of the cutoff curve in dB per octave (twice the frequency above cutoff_hz, or half the frequency below cutoff_hz), also known as the "order" of the filter. Higher orders have a more aggressive cutoff.
 
 ---
 
-[float](class_float.md#class-float) **gain** = `1.0`
+float **gain** = `1.0`
 
--  **set_gain**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_gain**()
+- void **set_gain**(value: float)
+- float **get_gain**()
 
-Gain of the frequencies affected by the filter. This property is only available for [AudioEffectLowShelfFilter](class_audioeffectlowshelffilter.md#class-audioeffectlowshelffilter) and [AudioEffectHighShelfFilter](class_audioeffecthighshelffilter.md#class-audioeffecthighshelffilter). Value can range from 0 to 4.
+Gain of the frequencies affected by the filter. This property is only available for AudioEffectLowShelfFilter and AudioEffectHighShelfFilter. Value can range from 0 to 4.
 
 ---
 
-[float](class_float.md#class-float) **resonance** = `0.5`
+float **resonance** = `0.5`
 
--  **set_resonance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_resonance**()
+- void **set_resonance**(value: float)
+- float **get_resonance**()
 
 Gain at or directly next to the cutoff_hz frequency threshold. Value can range from 0 to 1.
 

@@ -1,6 +1,6 @@
 # VisualShaderNodeVectorFunc
 
-**Inherits:** [VisualShaderNodeVectorBase](class_visualshadernodevectorbase.md#class-visualshadernodevectorbase) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeVectorBase **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A vector function to be used within the visual shader graph.
 
@@ -10,8 +10,9 @@ A visual shader node able to perform different functions using vectors.
 
 ## Properties
 
-| Function   | function   | `0`   |
-|---------------------------------------------------------|-------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Function | function | `0` |
 
 ---
 
@@ -161,7 +162,7 @@ Represents the size of the Function enum.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 The function to be performed.

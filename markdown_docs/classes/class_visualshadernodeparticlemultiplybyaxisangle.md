@@ -1,6 +1,6 @@
 # VisualShaderNodeParticleMultiplyByAxisAngle
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader helper node for multiplying position and rotation of particles.
 
@@ -10,16 +10,17 @@ This node helps to multiply a position input vector by rotation using specific a
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | degrees_mode   | `true`   |
-|------------------------------------|--------------------------------------------------------------------------------------------|----------|
+| | | |
+|---|---|---|
+| bool | degrees_mode | `true` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **degrees_mode** = `true`
+bool **degrees_mode** = `true`
 
--  **set_degrees_mode**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_degrees_mode**()
+- void **set_degrees_mode**(value: bool)
+- bool **is_degrees_mode**()
 
 If `true`, the angle will be interpreted in degrees instead of radians.

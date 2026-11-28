@@ -3,12 +3,12 @@
 When you launch Godot, the first window you see is the Project Manager. It lets
 you create, remove, import, or play game projects:
 
-![image](img/editor_ui_intro_project_manager_01.webp)
+![](img/editor_ui_intro_project_manager_01.webp)
 
 To change the editors language click on the **Settings** Button in the top right
 corner:
 
-![image](img/editor_ui_intro_project_manager_02.webp)
+![](img/editor_ui_intro_project_manager_02.webp)
 
 In Project Manager Settings, you can change the interface **language** from the language
 dropdown menu, which is the system default language by default.
@@ -21,7 +21,7 @@ If network mode is online, Godot will also check and inform you about new versio
 The **directory naming convention** can also be changed to replace spaces according to the chosen format
 when creating folders automatically.
 
-![image](img/editor_ui_intro_project_manager_10.webp)
+![](img/editor_ui_intro_project_manager_10.webp)
 
 ## Creating and importing projects
 
@@ -36,12 +36,12 @@ To create a new project:
 3. Select one of the renderers (this can also be changed later).
 4. Click the Create button to create the project folder and open it in the editor.
 
-![image](img/editor_ui_intro_project_manager_04.webp)
+![](img/editor_ui_intro_project_manager_04.webp)
 
 #### NOTE
 You can optionally choose a version control system. Currently, only
 [git](https://git-scm.com) is supported and it needs the Godot Git Plugin to be installed,
-either manually or using the [Asset Library](../../community/asset_library/using_assetlib.md#doc-using-assetlib). To learn more about the Godot Git Plugin, see its [wiki](https://github.com/godotengine/godot-git-plugin/wiki).
+either manually or using the [Asset Library](../../community/asset_library/using_assetlib.md). To learn more about the Godot Git Plugin, see its [wiki](https://github.com/godotengine/godot-git-plugin/wiki).
 
 ### Using the file browser
 
@@ -64,31 +64,31 @@ Favorited folders will be displayed on the left side under the **Favorites** sec
 favorites using the up and down buttons in this section.
 Last chosen folders will be listed under the **Recent** list.
 
-![image](img/editor_ui_intro_project_manager_05.webp)
+![](img/editor_ui_intro_project_manager_05.webp)
 
 ## Opening and importing projects
 
 The next time you open the Project Manager, you'll see your new project in the
 list. Double click on it to open it in the editor.
 
-![image](img/editor_ui_intro_project_manager_06.webp)
+![](img/editor_ui_intro_project_manager_06.webp)
 
 You can similarly import existing projects using the **Import** button. Locate the
 folder that contains the project or the **project.godot** file to import and
 edit it.
 
-![image](img/editor_ui_intro_project_manager_08.webp)
+![](img/editor_ui_intro_project_manager_08.webp)
 
 Alternatively, it is possible to choose a zip file to be automatically extracted by Godot.
 
 When the folder path is correct, you'll see a green checkmark.
 
-![image](img/editor_ui_intro_project_manager_09.webp)
+![](img/editor_ui_intro_project_manager_09.webp)
 
 ## Downloading demos and templates
 
 From the **Asset Library** tab you can download open source project
-templates and demos from the [Asset Library](../../community/asset_library/index.md#toc-learn-features-assetlib) to help
+templates and demos from the [Asset Library](../../community/asset_library/index.md) to help
 you get started faster.
 
 The first time you open this tab you'll notice that it's asking you to go online.
@@ -105,7 +105,7 @@ do this:
 3. Once it finished downloading, click install and choose where you want to save
    the project.
 
-![image](img/editor_ui_intro_project_manager_03.webp)
+![](img/editor_ui_intro_project_manager_03.webp)
 
 ## Managing projects with tags
 
@@ -113,11 +113,11 @@ For users with a lot of projects on one PC it can be a lot to keep track of. To 
 in this Godot allows you to create project tags. To add a tag to a project click on the
 project in the project manager, then click on the **Manage Tags** button
 
-![image](img/editor_ui_intro_project_manager_11.webp)
+![](img/editor_ui_intro_project_manager_11.webp)
 
 This will open up the manage project tags window. To add a tag click the plus button.
 
-![image](img/editor_ui_intro_project_manager_12.webp)
+![](img/editor_ui_intro_project_manager_12.webp)
 
 Type out the tag name, and click **OK**. Your project will now have a tag added to it.
 These tags can be used for any other project in your project manager.
@@ -147,7 +147,7 @@ project in the project manager, to do that select the project from your list of
 projects, click the dropdown button next to the edit node, and select `Edit in
 recovery mode`.
 
-![image](img/editor_ui_intro_project_manager_13.webp)
+![](img/editor_ui_intro_project_manager_13.webp)
 
 While in recovery mode the following are disabled:
 

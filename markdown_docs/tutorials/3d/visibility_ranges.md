@@ -1,6 +1,6 @@
 # Visibility ranges (HLOD)
 
-Along with [Mesh level of detail (LOD)](mesh_lod.md#doc-mesh-lod) and [Occlusion culling](occlusion_culling.md#doc-occlusion-culling),
+Along with [Mesh level of detail (LOD)](mesh_lod.md) and [Occlusion culling](occlusion_culling.md),
 visibility ranges are another tool to improve performance in large,
 complex 3D scenes.
 
@@ -13,7 +13,7 @@ On this page, you'll learn:
 #### SEE ALSO
 If you only need meshes to become less detailed over distance, but don't have
 manually authored LOD meshes, consider relying on automatic
-[Mesh level of detail (LOD)](mesh_lod.md#doc-mesh-lod) instead.
+[Mesh level of detail (LOD)](mesh_lod.md) instead.
 
 Note that automatic mesh LOD and visibility ranges can be used at the same
 time, even on the same mesh.
@@ -22,16 +22,16 @@ time, even on the same mesh.
 
 Visibility ranges can be used with any node that inherits from GeometryInstance3D.
 This means they can be used not only with MeshInstance3D and MultiMeshInstance3D
-for artist-controlled , but also
+for artist-controlled HLOD, but also
 GPUParticles3D, CPUParticles3D, Label3D, Sprite3D, AnimatedSprite3D and CSGShape3D.
 
 Since visibility ranges are configured on a per-node basis, this makes it possible
-to use different node types as part of a  system.
+to use different node types as part of a LOD system.
 For example, you could display a MeshInstance3D representing a tree when up close,
 and replace it with a Sprite3D impostor in the distance to improve performance.
 
-The benefit of  over a traditional
- system is its hierarchical nature. A single larger
+The benefit of HLOD over a traditional
+LOD system is its hierarchical nature. A single larger
 mesh can replace several smaller meshes, so that the number of draw calls can be
 reduced at a distance, but culling opportunities can be preserved when up close.
 For example, you can have a group of houses that uses individual MeshInstance3D
@@ -121,12 +121,12 @@ choose from:
 ### Visibility parent
 
 The **Visibility Parent** property makes it easier to set up
-. It allows automatically hiding
+HLOD. It allows automatically hiding
 child nodes if its parent is visible given its current visibility range properties.
 
 #### NOTE
 The target of **Visibility Parent** *must* inherit from
-[GeometryInstance3D](../../classes/class_geometryinstance3d.md#class-geometryinstance3d).
+GeometryInstance3D.
 
 Despite its name, the **Visibility Parent** property *can* point to a node
 that is not a parent of the node in the scene tree. However, it is
@@ -160,7 +160,7 @@ of *House1* to *House4*.
 
 Fade mode is automatically handled by the **Visibility Parent** property, so
 that the child nodes only become hidden once the parent node is fully faded out.
-This is done to minimize visible pop-in. Depending on your  setup, you may want to try both the **Self** and
+This is done to minimize visible pop-in. Depending on your HLOD setup, you may want to try both the **Self** and
 **Dependencies** fade modes.
 
 #### NOTE
@@ -214,7 +214,7 @@ There are two advantages to using dithering over alpha blending for LOD transiti
 - Higher performance, as dithering transparency is faster to render compared to
   alpha blending.
 - No visual glitches due to
-  [transparency sorting issues](3d_rendering_limitations.md#doc-3d-rendering-limitations-transparency-sorting)
+  [transparency sorting issues](3d_rendering_limitations.md)
   during LOD transitions.
 
 The downside of dithering is that a "noisy" pattern is visible during LOD fade

@@ -1,8 +1,8 @@
 # VisualShaderNodeColorOp
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-A [Color](class_color.md#class-color) operator to be used within the visual shader graph.
+A Color operator to be used within the visual shader graph.
 
 ## Description
 
@@ -10,8 +10,9 @@ Applies operator to two color inputs.
 
 ## Properties
 
-| Operator   | operator   | `0`   |
-|------------------------------------------------------|----------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Operator | operator | `0` |
 
 ---
 
@@ -125,7 +126,7 @@ Represents the size of the Operator enum.
 
 Operator **operator** = `0`
 
--  **set_operator**(value: Operator)
+- void **set_operator**(value: Operator)
 - Operator **get_operator**()
 
 An operator to be applied to the inputs.

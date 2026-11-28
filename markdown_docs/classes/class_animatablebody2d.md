@@ -1,12 +1,12 @@
 # AnimatableBody2D
 
-**Inherits:** [StaticBody2D](class_staticbody2d.md#class-staticbody2d) **<** [PhysicsBody2D](class_physicsbody2d.md#class-physicsbody2d) **<** [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d) **<** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** StaticBody2D **<** PhysicsBody2D **<** CollisionObject2D **<** Node2D **<** CanvasItem **<** Node **<** Object
 
 A 2D physics body that can't be moved by external forces. When moved manually, it affects other bodies in its path.
 
 ## Description
 
-An animatable 2D physics body. It can't be moved by external forces or contacts, but can be moved manually by other means such as code, [AnimationMixer](class_animationmixer.md#class-animationmixer)s (with [AnimationMixer.callback_mode_process](class_animationmixer.md#class-animationmixer-property-callback-mode-process) set to [AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS](class_animationmixer.md#class-animationmixer-constant-animation-callback-mode-process-physics)), and [RemoteTransform2D](class_remotetransform2d.md#class-remotetransform2d).
+An animatable 2D physics body. It can't be moved by external forces or contacts, but can be moved manually by other means such as code, AnimationMixers (with AnimationMixer.callback_mode_process set to AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS), and RemoteTransform2D.
 
 When **AnimatableBody2D** is moved, its linear and angular velocity are estimated and used to affect other physics bodies in its path. This makes it useful for moving platforms, doors, and other moving objects.
 
@@ -17,16 +17,17 @@ When **AnimatableBody2D** is moved, its linear and angular velocity are estimate
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | sync_to_physics   | `true`   |
-|------------------------------------|-----------------------------------------------------------------------|----------|
+| | | |
+|---|---|---|
+| bool | sync_to_physics | `true` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **sync_to_physics** = `true`
+bool **sync_to_physics** = `true`
 
--  **set_sync_to_physics**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_sync_to_physics_enabled**()
+- void **set_sync_to_physics**(value: bool)
+- bool **is_sync_to_physics_enabled**()
 
-If `true`, the body's movement will be synchronized to the physics frame. This is useful when animating movement via [AnimationPlayer](class_animationplayer.md#class-animationplayer), for example on moving platforms. Do **not** use together with [PhysicsBody2D.move_and_collide()](class_physicsbody2d.md#class-physicsbody2d-method-move-and-collide).
+If `true`, the body's movement will be synchronized to the physics frame. This is useful when animating movement via AnimationPlayer, for example on moving platforms. Do **not** use together with PhysicsBody2D.move_and_collide().

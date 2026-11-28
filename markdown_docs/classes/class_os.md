@@ -1,6 +1,6 @@
 # OS
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Provides access to common operating system functionalities.
 
@@ -8,7 +8,7 @@ Provides access to common operating system functionalities.
 
 The **OS** class wraps the most common functionalities for communicating with the host operating system, such as the video driver, delays, environment variables, execution of binaries, command line, etc.
 
-**Note:** In Godot 4, **OS** functions related to window management, clipboard, and TTS were moved to the [DisplayServer](class_displayserver.md#class-displayserver) singleton (and the [Window](class_window.md#class-window) class). Functions related to time were removed and are only available in the [Time](class_time.md#class-time) class.
+**Note:** In Godot 4, **OS** functions related to window management, clipboard, and TTS were moved to the DisplayServer singleton (and the Window class). Functions related to time were removed and are only available in the Time class.
 
 ## Tutorials
 
@@ -16,91 +16,93 @@ The **OS** class wraps the most common functionalities for communicating with th
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | delta_smoothing                                         | `true`   |
-|------------------------------------|-----------------------------------------------------------------------------------------------|----------|
-| [bool](class_bool.md#class-bool)   | low_processor_usage_mode                       | `false`  |
-| [int](class_int.md#class-int)      | low_processor_usage_mode_sleep_usec | `6900`   |
+| | | |
+|---|---|---|
+| bool | delta_smoothing | `true` |
+| bool | low_processor_usage_mode | `false` |
+| int | low_processor_usage_mode_sleep_usec | `6900` |
 
 ## Methods
 
-|                                                                         | add_logger(logger: [Logger](class_logger.md#class-logger))                                                                                                                                                                                                                                                                                                                                               |
-|-------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                         | alert(text: [String](class_string.md#class-string), title: [String](class_string.md#class-string) = "Alert!")                                                                                                                                                                                                                                                                                                 |
-|                                                                         | close_midi_inputs()                                                                                                                                                                                                                                                                                                                                                                               |
-|                                                                         | crash(message: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                        |
-| [int](class_int.md#class-int)                                           | create_instance(arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                           | create_process(path: [String](class_string.md#class-string), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), open_console: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                             |
-|                                                                         | delay_msec(msec: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                          |
-|                                                                         | delay_usec(usec: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                          |
-| [int](class_int.md#class-int)                                           | execute(path: [String](class_string.md#class-string), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), output: [Array](class_array.md#class-array) = [], read_stderr: [bool](class_bool.md#class-bool) = false, open_console: [bool](class_bool.md#class-bool) = false)                                                                                                  |
-| [Dictionary](class_dictionary.md#class-dictionary)                      | execute_with_pipe(path: [String](class_string.md#class-string), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), blocking: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                            |
-| [Key](class_@globalscope.md#enum-globalscope-key)                       | find_keycode_from_string(string: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                  | get_cache_dir()                                                                                                                                                                                                                                                                                                                                                                                       |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_cmdline_args()                                                                                                                                                                                                                                                                                                                                                                                 |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_cmdline_user_args()                                                                                                                                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                                  | get_config_dir()                                                                                                                                                                                                                                                                                                                                                                                     |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_connected_midi_inputs()                                                                                                                                                                                                                                                                                                                                                               |
-| [String](class_string.md#class-string)                                  | get_data_dir()                                                                                                                                                                                                                                                                                                                                                                                         |
-| [String](class_string.md#class-string)                                  | get_distribution_name()                                                                                                                                                                                                                                                                                                                                                                       |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | get_entropy(size: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                  | get_environment(variable: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                  | get_executable_path()                                                                                                                                                                                                                                                                                                                                                                           |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_granted_permissions()                                                                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                  | get_keycode_string(code: [Key](class_@globalscope.md#enum-globalscope-key))                                                                                                                                                                                                                                                                                                                      |
-| [String](class_string.md#class-string)                                  | get_locale()                                                                                                                                                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                                  | get_locale_language()                                                                                                                                                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                           | get_main_thread_id()                                                                                                                                                                                                                                                                                                                                                                             |
-| [Dictionary](class_dictionary.md#class-dictionary)                      | get_memory_info()                                                                                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                  | get_model_name()                                                                                                                                                                                                                                                                                                                                                                                     |
-| [String](class_string.md#class-string)                                  | get_name()                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                           | get_process_exit_code(pid: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                           | get_process_id()                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                           | get_processor_count()                                                                                                                                                                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                  | get_processor_name()                                                                                                                                                                                                                                                                                                                                                                             |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_restart_on_exit_arguments()                                                                                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                           | get_static_memory_peak_usage()                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                           | get_static_memory_usage()                                                                                                                                                                                                                                                                                                                                                                   |
-| StdHandleType                                 | get_stderr_type()                                                                                                                                                                                                                                                                                                                                                                                   |
-| StdHandleType                                 | get_stdin_type()                                                                                                                                                                                                                                                                                                                                                                                     |
-| StdHandleType                                 | get_stdout_type()                                                                                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                  | get_system_ca_certificates()                                                                                                                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                                  | get_system_dir(dir: SystemDir, shared_storage: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                  | get_system_font_path(font_name: [String](class_string.md#class-string), weight: [int](class_int.md#class-int) = 400, stretch: [int](class_int.md#class-int) = 100, italic: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                           |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_system_font_path_for_text(font_name: [String](class_string.md#class-string), text: [String](class_string.md#class-string), locale: [String](class_string.md#class-string) = "", script: [String](class_string.md#class-string) = "", weight: [int](class_int.md#class-int) = 400, stretch: [int](class_int.md#class-int) = 100, italic: [bool](class_bool.md#class-bool) = false) |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_system_fonts()                                                                                                                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                                  | get_temp_dir()                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                           | get_thread_caller_id()                                                                                                                                                                                                                                                                                                                                                                         |
-| [String](class_string.md#class-string)                                  | get_unique_id()                                                                                                                                                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                                  | get_user_data_dir()                                                                                                                                                                                                                                                                                                                                                                               |
-| [String](class_string.md#class-string)                                  | get_version()                                                                                                                                                                                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                  | get_version_alias()                                                                                                                                                                                                                                                                                                                                                                               |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_video_adapter_driver_info()                                                                                                                                                                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                        | has_environment(variable: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                        | has_feature(tag_name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                        | is_debug_build()                                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                        | is_keycode_unicode(code: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)                                        | is_process_running(pid: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                        | is_restart_on_exit_set()                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                        | is_sandboxed()                                                                                                                                                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                        | is_stdout_verbose()                                                                                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                        | is_userfs_persistent()                                                                                                                                                                                                                                                                                                                                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | kill(pid: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | move_to_trash(path: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                           |
-|                                                                         | open_midi_inputs()                                                                                                                                                                                                                                                                                                                                                                                 |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | open_with_program(program_path: [String](class_string.md#class-string), paths: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))                                                                                                                                                                                                                                           |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | read_buffer_from_stdin(buffer_size: [int](class_int.md#class-int) = 1024)                                                                                                                                                                                                                                                                                                                    |
-| [String](class_string.md#class-string)                                  | read_string_from_stdin(buffer_size: [int](class_int.md#class-int) = 1024)                                                                                                                                                                                                                                                                                                                    |
-|                                                                         | remove_logger(logger: [Logger](class_logger.md#class-logger))                                                                                                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                        | request_permission(name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                        | request_permissions()                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                                         | revoke_granted_permissions()                                                                                                                                                                                                                                                                                                                                                             |
-|                                                                         | set_environment(variable: [String](class_string.md#class-string), value: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                    |
-|                                                                         | set_restart_on_exit(restart: [bool](class_bool.md#class-bool), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray())                                                                                                                                                                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_thread_name(name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                       |
-|                                                                         | set_use_file_access_save_and_swap(enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | shell_open(uri: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                  |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | shell_show_in_file_manager(file_or_dir_path: [String](class_string.md#class-string), open_folder: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                               |
-|                                                                         | unset_environment(variable: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                               |
+| | |
+|---|---|
+| void | add_logger(logger: Logger) |
+| void | alert(text: String, title: String = "Alert!") |
+| void | close_midi_inputs() |
+| void | crash(message: String) |
+| int | create_instance(arguments: PackedStringArray) |
+| int | create_process(path: String, arguments: PackedStringArray, open_console: bool = false) |
+| void | delay_msec(msec: int) const |
+| void | delay_usec(usec: int) const |
+| int | execute(path: String, arguments: PackedStringArray, output: Array = [], read_stderr: bool = false, open_console: bool = false) |
+| Dictionary | execute_with_pipe(path: String, arguments: PackedStringArray, blocking: bool = true) |
+| Key | find_keycode_from_string(string: String) const |
+| String | get_cache_dir() const |
+| PackedStringArray | get_cmdline_args() |
+| PackedStringArray | get_cmdline_user_args() |
+| String | get_config_dir() const |
+| PackedStringArray | get_connected_midi_inputs() |
+| String | get_data_dir() const |
+| String | get_distribution_name() const |
+| PackedByteArray | get_entropy(size: int) |
+| String | get_environment(variable: String) const |
+| String | get_executable_path() const |
+| PackedStringArray | get_granted_permissions() const |
+| String | get_keycode_string(code: Key) const |
+| String | get_locale() const |
+| String | get_locale_language() const |
+| int | get_main_thread_id() const |
+| Dictionary | get_memory_info() const |
+| String | get_model_name() const |
+| String | get_name() const |
+| int | get_process_exit_code(pid: int) const |
+| int | get_process_id() const |
+| int | get_processor_count() const |
+| String | get_processor_name() const |
+| PackedStringArray | get_restart_on_exit_arguments() const |
+| int | get_static_memory_peak_usage() const |
+| int | get_static_memory_usage() const |
+| StdHandleType | get_stderr_type() const |
+| StdHandleType | get_stdin_type() const |
+| StdHandleType | get_stdout_type() const |
+| String | get_system_ca_certificates() |
+| String | get_system_dir(dir: SystemDir, shared_storage: bool = true) const |
+| String | get_system_font_path(font_name: String, weight: int = 400, stretch: int = 100, italic: bool = false) const |
+| PackedStringArray | get_system_font_path_for_text(font_name: String, text: String, locale: String = "", script: String = "", weight: int = 400, stretch: int = 100, italic: bool = false) const |
+| PackedStringArray | get_system_fonts() const |
+| String | get_temp_dir() const |
+| int | get_thread_caller_id() const |
+| String | get_unique_id() const |
+| String | get_user_data_dir() const |
+| String | get_version() const |
+| String | get_version_alias() const |
+| PackedStringArray | get_video_adapter_driver_info() const |
+| bool | has_environment(variable: String) const |
+| bool | has_feature(tag_name: String) const |
+| bool | is_debug_build() const |
+| bool | is_keycode_unicode(code: int) const |
+| bool | is_process_running(pid: int) const |
+| bool | is_restart_on_exit_set() const |
+| bool | is_sandboxed() const |
+| bool | is_stdout_verbose() const |
+| bool | is_userfs_persistent() const |
+| Error | kill(pid: int) |
+| Error | move_to_trash(path: String) const |
+| void | open_midi_inputs() |
+| Error | open_with_program(program_path: String, paths: PackedStringArray) |
+| PackedByteArray | read_buffer_from_stdin(buffer_size: int = 1024) |
+| String | read_string_from_stdin(buffer_size: int = 1024) |
+| void | remove_logger(logger: Logger) |
+| bool | request_permission(name: String) |
+| bool | request_permissions() |
+| void | revoke_granted_permissions() |
+| void | set_environment(variable: String, value: String) const |
+| void | set_restart_on_exit(restart: bool, arguments: PackedStringArray = PackedStringArray()) |
+| Error | set_thread_name(name: String) |
+| void | set_use_file_access_save_and_swap(enabled: bool) |
+| Error | shell_open(uri: String) |
+| Error | shell_show_in_file_manager(file_or_dir_path: String, open_folder: bool = true) |
+| void | unset_environment(variable: String) const |
 
 ---
 
@@ -188,70 +190,70 @@ Standard I/O device type is unknown.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **delta_smoothing** = `true`
+bool **delta_smoothing** = `true`
 
--  **set_delta_smoothing**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_delta_smoothing_enabled**()
+- void **set_delta_smoothing**(value: bool)
+- bool **is_delta_smoothing_enabled**()
 
 If `true`, the engine filters the time delta measured between each frame, and attempts to compensate for random variation. This only works on systems where V-Sync is active.
 
-**Note:** On start-up, this is the same as [ProjectSettings.application/run/delta_smoothing](class_projectsettings.md#class-projectsettings-property-application-run-delta-smoothing).
+**Note:** On start-up, this is the same as ProjectSettings.application/run/delta_smoothing.
 
 ---
 
-[bool](class_bool.md#class-bool) **low_processor_usage_mode** = `false`
+bool **low_processor_usage_mode** = `false`
 
--  **set_low_processor_usage_mode**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_in_low_processor_usage_mode**()
+- void **set_low_processor_usage_mode**(value: bool)
+- bool **is_in_low_processor_usage_mode**()
 
 If `true`, the engine optimizes for low processor usage by only refreshing the screen if needed. Can improve battery consumption on mobile.
 
-**Note:** On start-up, this is the same as [ProjectSettings.application/run/low_processor_mode](class_projectsettings.md#class-projectsettings-property-application-run-low-processor-mode).
+**Note:** On start-up, this is the same as ProjectSettings.application/run/low_processor_mode.
 
 ---
 
-[int](class_int.md#class-int) **low_processor_usage_mode_sleep_usec** = `6900`
+int **low_processor_usage_mode_sleep_usec** = `6900`
 
--  **set_low_processor_usage_mode_sleep_usec**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_low_processor_usage_mode_sleep_usec**()
+- void **set_low_processor_usage_mode_sleep_usec**(value: int)
+- int **get_low_processor_usage_mode_sleep_usec**()
 
 The amount of sleeping between frames when the low-processor usage mode is enabled, in microseconds. Higher values will result in lower CPU usage. See also low_processor_usage_mode.
 
-**Note:** On start-up, this is the same as [ProjectSettings.application/run/low_processor_mode_sleep_usec](class_projectsettings.md#class-projectsettings-property-application-run-low-processor-mode-sleep-usec).
+**Note:** On start-up, this is the same as ProjectSettings.application/run/low_processor_mode_sleep_usec.
 
 ---
 
 ## Method Descriptions
 
- **add_logger**(logger: [Logger](class_logger.md#class-logger))
+void **add_logger**(logger: Logger)
 
 Add a custom logger to intercept the internal message stream.
 
 ---
 
- **alert**(text: [String](class_string.md#class-string), title: [String](class_string.md#class-string) = "Alert!")
+void **alert**(text: String, title: String = "Alert!")
 
 Displays a modal dialog box using the host platform's implementation. The engine execution is blocked until the dialog is closed.
 
 ---
 
- **close_midi_inputs**()
+void **close_midi_inputs**()
 
-Shuts down the system MIDI driver. Godot will no longer receive [InputEventMIDI](class_inputeventmidi.md#class-inputeventmidi). See also open_midi_inputs() and get_connected_midi_inputs().
+Shuts down the system MIDI driver. Godot will no longer receive InputEventMIDI. See also open_midi_inputs() and get_connected_midi_inputs().
 
 **Note:** This method is implemented on Linux, macOS, Windows, and Web.
 
 ---
 
- **crash**(message: [String](class_string.md#class-string))
+void **crash**(message: String)
 
 Crashes the engine (or the editor if called within a `@tool` script). See also kill().
 
-**Note:** This method should *only* be used for testing the system's crash handler, not for any other purpose. For general error reporting, use (in order of preference) [@GDScript.assert()](class_@gdscript.md#class-gdscript-method-assert), [@GlobalScope.push_error()](class_@globalscope.md#class-globalscope-method-push-error), or alert().
+**Note:** This method should *only* be used for testing the system's crash handler, not for any other purpose. For general error reporting, use (in order of preference) @GDScript.assert(), @GlobalScope.push_error(), or alert().
 
 ---
 
-[int](class_int.md#class-int) **create_instance**(arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+int **create_instance**(arguments: PackedStringArray)
 
 Creates a new instance of Godot that runs independently. The `arguments` are used in the given order and separated by a space.
 
@@ -263,7 +265,7 @@ See create_process() if you wish to run a different process.
 
 ---
 
-[int](class_int.md#class-int) **create_process**(path: [String](class_string.md#class-string), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), open_console: [bool](class_bool.md#class-bool) = false)
+int **create_process**(path: String, arguments: PackedStringArray, open_console: bool = false)
 
 Creates a new process that runs independently of Godot. It will not terminate when Godot terminates. The path specified in `path` must exist and be an executable file or macOS `.app` bundle. The path is resolved based on the current platform. The `arguments` are used in the given order and separated by a space.
 
@@ -293,37 +295,37 @@ See execute() if you wish to run an external command and retrieve the results.
 
 ---
 
- **delay_msec**(msec: [int](class_int.md#class-int))
+void **delay_msec**(msec: int) const
 
 Delays execution of the current thread by `msec` milliseconds. `msec` must be greater than or equal to `0`. Otherwise, delay_msec() does nothing and prints an error message.
 
-**Note:** delay_msec() is a *blocking* way to delay code execution. To delay code execution in a non-blocking way, you may use [SceneTree.create_timer()](class_scenetree.md#class-scenetree-method-create-timer). Awaiting with [SceneTreeTimer](class_scenetreetimer.md#class-scenetreetimer) delays the execution of code placed below the `await` without affecting the rest of the project (or editor, for [EditorPlugin](class_editorplugin.md#class-editorplugin)s and [EditorScript](class_editorscript.md#class-editorscript)s).
+**Note:** delay_msec() is a *blocking* way to delay code execution. To delay code execution in a non-blocking way, you may use SceneTree.create_timer(). Awaiting with SceneTreeTimer delays the execution of code placed below the `await` without affecting the rest of the project (or editor, for EditorPlugins and EditorScripts).
 
-**Note:** When delay_msec() is called on the main thread, it will freeze the project and will prevent it from redrawing and registering input until the delay has passed. When using delay_msec() as part of an [EditorPlugin](class_editorplugin.md#class-editorplugin) or [EditorScript](class_editorscript.md#class-editorscript), it will freeze the editor but won't freeze the project if it is currently running (since the project is an independent child process).
+**Note:** When delay_msec() is called on the main thread, it will freeze the project and will prevent it from redrawing and registering input until the delay has passed. When using delay_msec() as part of an EditorPlugin or EditorScript, it will freeze the editor but won't freeze the project if it is currently running (since the project is an independent child process).
 
 ---
 
- **delay_usec**(usec: [int](class_int.md#class-int))
+void **delay_usec**(usec: int) const
 
 Delays execution of the current thread by `usec` microseconds. `usec` must be greater than or equal to `0`. Otherwise, delay_usec() does nothing and prints an error message.
 
-**Note:** delay_usec() is a *blocking* way to delay code execution. To delay code execution in a non-blocking way, you may use [SceneTree.create_timer()](class_scenetree.md#class-scenetree-method-create-timer). Awaiting with a [SceneTreeTimer](class_scenetreetimer.md#class-scenetreetimer) delays the execution of code placed below the `await` without affecting the rest of the project (or editor, for [EditorPlugin](class_editorplugin.md#class-editorplugin)s and [EditorScript](class_editorscript.md#class-editorscript)s).
+**Note:** delay_usec() is a *blocking* way to delay code execution. To delay code execution in a non-blocking way, you may use SceneTree.create_timer(). Awaiting with a SceneTreeTimer delays the execution of code placed below the `await` without affecting the rest of the project (or editor, for EditorPlugins and EditorScripts).
 
-**Note:** When delay_usec() is called on the main thread, it will freeze the project and will prevent it from redrawing and registering input until the delay has passed. When using delay_usec() as part of an [EditorPlugin](class_editorplugin.md#class-editorplugin) or [EditorScript](class_editorscript.md#class-editorscript), it will freeze the editor but won't freeze the project if it is currently running (since the project is an independent child process).
+**Note:** When delay_usec() is called on the main thread, it will freeze the project and will prevent it from redrawing and registering input until the delay has passed. When using delay_usec() as part of an EditorPlugin or EditorScript, it will freeze the editor but won't freeze the project if it is currently running (since the project is an independent child process).
 
 ---
 
-[int](class_int.md#class-int) **execute**(path: [String](class_string.md#class-string), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), output: [Array](class_array.md#class-array) = [], read_stderr: [bool](class_bool.md#class-bool) = false, open_console: [bool](class_bool.md#class-bool) = false)
+int **execute**(path: String, arguments: PackedStringArray, output: Array = [], read_stderr: bool = false, open_console: bool = false)
 
 Executes the given process in a *blocking* way. The file specified in `path` must exist and be executable. The system path resolution will be used. The `arguments` are used in the given order, separated by spaces, and wrapped in quotes.
 
-If an `output` array is provided, the complete shell output of the process is appended to `output` as a single [String](class_string.md#class-string) element. If `read_stderr` is `true`, the output to the standard error stream is also appended to the array.
+If an `output` array is provided, the complete shell output of the process is appended to `output` as a single String element. If `read_stderr` is `true`, the output to the standard error stream is also appended to the array.
 
 On Windows, if `open_console` is `true` and the process is a console app, a new terminal window is opened.
 
 This method returns the exit code of the command, or `-1` if the process fails to execute.
 
-**Note:** The main thread will be blocked until the executed command terminates. Use [Thread](class_thread.md#class-thread) to create a separate thread that will not block the main thread, or use create_process() to create a completely independent process.
+**Note:** The main thread will be blocked until the executed command terminates. Use Thread to create a separate thread that will not block the main thread, or use create_process() to create a completely independent process.
 
 For example, to retrieve a list of the working directory's contents:
 
@@ -371,17 +373,17 @@ OS.Execute("CMD.exe", ["/C", "cd %TEMP% && dir"], output);
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **execute_with_pipe**(path: [String](class_string.md#class-string), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), blocking: [bool](class_bool.md#class-bool) = true)
+Dictionary **execute_with_pipe**(path: String, arguments: PackedStringArray, blocking: bool = true)
 
 Creates a new process that runs independently of Godot with redirected IO. It will not terminate when Godot terminates. The path specified in `path` must exist and be an executable file or macOS `.app` bundle. The path is resolved based on the current platform. The `arguments` are used in the given order and separated by a space.
 
-If `blocking` is `false`, created pipes work in non-blocking mode, i.e. read and write operations will return immediately. Use [FileAccess.get_error()](class_fileaccess.md#class-fileaccess-method-get-error) to check if the last read/write operation was successful.
+If `blocking` is `false`, created pipes work in non-blocking mode, i.e. read and write operations will return immediately. Use FileAccess.get_error() to check if the last read/write operation was successful.
 
-If the process cannot be created, this method returns an empty [Dictionary](class_dictionary.md#class-dictionary). Otherwise, this method returns a [Dictionary](class_dictionary.md#class-dictionary) with the following keys:
+If the process cannot be created, this method returns an empty Dictionary. Otherwise, this method returns a Dictionary with the following keys:
 
-- `"stdio"` - [FileAccess](class_fileaccess.md#class-fileaccess) to access the process stdin and stdout pipes (read/write).
-- `"stderr"` - [FileAccess](class_fileaccess.md#class-fileaccess) to access the process stderr pipe (read only).
-- `"pid"` - Process ID as an [int](class_int.md#class-int), which you can use to monitor the process (and potentially terminate it with kill()).
+- `"stdio"` - FileAccess to access the process stdin and stdout pipes (read/write).
+- `"stderr"` - FileAccess to access the process stderr pipe (read only).
+- `"pid"` - Process ID as an int, which you can use to monitor the process (and potentially terminate it with kill()).
 
 **Note:** This method is implemented on Android, Linux, macOS, and Windows.
 
@@ -395,9 +397,9 @@ If the process cannot be created, this method returns an empty [Dictionary](clas
 
 ---
 
-[Key](class_@globalscope.md#enum-globalscope-key) **find_keycode_from_string**(string: [String](class_string.md#class-string))
+Key **find_keycode_from_string**(string: String) const
 
-Finds the keycode for the given string. The returned values are equivalent to the [Key](class_@globalscope.md#enum-globalscope-key) constants.
+Finds the keycode for the given string. The returned values are equivalent to the Key constants.
 
 GDScript
 
@@ -421,7 +423,7 @@ See also get_keycode_string().
 
 ---
 
-[String](class_string.md#class-string) **get_cache_dir**()
+String **get_cache_dir**() const
 
 Returns the *global* cache data directory according to the operating system's standards.
 
@@ -431,7 +433,7 @@ Not to be confused with get_user_data_dir(), which returns the *project-specific
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_cmdline_args**()
+PackedStringArray **get_cmdline_args**()
 
 Returns the command-line arguments passed to the engine, excluding arguments processed by the engine, such as `--headless` and `--fullscreen`.
 
@@ -445,9 +447,9 @@ Command-line arguments can be written in any form, including both `--key value` 
 
 You can also incorporate environment variables using the get_environment() method.
 
-You can set [ProjectSettings.editor/run/main_run_args](class_projectsettings.md#class-projectsettings-property-editor-run-main-run-args) to define command-line arguments to be passed by the editor when running the project.
+You can set ProjectSettings.editor/run/main_run_args to define command-line arguments to be passed by the editor when running the project.
 
-**Example:** Parse command-line arguments into a [Dictionary](class_dictionary.md#class-dictionary) using the `--key=value` form for arguments:
+**Example:** Parse command-line arguments into a Dictionary using the `--key=value` form for arguments:
 
 GDScript
 
@@ -487,7 +489,7 @@ foreach (var argument in OS.GetCmdlineArgs())
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_cmdline_user_args**()
+PackedStringArray **get_cmdline_user_args**()
 
 Returns the command-line user arguments passed to the engine. User arguments are ignored by the engine and reserved for the user. They are passed after the double dash `--` argument. `++` may be used when `--` is intercepted by another program (such as `startx`).
 
@@ -503,7 +505,7 @@ To get arguments passed before `--` or `++`, use get_cmdline_args().
 
 ---
 
-[String](class_string.md#class-string) **get_config_dir**()
+String **get_config_dir**() const
 
 Returns the *global* user configuration directory according to the operating system's standards.
 
@@ -513,7 +515,7 @@ Not to be confused with get_user_data_dir(), which returns the *project-specific
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_connected_midi_inputs**()
+PackedStringArray **get_connected_midi_inputs**()
 
 Returns an array of connected MIDI device names, if they exist. Returns an empty array if the system MIDI driver has not previously been initialized with open_midi_inputs(). See also close_midi_inputs().
 
@@ -525,7 +527,7 @@ Returns an array of connected MIDI device names, if they exist. Returns an empty
 
 ---
 
-[String](class_string.md#class-string) **get_data_dir**()
+String **get_data_dir**() const
 
 Returns the *global* user data directory according to the operating system's standards.
 
@@ -535,7 +537,7 @@ Not to be confused with get_user_data_dir(), which returns the *project-specific
 
 ---
 
-[String](class_string.md#class-string) **get_distribution_name**()
+String **get_distribution_name**() const
 
 Returns the name of the distribution for Linux and BSD platforms (e.g. "Ubuntu", "Manjaro", "OpenBSD", etc.).
 
@@ -547,15 +549,15 @@ Returns the same value as get_name() for other platforms.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_entropy**(size: [int](class_int.md#class-int))
+PackedByteArray **get_entropy**(size: int)
 
-Generates a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) of cryptographically secure random bytes with given `size`.
+Generates a PackedByteArray of cryptographically secure random bytes with given `size`.
 
-**Note:** Generating large quantities of bytes using this method can result in locking and entropy of lower quality on most platforms. Using [Crypto.generate_random_bytes()](class_crypto.md#class-crypto-method-generate-random-bytes) is preferred in most cases.
+**Note:** Generating large quantities of bytes using this method can result in locking and entropy of lower quality on most platforms. Using Crypto.generate_random_bytes() is preferred in most cases.
 
 ---
 
-[String](class_string.md#class-string) **get_environment**(variable: [String](class_string.md#class-string))
+String **get_environment**(variable: String) const
 
 Returns the value of the given environment variable, or an empty string if `variable` doesn't exist.
 
@@ -565,7 +567,7 @@ Returns the value of the given environment variable, or an empty string if `vari
 
 ---
 
-[String](class_string.md#class-string) **get_executable_path**()
+String **get_executable_path**() const
 
 Returns the file path to the current engine executable.
 
@@ -573,7 +575,7 @@ Returns the file path to the current engine executable.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_granted_permissions**()
+PackedStringArray **get_granted_permissions**() const
 
 On Android devices: Returns the list of dangerous permissions that have been granted.
 
@@ -583,9 +585,9 @@ On iOS, visionOS: Returns the list of granted permissions.
 
 ---
 
-[String](class_string.md#class-string) **get_keycode_string**(code: [Key](class_@globalscope.md#enum-globalscope-key))
+String **get_keycode_string**(code: Key) const
 
-Returns the given keycode as a [String](class_string.md#class-string).
+Returns the given keycode as a String.
 
 GDScript
 
@@ -603,13 +605,13 @@ GD.Print(OS.GetKeycodeString(Key.Escape));                               // Prin
 GD.Print(OS.GetKeycodeString((Key)KeyModifierMask.MaskShift | Key.Tab)); // Prints "Shift+Tab"
 ```
 
-See also find_keycode_from_string(), [InputEventKey.keycode](class_inputeventkey.md#class-inputeventkey-property-keycode), and [InputEventKey.get_keycode_with_modifiers()](class_inputeventkey.md#class-inputeventkey-method-get-keycode-with-modifiers).
+See also find_keycode_from_string(), InputEventKey.keycode, and InputEventKey.get_keycode_with_modifiers().
 
 ---
 
-[String](class_string.md#class-string) **get_locale**()
+String **get_locale**() const
 
-Returns the host OS locale as a [String](class_string.md#class-string) of the form `language_Script_COUNTRY_VARIANT@extra`. Every substring after `language` is optional and may not exist.
+Returns the host OS locale as a String of the form `language_Script_COUNTRY_VARIANT@extra`. Every substring after `language` is optional and may not exist.
 
 - `language` - 2 or 3-letter [language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), in lower case.
 - `Script` - 4-letter [script code](https://en.wikipedia.org/wiki/ISO_15924), in title case.
@@ -621,7 +623,7 @@ If you want only the language code and not the fully specified locale from the O
 
 ---
 
-[String](class_string.md#class-string) **get_locale_language**()
+String **get_locale_language**() const
 
 Returns the host OS locale's 2 or 3-letter [language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) as a string which should be consistent on all platforms. This is equivalent to extracting the `language` part of the get_locale() string.
 
@@ -629,7 +631,7 @@ This can be used to narrow down fully specified locale strings to only the "comm
 
 ---
 
-[int](class_int.md#class-int) **get_main_thread_id**()
+int **get_main_thread_id**() const
 
 Returns the ID of the main thread. See get_thread_caller_id().
 
@@ -637,9 +639,9 @@ Returns the ID of the main thread. See get_thread_caller_id().
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_memory_info**()
+Dictionary **get_memory_info**() const
 
-Returns a [Dictionary](class_dictionary.md#class-dictionary) containing information about the current memory with the following entries:
+Returns a Dictionary containing information about the current memory with the following entries:
 
 - `"physical"` - total amount of usable physical memory in bytes. This value can be slightly less than the actual physical memory amount, since it does not include memory reserved by the kernel and devices.
 - `"free"` - amount of physical memory, that can be immediately allocated without disk access or other costly operations, in bytes. The process might be able to allocate more physical memory, but this action will require moving inactive pages to disk, which can be expensive.
@@ -650,7 +652,7 @@ Returns a [Dictionary](class_dictionary.md#class-dictionary) containing informat
 
 ---
 
-[String](class_string.md#class-string) **get_model_name**()
+String **get_model_name**() const
 
 Returns the model name of the current device.
 
@@ -658,7 +660,7 @@ Returns the model name of the current device.
 
 ---
 
-[String](class_string.md#class-string) **get_name**()
+String **get_name**() const
 
 Returns the name of the host platform.
 
@@ -724,7 +726,7 @@ switch (OS.GetName())
 
 ---
 
-[int](class_int.md#class-int) **get_process_exit_code**(pid: [int](class_int.md#class-int))
+int **get_process_exit_code**(pid: int) const
 
 Returns the exit code of a spawned process once it has finished running (see is_process_running()).
 
@@ -736,7 +738,7 @@ Returns `-1` if the `pid` is not a PID of a spawned child process, the process i
 
 ---
 
-[int](class_int.md#class-int) **get_process_id**()
+int **get_process_id**() const
 
 Returns the number used by the host machine to uniquely identify this application.
 
@@ -744,13 +746,13 @@ Returns the number used by the host machine to uniquely identify this applicatio
 
 ---
 
-[int](class_int.md#class-int) **get_processor_count**()
+int **get_processor_count**() const
 
 Returns the number of *logical* CPU cores available on the host machine. On CPUs with HyperThreading enabled, this number will be greater than the number of *physical* CPU cores.
 
 ---
 
-[String](class_string.md#class-string) **get_processor_name**()
+String **get_processor_name**() const
 
 Returns the full name of the CPU model on the host machine (e.g. `"Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz"`).
 
@@ -758,25 +760,25 @@ Returns the full name of the CPU model on the host machine (e.g. `"Intel(R) Core
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_restart_on_exit_arguments**()
+PackedStringArray **get_restart_on_exit_arguments**() const
 
 Returns the list of command line arguments that will be used when the project automatically restarts using set_restart_on_exit(). See also is_restart_on_exit_set().
 
 ---
 
-[int](class_int.md#class-int) **get_static_memory_peak_usage**()
+int **get_static_memory_peak_usage**() const
 
 Returns the maximum amount of static memory used. Only works in debug builds.
 
 ---
 
-[int](class_int.md#class-int) **get_static_memory_usage**()
+int **get_static_memory_usage**() const
 
 Returns the amount of static memory being used by the program in bytes. Only works in debug builds.
 
 ---
 
-StdHandleType **get_stderr_type**()
+StdHandleType **get_stderr_type**() const
 
 Returns the type of the standard error device.
 
@@ -784,7 +786,7 @@ Returns the type of the standard error device.
 
 ---
 
-StdHandleType **get_stdin_type**()
+StdHandleType **get_stdin_type**() const
 
 Returns the type of the standard input device.
 
@@ -794,7 +796,7 @@ Returns the type of the standard input device.
 
 ---
 
-StdHandleType **get_stdout_type**()
+StdHandleType **get_stdout_type**() const
 
 Returns the type of the standard output device.
 
@@ -802,13 +804,13 @@ Returns the type of the standard output device.
 
 ---
 
-[String](class_string.md#class-string) **get_system_ca_certificates**()
+String **get_system_ca_certificates**()
 
 Returns the list of certification authorities trusted by the operating system as a string of concatenated certificates in PEM format.
 
 ---
 
-[String](class_string.md#class-string) **get_system_dir**(dir: SystemDir, shared_storage: [bool](class_bool.md#class-bool) = true)
+String **get_system_dir**(dir: SystemDir, shared_storage: bool = true) const
 
 Returns the path to commonly used folders across different platforms, as defined by `dir`. See the SystemDir constants for available locations.
 
@@ -818,7 +820,7 @@ Returns the path to commonly used folders across different platforms, as defined
 
 ---
 
-[String](class_string.md#class-string) **get_system_font_path**(font_name: [String](class_string.md#class-string), weight: [int](class_int.md#class-int) = 400, stretch: [int](class_int.md#class-int) = 100, italic: [bool](class_bool.md#class-bool) = false)
+String **get_system_font_path**(font_name: String, weight: int = 400, stretch: int = 100, italic: bool = false) const
 
 Returns the path to the system font file with `font_name` and style. Returns an empty string if no matching fonts found.
 
@@ -830,7 +832,7 @@ The following aliases can be used to request default fonts: "sans-serif", "serif
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_system_font_path_for_text**(font_name: [String](class_string.md#class-string), text: [String](class_string.md#class-string), locale: [String](class_string.md#class-string) = "", script: [String](class_string.md#class-string) = "", weight: [int](class_int.md#class-int) = 400, stretch: [int](class_int.md#class-int) = 100, italic: [bool](class_bool.md#class-bool) = false)
+PackedStringArray **get_system_font_path_for_text**(font_name: String, text: String, locale: String = "", script: String = "", weight: int = 400, stretch: int = 100, italic: bool = false) const
 
 Returns an array of the system substitute font file paths, which are similar to the font with `font_name` and style for the specified text, locale, and script. Returns an empty array if no matching fonts found.
 
@@ -844,7 +846,7 @@ The following aliases can be used to request default fonts: "sans-serif", "serif
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_system_fonts**()
+PackedStringArray **get_system_fonts**() const
 
 Returns the list of font family names available.
 
@@ -852,13 +854,13 @@ Returns the list of font family names available.
 
 ---
 
-[String](class_string.md#class-string) **get_temp_dir**()
+String **get_temp_dir**() const
 
 Returns the *global* temporary data directory according to the operating system's standards.
 
 ---
 
-[int](class_int.md#class-int) **get_thread_caller_id**()
+int **get_thread_caller_id**() const
 
 Returns the ID of the current thread. This can be used in logs to ease debugging of multi-threaded applications.
 
@@ -866,7 +868,7 @@ Returns the ID of the current thread. This can be used in logs to ease debugging
 
 ---
 
-[String](class_string.md#class-string) **get_unique_id**()
+String **get_unique_id**() const
 
 Returns a string that is unique to the device.
 
@@ -876,9 +878,9 @@ Returns a string that is unique to the device.
 
 ---
 
-[String](class_string.md#class-string) **get_user_data_dir**()
+String **get_user_data_dir**() const
 
-Returns the absolute directory path where user data is written (the `user://` directory in Godot). The path depends on the project name and [ProjectSettings.application/config/use_custom_user_dir](class_projectsettings.md#class-projectsettings-property-application-config-use-custom-user-dir).
+Returns the absolute directory path where user data is written (the `user://` directory in Godot). The path depends on the project name and ProjectSettings.application/config/use_custom_user_dir.
 
 - On Windows, this is `%AppData%\Godot\app_userdata\[project_name]`, or `%AppData%\[custom_name]` if `use_custom_user_dir` is set. `%AppData%` expands to `%UserProfile%\AppData\Roaming`.
 - On macOS, this is `~/Library/Application Support/Godot/app_userdata/[project_name]`, or `~/Library/Application Support/[custom_name]` if `use_custom_user_dir` is set.
@@ -892,7 +894,7 @@ Not to be confused with get_data_dir(), which returns the *global* (non-project-
 
 ---
 
-[String](class_string.md#class-string) **get_version**()
+String **get_version**() const
 
 Returns the exact production and build version of the operating system. This is different from the branded version used in marketing. This helps to distinguish between different releases of operating systems, including minor versions, and insider and custom builds.
 
@@ -905,7 +907,7 @@ Returns the exact production and build version of the operating system. This is 
 
 ---
 
-[String](class_string.md#class-string) **get_version_alias**()
+String **get_version_alias**() const
 
 Returns the branded version used in marketing, followed by the build number (on Windows), the version number (on macOS), or the SDK version and incremental build number (on Android). Examples include `11 (build 22000)`, `Sequoia (15.0.0)`, and `15 (SDK 35 build abc528-11988f)`.
 
@@ -915,9 +917,9 @@ This value can then be appended to get_name() to get a full, human-readable oper
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_video_adapter_driver_info**()
+PackedStringArray **get_video_adapter_driver_info**() const
 
-Returns the video adapter driver name and version for the user's currently active graphics card, as a [PackedStringArray](class_packedstringarray.md#class-packedstringarray). See also [RenderingServer.get_video_adapter_api_version()](class_renderingserver.md#class-renderingserver-method-get-video-adapter-api-version).
+Returns the video adapter driver name and version for the user's currently active graphics card, as a PackedStringArray. See also RenderingServer.get_video_adapter_api_version().
 
 The first element holds the driver name, such as `nvidia`, `amdgpu`, etc.
 
@@ -925,7 +927,7 @@ The second element holds the driver version. For example, on the `nvidia` driver
 
 **Note:** This method is only supported on Linux/BSD and Windows when not running in headless mode. On other platforms, it returns an empty array.
 
-**Note:** This method will run slowly the first time it is called in a session; it can take several seconds depending on the operating system and hardware. It is blocking if called on the main thread, so it's recommended to call it on a separate thread using [Thread](class_thread.md#class-thread). This allows the engine to keep running while the information is being retrieved. However, get_video_adapter_driver_info() is *not* thread-safe, so it should not be called from multiple threads at the same time.
+**Note:** This method will run slowly the first time it is called in a session; it can take several seconds depending on the operating system and hardware. It is blocking if called on the main thread, so it's recommended to call it on a separate thread using Thread. This allows the engine to keep running while the information is being retrieved. However, get_video_adapter_driver_info() is *not* thread-safe, so it should not be called from multiple threads at the same time.
 
 GDScript
 
@@ -948,7 +950,7 @@ func _exit_tree():
 
 ---
 
-[bool](class_bool.md#class-bool) **has_environment**(variable: [String](class_string.md#class-string))
+bool **has_environment**(variable: String) const
 
 Returns `true` if the environment variable with the name `variable` exists.
 
@@ -956,7 +958,7 @@ Returns `true` if the environment variable with the name `variable` exists.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_feature**(tag_name: [String](class_string.md#class-string))
+bool **has_feature**(tag_name: String) const
 
 Returns `true` if the feature for the given feature tag is supported in the currently running instance, depending on the platform, build, etc. Can be used to check whether you're currently running a debug build, on a certain platform or arch, etc. Refer to the [Feature Tags](../tutorials/export/feature_tags.md) documentation for more details.
 
@@ -966,7 +968,7 @@ Returns `true` if the feature for the given feature tag is supported in the curr
 
 ---
 
-[bool](class_bool.md#class-bool) **is_debug_build**()
+bool **is_debug_build**() const
 
 Returns `true` if the Godot binary used to run the project is a *debug* export template, or when running in the editor.
 
@@ -976,9 +978,9 @@ Returns `false` if the Godot binary used to run the project is a *release* expor
 
 ---
 
-[bool](class_bool.md#class-bool) **is_keycode_unicode**(code: [int](class_int.md#class-int))
+bool **is_keycode_unicode**(code: int) const
 
-Returns `true` if the input keycode corresponds to a Unicode character. For a list of codes, see the [Key](class_@globalscope.md#enum-globalscope-key) constants.
+Returns `true` if the input keycode corresponds to a Unicode character. For a list of codes, see the Key constants.
 
 GDScript
 
@@ -1000,7 +1002,7 @@ GD.Print(OS.IsKeycodeUnicode((long)Key.Escape)); // Prints False
 
 ---
 
-[bool](class_bool.md#class-bool) **is_process_running**(pid: [int](class_int.md#class-int))
+bool **is_process_running**(pid: int) const
 
 Returns `true` if the child process ID (`pid`) is still running or `false` if it has terminated. `pid` must be a valid ID generated from create_process().
 
@@ -1008,13 +1010,13 @@ Returns `true` if the child process ID (`pid`) is still running or `false` if it
 
 ---
 
-[bool](class_bool.md#class-bool) **is_restart_on_exit_set**()
+bool **is_restart_on_exit_set**() const
 
 Returns `true` if the project will automatically restart when it exits for any reason, `false` otherwise. See also set_restart_on_exit() and get_restart_on_exit_arguments().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_sandboxed**()
+bool **is_sandboxed**() const
 
 Returns `true` if the application is running in the sandbox.
 
@@ -1022,19 +1024,19 @@ Returns `true` if the application is running in the sandbox.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_stdout_verbose**()
+bool **is_stdout_verbose**() const
 
-Returns `true` if the engine was executed with the `--verbose` or `-v` command line argument, or if [ProjectSettings.debug/settings/stdout/verbose_stdout](class_projectsettings.md#class-projectsettings-property-debug-settings-stdout-verbose-stdout) is `true`. See also [@GlobalScope.print_verbose()](class_@globalscope.md#class-globalscope-method-print-verbose).
+Returns `true` if the engine was executed with the `--verbose` or `-v` command line argument, or if ProjectSettings.debug/settings/stdout/verbose_stdout is `true`. See also @GlobalScope.print_verbose().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_userfs_persistent**()
+bool **is_userfs_persistent**() const
 
 Returns `true` if the `user://` file system is persistent, that is, its state is the same after a player quits and starts the game again. Relevant to the Web platform, where this persistence may be unavailable.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **kill**(pid: [int](class_int.md#class-int))
+Error **kill**(pid: int)
 
 Kill (terminate) the process identified by the given process ID (`pid`), such as the ID returned by execute() in non-blocking mode. See also crash().
 
@@ -1044,13 +1046,13 @@ Kill (terminate) the process identified by the given process ID (`pid`), such as
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **move_to_trash**(path: [String](class_string.md#class-string))
+Error **move_to_trash**(path: String) const
 
-Moves the file or directory at the given `path` to the system's recycle bin. See also [DirAccess.remove()](class_diraccess.md#class-diraccess-method-remove).
+Moves the file or directory at the given `path` to the system's recycle bin. See also DirAccess.remove().
 
-The method takes only global paths, so you may need to use [ProjectSettings.globalize_path()](class_projectsettings.md#class-projectsettings-method-globalize-path). Do not use it for files in `res://` as it will not work in exported projects.
+The method takes only global paths, so you may need to use ProjectSettings.globalize_path(). Do not use it for files in `res://` as it will not work in exported projects.
 
-Returns [@GlobalScope.FAILED](class_@globalscope.md#class-globalscope-constant-failed) if the file or directory cannot be found, or the system does not support this method.
+Returns @GlobalScope.FAILED if the file or directory cannot be found, or the system does not support this method.
 
 GDScript
 
@@ -1072,9 +1074,9 @@ OS.MoveToTrash(ProjectSettings.GlobalizePath(fileToRemove));
 
 ---
 
- **open_midi_inputs**()
+void **open_midi_inputs**()
 
-Initializes the singleton for the system MIDI driver, allowing Godot to receive [InputEventMIDI](class_inputeventmidi.md#class-inputeventmidi). See also get_connected_midi_inputs() and close_midi_inputs().
+Initializes the singleton for the system MIDI driver, allowing Godot to receive InputEventMIDI. See also get_connected_midi_inputs() and close_midi_inputs().
 
 **Note:** This method is implemented on Linux, macOS, Windows, and Web.
 
@@ -1084,7 +1086,7 @@ Initializes the singleton for the system MIDI driver, allowing Godot to receive 
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **open_with_program**(program_path: [String](class_string.md#class-string), paths: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+Error **open_with_program**(program_path: String, paths: PackedStringArray)
 
 Opens one or more files/directories with the specified application. The `program_path` specifies the path to the application to use for opening the files, and `paths` contains an array of file/directory paths to open.
 
@@ -1094,7 +1096,7 @@ Opens one or more files/directories with the specified application. The `program
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **read_buffer_from_stdin**(buffer_size: [int](class_int.md#class-int) = 1024)
+PackedByteArray **read_buffer_from_stdin**(buffer_size: int = 1024)
 
 Reads a user input as raw data from the standard input. This operation can be *blocking*, which causes the window to freeze if read_buffer_from_stdin() is called on the main thread.
 
@@ -1108,7 +1110,7 @@ Reads a user input as raw data from the standard input. This operation can be *b
 
 ---
 
-[String](class_string.md#class-string) **read_string_from_stdin**(buffer_size: [int](class_int.md#class-int) = 1024)
+String **read_string_from_stdin**(buffer_size: int = 1024)
 
 Reads a user input as a UTF-8 encoded string from the standard input. This operation can be *blocking*, which causes the window to freeze if read_string_from_stdin() is called on the main thread.
 
@@ -1124,15 +1126,15 @@ Reads a user input as a UTF-8 encoded string from the standard input. This opera
 
 ---
 
- **remove_logger**(logger: [Logger](class_logger.md#class-logger))
+void **remove_logger**(logger: Logger)
 
 Remove a custom logger added by add_logger().
 
 ---
 
-[bool](class_bool.md#class-bool) **request_permission**(name: [String](class_string.md#class-string))
+bool **request_permission**(name: String)
 
-Requests permission from the OS for the given `name`. Returns `true` if the permission has already been granted. See also [MainLoop.on_request_permissions_result](class_mainloop.md#class-mainloop-signal-on-request-permissions-result).
+Requests permission from the OS for the given `name`. Returns `true` if the permission has already been granted. See also MainLoop.on_request_permissions_result.
 
 The `name` must be the full permission name. For example:
 
@@ -1147,9 +1149,9 @@ The `name` must be the full permission name. For example:
 
 ---
 
-[bool](class_bool.md#class-bool) **request_permissions**()
+bool **request_permissions**()
 
-Requests *dangerous* permissions from the OS. Returns `true` if permissions have already been granted. See also [MainLoop.on_request_permissions_result](class_mainloop.md#class-mainloop-signal-on-request-permissions-result).
+Requests *dangerous* permissions from the OS. Returns `true` if permissions have already been granted. See also MainLoop.on_request_permissions_result.
 
 **Note:** Permissions must be checked during export.
 
@@ -1157,13 +1159,13 @@ Requests *dangerous* permissions from the OS. Returns `true` if permissions have
 
 ---
 
- **revoke_granted_permissions**()
+void **revoke_granted_permissions**()
 
 On macOS (sandboxed applications only), this function clears list of user selected folders accessible to the application.
 
 ---
 
- **set_environment**(variable: [String](class_string.md#class-string), value: [String](class_string.md#class-string))
+void **set_environment**(variable: String, value: String) const
 
 Sets the value of the environment variable `variable` to `value`. The environment variable will be set for the Godot process and any process executed with execute() after running set_environment(). The environment variable will *not* persist to processes run after the Godot process was terminated.
 
@@ -1171,9 +1173,9 @@ Sets the value of the environment variable `variable` to `value`. The environmen
 
 ---
 
- **set_restart_on_exit**(restart: [bool](class_bool.md#class-bool), arguments: [PackedStringArray](class_packedstringarray.md#class-packedstringarray) = PackedStringArray())
+void **set_restart_on_exit**(restart: bool, arguments: PackedStringArray = PackedStringArray())
 
-If `restart` is `true`, restarts the project automatically when it is exited with [SceneTree.quit()](class_scenetree.md#class-scenetree-method-quit) or [Node.NOTIFICATION_WM_CLOSE_REQUEST](class_node.md#class-node-constant-notification-wm-close-request). Command-line `arguments` can be supplied. To restart the project with the same command line arguments as originally used to run the project, pass get_cmdline_args() as the value for `arguments`.
+If `restart` is `true`, restarts the project automatically when it is exited with SceneTree.quit() or Node.NOTIFICATION_WM_CLOSE_REQUEST. Command-line `arguments` can be supplied. To restart the project with the same command line arguments as originally used to run the project, pass get_cmdline_args() as the value for `arguments`.
 
 This method can be used to apply setting changes that require a restart. See also is_restart_on_exit_set() and get_restart_on_exit_arguments().
 
@@ -1183,13 +1185,13 @@ This method can be used to apply setting changes that require a restart. See als
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_thread_name**(name: [String](class_string.md#class-string))
+Error **set_thread_name**(name: String)
 
-Assigns the given name to the current thread. Returns [@GlobalScope.ERR_UNAVAILABLE](class_@globalscope.md#class-globalscope-constant-err-unavailable) if unavailable on the current platform.
+Assigns the given name to the current thread. Returns @GlobalScope.ERR_UNAVAILABLE if unavailable on the current platform.
 
 ---
 
- **set_use_file_access_save_and_swap**(enabled: [bool](class_bool.md#class-bool))
+void **set_use_file_access_save_and_swap**(enabled: bool)
 
 If `enabled` is `true`, when opening a file for writing, a temporary file is used in its place. When closed, it is automatically applied to the target file.
 
@@ -1197,7 +1199,7 @@ This can useful when files may be opened by other applications, such as antiviru
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **shell_open**(uri: [String](class_string.md#class-string))
+Error **shell_open**(uri: String)
 
 Requests the OS to open a resource identified by `uri` with the most appropriate program. For example:
 
@@ -1206,27 +1208,27 @@ Requests the OS to open a resource identified by `uri` with the most appropriate
 - `OS.shell_open("https://godotengine.org")` opens the default web browser on the official Godot website.
 - `OS.shell_open("mailto:example@example.com")` opens the default email client with the "To" field set to `example@example.com`. See [RFC 2368 - The mailto URL scheme](https://datatracker.ietf.org/doc/html/rfc2368) for a list of fields that can be added.
 
-Use [ProjectSettings.globalize_path()](class_projectsettings.md#class-projectsettings-method-globalize-path) to convert a `res://` or `user://` project path into a system path for use with this method.
+Use ProjectSettings.globalize_path() to convert a `res://` or `user://` project path into a system path for use with this method.
 
-**Note:** Use [String.uri_encode()](class_string.md#class-string-method-uri-encode) to encode characters within URLs in a URL-safe, portable way. This is especially required for line breaks. Otherwise, shell_open() may not work correctly in a project exported to the Web platform.
+**Note:** Use String.uri_encode() to encode characters within URLs in a URL-safe, portable way. This is especially required for line breaks. Otherwise, shell_open() may not work correctly in a project exported to the Web platform.
 
 **Note:** This method is implemented on Android, iOS, Web, Linux, macOS and Windows.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **shell_show_in_file_manager**(file_or_dir_path: [String](class_string.md#class-string), open_folder: [bool](class_bool.md#class-bool) = true)
+Error **shell_show_in_file_manager**(file_or_dir_path: String, open_folder: bool = true)
 
 Requests the OS to open the file manager, navigate to the given `file_or_dir_path` and select the target file or folder.
 
 If `open_folder` is `true` and `file_or_dir_path` is a valid directory path, the OS will open the file manager and navigate to the target folder without selecting anything.
 
-Use [ProjectSettings.globalize_path()](class_projectsettings.md#class-projectsettings-method-globalize-path) to convert a `res://` or `user://` project path into a system path to use with this method.
+Use ProjectSettings.globalize_path() to convert a `res://` or `user://` project path into a system path to use with this method.
 
 **Note:** This method is currently only implemented on Windows and macOS. On other platforms, it will fallback to shell_open() with a directory path of `file_or_dir_path` prefixed with `file://`.
 
 ---
 
- **unset_environment**(variable: [String](class_string.md#class-string))
+void **unset_environment**(variable: String) const
 
 Removes the given environment variable from the current environment, if it exists. The `variable` name cannot be empty or include the `=` character. The environment variable will be removed for the Godot process and any process executed with execute() after running unset_environment(). The removal of the environment variable will *not* persist to processes run after the Godot process was terminated.
 

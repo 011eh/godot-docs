@@ -1,6 +1,6 @@
 # VisualShaderNodeTexture3D
 
-**Inherits:** [VisualShaderNodeSample3D](class_visualshadernodesample3d.md#class-visualshadernodesample3d) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeSample3D **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Performs a 3D texture lookup within the visual shader graph.
 
@@ -10,16 +10,17 @@ Performs a lookup operation on the provided texture, with support for multiple t
 
 ## Properties
 
-| [Texture3D](class_texture3d.md#class-texture3d)   | texture   |
-|---------------------------------------------------|----------------------------------------------------------------|
+| | |
+|---|---|
+| Texture3D | texture |
 
 ---
 
 ## Property Descriptions
 
-[Texture3D](class_texture3d.md#class-texture3d) **texture**
+Texture3D **texture**
 
--  **set_texture**(value: [Texture3D](class_texture3d.md#class-texture3d))
-- [Texture3D](class_texture3d.md#class-texture3d) **get_texture**()
+- void **set_texture**(value: Texture3D)
+- Texture3D **get_texture**()
 
-A source texture. Used if [VisualShaderNodeSample3D.source](class_visualshadernodesample3d.md#class-visualshadernodesample3d-property-source) is set to [VisualShaderNodeSample3D.SOURCE_TEXTURE](class_visualshadernodesample3d.md#class-visualshadernodesample3d-constant-source-texture).
+A source texture. Used if VisualShaderNodeSample3D.source is set to VisualShaderNodeSample3D.SOURCE_TEXTURE.

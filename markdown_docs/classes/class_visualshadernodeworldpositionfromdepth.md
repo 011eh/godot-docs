@@ -1,6 +1,6 @@
 # VisualShaderNodeWorldPositionFromDepth
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader node that calculates the position of the pixel in world space using the depth texture.
 

@@ -14,11 +14,11 @@ and binding these to the actual inputs and outputs on your XR devices.
 As the XR action map is currently part of the OpenXR module, OpenXR needs to be enabled
 in your project settings to expose it:
 
-![image](img/openxr_enabled.webp)
+![](img/openxr_enabled.webp)
 
 You will then find the XR Action Map interface in the bottom of the screen:
 
-![image](img/xr_action_map.webp)
+![](img/xr_action_map.webp)
 
 #### NOTE
 Godot's built-in input system has many things in common with the XR action map system.
@@ -119,26 +119,26 @@ For our walkthrough in this document we will thus create a single action set
 called `my_first_action_set`.
 We do this by pressing the Add action set button:
 
-![image](img/xr_my_first_action_set.webp)
+![](img/xr_my_first_action_set.webp)
 
 The columns in our table are as follows:
 
-|   Col | Value               | Description                                                                                                                                                                                                                                 |
-|-------|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|     1 | my_first_action_set | This is the internal name of the action set.<br/>OpenXR doesn't specify specific restrictions on this name other than size, however<br/>some XR runtimes will not like spaces or special characters.                                        |
-|     2 | My first action set | This is a human-readable name for the action set.<br/>Some XR runtimes will display this name to the end user, for example in<br/>configuration dialogs.                                                                                    |
-|     3 | 0                   | This is the priority of the action set.<br/>If multiple active action sets have actions bound to the same controller's inputs or<br/>outputs, the action set with the highest priority value will determine the action<br/>that is updated. |
+| Col | Value | Description |
+|---|---|---|
+| 1 | my_first_action_set | This is the internal name of the action set.<br/>OpenXR doesn't specify specific restrictions on this name other than size, however<br/>some XR runtimes will not like spaces or special characters. |
+| 2 | My first action set | This is a human-readable name for the action set.<br/>Some XR runtimes will display this name to the end user, for example in<br/>configuration dialogs. |
+| 3 | 0 | This is the priority of the action set.<br/>If multiple active action sets have actions bound to the same controller's inputs or<br/>outputs, the action set with the highest priority value will determine the action<br/>that is updated. |
 
 ## Actions
 
 In the XR action map, actions are the entities that your game/application will
 interact with.
 For instance, we can define an action `Shoot` and the input bound to that action will
-trigger the `button_pressed` signal on the relevant [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d)
+trigger the `button_pressed` signal on the relevant XRController3D
 node in your scene with `Shoot` as the `name` parameter of the signal.
 
 You can also poll the current state of an action.
-[XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) for instance has
+XRController3D for instance has
 an `is_button_pressed` method.
 
 Actions can be used for both input and output and each action has a type that defines
@@ -150,7 +150,7 @@ its behavior.
 These two are special as they are the only ones that are interchangeable.
 OpenXR will handle conversions between `Bool` and `Float` inputs and actions.
 You can get the value of a `Float` type action by calling the method `get_float` on
-your [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node.
+your XRController3D node.
 It emits the `input_float_changed` signal when changed.
 
 #### NOTE
@@ -162,12 +162,12 @@ in the future.
 The `Vector2` type defines the input as an axis input.
 Touchpads, thumbsticks and similar inputs are exposed as vectors.
 You can get the value of a `Vector2` type action by calling the method `get_vector2`
-on your [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node.
+on your XRController3D node.
 It emits the `input_vector2_changed` signal when changed.
 
 The `Pose` type defines a spatially tracked input.
 Multiple "pose" inputs are available in OpenXR: `aim`, `grip` and `palm`.
-Your [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node is automatically positioned based
+Your XRController3D node is automatically positioned based
 on the pose action assigned to `pose` property of this node.
 More about poses later.
 
@@ -187,15 +187,15 @@ to OpenXR.
 So lets add an action for our aim pose, we do this by clicking on the `+` button for
 our action set:
 
-![image](img/xr_aim_pose.webp)
+![](img/xr_aim_pose.webp)
 
 The columns in our table are as follows:
 
-|   Col | Value    | Description                                                                                                                                                                                      |
-|-------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|     1 | aim_pose | This is the internal name of the action.<br/>OpenXR doesn't specify specific restrictions on this name other then size, however<br/>some XR runtimes will not like spaces or special characters. |
-|     2 | Aim pose | This is a human-readable name for the action.<br/>Some XR runtimes will display this name to the end user, for example in<br/>configuration dialogs.                                             |
-|     3 | Pose     | The type of this action.                                                                                                                                                                         |
+| Col | Value | Description |
+|---|---|---|
+| 1 | aim_pose | This is the internal name of the action.<br/>OpenXR doesn't specify specific restrictions on this name other then size, however<br/>some XR runtimes will not like spaces or special characters. |
+| 2 | Aim pose | This is a human-readable name for the action.<br/>Some XR runtimes will display this name to the end user, for example in<br/>configuration dialogs. |
+| 3 | Pose | The type of this action. |
 
 OpenXR defines a number of bindable input poses that are commonly available
 for controllers.
@@ -222,7 +222,7 @@ done on this so stay tuned.
 
 Let's complete our list of actions for a very simple shooting game/application:
 
-![image](img/xr_all_actions.webp)
+![](img/xr_all_actions.webp)
 
 The actions we have added are:
 
@@ -235,7 +235,7 @@ Now note that we don't distinguish between the left and right hand.
 This is something that is determined at the next stage.
 We've implemented the action system in such a way that you can bind the same action
 to both hands.
-The appropriate [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node will emit the signal.
+The appropriate XRController3D node will emit the signal.
 
 #### WARNING
 For both grab and shoot we've used the `Bool` type.
@@ -352,17 +352,17 @@ Let's set up our first controller binding, using the Touch controller as an exam
 Press "Add profile", find the Touch controller, and add it.
 If it is not in the list, then it may already have been added.
 
-![image](img/xr_add_touch_controller.webp)
+![](img/xr_add_touch_controller.webp)
 
 Our UI now shows panels for both the left and right controllers.
 The panels contain all of the possible inputs and outputs for each controller.
 We can use the `+` next to each entry to bind it to an action:
 
-![image](img/xr_select_action.webp)
+![](img/xr_select_action.webp)
 
 Let's finish our configuration:
 
-![image](img/xr_touch_completed.webp)
+![](img/xr_touch_completed.webp)
 
 Each action is bound the given input or output for both controllers to indicate that
 we support the action on either controller.
@@ -403,7 +403,7 @@ Make sure these are used for optional features of your game/application.
 The "Simple controller" is a generic controller that OpenXR offers as a fallback.
 We'll apply our mapping:
 
-![image](img/xr_simple_controller.webp)
+![](img/xr_simple_controller.webp)
 
 As becomes painfully clear, the simple controller is often far too simple
 and falls short for anything but the simplest of VR games/applications.
@@ -450,7 +450,7 @@ and decide whether to rely on the modifiers or implement some form of fallback m
 If you are targeting multiple runtimes that have support for the same controllers,
 you may need to create separate action maps for each runtime.
 You can control which action map Godot uses by using different export templates
-for each runtime and using a custom [feature tag](../export/feature_tags.md#doc-feature-tags)
+for each runtime and using a custom [feature tag](../export/feature_tags.md)
 to set the action map.
 
 In Godot, binding modifiers are divided into two groups:
@@ -462,7 +462,7 @@ and modifiers that work on individual bindings.
 Binding modifiers that are applied to the whole interaction profile can be accessed
 through the modifier button on the right side of the interaction profile editor.
 
-![image](img/openxr_ip_binding_modifier.webp)
+![](img/openxr_ip_binding_modifier.webp)
 
 You can add a new modifier by pressing the Add binding modifier button.
 
@@ -478,7 +478,7 @@ and thumbpad input on this controller.
 It turns the input into a dpad with separate up, down, left and right inputs
 that are exposed as buttons:
 
-![image](img/openxr_thumbstick_dpad.webp)
+![](img/openxr_thumbstick_dpad.webp)
 
 #### NOTE
 Inputs related to extensions are denoted with an asterix.
@@ -486,7 +486,7 @@ Inputs related to extensions are denoted with an asterix.
 In order to use the dpad binding modifier you need to enable
 the dpad binding modifier extension in project settings:
 
-![image](img/openxr_project_settings_dpad_modifier.webp)
+![](img/openxr_project_settings_dpad_modifier.webp)
 
 Enabling the extension is enough to make this functionality work using default settings.
 
@@ -494,7 +494,7 @@ Adding the modifier is optional and allows you to fine tune the way
 the dpad functionality behaves.
 You can add the modifier multiple times to set different settings for different inputs.
 
-![image](img/openxr_dpad_modifier.webp)
+![](img/openxr_dpad_modifier.webp)
 
 These settings are used as follows:
 
@@ -526,7 +526,7 @@ These settings are used as follows:
 Binding modifiers that are applied to individual bindings can be accessed through
 the binding modifier button next to action attached to an input:
 
-![image](img/openxr_action_binding_modifier.webp)
+![](img/openxr_action_binding_modifier.webp)
 
 You can add a new modifier by pressing the Add binding modifier button.
 
@@ -548,11 +548,11 @@ the pressed state.
 In order to use this modifier you must enable the analog threshold extension in
 the project settings:
 
-![image](img/openxr_project_settings_analog_threshold_modifier.webp)
+![](img/openxr_project_settings_analog_threshold_modifier.webp)
 
 The analog threshold modifier has the following settings:
 
-![image](img/openxr_analog_threshold_modifier.webp)
+![](img/openxr_analog_threshold_modifier.webp)
 
 These are defined as follows:
 
@@ -582,7 +582,7 @@ may become available.
 
 The haptic vibration allows us to specify a simple haptic pulse:
 
-![image](img/openxr_haptic_vibration.webp)
+![](img/openxr_haptic_vibration.webp)
 
 It has the following options:
 

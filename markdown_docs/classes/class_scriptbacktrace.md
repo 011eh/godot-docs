@@ -1,143 +1,144 @@
 # ScriptBacktrace
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 A captured backtrace of a specific script language.
 
 ## Description
 
-**ScriptBacktrace** holds an already captured backtrace of a specific script language, such as GDScript or C#, which are captured using [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+**ScriptBacktrace** holds an already captured backtrace of a specific script language, such as GDScript or C#, which are captured using Engine.capture_script_backtraces().
 
-See [ProjectSettings.debug/settings/gdscript/always_track_call_stacks](class_projectsettings.md#class-projectsettings-property-debug-settings-gdscript-always-track-call-stacks) and [ProjectSettings.debug/settings/gdscript/always_track_local_variables](class_projectsettings.md#class-projectsettings-property-debug-settings-gdscript-always-track-local-variables) for ways of controlling the contents of this class.
+See ProjectSettings.debug/settings/gdscript/always_track_call_stacks and ProjectSettings.debug/settings/gdscript/always_track_local_variables for ways of controlling the contents of this class.
 
 ## Methods
 
-| [String](class_string.md#class-string)    | format(indent_all: [int](class_int.md#class-int) = 0, indent_frames: [int](class_int.md#class-int) = 4)                                 |
-|-------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)             | get_frame_count()                                                                                                              |
-| [String](class_string.md#class-string)    | get_frame_file(index: [int](class_int.md#class-int))                                                                            |
-| [String](class_string.md#class-string)    | get_frame_function(index: [int](class_int.md#class-int))                                                                    |
-| [int](class_int.md#class-int)             | get_frame_line(index: [int](class_int.md#class-int))                                                                            |
-| [int](class_int.md#class-int)             | get_global_variable_count()                                                                                          |
-| [String](class_string.md#class-string)    | get_global_variable_name(variable_index: [int](class_int.md#class-int))                                               |
-| [Variant](class_variant.md#class-variant) | get_global_variable_value(variable_index: [int](class_int.md#class-int))                                             |
-| [String](class_string.md#class-string)    | get_language_name()                                                                                                          |
-| [int](class_int.md#class-int)             | get_local_variable_count(frame_index: [int](class_int.md#class-int))                                                  |
-| [String](class_string.md#class-string)    | get_local_variable_name(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))     |
-| [Variant](class_variant.md#class-variant) | get_local_variable_value(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))   |
-| [int](class_int.md#class-int)             | get_member_variable_count(frame_index: [int](class_int.md#class-int))                                                |
-| [String](class_string.md#class-string)    | get_member_variable_name(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))   |
-| [Variant](class_variant.md#class-variant) | get_member_variable_value(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int)) |
-| [bool](class_bool.md#class-bool)          | is_empty()                                                                                                                            |
+| | |
+|---|---|
+| String | format(indent_all: int = 0, indent_frames: int = 4) const |
+| int | get_frame_count() const |
+| String | get_frame_file(index: int) const |
+| String | get_frame_function(index: int) const |
+| int | get_frame_line(index: int) const |
+| int | get_global_variable_count() const |
+| String | get_global_variable_name(variable_index: int) const |
+| Variant | get_global_variable_value(variable_index: int) const |
+| String | get_language_name() const |
+| int | get_local_variable_count(frame_index: int) const |
+| String | get_local_variable_name(frame_index: int, variable_index: int) const |
+| Variant | get_local_variable_value(frame_index: int, variable_index: int) const |
+| int | get_member_variable_count(frame_index: int) const |
+| String | get_member_variable_name(frame_index: int, variable_index: int) const |
+| Variant | get_member_variable_value(frame_index: int, variable_index: int) const |
+| bool | is_empty() const |
 
 ---
 
 ## Method Descriptions
 
-[String](class_string.md#class-string) **format**(indent_all: [int](class_int.md#class-int) = 0, indent_frames: [int](class_int.md#class-int) = 4)
+String **format**(indent_all: int = 0, indent_frames: int = 4) const
 
-Converts the backtrace to a [String](class_string.md#class-string), where the entire string will be indented by `indent_all` number of spaces, and the individual stack frames will be additionally indented by `indent_frames` number of spaces.
+Converts the backtrace to a String, where the entire string will be indented by `indent_all` number of spaces, and the individual stack frames will be additionally indented by `indent_frames` number of spaces.
 
-**Note:** Calling [Object.to_string()](class_object.md#class-object-method-to-string) on a **ScriptBacktrace** will produce the same output as calling format() with all parameters left at their default values.
+**Note:** Calling Object.to_string() on a **ScriptBacktrace** will produce the same output as calling format() with all parameters left at their default values.
 
 ---
 
-[int](class_int.md#class-int) **get_frame_count**()
+int **get_frame_count**() const
 
 Returns the number of stack frames in the backtrace.
 
 ---
 
-[String](class_string.md#class-string) **get_frame_file**(index: [int](class_int.md#class-int))
+String **get_frame_file**(index: int) const
 
 Returns the file name of the call site represented by the stack frame at the specified index.
 
 ---
 
-[String](class_string.md#class-string) **get_frame_function**(index: [int](class_int.md#class-int))
+String **get_frame_function**(index: int) const
 
 Returns the name of the function called at the stack frame at the specified index.
 
 ---
 
-[int](class_int.md#class-int) **get_frame_line**(index: [int](class_int.md#class-int))
+int **get_frame_line**(index: int) const
 
 Returns the line number of the call site represented by the stack frame at the specified index.
 
 ---
 
-[int](class_int.md#class-int) **get_global_variable_count**()
+int **get_global_variable_count**() const
 
 Returns the number of global variables (e.g. autoload singletons) in the backtrace.
 
-**Note:** This will be non-zero only if the `include_variables` parameter was `true` when capturing the backtrace with [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+**Note:** This will be non-zero only if the `include_variables` parameter was `true` when capturing the backtrace with Engine.capture_script_backtraces().
 
 ---
 
-[String](class_string.md#class-string) **get_global_variable_name**(variable_index: [int](class_int.md#class-int))
+String **get_global_variable_name**(variable_index: int) const
 
 Returns the name of the global variable at the specified index.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_global_variable_value**(variable_index: [int](class_int.md#class-int))
+Variant **get_global_variable_value**(variable_index: int) const
 
 Returns the value of the global variable at the specified index.
 
-**Warning:** With GDScript backtraces, the returned [Variant](class_variant.md#class-variant) will be the variable's actual value, including any object references. This means that storing the returned [Variant](class_variant.md#class-variant) will prevent any such object from being deallocated, so it's generally recommended not to do so.
+**Warning:** With GDScript backtraces, the returned Variant will be the variable's actual value, including any object references. This means that storing the returned Variant will prevent any such object from being deallocated, so it's generally recommended not to do so.
 
 ---
 
-[String](class_string.md#class-string) **get_language_name**()
+String **get_language_name**() const
 
 Returns the name of the script language that this backtrace was captured from.
 
 ---
 
-[int](class_int.md#class-int) **get_local_variable_count**(frame_index: [int](class_int.md#class-int))
+int **get_local_variable_count**(frame_index: int) const
 
 Returns the number of local variables in the stack frame at the specified index.
 
-**Note:** This will be non-zero only if the `include_variables` parameter was `true` when capturing the backtrace with [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+**Note:** This will be non-zero only if the `include_variables` parameter was `true` when capturing the backtrace with Engine.capture_script_backtraces().
 
 ---
 
-[String](class_string.md#class-string) **get_local_variable_name**(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))
+String **get_local_variable_name**(frame_index: int, variable_index: int) const
 
 Returns the name of the local variable at the specified `variable_index` in the stack frame at the specified `frame_index`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_local_variable_value**(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))
+Variant **get_local_variable_value**(frame_index: int, variable_index: int) const
 
 Returns the value of the local variable at the specified `variable_index` in the stack frame at the specified `frame_index`.
 
-**Warning:** With GDScript backtraces, the returned [Variant](class_variant.md#class-variant) will be the variable's actual value, including any object references. This means that storing the returned [Variant](class_variant.md#class-variant) will prevent any such object from being deallocated, so it's generally recommended not to do so.
+**Warning:** With GDScript backtraces, the returned Variant will be the variable's actual value, including any object references. This means that storing the returned Variant will prevent any such object from being deallocated, so it's generally recommended not to do so.
 
 ---
 
-[int](class_int.md#class-int) **get_member_variable_count**(frame_index: [int](class_int.md#class-int))
+int **get_member_variable_count**(frame_index: int) const
 
 Returns the number of member variables in the stack frame at the specified index.
 
-**Note:** This will be non-zero only if the `include_variables` parameter was `true` when capturing the backtrace with [Engine.capture_script_backtraces()](class_engine.md#class-engine-method-capture-script-backtraces).
+**Note:** This will be non-zero only if the `include_variables` parameter was `true` when capturing the backtrace with Engine.capture_script_backtraces().
 
 ---
 
-[String](class_string.md#class-string) **get_member_variable_name**(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))
+String **get_member_variable_name**(frame_index: int, variable_index: int) const
 
 Returns the name of the member variable at the specified `variable_index` in the stack frame at the specified `frame_index`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_member_variable_value**(frame_index: [int](class_int.md#class-int), variable_index: [int](class_int.md#class-int))
+Variant **get_member_variable_value**(frame_index: int, variable_index: int) const
 
 Returns the value of the member variable at the specified `variable_index` in the stack frame at the specified `frame_index`.
 
-**Warning:** With GDScript backtraces, the returned [Variant](class_variant.md#class-variant) will be the variable's actual value, including any object references. This means that storing the returned [Variant](class_variant.md#class-variant) will prevent any such object from being deallocated, so it's generally recommended not to do so.
+**Warning:** With GDScript backtraces, the returned Variant will be the variable's actual value, including any object references. This means that storing the returned Variant will prevent any such object from being deallocated, so it's generally recommended not to do so.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the backtrace has no stack frames.

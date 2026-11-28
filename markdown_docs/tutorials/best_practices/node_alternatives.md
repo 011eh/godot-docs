@@ -9,14 +9,14 @@ Godot provides more lightweight objects for creating APIs which nodes use.
 Be sure to keep these in mind as options when designing how you wish to build
 your project's features.
 
-1. [Object](../../classes/class_object.md#class-object): The ultimate lightweight object, the original
+1. Object: The ultimate lightweight object, the original
    Object must use manual memory management. With that said, it isn't too
    difficult to create one's own custom data structures, even node structures,
-   that are also lighter than the [Node](../../classes/class_node.md#class-node) class.
-   - **Example:** See the [Tree](../../classes/class_tree.md#class-tree) node. It supports a high level
+   that are also lighter than the Node class.
+   - **Example:** See the Tree node. It supports a high level
      of customization for a table of content with an arbitrary number of
      rows and columns. The data that it uses to generate its visualization
-     though is actually a tree of [TreeItem](../../classes/class_treeitem.md#class-treeitem) Objects.
+     though is actually a tree of TreeItem Objects.
    - **Advantages:** Simplifying one's API to smaller scoped objects helps improve
      its accessibility and improve iteration time. Rather than working with the
      entire Node library, one creates an abbreviated set of Objects from which
@@ -27,22 +27,22 @@ your project's features.
    into a variable, but these references can become invalid without warning.
    For example, if the object's creator decides to delete it out of nowhere,
    this would trigger an error state when one next accesses it.
-2. [RefCounted](../../classes/class_refcounted.md#class-refcounted): Only a little more complex than Object.
+2. RefCounted: Only a little more complex than Object.
    They track references to themselves, only deleting loaded memory when no
    further references to themselves exist. These are useful in the majority of
    cases where one needs data in a custom class.
-   - **Example:** See the [FileAccess](../../classes/class_fileaccess.md#class-fileaccess) object. It functions
+   - **Example:** See the FileAccess object. It functions
      just like a regular Object except that one need not delete it themselves.
    - **Advantages:** same as the Object.
-3. [Resource](../../classes/class_resource.md#class-resource): Only slightly more complex than RefCounted.
+3. Resource: Only slightly more complex than RefCounted.
    They have the innate ability to serialize/deserialize (i.e. save and load)
    their object properties to/from Godot resource files.
    - **Example:** Scripts, PackedScene (for scene files), and other types like
-     each of the [AudioEffect](../../classes/class_audioeffect.md#class-audioeffect) classes. Each of these
+     each of the AudioEffect classes. Each of these
      can be saved and loaded, therefore they extend from Resource.
    - **Advantages:** Much has
-     [already been said](../scripting/resources.md#doc-resources)
-     on [Resource](../../classes/class_resource.md#class-resource)'s advantages over traditional data
+     [already been said](../scripting/resources.md)
+     on Resource's advantages over traditional data
      storage methods. In the context of using Resources over Nodes though,
      their main advantage is in Inspector-compatibility. While nearly as
      lightweight as Object/RefCounted, they can still display and export

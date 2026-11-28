@@ -1,14 +1,14 @@
 # AudioEffectSpectrumAnalyzer
 
-**Inherits:** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffect **<** Resource **<** RefCounted **<** Object
 
-Creates an [AudioEffectInstance](class_audioeffectinstance.md#class-audioeffectinstance) which performs frequency analysis and exposes results to be accessed in real-time.
+Creates an AudioEffectInstance which performs frequency analysis and exposes results to be accessed in real-time.
 
 ## Description
 
 Calculates a Fourier Transform of the audio signal. This effect does not alter the audio. Can be used for creating real-time audio visualizations, like a spectrogram.
 
-This resource configures an [AudioEffectSpectrumAnalyzerInstance](class_audioeffectspectrumanalyzerinstance.md#class-audioeffectspectrumanalyzerinstance), which performs the actual analysis at runtime. An instance should be obtained with [AudioServer.get_bus_effect_instance()](class_audioserver.md#class-audioserver-method-get-bus-effect-instance) to make use of this effect.
+This resource configures an AudioEffectSpectrumAnalyzerInstance, which performs the actual analysis at runtime. An instance should be obtained with AudioServer.get_bus_effect_instance() to make use of this effect.
 
 ## Tutorials
 
@@ -18,9 +18,10 @@ This resource configures an [AudioEffectSpectrumAnalyzerInstance](class_audioeff
 
 ## Properties
 
-| [float](class_float.md#class-float)                  | buffer_length   | `2.0`   |
-|------------------------------------------------------|------------------------------------------------------------------------------|---------|
-| FFTSize | fft_size             | `2`     |
+| | | |
+|---|---|---|
+| float | buffer_length | `2.0` |
+| FFTSize | fft_size | `2` |
 
 ---
 
@@ -56,10 +57,10 @@ Represents the size of the FFTSize enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **buffer_length** = `2.0`
+float **buffer_length** = `2.0`
 
--  **set_buffer_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_buffer_length**()
+- void **set_buffer_length**(value: float)
+- float **get_buffer_length**()
 
 The length of the buffer to keep, in seconds. Higher values keep data around for longer, but require more memory. Value can range from 0.1 to 4.
 
@@ -67,7 +68,7 @@ The length of the buffer to keep, in seconds. Higher values keep data around for
 
 FFTSize **fft_size** = `2`
 
--  **set_fft_size**(value: FFTSize)
+- void **set_fft_size**(value: FFTSize)
 - FFTSize **get_fft_size**()
 
 The size of the [Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer. Higher values smooth out the spectrum analysis over time, but have greater latency. The effects of this higher latency are especially noticeable with sudden amplitude changes.

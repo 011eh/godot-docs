@@ -15,7 +15,7 @@ In the example below, the entire scene is illuminated by an emissive material
 red and green close to the walls, as the light bouncing on the colored walls is
 being reflected back onto the rest of the scene.
 
-![image](img/global_illumination_example.webp)
+![](img/global_illumination_example.webp)
 
 Global illumination is composed of several key concepts:
 
@@ -46,7 +46,7 @@ to represent indirect diffuse lighting. See the comparison table at the bottom
 of this page for more information.
 
 To provide more accurate ambient occlusion for small objects, screen-space ambient occlusion
-(SSAO) can be enabled in the [environment](../environment_and_post_processing.md#doc-environment-and-post-processing)
+(SSAO) can be enabled in the [environment](../environment_and_post_processing.md)
 settings. SSAO has a significant performance cost, so make sure to disable
 it when targeting low-end hardware.
 
@@ -54,7 +54,7 @@ it when targeting low-end hardware.
 Indirect diffuse lighting may be a source of color banding in scenes with no
 detailed textures. This results in light gradients not being smooth, but
 having a visible "stepping" effect instead. See the
-[Color banding](../3d_rendering_limitations.md#doc-3d-rendering-limitations-color-banding) section in the 3D rendering
+[Color banding](../3d_rendering_limitations.md) section in the 3D rendering
 limitations documentation for ways to reduce this effect.
 
 ### Specular lighting
@@ -69,7 +69,7 @@ greatly from technique to technique. See the comparison table at the bottom
 of this page for more information.
 
 To provide more accurate reflections for small objects, screen-space reflections (SSR)
-can be enabled in the [environment](../environment_and_post_processing.md#doc-environment-and-post-processing) settings.
+can be enabled in the [environment](../environment_and_post_processing.md) settings.
 SSR has a significant performance cost (even more so than SSAO), so make sure to disable
 it when targeting low-end hardware.
 
@@ -143,6 +143,8 @@ For comparison, here's a 3D scene with no global illumination options used:
 
 ![A 3D scene without any form of global illumination (only constant environment lighting). The box and sphere near the camera are both dynamic objects.](img/gi_none.webp)
 
+*A 3D scene without any form of global illumination (only constant environment lighting). The box and sphere near the camera are both dynamic objects.*
+
 Here's how Godot's various global illumination techniques compare:
 
 - **VoxelGI:** ![average](img/score_average.webp) Good reflections and indirect lighting, but beware of leaks.
@@ -153,6 +155,8 @@ Here's how Godot's various global illumination techniques compare:
     tweaking the bias properties or rotating the VoxelGI node can help combat
     this.
     ![VoxelGI in action.](img/gi_voxel_gi.webp)
+
+    *VoxelGI in action.*
 - **SDFGI:** ![average](img/score_average.webp) Good reflections and indirect lighting, but beware of leaks and visible cascade shifts.
   - GI level of detail varies depending on the distance
     between the camera and surface.
@@ -164,6 +168,8 @@ Here's how Godot's various global illumination techniques compare:
     Cascade shifts may be visible when the camera moves fast. This can be made
     less noticeable by adjusting the cascade sizes or using fog.
     ![SDFGI in action.](img/gi_sdfgi.webp)
+
+    *SDFGI in action.*
 - **Screen-space indirect lighting (SSIL):** ![average](img/score_average.webp) Good *secondary* source of indirect lighting, but no reflections.
   - SSIL is designed to be used as a complement to another GI technique such as
     VoxelGI, SDFGI or LightmapGI. SSIL works best for small-scale details, as it
@@ -175,18 +181,24 @@ Here's how Godot's various global illumination techniques compare:
     post-processing) which means that emissive decals and custom shaders are
     included (as long as they're present on screen).
     ![SSIL in action (without any other GI technique). Notice the emissive lighting around the yellow box.](img/gi_ssil_only.webp)
+
+    *SSIL in action (without any other GI technique). Notice the emissive lighting around the yellow box.*
 - **LightmapGI:** ![good](img/score_good.webp) Excellent indirect lighting, decent reflections (optional).
   - This is the only technique where the number of light bounces
     can be pushed above 2 (up to 16). When directional information
     is enabled, spherical harmonics (SH) are used
     to provide blurry reflections.
     ![LightmapGI in action. Only indirect lighting is baked here, but direct light can also be baked.](img/gi_lightmap_gi_indirect_only.webp)
+
+    *LightmapGI in action. Only indirect lighting is baked here, but direct light can also be baked.*
 - **ReflectionProbe:** ![average](img/score_average.webp) Good reflections, but poor indirect lighting.
   - Indirect lighting can be disabled, set to a constant color spread throughout
     the probe, or automatically read from the probe's environment (and applied
     as a cubemap). This essentially acts as local ambient lighting. Reflections
     and indirect lighting are blended with other nearby probes.
     ![ReflectionProbe in action (without any other GI technique). Notice the reflective sphere.](img/gi_none_reflection_probe.webp)
+
+    *ReflectionProbe in action (without any other GI technique). Notice the reflective sphere.*
 
 ### Real-time ability
 
@@ -212,7 +224,7 @@ Here's how Godot's various global illumination techniques compare:
 - **LightmapGI:** ![bad](img/score_bad.webp) Baked, and therefore not real-time.
   - Both indirect lighting and SH reflections are baked and can't be changed at
     runtime. Real-time GI must be
-    [simulated via other means](faking_global_illumination.md#doc-faking-global-illumination),
+    [simulated via other means](faking_global_illumination.md),
     such as real-time positional lights. Dynamic objects receive indirect lighting
     via light probes, which can be placed automatically or manually by the user
     (LightmapProbe node). Not viable for procedurally generated levels,
@@ -249,15 +261,15 @@ Here's how Godot's various global illumination techniques compare:
 
 If you are unsure about which GI technique to use:
 
-- For desktop games, it's a good idea to start with [SDFGI](using_sdfgi.md#doc-using-sdfgi)
+- For desktop games, it's a good idea to start with [SDFGI](using_sdfgi.md)
   first as it requires the least amount of setup. Move to other GI techniques
   later if needed. To improve performance on low-end GPUs and integrated
-  graphics, consider adding an option to disable SDFGI or [VoxelGI](using_voxel_gi.md#doc-using-voxel-gi) in your game's settings. SDFGI can be disabled in the
+  graphics, consider adding an option to disable SDFGI or [VoxelGI](using_voxel_gi.md) in your game's settings. SDFGI can be disabled in the
   Environment resource, and VoxelGI can be disabled by hiding the VoxelGI
   node(s). To further improve visuals on high-end setups, add an option to
   enable SSIL in your game's settings.
-- For mobile games, [LightmapGI](using_lightmap_gi.md#doc-using-lightmap-gi) and
-  [ReflectionProbes](reflection_probes.md#doc-reflection-probes) are the only supported options.
+- For mobile games, [LightmapGI](using_lightmap_gi.md) and
+  [ReflectionProbes](reflection_probes.md) are the only supported options.
   See also Alternatives to GI techniques.
 
 #### SEE ALSO
@@ -296,7 +308,7 @@ Here are some recommendations for light bake modes:
 ## Alternatives to GI techniques
 
 If none of the GI techniques mentioned above fits, it's still possible to
-[simulate GI by placing additional lights manually](faking_global_illumination.md#doc-faking-global-illumination).
+[simulate GI by placing additional lights manually](faking_global_illumination.md).
 This requires more manual work, but it can offer good performance *and* good
 visuals if done right. This approach is still used in many modern games to this
 day.

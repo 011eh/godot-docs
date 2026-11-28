@@ -1,20 +1,20 @@
 # Object
 
-**Inherited By:** [AccessibilityServer](class_accessibilityserver.md#class-accessibilityserver), [AudioServer](class_audioserver.md#class-audioserver), [CameraServer](class_cameraserver.md#class-cameraserver), [ClassDB](class_classdb.md#class-classdb), [DisplayServer](class_displayserver.md#class-displayserver), [EditorFileSystemDirectory](class_editorfilesystemdirectory.md#class-editorfilesystemdirectory), [EditorInterface](class_editorinterface.md#class-editorinterface), [EditorPaths](class_editorpaths.md#class-editorpaths), [EditorSelection](class_editorselection.md#class-editorselection), [EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager), [EditorVCSInterface](class_editorvcsinterface.md#class-editorvcsinterface), [Engine](class_engine.md#class-engine), [EngineDebugger](class_enginedebugger.md#class-enginedebugger), [FramebufferCacheRD](class_framebuffercacherd.md#class-framebuffercacherd), [GDExtensionManager](class_gdextensionmanager.md#class-gdextensionmanager), [Geometry2D](class_geometry2d.md#class-geometry2d), [Geometry3D](class_geometry3d.md#class-geometry3d), [GodotInstance](class_godotinstance.md#class-godotinstance), [Input](class_input.md#class-input), [InputMap](class_inputmap.md#class-inputmap), [IP](class_ip.md#class-ip), [JavaClassWrapper](class_javaclasswrapper.md#class-javaclasswrapper), [JavaScriptBridge](class_javascriptbridge.md#class-javascriptbridge), [JNISingleton](class_jnisingleton.md#class-jnisingleton), [JSONRPC](class_jsonrpc.md#class-jsonrpc), [MainLoop](class_mainloop.md#class-mainloop), [Marshalls](class_marshalls.md#class-marshalls), [MovieWriter](class_moviewriter.md#class-moviewriter), [NativeMenu](class_nativemenu.md#class-nativemenu), [NavigationMeshGenerator](class_navigationmeshgenerator.md#class-navigationmeshgenerator), [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d), [NavigationServer2DManager](class_navigationserver2dmanager.md#class-navigationserver2dmanager), [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d), [NavigationServer3DManager](class_navigationserver3dmanager.md#class-navigationserver3dmanager), [Node](class_node.md#class-node), [OpenXRExtensionWrapper](class_openxrextensionwrapper.md#class-openxrextensionwrapper), [OpenXRInteractionProfileMetadata](class_openxrinteractionprofilemetadata.md#class-openxrinteractionprofilemetadata), [OS](class_os.md#class-os), [Performance](class_performance.md#class-performance), [PhysicsDirectBodyState2D](class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d), [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d), [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d), [PhysicsDirectSpaceState3D](class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d), [PhysicsServer2D](class_physicsserver2d.md#class-physicsserver2d), [PhysicsServer2DManager](class_physicsserver2dmanager.md#class-physicsserver2dmanager), [PhysicsServer3D](class_physicsserver3d.md#class-physicsserver3d), [PhysicsServer3DManager](class_physicsserver3dmanager.md#class-physicsserver3dmanager), [PhysicsServer3DRenderingServerHandler](class_physicsserver3drenderingserverhandler.md#class-physicsserver3drenderingserverhandler), [ProjectSettings](class_projectsettings.md#class-projectsettings), [RefCounted](class_refcounted.md#class-refcounted), [RenderData](class_renderdata.md#class-renderdata), [RenderingDevice](class_renderingdevice.md#class-renderingdevice), [RenderingServer](class_renderingserver.md#class-renderingserver), [RenderSceneData](class_renderscenedata.md#class-renderscenedata), [ResourceLoader](class_resourceloader.md#class-resourceloader), [ResourceSaver](class_resourcesaver.md#class-resourcesaver), [ResourceUID](class_resourceuid.md#class-resourceuid), [ScriptLanguage](class_scriptlanguage.md#class-scriptlanguage), [ShaderIncludeDB](class_shaderincludedb.md#class-shaderincludedb), [TextServerManager](class_textservermanager.md#class-textservermanager), [ThemeDB](class_themedb.md#class-themedb), [TileData](class_tiledata.md#class-tiledata), [Time](class_time.md#class-time), [TranslationServer](class_translationserver.md#class-translationserver), [TreeItem](class_treeitem.md#class-treeitem), [UndoRedo](class_undoredo.md#class-undoredo), [UniformSetCacheRD](class_uniformsetcacherd.md#class-uniformsetcacherd), [WorkerThreadPool](class_workerthreadpool.md#class-workerthreadpool), [XRServer](class_xrserver.md#class-xrserver), [XRVRS](class_xrvrs.md#class-xrvrs)
+**Inherited By:** AccessibilityServer, AudioServer, CameraServer, ClassDB, DisplayServer, EditorFileSystemDirectory, EditorInterface, EditorPaths, EditorSelection, EditorUndoRedoManager, EditorVCSInterface, Engine, EngineDebugger, FramebufferCacheRD, GDExtensionManager, Geometry2D, Geometry3D, GodotInstance, Input, InputMap, IP, JavaClassWrapper, JavaScriptBridge, JNISingleton, JSONRPC, MainLoop, Marshalls, MovieWriter, NativeMenu, NavigationMeshGenerator, NavigationServer2D, NavigationServer2DManager, NavigationServer3D, NavigationServer3DManager, Node, OpenXRExtensionWrapper, OpenXRInteractionProfileMetadata, OS, Performance, PhysicsDirectBodyState2D, PhysicsDirectBodyState3D, PhysicsDirectSpaceState2D, PhysicsDirectSpaceState3D, PhysicsServer2D, PhysicsServer2DManager, PhysicsServer3D, PhysicsServer3DManager, PhysicsServer3DRenderingServerHandler, ProjectSettings, RefCounted, RenderData, RenderingDevice, RenderingServer, RenderSceneData, ResourceLoader, ResourceSaver, ResourceUID, ScriptLanguage, ShaderIncludeDB, TextServerManager, ThemeDB, TileData, Time, TranslationServer, TreeItem, UndoRedo, UniformSetCacheRD, WorkerThreadPool, XRServer, XRVRS
 
 Base class for all other classes in the engine.
 
 ## Description
 
-An advanced [Variant](class_variant.md#class-variant) type. All classes in the engine inherit from Object. Each class may define new properties, methods or signals, which are available to all inheriting classes. For example, a [Sprite2D](class_sprite2d.md#class-sprite2d) instance is able to call [Node.add_child()](class_node.md#class-node-method-add-child) because it inherits from [Node](class_node.md#class-node).
+An advanced Variant type. All classes in the engine inherit from Object. Each class may define new properties, methods or signals, which are available to all inheriting classes. For example, a Sprite2D instance is able to call Node.add_child() because it inherits from Node.
 
 You can create new instances, using `Object.new()` in GDScript, or `new GodotObject` in C#.
 
-To delete an Object instance, call free(). This is necessary for most classes inheriting Object, because they do not manage memory on their own, and will otherwise cause memory leaks when no longer in use. There are a few classes that perform memory management. For example, [RefCounted](class_refcounted.md#class-refcounted) (and by extension [Resource](class_resource.md#class-resource)) deletes itself when no longer referenced, and [Node](class_node.md#class-node) deletes its children when freed.
+To delete an Object instance, call free(). This is necessary for most classes inheriting Object, because they do not manage memory on their own, and will otherwise cause memory leaks when no longer in use. There are a few classes that perform memory management. For example, RefCounted (and by extension Resource) deletes itself when no longer referenced, and Node deletes its children when freed.
 
-Objects can have a [Script](class_script.md#class-script) attached to them. Once the [Script](class_script.md#class-script) is instantiated, it effectively acts as an extension to the base class, allowing it to define and inherit new properties, methods and signals.
+Objects can have a Script attached to them. Once the Script is instantiated, it effectively acts as an extension to the base class, allowing it to define and inherit new properties, methods and signals.
 
-Inside a [Script](class_script.md#class-script), \_get_property_list() may be overridden to customize properties in several ways. This allows them to be available to the editor, display as lists of options, sub-divide into groups, save on disk, etc. Scripting languages offer easier ways to customize properties, such as with the [@GDScript.@export](class_@gdscript.md#class-gdscript-annotation-export) annotation.
+Inside a Script, \_get_property_list() may be overridden to customize properties in several ways. This allows them to be available to the editor, display as lists of options, sub-divide into groups, save on disk, etc. Scripting languages offer easier ways to customize properties, such as with the @GDScript.@export annotation.
 
 Godot is very dynamic. An object's script, and therefore its properties, methods and signals, can be changed at run-time. Because of this, there can be occasions where, for example, a property required by a method may not exist. To prevent run-time errors, see methods such as set(), get(), call(), has_method(), has_signal(), etc. Note that these methods are **much** slower than direct references.
 
@@ -28,15 +28,15 @@ print("tree_entered" in node) # Prints true
 print("unknown" in node)      # Prints false
 ```
 
-Notifications are [int](class_int.md#class-int) constants commonly sent and received by objects. For example, on every rendered frame, the [SceneTree](class_scenetree.md#class-scenetree) notifies nodes inside the tree with a [Node.NOTIFICATION_PROCESS](class_node.md#class-node-constant-notification-process). The nodes receive it and may call [Node._process()](class_node.md#class-node-private-method-process) to update. To make use of notifications, see notification() and \_notification().
+Notifications are int constants commonly sent and received by objects. For example, on every rendered frame, the SceneTree notifies nodes inside the tree with a Node.NOTIFICATION_PROCESS. The nodes receive it and may call Node._process() to update. To make use of notifications, see notification() and \_notification().
 
 Lastly, every object can also contain metadata (data about data). set_meta() can be useful to store information that the object itself does not depend on. To keep your code clean, making excessive use of metadata is discouraged.
 
-**Note:** Unlike references to a [RefCounted](class_refcounted.md#class-refcounted), references to an object stored in a variable can become invalid without being set to `null`. To check if an object has been deleted, do *not* compare it against `null`. Instead, use [@GlobalScope.is_instance_valid()](class_@globalscope.md#class-globalscope-method-is-instance-valid). It's also recommended to inherit from [RefCounted](class_refcounted.md#class-refcounted) for classes storing data instead of **Object**.
+**Note:** Unlike references to a RefCounted, references to an object stored in a variable can become invalid without being set to `null`. To check if an object has been deleted, do *not* compare it against `null`. Instead, use @GlobalScope.is_instance_valid(). It's also recommended to inherit from RefCounted for classes storing data instead of **Object**.
 
-**Note:** The `script` is not exposed like most properties. To set or get an object's [Script](class_script.md#class-script) in code, use set_script() and get_script(), respectively.
+**Note:** The `script` is not exposed like most properties. To set or get an object's Script in code, use set_script() and get_script(), respectively.
 
-**Note:** In a boolean context, an **Object** will evaluate to `false` if it is equal to `null` or it has been freed. Otherwise, an **Object** will always evaluate to `true`. See also [@GlobalScope.is_instance_valid()](class_@globalscope.md#class-globalscope-method-is-instance-valid).
+**Note:** In a boolean context, an **Object** will evaluate to `false` if it is equal to `null` or it has been freed. Otherwise, an **Object** will always evaluate to `true`. See also @GlobalScope.is_instance_valid().
 
 ## Tutorials
 
@@ -46,69 +46,70 @@ Lastly, every object can also contain metadata (data about data). set_meta() can
 
 ## Methods
 
-| [Variant](class_variant.md#class-variant)                                               | \_get(property: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                 |
-|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_property_list()                                                                                                                                                                                                 |
-|                                                                                         | \_init()                                                                                                                                                                                                                           |
-| [Variant](class_variant.md#class-variant)                                               | \_iter_get(iter: [Variant](class_variant.md#class-variant))                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                                        | \_iter_init(iter: [Array](class_array.md#class-array))                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                        | \_iter_next(iter: [Array](class_array.md#class-array))                                                                                                                                                                        |
-|                                                                                         | \_notification(what: [int](class_int.md#class-int))                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                        | \_property_can_revert(property: [StringName](class_stringname.md#class-stringname))                                                                                                                                 |
-| [Variant](class_variant.md#class-variant)                                               | \_property_get_revert(property: [StringName](class_stringname.md#class-stringname))                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                        | \_set(property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))                                                                                                               |
-| [String](class_string.md#class-string)                                                  | \_to_string()                                                                                                                                                                                                                 |
-|                                                                                         | \_validate_property(property: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                                                     |
-|                                                                                         | add_user_signal(signal: [String](class_string.md#class-string), arguments: [Array](class_array.md#class-array) = [])                                                                                                            |
-| [Variant](class_variant.md#class-variant)                                               | call(method: [StringName](class_stringname.md#class-stringname), ...)                                                                                                                                                                      |
-| [Variant](class_variant.md#class-variant)                                               | call_deferred(method: [StringName](class_stringname.md#class-stringname), ...)                                                                                                                                                    |
-| [Variant](class_variant.md#class-variant)                                               | callv(method: [StringName](class_stringname.md#class-stringname), arg_array: [Array](class_array.md#class-array))                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                                        | can_translate_messages()                                                                                                                                                                                                 |
-|                                                                                         | cancel_free()                                                                                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | connect(signal: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable), flags: [int](class_int.md#class-int) = 0)                                                                   |
-|                                                                                         | disconnect(signal: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable))                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | emit_signal(signal: [StringName](class_stringname.md#class-stringname), ...)                                                                                                                                                        |
-|                                                                                         | free()                                                                                                                                                                                                                                     |
-| [Variant](class_variant.md#class-variant)                                               | get(property: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                                  | get_class()                                                                                                                                                                                                                           |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_incoming_connections()                                                                                                                                                                                             |
-| [Variant](class_variant.md#class-variant)                                               | get_indexed(property_path: [NodePath](class_nodepath.md#class-nodepath))                                                                                                                                                            |
-| [int](class_int.md#class-int)                                                           | get_instance_id()                                                                                                                                                                                                               |
-| [Variant](class_variant.md#class-variant)                                               | get_meta(name: [StringName](class_stringname.md#class-stringname), default: [Variant](class_variant.md#class-variant) = null)                                                                                                          |
-| [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] | get_meta_list()                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                                           | get_method_argument_count(method: [StringName](class_stringname.md#class-stringname))                                                                                                                                 |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_method_list()                                                                                                                                                                                                               |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_property_list()                                                                                                                                                                                                           |
-| [Variant](class_variant.md#class-variant)                                               | get_script()                                                                                                                                                                                                                         |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_signal_connection_list(signal: [StringName](class_stringname.md#class-stringname))                                                                                                                               |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_signal_list()                                                                                                                                                                                                               |
-| [StringName](class_stringname.md#class-stringname)                                      | get_translation_domain()                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                        | has_connections(signal: [StringName](class_stringname.md#class-stringname))                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | has_meta(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | has_method(method: [StringName](class_stringname.md#class-stringname))                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | has_signal(signal: [StringName](class_stringname.md#class-stringname))                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | has_user_signal(signal: [StringName](class_stringname.md#class-stringname))                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | is_blocking_signals()                                                                                                                                                                                                       |
-| [bool](class_bool.md#class-bool)                                                        | is_class(class: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                                        | is_connected(signal: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable))                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                        | is_queued_for_deletion()                                                                                                                                                                                                 |
-|                                                                                         | notification(what: [int](class_int.md#class-int), reversed: [bool](class_bool.md#class-bool) = false)                                                                                                                              |
-|                                                                                         | notify_property_list_changed()                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | property_can_revert(property: [StringName](class_stringname.md#class-stringname))                                                                                                                                           |
-| [Variant](class_variant.md#class-variant)                                               | property_get_revert(property: [StringName](class_stringname.md#class-stringname))                                                                                                                                           |
-|                                                                                         | remove_meta(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                               |
-|                                                                                         | remove_user_signal(signal: [StringName](class_stringname.md#class-stringname))                                                                                                                                               |
-|                                                                                         | set(property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))                                                                                                                         |
-|                                                                                         | set_block_signals(enable: [bool](class_bool.md#class-bool))                                                                                                                                                                   |
-|                                                                                         | set_deferred(property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))                                                                                                       |
-|                                                                                         | set_indexed(property_path: [NodePath](class_nodepath.md#class-nodepath), value: [Variant](class_variant.md#class-variant))                                                                                                          |
-|                                                                                         | set_message_translation(enable: [bool](class_bool.md#class-bool))                                                                                                                                                       |
-|                                                                                         | set_meta(name: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))                                                                                                                   |
-|                                                                                         | set_script(script: [Variant](class_variant.md#class-variant))                                                                                                                                                                        |
-|                                                                                         | set_translation_domain(domain: [StringName](class_stringname.md#class-stringname))                                                                                                                                       |
-| [String](class_string.md#class-string)                                                  | to_string()                                                                                                                                                                                                                           |
-| [String](class_string.md#class-string)                                                  | tr(message: [StringName](class_stringname.md#class-stringname), context: [StringName](class_stringname.md#class-stringname) = &"")                                                                                                           |
-| [String](class_string.md#class-string)                                                  | tr_n(message: [StringName](class_stringname.md#class-stringname), plural_message: [StringName](class_stringname.md#class-stringname), n: [int](class_int.md#class-int), context: [StringName](class_stringname.md#class-stringname) = &"") |
+| | |
+|---|---|
+| Variant | \_get(property: StringName) virtual |
+| Array[Dictionary] | \_get_property_list() virtual |
+| void | \_init() virtual |
+| Variant | \_iter_get(iter: Variant) virtual |
+| bool | \_iter_init(iter: Array) virtual |
+| bool | \_iter_next(iter: Array) virtual |
+| void | \_notification(what: int) virtual |
+| bool | \_property_can_revert(property: StringName) virtual |
+| Variant | \_property_get_revert(property: StringName) virtual |
+| bool | \_set(property: StringName, value: Variant) virtual |
+| String | \_to_string() virtual |
+| void | \_validate_property(property: Dictionary) virtual |
+| void | add_user_signal(signal: String, arguments: Array = []) |
+| Variant | call(method: StringName, ...) vararg |
+| Variant | call_deferred(method: StringName, ...) vararg |
+| Variant | callv(method: StringName, arg_array: Array) |
+| bool | can_translate_messages() const |
+| void | cancel_free() |
+| Error | connect(signal: StringName, callable: Callable, flags: int = 0) |
+| void | disconnect(signal: StringName, callable: Callable) |
+| Error | emit_signal(signal: StringName, ...) vararg |
+| void | free() |
+| Variant | get(property: StringName) const |
+| String | get_class() const |
+| Array[Dictionary] | get_incoming_connections() const |
+| Variant | get_indexed(property_path: NodePath) const |
+| int | get_instance_id() const |
+| Variant | get_meta(name: StringName, default: Variant = null) const |
+| Array[StringName] | get_meta_list() const |
+| int | get_method_argument_count(method: StringName) const |
+| Array[Dictionary] | get_method_list() const |
+| Array[Dictionary] | get_property_list() const |
+| Variant | get_script() const |
+| Array[Dictionary] | get_signal_connection_list(signal: StringName) const |
+| Array[Dictionary] | get_signal_list() const |
+| StringName | get_translation_domain() const |
+| bool | has_connections(signal: StringName) const |
+| bool | has_meta(name: StringName) const |
+| bool | has_method(method: StringName) const |
+| bool | has_signal(signal: StringName) const |
+| bool | has_user_signal(signal: StringName) const |
+| bool | is_blocking_signals() const |
+| bool | is_class(class: StringName) const |
+| bool | is_connected(signal: StringName, callable: Callable) const |
+| bool | is_queued_for_deletion() const |
+| void | notification(what: int, reversed: bool = false) |
+| void | notify_property_list_changed() |
+| bool | property_can_revert(property: StringName) const |
+| Variant | property_get_revert(property: StringName) const |
+| void | remove_meta(name: StringName) |
+| void | remove_user_signal(signal: StringName) |
+| void | set(property: StringName, value: Variant) |
+| void | set_block_signals(enable: bool) |
+| void | set_deferred(property: StringName, value: Variant) |
+| void | set_indexed(property_path: NodePath, value: Variant) |
+| void | set_message_translation(enable: bool) |
+| void | set_meta(name: StringName, value: Variant) |
+| void | set_script(script: Variant) |
+| void | set_translation_domain(domain: StringName) |
+| String | to_string() |
+| String | tr(message: StringName, context: StringName = &"") const |
+| String | tr_n(message: StringName, plural_message: StringName, n: int, context: StringName = &"") const |
 
 ---
 
@@ -134,11 +135,11 @@ flags **ConnectFlags**:
 
 ConnectFlags **CONNECT_DEFERRED** = `1`
 
-Deferred connections trigger their [Callable](class_callable.md#class-callable)s on idle time (at the end of the frame), rather than instantly.
+Deferred connections trigger their Callables on idle time (at the end of the frame), rather than instantly.
 
 ConnectFlags **CONNECT_PERSIST** = `2`
 
-Persisting connections are stored when the object is serialized (such as when using [PackedScene.pack()](class_packedscene.md#class-packedscene-method-pack)). In the editor, connections created through the Signals dock are always persisting.
+Persisting connections are stored when the object is serialized (such as when using PackedScene.pack()). In the editor, connections created through the Signals dock are always persisting.
 
 **Note:** Connections to lambda functions (that is, when the function code is embedded in the connect() call) cannot be made persistent.
 
@@ -148,11 +149,11 @@ One-shot connections disconnect themselves after emission.
 
 ConnectFlags **CONNECT_REFERENCE_COUNTED** = `8`
 
-Reference-counted connections can be assigned to the same [Callable](class_callable.md#class-callable) multiple times. Each disconnection decreases the internal counter. The signal fully disconnects only when the counter reaches 0.
+Reference-counted connections can be assigned to the same Callable multiple times. Each disconnection decreases the internal counter. The signal fully disconnects only when the counter reaches 0.
 
 ConnectFlags **CONNECT_APPEND_SOURCE_OBJECT** = `16`
 
-On signal emission, the source object is automatically appended after the original arguments of the signal, regardless of the connected [Callable](class_callable.md#class-callable)'s unbinds which affect only the original arguments of the signal (see [Callable.unbind()](class_callable.md#class-callable-method-unbind), [Callable.get_unbound_arguments_count()](class_callable.md#class-callable-method-get-unbound-arguments-count)).
+On signal emission, the source object is automatically appended after the original arguments of the signal, regardless of the connected Callable's unbinds which affect only the original arguments of the signal (see Callable.unbind(), Callable.get_unbound_arguments_count()).
 
 ```gdscript
 extends Object
@@ -187,13 +188,13 @@ Notification received when the object finishes hot reloading. This notification 
 
 ## Method Descriptions
 
-[Variant](class_variant.md#class-variant) **\_get**(property: [StringName](class_stringname.md#class-stringname))
+Variant **\_get**(property: StringName) virtual
 
 Override this method to customize the behavior of get(). Should return the given `property`'s value, or `null` if the `property` should be handled normally.
 
 Combined with \_set() and \_get_property_list(), this method allows defining custom properties, which is particularly useful for editor plugins.
 
-**Note:** This method is not called when getting built-in properties of an object, including properties defined with [@GDScript.@export](class_@gdscript.md#class-gdscript-annotation-export).
+**Note:** This method is not called when getting built-in properties of an object, including properties defined with @GDScript.@export.
 
 GDScript
 
@@ -242,11 +243,11 @@ public override Godot.Collections.Array<Godot.Collections.Dictionary> _GetProper
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_property_list**()
+Array[Dictionary] **\_get_property_list**() virtual
 
 Override this method to provide a custom list of additional properties to handle by the engine.
 
-Should return a property list, as an [Array](class_array.md#class-array) of dictionaries. The result is added to the array of get_property_list(), and should be formatted in the same way. Each [Dictionary](class_dictionary.md#class-dictionary) must at least contain the `name` and `type` entries.
+Should return a property list, as an Array of dictionaries. The result is added to the array of get_property_list(), and should be formatted in the same way. Each Dictionary must at least contain the `name` and `type` entries.
 
 You can use \_property_can_revert() and \_property_get_revert() to customize the default values of the properties added by this method.
 
@@ -358,9 +359,9 @@ public partial class MyNode : Node
 }
 ```
 
-**Note:** This method is intended for advanced purposes. For most common use cases, the scripting languages offer easier ways to handle properties. See [@GDScript.@export](class_@gdscript.md#class-gdscript-annotation-export), [@GDScript.@export_enum](class_@gdscript.md#class-gdscript-annotation-export-enum), [@GDScript.@export_group](class_@gdscript.md#class-gdscript-annotation-export-group), etc. If you want to customize exported properties, use \_validate_property().
+**Note:** This method is intended for advanced purposes. For most common use cases, the scripting languages offer easier ways to handle properties. See @GDScript.@export, @GDScript.@export_enum, @GDScript.@export_group, etc. If you want to customize exported properties, use \_validate_property().
 
-**Note:** If the object's script is not [@GDScript.@tool](class_@gdscript.md#class-gdscript-annotation-tool), this method will not be called in the editor.
+**Note:** If the object's script is not @GDScript.@tool, this method will not be called in the editor.
 
 **Note:** Unlike other virtual methods, this method is called automatically for every script that overrides it. This means that the base implementation should not be called via `super` in GDScript or its equivalents in other languages. The bottom-most sub-class will be called first, with subsequent calls ascending the class hierarchy.
 
@@ -368,23 +369,23 @@ public partial class MyNode : Node
 
 ---
 
- **\_init**()
+void **\_init**() virtual
 
 Called when the object's script is instantiated, oftentimes after the object is initialized in memory (through `Object.new()` in GDScript, or `new GodotObject` in C#). It can be also defined to take in parameters. This method is similar to a constructor in most programming languages.
 
-**Note:** If \_init() is defined with *required* parameters, the Object with script may only be created directly. If any other means (such as [PackedScene.instantiate()](class_packedscene.md#class-packedscene-method-instantiate) or [Node.duplicate()](class_node.md#class-node-method-duplicate)) are used, the script's initialization will fail.
+**Note:** If \_init() is defined with *required* parameters, the Object with script may only be created directly. If any other means (such as PackedScene.instantiate() or Node.duplicate()) are used, the script's initialization will fail.
 
 ---
 
-[Variant](class_variant.md#class-variant) **\_iter_get**(iter: [Variant](class_variant.md#class-variant))
+Variant **\_iter_get**(iter: Variant) virtual
 
-Returns the current iterable value. `iter` stores the iteration state, but unlike \_iter_init() and \_iter_next() the state is supposed to be read-only, so there is no [Array](class_array.md#class-array) wrapper.
+Returns the current iterable value. `iter` stores the iteration state, but unlike \_iter_init() and \_iter_next() the state is supposed to be read-only, so there is no Array wrapper.
 
-**Tip:** In GDScript, you can use a subtype of [Variant](class_variant.md#class-variant) as the return type for \_iter_get(). The specified type will be used to set the type of the iterator variable in `for` loops, enhancing type safety.
+**Tip:** In GDScript, you can use a subtype of Variant as the return type for \_iter_get(). The specified type will be used to set the type of the iterator variable in `for` loops, enhancing type safety.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_iter_init**(iter: [Array](class_array.md#class-array))
+bool **\_iter_init**(iter: Array) virtual
 
 Initializes the iterator. `iter` stores the iteration state. Since GDScript does not support passing arguments by reference, a single-element array is used as a wrapper. Returns `true` so long as the iterator has not reached the end.
 
@@ -421,13 +422,13 @@ See also [online docs](../tutorials/scripting/gdscript/gdscript_advanced.html#cu
 
 ---
 
-[bool](class_bool.md#class-bool) **\_iter_next**(iter: [Array](class_array.md#class-array))
+bool **\_iter_next**(iter: Array) virtual
 
 Moves the iterator to the next iteration. `iter` stores the iteration state. Since GDScript does not support passing arguments by reference, a single-element array is used as a wrapper. Returns `true` so long as the iterator has not reached the end.
 
 ---
 
- **\_notification**(what: [int](class_int.md#class-int))
+void **\_notification**(what: int) virtual
 
 Called when the object receives a notification, which can be identified in `what` by comparing it with a constant. See also notification().
 
@@ -451,13 +452,13 @@ public override void _Notification(int what)
 }
 ```
 
-**Note:** The base **Object** defines a few notifications (NOTIFICATION_POSTINITIALIZE and NOTIFICATION_PREDELETE). Inheriting classes such as [Node](class_node.md#class-node) define a lot more notifications, which are also received by this method.
+**Note:** The base **Object** defines a few notifications (NOTIFICATION_POSTINITIALIZE and NOTIFICATION_PREDELETE). Inheriting classes such as Node define a lot more notifications, which are also received by this method.
 
 **Note:** Unlike other virtual methods, this method is called automatically for every script that overrides it. This means that the base implementation should not be called via `super` in GDScript or its equivalents in other languages. Call order depends on the `reversed` argument of notification() and varies between different notifications. Most notifications are sent in the forward order (i.e. Object class first, most derived class last).
 
 ---
 
-[bool](class_bool.md#class-bool) **\_property_can_revert**(property: [StringName](class_stringname.md#class-stringname))
+bool **\_property_can_revert**(property: StringName) virtual
 
 Override this method to customize the given `property`'s revert behavior. Should return `true` if the `property` has a custom default value and is revertible in the Inspector dock. Use \_property_get_revert() to specify the `property`'s default value.
 
@@ -467,7 +468,7 @@ Override this method to customize the given `property`'s revert behavior. Should
 
 ---
 
-[Variant](class_variant.md#class-variant) **\_property_get_revert**(property: [StringName](class_stringname.md#class-stringname))
+Variant **\_property_get_revert**(property: StringName) virtual
 
 Override this method to customize the given `property`'s revert behavior. Should return the default value for the `property`. If the default value differs from the `property`'s current value, a revert icon is displayed in the Inspector dock.
 
@@ -477,13 +478,13 @@ Override this method to customize the given `property`'s revert behavior. Should
 
 ---
 
-[bool](class_bool.md#class-bool) **\_set**(property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+bool **\_set**(property: StringName, value: Variant) virtual
 
 Override this method to customize the behavior of set(). Should set the `property` to `value` and return `true`, or `false` if the `property` should be handled normally. The *exact* way to set the `property` is up to this method's implementation.
 
 Combined with \_get() and \_get_property_list(), this method allows defining custom properties, which is particularly useful for editor plugins.
 
-**Note:** This method is not called when setting built-in properties of an object, including properties defined with [@GDScript.@export](class_@gdscript.md#class-gdscript-annotation-export).
+**Note:** This method is not called when setting built-in properties of an object, including properties defined with @GDScript.@export.
 
 GDScript
 
@@ -537,9 +538,9 @@ public override Godot.Collections.Array<Godot.Collections.Dictionary> _GetProper
 
 ---
 
-[String](class_string.md#class-string) **\_to_string**()
+String **\_to_string**() virtual
 
-Override this method to customize the return value of to_string(), and therefore the object's representation as a [String](class_string.md#class-string).
+Override this method to customize the return value of to_string(), and therefore the object's representation as a String.
 
 ```gdscript
 func _to_string():
@@ -552,7 +553,7 @@ func _init():
 
 ---
 
- **\_validate_property**(property: [Dictionary](class_dictionary.md#class-dictionary))
+void **\_validate_property**(property: Dictionary) virtual
 
 Override this method to customize existing properties. Every property info goes through this method, except properties added with \_get_property_list(). The dictionary contents is the same as in \_get_property_list().
 
@@ -608,9 +609,9 @@ public partial class MyNode : Node
 
 ---
 
- **add_user_signal**(signal: [String](class_string.md#class-string), arguments: [Array](class_array.md#class-array) = [])
+void **add_user_signal**(signal: String, arguments: Array = [])
 
-Adds a user-defined signal named `signal`. Optional arguments for the signal can be added as an [Array](class_array.md#class-array) of dictionaries, each defining a `name` [String](class_string.md#class-string) and a `type` [int](class_int.md#class-int) (see [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type)). See also has_user_signal() and remove_user_signal().
+Adds a user-defined signal named `signal`. Optional arguments for the signal can be added as an Array of dictionaries, each defining a `name` String and a `type` int (see Variant.Type). See also has_user_signal() and remove_user_signal().
 
 GDScript
 
@@ -641,7 +642,7 @@ AddUserSignal("Hurt",
 
 ---
 
-[Variant](class_variant.md#class-variant) **call**(method: [StringName](class_stringname.md#class-stringname), ...)
+Variant **call**(method: StringName, ...) vararg
 
 Calls the `method` on the object and returns the result. This method supports a variable number of arguments, so parameters can be passed as a comma separated list.
 
@@ -659,11 +660,11 @@ var node = new Node3D();
 node.Call(Node3D.MethodName.Rotate, new Vector3(1f, 0f, 0f), 1.571f);
 ```
 
-**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[Variant](class_variant.md#class-variant) **call_deferred**(method: [StringName](class_stringname.md#class-stringname), ...)
+Variant **call_deferred**(method: StringName, ...) vararg
 
 Calls the `method` on the object during idle time. Always returns `null`, **not** the method's result.
 
@@ -687,11 +688,11 @@ node.CallDeferred(Node3D.MethodName.Rotate, new Vector3(1f, 0f, 0f), 1.571f);
 
 For methods that are deferred from the same thread, the order of execution at idle time is identical to the order in which `call_deferred` was called.
 
-See also [Callable.call_deferred()](class_callable.md#class-callable-method-call-deferred).
+See also Callable.call_deferred().
 
-**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new StringName on each call.
 
-**Note:** If you're looking to delay the function call by a frame, refer to the [SceneTree.process_frame](class_scenetree.md#class-scenetree-signal-process-frame) and [SceneTree.physics_frame](class_scenetree.md#class-scenetree-signal-physics-frame) signals.
+**Note:** If you're looking to delay the function call by a frame, refer to the SceneTree.process_frame and SceneTree.physics_frame signals.
 
 ```gdscript
 var node = Node3D.new()
@@ -704,7 +705,7 @@ get_tree().process_frame.connect(callable, CONNECT_ONE_SHOT)
 
 ---
 
-[Variant](class_variant.md#class-variant) **callv**(method: [StringName](class_stringname.md#class-stringname), arg_array: [Array](class_array.md#class-array))
+Variant **callv**(method: StringName, arg_array: Array)
 
 Calls the `method` on the object and returns the result. Unlike call(), this method expects all parameters to be contained inside `arg_array`.
 
@@ -722,47 +723,47 @@ var node = new Node3D();
 node.Callv(Node3D.MethodName.Rotate, [new Vector3(1f, 0f, 0f), 1.571f]);
 ```
 
-**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[bool](class_bool.md#class-bool) **can_translate_messages**()
+bool **can_translate_messages**() const
 
 Returns `true` if the object is allowed to translate messages with tr() and tr_n(). See also set_message_translation().
 
 ---
 
- **cancel_free**()
+void **cancel_free**()
 
 If this method is called during NOTIFICATION_PREDELETE, this object will reject being freed and will remain allocated. This is mostly an internal function used for error handling to avoid the user from freeing objects when they are not intended to.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **connect**(signal: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable), flags: [int](class_int.md#class-int) = 0)
+Error **connect**(signal: StringName, callable: Callable, flags: int = 0)
 
 Connects a `signal` by name to a `callable`. Optional `flags` can be also added to configure the connection's behavior (see ConnectFlags constants).
 
-A signal can only be connected once to the same [Callable](class_callable.md#class-callable). If the signal is already connected, this method returns [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) and generates an error, unless the signal is connected with CONNECT_REFERENCE_COUNTED. To prevent this, use is_connected() first to check for existing connections.
+A signal can only be connected once to the same Callable. If the signal is already connected, this method returns @GlobalScope.ERR_INVALID_PARAMETER and generates an error, unless the signal is connected with CONNECT_REFERENCE_COUNTED. To prevent this, use is_connected() first to check for existing connections.
 
 **Note:** If the `callable`'s object is freed, the connection will be lost.
 
-**Note:** In GDScript, it is generally recommended to connect signals with [Signal.connect()](class_signal.md#class-signal-method-connect) instead.
+**Note:** In GDScript, it is generally recommended to connect signals with Signal.connect() instead.
 
 **Note:** This method, and all other signal-related methods, are thread-safe.
 
 ---
 
- **disconnect**(signal: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable))
+void **disconnect**(signal: StringName, callable: Callable)
 
 Disconnects a `signal` by name from a given `callable`. If the connection does not exist, generates an error. Use is_connected() to make sure that the connection exists.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **emit_signal**(signal: [StringName](class_stringname.md#class-stringname), ...)
+Error **emit_signal**(signal: StringName, ...) vararg
 
 Emits the given `signal` by name. The signal must exist, so it should be a built-in signal of this class or one of its inherited classes, or a user-defined signal (see add_user_signal()). This method supports a variable number of arguments, so parameters can be passed as a comma separated list.
 
-Returns [@GlobalScope.ERR_UNAVAILABLE](class_@globalscope.md#class-globalscope-constant-err-unavailable) if `signal` does not exist or the parameters are invalid.
+Returns @GlobalScope.ERR_UNAVAILABLE if `signal` does not exist or the parameters are invalid.
 
 GDScript
 
@@ -778,19 +779,19 @@ EmitSignal(SignalName.Hit, "sword", 100);
 EmitSignal(SignalName.GameOver);
 ```
 
-**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot signals. Prefer using the names exposed in the `SignalName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot signals. Prefer using the names exposed in the `SignalName` class to avoid allocating a new StringName on each call.
 
 ---
 
- **free**()
+void **free**()
 
-Deletes the object from memory. Pre-existing references to the object become invalid, and any attempt to access them will result in a runtime error. Checking the references with [@GlobalScope.is_instance_valid()](class_@globalscope.md#class-globalscope-method-is-instance-valid) will return `false`. This is equivalent to the `memdelete` function in GDExtension C++.
+Deletes the object from memory. Pre-existing references to the object become invalid, and any attempt to access them will result in a runtime error. Checking the references with @GlobalScope.is_instance_valid() will return `false`. This is equivalent to the `memdelete` function in GDExtension C++.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get**(property: [StringName](class_stringname.md#class-stringname))
+Variant **get**(property: StringName) const
 
-Returns the [Variant](class_variant.md#class-variant) value of the given `property`. If the `property` does not exist, this method returns `null`.
+Returns the Variant value of the given `property`. If the `property` does not exist, this method returns `null`.
 
 GDScript
 
@@ -808,31 +809,31 @@ node.Rotation = 1.5f;
 var a = node.Get(Node2D.PropertyName.Rotation); // a is 1.5
 ```
 
-**Note:** In C#, `property` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `property` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[String](class_string.md#class-string) **get_class**()
+String **get_class**() const
 
-Returns the object's built-in class name, as a [String](class_string.md#class-string). See also is_class().
+Returns the object's built-in class name, as a String. See also is_class().
 
 **Note:** This method ignores `class_name` declarations. If this object's script has defined a `class_name`, the base, built-in class name is returned instead.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_incoming_connections**()
+Array[Dictionary] **get_incoming_connections**() const
 
-Returns an [Array](class_array.md#class-array) of signal connections received by this object. Each connection is represented as a [Dictionary](class_dictionary.md#class-dictionary) that contains three entries:
+Returns an Array of signal connections received by this object. Each connection is represented as a Dictionary that contains three entries:
 
-- `signal` is a reference to the [Signal](class_signal.md#class-signal);
-- `callable` is a reference to the [Callable](class_callable.md#class-callable);
+- `signal` is a reference to the Signal;
+- `callable` is a reference to the Callable;
 - `flags` is a combination of ConnectFlags.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_indexed**(property_path: [NodePath](class_nodepath.md#class-nodepath))
+Variant **get_indexed**(property_path: NodePath) const
 
-Gets the object's property indexed by the given `property_path`. The path should be a [NodePath](class_nodepath.md#class-nodepath) relative to the current object and can use the colon character (`:`) to access nested properties.
+Gets the object's property indexed by the given `property_path`. The path should be a NodePath relative to the current object and can use the colon character (`:`) to access nested properties.
 
 **Examples:** `"position:x"` or `"material:next_pass:blend_mode"`.
 
@@ -854,151 +855,151 @@ var a = node.GetIndexed("position");   // a is Vector2(5, -10)
 var b = node.GetIndexed("position:y"); // b is -10
 ```
 
-**Note:** In C#, `property_path` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `property_path` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new StringName on each call.
 
-**Note:** This method does not support actual paths to nodes in the [SceneTree](class_scenetree.md#class-scenetree), only sub-property paths. In the context of nodes, use [Node.get_node_and_resource()](class_node.md#class-node-method-get-node-and-resource) instead.
+**Note:** This method does not support actual paths to nodes in the SceneTree, only sub-property paths. In the context of nodes, use Node.get_node_and_resource() instead.
 
 ---
 
-[int](class_int.md#class-int) **get_instance_id**()
+int **get_instance_id**() const
 
-Returns the object's unique instance ID. This ID can be saved in [EncodedObjectAsID](class_encodedobjectasid.md#class-encodedobjectasid), and can be used to retrieve this object instance with [@GlobalScope.instance_from_id()](class_@globalscope.md#class-globalscope-method-instance-from-id).
+Returns the object's unique instance ID. This ID can be saved in EncodedObjectAsID, and can be used to retrieve this object instance with @GlobalScope.instance_from_id().
 
 **Note:** This ID is only useful during the current session. It won't correspond to a similar object if the ID is sent over a network, or loaded from a file at a later time.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_meta**(name: [StringName](class_stringname.md#class-stringname), default: [Variant](class_variant.md#class-variant) = null)
+Variant **get_meta**(name: StringName, default: Variant = null) const
 
 Returns the object's metadata value for the given entry `name`. If the entry does not exist, returns `default`. If `default` is `null`, an error is also generated.
 
-**Note:** A metadata's name must be a valid identifier as per [StringName.is_valid_identifier()](class_stringname.md#class-stringname-method-is-valid-identifier) method.
+**Note:** A metadata's name must be a valid identifier as per StringName.is_valid_identifier() method.
 
 **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
 
 ---
 
-[Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] **get_meta_list**()
+Array[StringName] **get_meta_list**() const
 
-Returns the object's metadata entry names as an [Array](class_array.md#class-array) of [StringName](class_stringname.md#class-stringname)s.
+Returns the object's metadata entry names as an Array of StringNames.
 
 ---
 
-[int](class_int.md#class-int) **get_method_argument_count**(method: [StringName](class_stringname.md#class-stringname))
+int **get_method_argument_count**(method: StringName) const
 
 Returns the number of arguments of the given `method` by name.
 
-**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_method_list**()
+Array[Dictionary] **get_method_list**() const
 
-Returns this object's methods and their signatures as an [Array](class_array.md#class-array) of dictionaries. Each [Dictionary](class_dictionary.md#class-dictionary) contains the following entries:
+Returns this object's methods and their signatures as an Array of dictionaries. Each Dictionary contains the following entries:
 
-- `name` is the name of the method, as a [String](class_string.md#class-string);
-- `args` is an [Array](class_array.md#class-array) of dictionaries representing the arguments;
-- `default_args` is the default arguments as an [Array](class_array.md#class-array) of variants;
-- `flags` is a combination of [MethodFlags](class_@globalscope.md#enum-globalscope-methodflags);
-- `id` is the method's internal identifier [int](class_int.md#class-int);
-- `return` is the returned value, as a [Dictionary](class_dictionary.md#class-dictionary);
+- `name` is the name of the method, as a String;
+- `args` is an Array of dictionaries representing the arguments;
+- `default_args` is the default arguments as an Array of variants;
+- `flags` is a combination of MethodFlags;
+- `id` is the method's internal identifier int;
+- `return` is the returned value, as a Dictionary;
 
 **Note:** The dictionaries of `args` and `return` are formatted identically to the results of get_property_list(), although not all entries are used.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_property_list**()
+Array[Dictionary] **get_property_list**() const
 
-Returns the object's property list as an [Array](class_array.md#class-array) of dictionaries. Each [Dictionary](class_dictionary.md#class-dictionary) contains the following entries:
+Returns the object's property list as an Array of dictionaries. Each Dictionary contains the following entries:
 
-- `name` is the property's name, as a [String](class_string.md#class-string);
-- `class_name` is an empty [StringName](class_stringname.md#class-stringname), unless the property is [@GlobalScope.TYPE_OBJECT](class_@globalscope.md#class-globalscope-constant-type-object) and it inherits from a class;
-- `type` is the property's type, as an [int](class_int.md#class-int) (see [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type));
-- `hint` is *how* the property is meant to be edited (see [PropertyHint](class_@globalscope.md#enum-globalscope-propertyhint));
-- `hint_string` depends on the hint (see [PropertyHint](class_@globalscope.md#enum-globalscope-propertyhint));
-- `usage` is a combination of [PropertyUsageFlags](class_@globalscope.md#enum-globalscope-propertyusageflags).
+- `name` is the property's name, as a String;
+- `class_name` is an empty StringName, unless the property is @GlobalScope.TYPE_OBJECT and it inherits from a class;
+- `type` is the property's type, as an int (see Variant.Type);
+- `hint` is *how* the property is meant to be edited (see PropertyHint);
+- `hint_string` depends on the hint (see PropertyHint);
+- `usage` is a combination of PropertyUsageFlags.
 
 **Note:** In GDScript, all class members are treated as properties. In C# and GDExtension, it may be necessary to explicitly mark class members as Godot properties using decorators or attributes.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_script**()
+Variant **get_script**() const
 
-Returns the object's [Script](class_script.md#class-script) instance, or `null` if no script is attached.
+Returns the object's Script instance, or `null` if no script is attached.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_signal_connection_list**(signal: [StringName](class_stringname.md#class-stringname))
+Array[Dictionary] **get_signal_connection_list**(signal: StringName) const
 
-Returns an [Array](class_array.md#class-array) of connections for the given `signal` name. Each connection is represented as a [Dictionary](class_dictionary.md#class-dictionary) that contains three entries:
+Returns an Array of connections for the given `signal` name. Each connection is represented as a Dictionary that contains three entries:
 
-- `signal` is a reference to the [Signal](class_signal.md#class-signal);
-- `callable` is a reference to the connected [Callable](class_callable.md#class-callable);
+- `signal` is a reference to the Signal;
+- `callable` is a reference to the connected Callable;
 - `flags` is a combination of ConnectFlags.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_signal_list**()
+Array[Dictionary] **get_signal_list**() const
 
-Returns the list of existing signals as an [Array](class_array.md#class-array) of dictionaries.
+Returns the list of existing signals as an Array of dictionaries.
 
-**Note:** Due to the implementation, each [Dictionary](class_dictionary.md#class-dictionary) is formatted very similarly to the returned values of get_method_list().
-
----
-
-[StringName](class_stringname.md#class-stringname) **get_translation_domain**()
-
-Returns the name of the translation domain used by tr() and tr_n(). See also [TranslationServer](class_translationserver.md#class-translationserver).
+**Note:** Due to the implementation, each Dictionary is formatted very similarly to the returned values of get_method_list().
 
 ---
 
-[bool](class_bool.md#class-bool) **has_connections**(signal: [StringName](class_stringname.md#class-stringname))
+StringName **get_translation_domain**() const
+
+Returns the name of the translation domain used by tr() and tr_n(). See also TranslationServer.
+
+---
+
+bool **has_connections**(signal: StringName) const
 
 Returns `true` if any connection exists on the given `signal` name.
 
-**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `SignalName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `SignalName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_meta**(name: [StringName](class_stringname.md#class-stringname))
+bool **has_meta**(name: StringName) const
 
 Returns `true` if a metadata entry is found with the given `name`. See also get_meta(), set_meta() and remove_meta().
 
-**Note:** A metadata's name must be a valid identifier as per [StringName.is_valid_identifier()](class_stringname.md#class-stringname-method-is-valid-identifier) method.
+**Note:** A metadata's name must be a valid identifier as per StringName.is_valid_identifier() method.
 
 **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_method**(method: [StringName](class_stringname.md#class-stringname))
+bool **has_method**(method: StringName) const
 
 Returns `true` if the given `method` name exists in the object.
 
-**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `method` must be in snake_case when referring to built-in Godot methods. Prefer using the names exposed in the `MethodName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_signal**(signal: [StringName](class_stringname.md#class-stringname))
+bool **has_signal**(signal: StringName) const
 
 Returns `true` if the given `signal` name exists in the object.
 
-**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot signals. Prefer using the names exposed in the `SignalName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot signals. Prefer using the names exposed in the `SignalName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_user_signal**(signal: [StringName](class_stringname.md#class-stringname))
+bool **has_user_signal**(signal: StringName) const
 
 Returns `true` if the given user-defined `signal` name exists. Only signals added with add_user_signal() are included. See also remove_user_signal().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_blocking_signals**()
+bool **is_blocking_signals**() const
 
 Returns `true` if the object is blocking its signals from being emitted. See set_block_signals().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_class**(class: [StringName](class_stringname.md#class-stringname))
+bool **is_class**(class: StringName) const
 
 Returns `true` if the object inherits from the given `class`. See also get_class().
 
@@ -1024,23 +1025,23 @@ sprite2D.IsClass("Node3D");   // Returns false
 
 ---
 
-[bool](class_bool.md#class-bool) **is_connected**(signal: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable))
+bool **is_connected**(signal: StringName, callable: Callable) const
 
 Returns `true` if a connection exists between the given `signal` name and `callable`.
 
-**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot signals. Prefer using the names exposed in the `SignalName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `signal` must be in snake_case when referring to built-in Godot signals. Prefer using the names exposed in the `SignalName` class to avoid allocating a new StringName on each call.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_queued_for_deletion**()
+bool **is_queued_for_deletion**() const
 
-Returns `true` if the methods [Node.queue_free()](class_node.md#class-node-method-queue-free) or [SceneTree.queue_delete()](class_scenetree.md#class-scenetree-method-queue-delete) was called for the object.
+Returns `true` if the methods Node.queue_free() or SceneTree.queue_delete() was called for the object.
 
-**Note:** This method does not return `true` on children of the node that [Node.queue_free()](class_node.md#class-node-method-queue-free) has been called on, even though they will be freed together with the parent.
+**Note:** This method does not return `true` on children of the node that Node.queue_free() has been called on, even though they will be freed together with the parent.
 
 ---
 
- **notification**(what: [int](class_int.md#class-int), reversed: [bool](class_bool.md#class-bool) = false)
+void **notification**(what: int, reversed: bool = false)
 
 Sends the given `what` notification to all classes inherited by the object, triggering calls to \_notification(), starting from the highest ancestor (the **Object** class) and going down to the object's script.
 
@@ -1074,13 +1075,13 @@ player.Notification(NotificationEnterTree, true);
 
 ---
 
- **notify_property_list_changed**()
+void **notify_property_list_changed**()
 
 Emits the property_list_changed signal. This is mainly used to refresh the editor, so that the Inspector and editor plugins are properly updated.
 
 ---
 
-[bool](class_bool.md#class-bool) **property_can_revert**(property: [StringName](class_stringname.md#class-stringname))
+bool **property_can_revert**(property: StringName) const
 
 Returns `true` if the given `property` has a custom default value. Use property_get_revert() to get the `property`'s default value.
 
@@ -1088,7 +1089,7 @@ Returns `true` if the given `property` has a custom default value. Use property_
 
 ---
 
-[Variant](class_variant.md#class-variant) **property_get_revert**(property: [StringName](class_stringname.md#class-stringname))
+Variant **property_get_revert**(property: StringName) const
 
 Returns the custom default value of the given `property`. Use property_can_revert() to check if the `property` has a custom default value.
 
@@ -1096,23 +1097,23 @@ Returns the custom default value of the given `property`. Use property_can_rever
 
 ---
 
- **remove_meta**(name: [StringName](class_stringname.md#class-stringname))
+void **remove_meta**(name: StringName)
 
 Removes the given entry `name` from the object's metadata. See also has_meta(), get_meta() and set_meta().
 
-**Note:** A metadata's name must be a valid identifier as per [StringName.is_valid_identifier()](class_stringname.md#class-stringname-method-is-valid-identifier) method.
+**Note:** A metadata's name must be a valid identifier as per StringName.is_valid_identifier() method.
 
 **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
 
 ---
 
- **remove_user_signal**(signal: [StringName](class_stringname.md#class-stringname))
+void **remove_user_signal**(signal: StringName)
 
 Removes the given user signal `signal` from the object. See also add_user_signal() and has_user_signal().
 
 ---
 
- **set**(property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+void **set**(property: StringName, value: Variant)
 
 Assigns `value` to the given `property`. If the property does not exist or the given `value`'s type doesn't match, nothing happens.
 
@@ -1132,17 +1133,17 @@ node.Set(Node2D.PropertyName.GlobalScale, new Vector2(8, 2.5f));
 GD.Print(node.GlobalScale); // Prints (8, 2.5)
 ```
 
-**Note:** In C#, `property` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `property` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new StringName on each call.
 
 ---
 
- **set_block_signals**(enable: [bool](class_bool.md#class-bool))
+void **set_block_signals**(enable: bool)
 
 If set to `true`, the object becomes unable to emit signals. As such, emit_signal() and signal connections will not work, until it is set to `false`.
 
 ---
 
- **set_deferred**(property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+void **set_deferred**(property: StringName, value: Variant)
 
 Assigns `value` to the given `property`, at the end of the current frame. This is equivalent to calling set() through call_deferred().
 
@@ -1172,13 +1173,13 @@ await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 GD.Print(node.Rotation); // Prints 3.0
 ```
 
-**Note:** In C#, `property` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `property` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new StringName on each call.
 
 ---
 
- **set_indexed**(property_path: [NodePath](class_nodepath.md#class-nodepath), value: [Variant](class_variant.md#class-variant))
+void **set_indexed**(property_path: NodePath, value: Variant)
 
-Assigns a new `value` to the property identified by the `property_path`. The path should be a [NodePath](class_nodepath.md#class-nodepath) relative to this object, and can use the colon character (`:`) to access nested properties.
+Assigns a new `value` to the property identified by the `property_path`. The path should be a NodePath relative to this object, and can use the colon character (`:`) to access nested properties.
 
 GDScript
 
@@ -1198,61 +1199,61 @@ node.SetIndexed("position:y", -10);
 GD.Print(node.Position); // Prints (42, -10)
 ```
 
-**Note:** In C#, `property_path` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new [StringName](class_stringname.md#class-stringname) on each call.
+**Note:** In C#, `property_path` must be in snake_case when referring to built-in Godot properties. Prefer using the names exposed in the `PropertyName` class to avoid allocating a new StringName on each call.
 
 ---
 
- **set_message_translation**(enable: [bool](class_bool.md#class-bool))
+void **set_message_translation**(enable: bool)
 
 If set to `true`, allows the object to translate messages with tr() and tr_n(). Enabled by default. See also can_translate_messages().
 
 ---
 
- **set_meta**(name: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+void **set_meta**(name: StringName, value: Variant)
 
-Adds or changes the entry `name` inside the object's metadata. The metadata `value` can be any [Variant](class_variant.md#class-variant), although some types cannot be serialized correctly.
+Adds or changes the entry `name` inside the object's metadata. The metadata `value` can be any Variant, although some types cannot be serialized correctly.
 
 If `value` is `null`, the entry is removed. This is the equivalent of using remove_meta(). See also has_meta() and get_meta().
 
-**Note:** A metadata's name must be a valid identifier as per [StringName.is_valid_identifier()](class_stringname.md#class-stringname-method-is-valid-identifier) method.
+**Note:** A metadata's name must be a valid identifier as per StringName.is_valid_identifier() method.
 
 **Note:** Metadata that has a name starting with an underscore (`_`) is considered editor-only. Editor-only metadata is not displayed in the Inspector and should not be edited, although it can still be found by this method.
 
 ---
 
- **set_script**(script: [Variant](class_variant.md#class-variant))
+void **set_script**(script: Variant)
 
-Attaches `script` to the object, and instantiates it. As a result, the script's \_init() is called. A [Script](class_script.md#class-script) is used to extend the object's functionality.
+Attaches `script` to the object, and instantiates it. As a result, the script's \_init() is called. A Script is used to extend the object's functionality.
 
 If a script already exists, its instance is detached, and its property values and state are lost. Built-in property values are still kept.
 
 ---
 
- **set_translation_domain**(domain: [StringName](class_stringname.md#class-stringname))
+void **set_translation_domain**(domain: StringName)
 
-Sets the name of the translation domain used by tr() and tr_n(). See also [TranslationServer](class_translationserver.md#class-translationserver).
-
----
-
-[String](class_string.md#class-string) **to_string**()
-
-Returns a [String](class_string.md#class-string) representing the object. Defaults to `"<ClassName#RID>"`. Override \_to_string() to customize the string representation of the object.
+Sets the name of the translation domain used by tr() and tr_n(). See also TranslationServer.
 
 ---
 
-[String](class_string.md#class-string) **tr**(message: [StringName](class_stringname.md#class-stringname), context: [StringName](class_stringname.md#class-stringname) = &"")
+String **to_string**()
 
-Translates a `message`, using the translation catalogs configured in the Project Settings. Further `context` can be specified to help with the translation. Note that most [Control](class_control.md#class-control) nodes automatically translate their strings, so this method is mostly useful for formatted strings or custom drawn text.
+Returns a String representing the object. Defaults to `"<ClassName#RID>"`. Override \_to_string() to customize the string representation of the object.
+
+---
+
+String **tr**(message: StringName, context: StringName = &"") const
+
+Translates a `message`, using the translation catalogs configured in the Project Settings. Further `context` can be specified to help with the translation. Note that most Control nodes automatically translate their strings, so this method is mostly useful for formatted strings or custom drawn text.
 
 If can_translate_messages() is `false`, or no translation is available, this method returns the `message` without changes. See set_message_translation().
 
 For detailed examples, see [Internationalizing games](../tutorials/i18n/internationalizing_games.md).
 
-**Note:** This method can't be used without an **Object** instance, as it requires the can_translate_messages() method. To translate strings in a static context, use [TranslationServer.translate()](class_translationserver.md#class-translationserver-method-translate).
+**Note:** This method can't be used without an **Object** instance, as it requires the can_translate_messages() method. To translate strings in a static context, use TranslationServer.translate().
 
 ---
 
-[String](class_string.md#class-string) **tr_n**(message: [StringName](class_stringname.md#class-stringname), plural_message: [StringName](class_stringname.md#class-stringname), n: [int](class_int.md#class-int), context: [StringName](class_stringname.md#class-stringname) = &"")
+String **tr_n**(message: StringName, plural_message: StringName, n: int, context: StringName = &"") const
 
 Translates a `message` or `plural_message`, using the translation catalogs configured in the Project Settings. Further `context` can be specified to help with the translation.
 
@@ -1262,6 +1263,6 @@ The `n` is the number, or amount, of the message's subject. It is used by the tr
 
 For detailed examples, see [Localization using gettext](../tutorials/i18n/localization_using_gettext.md).
 
-**Note:** Negative and [float](class_float.md#class-float) numbers may not properly apply to some countable subjects. It's recommended to handle these cases with tr().
+**Note:** Negative and float numbers may not properly apply to some countable subjects. It's recommended to handle these cases with tr().
 
-**Note:** This method can't be used without an **Object** instance, as it requires the can_translate_messages() method. To translate strings in a static context, use [TranslationServer.translate_plural()](class_translationserver.md#class-translationserver-method-translate-plural).
+**Note:** This method can't be used without an **Object** instance, as it requires the can_translate_messages() method. To translate strings in a static context, use TranslationServer.translate_plural().

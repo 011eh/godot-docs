@@ -42,7 +42,7 @@ necessarily simpler under the hood, but well hidden and presented as an API.
 ## Physics process
 
 To manage the logic of a kinematic body or character, it is always
-advised to use [physics process](../scripting/idle_and_physics_processing.md#doc-idle-and-physics-processing),
+advised to use [physics process](../scripting/idle_and_physics_processing.md),
 because it's called before physics step and its execution is
 in sync with physics server, also it is called the same amount of times
 per second, always. This makes physics and motion calculation work in a
@@ -78,14 +78,14 @@ To have something to test, here's the scene (from the tilemap tutorial):
 We'll be creating a new scene for the character. Use the robot sprite and
 create a scene like this:
 
-![image](img/kbscene.webp)
+![](img/kbscene.webp)
 
 You'll notice that there's a warning icon next to our CollisionShape2D node;
 that's because we haven't defined a shape for it. Create a new CircleShape2D
 in the shape property of CollisionShape2D. Click on <CircleShape2D> to go to the
 options for it, and set the radius to 30:
 
-![image](img/kbradius.webp)
+![](img/kbradius.webp)
 
 **Note: As mentioned before in the physics tutorial, the physics engine
 can't handle scale on most types of shapes (only collision polygons,
@@ -100,14 +100,14 @@ above should work as a base.
 Finally, instance that character scene in the tilemap, and make the
 map scene the main one, so it runs when pressing play.
 
-![image](img/kbinstance.webp)
+![](img/kbinstance.webp)
 
 ## Moving the kinematic character
 
 Go back to the character scene, and open the script, the magic begins
 now! Kinematic body will do nothing by default, but it has a
 useful function called `CharacterBody2D.move_and_collide()`.
-This function takes a [Vector2](../../classes/class_vector2.md#class-vector2) as
+This function takes a Vector2 as
 an argument, and tries to apply that motion to the kinematic body. If a
 collision happens, it stops right at the moment of the collision.
 

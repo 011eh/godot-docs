@@ -1,6 +1,6 @@
 # ExternalTexture
 
-**Inherits:** [Texture2D](class_texture2d.md#class-texture2d) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Texture2D **<** Texture **<** Resource **<** RefCounted **<** Object
 
 Texture which displays the content of an external buffer.
 
@@ -14,24 +14,26 @@ Requires the [OES_EGL_image_external](https://registry.khronos.org/OpenGL/extens
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)          | resource_local_to_scene                      | `false` (overrides [Resource](class_resource.md#class-resource-property-resource-local-to-scene))   |
-|-------------------------------------------|----------------------------------------------|-----------------------------------------------------------------------------------------------------|
-| [Vector2](class_vector2.md#class-vector2) | size | `Vector2(256, 256)`                                                                                 |
+| | | |
+|---|---|---|
+| bool | resource_local_to_scene | `false` (overrides Resource) |
+| Vector2 | size | `Vector2(256, 256)` |
 
 ## Methods
 
-| [int](class_int.md#class-int)   | get_external_texture_id()                                                |
-|---------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-|                                 | set_external_buffer_id(external_buffer_id: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| int | get_external_texture_id() const |
+| void | set_external_buffer_id(external_buffer_id: int) |
 
 ---
 
 ## Property Descriptions
 
-[Vector2](class_vector2.md#class-vector2) **size** = `Vector2(256, 256)`
+Vector2 **size** = `Vector2(256, 256)`
 
--  **set_size**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_size**()
+- void **set_size**(value: Vector2)
+- Vector2 **get_size**()
 
 External texture size.
 
@@ -39,7 +41,7 @@ External texture size.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_external_texture_id**()
+int **get_external_texture_id**() const
 
 Returns the external texture ID.
 
@@ -47,7 +49,7 @@ Depending on your use case, you may need to pass this to platform APIs, for exam
 
 ---
 
- **set_external_buffer_id**(external_buffer_id: [int](class_int.md#class-int))
+void **set_external_buffer_id**(external_buffer_id: int)
 
 Sets the external buffer ID.
 

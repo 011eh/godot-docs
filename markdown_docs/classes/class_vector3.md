@@ -6,9 +6,9 @@ A 3D vector using floating-point coordinates.
 
 A 3-element structure that can be used to represent 3D coordinates or any other triplet of numeric values.
 
-It uses floating-point coordinates. By default, these floating-point values use 32-bit precision, unlike [float](class_float.md#class-float) which is always 64-bit. If double precision is needed, compile the engine with the option `precision=double`.
+It uses floating-point coordinates. By default, these floating-point values use 32-bit precision, unlike float which is always 64-bit. If double precision is needed, compile the engine with the option `precision=double`.
 
-See [Vector3i](class_vector3i.md#class-vector3i) for its integer counterpart.
+See Vector3i for its integer counterpart.
 
 **Note:** In a boolean context, a Vector3 will evaluate to `false` if it's equal to `Vector3(0, 0, 0)`. Otherwise, a Vector3 will always evaluate to `true`.
 
@@ -23,94 +23,98 @@ See [Vector3i](class_vector3i.md#class-vector3i) for its integer counterpart.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | x   | `0.0`   |
-|---------------------------------------|----------------------------------|---------|
-| [float](class_float.md#class-float)   | y   | `0.0`   |
-| [float](class_float.md#class-float)   | z   | `0.0`   |
+| | | |
+|---|---|---|
+| float | x | `0.0` |
+| float | y | `0.0` |
+| float | z | `0.0` |
 
 ## Constructors
 
-| Vector3   | Vector3()                                                                                                                       |
-|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Vector3   | Vector3(from: Vector3)                                                                                        |
-| Vector3   | Vector3(from: [Vector3i](class_vector3i.md#class-vector3i))                                                                     |
-| Vector3   | Vector3(x: [float](class_float.md#class-float), y: [float](class_float.md#class-float), z: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| Vector3 | Vector3() |
+| Vector3 | Vector3(from: Vector3) |
+| Vector3 | Vector3(from: Vector3i) |
+| Vector3 | Vector3(x: float, y: float, z: float) |
 
 ## Methods
 
-| Vector3                 | abs()                                                                                                                                                                                                                                                                                                                                  |
-|-------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)       | angle_to(to: Vector3)                                                                                                                                                                                                                                                                                           |
-| Vector3                 | bezier_derivative(control_1: Vector3, control_2: Vector3, end: Vector3, t: [float](class_float.md#class-float))                                                                                                                                                    |
-| Vector3                 | bezier_interpolate(control_1: Vector3, control_2: Vector3, end: Vector3, t: [float](class_float.md#class-float))                                                                                                                                                  |
-| Vector3                 | bounce(n: Vector3)                                                                                                                                                                                                                                                                                                |
-| Vector3                 | ceil()                                                                                                                                                                                                                                                                                                                                |
-| Vector3                 | clamp(min: Vector3, max: Vector3)                                                                                                                                                                                                                                                                |
-| Vector3                 | clampf(min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))                                                                                                                                                                                                                                          |
-| Vector3                 | cross(with: Vector3)                                                                                                                                                                                                                                                                                               |
-| Vector3                 | cubic_interpolate(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: [float](class_float.md#class-float))                                                                                                                                                        |
-| Vector3                 | cubic_interpolate_in_time(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: [float](class_float.md#class-float), b_t: [float](class_float.md#class-float), pre_a_t: [float](class_float.md#class-float), post_b_t: [float](class_float.md#class-float)) |
-| Vector3                 | direction_to(to: Vector3)                                                                                                                                                                                                                                                                                   |
-| [float](class_float.md#class-float)       | distance_squared_to(to: Vector3)                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)       | distance_to(to: Vector3)                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)       | dot(with: Vector3)                                                                                                                                                                                                                                                                                                   |
-| Vector3                 | floor()                                                                                                                                                                                                                                                                                                                              |
-| Vector3                 | inverse()                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool)          | is_equal_approx(to: Vector3)                                                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)          | is_finite()                                                                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)          | is_normalized()                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)          | is_zero_approx()                                                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)       | length()                                                                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)       | length_squared()                                                                                                                                                                                                                                                                                                            |
-| Vector3                 | lerp(to: Vector3, weight: [float](class_float.md#class-float))                                                                                                                                                                                                                                                      |
-| Vector3                 | limit_length(length: [float](class_float.md#class-float) = 1.0)                                                                                                                                                                                                                                                               |
-| Vector3                 | max(with: Vector3)                                                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)             | max_axis_index()                                                                                                                                                                                                                                                                                                            |
-| Vector3                 | maxf(with: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                       |
-| Vector3                 | min(with: Vector3)                                                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)             | min_axis_index()                                                                                                                                                                                                                                                                                                            |
-| Vector3                 | minf(with: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                       |
-| Vector3                 | move_toward(to: Vector3, delta: [float](class_float.md#class-float))                                                                                                                                                                                                                                         |
-| Vector3                 | normalized()                                                                                                                                                                                                                                                                                                                    |
-| Vector3                 | octahedron_decode(uv: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                                         |
-| [Vector2](class_vector2.md#class-vector2) | octahedron_encode()                                                                                                                                                                                                                                                                                                      |
-| [Basis](class_basis.md#class-basis)       | outer(with: Vector3)                                                                                                                                                                                                                                                                                               |
-| Vector3                 | posmod(mod: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                    |
-| Vector3                 | posmodv(modv: Vector3)                                                                                                                                                                                                                                                                                           |
-| Vector3                 | project(b: Vector3)                                                                                                                                                                                                                                                                                              |
-| Vector3                 | reflect(n: Vector3)                                                                                                                                                                                                                                                                                              |
-| Vector3                 | rotated(axis: Vector3, angle: [float](class_float.md#class-float))                                                                                                                                                                                                                                               |
-| Vector3                 | round()                                                                                                                                                                                                                                                                                                                              |
-| Vector3                 | sign()                                                                                                                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)       | signed_angle_to(to: Vector3, axis: Vector3)                                                                                                                                                                                                                                            |
-| Vector3                 | slerp(to: Vector3, weight: [float](class_float.md#class-float))                                                                                                                                                                                                                                                    |
-| Vector3                 | slide(n: Vector3)                                                                                                                                                                                                                                                                                                  |
-| Vector3                 | snapped(step: Vector3)                                                                                                                                                                                                                                                                                           |
-| Vector3                 | snappedf(step: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                               |
+| | |
+|---|---|
+| Vector3 | abs() const |
+| float | angle_to(to: Vector3) const |
+| Vector3 | bezier_derivative(control_1: Vector3, control_2: Vector3, end: Vector3, t: float) const |
+| Vector3 | bezier_interpolate(control_1: Vector3, control_2: Vector3, end: Vector3, t: float) const |
+| Vector3 | bounce(n: Vector3) const |
+| Vector3 | ceil() const |
+| Vector3 | clamp(min: Vector3, max: Vector3) const |
+| Vector3 | clampf(min: float, max: float) const |
+| Vector3 | cross(with: Vector3) const |
+| Vector3 | cubic_interpolate(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: float) const |
+| Vector3 | cubic_interpolate_in_time(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: float, b_t: float, pre_a_t: float, post_b_t: float) const |
+| Vector3 | direction_to(to: Vector3) const |
+| float | distance_squared_to(to: Vector3) const |
+| float | distance_to(to: Vector3) const |
+| float | dot(with: Vector3) const |
+| Vector3 | floor() const |
+| Vector3 | inverse() const |
+| bool | is_equal_approx(to: Vector3) const |
+| bool | is_finite() const |
+| bool | is_normalized() const |
+| bool | is_zero_approx() const |
+| float | length() const |
+| float | length_squared() const |
+| Vector3 | lerp(to: Vector3, weight: float) const |
+| Vector3 | limit_length(length: float = 1.0) const |
+| Vector3 | max(with: Vector3) const |
+| int | max_axis_index() const |
+| Vector3 | maxf(with: float) const |
+| Vector3 | min(with: Vector3) const |
+| int | min_axis_index() const |
+| Vector3 | minf(with: float) const |
+| Vector3 | move_toward(to: Vector3, delta: float) const |
+| Vector3 | normalized() const |
+| Vector3 | octahedron_decode(uv: Vector2) static |
+| Vector2 | octahedron_encode() const |
+| Basis | outer(with: Vector3) const |
+| Vector3 | posmod(mod: float) const |
+| Vector3 | posmodv(modv: Vector3) const |
+| Vector3 | project(b: Vector3) const |
+| Vector3 | reflect(n: Vector3) const |
+| Vector3 | rotated(axis: Vector3, angle: float) const |
+| Vector3 | round() const |
+| Vector3 | sign() const |
+| float | signed_angle_to(to: Vector3, axis: Vector3) const |
+| Vector3 | slerp(to: Vector3, weight: float) const |
+| Vector3 | slide(n: Vector3) const |
+| Vector3 | snapped(step: Vector3) const |
+| Vector3 | snappedf(step: float) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)    | operator !=(right: Vector3)                                 |
-|-------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| Vector3           | operator \*(right: [Basis](class_basis.md#class-basis))                         |
-| Vector3           | operator \*(right: [Quaternion](class_quaternion.md#class-quaternion))     |
-| Vector3           | operator \*(right: [Transform3D](class_transform3d.md#class-transform3d)) |
-| Vector3           | operator \*(right: Vector3)                                 |
-| Vector3           | operator \*(right: [float](class_float.md#class-float))                         |
-| Vector3           | operator \*(right: [int](class_int.md#class-int))                                 |
-| Vector3           | operator +(right: Vector3)                                  |
-| Vector3           | operator -(right: Vector3)                                  |
-| Vector3           | operator /(right: Vector3)                                  |
-| Vector3           | operator /(right: [float](class_float.md#class-float))                          |
-| Vector3           | operator /(right: [int](class_int.md#class-int))                                  |
-| [bool](class_bool.md#class-bool)    | operator <(right: Vector3)                                   |
-| [bool](class_bool.md#class-bool)    | operator <=(right: Vector3)                                 |
-| [bool](class_bool.md#class-bool)    | operator ==(right: Vector3)                                  |
-| [bool](class_bool.md#class-bool)    | operator >(right: Vector3)                                   |
-| [bool](class_bool.md#class-bool)    | operator >=(right: Vector3)                                 |
-| [float](class_float.md#class-float) | operator [](index: [int](class_int.md#class-int))                                 |
-| Vector3           | operator unary+()                                                                  |
-| Vector3           | operator unary-()                                                                 |
+| | |
+|---|---|
+| bool | operator !=(right: Vector3) |
+| Vector3 | operator \*(right: Basis) |
+| Vector3 | operator \*(right: Quaternion) |
+| Vector3 | operator \*(right: Transform3D) |
+| Vector3 | operator \*(right: Vector3) |
+| Vector3 | operator \*(right: float) |
+| Vector3 | operator \*(right: int) |
+| Vector3 | operator +(right: Vector3) |
+| Vector3 | operator -(right: Vector3) |
+| Vector3 | operator /(right: Vector3) |
+| Vector3 | operator /(right: float) |
+| Vector3 | operator /(right: int) |
+| bool | operator <(right: Vector3) |
+| bool | operator <=(right: Vector3) |
+| bool | operator ==(right: Vector3) |
+| bool | operator >(right: Vector3) |
+| bool | operator >=(right: Vector3) |
+| float | operator [](index: int) |
+| Vector3 | operator unary+() |
+| Vector3 | operator unary-() |
 
 ---
 
@@ -144,7 +148,7 @@ One vector, a vector with all components set to `1`.
 
 **INF** = `Vector3(inf, inf, inf)`
 
-Infinity vector, a vector with all components set to [@GDScript.INF](class_@gdscript.md#class-gdscript-constant-inf).
+Infinity vector, a vector with all components set to @GDScript.INF.
 
 **LEFT** = `Vector3(-1, 0, 0)`
 
@@ -198,19 +202,19 @@ Unit vector pointing towards the rear side (back) of imported 3D assets.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **x** = `0.0`
+float **x** = `0.0`
 
 The vector's X component. Also accessible by using the index position `[0]`.
 
 ---
 
-[float](class_float.md#class-float) **y** = `0.0`
+float **y** = `0.0`
 
 The vector's Y component. Also accessible by using the index position `[1]`.
 
 ---
 
-[float](class_float.md#class-float) **z** = `0.0`
+float **z** = `0.0`
 
 The vector's Z component. Also accessible by using the index position `[2]`.
 
@@ -230,13 +234,13 @@ Constructs a **Vector3** as a copy of the given **Vector3**.
 
 ---
 
-Vector3 **Vector3**(from: [Vector3i](class_vector3i.md#class-vector3i))
+Vector3 **Vector3**(from: Vector3i)
 
-Constructs a new **Vector3** from [Vector3i](class_vector3i.md#class-vector3i).
+Constructs a new **Vector3** from Vector3i.
 
 ---
 
-Vector3 **Vector3**(x: [float](class_float.md#class-float), y: [float](class_float.md#class-float), z: [float](class_float.md#class-float))
+Vector3 **Vector3**(x: float, y: float, z: float)
 
 Returns a **Vector3** with the given components.
 
@@ -244,31 +248,31 @@ Returns a **Vector3** with the given components.
 
 ## Method Descriptions
 
-Vector3 **abs**()
+Vector3 **abs**() const
 
 Returns a new vector with all components in absolute values (i.e. positive).
 
 ---
 
-[float](class_float.md#class-float) **angle_to**(to: Vector3)
+float **angle_to**(to: Vector3) const
 
 Returns the unsigned minimum angle to the given vector, in radians.
 
 ---
 
-Vector3 **bezier_derivative**(control_1: Vector3, control_2: Vector3, end: Vector3, t: [float](class_float.md#class-float))
+Vector3 **bezier_derivative**(control_1: Vector3, control_2: Vector3, end: Vector3, t: float) const
 
 Returns the derivative at the given `t` on the [Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) defined by this vector and the given `control_1`, `control_2`, and `end` points.
 
 ---
 
-Vector3 **bezier_interpolate**(control_1: Vector3, control_2: Vector3, end: Vector3, t: [float](class_float.md#class-float))
+Vector3 **bezier_interpolate**(control_1: Vector3, control_2: Vector3, end: Vector3, t: float) const
 
 Returns the point at the given `t` on the [Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve) defined by this vector and the given `control_1`, `control_2`, and `end` points.
 
 ---
 
-Vector3 **bounce**(n: Vector3)
+Vector3 **bounce**(n: Vector3) const
 
 Returns the vector "bounced off" from a plane defined by the given normal `n`.
 
@@ -276,25 +280,25 @@ Returns the vector "bounced off" from a plane defined by the given normal `n`.
 
 ---
 
-Vector3 **ceil**()
+Vector3 **ceil**() const
 
 Returns a new vector with all components rounded up (towards positive infinity).
 
 ---
 
-Vector3 **clamp**(min: Vector3, max: Vector3)
+Vector3 **clamp**(min: Vector3, max: Vector3) const
 
-Returns a new vector with all components clamped between the components of `min` and `max`, by running [@GlobalScope.clamp()](class_@globalscope.md#class-globalscope-method-clamp) on each component.
-
----
-
-Vector3 **clampf**(min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))
-
-Returns a new vector with all components clamped between `min` and `max`, by running [@GlobalScope.clamp()](class_@globalscope.md#class-globalscope-method-clamp) on each component.
+Returns a new vector with all components clamped between the components of `min` and `max`, by running @GlobalScope.clamp() on each component.
 
 ---
 
-Vector3 **cross**(with: Vector3)
+Vector3 **clampf**(min: float, max: float) const
+
+Returns a new vector with all components clamped between `min` and `max`, by running @GlobalScope.clamp() on each component.
+
+---
+
+Vector3 **cross**(with: Vector3) const
 
 Returns the cross product of this vector and `with`.
 
@@ -302,13 +306,13 @@ This returns a vector perpendicular to both this and `with`, which would be the 
 
 ---
 
-Vector3 **cubic_interpolate**(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: [float](class_float.md#class-float))
+Vector3 **cubic_interpolate**(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: float) const
 
 Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
 
 ---
 
-Vector3 **cubic_interpolate_in_time**(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: [float](class_float.md#class-float), b_t: [float](class_float.md#class-float), pre_a_t: [float](class_float.md#class-float), post_b_t: [float](class_float.md#class-float))
+Vector3 **cubic_interpolate_in_time**(b: Vector3, pre_a: Vector3, post_b: Vector3, weight: float, b_t: float, pre_a_t: float, post_b_t: float) const
 
 Performs a cubic interpolation between this vector and `b` using `pre_a` and `post_b` as handles, and returns the result at position `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
 
@@ -316,13 +320,13 @@ It can perform smoother interpolation than cubic_interpolate() by the time value
 
 ---
 
-Vector3 **direction_to**(to: Vector3)
+Vector3 **direction_to**(to: Vector3) const
 
 Returns the normalized vector pointing from this vector to `to`. This is equivalent to using `(b - a).normalized()`.
 
 ---
 
-[float](class_float.md#class-float) **distance_squared_to**(to: Vector3)
+float **distance_squared_to**(to: Vector3) const
 
 Returns the squared [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and `to`.
 
@@ -330,13 +334,13 @@ This method runs faster than distance_to(), so prefer it if you need to compare 
 
 ---
 
-[float](class_float.md#class-float) **distance_to**(to: Vector3)
+float **distance_to**(to: Vector3) const
 
 Returns the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and `to`.
 
 ---
 
-[float](class_float.md#class-float) **dot**(with: Vector3)
+float **dot**(with: Vector3) const
 
 Returns the dot product of this vector and `with`. This can be used to compare the angle between two vectors. For example, this can be used to determine whether an enemy is facing the player.
 
@@ -348,51 +352,51 @@ When using unit (normalized) vectors, the result will always be between `-1.0` (
 
 ---
 
-Vector3 **floor**()
+Vector3 **floor**() const
 
 Returns a new vector with all components rounded down (towards negative infinity).
 
 ---
 
-Vector3 **inverse**()
+Vector3 **inverse**() const
 
 Returns the inverse of the vector. This is the same as `Vector3(1.0 / v.x, 1.0 / v.y, 1.0 / v.z)`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_equal_approx**(to: Vector3)
+bool **is_equal_approx**(to: Vector3) const
 
-Returns `true` if this vector and `to` are approximately equal, by running [@GlobalScope.is_equal_approx()](class_@globalscope.md#class-globalscope-method-is-equal-approx) on each component.
-
----
-
-[bool](class_bool.md#class-bool) **is_finite**()
-
-Returns `true` if this vector is finite, by calling [@GlobalScope.is_finite()](class_@globalscope.md#class-globalscope-method-is-finite) on each component.
+Returns `true` if this vector and `to` are approximately equal, by running @GlobalScope.is_equal_approx() on each component.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_normalized**()
+bool **is_finite**() const
+
+Returns `true` if this vector is finite, by calling @GlobalScope.is_finite() on each component.
+
+---
+
+bool **is_normalized**() const
 
 Returns `true` if the vector is normalized, i.e. its length is approximately equal to 1.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_zero_approx**()
+bool **is_zero_approx**() const
 
-Returns `true` if this vector's values are approximately zero, by running [@GlobalScope.is_zero_approx()](class_@globalscope.md#class-globalscope-method-is-zero-approx) on each component.
+Returns `true` if this vector's values are approximately zero, by running @GlobalScope.is_zero_approx() on each component.
 
 This method is faster than using is_equal_approx() with one value as a zero vector.
 
 ---
 
-[float](class_float.md#class-float) **length**()
+float **length**() const
 
 Returns the length (magnitude) of this vector.
 
 ---
 
-[float](class_float.md#class-float) **length_squared**()
+float **length_squared**() const
 
 Returns the squared length (squared magnitude) of this vector.
 
@@ -400,61 +404,61 @@ This method runs faster than length(), so prefer it if you need to compare vecto
 
 ---
 
-Vector3 **lerp**(to: Vector3, weight: [float](class_float.md#class-float))
+Vector3 **lerp**(to: Vector3, weight: float) const
 
 Returns the result of the linear interpolation between this vector and `to` by amount `weight`. `weight` is on the range of `0.0` to `1.0`, representing the amount of interpolation.
 
 ---
 
-Vector3 **limit_length**(length: [float](class_float.md#class-float) = 1.0)
+Vector3 **limit_length**(length: float = 1.0) const
 
 Returns the vector with a maximum length by limiting its length to `length`. If the vector is non-finite, the result is undefined.
 
 ---
 
-Vector3 **max**(with: Vector3)
+Vector3 **max**(with: Vector3) const
 
 Returns the component-wise maximum of this and `with`, equivalent to `Vector3(maxf(x, with.x), maxf(y, with.y), maxf(z, with.z))`.
 
 ---
 
-[int](class_int.md#class-int) **max_axis_index**()
+int **max_axis_index**() const
 
 Returns the axis of the vector's highest value. See `AXIS_*` constants. If all components are equal, this method returns AXIS_X.
 
 ---
 
-Vector3 **maxf**(with: [float](class_float.md#class-float))
+Vector3 **maxf**(with: float) const
 
 Returns the component-wise maximum of this and `with`, equivalent to `Vector3(maxf(x, with), maxf(y, with), maxf(z, with))`.
 
 ---
 
-Vector3 **min**(with: Vector3)
+Vector3 **min**(with: Vector3) const
 
 Returns the component-wise minimum of this and `with`, equivalent to `Vector3(minf(x, with.x), minf(y, with.y), minf(z, with.z))`.
 
 ---
 
-[int](class_int.md#class-int) **min_axis_index**()
+int **min_axis_index**() const
 
 Returns the axis of the vector's lowest value. See `AXIS_*` constants. If all components are equal, this method returns AXIS_Z.
 
 ---
 
-Vector3 **minf**(with: [float](class_float.md#class-float))
+Vector3 **minf**(with: float) const
 
 Returns the component-wise minimum of this and `with`, equivalent to `Vector3(minf(x, with), minf(y, with), minf(z, with))`.
 
 ---
 
-Vector3 **move_toward**(to: Vector3, delta: [float](class_float.md#class-float))
+Vector3 **move_toward**(to: Vector3, delta: float) const
 
 Returns a new vector moved toward `to` by the fixed `delta` amount. Will not go past the final value.
 
 ---
 
-Vector3 **normalized**()
+Vector3 **normalized**() const
 
 Returns the result of scaling the vector to unit length. Equivalent to `v / v.length()`. Returns `(0, 0, 0)` if `v.length() == 0`. See also is_normalized().
 
@@ -462,15 +466,15 @@ Returns the result of scaling the vector to unit length. Equivalent to `v / v.le
 
 ---
 
-Vector3 **octahedron_decode**(uv: [Vector2](class_vector2.md#class-vector2))
+Vector3 **octahedron_decode**(uv: Vector2) static
 
-Returns the **Vector3** from an octahedral-compressed form created using octahedron_encode() (stored as a [Vector2](class_vector2.md#class-vector2)).
+Returns the **Vector3** from an octahedral-compressed form created using octahedron_encode() (stored as a Vector2).
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **octahedron_encode**()
+Vector2 **octahedron_encode**() const
 
-Returns the octahedral-encoded (oct32) form of this **Vector3** as a [Vector2](class_vector2.md#class-vector2). Since a [Vector2](class_vector2.md#class-vector2) occupies 1/3 less memory compared to **Vector3**, this form of compression can be used to pass greater amounts of normalized() **Vector3**s without increasing storage or memory requirements. See also octahedron_decode().
+Returns the octahedral-encoded (oct32) form of this **Vector3** as a Vector2. Since a Vector2 occupies 1/3 less memory compared to **Vector3**, this form of compression can be used to pass greater amounts of normalized() **Vector3**s without increasing storage or memory requirements. See also octahedron_decode().
 
 **Note:** octahedron_encode() can only be used for normalized() vectors. octahedron_encode() does *not* check whether this **Vector3** is normalized, and will return a value that does not decompress to the original value if the **Vector3** is not normalized.
 
@@ -478,33 +482,33 @@ Returns the octahedral-encoded (oct32) form of this **Vector3** as a [Vector2](c
 
 ---
 
-[Basis](class_basis.md#class-basis) **outer**(with: Vector3)
+Basis **outer**(with: Vector3) const
 
 Returns the outer product with `with`.
 
 ---
 
-Vector3 **posmod**(mod: [float](class_float.md#class-float))
+Vector3 **posmod**(mod: float) const
 
-Returns a vector composed of the [@GlobalScope.fposmod()](class_@globalscope.md#class-globalscope-method-fposmod) of this vector's components and `mod`.
-
----
-
-Vector3 **posmodv**(modv: Vector3)
-
-Returns a vector composed of the [@GlobalScope.fposmod()](class_@globalscope.md#class-globalscope-method-fposmod) of this vector's components and `modv`'s components.
+Returns a vector composed of the @GlobalScope.fposmod() of this vector's components and `mod`.
 
 ---
 
-Vector3 **project**(b: Vector3)
+Vector3 **posmodv**(modv: Vector3) const
+
+Returns a vector composed of the @GlobalScope.fposmod() of this vector's components and `modv`'s components.
+
+---
+
+Vector3 **project**(b: Vector3) const
 
 Returns a new vector resulting from projecting this vector onto the given vector `b`. The resulting new vector is parallel to `b`. See also slide().
 
-**Note:** If the vector `b` is a zero vector, the components of the resulting new vector will be [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan).
+**Note:** If the vector `b` is a zero vector, the components of the resulting new vector will be @GDScript.NAN.
 
 ---
 
-Vector3 **reflect**(n: Vector3)
+Vector3 **reflect**(n: Vector3) const
 
 Returns the result of reflecting the vector through a plane defined by the given normal vector `n`.
 
@@ -512,31 +516,31 @@ Returns the result of reflecting the vector through a plane defined by the given
 
 ---
 
-Vector3 **rotated**(axis: Vector3, angle: [float](class_float.md#class-float))
+Vector3 **rotated**(axis: Vector3, angle: float) const
 
-Returns the result of rotating this vector around a given axis by `angle` (in radians). The axis must be a normalized vector. See also [@GlobalScope.deg_to_rad()](class_@globalscope.md#class-globalscope-method-deg-to-rad).
+Returns the result of rotating this vector around a given axis by `angle` (in radians). The axis must be a normalized vector. See also @GlobalScope.deg_to_rad().
 
 ---
 
-Vector3 **round**()
+Vector3 **round**() const
 
 Returns a new vector with all components rounded to the nearest integer, with halfway cases rounded away from zero.
 
 ---
 
-Vector3 **sign**()
+Vector3 **sign**() const
 
-Returns a new vector with each component set to `1.0` if it's positive, `-1.0` if it's negative, and `0.0` if it's zero. The result is identical to calling [@GlobalScope.sign()](class_@globalscope.md#class-globalscope-method-sign) on each component.
+Returns a new vector with each component set to `1.0` if it's positive, `-1.0` if it's negative, and `0.0` if it's zero. The result is identical to calling @GlobalScope.sign() on each component.
 
 ---
 
-[float](class_float.md#class-float) **signed_angle_to**(to: Vector3, axis: Vector3)
+float **signed_angle_to**(to: Vector3, axis: Vector3) const
 
 Returns the signed angle to the given vector, in radians. The sign of the angle is positive in a counter-clockwise direction and negative in a clockwise direction when viewed from the side specified by the `axis`.
 
 ---
 
-Vector3 **slerp**(to: Vector3, weight: [float](class_float.md#class-float))
+Vector3 **slerp**(to: Vector3, weight: float) const
 
 Returns the result of spherical linear interpolation between this vector and `to`, by amount `weight`. `weight` is on the range of 0.0 to 1.0, representing the amount of interpolation.
 
@@ -544,7 +548,7 @@ This method also handles interpolating the lengths if the input vectors have dif
 
 ---
 
-Vector3 **slide**(n: Vector3)
+Vector3 **slide**(n: Vector3) const
 
 Returns a new vector resulting from sliding this vector along a plane with normal `n`. The resulting new vector is perpendicular to `n`, and is equivalent to this vector minus its projection on `n`. See also project().
 
@@ -552,13 +556,13 @@ Returns a new vector resulting from sliding this vector along a plane with norma
 
 ---
 
-Vector3 **snapped**(step: Vector3)
+Vector3 **snapped**(step: Vector3) const
 
 Returns a new vector with each component snapped to the nearest multiple of the corresponding component in `step`. This can also be used to round the components to an arbitrary number of decimals.
 
 ---
 
-Vector3 **snappedf**(step: [float](class_float.md#class-float))
+Vector3 **snappedf**(step: float) const
 
 Returns a new vector with each component snapped to the nearest multiple of `step`. This can also be used to round the components to an arbitrary number of decimals.
 
@@ -566,41 +570,41 @@ Returns a new vector with each component snapped to the nearest multiple of `ste
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Vector3)
+bool **operator !=**(right: Vector3)
 
 Returns `true` if the vectors are not equal.
 
 **Note:** Due to floating-point precision errors, consider using is_equal_approx() instead, which is more reliable.
 
-**Note:** Vectors with [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
+**Note:** Vectors with @GDScript.NAN elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
 
 ---
 
-Vector3 **operator \***(right: [Basis](class_basis.md#class-basis))
+Vector3 **operator \***(right: Basis)
 
-Inversely transforms (multiplies) the **Vector3** by the given [Basis](class_basis.md#class-basis) matrix, under the assumption that the basis is orthonormal (i.e. rotation/reflection is fine, scaling/skew is not).
+Inversely transforms (multiplies) the **Vector3** by the given Basis matrix, under the assumption that the basis is orthonormal (i.e. rotation/reflection is fine, scaling/skew is not).
 
-`vector * basis` is equivalent to `basis.transposed() * vector`. See [Basis.transposed()](class_basis.md#class-basis-method-transposed).
+`vector * basis` is equivalent to `basis.transposed() * vector`. See Basis.transposed().
 
-For transforming by inverse of a non-orthonormal basis (e.g. with scaling) `basis.inverse() * vector` can be used instead. See [Basis.inverse()](class_basis.md#class-basis-method-inverse).
-
----
-
-Vector3 **operator \***(right: [Quaternion](class_quaternion.md#class-quaternion))
-
-Inversely transforms (multiplies) the **Vector3** by the given [Quaternion](class_quaternion.md#class-quaternion).
-
-`vector * quaternion` is equivalent to `quaternion.inverse() * vector`. See [Quaternion.inverse()](class_quaternion.md#class-quaternion-method-inverse).
+For transforming by inverse of a non-orthonormal basis (e.g. with scaling) `basis.inverse() * vector` can be used instead. See Basis.inverse().
 
 ---
 
-Vector3 **operator \***(right: [Transform3D](class_transform3d.md#class-transform3d))
+Vector3 **operator \***(right: Quaternion)
 
-Inversely transforms (multiplies) the **Vector3** by the given [Transform3D](class_transform3d.md#class-transform3d) transformation matrix, under the assumption that the transformation basis is orthonormal (i.e. rotation/reflection is fine, scaling/skew is not).
+Inversely transforms (multiplies) the **Vector3** by the given Quaternion.
 
-`vector * transform` is equivalent to `transform.inverse() * vector`. See [Transform3D.inverse()](class_transform3d.md#class-transform3d-method-inverse).
+`vector * quaternion` is equivalent to `quaternion.inverse() * vector`. See Quaternion.inverse().
 
-For transforming by inverse of an affine transformation (e.g. with scaling) `transform.affine_inverse() * vector` can be used instead. See [Transform3D.affine_inverse()](class_transform3d.md#class-transform3d-method-affine-inverse).
+---
+
+Vector3 **operator \***(right: Transform3D)
+
+Inversely transforms (multiplies) the **Vector3** by the given Transform3D transformation matrix, under the assumption that the transformation basis is orthonormal (i.e. rotation/reflection is fine, scaling/skew is not).
+
+`vector * transform` is equivalent to `transform.inverse() * vector`. See Transform3D.inverse().
+
+For transforming by inverse of an affine transformation (e.g. with scaling) `transform.affine_inverse() * vector` can be used instead. See Transform3D.affine_inverse().
 
 ---
 
@@ -614,15 +618,15 @@ print(Vector3(10, 20, 30) * Vector3(3, 4, 5)) # Prints (30.0, 80.0, 150.0)
 
 ---
 
-Vector3 **operator \***(right: [float](class_float.md#class-float))
+Vector3 **operator \***(right: float)
 
-Multiplies each component of the **Vector3** by the given [float](class_float.md#class-float).
+Multiplies each component of the **Vector3** by the given float.
 
 ---
 
-Vector3 **operator \***(right: [int](class_int.md#class-int))
+Vector3 **operator \***(right: int)
 
-Multiplies each component of the **Vector3** by the given [int](class_int.md#class-int).
+Multiplies each component of the **Vector3** by the given int.
 
 ---
 
@@ -656,61 +660,61 @@ print(Vector3(10, 20, 30) / Vector3(2, 5, 3)) # Prints (5.0, 4.0, 10.0)
 
 ---
 
-Vector3 **operator /**(right: [float](class_float.md#class-float))
+Vector3 **operator /**(right: float)
 
-Divides each component of the **Vector3** by the given [float](class_float.md#class-float).
-
----
-
-Vector3 **operator /**(right: [int](class_int.md#class-int))
-
-Divides each component of the **Vector3** by the given [int](class_int.md#class-int).
+Divides each component of the **Vector3** by the given float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <**(right: Vector3)
+Vector3 **operator /**(right: int)
+
+Divides each component of the **Vector3** by the given int.
+
+---
+
+bool **operator <**(right: Vector3)
 
 Compares two **Vector3** vectors by first checking if the X value of the left vector is less than the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors, and then with the Z values. This operator is useful for sorting vectors.
 
-**Note:** Vectors with [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
+**Note:** Vectors with @GDScript.NAN elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <=**(right: Vector3)
+bool **operator <=**(right: Vector3)
 
 Compares two **Vector3** vectors by first checking if the X value of the left vector is less than or equal to the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors, and then with the Z values. This operator is useful for sorting vectors.
 
-**Note:** Vectors with [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
+**Note:** Vectors with @GDScript.NAN elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Vector3)
+bool **operator ==**(right: Vector3)
 
 Returns `true` if the vectors are exactly equal.
 
 **Note:** Due to floating-point precision errors, consider using is_equal_approx() instead, which is more reliable.
 
-**Note:** Vectors with [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
+**Note:** Vectors with @GDScript.NAN elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >**(right: Vector3)
+bool **operator >**(right: Vector3)
 
 Compares two **Vector3** vectors by first checking if the X value of the left vector is greater than the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors, and then with the Z values. This operator is useful for sorting vectors.
 
-**Note:** Vectors with [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
+**Note:** Vectors with @GDScript.NAN elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >=**(right: Vector3)
+bool **operator >=**(right: Vector3)
 
 Compares two **Vector3** vectors by first checking if the X value of the left vector is greater than or equal to the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors, and then with the Z values. This operator is useful for sorting vectors.
 
-**Note:** Vectors with [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
+**Note:** Vectors with @GDScript.NAN elements don't behave the same as other vectors. Therefore, the results from this operator may not be accurate if NaNs are included.
 
 ---
 
-[float](class_float.md#class-float) **operator []**(index: [int](class_int.md#class-int))
+float **operator []**(index: int)
 
 Access vector components using their `index`. `v[0]` is equivalent to `v.x`, `v[1]` is equivalent to `v.y`, and `v[2]` is equivalent to `v.z`.
 

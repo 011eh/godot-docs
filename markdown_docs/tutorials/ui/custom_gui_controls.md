@@ -11,7 +11,7 @@ create these controls easily from script.
 
 ## Drawing
 
-For drawing, it is recommended to check the [Custom drawing in 2D](../2d/custom_drawing_in_2d.md#doc-custom-drawing-in-2d) tutorial.
+For drawing, it is recommended to check the [Custom drawing in 2D](../2d/custom_drawing_in_2d.md) tutorial.
 The same applies. Some functions are worth mentioning due to their
 usefulness when drawing, so they will be detailed next:
 
@@ -19,7 +19,7 @@ usefulness when drawing, so they will be detailed next:
 
 Unlike 2D nodes, "size" is important with controls, as it helps to
 organize them in proper layouts. For this, the
-[Control.size](../../classes/class_control.md#class-control-property-size)
+Control.size
 property is provided. Checking it during `_draw()` is vital to ensure
 everything is kept in-bounds.
 
@@ -28,11 +28,11 @@ everything is kept in-bounds.
 Some controls (such as buttons or text editors) might provide input
 focus for keyboard or joypad input. Examples of this are entering text
 or pressing a button. This is controlled with the
-[Control.focus_mode](../../classes/class_control.md#class-control-property-focus-mode)
+Control.focus_mode
 property. When drawing, and if the control supports input focus, it is
 always desired to show some sort of indicator (highlight, box, etc.) to
 indicate that this is the currently focused control. To check for this
-status, the [Control.has_focus()](../../classes/class_control.md#class-control-method-has-focus) method
+status, the Control.has_focus() method
 exists. Example
 
 GDScript
@@ -67,12 +67,12 @@ As mentioned before, size is important to controls. This allows
 them to lay out properly, when set into grids, containers, or anchored.
 Controls, most of the time, provide a *minimum size* to help properly
 lay them out. For example, if controls are placed vertically on top of
-each other using a [VBoxContainer](../../classes/class_vboxcontainer.md#class-vboxcontainer),
+each other using a VBoxContainer,
 the minimum size will make sure your custom control is not squished by
 the other controls in the container.
 
 To provide this callback, just override
-[Control._get_minimum_size()](../../classes/class_control.md#class-control-private-method-get-minimum-size),
+Control._get_minimum_size(),
 for example:
 
 GDScript
@@ -124,10 +124,10 @@ when:
 - The button was pressed over this control (control always
   captures input until button is released)
 - Control provides keyboard/joypad focus via
-  [Control.focus_mode](../../classes/class_control.md#class-control-property-focus-mode).
+  Control.focus_mode.
 
 This function is
-[Control._gui_input()](../../classes/class_control.md#class-control-private-method-gui-input).
+Control._gui_input().
 To use it, override it in your control. No processing needs to be set.
 
 GDScript
@@ -152,7 +152,7 @@ public override void _GuiInput(InputEvent @event)
 }
 ```
 
-For more information about events themselves, check the [Using InputEvent](../inputs/inputevent.md#doc-inputevent)
+For more information about events themselves, check the [Using InputEvent](../inputs/inputevent.md)
 tutorial.
 
 ### Notifications

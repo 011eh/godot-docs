@@ -1,26 +1,27 @@
 # IP
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Internet protocol (IP) support functions such as DNS resolution.
 
 ## Description
 
-IP contains support functions for the Internet Protocol (IP). TCP/IP support is in different classes (see [StreamPeerTCP](class_streampeertcp.md#class-streampeertcp) and [TCPServer](class_tcpserver.md#class-tcpserver)). IP provides DNS hostname resolution support, both blocking and threaded.
+IP contains support functions for the Internet Protocol (IP). TCP/IP support is in different classes (see StreamPeerTCP and TCPServer). IP provides DNS hostname resolution support, both blocking and threaded.
 
 ## Methods
 
-|                                                                                         | clear_cache(hostname: [String](class_string.md#class-string) = "")                                                            |
-|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                         | erase_resolve_item(id: [int](class_int.md#class-int))                                                                  |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | get_local_addresses()                                                                                                 |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_local_interfaces()                                                                                               |
-| [String](class_string.md#class-string)                                                  | get_resolve_item_address(id: [int](class_int.md#class-int))                                                      |
-| [Array](class_array.md#class-array)                                                     | get_resolve_item_addresses(id: [int](class_int.md#class-int))                                                  |
-| ResolverStatus                                               | get_resolve_item_status(id: [int](class_int.md#class-int))                                                        |
-| [String](class_string.md#class-string)                                                  | resolve_hostname(host: [String](class_string.md#class-string), ip_type: Type = 3)                       |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | resolve_hostname_addresses(host: [String](class_string.md#class-string), ip_type: Type = 3)   |
-| [int](class_int.md#class-int)                                                           | resolve_hostname_queue_item(host: [String](class_string.md#class-string), ip_type: Type = 3) |
+| | |
+|---|---|
+| void | clear_cache(hostname: String = "") |
+| void | erase_resolve_item(id: int) |
+| PackedStringArray | get_local_addresses() const |
+| Array[Dictionary] | get_local_interfaces() const |
+| String | get_resolve_item_address(id: int) const |
+| Array | get_resolve_item_addresses(id: int) const |
+| ResolverStatus | get_resolve_item_status(id: int) const |
+| String | resolve_hostname(host: String, ip_type: Type = 3) |
+| PackedStringArray | resolve_hostname_addresses(host: String, ip_type: Type = 3) |
+| int | resolve_hostname_queue_item(host: String, ip_type: Type = 3) |
 
 ---
 
@@ -80,25 +81,25 @@ Invalid ID constant. Returned if RESOLVER_MAX_QUERIES is exceeded.
 
 ## Method Descriptions
 
- **clear_cache**(hostname: [String](class_string.md#class-string) = "")
+void **clear_cache**(hostname: String = "")
 
 Removes all of a `hostname`'s cached references. If no `hostname` is given, all cached IP addresses are removed.
 
 ---
 
- **erase_resolve_item**(id: [int](class_int.md#class-int))
+void **erase_resolve_item**(id: int)
 
 Removes a given item `id` from the queue. This should be used to free a queue after it has completed to enable more queries to happen.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_local_addresses**()
+PackedStringArray **get_local_addresses**() const
 
 Returns all the user's current IPv4 and IPv6 addresses as an array.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_local_interfaces**()
+Array[Dictionary] **get_local_interfaces**() const
 
 Returns all network adapters as an array.
 
@@ -115,36 +116,36 @@ Each adapter is a dictionary of the form:
 
 ---
 
-[String](class_string.md#class-string) **get_resolve_item_address**(id: [int](class_int.md#class-int))
+String **get_resolve_item_address**(id: int) const
 
 Returns a queued hostname's IP address, given its queue `id`. Returns an empty string on error or if resolution hasn't happened yet (see get_resolve_item_status()).
 
 ---
 
-[Array](class_array.md#class-array) **get_resolve_item_addresses**(id: [int](class_int.md#class-int))
+Array **get_resolve_item_addresses**(id: int) const
 
 Returns resolved addresses, or an empty array if an error happened or resolution didn't happen yet (see get_resolve_item_status()).
 
 ---
 
-ResolverStatus **get_resolve_item_status**(id: [int](class_int.md#class-int))
+ResolverStatus **get_resolve_item_status**(id: int) const
 
 Returns a queued hostname's status as a ResolverStatus constant, given its queue `id`.
 
 ---
 
-[String](class_string.md#class-string) **resolve_hostname**(host: [String](class_string.md#class-string), ip_type: Type = 3)
+String **resolve_hostname**(host: String, ip_type: Type = 3)
 
 Returns a given hostname's IPv4 or IPv6 address when resolved (blocking-type method). The address type returned depends on the Type constant given as `ip_type`.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **resolve_hostname_addresses**(host: [String](class_string.md#class-string), ip_type: Type = 3)
+PackedStringArray **resolve_hostname_addresses**(host: String, ip_type: Type = 3)
 
-Resolves a given hostname in a blocking way. Addresses are returned as an [Array](class_array.md#class-array) of IPv4 or IPv6 addresses depending on `ip_type`.
+Resolves a given hostname in a blocking way. Addresses are returned as an Array of IPv4 or IPv6 addresses depending on `ip_type`.
 
 ---
 
-[int](class_int.md#class-int) **resolve_hostname_queue_item**(host: [String](class_string.md#class-string), ip_type: Type = 3)
+int **resolve_hostname_queue_item**(host: String, ip_type: Type = 3)
 
 Creates a queue item to resolve a hostname to an IPv4 or IPv6 address depending on the Type constant given as `ip_type`. Returns the queue ID if successful, or RESOLVER_INVALID_ID on error.

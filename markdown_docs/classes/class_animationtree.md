@@ -1,14 +1,14 @@
 # AnimationTree
 
-**Inherits:** [AnimationMixer](class_animationmixer.md#class-animationmixer) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationMixer **<** Node **<** Object
 
-A node used for advanced animation transitions in an [AnimationPlayer](class_animationplayer.md#class-animationplayer).
+A node used for advanced animation transitions in an AnimationPlayer.
 
 ## Description
 
-A node used for advanced animation transitions in an [AnimationPlayer](class_animationplayer.md#class-animationplayer).
+A node used for advanced animation transitions in an AnimationPlayer.
 
-**Note:** When linked with an [AnimationPlayer](class_animationplayer.md#class-animationplayer), several properties and methods of the corresponding [AnimationPlayer](class_animationplayer.md#class-animationplayer) will not function as expected. Playback and transitions should be handled using only the **AnimationTree** and its constituent [AnimationNode](class_animationnode.md#class-animationnode)(s). The [AnimationPlayer](class_animationplayer.md#class-animationplayer) node should be used solely for adding, deleting, and editing animations.
+**Note:** When linked with an AnimationPlayer, several properties and methods of the corresponding AnimationPlayer will not function as expected. Playback and transitions should be handled using only the **AnimationTree** and its constituent AnimationNode(s). The AnimationPlayer node should be used solely for adding, deleting, and editing animations.
 
 ## Tutorials
 
@@ -17,18 +17,20 @@ A node used for advanced animation transitions in an [AnimationPlayer](class_ani
 
 ## Properties
 
-| [NodePath](class_nodepath.md#class-nodepath)                                                               | advance_expression_base_node   | `NodePath(".")`                                                                                                |
-|------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| [NodePath](class_nodepath.md#class-nodepath)                                                               | anim_player                                     | `NodePath("")`                                                                                                 |
-| [AnimationCallbackModeDiscrete](class_animationmixer.md#enum-animationmixer-animationcallbackmodediscrete) | callback_mode_discrete                                                                       | `2` (overrides [AnimationMixer](class_animationmixer.md#class-animationmixer-property-callback-mode-discrete)) |
-| [bool](class_bool.md#class-bool)                                                                           | deterministic                                                                                | `true` (overrides [AnimationMixer](class_animationmixer.md#class-animationmixer-property-deterministic))       |
-| [AnimationRootNode](class_animationrootnode.md#class-animationrootnode)                                    | tree_root                                         |                                                                                                                |
+| | | |
+|---|---|---|
+| NodePath | advance_expression_base_node | `NodePath(".")` |
+| NodePath | anim_player | `NodePath("")` |
+| AnimationCallbackModeDiscrete | callback_mode_discrete | `2` (overrides AnimationMixer) |
+| bool | deterministic | `true` (overrides AnimationMixer) |
+| AnimationRootNode | tree_root | |
 
 ## Methods
 
-| AnimationProcessCallback   | get_process_callback()                                                                               |
-|----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                            | set_process_callback(mode: AnimationProcessCallback) |
+| | |
+|---|---|
+| AnimationProcessCallback | get_process_callback() const |
+| void | set_process_callback(mode: AnimationProcessCallback) |
 
 ---
 
@@ -46,59 +48,59 @@ enum **AnimationProcessCallback**:
 
 AnimationProcessCallback **ANIMATION_PROCESS_PHYSICS** = `0`
 
-**Deprecated:** See [AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS](class_animationmixer.md#class-animationmixer-constant-animation-callback-mode-process-physics).
+**Deprecated:** See AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS.
 
 AnimationProcessCallback **ANIMATION_PROCESS_IDLE** = `1`
 
-**Deprecated:** See [AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE](class_animationmixer.md#class-animationmixer-constant-animation-callback-mode-process-idle).
+**Deprecated:** See AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE.
 
 AnimationProcessCallback **ANIMATION_PROCESS_MANUAL** = `2`
 
-**Deprecated:** See [AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL](class_animationmixer.md#class-animationmixer-constant-animation-callback-mode-process-manual).
+**Deprecated:** See AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL.
 
 ---
 
 ## Property Descriptions
 
-[NodePath](class_nodepath.md#class-nodepath) **advance_expression_base_node** = `NodePath(".")`
+NodePath **advance_expression_base_node** = `NodePath(".")`
 
--  **set_advance_expression_base_node**(value: [NodePath](class_nodepath.md#class-nodepath))
-- [NodePath](class_nodepath.md#class-nodepath) **get_advance_expression_base_node**()
+- void **set_advance_expression_base_node**(value: NodePath)
+- NodePath **get_advance_expression_base_node**()
 
-The path to the [Node](class_node.md#class-node) used to evaluate the [AnimationNode](class_animationnode.md#class-animationnode) [Expression](class_expression.md#class-expression) if one is not explicitly specified internally.
-
----
-
-[NodePath](class_nodepath.md#class-nodepath) **anim_player** = `NodePath("")`
-
--  **set_animation_player**(value: [NodePath](class_nodepath.md#class-nodepath))
-- [NodePath](class_nodepath.md#class-nodepath) **get_animation_player**()
-
-The path to the [AnimationPlayer](class_animationplayer.md#class-animationplayer) used for animating.
+The path to the Node used to evaluate the AnimationNode Expression if one is not explicitly specified internally.
 
 ---
 
-[AnimationRootNode](class_animationrootnode.md#class-animationrootnode) **tree_root**
+NodePath **anim_player** = `NodePath("")`
 
--  **set_tree_root**(value: [AnimationRootNode](class_animationrootnode.md#class-animationrootnode))
-- [AnimationRootNode](class_animationrootnode.md#class-animationrootnode) **get_tree_root**()
+- void **set_animation_player**(value: NodePath)
+- NodePath **get_animation_player**()
 
-The root animation node of this **AnimationTree**. See [AnimationRootNode](class_animationrootnode.md#class-animationrootnode).
+The path to the AnimationPlayer used for animating.
+
+---
+
+AnimationRootNode **tree_root**
+
+- void **set_tree_root**(value: AnimationRootNode)
+- AnimationRootNode **get_tree_root**()
+
+The root animation node of this **AnimationTree**. See AnimationRootNode.
 
 ---
 
 ## Method Descriptions
 
-AnimationProcessCallback **get_process_callback**()
+AnimationProcessCallback **get_process_callback**() const
 
-**Deprecated:** Use [AnimationMixer.callback_mode_process](class_animationmixer.md#class-animationmixer-property-callback-mode-process) instead.
+**Deprecated:** Use AnimationMixer.callback_mode_process instead.
 
 Returns the process notification in which to update animations.
 
 ---
 
- **set_process_callback**(mode: AnimationProcessCallback)
+void **set_process_callback**(mode: AnimationProcessCallback)
 
-**Deprecated:** Use [AnimationMixer.callback_mode_process](class_animationmixer.md#class-animationmixer-property-callback-mode-process) instead.
+**Deprecated:** Use AnimationMixer.callback_mode_process instead.
 
 Sets the process notification in which to update animations.

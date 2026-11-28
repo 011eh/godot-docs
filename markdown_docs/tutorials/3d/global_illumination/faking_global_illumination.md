@@ -21,7 +21,7 @@ are usually cheap enough to be used in conjunction with this fake GI approach.
 
 #### SEE ALSO
 Not sure if faking global illumination with lights is suited to your needs?
-See [Which global illumination technique should I use?](introduction_to_global_illumination.md#doc-introduction-to-global-illumination-comparison) for a
+See [Which global illumination technique should I use?](introduction_to_global_illumination.md) for a
 comparison of GI techniques available in Godot 4.
 
 ## Faking DirectionalLight3D global illumination
@@ -89,4 +89,4 @@ entirely dark. In real life, the room's walls and ceiling would be lit up by
 light bouncing around. Using an OmniLight3D node positioned between the
 SpotLight3D's origin and the floor allows simulating this effect:
 
-![image](img/faking_global_illumination_comparison.webp)
+![](img/faking_global_illumination_comparison.webp)

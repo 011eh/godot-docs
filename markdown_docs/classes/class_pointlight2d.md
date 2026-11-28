@@ -1,6 +1,6 @@
 # PointLight2D
 
-**Inherits:** [Light2D](class_light2d.md#class-light2d) **<** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Light2D **<** Node2D **<** CanvasItem **<** Node **<** Object
 
 Positional 2D light source.
 
@@ -14,46 +14,47 @@ Casts light in a 2D environment. This light's shape is defined by a (usually gra
 
 ## Properties
 
-| [float](class_float.md#class-float)             | height               | `0.0`           |
-|-------------------------------------------------|-------------------------------------------------------------|-----------------|
-| [Vector2](class_vector2.md#class-vector2)       | offset               | `Vector2(0, 0)` |
-| [Texture2D](class_texture2d.md#class-texture2d) | texture             |                 |
-| [float](class_float.md#class-float)             | texture_scale | `1.0`           |
+| | | |
+|---|---|---|
+| float | height | `0.0` |
+| Vector2 | offset | `Vector2(0, 0)` |
+| Texture2D | texture | |
+| float | texture_scale | `1.0` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **height** = `0.0`
+float **height** = `0.0`
 
--  **set_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_height**()
+- void **set_height**(value: float)
+- float **get_height**()
 
 The height of the light. Used with 2D normal mapping. The units are in pixels, e.g. if the height is 100, then it will illuminate an object 100 pixels away at a 45° angle to the plane.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **offset** = `Vector2(0, 0)`
+Vector2 **offset** = `Vector2(0, 0)`
 
--  **set_texture_offset**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_texture_offset**()
+- void **set_texture_offset**(value: Vector2)
+- Vector2 **get_texture_offset**()
 
 The offset of the light's texture.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
-[Texture2D](class_texture2d.md#class-texture2d) used for the light's appearance.
+Texture2D used for the light's appearance.
 
 ---
 
-[float](class_float.md#class-float) **texture_scale** = `1.0`
+float **texture_scale** = `1.0`
 
--  **set_texture_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_texture_scale**()
+- void **set_texture_scale**(value: float)
+- float **get_texture_scale**()
 
 The texture's scale factor.

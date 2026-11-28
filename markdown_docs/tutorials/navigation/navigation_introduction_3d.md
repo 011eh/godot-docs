@@ -5,11 +5,11 @@ The following section provides a quick overview over all available navigation re
 
 Godot provides the following objects and classes for 3D navigation:
 
-- [Astar3D](../../classes/class_astar3d.md#class-astar3d)
+- Astar3D
   : `Astar3D` objects provide an option to find the shortest path in a graph of weighted **points**.
     <br/>
     The AStar3D class is best suited for cell-based 3D gameplay that does not require actors to reach any possible position within an area but only predefined, distinct positions.
-- [NavigationServer3D](../../classes/class_navigationserver3d.md#class-navigationserver3d)
+- NavigationServer3D
   : `NavigationServer3D` provides a powerful server API to find the shortest path between two positions on an area defined by a navigation mesh.
     <br/>
     The NavigationServer is best suited for 3D realtime gameplay that does require actors to reach any possible position within a navigation mesh defined area.
@@ -37,28 +37,28 @@ Godot provides the following objects and classes for 3D navigation:
 
 The following scene tree nodes are available as helpers to work with the NavigationServer3D API.
 
-- [NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d) Node
+- NavigationRegion3D Node
   : A Node that holds a Navigation Mesh resource that defines a navigation mesh for the NavigationServer3D.
     - The region can be enabled / disabled.
     - The use in pathfinding can be further restricted through the `navigation_layers` bitmask.
     - The NavigationServer3D will join the navigation meshes of regions by proximity for a combined navigation mesh.
-- [NavigationLink3D](../../classes/class_navigationlink3d.md#class-navigationlink3d) Node
+- NavigationLink3D Node
   : A Node that connects two positions on navigation meshes over arbitrary distances for pathfinding.
     - The link can be enabled / disabled.
     - The link can be made one-way or bidirectional.
     - The use in pathfinding can be further restricted through the `navigation_layers` bitmask.
     <br/>
     Links tell the pathfinding that a connection exists and at what cost. The actual agent handling and movement needs to happen in custom scripts.
-- [NavigationAgent3D](../../classes/class_navigationagent3d.md#class-navigationagent3d) Node
+- NavigationAgent3D Node
   : A helper Node used to facilitate common NavigationServer3D API calls for pathfinding and avoidance.
     Use this Node with a Node3D inheriting parent Node.
-- [NavigationObstacle3D](../../classes/class_navigationobstacle3d.md#class-navigationobstacle3d) Node
+- NavigationObstacle3D Node
   : A Node that can be used to affect and constrain the avoidance velocity of avoidance enabled agents.
     This Node does NOT affect the pathfinding of agents. You need to change the navigation meshes for that instead.
 
 The 3D navigation meshes are defined with the following resources:
 
-- [NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh) Resource
+- NavigationMesh Resource
   : A resource that holds 3D navigation mesh data.
     It provides 3D geometry baking options to define navigation areas inside the Editor as well as at runtime.
     - The NavigationRegion3D Node uses this resource to define its navigation area.
@@ -75,18 +75,18 @@ The following steps show a basic setup for minimal viable navigation in 3D.
 It uses the NavigationServer3D and a NavigationAgent3D for path movement.
 
 1. Add a NavigationRegion3D Node to the scene.
-2. Click on the region node and add a new [NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh) Resource to
+2. Click on the region node and add a new NavigationMesh Resource to
    the region node.
-   ![image](img/nav_3d_min_setup_step1.png)
+   ![](img/nav_3d_min_setup_step1.png)
 3. Add a new MeshInstance3D node as a child of the region node.
 4. Select the MeshInstance3D node and add a new PlaneMesh and increase the xy size to 10.
 5. Select the region node again and press the "Bake Navmesh" button on the top bar.
-   ![image](img/nav_3d_min_setup_step2.png)
+   ![](img/nav_3d_min_setup_step2.png)
 6. Now a transparent navigation mesh appears that hovers some distance on top of the PlaneMesh.
-   ![image](img/nav_3d_min_setup_step3.png)
+   ![](img/nav_3d_min_setup_step3.png)
 7. Add a CharacterBody3D node in the scene with a basic collision shape and some mesh for visuals.
 8. Add a NavigationAgent3D node below the character node.
-   ![image](img/nav_3d_min_setup_step4.webp)
+   ![](img/nav_3d_min_setup_step4.webp)
 9. Add a script to the CharacterBody3D node with the following content. We make sure to set a
    movement target after the scene has fully loaded and the NavigationServer had time to sync.
    Also, add a Camera3D and some light and environment to see something.

@@ -1,14 +1,14 @@
 # AudioStreamMicrophone
 
-**Inherits:** [AudioStream](class_audiostream.md#class-audiostream) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStream **<** Resource **<** RefCounted **<** Object
 
 Plays real-time audio input data.
 
 ## Description
 
-When used directly in an [AudioStreamPlayer](class_audiostreamplayer.md#class-audiostreamplayer) node, **AudioStreamMicrophone** plays back microphone input in real-time. This can be used in conjunction with [AudioEffectCapture](class_audioeffectcapture.md#class-audioeffectcapture) to process the data or save it.
+When used directly in an AudioStreamPlayer node, **AudioStreamMicrophone** plays back microphone input in real-time. This can be used in conjunction with AudioEffectCapture to process the data or save it.
 
-**Note:** [ProjectSettings.audio/driver/enable_input](class_projectsettings.md#class-projectsettings-property-audio-driver-enable-input) must be `true` for audio input to work. See also that setting's description for caveats related to permissions and operating system privacy settings.
+**Note:** ProjectSettings.audio/driver/enable_input must be `true` for audio input to work. See also that setting's description for caveats related to permissions and operating system privacy settings.
 
 ## Tutorials
 

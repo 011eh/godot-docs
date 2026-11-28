@@ -1,6 +1,6 @@
 # TriangleMesh
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Triangle geometry for efficient, physicsless intersection queries.
 
@@ -16,17 +16,18 @@ For example, this can be used in editor tools to select objects with complex sha
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                           | create_from_faces(faces: [PackedVector3Array](class_packedvector3array.md#class-packedvector3array))                |
-|----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | get_faces()                                                                                                                 |
-| [Dictionary](class_dictionary.md#class-dictionary)                         | intersect_ray(begin: [Vector3](class_vector3.md#class-vector3), dir: [Vector3](class_vector3.md#class-vector3))         |
-| [Dictionary](class_dictionary.md#class-dictionary)                         | intersect_segment(begin: [Vector3](class_vector3.md#class-vector3), end: [Vector3](class_vector3.md#class-vector3)) |
+| | |
+|---|---|
+| bool | create_from_faces(faces: PackedVector3Array) |
+| PackedVector3Array | get_faces() const |
+| Dictionary | intersect_ray(begin: Vector3, dir: Vector3) const |
+| Dictionary | intersect_segment(begin: Vector3, end: Vector3) const |
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **create_from_faces**(faces: [PackedVector3Array](class_packedvector3array.md#class-packedvector3array))
+bool **create_from_faces**(faces: PackedVector3Array)
 
 Creates the BVH tree from an array of faces. Each 3 vertices of the input `faces` array represent one triangle (face).
 
@@ -34,17 +35,17 @@ Returns `true` if the tree is successfully built, `false` otherwise.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_faces**()
+PackedVector3Array **get_faces**() const
 
 Returns a copy of the geometry faces. Each 3 vertices of the array represent one triangle (face).
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **intersect_ray**(begin: [Vector3](class_vector3.md#class-vector3), dir: [Vector3](class_vector3.md#class-vector3))
+Dictionary **intersect_ray**(begin: Vector3, dir: Vector3) const
 
 Tests for intersection with a ray starting at `begin` and facing `dir` and extending toward infinity.
 
-If an intersection with a triangle happens, returns a [Dictionary](class_dictionary.md#class-dictionary) with the following fields:
+If an intersection with a triangle happens, returns a Dictionary with the following fields:
 
 `position`: The position on the intersected triangle.
 
@@ -52,17 +53,17 @@ If an intersection with a triangle happens, returns a [Dictionary](class_diction
 
 `face_index`: The index of the intersected triangle.
 
-Returns an empty [Dictionary](class_dictionary.md#class-dictionary) if no intersection happens.
+Returns an empty Dictionary if no intersection happens.
 
 See also intersect_segment(), which is similar but uses a finite-length segment.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **intersect_segment**(begin: [Vector3](class_vector3.md#class-vector3), end: [Vector3](class_vector3.md#class-vector3))
+Dictionary **intersect_segment**(begin: Vector3, end: Vector3) const
 
 Tests for intersection with a segment going from `begin` to `end`.
 
-If an intersection with a triangle happens returns a [Dictionary](class_dictionary.md#class-dictionary) with the following fields:
+If an intersection with a triangle happens returns a Dictionary with the following fields:
 
 `position`: The position on the intersected triangle.
 
@@ -70,6 +71,6 @@ If an intersection with a triangle happens returns a [Dictionary](class_dictiona
 
 `face_index`: The index of the intersected triangle.
 
-Returns an empty [Dictionary](class_dictionary.md#class-dictionary) if no intersection happens.
+Returns an empty Dictionary if no intersection happens.
 
 See also intersect_ray(), which is similar but uses an infinite-length ray.

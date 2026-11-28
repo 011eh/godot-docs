@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 This page describes how to compile HTML5 editor and export template binaries from source.
-If you're looking to export your project to HTML5 instead, read [Exporting for the Web](../../../tutorials/export/exporting_for_web.md#doc-exporting-for-web).
+If you're looking to export your project to HTML5 instead, read [Exporting for the Web](../../../tutorials/export/exporting_for_web.md).
 
 ## Requirements
 
@@ -14,10 +14,10 @@ To compile export templates for the Web, the following is required:
 
 #### SEE ALSO
 To get the Godot source code for compiling, see
-[Getting the source](getting_source.md#doc-getting-source).
+[Getting the source](getting_source.md).
 
 For a general overview of SCons usage for Godot, see
-[Introduction to the buildsystem](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+[Introduction to the buildsystem](introduction_to_the_buildsystem.md).
 
 ## Building export templates
 
@@ -34,7 +34,7 @@ scons platform=web target=template_release
 scons platform=web target=template_debug
 ```
 
-By default, the [JavaScriptBridge singleton](../../../tutorials/platform/web/javascript_bridge.md#doc-web-javascript-bridge) will be built
+By default, the [JavaScriptBridge singleton](../../../tutorials/platform/web/javascript_bridge.md) will be built
 into the engine. Official export templates also have the JavaScript singleton
 enabled. Since `eval()` calls can be a security concern, the
 `javascript_eval` option can be used to build without the singleton:
@@ -74,7 +74,7 @@ mv bin/godot.web.template_debug.wasm32.zip bin/web_debug.zip
 
 The default export templates do not include GDExtension support for
 performance and compatibility reasons. See the
-[export page](../../../tutorials/export/exporting_for_web.md#doc-javascript-export-options) for more info.
+[export page](../../../tutorials/export/exporting_for_web.md) for more info.
 
 You can build the export templates using the option `dlink_enabled=yes`
 to enable GDExtension support:
@@ -109,5 +109,27 @@ Once finished, the resulting file will be placed in the `bin` subdirectory.
 Its name will be `godot.web.editor.wasm32.zip`. You can upload the
 zip content to your web server and visit it with your browser to use the editor.
 
-Refer to the [export page](../../../tutorials/export/exporting_for_web.md#doc-javascript-export-options) for the web
+Refer to the [export page](../../../tutorials/export/exporting_for_web.md) for the web
 server requirements.
+
+#### TIP
+The Godot repository includes a
+[Python script to host a local web server](https://raw.githubusercontent.com/godotengine/godot/master/platform/web/serve.py).
+This can be used to test the web editor locally.
+
+After compiling the editor, extract the ZIP archive that was created in the
+`bin/` folder, then run the following command in the Godot repository
+root:
+
+```shell
+# You may need to replace `python` with `python3` on some platforms.
+python platform/web/serve.py
+```
+
+This will serve the contents of the `bin/` folder and open the default web
+browser automatically. In the page that opens, access `godot.editor.html`
+and you should be able to test the web editor this way.
+
+Note that for production use cases, this Python-based web server should not
+be used. Instead, you should use an established web server such as Apache or
+nginx.

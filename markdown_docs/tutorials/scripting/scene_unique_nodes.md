@@ -18,12 +18,12 @@ There are two ways to create a scene unique node.
 In the Scene tree dock, right-click on a node and select
 **Access as Unique Name** in the context menu.
 
-![image](img/unique_name.webp)
+![](img/unique_name.webp)
 
 After selecting the option, the node will now have a percent symbol (**%**) next
 to its name in the scene tree:
 
-![image](img/percent.webp)
+![](img/percent.webp)
 
 You can also do this while renaming the node by adding "%" to the beginning of the name.
 Once you confirm, the percent symbol will appear next to its name.
@@ -51,7 +51,7 @@ A scene unique node can only be retrieved by a node inside the same scene. To
 demonstrate this limitation, consider this example **Player** scene that
 instances a **Sword** scene:
 
-![image](img/unique_name_scene_instance_example.webp)
+![](img/unique_name_scene_instance_example.webp)
 
 Here are the results of `get_node()` calls inside the **Player** script:
 
@@ -82,14 +82,14 @@ is marked as a scene unique node in the **Player** scene, so this is possible:
 Scene unique nodes are a useful tool to navigate a scene. However, there are
 some situations where other techniques may be better.
 
-A [Group](groups.md#doc-groups) allows locating a node (or a group of many nodes)
+A [Group](groups.md) allows locating a node (or a group of many nodes)
 from any other node, no matter what scene the two nodes are located in.
 
-A [Singleton (Autoload)](singletons_autoload.md#doc-singletons-autoload) is an always loaded node
+A [Singleton (Autoload)](singletons_autoload.md) is an always loaded node
 that can be accessed directly by any node regardless of the scene. These are useful
 when some data or functionality is shared globally.
 
-[Node.find_child()](../../classes/class_node.md#class-node-method-find-child) finds a node by name
+Node.find_child() finds a node by name
 without knowing its full path. This seems similar to a scene unique node, but
 this method is able to find nodes in nested scenes, and doesn't require marking
 the node in the scene editor in any way. However, this method is slow. Scene

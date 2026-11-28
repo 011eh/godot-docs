@@ -1,6 +1,6 @@
 # OccluderInstance3D
 
-**Inherits:** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 Provides occlusion culling for 3D nodes, which improves performance in closed areas.
 
@@ -14,7 +14,7 @@ The occlusion culling system works by rendering the occluders on the CPU in para
 
 **Baking:** Select an **OccluderInstance3D** node, then use the **Bake Occluders** button at the top of the 3D editor. Only opaque materials will be taken into account; transparent materials (alpha-blended or alpha-tested) will be ignored by the occluder generation.
 
-**Note:** Occlusion culling is only effective if [ProjectSettings.rendering/occlusion_culling/use_occlusion_culling](class_projectsettings.md#class-projectsettings-property-rendering-occlusion-culling-use-occlusion-culling) is `true`. Enabling occlusion culling has a cost on the CPU. Only enable occlusion culling if you actually plan to use it. Large open scenes with few or no objects blocking the view will generally not benefit much from occlusion culling. Large open scenes generally benefit more from mesh LOD and visibility ranges ([GeometryInstance3D.visibility_range_begin](class_geometryinstance3d.md#class-geometryinstance3d-property-visibility-range-begin) and [GeometryInstance3D.visibility_range_end](class_geometryinstance3d.md#class-geometryinstance3d-property-visibility-range-end)) compared to occlusion culling.
+**Note:** Occlusion culling is only effective if ProjectSettings.rendering/occlusion_culling/use_occlusion_culling is `true`. Enabling occlusion culling has a cost on the CPU. Only enable occlusion culling if you actually plan to use it. Large open scenes with few or no objects blocking the view will generally not benefit much from occlusion culling. Large open scenes generally benefit more from mesh LOD and visibility ranges (GeometryInstance3D.visibility_range_begin and GeometryInstance3D.visibility_range_end) compared to occlusion culling.
 
 **Note:** Due to memory constraints, occlusion culling is not supported by default in Web export templates. It can be enabled by compiling custom Web export templates with `module_raycast_enabled=yes`.
 
@@ -24,36 +24,38 @@ The occlusion culling system works by rendering the occluders on the CPU in para
 
 ## Properties
 
-| [int](class_int.md#class-int)                      | bake_mask                                       | `4294967295`   |
-|----------------------------------------------------|-------------------------------------------------------------------------------------------------|----------------|
-| [float](class_float.md#class-float)                | bake_simplification_distance | `0.1`          |
-| [Occluder3D](class_occluder3d.md#class-occluder3d) | occluder                                         |                |
+| | | |
+|---|---|---|
+| int | bake_mask | `4294967295` |
+| float | bake_simplification_distance | `0.1` |
+| Occluder3D | occluder | |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | get_bake_mask_value(layer_number: [int](class_int.md#class-int))                                          |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                    | set_bake_mask_value(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool)) |
+| | |
+|---|---|
+| bool | get_bake_mask_value(layer_number: int) const |
+| void | set_bake_mask_value(layer_number: int, value: bool) |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **bake_mask** = `4294967295`
+int **bake_mask** = `4294967295`
 
--  **set_bake_mask**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_bake_mask**()
+- void **set_bake_mask**(value: int)
+- int **get_bake_mask**()
 
-The visual layers to account for when baking for occluders. Only [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d)s whose [VisualInstance3D.layers](class_visualinstance3d.md#class-visualinstance3d-property-layers) match with this bake_mask will be included in the generated occluder mesh. By default, all objects with *opaque* materials are taken into account for the occluder baking.
+The visual layers to account for when baking for occluders. Only MeshInstance3Ds whose VisualInstance3D.layers match with this bake_mask will be included in the generated occluder mesh. By default, all objects with *opaque* materials are taken into account for the occluder baking.
 
 To improve performance and avoid artifacts, it is recommended to exclude dynamic objects, small objects and fixtures from the baking process by moving them to a separate visual layer and excluding this layer in bake_mask.
 
 ---
 
-[float](class_float.md#class-float) **bake_simplification_distance** = `0.1`
+float **bake_simplification_distance** = `0.1`
 
--  **set_bake_simplification_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_bake_simplification_distance**()
+- void **set_bake_simplification_distance**(value: float)
+- float **get_bake_simplification_distance**()
 
 The simplification distance to use for simplifying the generated occluder polygon (in 3D units). Higher values result in a less detailed occluder mesh, which improves performance but reduces culling accuracy.
 
@@ -65,27 +67,27 @@ Setting this to `0.0` disables simplification entirely, but vertices in the exac
 
 ---
 
-[Occluder3D](class_occluder3d.md#class-occluder3d) **occluder**
+Occluder3D **occluder**
 
--  **set_occluder**(value: [Occluder3D](class_occluder3d.md#class-occluder3d))
-- [Occluder3D](class_occluder3d.md#class-occluder3d) **get_occluder**()
+- void **set_occluder**(value: Occluder3D)
+- Occluder3D **get_occluder**()
 
 The occluder resource for this **OccluderInstance3D**. You can generate an occluder resource by selecting an **OccluderInstance3D** node then using the **Bake Occluders** button at the top of the editor.
 
-You can also draw your own 2D occluder polygon by adding a new [PolygonOccluder3D](class_polygonoccluder3d.md#class-polygonoccluder3d) resource to the occluder property in the Inspector.
+You can also draw your own 2D occluder polygon by adding a new PolygonOccluder3D resource to the occluder property in the Inspector.
 
-Alternatively, you can select a primitive occluder to use: [QuadOccluder3D](class_quadoccluder3d.md#class-quadoccluder3d), [BoxOccluder3D](class_boxoccluder3d.md#class-boxoccluder3d) or [SphereOccluder3D](class_sphereoccluder3d.md#class-sphereoccluder3d).
+Alternatively, you can select a primitive occluder to use: QuadOccluder3D, BoxOccluder3D or SphereOccluder3D.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **get_bake_mask_value**(layer_number: [int](class_int.md#class-int))
+bool **get_bake_mask_value**(layer_number: int) const
 
 Returns whether or not the specified layer of the bake_mask is enabled, given a `layer_number` between 1 and 32.
 
 ---
 
- **set_bake_mask_value**(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))
+void **set_bake_mask_value**(layer_number: int, value: bool)
 
 Based on `value`, enables or disables the specified layer in the bake_mask, given a `layer_number` between 1 and 32.

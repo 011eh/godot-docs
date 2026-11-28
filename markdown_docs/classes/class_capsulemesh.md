@@ -1,29 +1,30 @@
 # CapsuleMesh
 
-**Inherits:** [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh) **<** [Mesh](class_mesh.md#class-mesh) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PrimitiveMesh **<** Mesh **<** Resource **<** RefCounted **<** Object
 
-Class representing a capsule-shaped [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh).
+Class representing a capsule-shaped PrimitiveMesh.
 
 ## Description
 
-Class representing a capsule-shaped [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh).
+Class representing a capsule-shaped PrimitiveMesh.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | height                   | `2.0`   |
-|---------------------------------------|----------------------------------------------------------------|---------|
-| [int](class_int.md#class-int)         | radial_segments | `64`    |
-| [float](class_float.md#class-float)   | radius                   | `0.5`   |
-| [int](class_int.md#class-int)         | rings                     | `8`     |
+| | | |
+|---|---|---|
+| float | height | `2.0` |
+| int | radial_segments | `64` |
+| float | radius | `0.5` |
+| int | rings | `8` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **height** = `2.0`
+float **height** = `2.0`
 
--  **set_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_height**()
+- void **set_height**(value: float)
+- float **get_height**()
 
 Total height of the capsule mesh (including the hemispherical ends).
 
@@ -31,19 +32,19 @@ Total height of the capsule mesh (including the hemispherical ends).
 
 ---
 
-[int](class_int.md#class-int) **radial_segments** = `64`
+int **radial_segments** = `64`
 
--  **set_radial_segments**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_radial_segments**()
+- void **set_radial_segments**(value: int)
+- int **get_radial_segments**()
 
 Number of radial segments on the capsule mesh.
 
 ---
 
-[float](class_float.md#class-float) **radius** = `0.5`
+float **radius** = `0.5`
 
--  **set_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radius**()
+- void **set_radius**(value: float)
+- float **get_radius**()
 
 Radius of the capsule mesh.
 
@@ -51,9 +52,9 @@ Radius of the capsule mesh.
 
 ---
 
-[int](class_int.md#class-int) **rings** = `8`
+int **rings** = `8`
 
--  **set_rings**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_rings**()
+- void **set_rings**(value: int)
+- int **get_rings**()
 
 Number of rings along the height of the capsule.

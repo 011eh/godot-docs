@@ -68,7 +68,7 @@ Writing to disk is still needed for tasks such as saving game state or
 downloading content packs. To this end, the engine ensures that there is a
 special path `user://` that is always writable. This path resolves
 differently depending on the OS the project is running on. Local path
-resolution is further explained in [File paths in Godot projects](../io/data_paths.md#doc-data-paths).
+resolution is further explained in [File paths in Godot projects](../io/data_paths.md).
 
 ## Host file system
 

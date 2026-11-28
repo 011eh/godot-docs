@@ -5,7 +5,7 @@ and gives practical advice on how to migrate shaders from other sources, such as
 Shadertoy and The Book of Shaders, into Godot shaders.
 
 For detailed information on Godot's shading language, please refer to the
-[Shading Language](shader_reference/shading_language.md#doc-shading-language) reference.
+[Shading Language](shader_reference/shading_language.md) reference.
 
 ## GLSL
 
@@ -64,7 +64,7 @@ rename `main` to `fragment`.
 
 ### Macros
 
-The [Godot shader preprocessor](shader_reference/shader_preprocessor.md#doc-shader-preprocessor) supports the following macros:
+The [Godot shader preprocessor](shader_reference/shader_preprocessor.md) supports the following macros:
 
 * `#define` / `#undef`
 * `#if`, `#elif`, `#else`, `#endif`, `defined()`, `#ifdef`, `#ifndef`
@@ -76,14 +76,14 @@ The [Godot shader preprocessor](shader_reference/shader_preprocessor.md#doc-shad
 GLSL has many built-in variables that are hard-coded. These variables are not
 uniforms, so they are not editable from the main program.
 
-| Variable       | Type     | Equivalent   | Description                                       |
-|----------------|----------|--------------|---------------------------------------------------|
-| gl_FragColor   | out vec4 | COLOR        | Output color for each pixel.                      |
-| gl_FragCoord   | vec4     | FRAGCOORD    | For full screen quads. For smaller quads, use UV. |
-| gl_Position    | vec4     | VERTEX       | Position of Vertex, output from Vertex Shader.    |
-| gl_PointSize   | float    | POINT_SIZE   | Size of Point primitive.                          |
-| gl_PointCoord  | vec2     | POINT_COORD  | Position on point when drawing Point primitives.  |
-| gl_FrontFacing | bool     | FRONT_FACING | True if front face of primitive.                  |
+| Variable | Type | Equivalent | Description |
+|---|---|---|---|
+| gl_FragColor | out vec4 | COLOR | Output color for each pixel. |
+| gl_FragCoord | vec4 | FRAGCOORD | For full screen quads. For smaller quads, use UV. |
+| gl_Position | vec4 | VERTEX | Position of Vertex, output from Vertex Shader. |
+| gl_PointSize | float | POINT_SIZE | Size of Point primitive. |
+| gl_PointCoord | vec2 | POINT_COORD | Position on point when drawing Point primitives. |
+| gl_FrontFacing | bool | FRONT_FACING | True if front face of primitive. |
 
 ### Coordinates
 
@@ -97,7 +97,7 @@ In GLSL, you can define the precision of a given type (float or int) at the top
 of the shader with the `precision` keyword. In Godot, you can set the
 precision of individual variables as you need by placing precision qualifiers
 `lowp`, `mediump`, and `highp` before the type when defining the variable.
-For more information, see the [Shading Language](shader_reference/shading_language.md#doc-shading-language)
+For more information, see the [Shading Language](shader_reference/shading_language.md)
 reference.
 
 ## Shadertoy
@@ -134,19 +134,19 @@ equivalents are listed as "Provide with Uniform", users are responsible for
 creating that uniform themselves. The description gives the reader a hint about
 what they can pass in as a substitute.
 
-| Variable              | Type      | Equivalent               | Description                                           |
-|-----------------------|-----------|--------------------------|-------------------------------------------------------|
-| fragColor             | out vec4  | COLOR                    | Output color for each pixel.                          |
-| fragCoord             | vec2      | FRAGCOORD.xy             | For full screen quads. For smaller quads, use UV.     |
-| iResolution           | vec3      | 1.0 / SCREEN_PIXEL_SIZE  | Can also pass in manually.                            |
-| iTime                 | float     | TIME                     | Time since shader started.                            |
-| iTimeDelta            | float     | Provide with Uniform     | Time to render previous frame.                        |
-| iFrame                | float     | Provide with Uniform     | Frame number.                                         |
-| iChannelTime[4]       | float     | Provide with Uniform     | Time since that particular texture started.           |
-| iMouse                | vec4      | Provide with Uniform     | Mouse position in pixel coordinates.                  |
-| iDate                 | vec4      | Provide with Uniform     | Current date, expressed in seconds.                   |
-| iChannelResolution[4] | vec3      | 1.0 / TEXTURE_PIXEL_SIZE | Resolution of particular texture.                     |
-| iChanneli             | Sampler2D | TEXTURE                  | Godot provides only one built-in; user can make more. |
+| Variable | Type | Equivalent | Description |
+|---|---|---|---|
+| fragColor | out vec4 | COLOR | Output color for each pixel. |
+| fragCoord | vec2 | FRAGCOORD.xy | For full screen quads. For smaller quads, use UV. |
+| iResolution | vec3 | 1.0 / SCREEN_PIXEL_SIZE | Can also pass in manually. |
+| iTime | float | TIME | Time since shader started. |
+| iTimeDelta | float | Provide with Uniform | Time to render previous frame. |
+| iFrame | float | Provide with Uniform | Frame number. |
+| iChannelTime[4] | float | Provide with Uniform | Time since that particular texture started. |
+| iMouse | vec4 | Provide with Uniform | Mouse position in pixel coordinates. |
+| iDate | vec4 | Provide with Uniform | Current date, expressed in seconds. |
+| iChannelResolution[4] | vec3 | 1.0 / TEXTURE_PIXEL_SIZE | Resolution of particular texture. |
+| iChanneli | Sampler2D | TEXTURE | Godot provides only one built-in; user can make more. |
 
 ### Coordinates
 
@@ -180,13 +180,13 @@ into Godot's `fragment` function.
 The Book of Shaders sticks closer to plain GLSL than Shadertoy does. It also
 implements fewer uniforms than Shadertoy.
 
-| Variable     | Type     | Equivalent              | Description                                       |
-|--------------|----------|-------------------------|---------------------------------------------------|
-| gl_FragColor | out vec4 | COLOR                   | Output color for each pixel.                      |
-| gl_FragCoord | vec4     | FRAGCOORD               | For full screen quads. For smaller quads, use UV. |
-| u_resolution | vec2     | 1.0 / SCREEN_PIXEL_SIZE | Can also pass in manually.                        |
-| u_time       | float    | TIME                    | Time since shader started.                        |
-| u_mouse      | vec2     | Provide with Uniform    | Mouse position in pixel coordinates.              |
+| Variable | Type | Equivalent | Description |
+|---|---|---|---|
+| gl_FragColor | out vec4 | COLOR | Output color for each pixel. |
+| gl_FragCoord | vec4 | FRAGCOORD | For full screen quads. For smaller quads, use UV. |
+| u_resolution | vec2 | 1.0 / SCREEN_PIXEL_SIZE | Can also pass in manually. |
+| u_time | float | TIME | Time since shader started. |
+| u_mouse | vec2 | Provide with Uniform | Mouse position in pixel coordinates. |
 
 ### Coordinates
 

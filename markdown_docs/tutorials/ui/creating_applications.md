@@ -23,13 +23,13 @@ open source applications made with Godot.
 *This is only supported on Windows, macOS, and Linux (X11/XWayland only,
 not in native Wayland mode).*
 
-Additional windows can be created using the [Window](../../classes/class_window.md#class-window) node.
+Additional windows can be created using the Window node.
 Windows can be moved, resized, minimized, and closed independently
 from the main application window.
 
 However, if you close the main window, all other windows will also be closed
 since closing the main window ends the process. You can avoid this by
-minimizing the main window, setting its [unfocusable](../../classes/class_window.md#class-window-property-unfocusable)
+minimizing the main window, setting its unfocusable
 property to `true` (to hide it from the taskbar and task switcher),
 then creating additional Window nodes immediately on startup. Remember
 to provide an alternative means of exiting the application in this case,
@@ -41,30 +41,36 @@ Most applications can only render correctly starting from a certain minimum
 window size. For more specific use cases, it may also be desired to force
 a maximum window size.
 
-Size limits can be enforced using the [min_size](../../classes/class_window.md#class-window-property-min-size)
-and [max_size](../../classes/class_window.md#class-window-property-max-size) properties on a Window node.
+Size limits can be enforced using the min_size
+and max_size properties on a Window node.
 Remember to multiply these size limits according to the application's scale factor
 (see Scaling to hiDPI displays for details).
+
+#### TIP
+As a reminder, you can retrieve the root Window node to set properties
+on it using get_window() on any Node.
 
 ### Using native file dialogs
 
 *This is only supported on Windows, macOS, Linux, and Android.*
 
-By default, Godot uses its own [FileDialog](../../classes/class_filedialog.md#class-filedialog) implementation for file dialogs.
+By default, Godot uses its own FileDialog implementation for file dialogs.
 However, you can use the operating system's native file dialogs instead. This is
 generally preferred by users, as native file dialogs better integrate with the
 desktop environment and provide a more familiar experience.
 
 You can opt into native file dialogs by
-enabling the [use_native_dialog](../../classes/class_filedialog.md#class-filedialog-property-use-native-dialog)
+enabling the use_native_dialog
 property on the FileDialog node. This must be done on each FileDialog node
 used in the project, as there is no project setting to control this behavior
 globally.
 
 ![Comparison between standard FileDialog (left) and native file dialog (right) on macOS](img/creating_applications_native_file_dialog.webp)
 
+*Comparison between standard FileDialog (left) and native file dialog (right) on macOS*
+
 #### NOTE
-See the [property description](../../classes/class_filedialog.md#class-filedialog-property-use-native-dialog)
+See the property description
 for details on platform support.
 
 Additionally, on macOS, native file dialogs are not supported when game embedding
@@ -78,11 +84,11 @@ Embed Game on Next Play.
 *This is only supported on Windows and macOS.*
 
 You can create one or more icons in the system tray (also known as the
-notification area) using a [StatusIndicator](../../classes/class_statusindicator.md#class-statusindicator) node.
-In addition to a tooltip, this node can have a [PopupMenu](../../classes/class_popupmenu.md#class-popupmenu) node assigned,
+notification area) using a StatusIndicator node.
+In addition to a tooltip, this node can have a PopupMenu node assigned,
 so that a dropdown can be shown when clicking the icon.
 
-StatusIndicator also has a [pressed](../../classes/class_statusindicator.md#class-statusindicator-signal-pressed)
+StatusIndicator also has a pressed
 signal that is emitted when the icon is clicked. Use this to perform an action
 without making a dropdown show up, or perform different actions depending on
 which mouse button was pressed.
@@ -90,7 +96,7 @@ which mouse button was pressed.
 After creating a tray icon, you may also want to implement "minimize on close"
 behavior. This means that when the user attempts to close the application using
 the window manager X button, it will minimize to the tray instead. To do so,
-attach this script to an [Autoload](../scripting/singletons_autoload.md#doc-singletons-autoload)
+attach this script to an [Autoload](../scripting/singletons_autoload.md)
 *scene* with a StatusIndicator as the root node:
 
 ```gdscript
@@ -133,7 +139,7 @@ func _notification(what):
             visible = true
 ```
 
-See [Handling quit requests](../inputs/handling_quit_requests.md#doc-handling-quit-requests) for details on overriding the behavior
+See [Handling quit requests](../inputs/handling_quit_requests.md) for details on overriding the behavior
 when the user tries to close the application. This is important to handle
 when the user has unsaved changes to avoid data loss.
 
@@ -152,10 +158,12 @@ in Godot.
 
 ![Comparison between standard MenuBar (left), MenuBar with native popups (middle), and native menu (right) on macOS](img/creating_applications_native_menu.webp)
 
-Godot supports creating menus through the [MenuBar](../../classes/class_menubar.md#class-menubar) node, which displays
-its [PopupMenu](../../classes/class_popupmenu.md#class-popupmenu) children as menus. You can enable the global menu
+*Comparison between standard MenuBar (left), MenuBar with native popups (middle), and native menu (right) on macOS*
+
+Godot supports creating menus through the MenuBar node, which displays
+its PopupMenu children as menus. You can enable the global menu
 support on a given MenuBar node by enabling its
-[prefer_global_menu](../../classes/class_menubar.md#class-menubar-property-prefer-global-menu) property
+prefer_global_menu property
 in the inspector. On macOS, this will cause the MenuBar node to disappear and take
 no space, with its menus being displayed in the system's global menu bar instead.
 If this property is disabled, the MenuBar node will display its menus inside the
@@ -168,13 +176,15 @@ Help menus are always present on macOS. You should not add these
 to the global menu manually.
 
 In Godot 4.6 and later, you can add new items within these menus by
-changing the [system_menu_id](../../classes/class_popupmenu.md#class-popupmenu-property-system-menu-id)
+changing the system_menu_id
 property on the PopupMenu node. You can choose between **Application Menu**
 (the first menu with the application name in bold), **Window Menu**,
 **Help Menu** and **Dock** (shown when right-clicking the icon in the Dock).
 Standard menu items that are already present in those menus will be preserved:
 
 ![Custom options added to the system Window menu on macOS](img/creating_applications_native_menu_window.webp)
+
+*Custom options added to the system Window menu on macOS*
 
 A project can have multiple MenuBar nodes. If multiple MenuBar nodes have the
 **Prefer Global Menu** property enabled, the menu options will be added at the
@@ -183,7 +193,7 @@ scene tree. This allows putting context-specific menus at the end of the menu ba
 so that the first menu options stay in place when the additional menu bar is
 added or removed.
 
-For more advanced use cases, you can also use the [NativeMenu](../../classes/class_nativemenu.md#class-nativemenu) singleton
+For more advanced use cases, you can also use the NativeMenu singleton
 directly without using the MenuBar node.
 
 #### NOTE
@@ -204,10 +214,12 @@ better integration with the application's UI.
 
 Godot currently only supports client-side decorations on macOS. This can be used
 by enabling the
-[display/window/size/extend_to_title](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-extend-to-title)
+display/window/size/extend_to_title
 project setting.
 
 ![Comparison between standard window decorations (top) and client-side decorations (bottom) on macOS](img/creating_applications_client_side_decoration.webp)
+
+*Comparison between standard window decorations (top) and client-side decorations (bottom) on macOS*
 
 After enabling client-side decorations, the window border will no longer display,
 and minimize/maximize/close buttons will show as an overlay to the application.
@@ -216,9 +228,9 @@ the buttons to display comfortably, while also displaying the window title using
 a Label node or similar.
 
 To conditionally adapt your UI according to whether client-side decorations
-are enabled, use [DisplayServer.has_feature](../../classes/class_displayserver.md#class-displayserver-method-has-feature)
+are enabled, use DisplayServer.has_feature
 and also check the current value of
-[Window.extend_to_title](../../classes/class_window.md#class-window-property-extend-to-title)
+Window.extend_to_title
 (which is what the project setting changes):
 
 ```gdscript
@@ -234,15 +246,17 @@ func _ready():
 ```
 
 To correctly position the window title, consider using
-[DisplayServer.window_get_safe_title_margins()](../../classes/class_displayserver.md#class-displayserver-method-window-get-safe-title-margins)
+DisplayServer.window_get_safe_title_margins()
 which returns a Vector3 where `x` is the left margin, `y` is the right
 margin (will increase when the system uses right-to-left typesetting),
 and `z` is the height. Additionally, you can call
-[DisplayServer.window_set_window_buttons_offset()](../../classes/class_displayserver.md#class-displayserver-method-window-set-window-buttons-offset)
+DisplayServer.window_set_window_buttons_offset()
 to adjust the position of the close/minimize/maximize buttons (usually to
 vertically center them).
 
 ![Safe title margins when using client-side decorations on macOS](img/creating_applications_client_side_decoration_margins.webp)
+
+*Safe title margins when using client-side decorations on macOS*
 
 #### NOTE
 On macOS, client-side decorations are not supported when game embedding
@@ -263,7 +277,9 @@ on the application.
 
 ![Progress reporting in the Dock on macOS](img/creating_applications_progress_reporting.webp)
 
-This is often accomplished by synchronizing a [ProgressBar](../../classes/class_progressbar.md#class-progressbar) node's
+*Progress reporting in the Dock on macOS*
+
+This is often accomplished by synchronizing a ProgressBar node's
 progress with the progress reported to the operating system:
 
 ```gdscript
@@ -287,7 +303,7 @@ Several progress states are available: no progress (hides the progress bar),
 indeterminate, normal, paused, error. Check the class reference for details.
 
 You can also use
-[Window.request_attention()](../../classes/class_window.md#class-window-method-request-attention)
+Window.request_attention()
 to make the window flash in the taskbar (or bounce in the Dock on macOS).
 For example, this can be used to attract the user's attention after a
 long operation is completed.
@@ -338,7 +354,7 @@ Windows.
 Godot doesn't have built-in support for remembering window position
 and size across sessions, but it can be manually implemented using a script.
 A basic example that supports multi-monitor setups would be an
-[Autoload](../scripting/singletons_autoload.md#doc-singletons-autoload) with this script:
+[Autoload](../scripting/singletons_autoload.md) with this script:
 
 ```gdscript
 extends Node
@@ -405,26 +421,26 @@ the main scene is loaded.
 
 To do so, project settings should be configured as follows:
 
-- [application/boot_splash/bg_color](../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-bg-color)
+- application/boot_splash/bg_color
   set to a transparent black color (RGBA: 0, 0, 0, 0).
-- [application/boot_splash/show_image](../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-show-image)
+- application/boot_splash/show_image
   disabled.
-- [display/window/size/borderless](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-borderless)
+- display/window/size/borderless
   enabled.
-- [display/window/size/no_focus](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-no-focus)
+- display/window/size/no_focus
   enabled.
-- [display/window/size/window_width_override](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-window-width-override)
+- display/window/size/window_width_override
   set to `1`.
-- [display/window/size/window_height_override](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-window-height-override)
+- display/window/size/window_height_override
   set to `1`.
-- [display/window/per_pixel_transparency/allowed](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-per-pixel-transparency-allowed)
+- display/window/per_pixel_transparency/allowed
   enabled.
-- [display/window/size/transparent](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-transparent)
+- display/window/size/transparent
   enabled.
-- [rendering/viewport/transparent_background](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-transparent-background)
+- rendering/viewport/transparent_background
   enabled.
 
-This script can be used as an [Autoload](../scripting/singletons_autoload.md#doc-singletons-autoload)
+This script can be used as an [Autoload](../scripting/singletons_autoload.md)
 to restore original settings once the splash screen is done displaying:
 
 ```gdscript
@@ -451,12 +467,12 @@ widgets or system monitors.
 
 To do so, enable **all** the following project settings:
 
-- [display/window/size/borderless](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-borderless)
-- [display/window/per_pixel_transparency/allowed](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-per-pixel-transparency-allowed)
-- [display/window/size/transparent](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-transparent)
-- [rendering/viewport/transparent_background](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-transparent-background)
-- [display/window/size/always_on_top](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-always-on-top)
-- [display/window/size/no_focus](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-size-no-focus)
+- display/window/size/borderless
+- display/window/per_pixel_transparency/allowed
+- display/window/size/transparent
+- rendering/viewport/transparent_background
+- display/window/size/always_on_top
+- display/window/size/no_focus
   - This prevents the overlay from receiving keyboard input,
     and also hides from the taskbar and task switcher. Mouse input
     can still be received by the overlay (see below).
@@ -465,14 +481,14 @@ Remember to position and resize the window using scripts,
 as a borderless window can generally not be moved by the user.
 
 To allow mouse input to pass through to the background application,
-set the [mouse_passthrough](../../classes/class_window.md#class-window-property-mouse-passthrough)
+set the mouse_passthrough
 property to `true` on the Window that is being drawn as an overlay.
 You can also define a polygon in
-[mouse_passthrough_polygon](../../classes/class_window.md#class-window-property-mouse-passthrough-polygon),
+mouse_passthrough_polygon,
 so that certain areas can still intercept mouse input on the overlay.
 
 Additionally, you may want to set the
-[exclude_from_capture](../../classes/class_window.md#class-window-property-exclude-from-capture)
+exclude_from_capture
 property to `true` to prevent the overlay from appearing in screenshots or recordings.
 This hint is implemented on Windows and macOS only, and it is on a best-effort
 basis, so it should not be used as an absolute security measure or DRM.
@@ -508,7 +524,7 @@ to use.
 Godot's multiple resolutions support is well-suited
 to scaling applications when configured correctly. Follow the
 instructions in the
-[non-game application section of the Multiple resolutions documentation](../rendering/multiple_resolutions.md#doc-multiple-resolutions-non-game-application).
+[non-game application section of the Multiple resolutions documentation](../rendering/multiple_resolutions.md).
 
 #### NOTE
 Godot currently only supports reading the screen scale factor
@@ -525,13 +541,19 @@ information to function properly.
 
 Godot automatically enables screen reader support if a screen reader
 is detected as running. This can be configured in the Project Settings
-using [accessibility/general/accessibility_support](../../classes/class_projectsettings.md#class-projectsettings-property-accessibility-general-accessibility-support)
+using accessibility/general/accessibility_support
 to disable it in situations where it is not desired. It can also be
 forcibly enabled, which is useful when using accessibility debugging
 tools that are not recognized as screen readers by Godot.
 
 Godot uses the [AccessKit](https://accesskit.dev/) library
 for screen reader integration.
+
+#### TIP
+Since screen reader support uses the screen reader application itself
+to play audio (rather than the Godot project), it will work
+even if the audio driver is set to `Dummy` in the project settings
+as described below.
 
 It's strongly recommended to test your application with popular screen
 readers on your target platforms to ensure a good user experience for
@@ -542,12 +564,12 @@ on macOS, and [Orca](https://help.gnome.org/orca/) on Linux.
 
 To get screen reader support to a good level of usability, significant
 amounts of work are required. You need to define accessibility labels
-using the [Control.accessibility_name](../../classes/class_control.md#class-control-property-accessibility-name)
-and [Control.accessibility_description](../../classes/class_control.md#class-control-property-accessibility-description)
+using the Control.accessibility_name
+and Control.accessibility_description
 properties, and ensure the UI flows in a logical order when read by a screen reader.
 
 #### SEE ALSO
-See also [Text to speech](../audio/text_to_speech.md#doc-text-to-speech) for text-to-speech functionality
+See also [Text to speech](../audio/text_to_speech.md) for text-to-speech functionality
 that is separate from screen readers.
 
 ## Recommended project settings
@@ -557,18 +579,18 @@ that is separate from screen readers.
 To allow the application to better integrate with the desktop environment,
 you can set these project settings as follows:
 
-- Enable [application/config/use_custom_user_dir](../../classes/class_projectsettings.md#class-projectsettings-property-application-config-use-custom-user-dir)
-  and set [application/config/custom_user_dir_name](../../classes/class_projectsettings.md#class-projectsettings-property-application-config-custom-user-dir-name)
+- Enable application/config/use_custom_user_dir
+  and set application/config/custom_user_dir_name
   to a suitable name for your application. This ensures user settings and
   files are stored in a dedicated folder instead of the
-  [default Godot folder](../io/data_paths.md#doc-data-paths-accessing-persistent-user-data).
+  [default Godot folder](../io/data_paths.md).
   By convention, it's a good idea to use normal case on Windows
   (e.g. `Application Name`) and kebab-case (e.g. `application-name`)
   on macOS and Linux.
 - Configure native icons that match the operating system's design guidelines
-  using [application/config/windows_native_icon](../../classes/class_projectsettings.md#class-projectsettings-property-application-config-windows-native-icon)
+  using application/config/windows_native_icon
   (in ICO format) and
-  [application/config/macos_native_icon](../../classes/class_projectsettings.md#class-projectsettings-property-application-config-macos-native-icon)
+  application/config/macos_native_icon
   (in ICNS format). By default, Godot will automatically generate native icons
   based on the project icon, but this is not always optimal.
   - On Windows, using a manually designed ICO file allows you to use different
@@ -579,7 +601,7 @@ you can set these project settings as follows:
     Using a tailored native icon design ensures the application better fits in
     its desktop environment.
 - Disable
-  [display/window/subwindows/embed_subwindows](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-subwindows-embed-subwindows),
+  display/window/subwindows/embed_subwindows,
   so that additional windows use the operating system theming and are
   seen as native operating system windows.
 
@@ -591,7 +613,7 @@ Here are some project settings you can use to reduce CPU, GPU, and memory utiliz
   to Forward+ or Mobile. The Compatibility renderer has lower hardware requirements
   and generally launches faster, which makes it a better option for applications.
   Creating new windows is also faster with this renderer.
-- Enable [application/run/low_processor_mode](../../classes/class_projectsettings.md#class-projectsettings-property-application-run-low-processor-mode)
+- Enable application/run/low_processor_mode
   to decrease CPU and GPU usage. This makes the project only render a frame
   if something on screen has changed.
   - Note that in certain cases, the project
@@ -602,35 +624,35 @@ Here are some project settings you can use to reduce CPU, GPU, and memory utiliz
     you can enable Debug > Debug Canvas Item Redraws at the top of
     the editor, then run the project. Areas that are redrawn will be highlighted
     in red for a second. The highlighting color and duration can be adjusted
-    using the [debug/canvas_items/debug_redraw_time](../../classes/class_projectsettings.md#class-projectsettings-property-debug-canvas-items-debug-redraw-time)
-    and [debug/canvas_items/debug_redraw_color](../../classes/class_projectsettings.md#class-projectsettings-property-debug-canvas-items-debug-redraw-color)
+    using the debug/canvas_items/debug_redraw_time
+    and debug/canvas_items/debug_redraw_color
     project settings.
   - The maximum framerate at which the application can draw is determined by
-    [application/run/low_processor_mode_sleep_usec](../../classes/class_projectsettings.md#class-projectsettings-property-application-run-low-processor-mode-sleep-usec).
+    application/run/low_processor_mode_sleep_usec.
     This value is expressed in microseconds per frame, so the maximum FPS
     can be obtained using the formula `1000000.0 / sleep_usec`. By default,
     this is set to `6900`, which corresponds to a maximum of approximately
     145 FPS. You can increase this value to further reduce CPU and GPU usage,
     at the cost of a less smooth experience.
-- Disable [display/window/energy_saving/keep_screen_on](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-energy-saving-keep-screen-on),
+- Disable display/window/energy_saving/keep_screen_on,
   so that the screen can turn off according to the operating system's power
   settings when the application is idle. This behavior is normally not desired
   in a game (e.g. when watching cutscenes), but in applications, we want the
   screen to turn off to save power when the user is not actively using the application.
-- Set [audio/driver/driver](../../classes/class_projectsettings.md#class-projectsettings-property-audio-driver-driver) to `Dummy`  *(case-sensitive)*
+- Set audio/driver/driver to `Dummy`  *(case-sensitive)*
   if your application does not require audio output or input. This prevents the audio
   server from starting, which saves some CPU and memory resources. This also
   prevents the application from showing up in the list of applications playing
   audio in the operating system's audio mixer. On macOS, this also ensures the
   application does not prevent the device from sleeping.
-- Set [physics/2d/physics_engine](../../classes/class_projectsettings.md#class-projectsettings-property-physics-2d-physics-engine)
-  and [physics/3d/physics_engine](../../classes/class_projectsettings.md#class-projectsettings-property-physics-3d-physics-engine) to
+- Set physics/2d/physics_engine
+  and physics/3d/physics_engine to
   `Dummy` if your application does not require physics simulation (including
   object picking). This prevents the physics servers from starting,
   which saves CPU and memory resources. This also allows the
-  [engine compilation configuration editor](../editor/using_engine_compilation_configuration_editor.md#doc-engine-compilation-configuration-editor)
+  [engine compilation configuration editor](../editor/using_engine_compilation_configuration_editor.md)
   to automatically detect the fact that the project doesn't use physics.
-- Consider setting [display/window/vsync/vsync_mode](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-vsync-vsync-mode)
+- Consider setting display/window/vsync/vsync_mode
   to **Disabled** to reduce input lag. This is particularly helpful in
   latency-sensitive projects such as drawing applications.
   This may increase power usage and cause screen tearing, so it's recommended
@@ -647,11 +669,11 @@ you can enable to improve usability:
 
 **Android:**
 
-- Enable [input_devices/pointing/android/enable_long_press_as_right_click](../../classes/class_projectsettings.md#class-projectsettings-property-input-devices-pointing-android-enable-long-press-as-right-click)
+- Enable input_devices/pointing/android/enable_long_press_as_right_click
   to allow users to perform right-click actions using a long press gesture.
-- Enable [input_devices/pointing/android/enable_pan_and_scale_gestures](../../classes/class_projectsettings.md#class-projectsettings-property-input-devices-pointing-android-enable-pan-and-scale-gestures)
+- Enable input_devices/pointing/android/enable_pan_and_scale_gestures
   to allow users to pan and zoom using touch gestures. This will emulate
-  [InputEventPanGesture](../../classes/class_inputeventpangesture.md#class-inputeventpangesture) and [InputEventMagnifyGesture](../../classes/class_inputeventmagnifygesture.md#class-inputeventmagnifygesture)
+  InputEventPanGesture and InputEventMagnifyGesture
   events, which can be handled in your project's code and are normally
   emitted by laptop trackpads.
 - Disable Screen > Immersive Mode in the Android export preset
@@ -660,17 +682,17 @@ you can enable to improve usability:
   navigation icons translucent and draw on top of the application. If you do so,
   make sure your application leaves enough space available for the status bar
   and navigation icons. You can use
-  [DisplayServer.get_display_safe_area](../../classes/class_displayserver.md#class-displayserver-method-get-display-safe-area)
-  and [DisplayServer.get_display_cutouts](../../classes/class_displayserver.md#class-displayserver-method-get-display-cutouts)
+  DisplayServer.get_display_safe_area
+  and DisplayServer.get_display_cutouts
   to query the area in which your application can safely draw.
 
 **iOS:**
 
-- Disable [display/window/ios/hide_home_indicator](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-ios-hide-home-indicator)
+- Disable display/window/ios/hide_home_indicator
   to show the home indicator on top of the application.
-- Disable [display/window/ios/hide_status_bar](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-ios-hide-status-bar)
+- Disable display/window/ios/hide_status_bar
   to keep the status bar visible when the application is active.
-- Disable [display/window/ios/suppress_ui_gesture](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-ios-suppress-ui-gesture)
+- Disable display/window/ios/suppress_ui_gesture
   to allow UI gestures to work immediately, without requiring them
   to be done twice.
 
@@ -701,7 +723,7 @@ initialization speeds.
 
 The size reduction is often significant (relative to the project's size),
 since applications contain fewer large assets compared to games.
-See [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size) for more information on how to do this.
+See [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md) for more information on how to do this.
 
 ## Creating a single-executable distribution
 
@@ -730,7 +752,7 @@ to. This allows placing the application files on an USB drive or similar, and
 running it on different machines without having to go through an installation
 process.
 
-The Godot editor's own [self-contained mode](../io/data_paths.md#doc-data-paths-self-contained-mode)
+The Godot editor's own [self-contained mode](../io/data_paths.md)
 currently can't be used within projects. However, you can still choose to save
 your own configuration files to the folder containing the executable as follows:
 
@@ -767,7 +789,7 @@ Here is a non-exhaustive list of tools that can be used to create installers:
   [NSIS](https://nsis.sourceforge.io/Main_Page)
   - If you have a code signing certificate, remember to sign *both*
     the installer and project executable. To do so,
-    [sign the exported project executable](../export/exporting_for_windows.md#doc-exporting-for-windows-code-signing),
+    [sign the exported project executable](../export/exporting_for_windows.md),
     create the installer containing the exported project, then manually
     sign the installer that you just created.
 - **macOS:** [create-dmg](https://github.com/create-dmg/create-dmg)
@@ -781,6 +803,6 @@ Here is a non-exhaustive list of tools that can be used to create installers:
 
 These pages cover tasks commonly performed in non-game applications:
 
-- [Runtime file loading and saving](../io/runtime_file_loading_and_saving.md#doc-runtime-loading-and-saving)
-- [Making HTTP requests](../networking/http_request_class.md#doc-http-request-class)
-- [ConfigFile](../../classes/class_configfile.md#class-configfile) (used to save user preferences)
+- [Runtime file loading and saving](../io/runtime_file_loading_and_saving.md)
+- [Making HTTP requests](../networking/http_request_class.md)
+- ConfigFile (used to save user preferences)

@@ -35,6 +35,11 @@ repository's `editor/icons` folder. The icon name should match the intended
 name in a case-sensitive manner. For example, to create an icon for
 CPUParticles2D, name the file `CPUParticles2D.svg`.
 
+#### TIP
+You can also browse all existing icons on the
+[Godot editor icons](https://godotengine.github.io/editor-icons/)
+website.
+
 ## Import options for custom icons
 
 For custom icons that are present in projects (as opposed to the engine source code),
@@ -84,7 +89,7 @@ make a separate pull request for your icons to be available within the editor
 as they can be self-contained.
 
 For specific instructions on how to create module icons, refer to
-[Creating custom module icons](../engine_api/custom_modules_in_cpp.md#doc-custom-module-icons).
+[Creating custom module icons](../engine_api/custom_modules_in_cpp.md).
 
 ## Troubleshooting
 

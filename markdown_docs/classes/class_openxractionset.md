@@ -1,8 +1,8 @@
 # OpenXRActionSet
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Collection of [OpenXRAction](class_openxraction.md#class-openxraction) resources that make up an action set.
+Collection of OpenXRAction resources that make up an action set.
 
 ## Description
 
@@ -12,44 +12,46 @@ Action sets can contain the same action with the same name, if such action sets 
 
 ## Properties
 
-| [Array](class_array.md#class-array)    | actions               | `[]`   |
-|----------------------------------------|------------------------------------------------------------------|--------|
-| [String](class_string.md#class-string) | localized_name | `""`   |
-| [int](class_int.md#class-int)          | priority             | `0`    |
+| | | |
+|---|---|---|
+| Array | actions | `[]` |
+| String | localized_name | `""` |
+| int | priority | `0` |
 
 ## Methods
 
-|                               | add_action(action: [OpenXRAction](class_openxraction.md#class-openxraction))       |
-|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int) | get_action_count()                                                           |
-|                               | remove_action(action: [OpenXRAction](class_openxraction.md#class-openxraction)) |
+| | |
+|---|---|
+| void | add_action(action: OpenXRAction) |
+| int | get_action_count() const |
+| void | remove_action(action: OpenXRAction) |
 
 ---
 
 ## Property Descriptions
 
-[Array](class_array.md#class-array) **actions** = `[]`
+Array **actions** = `[]`
 
--  **set_actions**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_actions**()
+- void **set_actions**(value: Array)
+- Array **get_actions**()
 
 Collection of actions for this action set.
 
 ---
 
-[String](class_string.md#class-string) **localized_name** = `""`
+String **localized_name** = `""`
 
--  **set_localized_name**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_localized_name**()
+- void **set_localized_name**(value: String)
+- String **get_localized_name**()
 
 The localized name of this action set.
 
 ---
 
-[int](class_int.md#class-int) **priority** = `0`
+int **priority** = `0`
 
--  **set_priority**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_priority**()
+- void **set_priority**(value: int)
+- int **get_priority**()
 
 The priority for this action set.
 
@@ -57,18 +59,18 @@ The priority for this action set.
 
 ## Method Descriptions
 
- **add_action**(action: [OpenXRAction](class_openxraction.md#class-openxraction))
+void **add_action**(action: OpenXRAction)
 
 Add an action to this action set.
 
 ---
 
-[int](class_int.md#class-int) **get_action_count**()
+int **get_action_count**() const
 
 Retrieve the number of actions in our action set.
 
 ---
 
- **remove_action**(action: [OpenXRAction](class_openxraction.md#class-openxraction))
+void **remove_action**(action: OpenXRAction)
 
 Remove an action from this action set.

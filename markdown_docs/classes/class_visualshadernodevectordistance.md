@@ -1,6 +1,6 @@
 # VisualShaderNodeVectorDistance
 
-**Inherits:** [VisualShaderNodeVectorBase](class_visualshadernodevectorbase.md#class-visualshadernodevectorbase) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeVectorBase **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Returns the distance between two points. To be used within the visual shader graph.
 

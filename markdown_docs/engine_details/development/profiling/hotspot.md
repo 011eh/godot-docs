@@ -1,11 +1,11 @@
 # Hotspot
 
 #### SEE ALSO
-Please see the [sampling profiler instructions](index.md#doc-sampling-profilers) for more information.
+Please see the [sampling profiler instructions](index.md) for more information.
 
 - Open [Hotspot](https://github.com/KDAB/hotspot). Click **Record Data**:
 
-![image](img/cpp_profiler_hotspot_welcome.png)
+![](img/cpp_profiler_hotspot_welcome.png)
 - In the next window, specify the path to the Godot binary that includes debug symbols.
 - Specify command line arguments to run a specific project, with or without the editor.
 - The path to the working directory can be anything if an absolute path is used
@@ -16,14 +16,14 @@ Please see the [sampling profiler instructions](index.md#doc-sampling-profilers)
   Otherwise, some events may be missing from the capture.
   Your settings should now look something like this:
 
-![image](img/cpp_profiler_hotspot_record.png)
+![](img/cpp_profiler_hotspot_record.png)
 - Click **Start Recording** and perform the actions you wish to profile in the editor/project.
 - Quit the editor/project normally or use the **Stop Profiling** button in Hotspot
   to stop profiling early. Stopping profiling early can result in cleaner profiles
   if you're not interested in the engine's shutdown procedure.
 - Click **View Results** and wait for the profiling visualization to be generated:
 
-![image](img/cpp_profiler_hotspot_view_results.png)
+![](img/cpp_profiler_hotspot_view_results.png)
 - Use the tabs at the top to navigate between the different views. These views
   show the same data, but in different ways. The **Flame Graph** tab is a good
   way to see which functions take up the most time at a glance. These functions
@@ -33,7 +33,7 @@ Please see the [sampling profiler instructions](index.md#doc-sampling-profilers)
   started by the engine along with the CPU utilization for each thread.
   This lets you see threads that can be a bottleneck at a given point in time.
 
-![image](img/cpp_profiler_hotspot_flame_graph.png)
+![](img/cpp_profiler_hotspot_flame_graph.png)
 
 #### NOTE
 If you don't want the startup procedure to be included in the profile, you

@@ -22,7 +22,7 @@ toggling a checkbox in the project settings. These settings can be found in
 Project > Project Settings > General > Internationalization > Pseudolocalization
 after enabling the Advanced toggle in the project settings dialog:
 
-![image](img/pseudolocalization_settings.webp)
+![](img/pseudolocalization_settings.webp)
 
 Pseudolocalization can also be toggled at runtime from a script.
 
@@ -60,13 +60,13 @@ All of these properties can be toggled as needed according to the project's use 
 ## Configuring pseudolocalization at runtime
 
 Pseudolocalization can be toggled at runtime using the
-[pseudolocalization_enabled](../../classes/class_translationserver.md#class-translationserver-property-pseudolocalization-enabled) property
+pseudolocalization_enabled property
 in TranslationServer.
 However, if runtime configuration of pseudolocalization properties is required,
 they can be directly configured using
-[ProjectSettings.set_setting(property, value)](../../classes/class_projectsettings.md#class-projectsettings-method-set-setting)
+ProjectSettings.set_setting(property, value)
 and then calling
-[TranslationServer.reload_pseudolocalization()](../../classes/class_translationserver.md#class-translationserver-method-reload-pseudolocalization)
+TranslationServer.reload_pseudolocalization()
 which reparses the pseudolocalization properties and reloads the pseudolocalization.
 The following code snippet shall turn on `replace_with_accents` and `double_vowels` properties
 and then call `reload_pseudolocalization()` for the changes to get reflected:

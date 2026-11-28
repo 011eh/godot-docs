@@ -11,12 +11,12 @@ your plugin structure, and the second one will let you store some per-gizmo data
 
 #### NOTE
 This tutorial assumes you already know how to make generic plugins. If
-in doubt, refer to the [Making plugins](making_plugins.md#doc-making-plugins) page.
+in doubt, refer to the [Making plugins](making_plugins.md) page.
 
 ## The EditorNode3DGizmoPlugin
 
 Regardless of the approach we choose, we will need to create a new
-[EditorNode3DGizmoPlugin](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin). This will allow
+EditorNode3DGizmoPlugin. This will allow
 us to set a name for the new gizmo type and define other behaviors such as whether
 the gizmo can be hidden or not.
 
@@ -50,12 +50,12 @@ func _exit_tree():
     remove_node_3d_gizmo_plugin(gizmo_plugin)
 ```
 
-For simple gizmos, inheriting [EditorNode3DGizmoPlugin](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin)
+For simple gizmos, inheriting EditorNode3DGizmoPlugin
 is enough. If you want to store some per-gizmo data, you should go with the second approach.
 
 ## Simple approach
 
-The first step is to, in our custom gizmo plugin, override the [\_has_gizmo()](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin-private-method-has-gizmo)
+The first step is to, in our custom gizmo plugin, override the \_has_gizmo()
 method so that it returns `true` when the node parameter is of our target type.
 
 ```gdscript
@@ -69,7 +69,7 @@ func _has_gizmo(node):
 # ...
 ```
 
-Then we can override methods like [\_redraw()](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin-private-method-redraw)
+Then we can override methods like \_redraw()
 or all the handle related ones.
 
 ```gdscript
@@ -104,7 +104,7 @@ func _redraw(gizmo):
 ```
 
 Note that we created a material in the \_init method, and retrieved it in the \_redraw
-method using [get_material()](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin-method-get-material). This
+method using get_material(). This
 method retrieves one of the material's variants depending on the state of the gizmo
 (selected and/or editable).
 
@@ -150,17 +150,17 @@ func _redraw(gizmo):
 ```
 
 Note that we just added some handles in the \_redraw method, but we still need to implement
-the rest of handle-related callbacks in [EditorNode3DGizmoPlugin](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin)
+the rest of handle-related callbacks in EditorNode3DGizmoPlugin
 to get properly working handles.
 
 ## Alternative approach
 
-In some cases we want to provide our own implementation of [EditorNode3DGizmo](../../../classes/class_editornode3dgizmo.md#class-editornode3dgizmo),
+In some cases we want to provide our own implementation of EditorNode3DGizmo,
 maybe because we want to have some state stored in each gizmo or because we are porting
 an old gizmo plugin and we don't want to go through the rewriting process.
 
 In these cases all we need to do is, in our new gizmo plugin, override
-[\_create_gizmo()](../../../classes/class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin-private-method-create-gizmo), so it returns our custom gizmo implementation
+\_create_gizmo(), so it returns our custom gizmo implementation
 for the Node3D nodes we want to target.
 
 ```gdscript
@@ -185,7 +185,7 @@ func _create_gizmo(node):
 ```
 
 This way all the gizmo logic and drawing methods can be implemented in a new class extending
-[EditorNode3DGizmo](../../../classes/class_editornode3dgizmo.md#class-editornode3dgizmo), like so:
+EditorNode3DGizmo, like so:
 
 ```gdscript
 # my_custom_gizmo.gd
@@ -223,5 +223,5 @@ func _redraw():
 ```
 
 Note that we just added some handles in the \_redraw method, but we still need to implement
-the rest of handle-related callbacks in [EditorNode3DGizmo](../../../classes/class_editornode3dgizmo.md#class-editornode3dgizmo)
+the rest of handle-related callbacks in EditorNode3DGizmo
 to get properly working handles.

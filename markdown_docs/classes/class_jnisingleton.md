@@ -1,6 +1,6 @@
 # JNISingleton
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Singleton that connects the engine with Android plugins to interface with native Android code.
 
@@ -14,13 +14,14 @@ The JNISingleton is implemented only in the Android export. It's used to call me
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | has_java_method(method: [StringName](class_stringname.md#class-stringname))    |
-|------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| bool | has_java_method(method: StringName) const |
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **has_java_method**(method: [StringName](class_stringname.md#class-stringname))
+bool **has_java_method**(method: StringName) const
 
 Returns `true` if the given `method` name exists in the JNISingleton's Java methods.

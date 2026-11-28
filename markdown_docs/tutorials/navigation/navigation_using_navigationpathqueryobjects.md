@@ -1,5 +1,12 @@
 # Using NavigationPathQueryObjects
 
+#### TIP
+Path query parameters expose various options to improve pathfinding performance or lower memory consumption.
+
+They cater to more advanced pathfinding needs that the high-level nodes can not always cover.
+
+See the respective option sections below.
+
 `NavigationPathQueryObjects` can be used together with `NavigationServer.query_path()`
 to obtain a heavily **customized** navigation path including optional **metadata** about the path.
 
@@ -10,12 +17,12 @@ NavigationPathQueryObjects consist of a pair of objects, a `NavigationPathQueryP
 for the query and a `NavigationPathQueryResult` that receives (regular) updates with the resulting path and metadata from the query.
 
 2D and 3D versions of `NavigationPathQueryParameters` are available as
-[NavigationPathQueryParameters2D](../../classes/class_navigationpathqueryparameters2d.md#class-navigationpathqueryparameters2d) and
-[NavigationPathQueryParameters3D](../../classes/class_navigationpathqueryparameters3d.md#class-navigationpathqueryparameters3d) respectively.
+NavigationPathQueryParameters2D and
+NavigationPathQueryParameters3D respectively.
 
 2D and 3D versions of `NavigationPathQueryResult` are available as
-[NavigationPathQueryResult2D](../../classes/class_navigationpathqueryresult2d.md#class-navigationpathqueryresult2d) and
-[NavigationPathQueryResult3D](../../classes/class_navigationpathqueryresult3d.md#class-navigationpathqueryresult3d) respectively.
+NavigationPathQueryResult2D and
+NavigationPathQueryResult3D respectively.
 
 ## Creating a basic path query
 
@@ -95,6 +102,8 @@ func query_path(p_start_position: Vector3, p_target_position: Vector3, p_navigat
 
 ![Path post-processing differences depending on navigation mesh polygon layout](img/path_postprocess_diff.webp)
 
+*Path post-processing differences depending on navigation mesh polygon layout.*
+
 A path query search travels from the closest navigation mesh polygon edge to the closest edge along the available polygons.
 If possible it builds a polygon corridor towards the target position polygon.
 
@@ -119,7 +128,12 @@ In order to improve the quality of paths returned by the query various `path_pos
 
 ## Path simplification
 
+#### TIP
+Path simplification can help steering agents or agents that jitter on thin polygon edges.
+
 ![Path point difference with or without path simplification](img/path_simplification_diff.webp)
+
+*Path point difference with or without path simplification.*
 
 If `simplify_path` is enabled a variant of the Ramer-Douglas-Peucker path simplification algorithm is applied to the path.
 This algorithm straightens paths by removing less relevant path points depending on the `simplify_epsilon` used.
@@ -137,11 +151,14 @@ Path simplification is exposed on the NavigationServer as a generic function. It
 
 ## Path metadata
 
+#### TIP
+Disabling unneeded path metadata options can improve performance and lower memory consumption.
+
 A path query can return additional metadata for every path point.
 
 - The `PATH_METADATA_INCLUDE_TYPES` flag collects an array with the primitive information about the point owners, e.g. if a point belongs to a region or link.
-- The `PATH_METADATA_INCLUDE_RIDS` flag collects an array with the [RIDs](../../classes/class_rid.md#class-rid) of the point owners. Depending on point owner primitive, these RIDs can be used with the various NavigationServer functions related to regions or links.
-- The `PATH_METADATA_INCLUDE_OWNERS` flag collects an array with the `ObjectIDs` of the point owners. These object IDs can be used with [@GlobalScope.instance_from_id()](../../classes/class_@globalscope.md#class-globalscope-method-instance-from-id) to retrieve the node behind that object instance, e.g. a NavigationRegion or NavigationLink node.
+- The `PATH_METADATA_INCLUDE_RIDS` flag collects an array with the RIDs of the point owners. Depending on point owner primitive, these RIDs can be used with the various NavigationServer functions related to regions or links.
+- The `PATH_METADATA_INCLUDE_OWNERS` flag collects an array with the `ObjectIDs` of the point owners. These object IDs can be used with @GlobalScope.instance_from_id() to retrieve the node behind that object instance, e.g. a NavigationRegion or NavigationLink node.
 
 By default all path metadata is collected as this metadata can be essential for more advanced navigation gameplay.
 
@@ -153,14 +170,17 @@ Path metadata collection can be selectively disabled to gain some performance an
 
 ## Excluding or including regions
 
+#### TIP
+Region filters can greatly help with performance on large navigation maps that are region partitioned.
+
 Query parameters allow limiting the pathfinding to specific region navigation meshes.
 
 If a large navigation map is well partitioned into smaller regions this can greatly help with performance as the
 query can skip a large number of polygons at one of the earliest checks in the path search.
 
 - By default and if left empty all regions of the queried navigation map are included.
-- If a region [RID](../../classes/class_rid.md#class-rid) is added to the `excluded_regions` array the region's navigation mesh will be ignored in the path search.
-- If a region [RID](../../classes/class_rid.md#class-rid) is added to the `included_regions` array the region's navigation mesh will be considered in the path search and also all other regions not included will be ignored as well.
+- If a region RID is added to the `excluded_regions` array the region's navigation mesh will be ignored in the path search.
+- If a region RID is added to the `included_regions` array the region's navigation mesh will be considered in the path search and also all other regions not included will be ignored as well.
 - If a region ends up both included and excluded it is considered excluded.
 
 Region filters are very effective for performance when paired with navigation region chunks that are aligned on a grid.
@@ -237,7 +257,12 @@ func query_path(p_start_position: Vector3, p_target_position: Vector3, p_navigat
 
 ## Path clipping and limits
 
+#### TIP
+Sensibly set limits can greatly help with performance on large navigation maps, especially when targets end up being unreachable.
+
 ![Clipping returned paths to specific distances](img/path_clip_and_limits.gif)
+
+*Clipping returned paths to specific distances.*
 
 Query parameters allow clipping returned paths to specific lengths.
 These options clip the path as a part of post-processing. The path is still searched as if at full length,

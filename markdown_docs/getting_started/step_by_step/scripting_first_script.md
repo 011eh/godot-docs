@@ -1,47 +1,47 @@
 # Creating your first script
 
 In this lesson, you will code your first script to make the Godot icon turn in
-circles. As we mentioned [in the introduction](../introduction/introduction_to_godot.md#doc-introduction-learning-programming), we assume you have programming
+circles. As we mentioned [in the introduction](../introduction/introduction_to_godot.md), we assume you have programming
 foundations.
 
 This tutorial is written for GDScript, and the equivalent C# code is included in
 another tab of each codeblock for convenience.
 
-![image](img/scripting_first_script_rotating_godot.gif)
+![](img/scripting_first_script_rotating_godot.gif)
 
 #### SEE ALSO
 To learn more about GDScript, its keywords, and its syntax, head to
-the [GDScript](../../tutorials/scripting/gdscript/index.md#doc-gdscript) section. To learn more about C#,
-head to the [C#/.NET](../../tutorials/scripting/c_sharp/index.md#doc-c-sharp) section.
+the [GDScript](../../tutorials/scripting/gdscript/index.md) section. To learn more about C#,
+head to the [C#/.NET](../../tutorials/scripting/c_sharp/index.md) section.
 
 ## Project setup
 
-Please [create a new project](../../tutorials/editor/project_manager.md#doc-creating-and-importing-projects) to
+Please [create a new project](../../tutorials/editor/project_manager.md) to
 start with a clean slate. Your project should contain one picture: the Godot
 icon, which we often use for prototyping in the community.
 
-![image](img/scripting_first_script_icon.svg)
+![](img/scripting_first_script_icon.svg)
 
 We need to create a Sprite2D node to display it in the game. In the Scene dock,
 click the Other Node button.
 
-![image](img/scripting_first_script_click_other_node.webp)
+![](img/scripting_first_script_click_other_node.webp)
 
 Type "Sprite2D" in the search bar to filter nodes and double-click on Sprite2D
 to create the node.
 
-![image](img/scripting_first_script_add_sprite_node.webp)
+![](img/scripting_first_script_add_sprite_node.webp)
 
 Your Scene tab should now only have a Sprite2D node.
 
-![image](img/scripting_first_script_scene_tree.webp)
+![](img/scripting_first_script_scene_tree.webp)
 
 A Sprite2D node needs a texture to display. In the Inspector on the right, you
 can see that the Texture property says `<empty>`. To display the
 Godot icon, click and drag the file `icon.svg` from the FileSystem dock onto the
 Texture slot.
 
-![image](img/scripting_first_script_setting_texture.webp)
+![](img/scripting_first_script_setting_texture.webp)
 
 #### NOTE
 You can create Sprite2D nodes automatically by dragging and dropping images
@@ -49,14 +49,14 @@ on the viewport.
 
 Then, click and drag the icon in the viewport to center it in the game view.
 
-![image](img/scripting_first_script_centering_sprite.webp)
+![](img/scripting_first_script_centering_sprite.webp)
 
 ## Creating a new script
 
 To create and attach a new script to our node, right-click on Sprite2D in the
 Scene dock and select Attach Script.
 
-![image](img/scripting_first_script_attach_script.webp)
+![](img/scripting_first_script_attach_script.webp)
 
 The Attach Node Script window appears. It allows you to select the script's
 language and file path, among other options.
@@ -65,7 +65,7 @@ Change the Template field from `Node: Default` to `Object: Empty` to
 start with a clean file. Leave the other options set to their default values and
 click the Create button to create the script.
 
-![image](img/scripting_first_script_attach_node_script.webp)
+![](img/scripting_first_script_attach_node_script.webp)
 
 #### NOTE
 C# script names need to match their class name. In this case, you should name the
@@ -99,7 +99,7 @@ node, including classes it extends, like `Node2D`, `CanvasItem`, and
 
 #### NOTE
 In GDScript, if you omit the line with the `extends` keyword, your
-class will implicitly extend [RefCounted](../../classes/class_refcounted.md#class-refcounted), which
+class will implicitly extend RefCounted, which
 Godot uses to manage your application's memory.
 
 Inherited properties include the ones you can see in the Inspector dock, like
@@ -151,7 +151,7 @@ Save the scene as `sprite_2d.tscn` if you haven't already, then press `F6` (`Cmd
 to run it. Look at the Output bottom panel that expands.
 It should display "Hello, world!".
 
-![image](img/scripting_first_script_print_hello_world.webp)
+![](img/scripting_first_script_print_hello_world.webp)
 
 Delete the `_init()` function, so you're only left with the line `extends
 Sprite2D`.
@@ -238,9 +238,15 @@ our sprite's rotation every frame. Here, `rotation` is a property inherited
 from the class `Node2D`, which `Sprite2D` extends. It controls the rotation
 of our node and works with radians.
 
+#### TIP
+In the code editor, you can `Ctrl + Click` (`Cmd + Click` on
+macOS) on any built-in property or function like `position`,
+`rotation`, or `_process` to open the corresponding documentation
+in a new tab.
+
 Run the scene to see the Godot icon turn in-place.
 
-![image](img/scripting_first_script_godot_turning_in_place.gif)
+![](img/scripting_first_script_godot_turning_in_place.gif)
 
 #### NOTE
 In C#, notice how the `delta` argument taken by `_Process()` is a
@@ -281,20 +287,20 @@ is a vector pointing forward relative to our icon. Multiplied by our `speed`
 property, it gives us a velocity we can use to move the node forward.
 
 We add `velocity * delta` to the node's `position` to move it. The position
-itself is of type [Vector2](../../classes/class_vector2.md#class-vector2), a built-in type in Godot
+itself is of type Vector2, a built-in type in Godot
 representing a 2D vector.
 
 Run the scene to see the Godot head run in circles.
 
-![image](img/scripting_first_script_rotating_godot.gif)
+![](img/scripting_first_script_rotating_godot.gif)
 
 #### NOTE
 Moving a node like that does not take into account colliding with
-walls or the floor. In [Your first 2D game](../first_2d_game/index.md#doc-your-first-2d-game), you will learn
+walls or the floor. In [Your first 2D game](../first_2d_game/index.md), you will learn
 another approach to moving objects while detecting collisions.
 
 Our node currently moves by itself. In the next part,
-[Listening to player input](scripting_player_input.md#doc-scripting-player-input), we'll use player input to control it.
+[Listening to player input](scripting_player_input.md), we'll use player input to control it.
 
 ## Complete script
 

@@ -3,7 +3,7 @@
 #### SEE ALSO
 This page describes how to export a Godot project to macOS.
 If you're looking to compile editor or export template binaries from source instead,
-read [Compiling for macOS](../../engine_details/development/compiling/compiling_for_macos.md#doc-compiling-for-macos).
+read [Compiling for macOS](../../engine_details/development/compiling/compiling_for_macos.md).
 
 macOS apps exported with the official export templates are exported as a single "Universal 2" binary `.app` bundle, a folder with a specific structure which stores the executable, libraries and all the project files.
 This bundle can be exported as is, packed in a ZIP archive, or packed in a DMG disk image (only supported when exporting from macOS).
@@ -30,11 +30,11 @@ Apple recommends using reverse-DNS format (e.g. `com.example.your-game`) of a do
 Bundle IDs are case-insensitive. See [CFBundleIdentifier](https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleidentifier).
 
 #### WARNING
-Projects exported without code signing and notarization will be blocked by Gatekeeper if they are downloaded from unknown sources, see the [Running Godot apps on macOS](running_on_macos.md#doc-running-on-macos) page for more information.
+Projects exported without code signing and notarization will be blocked by Gatekeeper if they are downloaded from unknown sources, see the [Running Godot apps on macOS](running_on_macos.md) page for more information.
 
 ## Code signing and notarization
 
-By default, macOS will run only applications that are signed and notarized. If you use any other signing configuration, see [Running Godot apps on macOS](running_on_macos.md#doc-running-on-macos) for workarounds.
+By default, macOS will run only applications that are signed and notarized. If you use any other signing configuration, see [Running Godot apps on macOS](running_on_macos.md) for workarounds.
 
 To notarize an app, you **must** have a valid [Apple Developer ID Certificate](https://developer.apple.com/).
 
@@ -84,30 +84,30 @@ After notarization is completed, use the `rcodesign staple` command to staple th
 - Select `Disabled` in the `Notarization > Notarization` option.
 
 In this case Godot will use an ad-hoc signature, which will make running an exported app easier for the end users,
-see the [Running Godot apps on macOS](running_on_macos.md#doc-running-on-macos) page for more information.
+see the [Running Godot apps on macOS](running_on_macos.md) page for more information.
 
 ### Signing Options
 
-| Option               | Description                                                                                                 |
-|----------------------|-------------------------------------------------------------------------------------------------------------|
-| Codesign             | Tool to use for code signing.                                                                               |
-| Identity             | The "Full Name" or "Common Name" of the signing identity, store in the macOS keychain. <sup>1</sup> |
-| Certificate File     | The PKCS #12 certificate file. <sup>2</sup>                                                         |
-| Certificate Password | Password for the certificate file. <sup>2</sup>                                                     |
-| Custom Options       | Array of command line arguments passed to the code signing tool.                                            |
+| Option | Description |
+|---|---|
+| Codesign | Tool to use for code signing. |
+| Identity | The "Full Name" or "Common Name" of the signing identity, store in the macOS keychain. <sup>1</sup> |
+| Certificate File | The PKCS #12 certificate file. <sup>2</sup> |
+| Certificate Password | Password for the certificate file. <sup>2</sup> |
+| Custom Options | Array of command line arguments passed to the code signing tool. |
 * <a id='id6'>**[1]**</a> This option is visible only when signing with Xcode codesign.
 * <a id='id7'>**[2]**</a> These options are visible only when signing with rcodesign.
 
 ### Notarization Options
 
-| Option            | Description                                                                                                                                                                                     |
-|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Notarization      | Tool to use for notarization.                                                                                                                                                                   |
-| Apple ID Name     | Apple ID account name (email address). <sup>3</sup>                                                                                                                                    |
+| Option | Description |
+|---|---|
+| Notarization | Tool to use for notarization. |
+| Apple ID Name | Apple ID account name (email address). <sup>3</sup> |
 | Apple ID Password | Apple ID app-specific password. See [Using app-specific passwords](https://support.apple.com/en-us/HT204397) to enable two-factor authentication and create app password. <sup>3</sup> |
-| Apple Team ID     | Team ID ("Organization Unit"), if your Apple ID belongs to multiple teams (optional). <sup>3</sup>                                                                                     |
-| API UUID          | Apple [App Store Connect](https://developer.apple.com/documentation/appstoreconnectapi) API issuer UUID.                                                                                        |
-| API Key           | Apple [App Store Connect](https://developer.apple.com/documentation/appstoreconnectapi) API key.                                                                                                |
+| Apple Team ID | Team ID ("Organization Unit"), if your Apple ID belongs to multiple teams (optional). <sup>3</sup> |
+| API UUID | Apple [App Store Connect](https://developer.apple.com/documentation/appstoreconnectapi) API issuer UUID. |
+| API Key | Apple [App Store Connect](https://developer.apple.com/documentation/appstoreconnectapi) API key. |
 
 #### NOTE
 You should set either Apple ID Name/Password or App Store Connect API UUID/Key.
@@ -123,20 +123,20 @@ See [Notarizing macOS Software Before Distribution](https://developer.apple.com/
 Hardened Runtime entitlements manage security options and resource access policy.
 See [Hardened Runtime](https://developer.apple.com/documentation/security/hardened_runtime?language=objc) for more info.
 
-| Entitlement                                            | Description                                                                                                                                                                                      |
-|--------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Allow JIT Code Execution <sup>4</sup>         | Allows creating writable and executable memory for JIT code. If you are using add-ons with dynamic or self-modifying native code, enable them according to the add-on documentation.             |
+| Entitlement | Description |
+|---|---|
+| Allow JIT Code Execution <sup>4</sup> | Allows creating writable and executable memory for JIT code. If you are using add-ons with dynamic or self-modifying native code, enable them according to the add-on documentation. |
 | Allow Unsigned Executable Memory <sup>4</sup> | Allows creating writable and executable memory without JIT restrictions. If you are using add-ons with dynamic or self-modifying native code, enable them according to the add-on documentation. |
-| Allow DYLD Environment Variables <sup>4</sup> | Allows app to uss dynamic linker environment variables to inject code. If you are using add-ons with dynamic or self-modifying native code, enable them according to the add-on documentation.   |
-| Disable Library Validation                             | Allows app to load arbitrary libraries and frameworks. Enable it if you are using GDExtension add-ons or ad-hoc signing, or want to support user-provided external add-ons.                      |
-| Audio Input                                            | Enable if you need to use the microphone or other audio input sources, if it's enabled you should also provide usage message in the privacy/microphone_usage_description option.                 |
-| Camera                                                 | Enable if you need to use the camera, if it's enabled you should also provide usage message in the privacy/camera_usage_description option.                                                      |
-| Location                                               | Enable if you need to use location information from Location Services, if it's enabled you should also provide usage message in the privacy/location_usage_description option.                   |
-| Address Book                                           | <sup>5</sup> Enable to allow access contacts in the user's address book, if it's enabled you should also provide usage message in the privacy/address_book_usage_description option.    |
-| Calendars                                              | <sup>5</sup> Enable to allow access to the user's calendar, if it's enabled you should also provide usage message in the privacy/calendar_usage_description option.                     |
-| Photo Library                                          | <sup>5</sup> Enable to allow access to the user's Photos library, if it's enabled you should also provide usage message in the privacy/photos_library_usage_description option.         |
-| Apple Events                                           | <sup>5</sup> Enable to allow app to send Apple events to other apps.                                                                                                                    |
-| Debugging                                              | <sup>6</sup> You can temporarily enable this entitlement to use native debugger (GDB, LLDB) with the exported app. This entitlement should be disabled for production export.           |
+| Allow DYLD Environment Variables <sup>4</sup> | Allows app to uss dynamic linker environment variables to inject code. If you are using add-ons with dynamic or self-modifying native code, enable them according to the add-on documentation. |
+| Disable Library Validation | Allows app to load arbitrary libraries and frameworks. Enable it if you are using GDExtension add-ons or ad-hoc signing, or want to support user-provided external add-ons. |
+| Audio Input | Enable if you need to use the microphone or other audio input sources, if it's enabled you should also provide usage message in the privacy/microphone_usage_description option. |
+| Camera | Enable if you need to use the camera, if it's enabled you should also provide usage message in the privacy/camera_usage_description option. |
+| Location | Enable if you need to use location information from Location Services, if it's enabled you should also provide usage message in the privacy/location_usage_description option. |
+| Address Book | <sup>5</sup> Enable to allow access contacts in the user's address book, if it's enabled you should also provide usage message in the privacy/address_book_usage_description option. |
+| Calendars | <sup>5</sup> Enable to allow access to the user's calendar, if it's enabled you should also provide usage message in the privacy/calendar_usage_description option. |
+| Photo Library | <sup>5</sup> Enable to allow access to the user's Photos library, if it's enabled you should also provide usage message in the privacy/photos_library_usage_description option. |
+| Apple Events | <sup>5</sup> Enable to allow app to send Apple events to other apps. |
+| Debugging | <sup>6</sup> You can temporarily enable this entitlement to use native debugger (GDB, LLDB) with the exported app. This entitlement should be disabled for production export. |
 * <a id='id20'>**[4]**</a> The `Allow JIT Code Execution`, `Allow Unsigned Executable Memory` and `Allow DYLD Environment Variables` entitlements are always enabled for the Godot Mono exports, and are not visible in the export options.
 * <a id='id21'>**[5]**</a> These features aren't supported by Godot out of the box, enable them only if you are using add-ons which require them.
 * <a id='id22'>**[6]**</a> To notarize an app, you must disable the `Debugging` entitlement.
@@ -150,19 +150,19 @@ See [App Sandbox](https://developer.apple.com/documentation/security/app_sandbox
 #### NOTE
 To distribute an app through the App Store, you must enable the App Sandbox.
 
-| Entitlement                               | Description                                                                                                                         |
-|-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| Enabled                                   | Enables App Sandbox.                                                                                                                |
-| Network Server                            | Enable to allow app to listen for incoming network connections.                                                                     |
-| Network Client                            | Enable to allow app to establish outgoing network connections.                                                                      |
-| Device USB                                | Enable to allow app to interact with USB devices. This entitlement is required to use wired controllers.                            |
-| Device Bluetooth                          | Enable to allow app to interact with Bluetooth devices. This entitlement is required to use wireless controllers.                   |
-| Files Downloads <sup>7</sup>     | Allows read or write access to the user's "Downloads" folder.                                                                       |
-| Files Pictures <sup>7</sup>      | Allows read or write access to the user's "Pictures" folder.                                                                        |
-| Files Music <sup>7</sup>         | Allows read or write access to the user's "Music" folder.                                                                           |
-| Files Movies <sup>7</sup>        | Allows read or write access to the user's "Movies" folder.                                                                          |
+| Entitlement | Description |
+|---|---|
+| Enabled | Enables App Sandbox. |
+| Network Server | Enable to allow app to listen for incoming network connections. |
+| Network Client | Enable to allow app to establish outgoing network connections. |
+| Device USB | Enable to allow app to interact with USB devices. This entitlement is required to use wired controllers. |
+| Device Bluetooth | Enable to allow app to interact with Bluetooth devices. This entitlement is required to use wireless controllers. |
+| Files Downloads <sup>7</sup> | Allows read or write access to the user's "Downloads" folder. |
+| Files Pictures <sup>7</sup> | Allows read or write access to the user's "Pictures" folder. |
+| Files Music <sup>7</sup> | Allows read or write access to the user's "Music" folder. |
+| Files Movies <sup>7</sup> | Allows read or write access to the user's "Movies" folder. |
 | Files User Selected <sup>7</sup> | Allows read or write access to arbitrary folder. To gain access, a folder must be selected from the native file dialog by the user. |
-| Helper Executable                         | List of helper executables to embedded to the app bundle. Sandboxed app are limited to execute only these executable.               |
+| Helper Executable | List of helper executables to embedded to the app bundle. Sandboxed app are limited to execute only these executable. |
 * <a id='id28'>**[7]**</a> You can optionally provide usage messages for various folders in the privacy/\*_folder_usage_description options.
 
 #### NOTE
@@ -176,19 +176,19 @@ the export menu.
 
 #### macOS export environment variables
 
-| Export option                              | Environment variable                         |
-|--------------------------------------------|----------------------------------------------|
-| Encryption / Encryption Key                | `GODOT_SCRIPT_ENCRYPTION_KEY`                |
-| Options / Codesign / Certificate File      | `GODOT_MACOS_CODESIGN_CERTIFICATE_FILE`      |
-| Options / Codesign / Certificate Password  | `GODOT_MACOS_CODESIGN_CERTIFICATE_PASSWORD`  |
-| Options / Codesign / Provisioning Profile  | `GODOT_MACOS_CODESIGN_PROVISIONING_PROFILE`  |
-| Options / Notarization / API UUID          | `GODOT_MACOS_NOTARIZATION_API_UUID`          |
-| Options / Notarization / API Key           | `GODOT_MACOS_NOTARIZATION_API_KEY`           |
-| Options / Notarization / API Key ID        | `GODOT_MACOS_NOTARIZATION_API_KEY_ID`        |
-| Options / Notarization / Apple ID Name     | `GODOT_MACOS_NOTARIZATION_APPLE_ID_NAME`     |
+| Export option | Environment variable |
+|---|---|
+| Encryption / Encryption Key | `GODOT_SCRIPT_ENCRYPTION_KEY` |
+| Options / Codesign / Certificate File | `GODOT_MACOS_CODESIGN_CERTIFICATE_FILE` |
+| Options / Codesign / Certificate Password | `GODOT_MACOS_CODESIGN_CERTIFICATE_PASSWORD` |
+| Options / Codesign / Provisioning Profile | `GODOT_MACOS_CODESIGN_PROVISIONING_PROFILE` |
+| Options / Notarization / API UUID | `GODOT_MACOS_NOTARIZATION_API_UUID` |
+| Options / Notarization / API Key | `GODOT_MACOS_NOTARIZATION_API_KEY` |
+| Options / Notarization / API Key ID | `GODOT_MACOS_NOTARIZATION_API_KEY_ID` |
+| Options / Notarization / Apple ID Name | `GODOT_MACOS_NOTARIZATION_APPLE_ID_NAME` |
 | Options / Notarization / Apple ID Password | `GODOT_MACOS_NOTARIZATION_APPLE_ID_PASSWORD` |
 
 ## Export options
 
 You can find a full list of export options available in the
-[EditorExportPlatformMacOS](../../classes/class_editorexportplatformmacos.md#class-editorexportplatformmacos) class reference.
+EditorExportPlatformMacOS class reference.

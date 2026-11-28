@@ -14,7 +14,7 @@ In that case XR tools can help in providing inspiration.
 
 ## Installing XR Tools
 
-Continuing on from our project we started in [Setting up XR](setting_up_xr.md#doc-setting-up-xr) we want to add in the Godot XR Tools library.
+Continuing on from our project we started in [Setting up XR](setting_up_xr.md) we want to add in the Godot XR Tools library.
 This can be downloaded from the [Godot XR Tools releases page](https://github.com/GodotVR/godot-xr-tools/releases).
 Find the latest release for Godot 4, and under **Assets**, download the
 `godot-xr-tools.zip` file. You can also find it in the asset library with the
@@ -25,7 +25,7 @@ You will notice the files are held within a `godot-xr-tools` subfolder.
 Inside of this folder you will find an `addons` folder.
 It is this folder that you want to copy in its entirety to your Godot project folder. Your project should now look something like this:
 
-![image](img/godot_xr_tools_root_folder.webp)
+![](img/godot_xr_tools_root_folder.webp)
 
 Now open up your project in Godot, if you haven't already, and give it a minute or
 so to import all the resources of the plugin. If it asks for a path to Blender to
@@ -39,7 +39,7 @@ project settings.
 Next open the `Project` menu and select `Project Settings..`.
 Now go to the `Plugins` tab and enable the plugin.
 
-![image](img/godot_xr_tools_enable.webp)
+![](img/godot_xr_tools_enable.webp)
 
 After doing that you need to close and re-open your project so everything is
 properly enabled.
@@ -53,7 +53,7 @@ OpenXR supports full hand tracking however there currently are significant diffe
 As a reliable alternative Godot XR Tools comes with a number of rigged hand scenes that react on trigger and grip inputs of your controller.
 These hands come in low and high poly versions, come in a few configurations, a number of animation files to control finger positions and a number of different textures.
 
-In your scene tree select your left hand [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node.
+In your scene tree select your left hand XRController3D node.
 Now click on the **instantiate Child Scene** button to add a child scene. Click the
 **addons** toggle so the addons folder can be searched. Then search for `left_hand_low.tscn`,
 and select it.
@@ -72,7 +72,7 @@ We'll look at how that can be used in another tutorial.
 
 We repeat the same for the right hand.
 
-![image](img/xr_tools_basic_hands.webp)
+![](img/xr_tools_basic_hands.webp)
 
 ## More information
 

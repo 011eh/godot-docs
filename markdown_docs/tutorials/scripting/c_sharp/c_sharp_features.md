@@ -148,7 +148,7 @@ advantage of features that are only available on some of those versions:
   `GODOT_ANDROID`, `GODOT_IOS`, `GODOT_WEB`
   depending on the OS. These names may change in the future.
   These are created from the `get_name()` method of the
-  [OS](../../../classes/class_os.md#class-os) singleton, but not every possible OS
+  OS singleton, but not every possible OS
   the method returns is an OS that Godot with .NET runs on.
 * `GODOTX`, `GODOTX_Y`, `GODOTX_Y_Z`, `GODOTx_OR_GREATER`,
   `GODOTX_y_OR_GREATER`, and `GODOTX_Y_z_OR_GREATER`, where `X`, `Y`,

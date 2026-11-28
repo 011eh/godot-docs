@@ -1,6 +1,6 @@
 # JavaClassWrapper
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Provides access to the Java Native Interface.
 
@@ -28,19 +28,20 @@ print(datetime.format(formatter))
 
 ## Methods
 
-| [JavaObject](class_javaobject.md#class-javaobject)   | create_proxy(object: [Object](class_object.md#class-object), interfaces: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))   |
-|------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [JavaObject](class_javaobject.md#class-javaobject)   | create_sam_callback(sam_interface: [String](class_string.md#class-string), callable: [Callable](class_callable.md#class-callable))           |
-| [JavaObject](class_javaobject.md#class-javaobject)   | get_exception()                                                                                                                                    |
-| [JavaClass](class_javaclass.md#class-javaclass)      | wrap(name: [String](class_string.md#class-string))                                                                                                          |
+| | |
+|---|---|
+| JavaObject | create_proxy(object: Object, interfaces: PackedStringArray) |
+| JavaObject | create_sam_callback(sam_interface: String, callable: Callable) |
+| JavaObject | get_exception() |
+| JavaClass | wrap(name: String) |
 
 ---
 
 ## Method Descriptions
 
-[JavaObject](class_javaobject.md#class-javaobject) **create_proxy**(object: [Object](class_object.md#class-object), interfaces: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+JavaObject **create_proxy**(object: Object, interfaces: PackedStringArray)
 
-Creates a [JavaObject](class_javaobject.md#class-javaobject) implementing the given Java interfaces using the given [Object](class_object.md#class-object) as the implementation.
+Creates a JavaObject implementing the given Java interfaces using the given Object as the implementation.
 
 The `object` must contain methods signatures matching the methods signatures from the passed Java `interfaces`. Invoking methods from the Java `interfaces` will route to the matching `object` method.
 
@@ -58,9 +59,9 @@ printer_object.println("Hello Godot World!")
 
 ---
 
-[JavaObject](class_javaobject.md#class-javaobject) **create_sam_callback**(sam_interface: [String](class_string.md#class-string), callable: [Callable](class_callable.md#class-callable))
+JavaObject **create_sam_callback**(sam_interface: String, callable: Callable)
 
-Creates a [JavaObject](class_javaobject.md#class-javaobject) implementing the Java Single Abstract Method (SAM) interface using the Godot [Callable](class_callable.md#class-callable) as the implementation.
+Creates a JavaObject implementing the Java Single Abstract Method (SAM) interface using the Godot Callable as the implementation.
 
 The `sam_interface` **must be** a Java SAM interface, meaning it must only have a single abstract method to implement.
 
@@ -77,7 +78,7 @@ callback.println("Hello Godot World!")
 
 ---
 
-[JavaObject](class_javaobject.md#class-javaobject) **get_exception**()
+JavaObject **get_exception**()
 
 Returns the Java exception from the last call into a Java class. If there was no exception, it will return `null`.
 
@@ -85,9 +86,9 @@ Returns the Java exception from the last call into a Java class. If there was no
 
 ---
 
-[JavaClass](class_javaclass.md#class-javaclass) **wrap**(name: [String](class_string.md#class-string))
+JavaClass **wrap**(name: String)
 
-Wraps a class defined in Java, and returns it as a [JavaClass](class_javaclass.md#class-javaclass) [Object](class_object.md#class-object) type that Godot can interact with.
+Wraps a class defined in Java, and returns it as a JavaClass Object type that Godot can interact with.
 
 When wrapping inner (nested) classes, use `$` instead of `.` to separate them. For example, `JavaClassWrapper.wrap("android.view.WindowManager$LayoutParams")` wraps the **WindowManager.LayoutParams** class.
 
@@ -98,4 +99,4 @@ var Intent = JavaClassWrapper.wrap("android.content.Intent")
 var intent = Intent.Intent()
 ```
 
-**Note:** This method only works on Android. On every other platform, this method does nothing and returns an empty [JavaClass](class_javaclass.md#class-javaclass).
+**Note:** This method only works on Android. On every other platform, this method does nothing and returns an empty JavaClass.

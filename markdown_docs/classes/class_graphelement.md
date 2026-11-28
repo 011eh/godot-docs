@@ -1,29 +1,31 @@
 # GraphElement
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [GraphFrame](class_graphframe.md#class-graphframe), [GraphNode](class_graphnode.md#class-graphnode)
+**Inherited By:** GraphFrame, GraphNode
 
-A container that represents a basic element that can be placed inside a [GraphEdit](class_graphedit.md#class-graphedit) control.
+A container that represents a basic element that can be placed inside a GraphEdit control.
 
 ## Description
 
-**GraphElement** allows to create custom elements for a [GraphEdit](class_graphedit.md#class-graphedit) graph. By default such elements can be selected, resized, and repositioned, but they cannot be connected. For a graph element that allows for connections see [GraphNode](class_graphnode.md#class-graphnode).
+**GraphElement** allows to create custom elements for a GraphEdit graph. By default such elements can be selected, resized, and repositioned, but they cannot be connected. For a graph element that allows for connections see GraphNode.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)          | draggable             | `true`          |
-|-------------------------------------------|-----------------------------------------------------------------|-----------------|
-| [Vector2](class_vector2.md#class-vector2) | position_offset | `Vector2(0, 0)` |
-| [bool](class_bool.md#class-bool)          | resizable             | `false`         |
-| [bool](class_bool.md#class-bool)          | scaling_menus     | `false`         |
-| [bool](class_bool.md#class-bool)          | selectable           | `true`          |
-| [bool](class_bool.md#class-bool)          | selected               | `false`         |
+| | | |
+|---|---|---|
+| bool | draggable | `true` |
+| Vector2 | position_offset | `Vector2(0, 0)` |
+| bool | resizable | `false` |
+| bool | scaling_menus | `false` |
+| bool | selectable | `true` |
+| bool | selected | `false` |
 
 ## Theme Properties
 
-| [Texture2D](class_texture2d.md#class-texture2d)   | resizer   |
-|---------------------------------------------------|-----------------------------------------------------|
+| | |
+|---|---|
+| Texture2D | resizer |
 
 ---
 
@@ -35,7 +37,7 @@ Emitted when removing the GraphElement is requested.
 
 ---
 
-**dragged**(from: [Vector2](class_vector2.md#class-vector2), to: [Vector2](class_vector2.md#class-vector2))
+**dragged**(from: Vector2, to: Vector2)
 
 Emitted when the GraphElement is dragged.
 
@@ -65,13 +67,13 @@ Emitted when displaying the GraphElement over other ones is requested. Happens o
 
 ---
 
-**resize_end**(new_size: [Vector2](class_vector2.md#class-vector2))
+**resize_end**(new_size: Vector2)
 
 Emitted when releasing the mouse button after dragging the resizer handle (see resizable).
 
 ---
 
-**resize_request**(new_size: [Vector2](class_vector2.md#class-vector2))
+**resize_request**(new_size: Vector2)
 
 Emitted when resizing the GraphElement is requested. Happens on dragging the resizer handle (see resizable).
 
@@ -79,28 +81,28 @@ Emitted when resizing the GraphElement is requested. Happens on dragging the res
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **draggable** = `true`
+bool **draggable** = `true`
 
--  **set_draggable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_draggable**()
+- void **set_draggable**(value: bool)
+- bool **is_draggable**()
 
 If `true`, the user can drag the GraphElement.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **position_offset** = `Vector2(0, 0)`
+Vector2 **position_offset** = `Vector2(0, 0)`
 
--  **set_position_offset**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_position_offset**()
+- void **set_position_offset**(value: Vector2)
+- Vector2 **get_position_offset**()
 
-The offset of the GraphElement, relative to the scroll offset of the [GraphEdit](class_graphedit.md#class-graphedit).
+The offset of the GraphElement, relative to the scroll offset of the GraphEdit.
 
 ---
 
-[bool](class_bool.md#class-bool) **resizable** = `false`
+bool **resizable** = `false`
 
--  **set_resizable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_resizable**()
+- void **set_resizable**(value: bool)
+- bool **is_resizable**()
 
 If `true`, the user can resize the GraphElement.
 
@@ -108,28 +110,28 @@ If `true`, the user can resize the GraphElement.
 
 ---
 
-[bool](class_bool.md#class-bool) **scaling_menus** = `false`
+bool **scaling_menus** = `false`
 
--  **set_scaling_menus**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_scaling_menus**()
+- void **set_scaling_menus**(value: bool)
+- bool **is_scaling_menus**()
 
-If `true`, [PopupMenu](class_popupmenu.md#class-popupmenu)s that are descendants of the GraphElement are scaled with the [GraphEdit](class_graphedit.md#class-graphedit) zoom.
+If `true`, PopupMenus that are descendants of the GraphElement are scaled with the GraphEdit zoom.
 
 ---
 
-[bool](class_bool.md#class-bool) **selectable** = `true`
+bool **selectable** = `true`
 
--  **set_selectable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_selectable**()
+- void **set_selectable**(value: bool)
+- bool **is_selectable**()
 
 If `true`, the user can select the GraphElement.
 
 ---
 
-[bool](class_bool.md#class-bool) **selected** = `false`
+bool **selected** = `false`
 
--  **set_selected**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_selected**()
+- void **set_selected**(value: bool)
+- bool **is_selected**()
 
 If `true`, the GraphElement is selected.
 
@@ -137,6 +139,6 @@ If `true`, the GraphElement is selected.
 
 ## Theme Property Descriptions
 
-[Texture2D](class_texture2d.md#class-texture2d) **resizer**
+Texture2D **resizer**
 
 The icon used for the resizer, visible when resizable is enabled.

@@ -1,7 +1,7 @@
 # Change scenes manually
 
 Sometimes it helps to have more control over how you swap scenes around.
-A [Viewport](../../classes/class_viewport.md#class-viewport)'s child nodes will render to the image
+A Viewport's child nodes will render to the image
 it generates. This holds true even for nodes outside of the "current"
 scene. Autoloads fall into this category, and also scenes which you
 instantiate and add to the tree at runtime:
@@ -37,13 +37,13 @@ public void _AddASceneManually()
 
 To complete the cycle and swap out the new scene with the old one,
 you have a choice to make. Many strategies exist for removing a scene
-from view of the [Viewport](../../classes/class_viewport.md#class-viewport). The tradeoffs involve
+from view of the Viewport. The tradeoffs involve
 balancing operation speed and memory consumption, as well as balancing data
 access and integrity.
 
 1. **Delete the existing scene.**
-   [SceneTree.change_scene_to_file()](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-file) and
-   [SceneTree.change_scene_to_packed()](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-packed)
+   SceneTree.change_scene_to_file() and
+   SceneTree.change_scene_to_packed()
    will delete the current scene immediately. You can also delete the
    main scene. Assuming the root node's name is "Main", you could do
    `get_node("/root/Main").free()` to delete the whole scene.
@@ -56,7 +56,7 @@ access and integrity.
    >   >   using that data soon is unnecessary.
    >   > - Note: It can be useful to preserve the data in a soon-to-be-deleted
    >   >   scene by re-attaching one or more of its nodes to a different scene,
-   >   >   or even directly to the [SceneTree](../../classes/class_scenetree.md#class-scenetree).
+   >   >   or even directly to the SceneTree.
    > - Processing stops.
    >   > - Pro: No nodes means no processing, physics processing, or input
    >   >   handling. The CPU is available to work on the new scene's contents.
@@ -65,8 +65,8 @@ access and integrity.
 2. **Hide the existing scene.** By changing the visibility or collision
    detection of the nodes, you can hide the entire node sub-tree from the
    player's perspective. Use
-   [CanvasItem.hide()](../../classes/class_canvasitem.md#class-canvasitem-method-hide) to hide a scene and
-   [CanvasItem.show()](../../classes/class_canvasitem.md#class-canvasitem-method-show) to show it again.
+   CanvasItem.hide() to hide a scene and
+   CanvasItem.show() to show it again.
    > - Memory still exists.
    >   > - Pro: You can still access the data if needed.
    >   > - Pro: There's no need to move any more nodes around to save data.
@@ -77,16 +77,16 @@ access and integrity.
    >   >   keep any data within it that relies on delta time or frame data
    >   >   updated.
    >   > - Pro: Nodes are still members of groups (since groups belong to the
-   >   >   [SceneTree](../../classes/class_scenetree.md#class-scenetree)).
+   >   >   SceneTree).
    >   > - Con: The CPU's attention is now divided between both scenes. Too much
    >   >   load could result in low frame rates. You should be sure to test
    >   >   performance as you go to ensure the target platform can support the
    >   >   load from this approach.
 3. **Remove the existing scene from the tree.** Assign a variable
    to the existing scene's root node. Then use
-   [Node.remove_child(Node)](../../classes/class_node.md#class-node-method-remove-child) to detach the entire
+   Node.remove_child(Node) to detach the entire
    scene from the tree. To attach it later, use
-   [Node.add_child(Node)](../../classes/class_node.md#class-node-method-add-child).
+   Node.add_child(Node).
    > - Memory still exists (similar pros/cons as hiding it from view).
    > - Processing stops (similar pros/cons as deleting it completely).
    > - Pro: This variation of "hiding" it is much easier to show/hide. Rather
@@ -95,7 +95,7 @@ access and integrity.
    >   disabling game objects in other engines.
    > - Con: Unlike with hiding it from view only, the data contained within
    >   the scene will become stale if it relies on delta time, input, groups,
-   >   or other data that is derived from [SceneTree](../../classes/class_scenetree.md#class-scenetree)
+   >   or other data that is derived from SceneTree
    >   access.
 
 There are also cases where you may wish to have many scenes present at the same
@@ -115,7 +115,7 @@ GetTree().Root.AddChild(scene);
 ```
 
 Another case may be displaying multiple scenes at the same time using
-[SubViewportContainers](../../classes/class_subviewportcontainer.md#class-subviewportcontainer). This is optimal for
+SubViewportContainers. This is optimal for
 rendering different content in different parts of the screen (e.g. minimaps,
 split-screen multiplayer).
 

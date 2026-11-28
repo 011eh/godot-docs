@@ -3,7 +3,7 @@
 ## Introduction
 
 Before reading this tutorial, we recommend that you thoroughly read
-and understand the [Vector math](vector_math.md#doc-vector-math) tutorial, as this tutorial
+and understand the [Vector math](vector_math.md) tutorial, as this tutorial
 requires a knowledge of vectors.
 
 This tutorial is about *transformations* and how we represent them
@@ -11,8 +11,8 @@ in Godot using matrices. It is not a full in-depth guide to matrices.
 Transformations are most of the time applied as translation, rotation,
 and scale, so we will focus on how to represent those with matrices.
 
-Most of this guide focuses on 2D, using [Transform2D](../../classes/class_transform2d.md#class-transform2d) and
-[Vector2](../../classes/class_vector2.md#class-vector2), but the way things work in 3D is very similar.
+Most of this guide focuses on 2D, using Transform2D and
+Vector2, but the way things work in 3D is very similar.
 
 #### NOTE
 As mentioned in the previous tutorial, it is important to
@@ -32,7 +32,7 @@ The identity matrix represents a transform with no translation,
 no rotation, and no scale. Let's start by looking at the identity
 matrix and how its components relate to how it visually appears.
 
-![image](img/identity.png)
+![](img/identity.png)
 
 Matrices have rows and columns, and a transformation matrix has
 specific conventions on what each does.
@@ -58,13 +58,13 @@ Applying a scale is one of the easiest operations to understand.
 Let's start by placing the Godot logo underneath our vectors
 so that we can visually see the effects on an object:
 
-![image](img/identity-godot.png)
+![](img/identity-godot.png)
 
 Now, to scale the matrix, all we need to do is multiply each
 component by the scale we want. Let's scale it up by 2. 1 times 2
 becomes 2, and 0 times 2 becomes 0, so we end up with this:
 
-![image](img/scale.png)
+![](img/scale.png)
 
 To do this in code, we multiply each of the vectors:
 
@@ -104,7 +104,7 @@ method to perform scaling.
 We'll start the same way as earlier, with the Godot logo underneath
 the identity matrix:
 
-![image](img/identity-godot.png)
+![](img/identity-godot.png)
 
 As an example, let's say we want to rotate our Godot logo clockwise
 by 90 degrees. Right now the X axis points right and the Y axis
@@ -121,7 +121,7 @@ so means we'll set X to (0, 1) and Y to (-1, 0). These are
 also the values of `Vector2.DOWN` and `Vector2.LEFT`.
 When we do this, we get the desired result of rotating the object:
 
-![image](img/rotate1.png)
+![](img/rotate1.png)
 
 If you have trouble understanding the above, try this exercise:
 Cut a square of paper, draw X and Y vectors on top of it, place
@@ -133,7 +133,7 @@ to calculate the transformation matrix from a rotation angle.
 Don't worry if this part seems complicated, I promise it's the
 hardest thing you need to know.
 
-![image](img/rotate2.png)
+![](img/rotate2.png)
 
 #### NOTE
 Godot represents all rotations with radians, not degrees.
@@ -152,7 +152,7 @@ In order to perform a rotation of 0.5 radians (about 28.65 degrees),
 we plug in a value of 0.5 to the formula above and evaluate
 to find what the actual values should be:
 
-![image](img/rotate3.png)
+![](img/rotate3.png)
 
 Here's how that would be done in code (place the script on a Node2D):
 
@@ -194,19 +194,19 @@ are in charge of representing rotation, scale, and/or shearing
 called the *basis* of the transformation matrix. The terms "basis"
 and "basis vectors" are important to know.
 
-You might have noticed that [Transform2D](../../classes/class_transform2d.md#class-transform2d) actually
-has three [Vector2](../../classes/class_vector2.md#class-vector2) values: `x`, `y`, and `origin`.
+You might have noticed that Transform2D actually
+has three Vector2 values: `x`, `y`, and `origin`.
 The `origin` value is not part of the basis, but it is part of the
 transform, and we need it to represent position. From now on we'll
 keep track of the origin vector in all examples. You can think of
 origin as another column, but it's often better to think of it as
 completely separate.
 
-Note that in 3D, Godot has a separate [Basis](../../classes/class_basis.md#class-basis) structure
-for holding the three [Vector3](../../classes/class_vector3.md#class-vector3) values of the basis,
+Note that in 3D, Godot has a separate Basis structure
+for holding the three Vector3 values of the basis,
 since the code can get complex and it makes sense to separate
-it from [Transform3D](../../classes/class_transform3d.md#class-transform3d) (which is composed of one
-[Basis](../../classes/class_basis.md#class-basis) and one extra [Vector3](../../classes/class_vector3.md#class-vector3) for the origin).
+it from Transform3D (which is composed of one
+Basis and one extra Vector3 for the origin).
 
 ### Translating the transformation matrix
 
@@ -218,12 +218,12 @@ Let's work through an example to help understand this. We will start
 with the identity transform like last time, except we will keep track
 of the origin vector this time.
 
-![image](img/identity-origin.png)
+![](img/identity-origin.png)
 
 If we want to move the object to a position of (1, 2), we need
 to set its `origin` vector to (1, 2):
 
-![image](img/translate.png)
+![](img/translate.png)
 
 There is also a `translated_local()` method, which performs a different
 operation to adding or changing `origin` directly. The `translated_local()`
@@ -246,7 +246,7 @@ Let's set the translation to (350, 150), rotate by -0.5 rad, and scale by 3.
 I've posted a screenshot, and the code to reproduce it, but I encourage
 you to try and reproduce the screenshot without looking at the code!
 
-![image](img/putting-all-together.png)
+![](img/putting-all-together.png)
 
 GDScript
 
@@ -295,7 +295,7 @@ Node2D provides a shearing property out of the box.
 
 You may have noticed that a transform has more degrees of freedom than
 the combination of the above actions. The basis of a 2D transformation
-matrix has four total numbers in two [Vector2](../../classes/class_vector2.md#class-vector2) values, while
+matrix has four total numbers in two Vector2 values, while
 a rotation value and a Vector2 for scale only has 3 numbers. The high-level
 concept for the missing degree of freedom is called *shearing*.
 
@@ -306,7 +306,7 @@ understanding shearing helps you understand how transforms work.
 To show you visually how it will look, let's overlay a grid onto the Godot
 logo:
 
-![image](img/identity-grid.png)
+![](img/identity-grid.png)
 
 Each point on this grid is obtained by adding the basis vectors together.
 The bottom-right corner is X + Y, while the top-right corner is X - Y.
@@ -317,7 +317,7 @@ the basis vectors.
 
 As an example, let's set Y to (1, 1):
 
-![image](img/shear.png)
+![](img/shear.png)
 
 GDScript
 
@@ -378,12 +378,12 @@ If you would like additional explanation, you should check out
 ## Practical applications of transforms
 
 In actual projects, you will usually be working with transforms inside
-transforms by having multiple [Node2D](../../classes/class_node2d.md#class-node2d) or [Node3D](../../classes/class_node3d.md#class-node3d)
+transforms by having multiple Node2D or Node3D
 nodes parented to each other.
 
 However, it's useful to understand how to manually calculate the values we
-need. We will go over how you could use [Transform2D](../../classes/class_transform2d.md#class-transform2d) or
-[Transform3D](../../classes/class_transform3d.md#class-transform3d) to manually calculate transforms of nodes.
+need. We will go over how you could use Transform2D or
+Transform3D to manually calculate transforms of nodes.
 
 ### Converting positions between transforms
 
@@ -475,7 +475,7 @@ overwhelming with so many numbers, but remember that each number
 is displayed twice (next to the arrows and also in the matrices),
 and that almost half of the numbers are zero.
 
-![image](img/apply.png)
+![](img/apply.png)
 
 The only transformations going on here are that the parent node has
 been given a scale of (2, 1), the child has been given a scale of
@@ -617,8 +617,8 @@ One of the great things about transformation matrices is that they
 work very similarly between 2D and 3D transformations.
 All the code and formulas used above for 2D work the same in 3D,
 with 3 exceptions: the addition of a third axis, that each
-axis is of type [Vector3](../../classes/class_vector3.md#class-vector3), and also that Godot stores
-the [Basis](../../classes/class_basis.md#class-basis) separately from the [Transform3D](../../classes/class_transform3d.md#class-transform3d),
+axis is of type Vector3, and also that Godot stores
+the Basis separately from the Transform3D,
 since the math can get complex and it makes sense to separate it.
 
 All of the concepts for how translation, rotation, scale, and shearing
@@ -627,13 +627,13 @@ component and multiply it; to rotate, we change where each basis vector
 is pointing; to translate, we manipulate the origin; and to shear, we
 change the basis vectors to be non-perpendicular.
 
-![image](img/3d-identity.png)
+![](img/3d-identity.png)
 
 If you would like, it's a good idea to play around with transforms
 to get an understanding of how they work. Godot allows you to edit
 3D transform matrices directly from the inspector. You can download
 this project which has colored lines and cubes to help visualize the
-[Basis](../../classes/class_basis.md#class-basis) vectors and the origin in both 2D and 3D:
+Basis vectors and the origin in both 2D and 3D:
 [https://github.com/godotengine/godot-demo-projects/tree/master/misc/matrix_transform](https://github.com/godotengine/godot-demo-projects/tree/master/misc/matrix_transform)
 
 #### NOTE
@@ -657,7 +657,7 @@ useful, except for trivial cases.
 
 In 3D we do not typically use angles, we either use a transformation basis
 (used pretty much everywhere in Godot), or we use quaternions. Godot can
-represent quaternions using the [Quaternion](../../classes/class_quaternion.md#class-quaternion) struct. My suggestion
+represent quaternions using the Quaternion struct. My suggestion
 to you is to completely ignore how they work under-the-hood, because
 they are very complicated and unintuitive.
 

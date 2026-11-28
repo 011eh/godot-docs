@@ -1,12 +1,12 @@
 # ResourceImporterBitMap
 
-**Inherits:** [ResourceImporter](class_resourceimporter.md#class-resourceimporter) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** ResourceImporter **<** RefCounted **<** Object
 
-Imports a [BitMap](class_bitmap.md#class-bitmap) resource (2D array of boolean values).
+Imports a BitMap resource (2D array of boolean values).
 
 ## Description
 
-[BitMap](class_bitmap.md#class-bitmap) resources are typically used as click masks in [TextureButton](class_texturebutton.md#class-texturebutton) and [TouchScreenButton](class_touchscreenbutton.md#class-touchscreenbutton).
+BitMap resources are typically used as click masks in TextureButton and TouchScreenButton.
 
 ## Tutorials
 
@@ -14,15 +14,16 @@ Imports a [BitMap](class_bitmap.md#class-bitmap) resource (2D array of boolean v
 
 ## Properties
 
-| [int](class_int.md#class-int)       | create_from   | `0`   |
-|-------------------------------------|---------------------------------------------------------------------|-------|
-| [float](class_float.md#class-float) | threshold       | `0.5` |
+| | | |
+|---|---|---|
+| int | create_from | `0` |
+| float | threshold | `0.5` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **create_from** = `0`
+int **create_from** = `0`
 
 The data source to use for generating the bitmap.
 
@@ -32,6 +33,6 @@ The data source to use for generating the bitmap.
 
 ---
 
-[float](class_float.md#class-float) **threshold** = `0.5`
+float **threshold** = `0.5`
 
 The threshold to use to determine which bits should be considered enabled or disabled. See also create_from.

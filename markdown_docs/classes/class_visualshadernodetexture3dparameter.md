@@ -1,6 +1,6 @@
 # VisualShaderNodeTexture3DParameter
 
-**Inherits:** [VisualShaderNodeTextureParameter](class_visualshadernodetextureparameter.md#class-visualshadernodetextureparameter) **<** [VisualShaderNodeParameter](class_visualshadernodeparameter.md#class-visualshadernodeparameter) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeTextureParameter **<** VisualShaderNodeParameter **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Provides a 3D texture parameter within the visual shader graph.
 

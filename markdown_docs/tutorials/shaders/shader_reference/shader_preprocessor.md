@@ -15,7 +15,7 @@ within text-based shaders. The syntax is similar to what most GLSL shader
 compilers support (which in turn is similar to the C/C++ preprocessor).
 
 #### NOTE
-The shader preprocessor is not available in [visual shaders](../visual_shaders.md#doc-visual-shaders).
+The shader preprocessor is not available in [visual shaders](../visual_shaders.md).
 If you need to introduce preprocessor statements to a visual shader, you can
 convert it to a text-based shader using the **Convert to Shader** option in
 the VisualShader inspector resource dropdown. This conversion is a one-way
@@ -176,9 +176,14 @@ Be careful, as `defined()` must only wrap a single identifier within parentheses
 #endif
 ```
 
+#### TIP
+In the shader editor, preprocessor branches that evaluate to `false` (and
+are therefore excluded from the final compiled shader) will appear grayed
+out. This does not apply to runtime `if` statements.
+
 **#if preprocessor versus if statement: Performance caveats**
 
-The [shading language](shading_language.md#doc-shading-language) supports runtime `if` statements:
+The [shading language](shading_language.md) supports runtime `if` statements:
 
 ```glsl
 uniform bool USE_LIGHT = true;
@@ -211,7 +216,7 @@ practice.
 Modern GPUs are [quite effective](https://medium.com/@jasonbooth_86226/branching-on-a-gpu-18bfc83694f2)
 at performing "static" branching. "Static" branching refers to `if` statements where
 *all* pixels/vertices evaluate to the same result in a given shader invocation. However,
-high amounts of  (which can be caused by
+high amounts of VGPRs (which can be caused by
 having too many branches) can still slow down shader execution significantly.
 
 ### #elif
@@ -361,7 +366,7 @@ saved to `.gdshader` or `.gdshaderinc` files, while absolute paths can be
 used in shaders that are built into a scene/resource file.
 
 You can create new shader includes by using the **File > Create Shader Include**
-menu option of the shader editor, or by creating a new [ShaderInclude](../../../classes/class_shaderinclude.md#class-shaderinclude) resource
+menu option of the shader editor, or by creating a new ShaderInclude resource
 in the FileSystem dock.
 
 Shader includes can be included from within any shader, or other shader include, at

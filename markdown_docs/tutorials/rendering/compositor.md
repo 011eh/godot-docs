@@ -1,17 +1,17 @@
 # The Compositor
 
 The compositor is a new feature in Godot 4 that allows control over
-the rendering pipeline when rendering the contents of a [Viewport](../../classes/class_viewport.md#class-viewport).
+the rendering pipeline when rendering the contents of a Viewport.
 
-It can be configured on a [WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment)
+It can be configured on a WorldEnvironment
 node where it applies to all Viewports, or it can be configured on
-a [Camera3D](../../classes/class_camera3d.md#class-camera3d) and apply only to
+a Camera3D and apply only to
 the Viewport using that camera.
 
-The [Compositor](../../classes/class_compositor.md#class-compositor) resource is used to configure
+The Compositor resource is used to configure
 the compositor. To get started, create a new compositor on the appropriate node:
 
-![image](img/new_compositor.webp)
+![](img/new_compositor.webp)
 
 #### NOTE
 The compositor is currently a feature that is only supported by
@@ -36,8 +36,10 @@ You can find the finished demo project [here](https://github.com/godotengine/god
 
 We start by creating a new script called `post_process_shader.gd`.
 We'll make this a tool script so we can see the compositor effect work in the editor.
-We need to extend our node from [CompositorEffect](../../classes/class_compositoreffect.md#class-compositoreffect).
+We need to extend our node from CompositorEffect.
 We must also give our script a class name.
+
+*post_process_shader.gd*
 
 ```gdscript
 @tool
@@ -82,7 +84,7 @@ void main() {
 ```
 
 For more information on how compute shaders work,
-please check [Using compute shaders](../shaders/compute_shaders.md#doc-compute-shaders).
+please check [Using compute shaders](../shaders/compute_shaders.md).
 
 The important bit here is that for every pixel on our screen,
 our `main` function is executed and inside of this we load
@@ -110,7 +112,7 @@ var mutex: Mutex = Mutex.new()
 var shader_is_dirty: bool = true
 ```
 
-Note the use of a [Mutex](../../classes/class_mutex.md#class-mutex) in our code.
+Note the use of a Mutex in our code.
 Most of our implementation gets called from the rendering engine
 and thus runs within our rendering thread.
 
@@ -294,7 +296,7 @@ Our `p_render_data` parameter gives us access to an object that holds
 data specific to the frame we're currently rendering. We're currently only
 interested in our render scene buffers, which provide us access to all the
 internal buffers used by the rendering engine.
-Note that we cast this to [RenderSceneBuffersRD](../../classes/class_renderscenebuffersrd.md#class-renderscenebuffersrd)
+Note that we cast this to RenderSceneBuffersRD
 to expose the full API to this data.
 
 Next we obtain our `internal size` which is the resolution of our 3D render
@@ -325,7 +327,7 @@ our 3D scene has been rendered.
 We then prepare a uniform set so we can communicate the color buffer to our
 shader.
 
-Note the use of our [UniformSetCacheRD](../../classes/class_uniformsetcacherd.md#class-uniformsetcacherd) cache
+Note the use of our UniformSetCacheRD cache
 which ensures we can check for our uniform set each frame.
 As our color buffer can change from frame to frame and our uniform cache
 will automatically clean up uniform sets when buffers are freed, this is
@@ -342,7 +344,7 @@ and press `Add Element`.
 
 Now we can add our compositor effect:
 
-![image](img/add_compositor_effect.webp)
+![](img/add_compositor_effect.webp)
 
 After selecting our `PostProcessShader` we need to set our user shader code:
 
@@ -353,7 +355,7 @@ color.rgb = vec3(gray);
 
 With that all done, our output is in grayscale.
 
-![image](img/post_process_shader.webp)
+![](img/post_process_shader.webp)
 
 #### NOTE
 For a more advanced example of post effects, check out the

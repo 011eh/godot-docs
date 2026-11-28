@@ -48,8 +48,8 @@ our attempts to speed them up.
 There are several methods of measuring performance, including:
 
 - Putting a start/stop timer around code of interest.
-- Using the [Godot profiler](../scripting/debug/the_profiler.md#doc-the-profiler).
-- Using [external CPU profilers](../../engine_details/development/profiling/index.md#doc-using-cpp-profilers).
+- Using the [Godot profiler](../scripting/debug/the_profiler.md).
+- Using [external CPU profilers](../../engine_details/development/profiling/index.md).
 - Using external GPU profilers/debuggers such as
   [NVIDIA Nsight Graphics](https://developer.nvidia.com/nsight-graphics),
   [Radeon GPU Profiler](https://gpuopen.com/rgp/),
@@ -124,7 +124,7 @@ of your improvements. Sometimes, attempts to improve performance can backfire
 and lead to slower performance.
 **Always use profiling and timing to guide your efforts.**
 
-For more info about using Godot's built-in profiler, see [The Profiler](../scripting/debug/the_profiler.md#doc-the-profiler).
+For more info about using Godot's built-in profiler, see [The Profiler](../scripting/debug/the_profiler.md).
 
 ## Principles
 

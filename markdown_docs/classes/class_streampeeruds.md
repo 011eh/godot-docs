@@ -1,6 +1,6 @@
 # StreamPeerUDS
 
-**Inherits:** [StreamPeerSocket](class_streampeersocket.md#class-streampeersocket) **<** [StreamPeer](class_streampeer.md#class-streampeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** StreamPeerSocket **<** StreamPeer **<** RefCounted **<** Object
 
 A stream peer that handles UNIX Domain Socket (UDS) connections.
 
@@ -12,16 +12,17 @@ A stream peer that handles UNIX Domain Socket (UDS) connections. This object can
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | bind(path: [String](class_string.md#class-string))                       |
-|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)   | connect_to_host(path: [String](class_string.md#class-string)) |
-| [String](class_string.md#class-string)                  | get_connected_path()                                       |
+| | |
+|---|---|
+| Error | bind(path: String) |
+| Error | connect_to_host(path: String) |
+| String | get_connected_path() const |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **bind**(path: [String](class_string.md#class-string))
+Error **bind**(path: String)
 
 Opens the UDS socket, and binds it to the specified socket path.
 
@@ -29,12 +30,12 @@ This method is generally not needed, and only used to force the subsequent call 
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **connect_to_host**(path: [String](class_string.md#class-string))
+Error **connect_to_host**(path: String)
 
-Connects to the specified UNIX Domain Socket path. Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success.
+Connects to the specified UNIX Domain Socket path. Returns @GlobalScope.OK on success.
 
 ---
 
-[String](class_string.md#class-string) **get_connected_path**()
+String **get_connected_path**() const
 
 Returns the socket path of this peer.

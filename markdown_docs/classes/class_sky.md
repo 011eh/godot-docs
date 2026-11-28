@@ -1,19 +1,20 @@
 # Sky
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Defines a 3D environment's background by using a [Material](class_material.md#class-material).
+Defines a 3D environment's background by using a Material.
 
 ## Description
 
-The **Sky** class uses a [Material](class_material.md#class-material) to render a 3D environment's background and the light it emits by updating the reflection/radiance cubemaps.
+The **Sky** class uses a Material to render a 3D environment's background and the light it emits by updating the reflection/radiance cubemaps.
 
 ## Properties
 
-| ProcessMode         | process_mode   | `0`   |
-|----------------------------------------------|----------------------------------------------------|-------|
-| RadianceSize       | radiance_size | `3`   |
-| [Material](class_material.md#class-material) | sky_material   |       |
+| | | |
+|---|---|---|
+| ProcessMode | process_mode | `0` |
+| RadianceSize | radiance_size | `3` |
+| Material | sky_material | |
 
 ---
 
@@ -63,15 +64,15 @@ Automatically selects the appropriate process mode based on your sky shader. If 
 
 ProcessMode **PROCESS_MODE_QUALITY** = `1`
 
-Uses high quality importance sampling to process the radiance map. In general, this results in much higher quality than PROCESS_MODE_REALTIME but takes much longer to generate. This should not be used if you plan on changing the sky at runtime. If you are finding that the reflection is not blurry enough and is showing sparkles or fireflies, try increasing [ProjectSettings.rendering/reflections/sky_reflections/ggx_samples](class_projectsettings.md#class-projectsettings-property-rendering-reflections-sky-reflections-ggx-samples).
+Uses high quality importance sampling to process the radiance map. In general, this results in much higher quality than PROCESS_MODE_REALTIME but takes much longer to generate. This should not be used if you plan on changing the sky at runtime. If you are finding that the reflection is not blurry enough and is showing sparkles or fireflies, try increasing ProjectSettings.rendering/reflections/sky_reflections/ggx_samples.
 
 ProcessMode **PROCESS_MODE_INCREMENTAL** = `2`
 
-Uses the same high quality importance sampling to process the radiance map as PROCESS_MODE_QUALITY, but updates over several frames. The number of frames is determined by [ProjectSettings.rendering/reflections/sky_reflections/roughness_layers](class_projectsettings.md#class-projectsettings-property-rendering-reflections-sky-reflections-roughness-layers). Use this when you need highest quality radiance maps, but have a sky that updates slowly.
+Uses the same high quality importance sampling to process the radiance map as PROCESS_MODE_QUALITY, but updates over several frames. The number of frames is determined by ProjectSettings.rendering/reflections/sky_reflections/roughness_layers. Use this when you need highest quality radiance maps, but have a sky that updates slowly.
 
 ProcessMode **PROCESS_MODE_REALTIME** = `3`
 
-Uses the fast filtering algorithm to process the radiance map. In general this results in lower quality, but substantially faster run times. If you need better quality, but still need to update the sky every frame, consider turning on [ProjectSettings.rendering/reflections/sky_reflections/fast_filter_high_quality](class_projectsettings.md#class-projectsettings-property-rendering-reflections-sky-reflections-fast-filter-high-quality).
+Uses the fast filtering algorithm to process the radiance map. In general this results in lower quality, but substantially faster run times. If you need better quality, but still need to update the sky every frame, consider turning on ProjectSettings.rendering/reflections/sky_reflections/fast_filter_high_quality.
 
 **Note:** The fast filtering algorithm is limited to 256×256 cubemaps, so radiance_size must be set to RADIANCE_SIZE_256. Otherwise, a warning is printed and the overridden radiance size is ignored.
 
@@ -81,7 +82,7 @@ Uses the fast filtering algorithm to process the radiance map. In general this r
 
 ProcessMode **process_mode** = `0`
 
--  **set_process_mode**(value: ProcessMode)
+- void **set_process_mode**(value: ProcessMode)
 - ProcessMode **get_process_mode**()
 
 The method for generating the radiance map from the sky. The radiance map is a cubemap with increasingly blurry versions of the sky corresponding to different levels of roughness. Radiance maps can be expensive to calculate.
@@ -90,7 +91,7 @@ The method for generating the radiance map from the sky. The radiance map is a c
 
 RadianceSize **radiance_size** = `3`
 
--  **set_radiance_size**(value: RadianceSize)
+- void **set_radiance_size**(value: RadianceSize)
 - RadianceSize **get_radiance_size**()
 
 The **Sky**'s radiance map size. The higher the radiance map size, the more detailed the lighting from the **Sky** will be.
@@ -99,9 +100,9 @@ The **Sky**'s radiance map size. The higher the radiance map size, the more deta
 
 ---
 
-[Material](class_material.md#class-material) **sky_material**
+Material **sky_material**
 
--  **set_material**(value: [Material](class_material.md#class-material))
-- [Material](class_material.md#class-material) **get_material**()
+- void **set_material**(value: Material)
+- Material **get_material**()
 
-[Material](class_material.md#class-material) used to draw the background. Can be [PanoramaSkyMaterial](class_panoramaskymaterial.md#class-panoramaskymaterial), [ProceduralSkyMaterial](class_proceduralskymaterial.md#class-proceduralskymaterial), [PhysicalSkyMaterial](class_physicalskymaterial.md#class-physicalskymaterial), or even a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial) if you want to use your own custom shader.
+Material used to draw the background. Can be PanoramaSkyMaterial, ProceduralSkyMaterial, PhysicalSkyMaterial, or even a ShaderMaterial if you want to use your own custom shader.

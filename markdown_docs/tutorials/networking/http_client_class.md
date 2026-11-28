@@ -1,8 +1,8 @@
 # HTTP client class
 
-[HTTPClient](../../classes/class_httpclient.md#class-httpclient) provides low-level access to HTTP communication.
-For a higher-level interface, you may want to take a look at [HTTPRequest](../../classes/class_httprequest.md#class-httprequest) first,
-which has a tutorial available [here](http_request_class.md#doc-http-request-class).
+HTTPClient provides low-level access to HTTP communication.
+For a higher-level interface, you may want to take a look at HTTPRequest first,
+which has a tutorial available [here](http_request_class.md).
 
 #### WARNING
 When exporting to Android, make sure to enable the `INTERNET`
@@ -10,7 +10,7 @@ permission in the Android export preset before exporting the project or
 using one-click deploy. Otherwise, network communication of any kind will be
 blocked by Android.
 
-Here's an example of using the [HTTPClient](../../classes/class_httpclient.md#class-httpclient)
+Here's an example of using the HTTPClient
 class. It's just a script, so it can be run by executing:
 
 GDScript

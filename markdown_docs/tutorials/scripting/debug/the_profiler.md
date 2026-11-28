@@ -16,7 +16,7 @@ smarter about this and narrow down the possibilities. Enter Godot's profiler.
 You can open the profiler by opening the **Debugger** panel and clicking on the
 **Profiler** tab.
 
-![image](img/profiler.png)
+![](img/profiler.png)
 
 Godot's profiler does not automatically run because profiling is
 performance-intensive. It has to continually measure everything happening in the
@@ -87,7 +87,7 @@ is relative to Frame Time, and Physics % is relative to Physics Time.
 The last option is the scope of the time. **Inclusive** measures the time a
 function took **with** any nested function calls. For example:
 
-![image](img/split_curve.png)
+![](img/split_curve.png)
 
 get_neighbors, find_nearest_neighbor and move_subject all took a lot of
 time. You could be fooled into thinking that this is because all three of them
@@ -96,7 +96,7 @@ are slow.
 But when changed to **Self**, Godot measures the time spent in the function body
 without considering function calls it made itself.
 
-![image](img/self_curve.png)
+![](img/self_curve.png)
 
 You can see that get_neighbors and move_subject have lost a lot of their
 importance. In effect, that means that get_neighbors and move_subject have

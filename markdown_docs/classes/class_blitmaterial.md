@@ -1,6 +1,6 @@
 # BlitMaterial
 
-**Inherits:** [Material](class_material.md#class-material) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Material **<** Resource **<** RefCounted **<** Object
 
 A material that processes blit calls to a DrawableTexture.
 
@@ -10,8 +10,9 @@ A material resource that can be used by DrawableTextures when processing blit ca
 
 ## Properties
 
-| BlendMode   | blend_mode   | `0`   |
-|---------------------------------------------|---------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| BlendMode | blend_mode | `0` |
 
 ---
 
@@ -45,7 +46,7 @@ No blending mode, direct color copy.
 
 BlendMode **blend_mode** = `0`
 
--  **set_blend_mode**(value: BlendMode)
+- void **set_blend_mode**(value: BlendMode)
 - BlendMode **get_blend_mode**()
 
 The manner in which the newly blitted texture is blended with the original DrawableTexture.

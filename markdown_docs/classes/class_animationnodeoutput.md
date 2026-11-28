@@ -1,12 +1,12 @@
 # AnimationNodeOutput
 
-**Inherits:** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-The animation output node of an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree).
+The animation output node of an AnimationNodeBlendTree.
 
 ## Description
 
-A node created automatically in an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree) that outputs the final animation.
+A node created automatically in an AnimationNodeBlendTree that outputs the final animation.
 
 ## Tutorials
 

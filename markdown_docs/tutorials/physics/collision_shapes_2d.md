@@ -9,11 +9,11 @@ This guide explains:
 Godot provides many kinds of collision shapes, with different performance and
 accuracy tradeoffs.
 
-You can define the shape of a [PhysicsBody2D](../../classes/class_physicsbody2d.md#class-physicsbody2d) by adding one or more
-[CollisionShape2Ds](../../classes/class_collisionshape2d.md#class-collisionshape2d) or
-[CollisionPolygon2Ds](../../classes/class_collisionpolygon2d.md#class-collisionpolygon2d) as *direct* child nodes.
+You can define the shape of a PhysicsBody2D by adding one or more
+CollisionShape2Ds or
+CollisionPolygon2Ds as *direct* child nodes.
 Indirect child nodes (i.e. children of child nodes) will be ignored and won't be
-used as collision shapes. Also, note that you must add a [Shape2D](../../classes/class_shape2d.md#class-shape2d)
+used as collision shapes. Also, note that you must add a Shape2D
 *resource* to collision shape nodes in the Inspector dock.
 
 #### NOTE
@@ -24,12 +24,12 @@ have to worry about them overlapping. They won't "collide" with each other.
 
 Godot provides the following primitive collision shape types:
 
-- [RectangleShape2D](../../classes/class_rectangleshape2d.md#class-rectangleshape2d)
-- [CircleShape2D](../../classes/class_circleshape2d.md#class-circleshape2d)
-- [CapsuleShape2D](../../classes/class_capsuleshape2d.md#class-capsuleshape2d)
-- [SegmentShape2D](../../classes/class_segmentshape2d.md#class-segmentshape2d)
-- [SeparationRayShape2D](../../classes/class_separationrayshape2d.md#class-separationrayshape2d) (designed for characters)
-- [WorldBoundaryShape2D](../../classes/class_worldboundaryshape2d.md#class-worldboundaryshape2d) (infinite plane)
+- RectangleShape2D
+- CircleShape2D
+- CapsuleShape2D
+- SegmentShape2D
+- SeparationRayShape2D (designed for characters)
+- WorldBoundaryShape2D (infinite plane)
 
 You can represent the collision of most smaller objects using one or more
 primitive shapes. However, for more complex objects, such as a large ship or a
@@ -45,7 +45,7 @@ better performance as well.
 Godot currently doesn't offer a built-in way to create 2D convex collision
 shapes. This section is mainly here for reference purposes.
 
-[Convex collision shapes](../../classes/class_convexpolygonshape2d.md#class-convexpolygonshape2d) are a compromise
+Convex collision shapes are a compromise
 between primitive collision shapes and concave collision shapes. They can
 represent shapes of any complexity, but with an important caveat. As their name
 implies, an individual shape can only represent a *convex* shape. For instance,
@@ -61,7 +61,7 @@ recommend using concave shapes instead.
 
 ## Concave or trimesh collision shapes
 
-[Concave collision shapes](../../classes/class_concavepolygonshape2d.md#class-concavepolygonshape2d), also called trimesh
+Concave collision shapes, also called trimesh
 collision shapes, can take any form, from a few triangles to thousands of
 triangles. Concave shapes are the slowest option but are also the most accurate
 in Godot. **You can only use concave shapes within StaticBodies.** They will not

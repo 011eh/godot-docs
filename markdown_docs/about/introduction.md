@@ -27,9 +27,9 @@ where to look if you need information on a specific feature.
 
 ## Before you start
 
-The [Tutorials and resources](../community/tutorials.md#doc-community-tutorials) page lists
+The [Tutorials and resources](../community/tutorials.md) page lists
 video tutorials contributed by the community. If you prefer video to text,
-consider checking them out. Otherwise, [Getting Started](../getting_started/introduction/index.md#doc-getting-started-intro)
+consider checking them out. Otherwise, [Getting Started](../getting_started/introduction/index.md)
 is a great starting point.
 
 In case you have trouble with one of the tutorials or your project,
@@ -51,7 +51,7 @@ if you need a quick write-up about Godot Engine:
 > mobile platforms (Android, iOS), as well as Web-based platforms and consoles.
 
 > Godot is completely free and open source under the [permissive MIT
-> license](complying_with_licenses.md#doc-complying-with-licenses). No strings attached, no royalties,
+> license](complying_with_licenses.md). No strings attached, no royalties,
 > nothing. Users' games are theirs, down to the last line of engine code.
 > Godot's development is fully independent and community-driven, empowering
 > users to help shape their engine to match their expectations.
@@ -64,9 +64,9 @@ This documentation is organized into several sections:
 
 - **About** contains this introduction as well as
   information about the engine, its history, its licensing, authors, etc. It
-  also contains the [Frequently asked questions](faq.md#doc-faq).
+  also contains the [Frequently asked questions](faq.md).
 - **Getting Started** contains all necessary information on using the engine to
-  make games. It starts with the [Introduction](../getting_started/introduction/index.md#doc-getting-started-intro) section which
+  make games. It starts with the [Introduction](../getting_started/introduction/index.md) section which
   should be the entry point for all new users. **This is the best place to start
   if you're new!**
 - The **Manual** can be read or referenced as needed,

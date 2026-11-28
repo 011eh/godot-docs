@@ -4,7 +4,7 @@ There are dozens of settings you can change to control a project's execution,
 including physics, rendering, and windowing settings. These settings can be
 changed from the **Project Settings** window, from code, or by manually editing
 the `project.godot` file. You can see a full list of settings in the
-[ProjectSettings](../../classes/class_projectsettings.md#class-projectsettings) class.
+ProjectSettings class.
 
 Internally, Godot stores the settings for a project in a `project.godot` file,
 a plain text file in INI format. While this is human-readable and version control
@@ -12,14 +12,16 @@ friendly, it's not the most convenient to edit. For that reason, the
 **Project Settings** window is available to edit these settings. To open the
 Project Settings, select **Project > Project Settings** from the main menu.
 
-![image](img/project_settings_basic.webp)
+![](img/project_settings_basic.webp)
+
+*The Project Settings window*
 
 The **Project Settings** window is mainly used to change settings in the
 **General** tab. Additionally, there are tabs for the
-[Input Map](../inputs/input_examples.md#doc-input-examples-input-map),
-[Localization](../i18n/internationalizing_games.md#doc-internationalizing-games),
-[Globals](../scripting/singletons_autoload.md#doc-singletons-autoload),
-[Plugins](../plugins/editor/installing_plugins.md#doc-installing-plugins-enabling-a-plugin), and
+[Input Map](../inputs/input_examples.md),
+[Localization](../i18n/internationalizing_games.md),
+[Globals](../scripting/singletons_autoload.md),
+[Plugins](../plugins/editor/installing_plugins.md), and
 **Import Defaults**. Usage of these other tabs is documented elsewhere.
 
 ## Changing project settings
@@ -35,7 +37,7 @@ by clicking the circular arrow **Reset** button next to each property.
 
 ### Changing project settings from code
 
-You can use [set_setting()](../../classes/class_projectsettings.md#class-projectsettings-method-set-setting) to
+You can use set_setting() to
 change a setting's value from code:
 
 GDScript
@@ -55,7 +57,7 @@ ProjectSettings.SetSetting("display/window/size/mode", (int)DisplayServer.Window
 However, many project settings are only read once when the game starts. After
 that, changing the setting with `set_setting()` will have no effect. Instead,
 most settings have a corresponding property or method on a runtime class like
-[Engine](../../classes/class_engine.md#class-engine) or [DisplayServer](../../classes/class_displayserver.md#class-displayserver):
+Engine or DisplayServer:
 
 GDScript
 
@@ -72,18 +74,18 @@ DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
 ```
 
 In general, project settings are duplicated at runtime in the
-[Engine](../../classes/class_engine.md#class-engine), [PhysicsServer2D](../../classes/class_physicsserver2d.md#class-physicsserver2d),
-[PhysicsServer3D](../../classes/class_physicsserver3d.md#class-physicsserver3d),
-[RenderingServer](../../classes/class_renderingserver.md#class-renderingserver),
-[Viewport](../../classes/class_viewport.md#class-viewport), or [Window](../../classes/class_window.md#class-window) classes. In the
-[ProjectSettings](../../classes/class_projectsettings.md#class-projectsettings) class reference, settings
+Engine, PhysicsServer2D,
+PhysicsServer3D,
+RenderingServer,
+Viewport, or Window classes. In the
+ProjectSettings class reference, settings
 links to their equivalent runtime property or method.
 
 ## Reading project settings
 
 You can read project settings with
-[get_setting()](../../classes/class_projectsettings.md#class-projectsettings-method-get-setting) or
-[get_setting_with_override()](../../classes/class_projectsettings.md#class-projectsettings-method-get-setting-with-override):
+get_setting() or
+get_setting_with_override():
 
 GDScript
 
@@ -130,7 +132,9 @@ manually edit `project.godot`.
 
 ## Advanced project settings
 
-![image](img/project_settings_advanced.webp)
+![](img/project_settings_advanced.webp)
+
+*The advanced project settings*
 
 By default, only some project settings are shown. To see all the project
 settings, enable the **Advanced Settings** toggle.

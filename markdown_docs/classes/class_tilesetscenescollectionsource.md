@@ -1,18 +1,18 @@
 # TileSetScenesCollectionSource
 
-**Inherits:** [TileSetSource](class_tilesetsource.md#class-tilesetsource) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** TileSetSource **<** Resource **<** RefCounted **<** Object
 
-Exposes a set of scenes as tiles for a [TileSet](class_tileset.md#class-tileset) resource.
+Exposes a set of scenes as tiles for a TileSet resource.
 
 ## Description
 
-When placed on a [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer), tiles from **TileSetScenesCollectionSource** will automatically instantiate an associated scene at the cell's position in the TileMapLayer.
+When placed on a TileMapLayer, tiles from **TileSetScenesCollectionSource** will automatically instantiate an associated scene at the cell's position in the TileMapLayer.
 
-Scenes are instantiated as children of the [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer) after it enters the tree, at the end of the frame (their creation is deferred). If you add/remove a scene tile in the [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer) that is already inside the tree, the [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer) will automatically instantiate/free the scene accordingly.
+Scenes are instantiated as children of the TileMapLayer after it enters the tree, at the end of the frame (their creation is deferred). If you add/remove a scene tile in the TileMapLayer that is already inside the tree, the TileMapLayer will automatically instantiate/free the scene accordingly.
 
-**Note:** Scene tiles all occupy one tile slot and instead use alternate tile ID to identify scene index. [TileSetSource.get_tiles_count()](class_tilesetsource.md#class-tilesetsource-method-get-tiles-count) will always return `1`. Use get_scene_tiles_count() to get a number of scenes in a **TileSetScenesCollectionSource**.
+**Note:** Scene tiles all occupy one tile slot and instead use alternate tile ID to identify scene index. TileSetSource.get_tiles_count() will always return `1`. Use get_scene_tiles_count() to get a number of scenes in a **TileSetScenesCollectionSource**.
 
-Use this code if you want to find the scene path at a given tile in [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer):
+Use this code if you want to find the scene path at a given tile in TileMapLayer:
 
 GDScript
 
@@ -44,24 +44,25 @@ if (sourceId > -1)
 
 ## Methods
 
-| [int](class_int.md#class-int)                         | create_scene_tile(packed_scene: [PackedScene](class_packedscene.md#class-packedscene), id_override: [int](class_int.md#class-int) = -1)       |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                         | get_next_scene_tile_id()                                                                                                                 |
-| [bool](class_bool.md#class-bool)                      | get_scene_tile_display_placeholder(id: [int](class_int.md#class-int))                                                        |
-| [int](class_int.md#class-int)                         | get_scene_tile_id(index: [int](class_int.md#class-int))                                                                                       |
-| [PackedScene](class_packedscene.md#class-packedscene) | get_scene_tile_scene(id: [int](class_int.md#class-int))                                                                                    |
-| [int](class_int.md#class-int)                         | get_scene_tiles_count()                                                                                                                   |
-| [bool](class_bool.md#class-bool)                      | has_scene_tile_id(id: [int](class_int.md#class-int))                                                                                          |
-|                                                       | remove_scene_tile(id: [int](class_int.md#class-int))                                                                                          |
-|                                                       | set_scene_tile_display_placeholder(id: [int](class_int.md#class-int), display_placeholder: [bool](class_bool.md#class-bool)) |
-|                                                       | set_scene_tile_id(id: [int](class_int.md#class-int), new_id: [int](class_int.md#class-int))                                                   |
-|                                                       | set_scene_tile_scene(id: [int](class_int.md#class-int), packed_scene: [PackedScene](class_packedscene.md#class-packedscene))               |
+| | |
+|---|---|
+| int | create_scene_tile(packed_scene: PackedScene, id_override: int = -1) |
+| int | get_next_scene_tile_id() const |
+| bool | get_scene_tile_display_placeholder(id: int) const |
+| int | get_scene_tile_id(index: int) |
+| PackedScene | get_scene_tile_scene(id: int) const |
+| int | get_scene_tiles_count() |
+| bool | has_scene_tile_id(id: int) |
+| void | remove_scene_tile(id: int) |
+| void | set_scene_tile_display_placeholder(id: int, display_placeholder: bool) |
+| void | set_scene_tile_id(id: int, new_id: int) |
+| void | set_scene_tile_scene(id: int, packed_scene: PackedScene) |
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **create_scene_tile**(packed_scene: [PackedScene](class_packedscene.md#class-packedscene), id_override: [int](class_int.md#class-int) = -1)
+int **create_scene_tile**(packed_scene: PackedScene, id_override: int = -1)
 
 Creates a scene-based tile out of the given scene.
 
@@ -69,60 +70,60 @@ Returns a newly generated unique ID.
 
 ---
 
-[int](class_int.md#class-int) **get_next_scene_tile_id**()
+int **get_next_scene_tile_id**() const
 
 Returns the scene ID a following call to create_scene_tile() would return.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_scene_tile_display_placeholder**(id: [int](class_int.md#class-int))
+bool **get_scene_tile_display_placeholder**(id: int) const
 
 Returns whether the scene tile with `id` displays a placeholder in the editor.
 
 ---
 
-[int](class_int.md#class-int) **get_scene_tile_id**(index: [int](class_int.md#class-int))
+int **get_scene_tile_id**(index: int)
 
 Returns the scene tile ID of the scene tile at `index`.
 
 ---
 
-[PackedScene](class_packedscene.md#class-packedscene) **get_scene_tile_scene**(id: [int](class_int.md#class-int))
+PackedScene **get_scene_tile_scene**(id: int) const
 
-Returns the [PackedScene](class_packedscene.md#class-packedscene) resource of scene tile with `id`.
+Returns the PackedScene resource of scene tile with `id`.
 
 ---
 
-[int](class_int.md#class-int) **get_scene_tiles_count**()
+int **get_scene_tiles_count**()
 
 Returns the number or scene tiles this TileSet source has.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_scene_tile_id**(id: [int](class_int.md#class-int))
+bool **has_scene_tile_id**(id: int)
 
 Returns whether this TileSet source has a scene tile with `id`.
 
 ---
 
- **remove_scene_tile**(id: [int](class_int.md#class-int))
+void **remove_scene_tile**(id: int)
 
 Remove the scene tile with `id`.
 
 ---
 
- **set_scene_tile_display_placeholder**(id: [int](class_int.md#class-int), display_placeholder: [bool](class_bool.md#class-bool))
+void **set_scene_tile_display_placeholder**(id: int, display_placeholder: bool)
 
 Sets whether or not the scene tile with `id` should display a placeholder in the editor. This might be useful for scenes that are not visible.
 
 ---
 
- **set_scene_tile_id**(id: [int](class_int.md#class-int), new_id: [int](class_int.md#class-int))
+void **set_scene_tile_id**(id: int, new_id: int)
 
 Changes a scene tile's ID from `id` to `new_id`. This will fail if there is already a tile with an ID equal to `new_id`.
 
 ---
 
- **set_scene_tile_scene**(id: [int](class_int.md#class-int), packed_scene: [PackedScene](class_packedscene.md#class-packedscene))
+void **set_scene_tile_scene**(id: int, packed_scene: PackedScene)
 
-Assigns a [PackedScene](class_packedscene.md#class-packedscene) resource to the scene tile with `id`. This will fail if the scene does not extend [CanvasItem](class_canvasitem.md#class-canvasitem), as positioning properties are needed to place the scene on the [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer).
+Assigns a PackedScene resource to the scene tile with `id`. This will fail if the scene does not extend CanvasItem, as positioning properties are needed to place the scene on the TileMapLayer.

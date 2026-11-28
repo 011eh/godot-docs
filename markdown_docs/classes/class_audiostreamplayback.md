@@ -1,14 +1,14 @@
 # AudioStreamPlayback
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [AudioStreamPlaybackInteractive](class_audiostreamplaybackinteractive.md#class-audiostreamplaybackinteractive), [AudioStreamPlaybackPlaylist](class_audiostreamplaybackplaylist.md#class-audiostreamplaybackplaylist), [AudioStreamPlaybackPolyphonic](class_audiostreamplaybackpolyphonic.md#class-audiostreamplaybackpolyphonic), [AudioStreamPlaybackResampled](class_audiostreamplaybackresampled.md#class-audiostreamplaybackresampled), [AudioStreamPlaybackSynchronized](class_audiostreamplaybacksynchronized.md#class-audiostreamplaybacksynchronized)
+**Inherited By:** AudioStreamPlaybackInteractive, AudioStreamPlaybackPlaylist, AudioStreamPlaybackPolyphonic, AudioStreamPlaybackResampled, AudioStreamPlaybackSynchronized
 
 Meta class for playing back audio.
 
 ## Description
 
-Can play, loop, pause a scroll through audio. See [AudioStream](class_audiostream.md#class-audiostream) and [AudioStreamOggVorbis](class_audiostreamoggvorbis.md#class-audiostreamoggvorbis) for usage.
+Can play, loop, pause a scroll through audio. See AudioStream and AudioStreamOggVorbis for usage.
 
 ## Tutorials
 
@@ -16,56 +16,57 @@ Can play, loop, pause a scroll through audio. See [AudioStream](class_audiostrea
 
 ## Methods
 
-| [int](class_int.md#class-int)                                                 | \_get_loop_count()                                                                                                         |
-|-------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Variant](class_variant.md#class-variant)                                     | \_get_parameter(name: [StringName](class_stringname.md#class-stringname))                                                   |
-| [float](class_float.md#class-float)                                           | \_get_playback_position()                                                                                           |
-| [bool](class_bool.md#class-bool)                                              | \_is_playing()                                                                                                                 |
-| [int](class_int.md#class-int)                                                 | \_mix(buffer: `AudioFrame*`, rate_scale: [float](class_float.md#class-float), frames: [int](class_int.md#class-int))                  |
-|                                                                               | \_seek(position: [float](class_float.md#class-float))                                                                                |
-|                                                                               | \_set_parameter(name: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant)) |
-|                                                                               | \_start(from_pos: [float](class_float.md#class-float))                                                                              |
-|                                                                               | \_stop()                                                                                                                             |
-|                                                                               | \_tag_used_streams()                                                                                                     |
-| [int](class_int.md#class-int)                                                 | get_loop_count()                                                                                                                   |
-| [float](class_float.md#class-float)                                           | get_playback_position()                                                                                                     |
-| [AudioSamplePlayback](class_audiosampleplayback.md#class-audiosampleplayback) | get_sample_playback()                                                                                                         |
-| [bool](class_bool.md#class-bool)                                              | is_playing()                                                                                                                           |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array)    | mix_audio(rate_scale: [float](class_float.md#class-float), frames: [int](class_int.md#class-int))                                       |
-|                                                                               | seek(time: [float](class_float.md#class-float) = 0.0)                                                                                        |
-|                                                                               | set_sample_playback(playback_sample: [AudioSamplePlayback](class_audiosampleplayback.md#class-audiosampleplayback))           |
-|                                                                               | start(from_pos: [float](class_float.md#class-float) = 0.0)                                                                                  |
-|                                                                               | stop()                                                                                                                                       |
+| | |
+|---|---|
+| int | \_get_loop_count() virtual const |
+| Variant | \_get_parameter(name: StringName) virtual const |
+| float | \_get_playback_position() virtual required const |
+| bool | \_is_playing() virtual required const |
+| int | \_mix(buffer: `AudioFrame*`, rate_scale: float, frames: int) virtual required |
+| void | \_seek(position: float) virtual |
+| void | \_set_parameter(name: StringName, value: Variant) virtual |
+| void | \_start(from_pos: float) virtual required |
+| void | \_stop() virtual required |
+| void | \_tag_used_streams() virtual |
+| int | get_loop_count() const |
+| float | get_playback_position() const |
+| AudioSamplePlayback | get_sample_playback() const |
+| bool | is_playing() const |
+| PackedVector2Array | mix_audio(rate_scale: float, frames: int) |
+| void | seek(time: float = 0.0) |
+| void | set_sample_playback(playback_sample: AudioSamplePlayback) |
+| void | start(from_pos: float = 0.0) |
+| void | stop() |
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **\_get_loop_count**()
+int **\_get_loop_count**() virtual const
 
 Overridable method. Should return how many times this audio stream has looped. Most built-in playbacks always return `0`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **\_get_parameter**(name: [StringName](class_stringname.md#class-stringname))
+Variant **\_get_parameter**(name: StringName) virtual const
 
-Return the current value of a playback parameter by name (see [AudioStream._get_parameter_list()](class_audiostream.md#class-audiostream-private-method-get-parameter-list)).
+Return the current value of a playback parameter by name (see AudioStream._get_parameter_list()).
 
 ---
 
-[float](class_float.md#class-float) **\_get_playback_position**()
+float **\_get_playback_position**() virtual required const
 
 Overridable method. Should return the current progress along the audio stream, in seconds.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_playing**()
+bool **\_is_playing**() virtual required const
 
 Overridable method. Should return `true` if this playback is active and playing its audio stream.
 
 ---
 
-[int](class_int.md#class-int) **\_mix**(buffer: `AudioFrame*`, rate_scale: [float](class_float.md#class-float), frames: [int](class_int.md#class-int))
+int **\_mix**(buffer: `AudioFrame*`, rate_scale: float, frames: int) virtual required
 
 Override this method to customize how the audio stream is mixed. This method is called even if the playback is not active.
 
@@ -73,92 +74,92 @@ Override this method to customize how the audio stream is mixed. This method is 
 
 ---
 
- **\_seek**(position: [float](class_float.md#class-float))
+void **\_seek**(position: float) virtual
 
-Override this method to customize what happens when seeking this audio stream at the given `position`, such as by calling [AudioStreamPlayer.seek()](class_audiostreamplayer.md#class-audiostreamplayer-method-seek).
-
----
-
- **\_set_parameter**(name: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
-
-Set the current value of a playback parameter by name (see [AudioStream._get_parameter_list()](class_audiostream.md#class-audiostream-private-method-get-parameter-list)).
+Override this method to customize what happens when seeking this audio stream at the given `position`, such as by calling AudioStreamPlayer.seek().
 
 ---
 
- **\_start**(from_pos: [float](class_float.md#class-float))
+void **\_set_parameter**(name: StringName, value: Variant) virtual
 
-Override this method to customize what happens when the playback starts at the given position, such as by calling [AudioStreamPlayer.play()](class_audiostreamplayer.md#class-audiostreamplayer-method-play).
-
----
-
- **\_stop**()
-
-Override this method to customize what happens when the playback is stopped, such as by calling [AudioStreamPlayer.stop()](class_audiostreamplayer.md#class-audiostreamplayer-method-stop).
+Set the current value of a playback parameter by name (see AudioStream._get_parameter_list()).
 
 ---
 
- **\_tag_used_streams**()
+void **\_start**(from_pos: float) virtual required
 
-Overridable method. Called whenever the audio stream is mixed if the playback is active and [AudioServer.set_enable_tagging_used_audio_streams()](class_audioserver.md#class-audioserver-method-set-enable-tagging-used-audio-streams) has been set to `true`. Editor plugins may use this method to "tag" the current position along the audio stream and display it in a preview.
+Override this method to customize what happens when the playback starts at the given position, such as by calling AudioStreamPlayer.play().
 
 ---
 
-[int](class_int.md#class-int) **get_loop_count**()
+void **\_stop**() virtual required
+
+Override this method to customize what happens when the playback is stopped, such as by calling AudioStreamPlayer.stop().
+
+---
+
+void **\_tag_used_streams**() virtual
+
+Overridable method. Called whenever the audio stream is mixed if the playback is active and AudioServer.set_enable_tagging_used_audio_streams() has been set to `true`. Editor plugins may use this method to "tag" the current position along the audio stream and display it in a preview.
+
+---
+
+int **get_loop_count**() const
 
 Returns the number of times the stream has looped.
 
 ---
 
-[float](class_float.md#class-float) **get_playback_position**()
+float **get_playback_position**() const
 
 Returns the current position in the stream, in seconds.
 
 ---
 
-[AudioSamplePlayback](class_audiosampleplayback.md#class-audiosampleplayback) **get_sample_playback**()
+AudioSamplePlayback **get_sample_playback**() const
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Returns the [AudioSamplePlayback](class_audiosampleplayback.md#class-audiosampleplayback) associated with this **AudioStreamPlayback** for playing back the audio sample of this stream.
+Returns the AudioSamplePlayback associated with this **AudioStreamPlayback** for playing back the audio sample of this stream.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_playing**()
+bool **is_playing**() const
 
 Returns `true` if the stream is playing.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **mix_audio**(rate_scale: [float](class_float.md#class-float), frames: [int](class_int.md#class-int))
+PackedVector2Array **mix_audio**(rate_scale: float, frames: int)
 
 Mixes up to `frames` of audio from the stream from the current position, at a rate of `rate_scale`, advancing the stream.
 
-Returns a [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) where each element holds the left and right channel volume levels of each frame.
+Returns a PackedVector2Array where each element holds the left and right channel volume levels of each frame.
 
 **Note:** Can return fewer frames than requested, make sure to use the size of the return value.
 
 ---
 
- **seek**(time: [float](class_float.md#class-float) = 0.0)
+void **seek**(time: float = 0.0)
 
 Seeks the stream at the given `time`, in seconds.
 
 ---
 
- **set_sample_playback**(playback_sample: [AudioSamplePlayback](class_audiosampleplayback.md#class-audiosampleplayback))
+void **set_sample_playback**(playback_sample: AudioSamplePlayback)
 
 **Experimental:** This method may be changed or removed in future versions.
 
-Associates [AudioSamplePlayback](class_audiosampleplayback.md#class-audiosampleplayback) to this **AudioStreamPlayback** for playing back the audio sample of this stream.
+Associates AudioSamplePlayback to this **AudioStreamPlayback** for playing back the audio sample of this stream.
 
 ---
 
- **start**(from_pos: [float](class_float.md#class-float) = 0.0)
+void **start**(from_pos: float = 0.0)
 
 Starts the stream from the given `from_pos`, in seconds.
 
 ---
 
- **stop**()
+void **stop**()
 
 Stops the stream.

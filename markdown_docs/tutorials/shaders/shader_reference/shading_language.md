@@ -7,47 +7,47 @@ functions are supported, and the few remaining ones will likely be added over
 time.
 
 If you are already familiar with GLSL, the [Godot Shader Migration
-Guide](../converting_glsl_to_godot_shaders.md#doc-converting-glsl-to-godot-shaders) is a resource that will help you
+Guide](../converting_glsl_to_godot_shaders.md) is a resource that will help you
 transition from regular GLSL to Godot's shading language.
 
 ## Data types
 
 Most GLSL ES 3.0 datatypes are supported:
 
-| Type                   | Description                                                                                                                     |
-|------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| **void**               | Void datatype, useful only for functions that return nothing.                                                                   |
-| **bool**               | Boolean datatype, can only contain `true` or `false`.                                                                           |
-| **bvec2**              | Two-component vector of booleans.                                                                                               |
-| **bvec3**              | Three-component vector of booleans.                                                                                             |
-| **bvec4**              | Four-component vector of booleans.                                                                                              |
-| **int**                | 32 bit signed scalar integer.                                                                                                   |
-| **ivec2**              | Two-component vector of signed integers.                                                                                        |
-| **ivec3**              | Three-component vector of signed integers.                                                                                      |
-| **ivec4**              | Four-component vector of signed integers.                                                                                       |
-| **uint**               | Unsigned scalar integer; can't contain negative numbers.                                                                        |
-| **uvec2**              | Two-component vector of unsigned integers.                                                                                      |
-| **uvec3**              | Three-component vector of unsigned integers.                                                                                    |
-| **uvec4**              | Four-component vector of unsigned integers.                                                                                     |
-| **float**              | 32 bit floating-point scalar.                                                                                                   |
-| **vec2**               | Two-component vector of floating-point values.                                                                                  |
-| **vec3**               | Three-component vector of floating-point values.                                                                                |
-| **vec4**               | Four-component vector of floating-point values.                                                                                 |
-| **mat2**               | 2x2 matrix, in column major order.                                                                                              |
-| **mat3**               | 3x3 matrix, in column major order.                                                                                              |
-| **mat4**               | 4x4 matrix, in column major order.                                                                                              |
-| **sampler2D**          | Sampler type for binding 2D textures, which are read as float.                                                                  |
-| **isampler2D**         | Sampler type for binding 2D textures, which are read as signed integer.                                                         |
-| **usampler2D**         | Sampler type for binding 2D textures, which are read as unsigned integer.                                                       |
-| **sampler2DArray**     | Sampler type for binding 2D texture arrays, which are read as float.                                                            |
-| **isampler2DArray**    | Sampler type for binding 2D texture arrays, which are read as signed integer.                                                   |
-| **usampler2DArray**    | Sampler type for binding 2D texture arrays, which are read as unsigned integer.                                                 |
-| **sampler3D**          | Sampler type for binding 3D textures, which are read as float.                                                                  |
-| **isampler3D**         | Sampler type for binding 3D textures, which are read as signed integer.                                                         |
-| **usampler3D**         | Sampler type for binding 3D textures, which are read as unsigned integer.                                                       |
-| **samplerCube**        | Sampler type for binding Cubemaps, which are read as float.                                                                     |
-| **samplerCubeArray**   | Sampler type for binding Cubemap arrays, which are read as float.<br/>Only supported in Forward+ and Mobile, not Compatibility. |
-| **samplerExternalOES** | External sampler type.<br/>Only supported in Compatibility/Android platform.                                                    |
+| Type | Description |
+|---|---|
+| **void** | Void datatype, useful only for functions that return nothing. |
+| **bool** | Boolean datatype, can only contain `true` or `false`. |
+| **bvec2** | Two-component vector of booleans. |
+| **bvec3** | Three-component vector of booleans. |
+| **bvec4** | Four-component vector of booleans. |
+| **int** | 32 bit signed scalar integer. |
+| **ivec2** | Two-component vector of signed integers. |
+| **ivec3** | Three-component vector of signed integers. |
+| **ivec4** | Four-component vector of signed integers. |
+| **uint** | Unsigned scalar integer; can't contain negative numbers. |
+| **uvec2** | Two-component vector of unsigned integers. |
+| **uvec3** | Three-component vector of unsigned integers. |
+| **uvec4** | Four-component vector of unsigned integers. |
+| **float** | 32 bit floating-point scalar. |
+| **vec2** | Two-component vector of floating-point values. |
+| **vec3** | Three-component vector of floating-point values. |
+| **vec4** | Four-component vector of floating-point values. |
+| **mat2** | 2x2 matrix, in column major order. |
+| **mat3** | 3x3 matrix, in column major order. |
+| **mat4** | 4x4 matrix, in column major order. |
+| **sampler2D** | Sampler type for binding 2D textures, which are read as float. |
+| **isampler2D** | Sampler type for binding 2D textures, which are read as signed integer. |
+| **usampler2D** | Sampler type for binding 2D textures, which are read as unsigned integer. |
+| **sampler2DArray** | Sampler type for binding 2D texture arrays, which are read as float. |
+| **isampler2DArray** | Sampler type for binding 2D texture arrays, which are read as signed integer. |
+| **usampler2DArray** | Sampler type for binding 2D texture arrays, which are read as unsigned integer. |
+| **sampler3D** | Sampler type for binding 3D textures, which are read as float. |
+| **isampler3D** | Sampler type for binding 3D textures, which are read as signed integer. |
+| **usampler3D** | Sampler type for binding 3D textures, which are read as unsigned integer. |
+| **samplerCube** | Sampler type for binding Cubemaps, which are read as float. |
+| **samplerCubeArray** | Sampler type for binding Cubemap arrays, which are read as float.<br/>Only supported in Forward+ and Mobile, not Compatibility. |
+| **samplerExternalOES** | External sampler type.<br/>Only supported in Compatibility/Android platform. |
 
 These types can also be put inside arrays
 or structs, which are also usable as function parameters
@@ -98,7 +98,7 @@ uniform float something_else = 1.0;
 ```
 
 The asterisks on the follow-up lines are not required, but are recommended as
-per the [Shaders style guide](../shaders_style_guide.md#doc-shaders-style-guide). These asterisks are automatically
+per the [Shaders style guide](../shaders_style_guide.md). These asterisks are automatically
 stripped by the inspector, so they won't appear in the tooltip.
 
 ### Casting
@@ -436,29 +436,30 @@ void fragment()
 Godot shading language supports the same set of operators as GLSL ES 3.0. Below
 is the list of them in precedence order:
 
-| Precedence   | Class                  | Operator         |
-|--------------|------------------------|------------------|
-| 1 (highest)  | parenthetical grouping | **()**           |
-| 2            | unary                  | **+, -, !, ~**   |
-| 3            | multiplicative         | **/, \*, %**     |
-| 4            | additive               | **+, -**         |
-| 5            | bit-wise shift         | **<<, >>**       |
-| 6            | relational             | **<, >, <=, >=** |
-| 7            | equality               | **==, !=**       |
-| 8            | bit-wise AND           | **&**            |
-| 9            | bit-wise exclusive OR  | **^**            |
-| 10           | bit-wise inclusive OR  | **|**            |
-| 11           | logical AND            | **&&**           |
-| 12 (lowest)  | logical inclusive OR   | **||**           |
+| | | |
+|---|---|---|
+| Precedence | Class | Operator |
+| 1 (highest) | parenthetical grouping | **()** |
+| 2 | unary | **+, -, !, ~** |
+| 3 | multiplicative | **/, \*, %** |
+| 4 | additive | **+, -** |
+| 5 | bit-wise shift | **<<, >>** |
+| 6 | relational | **<, >, <=, >=** |
+| 7 | equality | **==, !=** |
+| 8 | bit-wise AND | **&** |
+| 9 | bit-wise exclusive OR | **^** |
+| 10 | bit-wise inclusive OR | **|** |
+| 11 | logical AND | **&&** |
+| 12 (lowest) | logical inclusive OR | **||** |
 
 #### NOTE
 Most operators that accept vectors or matrices (multiplication, division, etc) operate component-wise, meaning the function
 is applied to the first value of each vector and then on the second value of each vector, etc. Some examples:
 
-| Operation                           | Equivalent Scalar Operation                        |
-|-------------------------------------|----------------------------------------------------|
-| `vec3(4, 5, 6) + 2`                 | `vec3(4 + 2, 5 + 2, 6 + 2)`                        |
-| `vec2(3, 4) * vec2(10, 20)`         | `vec2(3 * 10, 4 * 20)`                             |
+| Operation | Equivalent Scalar Operation |
+|---|---|
+| `vec3(4, 5, 6) + 2` | `vec3(4 + 2, 5 + 2, 6 + 2)` |
+| `vec2(3, 4) * vec2(10, 20)` | `vec2(3 * 10, 4 * 20)` |
 | `mat2(vec2(1, 2), vec2(3, 4)) + 10` | `mat2(vec2(1 + 10, 2 + 10), vec2(3 + 10, 4 + 10))` |
 
 The [GLSL Language Specification](http://www.opengl.org/registry/doc/GLSLangSpec.4.30.6.pdf) says under section 5.10 Vector and Matrix Operations:
@@ -725,10 +726,10 @@ void fragment() {
 
 There are two possible interpolation qualifiers:
 
-| Qualifier   | Description                                                                      |
-|-------------|----------------------------------------------------------------------------------|
-| **flat**    | The value is not interpolated.                                                   |
-| **smooth**  | The value is interpolated in a perspective-correct fashion. This is the default. |
+| Qualifier | Description |
+|---|---|
+| **flat** | The value is not interpolated. |
+| **smooth** | The value is interpolated in a perspective-correct fashion. This is the default. |
 
 ## Uniforms
 
@@ -776,23 +777,23 @@ Note that when adding a default value and a hint, the default value goes after t
 
 Full list of uniform hints below:
 
-| Type           | Hint                                                | Description                                                                                                                                                                                                          |
-|----------------|-----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **vec3, vec4** | source_color                                        | Used as color.                                                                                                                                                                                                       |
-| **int**        | hint_enum("String1", "String2")                     | Displays int input as a dropdown widget in the editor.                                                                                                                                                               |
-| **int, float** | hint_range(min, max[, step])                        | Restricted to values in a range (with min/max/step).                                                                                                                                                                 |
-| **sampler2D**  | source_color                                        | Used as albedo color.                                                                                                                                                                                                |
-| **sampler2D**  | hint_normal                                         | Used as normalmap.                                                                                                                                                                                                   |
-| **sampler2D**  | hint_default_white                                  | As value or albedo color, default to opaque white.                                                                                                                                                                   |
-| **sampler2D**  | hint_default_black                                  | As value or albedo color, default to opaque black.                                                                                                                                                                   |
-| **sampler2D**  | hint_default_transparent                            | As value or albedo color, default to transparent black.                                                                                                                                                              |
-| **sampler2D**  | hint_anisotropy                                     | As flowmap, default to right.                                                                                                                                                                                        |
-| **sampler2D**  | hint_roughness[_r, \_g, \_b, \_a, \_normal, \_gray] | Used for roughness limiter on import (attempts reducing specular aliasing).<br/>`_normal` is a normal map that guides the roughness limiter,<br/>with roughness increasing in areas that have high-frequency detail. |
-| **sampler2D**  | filter[_nearest, \_linear][_mipmap][_anisotropic]   | Enabled specified texture filtering.                                                                                                                                                                                 |
-| **sampler2D**  | repeat[_enable, \_disable]                          | Enabled texture repeating.                                                                                                                                                                                           |
-| **sampler2D**  | hint_screen_texture                                 | Texture is the screen texture.                                                                                                                                                                                       |
-| **sampler2D**  | hint_depth_texture                                  | Texture is the depth texture.                                                                                                                                                                                        |
-| **sampler2D**  | hint_normal_roughness_texture                       | Texture is the normal roughness texture (only supported in Forward+).                                                                                                                                                |
+| Type | Hint | Description |
+|---|---|---|
+| **vec3, vec4** | source_color | Used as color. |
+| **int** | hint_enum("String1", "String2") | Displays int input as a dropdown widget in the editor. |
+| **int, float** | hint_range(min, max[, step]) | Restricted to values in a range (with min/max/step). |
+| **sampler2D** | source_color | Used as albedo color. |
+| **sampler2D** | hint_normal | Used as normalmap. |
+| **sampler2D** | hint_default_white | As value or albedo color, default to opaque white. |
+| **sampler2D** | hint_default_black | As value or albedo color, default to opaque black. |
+| **sampler2D** | hint_default_transparent | As value or albedo color, default to transparent black. |
+| **sampler2D** | hint_anisotropy | As flowmap, default to right. |
+| **sampler2D** | hint_roughness[_r, \_g, \_b, \_a, \_normal, \_gray] | Used for roughness limiter on import (attempts reducing specular aliasing).<br/>`_normal` is a normal map that guides the roughness limiter,<br/>with roughness increasing in areas that have high-frequency detail. |
+| **sampler2D** | filter[_nearest, \_linear][_mipmap][_anisotropic] | Enabled specified texture filtering. |
+| **sampler2D** | repeat[_enable, \_disable] | Enabled texture repeating. |
+| **sampler2D** | hint_screen_texture | Texture is the screen texture. |
+| **sampler2D** | hint_depth_texture | Texture is the depth texture. |
+| **sampler2D** | hint_normal_roughness_texture | Texture is the normal roughness texture (only supported in Forward+). |
 
 #### Using `hint_enum`
 
@@ -826,7 +827,7 @@ roughness, metallic, and height textures typically do not need a `source_color`
 hint.
 
 Using `source_color` hint is required in the Forward+ and Mobile renderers,
-and in `canvas_item` shaders when [HDR 2D](../../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d)
+and in `canvas_item` shaders when HDR 2D
 is enabled. The `source_color` hint is optional for the Compatibility renderer,
 and for `canvas_item` shaders if `HDR 2D` is disabled. However, it is
 recommended to always use the `source_color` hint, because it works even
@@ -882,6 +883,8 @@ uniforms:
 
 ![Adding a global uniform in the Shader Globals tab of the Project Settings](img/shading_language_adding_global_uniforms.webp)
 
+*Adding a global uniform in the Shader Globals tab of the Project Settings*
+
 After creating a global uniform, you can use it in a shader as follows:
 
 ```glsl
@@ -901,7 +904,7 @@ be ignored as the global uniform must always be defined in the Project Settings
 anyway.
 
 To change the value of a global uniform at runtime, use the
-[RenderingServer.global_shader_parameter_set](../../../classes/class_renderingserver.md#class-renderingserver-method-global-shader-parameter-set)
+RenderingServer.global_shader_parameter_set
 method in a script:
 
 ```gdscript
@@ -931,7 +934,7 @@ with the calling thread.
 
 Therefore, it's not recommended to read global shader uniform values
 continuously in a script. If you need to read values in a script after
-setting them, consider creating an [autoload](../../scripting/singletons_autoload.md#doc-singletons-autoload)
+setting them, consider creating an [autoload](../../scripting/singletons_autoload.md)
 where you store the values you need to query at the same time you're setting
 them as global uniforms.
 
@@ -970,9 +973,11 @@ the inspector:
 
 ![Setting a per-instance uniform's value in the GeometryInstance3D section of the inspector](img/shading_language_per_instance_uniforms_inspector.webp)
 
+*Setting a per-instance uniform's value in the GeometryInstance3D section of the inspector*
+
 Per-instance uniform values can also be set at runtime using
-[set_instance_shader_parameter](../../../classes/class_geometryinstance3d.md#class-geometryinstance3d-method-set-instance-shader-parameter)
-method on a node that inherits from [GeometryInstance3D](../../../classes/class_geometryinstance3d.md#class-geometryinstance3d):
+set_instance_shader_parameter
+method on a node that inherits from GeometryInstance3D:
 
 ```gdscript
 $MeshInstance3D.set_instance_shader_parameter("my_color", Color(0.3, 0.6, 1.0))
@@ -1025,7 +1030,7 @@ instance uniform vec4 my_color : source_color, instance_index(5);
 ### Setting uniforms from code
 
 You can set uniforms from GDScript using the
-[set_shader_parameter()](../../../classes/class_shadermaterial.md#class-shadermaterial-method-set-shader-parameter)
+set_shader_parameter()
 method:
 
 ```gdscript
@@ -1043,39 +1048,39 @@ GDScript uses different variable types than GLSL does, so when passing variables
 from GDScript to shaders, Godot converts the type automatically. Below is a
 table of the corresponding types:
 
-| GLSL type              | GDScript type                                                        | Notes                                                                                                                                                                                                                                                         |
-|------------------------|----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **bool**               | **bool**                                                             |                                                                                                                                                                                                                                                               |
-| **bvec2**              | **int**                                                              | Bitwise packed int where bit 0 (LSB) corresponds to x.<br/><br/>For example, a bvec2 of (bx, by) could be created in<br/>the following way:<br/><br/>```gdscript<br/>bvec2_input: int = (int(bx)) | (int(by) << 1)<br/>```                                    |
-| **bvec3**              | **int**                                                              | Bitwise packed int where bit 0 (LSB) corresponds to x.                                                                                                                                                                                                        |
-| **bvec4**              | **int**                                                              | Bitwise packed int where bit 0 (LSB) corresponds to x.                                                                                                                                                                                                        |
-| **int**                | **int**                                                              |                                                                                                                                                                                                                                                               |
-| **ivec2**              | **Vector2i**                                                         |                                                                                                                                                                                                                                                               |
-| **ivec3**              | **Vector3i**                                                         |                                                                                                                                                                                                                                                               |
-| **ivec4**              | **Vector4i**                                                         |                                                                                                                                                                                                                                                               |
-| **uint**               | **int**                                                              |                                                                                                                                                                                                                                                               |
-| **uvec2**              | **Vector2i**                                                         |                                                                                                                                                                                                                                                               |
-| **uvec3**              | **Vector3i**                                                         |                                                                                                                                                                                                                                                               |
-| **uvec4**              | **Vector4i**                                                         |                                                                                                                                                                                                                                                               |
-| **float**              | **float**                                                            |                                                                                                                                                                                                                                                               |
-| **vec2**               | **Vector2**                                                          |                                                                                                                                                                                                                                                               |
-| **vec3**               | **Vector3**, **Color**                                               | When Color is used, it will be interpreted as (r, g, b).                                                                                                                                                                                                      |
-| **vec4**               | **Vector4**, **Color**,<br/>**Rect2**, **Plane**,<br/>**Quaternion** | When Color is used, it will be interpreted as (r, g, b, a).<br/><br/>When Rect2 is used, it will be interpreted as<br/>(position.x, position.y, size.x, size.y).<br/><br/>When Plane is used it will be interpreted as<br/>(normal.x, normal.y, normal.z, d). |
-| **mat2**               | **Transform2D**                                                      |                                                                                                                                                                                                                                                               |
-| **mat3**               | **Basis**                                                            |                                                                                                                                                                                                                                                               |
-| **mat4**               | **Projection**,<br/>**Transform3D**                                  | When a Transform3D is used, the w Vector is set to the<br/>identity.                                                                                                                                                                                          |
-| **sampler2D**          | **Texture2D**                                                        |                                                                                                                                                                                                                                                               |
-| **isampler2D**         | **Texture2D**                                                        |                                                                                                                                                                                                                                                               |
-| **usampler2D**         | **Texture2D**                                                        |                                                                                                                                                                                                                                                               |
-| **sampler2DArray**     | **Texture2DArray**                                                   |                                                                                                                                                                                                                                                               |
-| **isampler2DArray**    | **Texture2DArray**                                                   |                                                                                                                                                                                                                                                               |
-| **usampler2DArray**    | **Texture2DArray**                                                   |                                                                                                                                                                                                                                                               |
-| **sampler3D**          | **Texture3D**                                                        |                                                                                                                                                                                                                                                               |
-| **isampler3D**         | **Texture3D**                                                        |                                                                                                                                                                                                                                                               |
-| **usampler3D**         | **Texture3D**                                                        |                                                                                                                                                                                                                                                               |
-| **samplerCube**        | **Cubemap**                                                          | See [Changing import type](../../assets_pipeline/importing_images.md#doc-importing-images-changing-import-type) for<br/>instructions on importing cubemaps for use in Godot.                                                                                  |
-| **samplerCubeArray**   | **CubemapArray**                                                     | Only supported in Forward+ and Mobile, not Compatibility.                                                                                                                                                                                                     |
-| **samplerExternalOES** | **ExternalTexture**                                                  | Only supported in Compatibility/Android platform.                                                                                                                                                                                                             |
+| GLSL type | GDScript type | Notes |
+|---|---|---|
+| **bool** | **bool** | |
+| **bvec2** | **int** | Bitwise packed int where bit 0 (LSB) corresponds to x.<br/><br/>For example, a bvec2 of (bx, by) could be created in<br/>the following way:<br/><br/>```gdscript<br/>bvec2_input: int = (int(bx)) | (int(by) << 1)<br/>``` |
+| **bvec3** | **int** | Bitwise packed int where bit 0 (LSB) corresponds to x. |
+| **bvec4** | **int** | Bitwise packed int where bit 0 (LSB) corresponds to x. |
+| **int** | **int** | |
+| **ivec2** | **Vector2i** | |
+| **ivec3** | **Vector3i** | |
+| **ivec4** | **Vector4i** | |
+| **uint** | **int** | |
+| **uvec2** | **Vector2i** | |
+| **uvec3** | **Vector3i** | |
+| **uvec4** | **Vector4i** | |
+| **float** | **float** | |
+| **vec2** | **Vector2** | |
+| **vec3** | **Vector3**, **Color** | When Color is used, it will be interpreted as (r, g, b). |
+| **vec4** | **Vector4**, **Color**,<br/>**Rect2**, **Plane**,<br/>**Quaternion** | When Color is used, it will be interpreted as (r, g, b, a).<br/><br/>When Rect2 is used, it will be interpreted as<br/>(position.x, position.y, size.x, size.y).<br/><br/>When Plane is used it will be interpreted as<br/>(normal.x, normal.y, normal.z, d). |
+| **mat2** | **Transform2D** | |
+| **mat3** | **Basis** | |
+| **mat4** | **Projection**,<br/>**Transform3D** | When a Transform3D is used, the w Vector is set to the<br/>identity. |
+| **sampler2D** | **Texture2D** | |
+| **isampler2D** | **Texture2D** | |
+| **usampler2D** | **Texture2D** | |
+| **sampler2DArray** | **Texture2DArray** | |
+| **isampler2DArray** | **Texture2DArray** | |
+| **usampler2DArray** | **Texture2DArray** | |
+| **sampler3D** | **Texture3D** | |
+| **isampler3D** | **Texture3D** | |
+| **usampler3D** | **Texture3D** | |
+| **samplerCube** | **Cubemap** | See [Changing import type](../../assets_pipeline/importing_images.md) for<br/>instructions on importing cubemaps for use in Godot. |
+| **samplerCubeArray** | **CubemapArray** | Only supported in Forward+ and Mobile, not Compatibility. |
+| **samplerExternalOES** | **ExternalTexture** | Only supported in Compatibility/Android platform. |
 
 #### NOTE
 Be careful when setting shader uniforms from GDScript, since no error
@@ -1109,13 +1114,13 @@ function used (`vertex`, `fragment`, `light`, `start`, `process`,
 `sky`, or `fog`). For a list of the built-in variables that are available,
 please see the corresponding pages:
 
-- [Spatial shaders](spatial_shader.md#doc-spatial-shader)
-- [Canvas item shaders](canvas_item_shader.md#doc-canvas-item-shader)
-- [Particle shaders](particle_shader.md#doc-particle-shader)
-- [Sky shaders](sky_shader.md#doc-sky-shader)
-- [Fog shaders](fog_shader.md#doc-fog-shader)
+- [Spatial shaders](spatial_shader.md)
+- [Canvas item shaders](canvas_item_shader.md)
+- [Particle shaders](particle_shader.md)
+- [Sky shaders](sky_shader.md)
+- [Fog shaders](fog_shader.md)
 
 ## Built-in functions
 
 A large number of built-in functions are supported, conforming to GLSL ES 3.0.
-See the [Built-in functions](shader_functions.md#doc-shader-functions) page for details.
+See the [Built-in functions](shader_functions.md) page for details.

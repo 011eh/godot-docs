@@ -11,7 +11,7 @@ Godot.
 ## How pausing works
 
 To pause the game the pause state must be set. This is done by assigning
-`true` to the [SceneTree.paused](../../classes/class_scenetree.md#class-scenetree-property-paused) property:
+`true` to the SceneTree.paused property:
 
 GDScript
 
@@ -36,9 +36,9 @@ paused by using their `set_active` methods.
 ## Process Modes
 
 Each node in Godot has a "Process Mode" that defines when it processes. It can
-be found and changed under a node's [Node](../../classes/class_node.md#class-node) properties in the inspector.
+be found and changed under a node's Node properties in the inspector.
 
-![image](img/pausemode.webp)
+![](img/pausemode.webp)
 
 You can also alter the property with code:
 

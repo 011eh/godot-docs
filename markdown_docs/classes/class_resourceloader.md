@@ -1,6 +1,6 @@
 # ResourceLoader
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 A singleton for loading resource files.
 
@@ -8,11 +8,11 @@ A singleton for loading resource files.
 
 A singleton used to load resource files from the filesystem.
 
-It uses the many [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) classes registered in the engine (either built-in or from a plugin) to load files into memory and convert them to a format that can be used by the engine.
+It uses the many ResourceFormatLoader classes registered in the engine (either built-in or from a plugin) to load files into memory and convert them to a format that can be used by the engine.
 
-**Note:** You have to import the files into the engine first to load them using load(). If you want to load [Image](class_image.md#class-image)s at run-time, you may use [Image.load()](class_image.md#class-image-method-load). If you want to import audio files, you can use the snippet described in [AudioStreamMP3.data](class_audiostreammp3.md#class-audiostreammp3-property-data).
+**Note:** You have to import the files into the engine first to load them using load(). If you want to load Images at run-time, you may use Image.load(). If you want to import audio files, you can use the snippet described in AudioStreamMP3.data.
 
-**Note:** Non-resource files such as plain text files cannot be read using **ResourceLoader**. Use [FileAccess](class_fileaccess.md#class-fileaccess) for those files instead, and be aware that non-resource files are not exported by default (see notes in the [FileAccess](class_fileaccess.md#class-fileaccess) class description for instructions on exporting them).
+**Note:** Non-resource files such as plain text files cannot be read using **ResourceLoader**. Use FileAccess for those files instead, and be aware that non-resource files are not exported by default (see notes in the FileAccess class description for instructions on exporting them).
 
 ## Tutorials
 
@@ -21,21 +21,22 @@ It uses the many [ResourceFormatLoader](class_resourceformatloader.md#class-reso
 
 ## Methods
 
-|                                                                         | add_resource_format_loader(format_loader: [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader), at_front: [bool](class_bool.md#class-bool) = false)                                                                |
-|-------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                        | exists(path: [String](class_string.md#class-string), type_hint: [String](class_string.md#class-string) = "")                                                                                                                                                       |
-| [Resource](class_resource.md#class-resource)                            | get_cached_ref(path: [String](class_string.md#class-string))                                                                                                                                                                                               |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_dependencies(path: [String](class_string.md#class-string))                                                                                                                                                                                           |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_recognized_extensions_for_type(type: [String](class_string.md#class-string))                                                                                                                                                       |
-| [int](class_int.md#class-int)                                           | get_resource_uid(path: [String](class_string.md#class-string))                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                        | has_cached(path: [String](class_string.md#class-string))                                                                                                                                                                                                       |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | list_directory(directory_path: [String](class_string.md#class-string))                                                                                                                                                                                     |
-| [Resource](class_resource.md#class-resource)                            | load(path: [String](class_string.md#class-string), type_hint: [String](class_string.md#class-string) = "", cache_mode: CacheMode = 1)                                                                                              |
-| [Resource](class_resource.md#class-resource)                            | load_threaded_get(path: [String](class_string.md#class-string))                                                                                                                                                                                         |
-| ThreadLoadStatus               | load_threaded_get_status(path: [String](class_string.md#class-string), progress: [Array](class_array.md#class-array) = [])                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | load_threaded_request(path: [String](class_string.md#class-string), type_hint: [String](class_string.md#class-string) = "", use_sub_threads: [bool](class_bool.md#class-bool) = false, cache_mode: CacheMode = 1) |
-|                                                                         | remove_resource_format_loader(format_loader: [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader))                                                                                                              |
-|                                                                         | set_abort_on_missing_resources(abort: [bool](class_bool.md#class-bool))                                                                                                                                                                    |
+| | |
+|---|---|
+| void | add_resource_format_loader(format_loader: ResourceFormatLoader, at_front: bool = false) |
+| bool | exists(path: String, type_hint: String = "") |
+| Resource | get_cached_ref(path: String) |
+| PackedStringArray | get_dependencies(path: String) |
+| PackedStringArray | get_recognized_extensions_for_type(type: String) |
+| int | get_resource_uid(path: String) |
+| bool | has_cached(path: String) |
+| PackedStringArray | list_directory(directory_path: String) |
+| Resource | load(path: String, type_hint: String = "", cache_mode: CacheMode = 1) |
+| Resource | load_threaded_get(path: String) |
+| ThreadLoadStatus | load_threaded_get_status(path: String, progress: Array = []) |
+| Error | load_threaded_request(path: String, type_hint: String = "", use_sub_threads: bool = false, cache_mode: CacheMode = 1) |
+| void | remove_resource_format_loader(format_loader: ResourceFormatLoader) |
+| void | set_abort_on_missing_resources(abort: bool) |
 
 ---
 
@@ -87,33 +88,33 @@ Like CACHE_MODE_REPLACE, but propagated recursively down the tree of dependencie
 
 ## Method Descriptions
 
- **add_resource_format_loader**(format_loader: [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader), at_front: [bool](class_bool.md#class-bool) = false)
+void **add_resource_format_loader**(format_loader: ResourceFormatLoader, at_front: bool = false)
 
-Registers a new [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader). The ResourceLoader will use the ResourceFormatLoader as described in load().
+Registers a new ResourceFormatLoader. The ResourceLoader will use the ResourceFormatLoader as described in load().
 
-This method is performed implicitly for ResourceFormatLoaders written in GDScript (see [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) for more information).
+This method is performed implicitly for ResourceFormatLoaders written in GDScript (see ResourceFormatLoader for more information).
 
 ---
 
-[bool](class_bool.md#class-bool) **exists**(path: [String](class_string.md#class-string), type_hint: [String](class_string.md#class-string) = "")
+bool **exists**(path: String, type_hint: String = "")
 
 Returns whether a recognized resource exists for the given `path`.
 
-An optional `type_hint` can be used to further specify the [Resource](class_resource.md#class-resource) type that should be handled by the [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader). Anything that inherits from [Resource](class_resource.md#class-resource) can be used as a type hint, for example [Image](class_image.md#class-image).
+An optional `type_hint` can be used to further specify the Resource type that should be handled by the ResourceFormatLoader. Anything that inherits from Resource can be used as a type hint, for example Image.
 
-**Note:** If you use [Resource.take_over_path()](class_resource.md#class-resource-method-take-over-path), this method will return `true` for the taken path even if the resource wasn't saved (i.e. exists only in resource cache).
+**Note:** If you use Resource.take_over_path(), this method will return `true` for the taken path even if the resource wasn't saved (i.e. exists only in resource cache).
 
 ---
 
-[Resource](class_resource.md#class-resource) **get_cached_ref**(path: [String](class_string.md#class-string))
+Resource **get_cached_ref**(path: String)
 
 Returns the cached resource reference for the given `path`.
 
-**Note:** If the resource is not cached, the returned [Resource](class_resource.md#class-resource) will be invalid.
+**Note:** If the resource is not cached, the returned Resource will be invalid.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_dependencies**(path: [String](class_string.md#class-string))
+PackedStringArray **get_dependencies**(path: String)
 
 Returns the dependencies for the resource at the given `path`.
 
@@ -130,27 +131,27 @@ for dependency in ResourceLoader.get_dependencies(path):
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_recognized_extensions_for_type**(type: [String](class_string.md#class-string))
+PackedStringArray **get_recognized_extensions_for_type**(type: String)
 
 Returns the list of recognized extensions for a resource type.
 
 ---
 
-[int](class_int.md#class-int) **get_resource_uid**(path: [String](class_string.md#class-string))
+int **get_resource_uid**(path: String)
 
 Returns the ID associated with a given resource path, or `-1` when no such ID exists.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_cached**(path: [String](class_string.md#class-string))
+bool **has_cached**(path: String)
 
 Returns whether a cached resource is available for the given `path`.
 
-Once a resource has been loaded by the engine, it is cached in memory for faster access, and future calls to the load() method will use the cached version. The cached resource can be overridden by using [Resource.take_over_path()](class_resource.md#class-resource-method-take-over-path) on a new resource for that same path.
+Once a resource has been loaded by the engine, it is cached in memory for faster access, and future calls to the load() method will use the cached version. The cached resource can be overridden by using Resource.take_over_path() on a new resource for that same path.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **list_directory**(directory_path: [String](class_string.md#class-string))
+PackedStringArray **list_directory**(directory_path: String)
 
 Lists a directory, returning all resources and subdirectories contained within. The resource files have the original file names as visible in the editor before exporting. The directories have `"/"` appended.
 
@@ -161,31 +162,31 @@ print(ResourceLoader.list_directory("res://assets/enemies/slime"))
 
 **Note:** The order of files and directories returned by this method is not deterministic, and can vary between operating systems.
 
-**Note:** To normally traverse the filesystem, see [DirAccess](class_diraccess.md#class-diraccess).
+**Note:** To normally traverse the filesystem, see DirAccess.
 
 ---
 
-[Resource](class_resource.md#class-resource) **load**(path: [String](class_string.md#class-string), type_hint: [String](class_string.md#class-string) = "", cache_mode: CacheMode = 1)
+Resource **load**(path: String, type_hint: String = "", cache_mode: CacheMode = 1)
 
 Loads a resource at the given `path`, caching the result for further access.
 
-The registered [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader)s are queried sequentially to find the first one which can handle the file's extension, and then attempt loading. If loading fails, the remaining ResourceFormatLoaders are also attempted.
+The registered ResourceFormatLoaders are queried sequentially to find the first one which can handle the file's extension, and then attempt loading. If loading fails, the remaining ResourceFormatLoaders are also attempted.
 
-An optional `type_hint` can be used to further specify the [Resource](class_resource.md#class-resource) type that should be handled by the [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader). Anything that inherits from [Resource](class_resource.md#class-resource) can be used as a type hint, for example [Image](class_image.md#class-image).
+An optional `type_hint` can be used to further specify the Resource type that should be handled by the ResourceFormatLoader. Anything that inherits from Resource can be used as a type hint, for example Image.
 
 The `cache_mode` property defines whether and how the cache should be used or updated when loading the resource.
 
-Returns an empty resource if no [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) could handle the file, and prints an error if no file is found at the specified path.
+Returns an empty resource if no ResourceFormatLoader could handle the file, and prints an error if no file is found at the specified path.
 
-GDScript has a simplified [@GDScript.load()](class_@gdscript.md#class-gdscript-method-load) built-in method which can be used in most situations, leaving the use of **ResourceLoader** for more advanced scenarios.
+GDScript has a simplified @GDScript.load() built-in method which can be used in most situations, leaving the use of **ResourceLoader** for more advanced scenarios.
 
-**Note:** If [ProjectSettings.editor/export/convert_text_resources_to_binary](class_projectsettings.md#class-projectsettings-property-editor-export-convert-text-resources-to-binary) is `true`, [@GDScript.load()](class_@gdscript.md#class-gdscript-method-load) will not be able to read converted files in an exported project. If you rely on run-time loading of files present within the PCK, set [ProjectSettings.editor/export/convert_text_resources_to_binary](class_projectsettings.md#class-projectsettings-property-editor-export-convert-text-resources-to-binary) to `false`.
+**Note:** If ProjectSettings.editor/export/convert_text_resources_to_binary is `true`, @GDScript.load() will not be able to read converted files in an exported project. If you rely on run-time loading of files present within the PCK, set ProjectSettings.editor/export/convert_text_resources_to_binary to `false`.
 
 **Note:** Relative paths will be prefixed with `"res://"` before loading, to avoid unexpected results make sure your paths are absolute.
 
 ---
 
-[Resource](class_resource.md#class-resource) **load_threaded_get**(path: [String](class_string.md#class-string))
+Resource **load_threaded_get**(path: String)
 
 Returns the resource loaded by load_threaded_request().
 
@@ -193,17 +194,17 @@ If this is called before the loading thread is done (i.e. load_threaded_get_stat
 
 ---
 
-ThreadLoadStatus **load_threaded_get_status**(path: [String](class_string.md#class-string), progress: [Array](class_array.md#class-array) = [])
+ThreadLoadStatus **load_threaded_get_status**(path: String, progress: Array = [])
 
 Returns the status of a threaded loading operation started with load_threaded_request() for the resource at `path`.
 
 An array variable can optionally be passed via `progress`, and will return a one-element array containing the ratio of completion of the threaded loading (between `0.0` and `1.0`).
 
-**Note:** The recommended way of using this method is to call it during different frames (e.g., in [Node._process()](class_node.md#class-node-private-method-process), instead of a loop).
+**Note:** The recommended way of using this method is to call it during different frames (e.g., in Node._process(), instead of a loop).
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **load_threaded_request**(path: [String](class_string.md#class-string), type_hint: [String](class_string.md#class-string) = "", use_sub_threads: [bool](class_bool.md#class-bool) = false, cache_mode: CacheMode = 1)
+Error **load_threaded_request**(path: String, type_hint: String = "", use_sub_threads: bool = false, cache_mode: CacheMode = 1)
 
 Loads the resource using threads. If `use_sub_threads` is `true`, multiple threads will be used to load the resource, which makes loading faster, but may affect the main thread (and thus cause game slowdowns).
 
@@ -211,12 +212,12 @@ The `cache_mode` parameter defines whether and how the cache should be used or u
 
 ---
 
- **remove_resource_format_loader**(format_loader: [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader))
+void **remove_resource_format_loader**(format_loader: ResourceFormatLoader)
 
-Unregisters the given [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader).
+Unregisters the given ResourceFormatLoader.
 
 ---
 
- **set_abort_on_missing_resources**(abort: [bool](class_bool.md#class-bool))
+void **set_abort_on_missing_resources**(abort: bool)
 
 Changes the behavior on missing sub-resources. The default behavior is to abort loading.

@@ -21,6 +21,22 @@ This makes it possible to work with paths returned by other Windows
 applications. We still recommend using only forward slashes in your own code to
 guarantee that everything will work as intended.
 
+#### TIP
+The String class offers over a dozen methods to work with strings that represent file paths:
+
+- String.filecasecmp_to()
+- String.filenocasecmp_to()
+- String.get_base_dir()
+- String.get_basename()
+- String.get_extension()
+- String.get_file()
+- String.is_absolute_path()
+- String.is_relative_path()
+- String.is_valid_filename()
+- String.path_join()
+- String.simplify_path()
+- String.validate_filename()
+
 ## Accessing files in the project folder (`res://`)
 
 Godot considers that a project exists in any folder that contains a
@@ -49,50 +65,50 @@ Project Settings:
   editor data path in the
   `app_userdata/[project_name]` folder. This is the default so that prototypes
   and test projects stay self-contained within Godot's data folder.
-- If [application/config/use_custom_user_dir](../../classes/class_projectsettings.md#class-projectsettings-property-application-config-use-custom-user-dir)
+- If application/config/use_custom_user_dir
   is enabled in the Project Settings, the `user://` folder is created **next
   to** Godot's editor data path, i.e. in the standard location for applications
   data.
   * By default, the folder name will be inferred from the project name, but it
     can be further customized with
-    [application/config/custom_user_dir_name](../../classes/class_projectsettings.md#class-projectsettings-property-application-config-custom-user-dir-name).
+    application/config/custom_user_dir_name.
     This path can contain path separators, so you can use it e.g. to group
     projects of a given studio with a `Studio Name/Game Name` structure.
 
 On desktop platforms, the actual directory paths for `user://` are:
 
-| Type                | Location                                                                                                                                                                                                                        |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Default             | Windows: `%APPDATA%\Godot\app_userdata\[project_name]`<br/><br/><br/>macOS: `~/Library/Application Support/Godot/app_userdata/[project_name]`<br/><br/><br/>Linux: `~/.local/share/godot/app_userdata/[project_name]`<br/><br/> |
-| Custom dir          | Windows: `%APPDATA%\[project_name]`<br/><br/><br/>macOS: `~/Library/Application Support/[project_name]`<br/><br/><br/>Linux: `~/.local/share/[project_name]`<br/><br/>                                                          |
-| Custom dir and name | Windows: `%APPDATA%\[custom_user_dir_name]`<br/><br/><br/>macOS: `~/Library/Application Support/[custom_user_dir_name]`<br/><br/><br/>Linux: `~/.local/share/[custom_user_dir_name]`<br/><br/>                                  |
+| Type | Location |
+|---|---|
+| Default | Windows: `%APPDATA%\Godot\app_userdata\[project_name]`<br/><br/><br/>macOS: `~/Library/Application Support/Godot/app_userdata/[project_name]`<br/><br/><br/>Linux: `~/.local/share/godot/app_userdata/[project_name]`<br/><br/> |
+| Custom dir | Windows: `%APPDATA%\[project_name]`<br/><br/><br/>macOS: `~/Library/Application Support/[project_name]`<br/><br/><br/>Linux: `~/.local/share/[project_name]`<br/><br/> |
+| Custom dir and name | Windows: `%APPDATA%\[custom_user_dir_name]`<br/><br/><br/>macOS: `~/Library/Application Support/[custom_user_dir_name]`<br/><br/><br/>Linux: `~/.local/share/[custom_user_dir_name]`<br/><br/> |
 
 `[project_name]` is based on the application name defined in the Project Settings, but
-you can override it on a per-platform basis using [feature tags](../export/feature_tags.md#doc-feature-tags).
+you can override it on a per-platform basis using [feature tags](../export/feature_tags.md).
 
 On mobile platforms, this path is unique to the project and is not accessible
 by other applications for security reasons.
 
 On HTML5 exports, `user://` will refer to a virtual filesystem stored on the
 device via IndexedDB. (Interaction with the main filesystem can still be performed
-through the [JavaScriptBridge](../../classes/class_javascriptbridge.md#class-javascriptbridge) singleton.)
+through the JavaScriptBridge singleton.)
 
 ## File logging
 
 #### SEE ALSO
-Documentation on file logging has been moved to [Logging](../scripting/logging.md#doc-logging).
+Documentation on file logging has been moved to [Logging](../scripting/logging.md).
 
 ## Converting paths to absolute paths or "local" paths
 
-You can use [ProjectSettings.globalize_path()](../../classes/class_projectsettings.md#class-projectsettings-method-globalize-path)
+You can use ProjectSettings.globalize_path()
 to convert a "local" path like `res://path/to/file.txt` to an absolute OS path.
-For example, [ProjectSettings.globalize_path()](../../classes/class_projectsettings.md#class-projectsettings-method-globalize-path)
+For example, ProjectSettings.globalize_path()
 can be used to open "local" paths in the OS file manager
-using [OS.shell_open()](../../classes/class_os.md#class-os-method-shell-open) since it only accepts
+using OS.shell_open() since it only accepts
 native OS paths.
 
 To convert an absolute OS path to a "local" path starting with `res://`
-or `user://`, use [ProjectSettings.localize_path()](../../classes/class_projectsettings.md#class-projectsettings-method-localize-path).
+or `user://`, use ProjectSettings.localize_path().
 This only works for absolute paths that point to files or folders in your
 project's root or `user://` folders.
 
@@ -101,11 +117,11 @@ project's root or `user://` folders.
 The editor uses different paths for editor data, editor settings, and cache,
 depending on the platform. By default, these paths are:
 
-| Type            | Location                                                                                                                                       |
-|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| Editor data     | Windows: `%APPDATA%\Godot\`<br/><br/><br/>macOS: `~/Library/Application Support/Godot/`<br/><br/><br/>Linux: `~/.local/share/godot/`<br/><br/> |
-| Editor settings | Windows: `%APPDATA%\Godot\`<br/><br/><br/>macOS: `~/Library/Application Support/Godot/`<br/><br/><br/>Linux: `~/.config/godot/`<br/><br/>      |
-| Cache           | Windows: `%TEMP%\Godot\`<br/><br/><br/>macOS: `~/Library/Caches/Godot/`<br/><br/><br/>Linux: `~/.cache/godot/`<br/><br/>                       |
+| Type | Location |
+|---|---|
+| Editor data | Windows: `%APPDATA%\Godot\`<br/><br/><br/>macOS: `~/Library/Application Support/Godot/`<br/><br/><br/>Linux: `~/.local/share/godot/`<br/><br/> |
+| Editor settings | Windows: `%APPDATA%\Godot\`<br/><br/><br/>macOS: `~/Library/Application Support/Godot/`<br/><br/><br/>Linux: `~/.config/godot/`<br/><br/> |
+| Cache | Windows: `%TEMP%\Godot\`<br/><br/><br/>macOS: `~/Library/Caches/Godot/`<br/><br/><br/>Linux: `~/.cache/godot/`<br/><br/> |
 - **Editor data** contains export templates and project-specific data.
 - **Editor settings** contains the main editor settings configuration file as
   well as various other user-specific customizations (editor layouts, feature
@@ -138,7 +154,7 @@ self-contained mode by default.
 #### NOTE
 Self-contained mode is not supported in exported projects yet.
 To read and write files relative to the executable path, use
-[OS.get_executable_path()](../../classes/class_os.md#class-os-method-get-executable-path).
+OS.get_executable_path().
 Note that writing files in the executable path only works if the executable
 is placed in a writable location (i.e. **not** Program Files or another
 directory that is read-only for regular users).

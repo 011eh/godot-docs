@@ -19,49 +19,49 @@ the C# breaking change is *binary compatible* or *source compatible*:
 
 ### GDExtension
 
-| Change                              | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|-------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **GDExtension**                     |                       |                        |                        |                                                             |
-| Method `close_library` removed      |                       |                        |                        | [GH-88418](https://github.com/godotengine/godot/pull/88418) |
-| Method `initialize_library` removed |                       |                        |                        | [GH-88418](https://github.com/godotengine/godot/pull/88418) |
-| Method `open_library` removed       |                       |                        |                        | [GH-88418](https://github.com/godotengine/godot/pull/88418) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **GDExtension** | | | | |
+| Method `close_library` removed | ❌ | ❌ | ❌ | [GH-88418](https://github.com/godotengine/godot/pull/88418) |
+| Method `initialize_library` removed | ❌ | ❌ | ❌ | [GH-88418](https://github.com/godotengine/godot/pull/88418) |
+| Method `open_library` removed | ❌ | ❌ | ❌ | [GH-88418](https://github.com/godotengine/godot/pull/88418) |
 
 Since it was basically impossible to use these methods in any useful way, these methods have been removed. Use `GDExtensionManager::load_extension` and `GDExtensionManager::unload_extension` instead to correctly load and unload a GDExtension.
 
 ### Animation
 
-| Change                                                                                     | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|--------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **Animation**                                                                              |                       |                        |                        |                                                             |
-| Method `position_track_interpolate` adds a new `backward` optional parameter               |                       |                        |                        | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
-| Method `rotation_track_interpolate` adds a new `backward` optional parameter               |                       |                        |                        | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
-| Method `scale_track_interpolate` adds a new `backward` optional parameter                  |                       |                        |                        | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
-| Method `blend_shape_track_interpolate` adds a new `backward` optional parameter            |                       |                        |                        | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
-| Method `value_track_interpolate` adds a new `backward` optional parameter                  |                       |                        |                        | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
-| Method `track_find_key` adds a new `limit` optional parameter                              |                       |                        |                        | [GH-86661](https://github.com/godotengine/godot/pull/86661) |
-| Method `track_find_key` adds a new `backward` optional parameter                           |                       |                        |                        | [GH-92861](https://github.com/godotengine/godot/pull/92861) |
-| **AnimationMixer**                                                                         |                       |                        |                        |                                                             |
-| Method `_post_process_key_value` changes `object` parameter type from `Object` to `uint64` |                       |                        |                        | [GH-86687](https://github.com/godotengine/godot/pull/86687) |
-| **Skeleton3D**                                                                             |                       |                        |                        |                                                             |
-| Method `add_bone` changes return type from `void` to `int32`                               |                       |                        |                        | [GH-88791](https://github.com/godotengine/godot/pull/88791) |
-| Signal `bone_pose_changed` replaced by `skeleton_updated`                                  |                       |                        |                        | [GH-90575](https://github.com/godotengine/godot/pull/90575) |
-| **BoneAttachment3D**                                                                       |                       |                        |                        |                                                             |
-| Method `on_bone_pose_update` replaced by `on_skeleton_update`                              |                       |                        |                        | [GH-90575](https://github.com/godotengine/godot/pull/90575) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **Animation** | | | | |
+| Method `position_track_interpolate` adds a new `backward` optional parameter | ✔️ | ✔️ | ✔️ | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
+| Method `rotation_track_interpolate` adds a new `backward` optional parameter | ✔️ | ✔️ | ✔️ | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
+| Method `scale_track_interpolate` adds a new `backward` optional parameter | ✔️ | ✔️ | ✔️ | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
+| Method `blend_shape_track_interpolate` adds a new `backward` optional parameter | ✔️ | ✔️ | ✔️ | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
+| Method `value_track_interpolate` adds a new `backward` optional parameter | ✔️ | ✔️ | ✔️ | [GH-86629](https://github.com/godotengine/godot/pull/86629) |
+| Method `track_find_key` adds a new `limit` optional parameter | ✔️ | ✔️ | ✔️ | [GH-86661](https://github.com/godotengine/godot/pull/86661) |
+| Method `track_find_key` adds a new `backward` optional parameter | ✔️ | ✔️ | ✔️ | [GH-92861](https://github.com/godotengine/godot/pull/92861) |
+| **AnimationMixer** | | | | |
+| Method `_post_process_key_value` changes `object` parameter type from `Object` to `uint64` | ✔️ | ❌ | ❌ | [GH-86687](https://github.com/godotengine/godot/pull/86687) |
+| **Skeleton3D** | | | | |
+| Method `add_bone` changes return type from `void` to `int32` | ✔️ | ❌ | ✔️ | [GH-88791](https://github.com/godotengine/godot/pull/88791) |
+| Signal `bone_pose_changed` replaced by `skeleton_updated` | ❌ | ❌ | ❌ | [GH-90575](https://github.com/godotengine/godot/pull/90575) |
+| **BoneAttachment3D** | | | | |
+| Method `on_bone_pose_update` replaced by `on_skeleton_update` | ✔️ | ✔️ | ✔️ | [GH-90575](https://github.com/godotengine/godot/pull/90575) |
 
 ### GUI nodes
 
-| Change                                                                                       | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|----------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **AcceptDialog**                                                                             |                       |                        |                        |                                                             |
-| Method `register_text_enter` changes parameter `line_edit` type from `Control` to `LineEdit` |                       |                        |                        | [GH-89419](https://github.com/godotengine/godot/pull/89419) |
-| Method `remove_button` changes parameter `button` type from `Control` to `Button`            |                       |                        |                        | [GH-89419](https://github.com/godotengine/godot/pull/89419) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **AcceptDialog** | | | | |
+| Method `register_text_enter` changes parameter `line_edit` type from `Control` to `LineEdit` | ✔️ | ✔️ | ✔️ | [GH-89419](https://github.com/godotengine/godot/pull/89419) |
+| Method `remove_button` changes parameter `button` type from `Control` to `Button` | ✔️ | ✔️ | ✔️ | [GH-89419](https://github.com/godotengine/godot/pull/89419) |
 
 ### Physics
 
-| Change                                                     | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **PhysicsShapeQueryParameters3D**                          |                       |                        |                        |                                                             |
-| Property `motion` changes type from `Vector2` to `Vector3` |                       |                        |                        | [GH-85393](https://github.com/godotengine/godot/pull/85393) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **PhysicsShapeQueryParameters3D** | | | | |
+| Property `motion` changes type from `Vector2` to `Vector3` | ❌ | ❌ | ❌ | [GH-85393](https://github.com/godotengine/godot/pull/85393) |
 
 #### NOTE
 In C#, the enum `PhysicsServer3D.G6DofJointAxisFlag` breaks compatibility because of the way the bindings generator
@@ -69,34 +69,34 @@ detects the enum prefix. New members were added in [GH-89851](https://github.com
 
 ### Rendering
 
-| Change                                                                                        | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|-----------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **RenderingDevice**                                                                           |                       |                        |                        |                                                             |
-| Enum field `FinalAction.FINAL_ACTION_CONTINUE` changes value from `2` to `0`                  |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Enum field `InitialAction.INITIAL_ACTION_CLEAR` changes value from `0` to `1`                 |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Enum field `InitialAction.INITIAL_ACTION_CLEAR_REGION_CONTINUE` changes value from `2` to `1` |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Enum field `InitialAction.INITIAL_ACTION_CONTINUE` changes value from `5` to `0`              |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Enum field `InitialAction.INITIAL_ACTION_DROP` changes value from `4` to `2`                  |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Enum field `InitialAction.INITIAL_ACTION_KEEP` changes value from `3` to `0`                  |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `buffer_clear` removes `post_barrier` parameter                                        |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `buffer_update` removes `post_barrier` parameter                                       |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `compute_list_begin` removes `allow_draw_overlap` parameter                            |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `compute_list_end` removes `post_barrier` parameter                                    |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `draw_list_begin` removes `storage_textures` parameter                                 |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `draw_list_end` removes `post_barrier` parameter                                       |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `texture_clear` removes `post_barrier` parameter                                       |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `texture_copy` removes `post_barrier` parameter                                        |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `texture_resolve_multisample` removes `post_barrier` parameter                         |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| Method `texture_update` removes `post_barrier` parameter                                      |                       |                        |                        | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
-| **RenderingServer**                                                                           |                       |                        |                        |                                                             |
-| Method `environment_set_fog` adds a new `fog_mode` optional parameter                         |                       |                        |                        | [GH-84792](https://github.com/godotengine/godot/pull/84792) |
-| **RenderSceneBuffersRD**                                                                      |                       |                        |                        |                                                             |
-| Method `get_color_layer` adds a new `msaa` optional parameter                                 |                       |                        |                        | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
-| Method `get_depth_layer` adds a new `msaa` optional parameter                                 |                       |                        |                        | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
-| Method `get_velocity_layer` adds a new `msaa` optional parameter                              |                       |                        |                        | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
-| Method `get_color_texture` adds a new `msaa` optional parameter                               |                       |                        |                        | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
-| Method `get_depth_texture` adds a new `msaa` optional parameter                               |                       |                        |                        | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
-| Method `get_velocity_texture` adds a new `msaa` optional parameter                            |                       |                        |                        | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **RenderingDevice** | | | | |
+| Enum field `FinalAction.FINAL_ACTION_CONTINUE` changes value from `2` to `0` | ✔️ | ❌ | ❌ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Enum field `InitialAction.INITIAL_ACTION_CLEAR` changes value from `0` to `1` | ✔️ | ❌ | ❌ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Enum field `InitialAction.INITIAL_ACTION_CLEAR_REGION_CONTINUE` changes value from `2` to `1` | ✔️ | ❌ | ❌ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Enum field `InitialAction.INITIAL_ACTION_CONTINUE` changes value from `5` to `0` | ✔️ | ❌ | ❌ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Enum field `InitialAction.INITIAL_ACTION_DROP` changes value from `4` to `2` | ✔️ | ❌ | ❌ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Enum field `InitialAction.INITIAL_ACTION_KEEP` changes value from `3` to `0` | ✔️ | ❌ | ❌ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `buffer_clear` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `buffer_update` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `compute_list_begin` removes `allow_draw_overlap` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `compute_list_end` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `draw_list_begin` removes `storage_textures` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `draw_list_end` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `texture_clear` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `texture_copy` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `texture_resolve_multisample` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| Method `texture_update` removes `post_barrier` parameter | ✔️ | ✔️ | ✔️ | [GH-84976](https://github.com/godotengine/godot/pull/84976) |
+| **RenderingServer** | | | | |
+| Method `environment_set_fog` adds a new `fog_mode` optional parameter | ✔️ | ✔️ | ✔️ | [GH-84792](https://github.com/godotengine/godot/pull/84792) |
+| **RenderSceneBuffersRD** | | | | |
+| Method `get_color_layer` adds a new `msaa` optional parameter | ✔️ | ✔️ | ✔️ | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
+| Method `get_depth_layer` adds a new `msaa` optional parameter | ✔️ | ✔️ | ✔️ | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
+| Method `get_velocity_layer` adds a new `msaa` optional parameter | ✔️ | ✔️ | ✔️ | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
+| Method `get_color_texture` adds a new `msaa` optional parameter | ✔️ | ✔️ | ✔️ | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
+| Method `get_depth_texture` adds a new `msaa` optional parameter | ✔️ | ✔️ | ✔️ | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
+| Method `get_velocity_texture` adds a new `msaa` optional parameter | ✔️ | ✔️ | ✔️ | [GH-80214](https://github.com/godotengine/godot/pull/80214) |
 
 #### NOTE
 While the values of the enum fields in `RenderingDevice.InitialAction` and `RenderingDevice.FinalAction` changed,
@@ -110,42 +110,42 @@ renamed.
 
 ### Text
 
-| Change                                                                                   | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **Font**                                                                                 |                       |                        |                        |                                                             |
-| Method `find_variation` adds a new `baseline_offset` optional parameter                  |                       |                        |                        | [GH-87668](https://github.com/godotengine/godot/pull/87668) |
-| **RichTextLabel**                                                                        |                       |                        |                        |                                                             |
-| Method `push_meta` adds a new `underline_mode` optional parameter                        |                       |                        |                        | [GH-89024](https://github.com/godotengine/godot/pull/89024) |
-| **TextServer**                                                                           |                       |                        |                        |                                                             |
-| Method `shaped_text_get_word_breaks` adds a new optional `skip_grapheme_flags` parameter |                       |                        |                        | [GH-90732](https://github.com/godotengine/godot/pull/90732) |
-| **TextServerExtension**                                                                  |                       |                        |                        |                                                             |
-| Method `_shaped_text_get_word_breaks` adds a new `skip_grapheme_flags` parameter         |                       |                        |                        | [GH-90732](https://github.com/godotengine/godot/pull/90732) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **Font** | | | | |
+| Method `find_variation` adds a new `baseline_offset` optional parameter | ✔️ | ✔️ | ✔️ | [GH-87668](https://github.com/godotengine/godot/pull/87668) |
+| **RichTextLabel** | | | | |
+| Method `push_meta` adds a new `underline_mode` optional parameter | ✔️ | ✔️ | ✔️ | [GH-89024](https://github.com/godotengine/godot/pull/89024) |
+| **TextServer** | | | | |
+| Method `shaped_text_get_word_breaks` adds a new optional `skip_grapheme_flags` parameter | ✔️ | ✔️ | ✔️ | [GH-90732](https://github.com/godotengine/godot/pull/90732) |
+| **TextServerExtension** | | | | |
+| Method `_shaped_text_get_word_breaks` adds a new `skip_grapheme_flags` parameter | ❌ | ❌ | ❌ | [GH-90732](https://github.com/godotengine/godot/pull/90732) |
 
 ### Audio
 
-| Change                                                                       | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **AudioStreamPlaybackPolyphonic**                                            |                       |                        |                        |                                                             |
-| Method `play_stream` adds new `playback_type`, and `bus` optional parameters |                       |                        |                        | [GH-91382](https://github.com/godotengine/godot/pull/91382) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **AudioStreamPlaybackPolyphonic** | | | | |
+| Method `play_stream` adds new `playback_type`, and `bus` optional parameters | ✔️ | ✔️ | ✔️ | [GH-91382](https://github.com/godotengine/godot/pull/91382) |
 
 ### Navigation
 
-| Change                                                                   | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|--------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **AStar2D**                                                              |                       |                        |                        |                                                             |
-| Method `get_id_path` adds new `allow_partial_path` optional parameter    |                       |                        |                        | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
-| Method `get_point_path` adds new `allow_partial_path` optional parameter |                       |                        |                        | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
-| **AStar3D**                                                              |                       |                        |                        |                                                             |
-| Method `get_id_path` adds new `allow_partial_path` optional parameter    |                       |                        |                        | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
-| Method `get_point_path` adds new `allow_partial_path` optional parameter |                       |                        |                        | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
-| **AStarGrid2D**                                                          |                       |                        |                        |                                                             |
-| Method `get_id_path` adds new `allow_partial_path` optional parameter    |                       |                        |                        | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
-| Method `get_point_path` adds new `allow_partial_path` optional parameter |                       |                        |                        | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
-| **NavigationRegion2D**                                                   |                       |                        |                        |                                                             |
-| Property `avoidance_layers` removed                                      |                       |                        |                        | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
-| Property `constrain_avoidance` removed                                   |                       |                        |                        | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
-| Method `get_avoidance_layer_value` removed                               |                       |                        |                        | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
-| Method `set_avoidance_layer_value` removed                               |                       |                        |                        | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **AStar2D** | | | | |
+| Method `get_id_path` adds new `allow_partial_path` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
+| Method `get_point_path` adds new `allow_partial_path` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
+| **AStar3D** | | | | |
+| Method `get_id_path` adds new `allow_partial_path` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
+| Method `get_point_path` adds new `allow_partial_path` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
+| **AStarGrid2D** | | | | |
+| Method `get_id_path` adds new `allow_partial_path` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
+| Method `get_point_path` adds new `allow_partial_path` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88047](https://github.com/godotengine/godot/pull/88047) |
+| **NavigationRegion2D** | | | | |
+| Property `avoidance_layers` removed | ❌ | ❌ | ❌ | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
+| Property `constrain_avoidance` removed | ❌ | ❌ | ❌ | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
+| Method `get_avoidance_layer_value` removed | ❌ | ❌ | ❌ | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
+| Method `set_avoidance_layer_value` removed | ❌ | ❌ | ❌ | [GH-90747](https://github.com/godotengine/godot/pull/90747) |
 
 #### NOTE
 The constrain avoidance feature in `NavigationRegion2D` was experimental and has been discontinued with no
@@ -153,32 +153,32 @@ replacement.
 
 ### TileMap
 
-| Change                                                                                           | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|--------------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **TileData**                                                                                     |                       |                        |                        |                                                             |
-| Method `get_navigation_polygon` adds new `flip_h`, `flip_v`, and `transpose` optional parameters |                       |                        |                        | [GH-84660](https://github.com/godotengine/godot/pull/84660) |
-| Method `get_occluder` adds new `flip_h`, `flip_v`, and `transpose` optional parameters           |                       |                        |                        | [GH-84660](https://github.com/godotengine/godot/pull/84660) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **TileData** | | | | |
+| Method `get_navigation_polygon` adds new `flip_h`, `flip_v`, and `transpose` optional parameters | ✔️ | ✔️ | ✔️ | [GH-84660](https://github.com/godotengine/godot/pull/84660) |
+| Method `get_occluder` adds new `flip_h`, `flip_v`, and `transpose` optional parameters | ✔️ | ✔️ | ✔️ | [GH-84660](https://github.com/godotengine/godot/pull/84660) |
 
 ### XR
 
-| Change                                                                                                    | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|-----------------------------------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **WebXRInterface**                                                                                        |                       |                        |                        |                                                             |
-| Method `get_input_source_tracker` changes return type from `XRPositionalTracker` to `XRControllerTracker` |                       |                        |                        | [GH-90645](https://github.com/godotengine/godot/pull/90645) |
-| **XRServer**                                                                                              |                       |                        |                        |                                                             |
-| Method `get_tracker` changes return type from `XRPositionalTracker` to `XRTracker`                        |                       |                        |                        | [GH-90645](https://github.com/godotengine/godot/pull/90645) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **WebXRInterface** | | | | |
+| Method `get_input_source_tracker` changes return type from `XRPositionalTracker` to `XRControllerTracker` | ✔️ | ❌ | ✔️ | [GH-90645](https://github.com/godotengine/godot/pull/90645) |
+| **XRServer** | | | | |
+| Method `get_tracker` changes return type from `XRPositionalTracker` to `XRTracker` | ✔️ | ❌ | ❌ | [GH-90645](https://github.com/godotengine/godot/pull/90645) |
 
 ### Editor plugins
 
-| Change                                                                        | GDScript Compatible   | C# Binary Compatible   | C# Source Compatible   | Introduced                                                  |
-|-------------------------------------------------------------------------------|-----------------------|------------------------|------------------------|-------------------------------------------------------------|
-| **EditorInspectorPlugin**                                                     |                       |                        |                        |                                                             |
-| Method `add_property_editor` adds a new `label` optional parameter            |                       |                        |                        | [GH-92322](https://github.com/godotengine/godot/pull/92322) |
-| **EditorPlugin**                                                              |                       |                        |                        |                                                             |
-| Method `add_control_to_bottom_panel` adds a new `shortcut` optional parameter |                       |                        |                        | [GH-88081](https://github.com/godotengine/godot/pull/88081) |
-| Method `add_control_to_dock` adds a new `shortcut` optional parameter         |                       |                        |                        | [GH-88081](https://github.com/godotengine/godot/pull/88081) |
-| **EditorSceneFormatImporterFBX**                                              |                       |                        |                        |                                                             |
-| Type renamed to `EditorSceneFormatImporterFBX2GLTF`                           |                       |                        |                        | [GH-81746](https://github.com/godotengine/godot/pull/81746) |
+| Change | GDScript Compatible | C# Binary Compatible | C# Source Compatible | Introduced |
+|---|---|---|---|---|
+| **EditorInspectorPlugin** | | | | |
+| Method `add_property_editor` adds a new `label` optional parameter | ✔️ | ✔️ | ✔️ | [GH-92322](https://github.com/godotengine/godot/pull/92322) |
+| **EditorPlugin** | | | | |
+| Method `add_control_to_bottom_panel` adds a new `shortcut` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88081](https://github.com/godotengine/godot/pull/88081) |
+| Method `add_control_to_dock` adds a new `shortcut` optional parameter | ✔️ | ✔️ | ✔️ | [GH-88081](https://github.com/godotengine/godot/pull/88081) |
+| **EditorSceneFormatImporterFBX** | | | | |
+| Type renamed to `EditorSceneFormatImporterFBX2GLTF` | ❌ | ❌ | ❌ | [GH-81746](https://github.com/godotengine/godot/pull/81746) |
 
 ## Behavior changes
 

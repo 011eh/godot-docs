@@ -1,6 +1,6 @@
 # World2D
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 A resource that holds all components of a 2D world, such as a canvas and a physics space.
 
@@ -14,42 +14,43 @@ Class that has everything pertaining to a 2D world: A physics space, a canvas, a
 
 ## Properties
 
-| [RID](class_rid.md#class-rid)                                                                   | canvas                         |
-|-------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
-| [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d) | direct_space_state |
-| [RID](class_rid.md#class-rid)                                                                   | navigation_map         |
-| [RID](class_rid.md#class-rid)                                                                   | space                           |
+| | |
+|---|---|
+| RID | canvas |
+| PhysicsDirectSpaceState2D | direct_space_state |
+| RID | navigation_map |
+| RID | space |
 
 ---
 
 ## Property Descriptions
 
-[RID](class_rid.md#class-rid) **canvas**
+RID **canvas**
 
-- [RID](class_rid.md#class-rid) **get_canvas**()
+- RID **get_canvas**()
 
-The [RID](class_rid.md#class-rid) of this world's canvas resource. Used by the [RenderingServer](class_renderingserver.md#class-renderingserver) for 2D drawing.
-
----
-
-[PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d) **direct_space_state**
-
-- [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d) **get_direct_space_state**()
-
-Direct access to the world's physics 2D space state. Used for querying current and potential collisions. When using multi-threaded physics, access is limited to [Node._physics_process()](class_node.md#class-node-private-method-physics-process) in the main thread.
+The RID of this world's canvas resource. Used by the RenderingServer for 2D drawing.
 
 ---
 
-[RID](class_rid.md#class-rid) **navigation_map**
+PhysicsDirectSpaceState2D **direct_space_state**
 
-- [RID](class_rid.md#class-rid) **get_navigation_map**()
+- PhysicsDirectSpaceState2D **get_direct_space_state**()
 
-The [RID](class_rid.md#class-rid) of this world's navigation map. Used by the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Direct access to the world's physics 2D space state. Used for querying current and potential collisions. When using multi-threaded physics, access is limited to Node._physics_process() in the main thread.
 
 ---
 
-[RID](class_rid.md#class-rid) **space**
+RID **navigation_map**
 
-- [RID](class_rid.md#class-rid) **get_space**()
+- RID **get_navigation_map**()
 
-The [RID](class_rid.md#class-rid) of this world's physics space resource. Used by the [PhysicsServer2D](class_physicsserver2d.md#class-physicsserver2d) for 2D physics, treating it as both a space and an area.
+The RID of this world's navigation map. Used by the NavigationServer2D.
+
+---
+
+RID **space**
+
+- RID **get_space**()
+
+The RID of this world's physics space resource. Used by the PhysicsServer2D for 2D physics, treating it as both a space and an area.

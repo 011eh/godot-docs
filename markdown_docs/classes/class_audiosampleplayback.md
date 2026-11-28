@@ -2,7 +2,7 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Meta class for playing back audio samples.
 

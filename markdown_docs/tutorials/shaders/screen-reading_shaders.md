@@ -15,7 +15,7 @@ few tools that make this process easy.
 
 ## Screen texture
 
-Godot [Shading language](shader_reference/shading_language.md#doc-shading-language) has a special texture to access the already
+Godot [Shading language](shader_reference/shading_language.md) has a special texture to access the already
 rendered contents of the screen. It is used by specifying a hint when declaring
 a `sampler2D` uniform: `hint_screen_texture`. A special built-in varying
 `SCREEN_UV` can be used to obtain the UV relative to the screen for the current
@@ -84,21 +84,21 @@ As a result, in 2D, if shaders that use `hint_screen_texture` overlap, the
 second one will not use the result of the first one, resulting in unexpected
 visuals:
 
-![image](img/texscreen_demo1.png)
+![](img/texscreen_demo1.png)
 
 In the above image, the second sphere (top right) is using the same source for
 the screen texture as the first one below, so the first one "disappears", or is
 not visible.
 
-In 2D, this can be corrected via the [BackBufferCopy](../../classes/class_backbuffercopy.md#class-backbuffercopy)
+In 2D, this can be corrected via the BackBufferCopy
 node, which can be instantiated between both spheres. BackBufferCopy can work by
 either specifying a screen region or the whole screen:
 
-![image](img/texscreen_bbc.png)
+![](img/texscreen_bbc.png)
 
 With correct back-buffer copying, the two spheres blend correctly:
 
-![image](img/texscreen_demo2.png)
+![](img/texscreen_demo2.png)
 
 #### WARNING
 In 3D, materials that use `hint_screen_texture` are considered transparent themselves and
@@ -111,9 +111,9 @@ screen texture is only captured once. Be careful when using the screen texture
 in 3D as it won't capture transparent objects and may capture some opaque
 objects that are in front of the object using the screen texture.
 
-You can reproduce the back-buffer logic in 3D by creating a [Viewport](../../classes/class_viewport.md#class-viewport)
+You can reproduce the back-buffer logic in 3D by creating a Viewport
 with a camera in the same position as your object, and then use the
-[Viewport's](../../classes/class_viewport.md#class-viewport) texture instead of the screen texture.
+Viewport's texture instead of the screen texture.
 
 ## Back-buffer logic
 

@@ -92,8 +92,8 @@ instantiate nodes directly from the code.
 ### Instantiating C# nodes from GDScript
 
 Using C# from GDScript doesn't need much work. Once loaded
-(see [Classes as resources](gdscript/gdscript_basics.md#doc-gdscript-classes-as-resources)), the script can be instantiated
-with [new()](../../classes/class_csharpscript.md#class-csharpscript-method-new).
+(see [Classes as resources](gdscript/gdscript_basics.md)), the script can be instantiated
+with new().
 
 ```gdscript
 var MyCSharpScript = load("res://Path/To/MyCSharpNode.cs")
@@ -117,15 +117,15 @@ You also need to check your `.cs` file is referenced in the project's
 ### Instantiating GDScript nodes from C#
 
 From the C# side, everything work the same way. Once loaded, the GDScript can
-be instantiated with [GDScript.New()](../../classes/class_gdscript.md#class-gdscript-method-new).
+be instantiated with GDScript.New().
 
 ```csharp
 var myGDScript = GD.Load<GDScript>("res://path/to/my_gd_script.gd");
 var myGDScriptNode = (GodotObject)myGDScript.New(); // This is a GodotObject.
 ```
 
-Here we are using an [Object](../../classes/class_object.md#class-object), but you can use type conversion like
-explained in [Type conversion and casting](c_sharp/c_sharp_features.md#doc-c-sharp-features-type-conversion-and-casting).
+Here we are using an Object, but you can use type conversion like
+explained in [Type conversion and casting](c_sharp/c_sharp_features.md).
 
 ## Accessing fields
 
@@ -145,8 +145,8 @@ print(my_csharp_node.MyProperty)
 ### Accessing GDScript fields from C#
 
 As C# is statically typed, accessing GDScript from C# is a bit more
-convoluted. You will have to use [GodotObject.Get()](../../classes/class_object.md#class-object-method-get)
-and [GodotObject.Set()](../../classes/class_object.md#class-object-method-set). The first argument is the name of the field you want to access.
+convoluted. You will have to use GodotObject.Get()
+and GodotObject.Set(). The first argument is the name of the field you want to access.
 
 ```csharp
 // Output: "my gdscript value".
@@ -159,7 +159,7 @@ GD.Print(myGDScriptNode.Get("my_property"));
 Keep in mind that when setting a field value you should only use types the
 GDScript side knows about.
 Essentially, you want to work with built-in types as described in
-[Built-in types](gdscript/gdscript_basics.md#doc-gdscript-builtin-types) or classes extending [Object](../../classes/class_object.md#class-object).
+[Built-in types](gdscript/gdscript_basics.md) or classes extending Object.
 
 ## Calling methods
 
@@ -188,7 +188,7 @@ my_csharp_node.PrintArray([1, 2, 3])
 ### Calling GDScript methods from C#
 
 To call GDScript methods from C# you'll need to use
-[GodotObject.Call()](../../classes/class_object.md#class-object-method-call). The first argument is the
+GodotObject.Call(). The first argument is the
 name of the method you want to call. The following arguments will be passed
 to said method.
 

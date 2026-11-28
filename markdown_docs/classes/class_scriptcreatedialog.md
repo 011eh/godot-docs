@@ -1,12 +1,12 @@
 # ScriptCreateDialog
 
-**Inherits:** [ConfirmationDialog](class_confirmationdialog.md#class-confirmationdialog) **<** [AcceptDialog](class_acceptdialog.md#class-acceptdialog) **<** [Window](class_window.md#class-window) **<** [Viewport](class_viewport.md#class-viewport) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** ConfirmationDialog **<** AcceptDialog **<** Window **<** Viewport **<** Node **<** Object
 
-Godot editor's popup dialog for creating new [Script](class_script.md#class-script) files.
+Godot editor's popup dialog for creating new Script files.
 
 ## Description
 
-The **ScriptCreateDialog** creates script files according to a given template for a given scripting language. The standard use is to configure its fields prior to calling one of the [Window.popup()](class_window.md#class-window-method-popup) methods.
+The **ScriptCreateDialog** creates script files according to a given template for a given scripting language. The standard use is to configure its fields prior to calling one of the Window.popup() methods.
 
 GDScript
 
@@ -32,21 +32,23 @@ public override void _Ready()
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)       | dialog_hide_on_ok   | `false` (overrides [AcceptDialog](class_acceptdialog.md#class-acceptdialog-property-dialog-hide-on-ok))   |
-|----------------------------------------|---------------------|-----------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string) | ok_button_text      | `"Create"` (overrides [AcceptDialog](class_acceptdialog.md#class-acceptdialog-property-ok-button-text))   |
-| [String](class_string.md#class-string) | title               | `"Attach Node Script"` (overrides [Window](class_window.md#class-window-property-title))                  |
+| | | |
+|---|---|---|
+| bool | dialog_hide_on_ok | `false` (overrides AcceptDialog) |
+| String | ok_button_text | `"Create"` (overrides AcceptDialog) |
+| String | title | `"Attach Node Script"` (overrides Window) |
 
 ## Methods
 
-|    | config(inherits: [String](class_string.md#class-string), path: [String](class_string.md#class-string), built_in_enabled: [bool](class_bool.md#class-bool) = true, load_enabled: [bool](class_bool.md#class-bool) = true)   |
-|----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| void | config(inherits: String, path: String, built_in_enabled: bool = true, load_enabled: bool = true) |
 
 ---
 
 ## Signals
 
-**script_created**(script: [Script](class_script.md#class-script))
+**script_created**(script: Script)
 
 Emitted when the user clicks the OK button.
 
@@ -54,6 +56,6 @@ Emitted when the user clicks the OK button.
 
 ## Method Descriptions
 
- **config**(inherits: [String](class_string.md#class-string), path: [String](class_string.md#class-string), built_in_enabled: [bool](class_bool.md#class-bool) = true, load_enabled: [bool](class_bool.md#class-bool) = true)
+void **config**(inherits: String, path: String, built_in_enabled: bool = true, load_enabled: bool = true)
 
 Prefills required fields to configure the ScriptCreateDialog for use.

@@ -35,10 +35,10 @@ skills valuable.
 ## Array vs. Dictionary vs. Object
 
 Godot stores all variables in the scripting API in the
-[Variant](../../engine_details/architecture/variant_class.md#doc-variant-class) class.
+[Variant](../../engine_details/architecture/variant_class.md) class.
 Variants can store Variant-compatible data structures such as
-[Array](../../classes/class_array.md#class-array) and [Dictionary](../../classes/class_dictionary.md#class-dictionary) as well
-as [Objects](../../classes/class_object.md#class-object).
+Array and Dictionary as well
+as Objects.
 
 Godot implements Array as a `Vector<Variant>`. The engine stores the Array
 contents in a contiguous section of memory, i.e. they are in a row adjacent
@@ -49,7 +49,7 @@ For those unfamiliar with C++, a Vector is the name of the
 array object in traditional C++ libraries. It is a "templated"
 type, meaning that its records can only contain a particular type (denoted
 by angled brackets). So, for example, a
-[PackedStringArray](../../classes/class_packedstringarray.md#class-packedstringarray) would be something like
+PackedStringArray would be something like
 a `Vector<String>`.
 
 Contiguous memory stores imply the following operation performance:
@@ -132,9 +132,9 @@ do not. An overview of their operational details is as follows:
 Godot implements Objects as stupid, but dynamic containers of data content.
 Objects query data sources when posed questions. For example, to answer
 the question, "do you have a property called, 'position'?", it might ask
-its [script](../../classes/class_script.md#class-script) or the [ClassDB](../../classes/class_classdb.md#class-classdb).
+its script or the ClassDB.
 One can find more information about what objects are and how they work in
-the [Applying object-oriented principles in Godot](what_are_godot_classes.md#doc-what-are-godot-classes) article.
+the [Applying object-oriented principles in Godot](what_are_godot_classes.md) article.
 
 The important detail here is the complexity of the Object's task. Every time
 it performs one of these multi-source queries, it runs through *several*
@@ -271,28 +271,28 @@ unnecessary.
 Under what circumstances should one use each of Godot's animation classes?
 The answer may not be immediately clear to new Godot users.
 
-[AnimatedTexture](../../classes/class_animatedtexture.md#class-animatedtexture) is a texture that
+AnimatedTexture is a texture that
 the engine draws as an animated loop rather than a static image.
 Users can manipulate...
 
 1. the rate at which it moves across each section of the texture (FPS).
 2. the number of regions contained within the texture (frames).
 
-Godot's [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver) then draws
+Godot's RenderingServer then draws
 the regions in sequence at the prescribed rate. The good news is that this
 involves no extra logic on the part of the engine. The bad news is
 that users have very little control.
 
-Also note that AnimatedTexture is a [Resource](../../classes/class_resource.md#class-resource) unlike
-the other [Node](../../classes/class_node.md#class-node) objects discussed here. One might create
-a [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d) node that uses AnimatedTexture as its texture.
+Also note that AnimatedTexture is a Resource unlike
+the other Node objects discussed here. One might create
+a Sprite2D node that uses AnimatedTexture as its texture.
 Or (something the others can't do) one could add AnimatedTextures as tiles
-in a [TileSet](../../classes/class_tileset.md#class-tileset) and integrate it with a
-[TileMapLayer](../../classes/class_tilemaplayer.md#class-tilemaplayer) for many auto-animating backgrounds that
+in a TileSet and integrate it with a
+TileMapLayer for many auto-animating backgrounds that
 all render in a single batched draw call.
 
-The [AnimatedSprite2D](../../classes/class_animatedsprite2d.md#class-animatedsprite2d) node, in combination with the
-[SpriteFrames](../../classes/class_spriteframes.md#class-spriteframes) resource, allows one to create a
+The AnimatedSprite2D node, in combination with the
+SpriteFrames resource, allows one to create a
 variety of animation sequences through spritesheets, flip between animations,
 and control their speed, regional offset, and orientation. This makes them
 well-suited to controlling 2D frame-based animations.
@@ -300,7 +300,7 @@ well-suited to controlling 2D frame-based animations.
 If one needs to trigger other effects in relation to animation changes (for
 example, create particle effects, call functions, or manipulate other
 peripheral elements besides the frame-based animation), then one will need to use
-an [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) node in conjunction with
+an AnimationPlayer node in conjunction with
 the AnimatedSprite2D.
 
 AnimationPlayers are also the tool one will need to use if they wish to design
@@ -317,6 +317,6 @@ While one needs an AnimationPlayer to design each of the individual
 animation sequences for a game, it can also be useful to combine animations
 for blending, i.e. enabling smooth transitions between these animations. There
 may also be a hierarchical structure between animations that one plans out for
-their object. These are the cases where the [AnimationTree](../../classes/class_animationtree.md#class-animationtree)
+their object. These are the cases where the AnimationTree
 shines. One can find an in-depth guide on using the AnimationTree
-[here](../animation/animation_tree.md#doc-animation-tree).
+[here](../animation/animation_tree.md).

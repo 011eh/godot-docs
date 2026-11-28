@@ -1,25 +1,26 @@
 # JSONRPC
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-**Inherited By:** [GDScriptLanguageProtocol](class_gdscriptlanguageprotocol.md#class-gdscriptlanguageprotocol)
+**Inherited By:** GDScriptLanguageProtocol
 
 A helper to handle dictionaries which look like JSONRPC documents.
 
 ## Description
 
-[JSON-RPC](https://www.jsonrpc.org/) is a standard which wraps a method call in a [JSON](class_json.md#class-json) object. The object has a particular structure and identifies which method is called, the parameters to that function, and carries an ID to keep track of responses. This class implements that standard on top of [Dictionary](class_dictionary.md#class-dictionary); you will have to convert between a [Dictionary](class_dictionary.md#class-dictionary) and [JSON](class_json.md#class-json) with other functions.
+[JSON-RPC](https://www.jsonrpc.org/) is a standard which wraps a method call in a JSON object. The object has a particular structure and identifies which method is called, the parameters to that function, and carries an ID to keep track of responses. This class implements that standard on top of Dictionary; you will have to convert between a Dictionary and JSON with other functions.
 
 ## Methods
 
-| [Dictionary](class_dictionary.md#class-dictionary)   | make_notification(method: [String](class_string.md#class-string), params: [Variant](class_variant.md#class-variant))                                              |
-|------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Dictionary](class_dictionary.md#class-dictionary)   | make_request(method: [String](class_string.md#class-string), params: [Variant](class_variant.md#class-variant), id: [Variant](class_variant.md#class-variant))         |
-| [Dictionary](class_dictionary.md#class-dictionary)   | make_response(result: [Variant](class_variant.md#class-variant), id: [Variant](class_variant.md#class-variant))                                                       |
-| [Dictionary](class_dictionary.md#class-dictionary)   | make_response_error(code: [int](class_int.md#class-int), message: [String](class_string.md#class-string), id: [Variant](class_variant.md#class-variant) = null) |
-| [Variant](class_variant.md#class-variant)            | process_action(action: [Variant](class_variant.md#class-variant), recurse: [bool](class_bool.md#class-bool) = false)                                                 |
-| [String](class_string.md#class-string)               | process_string(action: [String](class_string.md#class-string))                                                                                                       |
-|                                                      | set_method(name: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable))                                                         |
+| | |
+|---|---|
+| Dictionary | make_notification(method: String, params: Variant) |
+| Dictionary | make_request(method: String, params: Variant, id: Variant) |
+| Dictionary | make_response(result: Variant, id: Variant) |
+| Dictionary | make_response_error(code: int, message: String, id: Variant = null) const |
+| Variant | process_action(action: Variant, recurse: bool = false) |
+| String | process_string(action: String) |
+| void | set_method(name: String, callback: Callable) |
 
 ---
 
@@ -29,7 +30,7 @@ enum **ErrorCode**:
 
 ErrorCode **PARSE_ERROR** = `-32700`
 
-The request could not be parsed as it was not valid by JSON standard ([JSON.parse()](class_json.md#class-json-method-parse) failed).
+The request could not be parsed as it was not valid by JSON standard (JSON.parse() failed).
 
 ErrorCode **INVALID_REQUEST** = `-32600`
 
@@ -51,7 +52,7 @@ An internal error occurred while processing the request. Not used by the built-i
 
 ## Method Descriptions
 
-[Dictionary](class_dictionary.md#class-dictionary) **make_notification**(method: [String](class_string.md#class-string), params: [Variant](class_variant.md#class-variant))
+Dictionary **make_notification**(method: String, params: Variant)
 
 Returns a dictionary in the form of a JSON-RPC notification. Notifications are one-shot messages which do not expect a response.
 
@@ -60,7 +61,7 @@ Returns a dictionary in the form of a JSON-RPC notification. Notifications are o
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **make_request**(method: [String](class_string.md#class-string), params: [Variant](class_variant.md#class-variant), id: [Variant](class_variant.md#class-variant))
+Dictionary **make_request**(method: String, params: Variant, id: Variant)
 
 Returns a dictionary in the form of a JSON-RPC request. Requests are sent to a server with the expectation of a response. The ID field is used for the server to specify which exact request it is responding to.
 
@@ -70,7 +71,7 @@ Returns a dictionary in the form of a JSON-RPC request. Requests are sent to a s
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **make_response**(result: [Variant](class_variant.md#class-variant), id: [Variant](class_variant.md#class-variant))
+Dictionary **make_response**(result: Variant, id: Variant)
 
 When a server has received and processed a request, it is expected to send a response. If you did not want a response then you need to have sent a Notification instead.
 
@@ -79,7 +80,7 @@ When a server has received and processed a request, it is expected to send a res
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **make_response_error**(code: [int](class_int.md#class-int), message: [String](class_string.md#class-string), id: [Variant](class_variant.md#class-variant) = null)
+Dictionary **make_response_error**(code: int, message: String, id: Variant = null) const
 
 Creates a response which indicates a previous reply has failed in some way.
 
@@ -89,7 +90,7 @@ Creates a response which indicates a previous reply has failed in some way.
 
 ---
 
-[Variant](class_variant.md#class-variant) **process_action**(action: [Variant](class_variant.md#class-variant), recurse: [bool](class_bool.md#class-bool) = false)
+Variant **process_action**(action: Variant, recurse: bool = false)
 
 Given a Dictionary which takes the form of a JSON-RPC request: unpack the request and run it. Methods are resolved by looking at the field called "method" and looking for an equivalently named function in the JSONRPC object. If one is found that method is called.
 
@@ -99,13 +100,13 @@ To add new supported methods extend the JSONRPC class and call process_action() 
 
 ---
 
-[String](class_string.md#class-string) **process_string**(action: [String](class_string.md#class-string))
+String **process_string**(action: String)
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **set_method**(name: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable))
+void **set_method**(name: String, callback: Callable)
 
 Registers a callback for the given method name.
 

@@ -70,19 +70,19 @@ and works both in OpenXR and WebXR. The instructions below will thus work in bot
 In order to use the hand tracking API with OpenXR you first need to enable it.
 This can be done in the project settings:
 
-![image](img/xr_enable_handtracking.webp)
+![](img/xr_enable_handtracking.webp)
 
 For some standalone XR devices you also need to configure the hand tracking extension in export settings,
 for instance for Meta Quest:
 
-![image](img/openxr_enable_hand_tracking_meta.webp)
+![](img/openxr_enable_hand_tracking_meta.webp)
 
 Now you need to add 3 components into your scene for each hand:
 
 > * A tracked node to position the hand.
 > * A properly skinned hand mesh with skeleton.
 > * A skeleton modifier that applies finger tracking data to the skeleton.
-![image](img/openxr_hand_tracking_nodes.webp)
+![](img/openxr_hand_tracking_nodes.webp)
 
 ### Hand tracking node
 
@@ -91,7 +91,7 @@ within our tracking space.
 
 This information has been separated out for the following use cases:
 
-> * Tracking happens in the local space of the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
+> * Tracking happens in the local space of the XROrigin3D node.
 >   This node must be a child of the XROrigin3D node in order to be correctly placed.
 > * This node can be used as an IK target when an upper body mesh with arms is used instead
 >   of separate hand meshes.
@@ -101,7 +101,7 @@ This information has been separated out for the following use cases:
 
 We'll concentrate on the first use case only.
 
-For this you need to add an [XRNode3D](../../classes/class_xrnode3d.md#class-xrnode3d) node to your `XROrigin3D` node.
+For this you need to add an XRNode3D node to your `XROrigin3D` node.
 
 > * On this node the `tracker` should be set to `/user/hand_tracker/left` or `/user/hand_tracker/right`
 >   for the left or right hand respectively.
@@ -112,18 +112,18 @@ For this you need to add an [XRNode3D](../../classes/class_xrnode3d.md#class-xrn
 ### Rigged hand mesh
 
 In order to display our hand we need a hand mesh that is properly rigged and skinned.
-For this Godot uses the hand bone structure as defined for the [Godot Humanoid](../../classes/class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid)
+For this Godot uses the hand bone structure as defined for the Godot Humanoid
 but optionally supporting an extra tip bone for each finger.
 
 The [OpenXR hand tracking demo](https://github.com/godotengine/godot-demo-projects/tree/master/xr/openxr_hand_tracking_demo)
 contains example glTF files of properly rigged hands.
 
 We will be using those here and add them as a child to our `XRNode3D` node.
-We also need to enable editable children to gain access to our [Skeleton3D](../../classes/class_skeleton3d.md#class-skeleton3d) node.
+We also need to enable editable children to gain access to our Skeleton3D node.
 
 ### The hand skeleton modifier
 
-Finally we need to add an [XRHandModifier3D](../../classes/class_xrhandmodifier3d.md#class-xrhandmodifier3d) node as a child to our `Skeleton3D` node.
+Finally we need to add an XRHandModifier3D node as a child to our `Skeleton3D` node.
 This node will obtain the finger tracking data from OpenXR and apply it the hand model.
 
 You need to set the `Hand Tracker` property to either `/user/hand_tracker/left` or `/user/hand_tracker/right`
@@ -186,7 +186,7 @@ This is likely caused by one of the following reasons:
 
 ## Handling user input
 
-Reacting to actions performed by the user is handled through [The XR action map](xr_action_map.md#doc-xr-action-map)
+Reacting to actions performed by the user is handled through [The XR action map](xr_action_map.md)
 if controllers are used.
 In the action map you can map various inputs like the trigger or joystick on the controller
 to an action. This can then drive logic in your game.
@@ -208,7 +208,7 @@ is a new core extension which supports pinch, grasp, and poke gestures and relat
 There is still limited support for this extension but it should become available in more
 runtimes in the near future.
 
-![image](img/openxr_hand_interaction_profile.webp)
+![](img/openxr_hand_interaction_profile.webp)
 
 The pinch gesture is triggered by pinching your thumb and index finger together.
 This is often used as a select gesture for menu systems, similar to using your controller
@@ -247,7 +247,7 @@ was introduced by Microsoft and loosely mimics the simple controller profile.
 Meta has also added support for this extension but only on their native OpenXR client,
 it is currently not available over Meta Link.
 
-![image](img/openxr_msft_hand_interaction_profile.webp)
+![](img/openxr_msft_hand_interaction_profile.webp)
 
 Pinch support is exposed through the `select` input, the value of which
 is 0.0 when the tip of the thumb and index finger are apart
@@ -268,7 +268,7 @@ The [HTC hand interaction profile extension](https://github.khronos.org/OpenXR-I
 was introduced by HTC and is defined similarly to the Microsoft extension.
 It is only supported by HTC for the Focus 3 and Elite XR headsets.
 
-![image](img/openxr_htc_hand_interaction_profile.webp)
+![](img/openxr_htc_hand_interaction_profile.webp)
 
 See the Microsoft hand interaction profile for the gesture support.
 
@@ -288,7 +288,7 @@ the simple controller profile when hand tracking is used.
 Unfortunately there is no sound way to determine whether an unknown controller is used
 or whether hand tracking is emulating a controller through this profile.
 
-![image](img/openxr_simple_controller_hand.webp)
+![](img/openxr_simple_controller_hand.webp)
 
 XR runtimes are free to define how the simple controller profile operates,
 so there is also no certainty to how this profile is mapped to gestures.
@@ -322,7 +322,7 @@ If the platform doesn't support any interaction profiles when hand tracking is u
 or if you're building an application where you need more complicated gesture support
 you're going to need to build your own gesture recognition system.
 
-You can obtain the full hand tracking data through the [XRHandTracker](../../classes/class_xrhandtracker.md#class-xrhandtracker)
+You can obtain the full hand tracking data through the XRHandTracker
 resource for each hand. You can obtain the hand tracker by calling `XRServer.get_tracker`
 and using either `/user/hand_tracker/left` or `/user/hand_tracker/left` as the tracker.
 This resource provides access to all the joint information for the given hand.

@@ -1,6 +1,6 @@
 # EditorScenePostImport
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Post-processes scenes after import.
 
@@ -67,20 +67,21 @@ public partial class NodeRenamer : EditorScenePostImport
 
 ## Methods
 
-| [Object](class_object.md#class-object)   | \_post_import(scene: [Node](class_node.md#class-node))    |
-|------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)   | get_source_file()                                             |
+| | |
+|---|---|
+| Object | \_post_import(scene: Node) virtual |
+| String | get_source_file() const |
 
 ---
 
 ## Method Descriptions
 
-[Object](class_object.md#class-object) **\_post_import**(scene: [Node](class_node.md#class-node))
+Object **\_post_import**(scene: Node) virtual
 
 Called after the scene was imported. This method must return the modified version of the scene.
 
 ---
 
-[String](class_string.md#class-string) **get_source_file**()
+String **get_source_file**() const
 
 Returns the source file path which got imported (e.g. `res://scene.dae`).

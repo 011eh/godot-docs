@@ -37,7 +37,7 @@ string.
 
 The `%s` seen in the example above is the simplest placeholder and works for
 most use cases: it converts the value by the same method by which an implicit
-String conversion or [str()](../../../classes/class_@globalscope.md#class-globalscope-method-str) would convert
+String conversion or str() would convert
 it. Strings remain unchanged, booleans turn into either `"True"` or `"False"`,
 an `int` or `float` becomes a decimal, and other types usually return their data
 in a human-readable string.
@@ -73,27 +73,29 @@ values or characters.
 One and only one of these must always appear as the last character in a format
 specifier. Apart from `s`, these require certain types of parameters.
 
-| `s`   | **Simple** conversion to String by the same method as implicit<br/>String conversion.                                                                                                                                                                                                   |
-|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `c`   | A single **Unicode character**. Accepts a Unicode code point<br/>(integer) or a single-character string. Supports values beyond 255.                                                                                                                                                    |
-| `d`   | A **decimal integer**. Expects an integer or a real number<br/>(will be floored).                                                                                                                                                                                                       |
-| `o`   | An **octal integer**. Expects an integer or a real number<br/>(will be floored).                                                                                                                                                                                                        |
-| `x`   | A **hexadecimal integer** with **lower-case** letters.<br/>Expects an integer or a real number (will be floored).                                                                                                                                                                       |
-| `X`   | A **hexadecimal integer** with **upper-case** letters.<br/>Expects an integer or a real number (will be floored).                                                                                                                                                                       |
-| `f`   | A **decimal real** number. Expects an integer or a real number.                                                                                                                                                                                                                         |
-| `v`   | A **vector**. Expects any float or int-based vector object (<br/>`Vector2`, `Vector3`, `Vector4`, `Vector2i`, `Vector3i` or<br/>`Vector4i`). Will display the vector coordinates in parentheses,<br/>formatting each coordinate as if it was an `%f`, and using the<br/>same modifiers. |
+| | |
+|---|---|
+| `s` | **Simple** conversion to String by the same method as implicit<br/>String conversion. |
+| `c` | A single **Unicode character**. Accepts a Unicode code point<br/>(integer) or a single-character string. Supports values beyond 255. |
+| `d` | A **decimal integer**. Expects an integer or a real number<br/>(will be floored). |
+| `o` | An **octal integer**. Expects an integer or a real number<br/>(will be floored). |
+| `x` | A **hexadecimal integer** with **lower-case** letters.<br/>Expects an integer or a real number (will be floored). |
+| `X` | A **hexadecimal integer** with **upper-case** letters.<br/>Expects an integer or a real number (will be floored). |
+| `f` | A **decimal real** number. Expects an integer or a real number. |
+| `v` | A **vector**. Expects any float or int-based vector object (<br/>`Vector2`, `Vector3`, `Vector4`, `Vector2i`, `Vector3i` or<br/>`Vector4i`). Will display the vector coordinates in parentheses,<br/>formatting each coordinate as if it was an `%f`, and using the<br/>same modifiers. |
 
 ### Placeholder modifiers
 
 These characters appear before the above. Some of them work only under certain
 conditions.
 
-| `+`     | In number specifiers, **show + sign** if positive.                                                                                                                                                              |
-|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| `+` | In number specifiers, **show + sign** if positive. |
 | Integer | Set **padding**. Padded with spaces or with zeroes if integer<br/>starts with `0` in an integer or real number placeholder.<br/>The leading `0` is ignored if `-` is present.<br/>When used after `.`, see `.`. |
-| `.`     | Before `f` or `v`, set **precision** to 0 decimal places. Can<br/>be followed up with numbers to change. Padded with zeroes.                                                                                    |
-| `-`     | **Pad to the right** rather than the left.                                                                                                                                                                      |
-| `*`     | **Dynamic padding**, expects additional integer parameter to set<br/>padding or precision after `.`, see [dynamic padding]().                                                                                   |
+| `.` | Before `f` or `v`, set **precision** to 0 decimal places. Can<br/>be followed up with numbers to change. Padded with zeroes. |
+| `-` | **Pad to the right** rather than the left. |
+| `*` | **Dynamic padding**, expects additional integer parameter to set<br/>padding or precision after `.`, see [dynamic padding](). |
 
 ## Padding
 
@@ -176,7 +178,7 @@ print("Remaining health: %d%%" % health)
 ## String format method
 
 There is also another way to format text in GDScript, namely the
-[String.format()](../../../classes/class_string.md#class-string-method-format)
+String.format()
 method. It replaces all occurrences of a key in the string with the corresponding
 value. The method can handle arrays or dictionaries for the key/value pairs.
 
@@ -201,30 +203,33 @@ print(actual_string)
 The following are some examples of how to use the various invocations of the
 `String.format()`  method.
 
-| **Type**   | **Style**   | **Example**                                                                | **Result**        |
-|------------|-------------|----------------------------------------------------------------------------|-------------------|
-| Dictionary | key         | `"Hi, {name} v{version}!".format({"name":"Godette", "version":"3.0"})`     | Hi, Godette v3.0! |
-| Dictionary | index       | `"Hi, {0} v{1}!".format({"0":"Godette", "1":"3.0"})`                       | Hi, Godette v3.0! |
-| Dictionary | mix         | `"Hi, {0} v{version}!".format({"0":"Godette", "version":"3.0"})`           | Hi, Godette v3.0! |
-| Array      | key         | `"Hi, {name} v{version}!".format([["version","3.0"], ["name","Godette"]])` | Hi, Godette v3.0! |
-| Array      | index       | `"Hi, {0} v{1}!".format(["Godette","3.0"])`                                | Hi, Godette v3.0! |
-| Array      | mix         | `"Hi, {name} v{0}!".format(["3.0", ["name","Godette"]])`                   | Hi, Godette v3.0! |
-| Array      | no index    | `"Hi, {} v{}!".format(["Godette", "3.0"], "{}")`                           | Hi, Godette v3.0! |
+| | | | |
+|---|---|---|---|
+| **Type** | **Style** | **Example** | **Result** |
+| Dictionary | key | `"Hi, {name} v{version}!".format({"name":"Godette", "version":"3.0"})` | Hi, Godette v3.0! |
+| Dictionary | index | `"Hi, {0} v{1}!".format({"0":"Godette", "1":"3.0"})` | Hi, Godette v3.0! |
+| Dictionary | mix | `"Hi, {0} v{version}!".format({"0":"Godette", "version":"3.0"})` | Hi, Godette v3.0! |
+| Array | key | `"Hi, {name} v{version}!".format([["version","3.0"], ["name","Godette"]])` | Hi, Godette v3.0! |
+| Array | index | `"Hi, {0} v{1}!".format(["Godette","3.0"])` | Hi, Godette v3.0! |
+| Array | mix | `"Hi, {name} v{0}!".format(["3.0", ["name","Godette"]])` | Hi, Godette v3.0! |
+| Array | no index | `"Hi, {} v{}!".format(["Godette", "3.0"], "{}")` | Hi, Godette v3.0! |
 
 Placeholders can also be customized when using `String.format`, here's some
 examples of that functionality.
 
-| **Type**        | **Example**                                        | **Result**       |
-|-----------------|----------------------------------------------------|------------------|
+| | | |
+|---|---|---|
+| **Type** | **Example** | **Result** |
 | Infix (default) | `"Hi, {0} v{1}".format(["Godette", "3.0"], "{_}")` | Hi, Godette v3.0 |
-| Postfix         | `"Hi, 0% v1%".format(["Godette", "3.0"], "_%")`    | Hi, Godette v3.0 |
-| Prefix          | `"Hi, %0 v%1".format(["Godette", "3.0"], "%_")`    | Hi, Godette v3.0 |
+| Postfix | `"Hi, 0% v1%".format(["Godette", "3.0"], "_%")` | Hi, Godette v3.0 |
+| Prefix | `"Hi, %0 v%1".format(["Godette", "3.0"], "%_")` | Hi, Godette v3.0 |
 
 Combining both the `String.format` method and the `%` operator could be useful, as
 `String.format` does not have a way to manipulate the representation of numbers.
 
-| **Example**                                                             | **Result**        |
-|-------------------------------------------------------------------------|-------------------|
+| | |
+|---|---|
+| **Example** | **Result** |
 | `"Hi, {0} v{version}".format({0:"Godette", "version":"%0.2f" % 3.114})` | Hi, Godette v3.11 |
 
 ## String concatenation
@@ -261,4 +266,4 @@ a better choice. In many cases, string concatenation is also less readable.
 
 #### NOTE
 In Godot's C++ code, GDScript format strings can be accessed using the
-`vformat()` helper function in the [Variant](../../../classes/class_variant.md#class-variant) header.
+`vformat()` helper function in the Variant header.

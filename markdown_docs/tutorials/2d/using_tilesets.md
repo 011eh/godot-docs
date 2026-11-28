@@ -3,16 +3,16 @@
 ## Introduction
 
 A tilemap is a grid of tiles used to create a game's layout. There are several
-benefits to using [TileMapLayer](../../classes/class_tilemaplayer.md#class-tilemaplayer) nodes to design your
+benefits to using TileMapLayer nodes to design your
 levels. First, they let you draw a layout by "painting" tiles onto a grid,
-which is much faster than placing individual [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d) nodes one by one. Second, they allow for larger levels
+which is much faster than placing individual Sprite2D nodes one by one. Second, they allow for larger levels
 because they are optimized for drawing large numbers of tiles.
 Finally, they allow you to add greater functionality to your tiles with
 collision, occlusion, and navigation shapes.
 
 To use TileMapLayer nodes, you will need to create a TileSet first. A TileSet is a
 collection of tiles that can be placed in a TileMapLayer node. After creating a
-TileSet, you will be able to place them [using the TileMap editor](using_tilemaps.md#doc-using-tilemaps).
+TileSet, you will be able to place them [using the TileMap editor](using_tilemaps.md).
 
 To follow this guide, you will need an image containing your tiles where every
 tile has the same size (large objects can be split into several tiles). This
@@ -29,9 +29,13 @@ We'll use this particular *tilesheet* from the set:
 
 ![Tilesheet example with 64×64 tiles](img/using_tilesets_kenney_abstract_platformer_tile_sheet.webp)
 
+*Tilesheet with 64×64 tiles. Credit: [Kenney](https://kenney.nl/assets/abstract-platformer)*
+
 Create a new **TileMapLayer** node, then select it and create a new TileSet resource in the inspector:
 
 ![Creating a new TileSet resource within the TileMapLayer node](img/using_tilesets_create_new_tileset.webp)
+
+*Creating a new TileSet resource within the TileMapLayer node*
 
 After creating the TileSet resource, click the value to unfold it in the
 inspector. The default tile shape is Square, but you can also choose Isometric,
@@ -46,6 +50,8 @@ Set the tile size to 64×64 in the inspector to match the example tilesheet:
 
 ![Setting the tile size to 64×64 to match the example tilesheet](img/using_tilesets_specify_size_then_edit.webp)
 
+*Setting the tile size to 64×64 to match the example tilesheet*
+
 If relying on automatic tiles creation (like we're about to do here), you must
 set the tile size **before** creating the *atlas*. The atlas will
 determine which tiles from the tilesheet can be added to a TileMapLayer node
@@ -56,6 +62,8 @@ tilesheet image onto the panel. You will be asked whether to create tiles
 automatically. Answer **Yes**:
 
 ![Automatically creating tiles based on tilesheet image content](img/using_tilesets_create_tiles_automatically.webp)
+
+*Automatically creating tiles based on tilesheet image content*
 
 This will automatically create tiles according to the tile size you specified
 earlier in the TileSet resource. This greatly speeds up initial tile setup.
@@ -70,8 +78,15 @@ you wish to remove:
 
 ![Using the Eraser tool to remove unwanted tiles from the TileSet atlas](img/using_tilesets_eraser_tool.webp)
 
+*Using the Eraser tool to remove unwanted tiles from the TileSet atlas*
+
 You can also right-click a tile and choose **Delete**, as an alternative to the
 Eraser tool.
+
+#### TIP
+Like in the 2D and TileMap editors, you can pan across the TileSet panel using
+the middle or right mouse buttons, and zoom using the mouse wheel or buttons in
+the top-left corner.
 
 If you wish to source tiles from several tilesheet images for a single TileSet,
 create additional atlases and assign textures to each of them before continuing.
@@ -81,6 +96,8 @@ tilesheets is recommended for better usability).
 You can adjust properties for the atlas in the middle column:
 
 ![Adjusting TileSet atlas properties in the dedicated inspector (part of the TileSet panel)](img/using_tilesets_properties.webp)
+
+*Adjusting TileSet atlas properties in the dedicated inspector (part of the TileSet panel)*
 
 The following properties can be adjusted on the atlas:
 
@@ -109,6 +126,8 @@ three vertical dots menu button at the top of the TileSet editor and choose
 
 ![Recreating tiles automatically after changing atlas properties](img/using_tilesets_recreate_tiles_automatically.webp)
 
+*Recreating tiles automatically after changing atlas properties*
+
 ### Using a collection of scenes
 
 You can also place actual *scenes* as tiles. This allows you to use
@@ -132,16 +151,22 @@ editor, and create a new **Scenes Collection** in the left column:
 
 ![Creating a scenes collection in the TileSet editor](img/using_tilesets_creating_scene_collection.webp)
 
+*Creating a scenes collection in the TileSet editor*
+
 After creating a scenes collection, you can enter a descriptive name for the
 scenes collection in the middle column if you wish. Select this scenes
 collection then create a new scene slot:
 
 ![Creating a scene tile after selecting the scenes collection in the TileSet editor](img/using_tilesets_scene_collection_create_scene_tile.webp)
 
+*Creating a scene tile after selecting the scenes collection in the TileSet editor*
+
 Select this scene slot in the right column, then use **Quick Load** (or
 **Load**) to load the scene file containing the particles:
 
 ![Creating a scene slot, then loading a scene file into it in the TileSet editor](img/using_tilesets_adding_scene_tile.webp)
+
+*Creating a scene slot, then loading a scene file into it in the TileSet editor*
 
 You now have a scene tile in your TileSet. Once you switch to the TileMap
 editor, you'll be able to select it from the scenes collection and paint it like
@@ -160,16 +185,34 @@ atlases, then choose **Open Atlas Merging Tool**:
 
 ![Opening the atlas merging tool after creating multiple atlases](img/using_tilesets_open_atlas_merging_tool.webp)
 
+*Opening the atlas merging tool after creating multiple atlases*
+
 This will open a dialog, in which you can select several atlases by holding
 `Shift` or `Ctrl` then clicking on multiple elements:
 
 ![Using the atlas merging tool dialog](img/using_tilesets_atlas_merging_tool_dialog.webp)
+
+*Using the atlas merging tool dialog*
 
 Choose **Merge** to merge the selected atlases into a single atlas image (which
 translates to a single atlas within the TileSet). The unmerged atlases will be
 removed within the TileSet, but *the original tilesheet images will be kept on
 the filesystem*. If you don't want the unmerged atlases to be removed from the
 TileSet resource, choose **Merge (Keep Original Atlases)** instead.
+
+#### TIP
+TileSet features a system of *tile proxies*. Tile proxies are a mapping
+table that allows notifying the TileMap using a given TileSet that a given
+set of tile identifiers should be replaced by another one.
+
+Tile proxies are automatically set up when merging different atlases, but
+they can also be set manually thanks to the **Manage Tile Proxies** dialog
+you can access using the "three vertical dots" menu mentioned above.
+
+Manually creating tile proxies may be useful when you changed an atlas ID or
+want to replace all tiles from an atlas by the ones from another atlas. Note
+that when editing a TileMap, you can replace all cells by their
+corresponding mapped value.
 
 ## Adding collision, navigation and occlusion to the TileSet
 
@@ -178,11 +221,11 @@ TileMapLayer node now, but it currently lacks any form of collision detection.
 This means the player and other objects could walk straight through the floor or
 walls.
 
-If you use [2D navigation](../navigation/navigation_introduction_2d.md#doc-navigation-overview-2d), you'll also need
+If you use [2D navigation](../navigation/navigation_introduction_2d.md), you'll also need
 to define navigation polygons for tiles to generate a navigation mesh that
 agents can use for pathfinding.
 
-Lastly, if you use [2D lights and shadows](2d_lights_and_shadows.md#doc-2d-lights-and-shadows) or GPUParticles2D, you may
+Lastly, if you use [2D lights and shadows](2d_lights_and_shadows.md) or GPUParticles2D, you may
 also want your TileSet to be able to cast shadows and collide with particles.
 This requires defining occluder polygons for "solid" tiles on the TileSet.
 
@@ -194,13 +237,19 @@ value in the inspector to edit it then unfold **Physics Layers** and choose
 
 ![Creating a physics layer in the TileSet resource inspector (within the TileMapLayer node)](img/using_tilesets_create_physics_layer.webp)
 
+*Creating a physics layer in the TileSet resource inspector (within the TileMapLayer node)*
+
 If you also need navigation support, now is a good time to create a navigation layer:
 
 ![Creating a navigation layer in the TileSet resource inspector (within the TileMapLayer node)](img/using_tilesets_create_navigation_layer.webp)
 
+*Creating a navigation layer in the TileSet resource inspector (within the TileMapLayer node)*
+
 If you need support for light polygon occluders, now is a good time to create an occlusion layer:
 
 ![Creating an occlusion layer in the TileSet resource inspector (within the TileMapLayer node)](img/using_tilesets_create_occlusion_layer.webp)
+
+*Creating an occlusion layer in the TileSet resource inspector (within the TileMapLayer node)*
 
 #### NOTE
 Future steps in this tutorial are tailored to creating collision polygons,
@@ -217,11 +266,15 @@ in the TileSet atlas inspector:
 
 ![Opening the collision editor while in Select mode](img/using_tilesets_selecting_collision_editor.webp)
 
+*Opening the collision editor while in Select mode*
+
 You can quickly create a rectangle collision shape by pressing `F` while
 the TileSet editor is focused. If the keyboard shortcut doesn't work, try
 clicking in the empty area around the polygon editor to focus it:
 
 ![Using default rectangle collision shape by pressing :kbd:`F`](img/using_tilesets_using_default_rectangle_collision.webp)
+
+*Using default rectangle collision shape by pressing `F`*
 
 In this tile collision editor, you have access to all the 2D polygon editing tools:
 
@@ -239,9 +292,21 @@ collision shape by removing one of the points:
 
 ![Creating a triangle collision shape by right-clicking one of the corners to remove it](img/using_tilesets_creating_triangle_collision.webp)
 
+*Creating a triangle collision shape by right-clicking one of the corners to remove it*
+
 You can also use the rectangle as a base for more complex shapes by adding more points:
 
 ![Drawing a custom collision for a complex tile shape](img/using_tilesets_drawing_custom_collision.webp)
+
+*Drawing a custom collision for a complex tile shape*
+
+#### TIP
+If you have a large tileset, specifying the collision for each tile
+individually could take a lot of time. This is especially true as TileMaps
+tend to have many tiles with common collision patterns (such as solid blocks
+or 45-degree slopes). To apply a similar collision shape to several tiles
+quickly, use functionality to
+assign properties to multiple tiles at once.
 
 ## Assigning custom metadata to the TileSet's tiles
 
@@ -256,7 +321,13 @@ that has different custom data, this can be done by creating an
 alternative tile and changing
 the custom data for the alternative tile only.
 
-![Creating a custom data layer in the TileSet resource inspector (within the TileMapLayer node)](img/using_tilesets_create_custom_data_layer.webp)![Example of configured custom data layers with game-specific properties](img/using_tilesets_custom_data_layers_example.webp)
+![Creating a custom data layer in the TileSet resource inspector (within the TileMapLayer node)](img/using_tilesets_create_custom_data_layer.webp)
+
+*Creating a custom data layer in the TileSet resource inspector (within the TileMapLayer node)*
+
+![Example of configured custom data layers with game-specific properties](img/using_tilesets_custom_data_layers_example.webp)
+
+*Example of configured custom data layers with game-specific properties*
 
 You can reorder custom data without breaking existing metadata: the TileSet
 editor will update automatically after reordering custom data properties.
@@ -267,10 +338,14 @@ to `false`:
 
 ![Editing custom data in the TileSet editor while in Select mode](img/using_tilesets_edit_custom_data.webp)
 
+*Editing custom data in the TileSet editor while in Select mode*
+
 Tile property painting
 can also be used for custom data:
 
 ![Assigning custom data in the TileSet editor using tile property painting](img/using_tilesets_paint_custom_data.webp)
+
+*Assigning custom data in the TileSet editor using tile property painting*
 
 ## Creating terrain sets (autotiling)
 
@@ -307,9 +382,13 @@ Select the TileMapLayer node, go to the inspector and create a new terrain set w
 
 ![Creating a terrain set in the TileSet resource inspector (within the TileMapLayer node)](img/using_tilesets_create_terrain_set.webp)
 
+*Creating a terrain set in the TileSet resource inspector (within the TileMapLayer node)*
+
 After creating a terrain set, you **must** create one or more terrains *within* the terrain set:
 
 ![Creating a terrain within the terrain set](img/using_tilesets_create_terrain.webp)
+
+*Creating a terrain within the terrain set*
 
 In the TileSet editor, switch to Select mode and click a tile. In the middle
 column, unfold the **Terrains** section then assign a terrain set ID and a
@@ -322,6 +401,8 @@ Terrain set IDs and terrain IDs are independent from each other. They also
 start from `0`, not `1`.
 
 ![Configuring terrain on a single tile in the TileSet editor's Select mode](img/using_tilesets_configure_terrain_on_tile.webp)
+
+*Configuring terrain on a single tile in the TileSet editor's Select mode*
 
 After doing so, you can now configure the **Terrain Peering Bits** section which
 becomes visible in the middle column. The peering bits determine which tile will
@@ -336,9 +417,17 @@ if there is empty space on top of it (including diagonally).
 
 ![Configuring terrain peering bits on a single tile in the TileSet editor's Select mode](img/using_tilesets_configure_terrain_peering_bits.webp)
 
+*Configuring terrain peering bits on a single tile in the TileSet editor's Select mode*
+
 An example configuration for a full tilesheet may look as follows:
 
-![Example full tilesheet for a sidescrolling game](img/using_tilesets_terrain_example_tilesheet.webp)![Example full tilesheet for a sidescrolling game with terrain peering bits visible](img/using_tilesets_terrain_example_tilesheet_configuration.webp)
+![Example full tilesheet for a sidescrolling game](img/using_tilesets_terrain_example_tilesheet.webp)
+
+*Example full tilesheet for a sidescrolling game*
+
+![Example full tilesheet for a sidescrolling game with terrain peering bits visible](img/using_tilesets_terrain_example_tilesheet_configuration.webp)
+
+*Example full tilesheet for a sidescrolling game with terrain peering bits visible*
 
 ## Assigning properties to multiple tiles at once
 
@@ -366,6 +455,8 @@ property's value on all tiles in the atlas after editing a property:
 
 ![Selecting multiple tiles using the Select mode, then applying properties](img/using_tilesets_select_and_set_tile_properties.webp)
 
+*Selecting multiple tiles using the Select mode, then applying properties*
+
 ### Using tile property painting
 
 If you wish to apply a single property to several tiles at once,
@@ -377,10 +468,14 @@ to "paint" properties onto tiles.
 
 ![Painting tile properties using the TileSet editor](img/using_tilesets_paint_tile_properties.webp)
 
+*Painting tile properties using the TileSet editor*
+
 Tile property painting is especially useful with properties that are
 time-consuming to set manually, such as collision shapes:
 
 ![Painting a collision polygon, then left-clicking tiles to apply it](img/using_tilesets_paint_tile_properties_collision.webp)
+
+*Painting a collision polygon, then left-clicking tiles to apply it*
 
 ## Creating alternative tiles
 
@@ -389,10 +484,18 @@ atlas), but configured in different ways. For example, you may want to use the
 same tile image, but rotated, flipped, or modulated with a different color. This
 can be done using *alternative tiles*.
 
+#### TIP
+Since Godot 4.2, you don't have to create alternative tiles to rotate or
+flip tiles anymore. You can rotate any tile while placing it in the
+TileMap editor by using the rotation/flip buttons in the TileMap editor
+toolbar.
+
 To create an alternative tile, right-click a base tile in the atlas displayed by
 the TileSet editor, then choose **Create an Alternative Tile**:
 
 ![Creating an alternative tile by right-clicking a base tile in the TileSet editor](img/using_tilesets_create_alternative_tile.webp)
+
+*Creating an alternative tile by right-clicking a base tile in the TileSet editor*
 
 If currently in Select mode, the alternative tile will already be selected
 for editing. If not currently in Select mode, you can still create alternative
@@ -404,6 +507,8 @@ as alternative tiles always appear on the right of base tiles of a given atlas
 in the TileSet editor:
 
 ![Configuring an alternative tile after clicking it in the TileSet editor](img/using_tilesets_configure_alternative_tile.webp)
+
+*Configuring an alternative tile after clicking it in the TileSet editor*
 
 After selecting an alternative tile, you can change any properties using the
 middle column like you would on a base tile. However, the list of exposed

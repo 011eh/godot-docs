@@ -1,14 +1,14 @@
 # VideoStream
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VideoStreamTheora](class_videostreamtheora.md#class-videostreamtheora)
+**Inherited By:** VideoStreamTheora
 
 Base resource for video streams.
 
 ## Description
 
-Base resource type for all video streams. Classes that derive from **VideoStream** can all be used as resource types to play back videos in [VideoStreamPlayer](class_videostreamplayer.md#class-videostreamplayer).
+Base resource type for all video streams. Classes that derive from **VideoStream** can all be used as resource types to play back videos in VideoStreamPlayer.
 
 ## Tutorials
 
@@ -17,31 +17,33 @@ Base resource type for all video streams. Classes that derive from **VideoStream
 
 ## Properties
 
-| [String](class_string.md#class-string)   | file   | `""`   |
-|------------------------------------------|--------------------------------------------|--------|
+| | | |
+|---|---|---|
+| String | file | `""` |
 
 ## Methods
 
-| [VideoStreamPlayback](class_videostreamplayback.md#class-videostreamplayback)   | \_instantiate_playback()     |
-|---------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| VideoStreamPlayback | \_instantiate_playback() virtual required |
 
 ---
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **file** = `""`
+String **file** = `""`
 
--  **set_file**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_file**()
+- void **set_file**(value: String)
+- String **get_file**()
 
 The video file path or URI that this **VideoStream** resource handles.
 
-For [VideoStreamTheora](class_videostreamtheora.md#class-videostreamtheora), this filename should be an Ogg Theora video file with the `.ogv` extension.
+For VideoStreamTheora, this filename should be an Ogg Theora video file with the `.ogv` extension.
 
 ---
 
 ## Method Descriptions
 
-[VideoStreamPlayback](class_videostreamplayback.md#class-videostreamplayback) **\_instantiate_playback**()
+VideoStreamPlayback **\_instantiate_playback**() virtual required
 
-Called when the video starts playing, to initialize and return a subclass of [VideoStreamPlayback](class_videostreamplayback.md#class-videostreamplayback).
+Called when the video starts playing, to initialize and return a subclass of VideoStreamPlayback.

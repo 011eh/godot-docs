@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 This page describes how to compile iOS export template binaries from source.
-If you're looking to export your project to iOS instead, read [Exporting for iOS](../../../tutorials/export/exporting_for_ios.md#doc-exporting-for-ios).
+If you're looking to export your project to iOS instead, read [Exporting for iOS](../../../tutorials/export/exporting_for_ios.md).
 
 ## Requirements
 
@@ -37,10 +37,10 @@ sudo port install scons
 
 #### SEE ALSO
 To get the Godot source code for compiling, see
-[Getting the source](getting_source.md#doc-getting-source).
+[Getting the source](getting_source.md).
 
 For a general overview of SCons usage for Godot, see
-[Introduction to the buildsystem](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+[Introduction to the buildsystem](introduction_to_the_buildsystem.md).
 
 ## Compiling
 
@@ -77,7 +77,7 @@ directly on an Apple Silicon Mac without iOS simulator limitations.
 ## Run
 
 To run on a device, follow these instructions:
-[Exporting for iOS](../../../tutorials/export/exporting_for_ios.md#doc-exporting-for-ios).
+[Exporting for iOS](../../../tutorials/export/exporting_for_ios.md).
 
 iOS exports can run directly on an Apple Silicon Mac. To run exported iOS project
 on Mac, open exported project in Xcode and select `My Mac` in the `Run Destinations`

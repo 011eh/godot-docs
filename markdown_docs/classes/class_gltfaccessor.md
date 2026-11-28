@@ -1,6 +1,6 @@
 # GLTFAccessor
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 Represents a glTF accessor.
 
@@ -8,7 +8,7 @@ Represents a glTF accessor.
 
 GLTFAccessor is a data structure representing a glTF `accessor` that would be found in the `"accessors"` array. A buffer is a blob of binary data. A buffer view is a slice of a buffer. An accessor is a typed interpretation of the data in a buffer view.
 
-Most custom data stored in glTF does not need accessors, only buffer views (see [GLTFBufferView](class_gltfbufferview.md#class-gltfbufferview)). Accessors are for more advanced use cases such as interleaved mesh data encoded for the GPU.
+Most custom data stored in glTF does not need accessors, only buffer views (see GLTFBufferView). Accessors are for more advanced use cases such as interleaved mesh data encoded for the GPU.
 
 ## Tutorials
 
@@ -17,28 +17,30 @@ Most custom data stored in glTF does not need accessors, only buffer views (see 
 
 ## Properties
 
-| GLTFAccessorType                    | accessor_type                                 | `0`                    |
-|----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|------------------------|
-| [int](class_int.md#class-int)                                              | buffer_view                                     | `-1`                   |
-| [int](class_int.md#class-int)                                              | byte_offset                                     | `0`                    |
-| GLTFComponentType                  | component_type                               | `0`                    |
-| [int](class_int.md#class-int)                                              | count                                                 | `0`                    |
-| [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) | max                                                     | `PackedFloat64Array()` |
-| [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) | min                                                     | `PackedFloat64Array()` |
-| [bool](class_bool.md#class-bool)                                           | normalized                                       | `false`                |
-| [int](class_int.md#class-int)                                              | sparse_count                                   | `0`                    |
-| [int](class_int.md#class-int)                                              | sparse_indices_buffer_view       | `0`                    |
-| [int](class_int.md#class-int)                                              | sparse_indices_byte_offset       | `0`                    |
-| GLTFComponentType                  | sparse_indices_component_type | `0`                    |
-| [int](class_int.md#class-int)                                              | sparse_values_buffer_view         | `0`                    |
-| [int](class_int.md#class-int)                                              | sparse_values_byte_offset         | `0`                    |
-| [int](class_int.md#class-int)                                              | type                                                   |                        |
+| | | |
+|---|---|---|
+| GLTFAccessorType | accessor_type | `0` |
+| int | buffer_view | `-1` |
+| int | byte_offset | `0` |
+| GLTFComponentType | component_type | `0` |
+| int | count | `0` |
+| PackedFloat64Array | max | `PackedFloat64Array()` |
+| PackedFloat64Array | min | `PackedFloat64Array()` |
+| bool | normalized | `false` |
+| int | sparse_count | `0` |
+| int | sparse_indices_buffer_view | `0` |
+| int | sparse_indices_byte_offset | `0` |
+| GLTFComponentType | sparse_indices_component_type | `0` |
+| int | sparse_values_buffer_view | `0` |
+| int | sparse_values_byte_offset | `0` |
+| int | type | |
 
 ## Methods
 
-| GLTFAccessor                | from_dictionary(dictionary: [Dictionary](class_dictionary.md#class-dictionary))    |
-|----------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| [Dictionary](class_dictionary.md#class-dictionary) | to_dictionary()                                                                      |
+| | |
+|---|---|
+| GLTFAccessor | from_dictionary(dictionary: Dictionary) static |
+| Dictionary | to_dictionary() const |
 
 ---
 
@@ -132,26 +134,26 @@ Component type "UNSIGNED_LONG". The value is `0x140F` which comes from OpenGL. T
 
 GLTFAccessorType **accessor_type** = `0`
 
--  **set_accessor_type**(value: GLTFAccessorType)
+- void **set_accessor_type**(value: GLTFAccessorType)
 - GLTFAccessorType **get_accessor_type**()
 
 The glTF accessor type, as an enum.
 
 ---
 
-[int](class_int.md#class-int) **buffer_view** = `-1`
+int **buffer_view** = `-1`
 
--  **set_buffer_view**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_buffer_view**()
+- void **set_buffer_view**(value: int)
+- int **get_buffer_view**()
 
 The index of the buffer view this accessor is referencing. If `-1`, this accessor is not referencing any buffer view.
 
 ---
 
-[int](class_int.md#class-int) **byte_offset** = `0`
+int **byte_offset** = `0`
 
--  **set_byte_offset**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_byte_offset**()
+- void **set_byte_offset**(value: int)
+- int **get_byte_offset**()
 
 The offset relative to the start of the buffer view in bytes.
 
@@ -159,75 +161,75 @@ The offset relative to the start of the buffer view in bytes.
 
 GLTFComponentType **component_type** = `0`
 
--  **set_component_type**(value: GLTFComponentType)
+- void **set_component_type**(value: GLTFComponentType)
 - GLTFComponentType **get_component_type**()
 
 The glTF component type as an enum. See GLTFComponentType for possible values. Within the core glTF specification, a value of 5125 or "UNSIGNED_INT" must not be used for any accessor that is not referenced by mesh.primitive.indices.
 
 ---
 
-[int](class_int.md#class-int) **count** = `0`
+int **count** = `0`
 
--  **set_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_count**()
+- void **set_count**(value: int)
+- int **get_count**()
 
 The number of elements referenced by this accessor.
 
 ---
 
-[PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) **max** = `PackedFloat64Array()`
+PackedFloat64Array **max** = `PackedFloat64Array()`
 
--  **set_max**(value: [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array))
-- [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) **get_max**()
+- void **set_max**(value: PackedFloat64Array)
+- PackedFloat64Array **get_max**()
 
 Maximum value of each component in this accessor.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedFloat64Array for more details.
 
 ---
 
-[PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) **min** = `PackedFloat64Array()`
+PackedFloat64Array **min** = `PackedFloat64Array()`
 
--  **set_min**(value: [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array))
-- [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) **get_min**()
+- void **set_min**(value: PackedFloat64Array)
+- PackedFloat64Array **get_min**()
 
 Minimum value of each component in this accessor.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedFloat64Array for more details.
 
 ---
 
-[bool](class_bool.md#class-bool) **normalized** = `false`
+bool **normalized** = `false`
 
--  **set_normalized**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_normalized**()
+- void **set_normalized**(value: bool)
+- bool **get_normalized**()
 
 Specifies whether integer data values are normalized before usage.
 
 ---
 
-[int](class_int.md#class-int) **sparse_count** = `0`
+int **sparse_count** = `0`
 
--  **set_sparse_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sparse_count**()
+- void **set_sparse_count**(value: int)
+- int **get_sparse_count**()
 
 Number of deviating accessor values stored in the sparse array.
 
 ---
 
-[int](class_int.md#class-int) **sparse_indices_buffer_view** = `0`
+int **sparse_indices_buffer_view** = `0`
 
--  **set_sparse_indices_buffer_view**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sparse_indices_buffer_view**()
+- void **set_sparse_indices_buffer_view**(value: int)
+- int **get_sparse_indices_buffer_view**()
 
 The index of the buffer view with sparse indices. The referenced buffer view MUST NOT have its target or byteStride properties defined. The buffer view and the optional byteOffset MUST be aligned to the componentType byte length.
 
 ---
 
-[int](class_int.md#class-int) **sparse_indices_byte_offset** = `0`
+int **sparse_indices_byte_offset** = `0`
 
--  **set_sparse_indices_byte_offset**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sparse_indices_byte_offset**()
+- void **set_sparse_indices_byte_offset**(value: int)
+- int **get_sparse_indices_byte_offset**()
 
 The offset relative to the start of the buffer view in bytes.
 
@@ -235,50 +237,50 @@ The offset relative to the start of the buffer view in bytes.
 
 GLTFComponentType **sparse_indices_component_type** = `0`
 
--  **set_sparse_indices_component_type**(value: GLTFComponentType)
+- void **set_sparse_indices_component_type**(value: GLTFComponentType)
 - GLTFComponentType **get_sparse_indices_component_type**()
 
 The indices component data type as an enum. Possible values are 5121 for "UNSIGNED_BYTE", 5123 for "UNSIGNED_SHORT", and 5125 for "UNSIGNED_INT".
 
 ---
 
-[int](class_int.md#class-int) **sparse_values_buffer_view** = `0`
+int **sparse_values_buffer_view** = `0`
 
--  **set_sparse_values_buffer_view**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sparse_values_buffer_view**()
+- void **set_sparse_values_buffer_view**(value: int)
+- int **get_sparse_values_buffer_view**()
 
 The index of the bufferView with sparse values. The referenced buffer view MUST NOT have its target or byteStride properties defined.
 
 ---
 
-[int](class_int.md#class-int) **sparse_values_byte_offset** = `0`
+int **sparse_values_byte_offset** = `0`
 
--  **set_sparse_values_byte_offset**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sparse_values_byte_offset**()
+- void **set_sparse_values_byte_offset**(value: int)
+- int **get_sparse_values_byte_offset**()
 
 The offset relative to the start of the bufferView in bytes.
 
 ---
 
-[int](class_int.md#class-int) **type**
+int **type**
 
--  **set_type**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_type**()
+- void **set_type**(value: int)
+- int **get_type**()
 
 **Deprecated:** Use accessor_type instead.
 
-The glTF accessor type, as an [int](class_int.md#class-int). Possible values are `0` for "SCALAR", `1` for "VEC2", `2` for "VEC3", `3` for "VEC4", `4` for "MAT2", `5` for "MAT3", and `6` for "MAT4".
+The glTF accessor type, as an int. Possible values are `0` for "SCALAR", `1` for "VEC2", `2` for "VEC3", `3` for "VEC4", `4` for "MAT2", `5` for "MAT3", and `6` for "MAT4".
 
 ---
 
 ## Method Descriptions
 
-GLTFAccessor **from_dictionary**(dictionary: [Dictionary](class_dictionary.md#class-dictionary))
+GLTFAccessor **from_dictionary**(dictionary: Dictionary) static
 
-Creates a new GLTFAccessor instance by parsing the given [Dictionary](class_dictionary.md#class-dictionary).
+Creates a new GLTFAccessor instance by parsing the given Dictionary.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **to_dictionary**()
+Dictionary **to_dictionary**() const
 
-Serializes this GLTFAccessor instance into a [Dictionary](class_dictionary.md#class-dictionary).
+Serializes this GLTFAccessor instance into a Dictionary.

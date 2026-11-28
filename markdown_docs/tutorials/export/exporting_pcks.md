@@ -47,11 +47,11 @@ The PCK/ZIP files can even be an entirely different Godot project, which the
 original game loads in at runtime.
 
 It is possible to load both PCK and ZIP files as additional packs at the same time.
-See [PCK versus ZIP pack file formats](exporting_projects.md#doc-exporting-projects-pck-versus-zip) for a comparison of the two formats.
+See [PCK versus ZIP pack file formats](exporting_projects.md) for a comparison of the two formats.
 
 #### SEE ALSO
 If you want to load loose files at runtime (not packed in a PCK or ZIP by Godot),
-consider using [Runtime file loading and saving](../io/runtime_file_loading_and_saving.md#doc-runtime-loading-and-saving) instead.
+consider using [Runtime file loading and saving](../io/runtime_file_loading_and_saving.md) instead.
 This is useful for loading user-generated content that is not made with Godot,
 without requiring users to pack their mods into a specific file format.
 
@@ -71,7 +71,7 @@ system has become compromised.
 Take this into consideration when determining how to use PCK files in a project.
 For situations where you have a patching system via a launcher, consider using
 asymmetric cryptography. You could store the public key in the main PCK, and sign
-patch or expansion PCK files with the private key. See the [Crypto](../../classes/class_crypto.md#class-crypto) class
+patch or expansion PCK files with the private key. See the Crypto class
 for more information.
 
 ## Copyright concerns
@@ -87,9 +87,9 @@ In order to pack all resources of a project into a PCK file, open the project
 and go to Project > Export, select an export preset, and click on
 Export PCK/ZIP.
 
-![image](img/export_pck.webp)
+![](img/export_pck.webp)
 
-Another method would be to [export from the command line](../editor/command_line_tutorial.md#doc-command-line-tutorial-exporting)
+Another method would be to [export from the command line](../editor/command_line_tutorial.md)
 with `--export-pack`. The output file must with a `.pck` or `.zip`
 file extension. The export process will build that type of file for the
 chosen platform.
@@ -207,7 +207,7 @@ file of this kind can fix the content of a previously loaded PCK/ZIP
 (therefore, the order in which packs are loaded matters).
 
 To opt out of this behavior, pass `false` as the second argument to
-[ProjectSettings.load_resource_pack()](../../classes/class_projectsettings.md#class-projectsettings-method-load-resource-pack).
+ProjectSettings.load_resource_pack().
 
 #### NOTE
 For a C# project, you need to build the DLL and place it in the project directory first.
@@ -219,12 +219,12 @@ Then, before loading the resource pack, you need to load its DLL as follows:
 If you are loading a resource pack and are not noticing any changes, it may be
 due to the pack being loaded too late. This is particularly the case with menu
 scenes that may preload other scenes using
-[preload()](../../classes/class_@gdscript.md#class-gdscript-method-preload). This means that loading
+preload(). This means that loading
 a pack in the menu will not affect the other scene that was already preloaded.
 
 To avoid this, you need to load the pack as early as possible.
-To do so, create a new [autoload](../scripting/singletons_autoload.md#doc-singletons-autoload) script and
-call [ProjectSettings.load_resource_pack()](../../classes/class_projectsettings.md#class-projectsettings-method-load-resource-pack)
+To do so, create a new [autoload](../scripting/singletons_autoload.md) script and
+call ProjectSettings.load_resource_pack()
 in the autoload script's `_init()` function, rather than `_enter_tree()`
 or `_ready()`.
 
@@ -246,6 +246,6 @@ its scripts, then one of two things has to be done.
      build of the engine or have access to one (distributed alongside or
      perhaps in the original game's files). The tool can then use the Godot
      executable to export a PCK file from the command line with
-     [OS.execute()](../../classes/class_os.md#class-os-method-execute). The game itself shouldn't
+     OS.execute(). The game itself shouldn't
      use a tool-build of the engine (for security), so it's best to keep
      the modding tool and game separate.

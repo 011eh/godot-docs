@@ -1,41 +1,43 @@
 # TextureProgressBar
 
-**Inherits:** [Range](class_range.md#class-range) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Range **<** Control **<** CanvasItem **<** Node **<** Object
 
 Texture-based progress bar. Useful for loading screens and life or stamina bars.
 
 ## Description
 
-TextureProgressBar works like [ProgressBar](class_progressbar.md#class-progressbar), but uses up to 3 textures instead of Godot's [Theme](class_theme.md#class-theme) resource. It can be used to create horizontal, vertical and radial progress bars.
+TextureProgressBar works like ProgressBar, but uses up to 3 textures instead of Godot's Theme resource. It can be used to create horizontal, vertical and radial progress bars.
 
 ## Properties
 
-| [int](class_int.md#class-int)                            | fill_mode                             | `0`                                                                                    |
-|----------------------------------------------------------|---------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| [MouseFilter](class_control.md#enum-control-mousefilter) | mouse_filter                                                                          | `1` (overrides [Control](class_control.md#class-control-property-mouse-filter))        |
-| [bool](class_bool.md#class-bool)                         | nine_patch_stretch           | `false`                                                                                |
-| [Vector2](class_vector2.md#class-vector2)                | radial_center_offset       | `Vector2(0, 0)`                                                                        |
-| [float](class_float.md#class-float)                      | radial_fill_degrees         | `360.0`                                                                                |
-| [float](class_float.md#class-float)                      | radial_initial_angle       | `0.0`                                                                                  |
-| [[SizeFlags](class_control.md#enum-control-sizeflags)]   | size_flags_vertical                                                                   | `1` (overrides [Control](class_control.md#class-control-property-size-flags-vertical)) |
-| [float](class_float.md#class-float)                      | step                                                                                  | `1.0` (overrides [Range](class_range.md#class-range-property-step))                    |
-| [int](class_int.md#class-int)                            | stretch_margin_bottom     | `0`                                                                                    |
-| [int](class_int.md#class-int)                            | stretch_margin_left         | `0`                                                                                    |
-| [int](class_int.md#class-int)                            | stretch_margin_right       | `0`                                                                                    |
-| [int](class_int.md#class-int)                            | stretch_margin_top           | `0`                                                                                    |
-| [Texture2D](class_texture2d.md#class-texture2d)          | texture_over                       |                                                                                        |
-| [Texture2D](class_texture2d.md#class-texture2d)          | texture_progress               |                                                                                        |
-| [Vector2](class_vector2.md#class-vector2)                | texture_progress_offset | `Vector2(0, 0)`                                                                        |
-| [Texture2D](class_texture2d.md#class-texture2d)          | texture_under                     |                                                                                        |
-| [Color](class_color.md#class-color)                      | tint_over                             | `Color(1, 1, 1, 1)`                                                                    |
-| [Color](class_color.md#class-color)                      | tint_progress                     | `Color(1, 1, 1, 1)`                                                                    |
-| [Color](class_color.md#class-color)                      | tint_under                           | `Color(1, 1, 1, 1)`                                                                    |
+| | | |
+|---|---|---|
+| int | fill_mode | `0` |
+| MouseFilter | mouse_filter | `1` (overrides Control) |
+| bool | nine_patch_stretch | `false` |
+| Vector2 | radial_center_offset | `Vector2(0, 0)` |
+| float | radial_fill_degrees | `360.0` |
+| float | radial_initial_angle | `0.0` |
+| BitField[SizeFlags] | size_flags_vertical | `1` (overrides Control) |
+| float | step | `1.0` (overrides Range) |
+| int | stretch_margin_bottom | `0` |
+| int | stretch_margin_left | `0` |
+| int | stretch_margin_right | `0` |
+| int | stretch_margin_top | `0` |
+| Texture2D | texture_over | |
+| Texture2D | texture_progress | |
+| Vector2 | texture_progress_offset | `Vector2(0, 0)` |
+| Texture2D | texture_under | |
+| Color | tint_over | `Color(1, 1, 1, 1)` |
+| Color | tint_progress | `Color(1, 1, 1, 1)` |
+| Color | tint_under | `Color(1, 1, 1, 1)` |
 
 ## Methods
 
-| [int](class_int.md#class-int)   | get_stretch_margin(margin: [Side](class_@globalscope.md#enum-globalscope-side))                                       |
-|---------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                 | set_stretch_margin(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| int | get_stretch_margin(margin: Side) const |
+| void | set_stretch_margin(margin: Side, value: int) |
 
 ---
 
@@ -83,28 +85,28 @@ Turns the node into a radial bar. The texture_progress fills radially from the c
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **fill_mode** = `0`
+int **fill_mode** = `0`
 
--  **set_fill_mode**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_fill_mode**()
+- void **set_fill_mode**(value: int)
+- int **get_fill_mode**()
 
 The fill direction. See FillMode for possible values.
 
 ---
 
-[bool](class_bool.md#class-bool) **nine_patch_stretch** = `false`
+bool **nine_patch_stretch** = `false`
 
--  **set_nine_patch_stretch**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_nine_patch_stretch**()
+- void **set_nine_patch_stretch**(value: bool)
+- bool **get_nine_patch_stretch**()
 
-If `true`, Godot treats the bar's textures like in [NinePatchRect](class_ninepatchrect.md#class-ninepatchrect). Use the `stretch_margin_*` properties like stretch_margin_bottom to set up the nine patch's 3×3 grid. When using a radial fill_mode, this setting will only enable stretching for texture_progress, while texture_under and texture_over will be treated like in [NinePatchRect](class_ninepatchrect.md#class-ninepatchrect).
+If `true`, Godot treats the bar's textures like in NinePatchRect. Use the `stretch_margin_*` properties like stretch_margin_bottom to set up the nine patch's 3×3 grid. When using a radial fill_mode, this setting will only enable stretching for texture_progress, while texture_under and texture_over will be treated like in NinePatchRect.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **radial_center_offset** = `Vector2(0, 0)`
+Vector2 **radial_center_offset** = `Vector2(0, 0)`
 
--  **set_radial_center_offset**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_radial_center_offset**()
+- void **set_radial_center_offset**(value: Vector2)
+- Vector2 **get_radial_center_offset**()
 
 Offsets texture_progress if fill_mode is FILL_CLOCKWISE, FILL_COUNTER_CLOCKWISE, or FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE.
 
@@ -112,21 +114,21 @@ Offsets texture_progress if fill_mode is FILL_CLOCKWISE, FILL_COUNTER_CLOCKWISE,
 
 ---
 
-[float](class_float.md#class-float) **radial_fill_degrees** = `360.0`
+float **radial_fill_degrees** = `360.0`
 
--  **set_fill_degrees**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fill_degrees**()
+- void **set_fill_degrees**(value: float)
+- float **get_fill_degrees**()
 
 Upper limit for the fill of texture_progress if fill_mode is FILL_CLOCKWISE, FILL_COUNTER_CLOCKWISE, or FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE. When the node's `value` is equal to its `max_value`, the texture fills up to this angle.
 
-See [Range.value](class_range.md#class-range-property-value), [Range.max_value](class_range.md#class-range-property-max-value).
+See Range.value, Range.max_value.
 
 ---
 
-[float](class_float.md#class-float) **radial_initial_angle** = `0.0`
+float **radial_initial_angle** = `0.0`
 
--  **set_radial_initial_angle**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radial_initial_angle**()
+- void **set_radial_initial_angle**(value: float)
+- float **get_radial_initial_angle**()
 
 Starting angle for the fill of texture_progress if fill_mode is FILL_CLOCKWISE, FILL_COUNTER_CLOCKWISE, or FILL_CLOCKWISE_AND_COUNTER_CLOCKWISE. When the node's `value` is equal to its `min_value`, the texture doesn't show up at all. When the `value` increases, the texture fills and tends towards radial_fill_degrees.
 
@@ -134,102 +136,102 @@ Starting angle for the fill of texture_progress if fill_mode is FILL_CLOCKWISE, 
 
 ---
 
-[int](class_int.md#class-int) **stretch_margin_bottom** = `0`
+int **stretch_margin_bottom** = `0`
 
--  **set_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_stretch_margin**(margin: Side, value: int)
+- int **get_stretch_margin**(margin: Side) const
 
 The height of the 9-patch's bottom row. A margin of 16 means the 9-slice's bottom corners and side will have a height of 16 pixels. You can set all 4 margin values individually to create panels with non-uniform borders. Only effective if nine_patch_stretch is `true`.
 
 ---
 
-[int](class_int.md#class-int) **stretch_margin_left** = `0`
+int **stretch_margin_left** = `0`
 
--  **set_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_stretch_margin**(margin: Side, value: int)
+- int **get_stretch_margin**(margin: Side) const
 
 The width of the 9-patch's left column. Only effective if nine_patch_stretch is `true`.
 
 ---
 
-[int](class_int.md#class-int) **stretch_margin_right** = `0`
+int **stretch_margin_right** = `0`
 
--  **set_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_stretch_margin**(margin: Side, value: int)
+- int **get_stretch_margin**(margin: Side) const
 
 The width of the 9-patch's right column. Only effective if nine_patch_stretch is `true`.
 
 ---
 
-[int](class_int.md#class-int) **stretch_margin_top** = `0`
+int **stretch_margin_top** = `0`
 
--  **set_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_stretch_margin**(margin: Side, value: int)
+- int **get_stretch_margin**(margin: Side) const
 
 The height of the 9-patch's top row. Only effective if nine_patch_stretch is `true`.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture_over**
+Texture2D **texture_over**
 
--  **set_over_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_over_texture**()
+- void **set_over_texture**(value: Texture2D)
+- Texture2D **get_over_texture**()
 
-[Texture2D](class_texture2d.md#class-texture2d) that draws over the progress bar. Use it to add highlights or an upper-frame that hides part of texture_progress.
-
----
-
-[Texture2D](class_texture2d.md#class-texture2d) **texture_progress**
-
--  **set_progress_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_progress_texture**()
-
-[Texture2D](class_texture2d.md#class-texture2d) that clips based on the node's `value` and fill_mode. As `value` increased, the texture fills up. It shows entirely when `value` reaches `max_value`. It doesn't show at all if `value` is equal to `min_value`.
-
-The `value` property comes from [Range](class_range.md#class-range). See [Range.value](class_range.md#class-range-property-value), [Range.min_value](class_range.md#class-range-property-min-value), [Range.max_value](class_range.md#class-range-property-max-value).
+Texture2D that draws over the progress bar. Use it to add highlights or an upper-frame that hides part of texture_progress.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **texture_progress_offset** = `Vector2(0, 0)`
+Texture2D **texture_progress**
 
--  **set_texture_progress_offset**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_texture_progress_offset**()
+- void **set_progress_texture**(value: Texture2D)
+- Texture2D **get_progress_texture**()
+
+Texture2D that clips based on the node's `value` and fill_mode. As `value` increased, the texture fills up. It shows entirely when `value` reaches `max_value`. It doesn't show at all if `value` is equal to `min_value`.
+
+The `value` property comes from Range. See Range.value, Range.min_value, Range.max_value.
+
+---
+
+Vector2 **texture_progress_offset** = `Vector2(0, 0)`
+
+- void **set_texture_progress_offset**(value: Vector2)
+- Vector2 **get_texture_progress_offset**()
 
 The offset of texture_progress. Useful for texture_over and texture_under with fancy borders, to avoid transparent margins in your progress texture.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture_under**
+Texture2D **texture_under**
 
--  **set_under_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_under_texture**()
+- void **set_under_texture**(value: Texture2D)
+- Texture2D **get_under_texture**()
 
-[Texture2D](class_texture2d.md#class-texture2d) that draws under the progress bar. The bar's background.
-
----
-
-[Color](class_color.md#class-color) **tint_over** = `Color(1, 1, 1, 1)`
-
--  **set_tint_over**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_tint_over**()
-
-Multiplies the color of the bar's texture_over texture. The effect is similar to [CanvasItem.modulate](class_canvasitem.md#class-canvasitem-property-modulate), except it only affects this specific texture instead of the entire node.
+Texture2D that draws under the progress bar. The bar's background.
 
 ---
 
-[Color](class_color.md#class-color) **tint_progress** = `Color(1, 1, 1, 1)`
+Color **tint_over** = `Color(1, 1, 1, 1)`
 
--  **set_tint_progress**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_tint_progress**()
+- void **set_tint_over**(value: Color)
+- Color **get_tint_over**()
+
+Multiplies the color of the bar's texture_over texture. The effect is similar to CanvasItem.modulate, except it only affects this specific texture instead of the entire node.
+
+---
+
+Color **tint_progress** = `Color(1, 1, 1, 1)`
+
+- void **set_tint_progress**(value: Color)
+- Color **get_tint_progress**()
 
 Multiplies the color of the bar's texture_progress texture.
 
 ---
 
-[Color](class_color.md#class-color) **tint_under** = `Color(1, 1, 1, 1)`
+Color **tint_under** = `Color(1, 1, 1, 1)`
 
--  **set_tint_under**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_tint_under**()
+- void **set_tint_under**(value: Color)
+- Color **get_tint_under**()
 
 Multiplies the color of the bar's texture_under texture.
 
@@ -237,12 +239,12 @@ Multiplies the color of the bar's texture_under texture.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side))
+int **get_stretch_margin**(margin: Side) const
 
 Returns the stretch margin with the specified index. See stretch_margin_bottom and related properties.
 
 ---
 
- **set_stretch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
+void **set_stretch_margin**(margin: Side, value: int)
 
 Sets the stretch margin with the specified index. See stretch_margin_bottom and related properties.

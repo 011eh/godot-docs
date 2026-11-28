@@ -1,6 +1,6 @@
 # EditorFeatureProfile
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 An editor feature profile which can be used to disable specific features.
 
@@ -12,18 +12,19 @@ To manage editor feature profiles visually, use **Editor > Manage Feature Profil
 
 ## Methods
 
-| [String](class_string.md#class-string)                | get_feature_name(feature: Feature)                                                                                                                                      |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                      | is_class_disabled(class_name: [StringName](class_stringname.md#class-stringname))                                                                                                                            |
-| [bool](class_bool.md#class-bool)                      | is_class_editor_disabled(class_name: [StringName](class_stringname.md#class-stringname))                                                                                                              |
-| [bool](class_bool.md#class-bool)                      | is_class_property_disabled(class_name: [StringName](class_stringname.md#class-stringname), property: [StringName](class_stringname.md#class-stringname))                                            |
-| [bool](class_bool.md#class-bool)                      | is_feature_disabled(feature: Feature)                                                                                                                                |
-| [Error](class_@globalscope.md#enum-globalscope-error) | load_from_file(path: [String](class_string.md#class-string))                                                                                                                                                    |
-| [Error](class_@globalscope.md#enum-globalscope-error) | save_to_file(path: [String](class_string.md#class-string))                                                                                                                                                        |
-|                                                       | set_disable_class(class_name: [StringName](class_stringname.md#class-stringname), disable: [bool](class_bool.md#class-bool))                                                                                 |
-|                                                       | set_disable_class_editor(class_name: [StringName](class_stringname.md#class-stringname), disable: [bool](class_bool.md#class-bool))                                                                   |
-|                                                       | set_disable_class_property(class_name: [StringName](class_stringname.md#class-stringname), property: [StringName](class_stringname.md#class-stringname), disable: [bool](class_bool.md#class-bool)) |
-|                                                       | set_disable_feature(feature: Feature, disable: [bool](class_bool.md#class-bool))                                                                                     |
+| | |
+|---|---|
+| String | get_feature_name(feature: Feature) |
+| bool | is_class_disabled(class_name: StringName) const |
+| bool | is_class_editor_disabled(class_name: StringName) const |
+| bool | is_class_property_disabled(class_name: StringName, property: StringName) const |
+| bool | is_feature_disabled(feature: Feature) const |
+| Error | load_from_file(path: String) |
+| Error | save_to_file(path: String) |
+| void | set_disable_class(class_name: StringName, disable: bool) |
+| void | set_disable_class_editor(class_name: StringName, disable: bool) |
+| void | set_disable_class_property(class_name: StringName, property: StringName, disable: bool) |
+| void | set_disable_feature(feature: Feature, disable: bool) |
 
 ---
 
@@ -85,70 +86,70 @@ Represents the size of the Feature enum.
 
 ## Method Descriptions
 
-[String](class_string.md#class-string) **get_feature_name**(feature: Feature)
+String **get_feature_name**(feature: Feature)
 
 Returns the specified `feature`'s human-readable name.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_class_disabled**(class_name: [StringName](class_stringname.md#class-stringname))
+bool **is_class_disabled**(class_name: StringName) const
 
 Returns `true` if the class specified by `class_name` is disabled. When disabled, the class won't appear in the Create New Node dialog.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_class_editor_disabled**(class_name: [StringName](class_stringname.md#class-stringname))
+bool **is_class_editor_disabled**(class_name: StringName) const
 
 Returns `true` if editing for the class specified by `class_name` is disabled. When disabled, the class will still appear in the Create New Node dialog but the Inspector will be read-only when selecting a node that extends the class.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_class_property_disabled**(class_name: [StringName](class_stringname.md#class-stringname), property: [StringName](class_stringname.md#class-stringname))
+bool **is_class_property_disabled**(class_name: StringName, property: StringName) const
 
 Returns `true` if `property` is disabled in the class specified by `class_name`. When a property is disabled, it won't appear in the Inspector when selecting a node that extends the class specified by `class_name`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_feature_disabled**(feature: Feature)
+bool **is_feature_disabled**(feature: Feature) const
 
 Returns `true` if the `feature` is disabled. When a feature is disabled, it will disappear from the editor entirely.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **load_from_file**(path: [String](class_string.md#class-string))
+Error **load_from_file**(path: String)
 
 Loads an editor feature profile from a file. The file must follow the JSON format obtained by using the feature profile manager's **Export** button or the save_to_file() method.
 
-**Note:** Feature profiles created via the user interface are loaded from the `feature_profiles` directory, as a file with the `.profile` extension. The editor configuration folder can be found by using [EditorPaths.get_config_dir()](class_editorpaths.md#class-editorpaths-method-get-config-dir).
+**Note:** Feature profiles created via the user interface are loaded from the `feature_profiles` directory, as a file with the `.profile` extension. The editor configuration folder can be found by using EditorPaths.get_config_dir().
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save_to_file**(path: [String](class_string.md#class-string))
+Error **save_to_file**(path: String)
 
 Saves the editor feature profile to a file in JSON format. It can then be imported using the feature profile manager's **Import** button or the load_from_file() method.
 
-**Note:** Feature profiles created via the user interface are saved in the `feature_profiles` directory, as a file with the `.profile` extension. The editor configuration folder can be found by using [EditorPaths.get_config_dir()](class_editorpaths.md#class-editorpaths-method-get-config-dir).
+**Note:** Feature profiles created via the user interface are saved in the `feature_profiles` directory, as a file with the `.profile` extension. The editor configuration folder can be found by using EditorPaths.get_config_dir().
 
 ---
 
- **set_disable_class**(class_name: [StringName](class_stringname.md#class-stringname), disable: [bool](class_bool.md#class-bool))
+void **set_disable_class**(class_name: StringName, disable: bool)
 
 If `disable` is `true`, disables the class specified by `class_name`. When disabled, the class won't appear in the Create New Node dialog.
 
 ---
 
- **set_disable_class_editor**(class_name: [StringName](class_stringname.md#class-stringname), disable: [bool](class_bool.md#class-bool))
+void **set_disable_class_editor**(class_name: StringName, disable: bool)
 
 If `disable` is `true`, disables editing for the class specified by `class_name`. When disabled, the class will still appear in the Create New Node dialog but the Inspector will be read-only when selecting a node that extends the class.
 
 ---
 
- **set_disable_class_property**(class_name: [StringName](class_stringname.md#class-stringname), property: [StringName](class_stringname.md#class-stringname), disable: [bool](class_bool.md#class-bool))
+void **set_disable_class_property**(class_name: StringName, property: StringName, disable: bool)
 
 If `disable` is `true`, disables editing for `property` in the class specified by `class_name`. When a property is disabled, it won't appear in the Inspector when selecting a node that extends the class specified by `class_name`.
 
 ---
 
- **set_disable_feature**(feature: Feature, disable: [bool](class_bool.md#class-bool))
+void **set_disable_feature**(feature: Feature, disable: bool)
 
 If `disable` is `true`, disables the editor feature specified in `feature`. When a feature is disabled, it will disappear from the editor entirely.

@@ -2,15 +2,15 @@
 
 #### SEE ALSO
 This page assumes you have created or downloaded a TileSet already. If not,
-please read [Using TileSets](using_tilesets.md#doc-using-tilesets) first as you will need a TileSet
+please read [Using TileSets](using_tilesets.md) first as you will need a TileSet
 to create a TileMap.
 
 ## Introduction
 
 A tilemap is a grid of tiles used to create a game's layout. There are several
-benefits to using [TileMapLayer](../../classes/class_tilemaplayer.md#class-tilemaplayer) nodes to design your levels.
+benefits to using TileMapLayer nodes to design your levels.
 First, they make it possible to draw the layout by "painting" the tiles onto a
-grid, which is much faster than placing individual [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d)
+grid, which is much faster than placing individual Sprite2D
 nodes one by one. Second, they allow for much larger levels because they are
 optimized for drawing large numbers of tiles. Finally, you can add collision,
 occlusion, and navigation shapes to tiles, adding greater functionality to
@@ -18,7 +18,7 @@ the TileMap.
 
 ## Specifying the TileSet in the TileMapLayer
 
-If you've followed the previous page on [Using TileSets](using_tilesets.md#doc-using-tilesets), you should
+If you've followed the previous page on [Using TileSets](using_tilesets.md), you should
 have a TileSet resource that is built into the TileMapLayer node. This is good for
 prototyping, but in a real world project, you will generally have multiple
 levels reusing the same tileset.
@@ -28,6 +28,8 @@ the TileSet to an external resource. To do so, click the dropdown next to the Ti
 resource and choose **Save**:
 
 ![Saving the built-in TileSet resource to an external resource file](img/using_tilemaps_save_tileset_to_resource.webp)
+
+*Saving the built-in TileSet resource to an external resource file*
 
 ## Multiple TileMapLayers and settings
 
@@ -68,6 +70,11 @@ Each TileMapLayer node has several properties you can adjust:
 - **Navigation Visible** Whether or not the TileMapLayer's navigation meshes are
   visible. If set to default then it depends on the show navigation debug settings.
 
+#### TIP
+TileMap built-in navigation has many practical limitations that result in inferior pathfinding performance and pathfollowing quality.
+
+After designing the TileMap consider baking it to a more optimized navigation mesh (and disabling the TileMap NavigationLayer) using a NavigationRegion2D or the NavigationServer2D. See [Using navigation meshes](../navigation/navigation_using_navigationmeshes.md) for additional information.
+
 #### WARNING
 2D navigation meshes can not be "layered" or stacked on top of each other like visuals or physic shapes. Attempting to stack navigation meshes on the same navigation map will result in merge and logical errors that break the pathfinding.
 
@@ -89,12 +96,22 @@ of the editor:
 
 ![Opening the TileMap panel at the bottom of the editor. The TileMapLayer node must be selected first.](img/using_tilemaps_open_tilemap_editor.webp)
 
+*Opening the TileMap panel at the bottom of the editor. The TileMapLayer node must be selected first.*
+
 ## Selecting tiles to use for painting
 
 First, if you've created additional layers above, make sure you've selected the
 layer you wish to paint on:
 
 ![Selecting a layer to paint on in the TileMap editor](img/using_tilemaps_select_layer.webp)
+
+*Selecting a layer to paint on in the TileMap editor*
+
+#### TIP
+In the 2D editor, the layers you aren't currently editing from the same
+TileMapLayer node will appear grayed out while in the TileMap editor. You can
+disable this behavior by clicking the icon next to the layer selection menu
+(**Highlight Selected TileMap Layer** tooltip).
 
 You can skip the above step if you haven't created additional layers, as the
 first layer is automatically selected when entering the TileMap editor.
@@ -104,6 +121,13 @@ in the TileMap panel located at the bottom of the editor. To do so, click a tile
 in the TileMap panel, or hold down the mouse button to select multiple tiles:
 
 ![Selecting a tile in the TileMap editor by clicking it](img/using_tilemaps_select_single_tile_from_tileset.webp)
+
+*Selecting a tile in the TileMap editor by clicking it*
+
+#### TIP
+Like in the 2D and TileSet editors, you can pan across the TileMap panel using
+the middle or right mouse buttons, and zoom using the mouse wheel or buttons in
+the top-left corner.
 
 You can also hold down `Shift` to append to the current selection. When
 selecting more than one tile, multiple tiles will be placed every time you
@@ -116,14 +140,20 @@ painted in the 2D editor.
 
 ![Selecting multiple tiles in the TileMap editor by holding down the left mouse button](img/using_tilemaps_select_multiple_tiles_from_tileset.webp)
 
+*Selecting multiple tiles in the TileMap editor by holding down the left mouse button*
+
 If you've created alternative tiles in your TileSet, you can select them for
 painting on the right of the base tiles:
 
 ![Selecting an alternative tile in the TileMap editor](img/using_tilemaps_use_alternative_tile.webp)
 
+*Selecting an alternative tile in the TileMap editor*
+
 Lastly, if you've created a *scenes collection* in the TileSet, you can place scene tiles in the TileMap:
 
 ![Placing a scene tile containing particles using the TileMap editor](img/using_tilemaps_placing_scene_tiles.webp)
+
+*Placing a scene tile containing particles using the TileMap editor*
 
 ## Painting modes and tools
 
@@ -150,6 +180,13 @@ You can remove the selected tiles from the TileMap by pressing `Del`.
 You can toggle this mode temporarily while in Paint mode by holding `Ctrl`
 then performing a selection.
 
+#### TIP
+You can copy and paste tiles that were already placed by performing a
+selection, pressing `Ctrl + C` then pressing `Ctrl + V`.
+The selection will be pasted after left-clicking. You can press
+`Ctrl + V` another time to perform more pastes this way.
+Right-click or press `Escape` to cancel pasting.
+
 ### Paint
 
 The standard Paint mode allows you to place tiles by clicking or holding
@@ -161,6 +198,21 @@ In other words, it will be replaced by empty space.
 If you have selected multiple tiles in the TileMap or using the Selection tool,
 they will be placed every time you click or drag the mouse while holding down
 the left mouse button.
+
+#### TIP
+While in Paint mode, you can draw a line by holding `Shift` *before*
+holding down the left mouse button, then dragging the mouse to the line's end
+point. This is identical to using the Line tool described below.
+
+You can also draw a rectangle by holding `Ctrl` and `Shift`
+*before* holding down the left mouse button, then dragging the mouse to the
+rectangle's end point. This is identical to using the Rectangle tool
+described below.
+
+Lastly, you can pick existing tiles in the 2D editor by holding `Ctrl`
+then clicking on a tile (or holding and dragging the mouse).
+This will switch the currently painted tile(s) to the tile(s) you've just clicked.
+This is identical to using the Picker tool described below.
 
 ### Line
 
@@ -176,6 +228,8 @@ You can toggle this mode temporarily while in Paint or Eraser mode by holding
 `Shift` then drawing.
 
 ![Using the line tool after selecting two tiles to draw platforms diagonally](img/using_tilesets_line_tool_multiple_tiles.webp)
+
+*Using the line tool after selecting two tiles to draw platforms diagonally*
 
 ### Rectangle
 
@@ -214,6 +268,8 @@ you can place them in a repeating pattern within the filled area.
 
 ![Using the Bucket Fill tool](img/using_tilemaps_bucket_fill.webp)
 
+*Using the Bucket Fill tool*
+
 ### Picker
 
 After selecting Picker mode, you can pick existing tiles in the 2D editor by
@@ -251,9 +307,13 @@ Example when using Paint mode:
 
 ![Selecting from several times to randomly choose, then painting by holding down the left mouse button](img/using_tilemaps_scatter_tiles.webp)
 
+*Selecting from several times to randomly choose, then painting by holding down the left mouse button*
+
 Example when using Bucket Fill mode:
 
 ![Using Bucket Fill tool with a single tile, but with randomization and scattering enabled](img/using_tilemaps_bucket_fill_scatter.webp)
+
+*Using Bucket Fill tool with a single tile, but with randomization and scattering enabled*
 
 #### NOTE
 Eraser mode does not take randomization and scattering into account.
@@ -271,10 +331,14 @@ rectangle should appear around the empty space), then press `Ctrl + V`:
 
 ![Creating a new pattern from a selection in the TileMap editor](img/using_tilemaps_create_pattern.webp)
 
+*Creating a new pattern from a selection in the TileMap editor*
+
 To use an existing pattern, click its image in the **Patterns** tab, switch to
 any painting mode, then left-click somewhere in the 2D editor:
 
 ![Placing an existing pattern using the TileMap editor](img/using_tilemaps_use_pattern.webp)
+
+*Placing an existing pattern using the TileMap editor*
 
 Like multi-tile selections, patterns will be repeated if used with the Line,
 Rectangle or Bucket Fill painting modes.
@@ -288,7 +352,7 @@ after loading a TileSet resource saved to an external file.
 
 To use terrains, the TileMapLayer node must feature at least one terrain set and a
 terrain within this terrain set. See
-[Creating terrain sets (autotiling)](using_tilesets.md#doc-using-tilesets-creating-terrain-sets) if you haven't created a terrain
+[Creating terrain sets (autotiling)](using_tilesets.md) if you haven't created a terrain
 set for the TileSet yet.
 
 There are 3 kinds of painting modes available for terrain connections:
@@ -305,12 +369,20 @@ more artist control during painting. For instance, Path can allow roads to be
 directly adjacent to each other without being connected to each other, while
 Connect will force both roads to be connected.
 
-![Selecting Connect mode in the TileMap editor's Terrains tab](img/using_tilemaps_terrain_select_connect_mode.webp)![Selecting Path mode in the TileMap editor's Terrains tab](img/using_tilemaps_terrain_select_path_mode.webp)
+![Selecting Connect mode in the TileMap editor's Terrains tab](img/using_tilemaps_terrain_select_connect_mode.webp)
+
+*Selecting Connect mode in the TileMap editor's Terrains tab*
+
+![Selecting Path mode in the TileMap editor's Terrains tab](img/using_tilemaps_terrain_select_path_mode.webp)
+
+*Selecting Path mode in the TileMap editor's Terrains tab*
 
 Lastly, you can select specific tiles from the terrain to resolve conflicts in
 certain situations:
 
 ![Painting with specific tiles in the TileMap editor's Terrains tab](img/using_tilemaps_terrain_paint_specific_tiles.webp)
+
+*Painting with specific tiles in the TileMap editor's Terrains tab*
 
 Any tile that has at least one of its bits set to a value set to the
 corresponding terrain ID will appear in the list of tiles to choose from.
@@ -321,6 +393,8 @@ If you remove tiles in the TileSet that are referenced in a TileMap, the TileMap
 will display a placeholder to indicate that an invalid tile ID is placed:
 
 ![Missing tiles in the TileMap editor due to the TileSet reference being broken](img/using_tilemaps_missing_tiles.webp)
+
+*Missing tiles in the TileMap editor due to the TileSet reference being broken*
 
 These placeholders are **not** visible in the running project, but the tile data
 is still persisted to disk. This allows you to safely close and reopen such

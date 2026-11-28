@@ -2,11 +2,11 @@
 
 #### SEE ALSO
 This page describes the C++ implementation of objects in Godot.
-Looking for the Object class reference? [Have a look here.](../../classes/class_object.md#class-object)
+Looking for the Object class reference? Have a look here.
 
 ## General definition
 
-[Object](../../classes/class_object.md#class-object) is the base class for almost everything. Most classes in Godot
+Object is the base class for almost everything. Most classes in Godot
 inherit directly or indirectly from it. Declaring them is a matter of using a single
 macro like this:
 
@@ -216,7 +216,7 @@ obj->connect("signal_name_here", callable_mp(this, &MyCustomType::method), CONNE
 ```
 
 `callable_mp` is a macro to create a custom callable function pointer to member functions.
-For the values of `p_flags`, see [ConnectFlags](../../classes/class_object.md#enum-object-connectflags).
+For the values of `p_flags`, see ConnectFlags.
 
 Adding signals to a class is done in `_bind_methods`, using the
 `ADD_SIGNAL` macro, for example:
@@ -238,7 +238,7 @@ create, store, and free the object.
 When you do not know whether an object passed to you (via `Object *`) is `RefCounted`, and you need to store it,
 you should store its `ObjectID` rather than a pointer (as explained below, in the manual memory management section).
 
-When an object is passed to you via [Variant](../../classes/class_variant.md#class-variant), especially when using deferred callbacks, it is
+When an object is passed to you via Variant, especially when using deferred callbacks, it is
 possible that the contained `Object *` was already freed by the time your function runs.
 Instead of converting directly to `Object *`, you should use `get_validated_object`:
 
@@ -276,7 +276,7 @@ ERR_FAIL_NULL(maybe_node); // The node may have been freed between calls.
 
 ### `RefCounted` memory management
 
-[RefCounted](../../classes/class_refcounted.md#class-refcounted) subclasses are memory managed with
+RefCounted subclasses are memory managed with
 [reference counting semantics](https://en.wikipedia.org/wiki/Reference_counting).
 
 They are constructed using `memnew`, and should be stored in `Ref` instances. When the last `Ref` instance is
@@ -320,13 +320,13 @@ If the cast fails, `nullptr` is returned. This works the same as `dynamic_cast`,
 
 ## Notifications
 
-All objects in Godot have a [\_notification](../../classes/class_object.md#class-object-private-method-notification)
+All objects in Godot have a \_notification
 method that allows them to respond to engine-level callbacks that may relate to it.
-More information can be found on the [Godot notifications](../../tutorials/best_practices/godot_notifications.md#doc-godot-notifications) page.
+More information can be found on the [Godot notifications](../../tutorials/best_practices/godot_notifications.md) page.
 
 ## Resources
 
-[Resource](../../classes/class_resource.md#class-resource) inherits from RefCounted, so all resources
+Resource inherits from RefCounted, so all resources
 are reference counted. Resources can optionally contain a path, which
 reference a file on disk. This can be set with `resource.set_path(path)`,
 though this is normally done by the resource loader. No two different
@@ -347,7 +347,7 @@ Ref<Resource> res = ResourceLoader::load("res://someresource.res")
 ```
 
 If a reference to that resource has been loaded previously and is in
-memory, the [ResourceLoader](../../classes/class_resourceloader.md#class-resourceloader) will return that reference. This means that
+memory, the ResourceLoader will return that reference. This means that
 there can be only one resource loaded from a file referenced on disk at
 the same time.
 

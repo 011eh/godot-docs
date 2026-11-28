@@ -13,10 +13,10 @@ For example, you might have a life bar on the screen that represents the
 player's health. When the player takes damage or uses a healing potion, you want
 the bar to reflect the change. To do so, in Godot, you would use signals.
 
-Like methods ([Callable](../../classes/class_callable.md#class-callable)), signals are a first-class type since Godot
+Like methods (Callable), signals are a first-class type since Godot
 4.0. This means you can pass them around as method arguments directly without
 having to pass them as strings, which allows for better autocompletion and is
-less error-prone. See the [Signal](../../classes/class_signal.md#class-signal) class reference for a list of
+less error-prone. See the Signal class reference for a list of
 what you can do with the Signal type directly.
 
 #### SEE ALSO
@@ -25,67 +25,67 @@ observer pattern. You can learn more about it in
 [Game Programming Patterns](https://gameprogrammingpatterns.com/observer.html).
 
 We will now use a signal to make our Godot icon from the previous lesson
-([Listening to player input](scripting_player_input.md#doc-scripting-player-input)) move and stop by pressing a button.
+([Listening to player input](scripting_player_input.md)) move and stop by pressing a button.
 
 #### NOTE
 For this project, we will be following the Godot naming conventions.
 
 - **GDScript**: Classes (nodes) use PascalCase, variables and
   functions use snake_case, and constants use ALL_CAPS (See
-  [GDScript style guide](../../tutorials/scripting/gdscript/gdscript_styleguide.md#doc-gdscript-styleguide)).
+  [GDScript style guide](../../tutorials/scripting/gdscript/gdscript_styleguide.md)).
 - **C#**: Classes, export variables and methods use PascalCase,
   private fields use \_camelCase, local variables and parameters use
-  camelCase (See [C# style guide](../../tutorials/scripting/c_sharp/c_sharp_style_guide.md#doc-c-sharp-styleguide)). Be careful to type
+  camelCase (See [C# style guide](../../tutorials/scripting/c_sharp/c_sharp_style_guide.md)). Be careful to type
   the method names precisely when connecting signals.
 
 ## Scene setup
 
 To add a button to our game, we will create a new scene which will include
-both a [Button](../../classes/class_button.md#class-button) and the `sprite_2d.tscn` scene we created in
-the [Creating your first script](scripting_first_script.md#doc-scripting-first-script) lesson.
+both a Button and the `sprite_2d.tscn` scene we created in
+the [Creating your first script](scripting_first_script.md) lesson.
 
 Create a new scene by going to the menu Scene > New Scene.
 
-![image](img/signals_01_new_scene.webp)
+![](img/signals_01_new_scene.webp)
 
 In the Scene dock, click the 2D Scene button. This will add
-a [Node2D](../../classes/class_node2d.md#class-node2d) as our root.
+a Node2D as our root.
 
-![image](img/signals_02_2d_scene.webp)
+![](img/signals_02_2d_scene.webp)
 
 In the FileSystem dock, click and drag the `sprite_2d.tscn` file you saved
 previously onto the Node2D to instantiate it.
 
-![image](img/signals_03_dragging_scene.webp)
+![](img/signals_03_dragging_scene.webp)
 
 We want to add another node as a sibling of the Sprite2D. To do so, right-click
 on Node2D and select Add Child Node.
 
-![image](img/signals_04_add_child_node.webp)
+![](img/signals_04_add_child_node.webp)
 
-Search for the [Button](../../classes/class_button.md#class-button) node and add it.
+Search for the Button node and add it.
 
-![image](img/signals_05_add_button.webp)
+![](img/signals_05_add_button.webp)
 
 The node is small by default. Click and drag on the bottom-right handle of the
 Button in the viewport to resize it.
 
-![image](img/signals_06_drag_button.png)
+![](img/signals_06_drag_button.png)
 
 If you don't see the handles, ensure the select tool is active in the toolbar.
 
-![image](img/signals_07_select_tool.webp)
+![](img/signals_07_select_tool.webp)
 
 Click and drag on the button itself to move it closer to the sprite.
 
 You can also write a label on the Button by editing its Text property
 in the Inspector. Enter `Toggle motion`.
 
-![image](img/signals_08_toggle_motion_text.webp)
+![](img/signals_08_toggle_motion_text.webp)
 
 Your scene tree and viewport should look like this.
 
-![image](img/signals_09_scene_setup.webp)
+![](img/signals_09_scene_setup.webp)
 
 Save your newly created scene as `node_2d.tscn`, if you haven't already.
 You can then run it with `F6` (`Cmd + R` on macOS).
@@ -103,15 +103,15 @@ You can connect signals in the Signals dock. Select the Button node and, on the
 right side of the editor, click on the tab named Signals next to the
 Inspector.
 
-![image](img/signals_10_node_dock.webp)
+![](img/signals_10_node_dock.webp)
 
 The dock displays a list of signals available on the selected node.
 
-![image](img/signals_11_pressed_signals.webp)
+![](img/signals_11_pressed_signals.webp)
 
 Double-click the "pressed" signal to open the node connection window.
 
-![image](img/signals_12_node_connection.webp)
+![](img/signals_12_node_connection.webp)
 
 There, you can connect the signal to the Sprite2D node. The node needs a
 receiver method, a function that Godot will call when the Button emits the
@@ -123,7 +123,7 @@ When connecting signals via the editor's Signals dock, you can use two
 modes. The simple one only allows you to connect to nodes that have a
 script attached to them and creates a new callback function on them.
 
-![image](img/signals_advanced_connection_window.webp)
+![](img/signals_advanced_connection_window.webp)
 
 The advanced view lets you connect to any node and any built-in
 function, add arguments to the callback, and set options. You can
@@ -139,18 +139,18 @@ Click the Connect button to complete the signal connection and jump to the
 Script workspace. You should see the new method with a connection icon in the
 left margin.
 
-![image](img/signals_13_signals_connection_icon.webp)
+![](img/signals_13_signals_connection_icon.webp)
 
 If you click the icon, a window pops up and displays information about the
 connection. This feature is only available when connecting nodes in the editor.
 
-![image](img/signals_14_signals_connection_info.webp)
+![](img/signals_14_signals_connection_info.webp)
 
 Let's replace the line with the `pass` keyword with code that'll toggle the
 node's motion.
 
 Our Sprite2D moves thanks to code in the `_process()` function. Godot provides
-a method to toggle processing on and off: [Node.set_process()](../../classes/class_node.md#class-node-method-set-process). Another method of the Node class,
+a method to toggle processing on and off: Node.set_process(). Another method of the Node class,
 `is_processing()`, returns `true` if idle processing is active. We can use
 the `not` keyword to invert the value.
 
@@ -252,7 +252,7 @@ and click the button to see the sprite start and stop.
 You can connect signals via code instead of using the editor. This is necessary
 when you create nodes or instantiate scenes inside of a script.
 
-Let's use a different node here. Godot has a [Timer](../../classes/class_timer.md#class-timer) node
+Let's use a different node here. Godot has a Timer node
 that's useful to implement skill cooldown times, weapon reloading, and more.
 
 Head back to the 2D workspace. You can either click the "2D" text at the top of
@@ -262,16 +262,16 @@ In the Scene dock, right-click on the Sprite2D node and add a new child node.
 Search for Timer and add the corresponding node. Your scene should now look like
 this.
 
-![image](img/signals_15_scene_tree.webp)
+![](img/signals_15_scene_tree.webp)
 
 With the Timer node selected, go to the Inspector and enable the Autostart
 property.
 
-![image](img/signals_18_timer_autostart.webp)
+![](img/signals_18_timer_autostart.webp)
 
 Click the script icon next to Sprite2D to jump back to the scripting workspace.
 
-![image](img/signals_16_click_script.webp)
+![](img/signals_16_click_script.webp)
 
 We need to do two operations to connect the nodes via code:
 
@@ -284,11 +284,11 @@ method of the signal you want to listen to. In this case, we want to
 listen to the Timer's "timeout" signal.
 
 We want to connect the signal when the scene is instantiated, and we can do that
-using the [Node._ready()](../../classes/class_node.md#class-node-private-method-ready) built-in function,
+using the Node._ready() built-in function,
 which is called automatically by the engine when a node is fully instantiated.
 
 To get a reference to a node relative to the current one, we use the method
-[Node.get_node()](../../classes/class_node.md#class-node-method-get-node). We can store the reference
+Node.get_node(). We can store the reference
 in a variable.
 
 GDScript
@@ -475,7 +475,7 @@ action verb in the past tense in their names.
 Your signals work the same way as built-in ones: they appear in the Signals tab and
 you can connect to them like any other.
 
-![image](img/signals_17_custom_signal.webp)
+![](img/signals_17_custom_signal.webp)
 
 To emit a signal in your scripts, call `emit()` on the signal.
 
@@ -568,9 +568,9 @@ Signals have many uses. With them, you can react to a node entering or exiting
 the game world, to a collision, to a character entering or leaving an area, to
 an element of the interface changing size, and much more.
 
-For example, an [Area2D](../../classes/class_area2d.md#class-area2d) representing a coin emits a
+For example, an Area2D representing a coin emits a
 `body_entered` signal whenever the player's physics body enters its collision
 shape, allowing you to know when the player collected it.
 
-In the next section, [Your first 2D game](../first_2d_game/index.md#doc-your-first-2d-game), you'll create a complete 2D
+In the next section, [Your first 2D game](../first_2d_game/index.md), you'll create a complete 2D
 game and put everything you learned so far into practice.

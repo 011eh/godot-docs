@@ -14,7 +14,7 @@ after enabling the **Advanced** toggle in the Project Settings.
 
 ## Environment
 
-The [Environment](../../classes/class_environment.md#class-environment) resource stores all the information required for
+The Environment resource stores all the information required for
 controlling the 2D and 3D rendering environment. This includes the sky, ambient
 lighting, tone mapping, effects, and adjustments. By itself, it does nothing,
 but you can enable it by using it in one of the following locations, in order
@@ -25,7 +25,7 @@ of priority:
 An Environment can be set to a Camera3D node. It will have priority over any
 other setting.
 
-![image](img/environment_camera.webp)
+![](img/environment_camera.webp)
 
 This is mostly useful when you want to override an existing environment,
 but in general it's a better idea to use the option below.
@@ -35,7 +35,7 @@ but in general it's a better idea to use the option below.
 The WorldEnvironment node can be added to any scene, but only one can exist per
 active scene tree. Adding more than one will result in a warning.
 
-![image](img/environment_world.webp)
+![](img/environment_world.webp)
 
 Any Environment added has higher priority than the default Environment
 (explained below). This means it can be overridden on a per-scene basis,
@@ -51,16 +51,22 @@ If no WorldEnvironment node or DirectionalLight3D node is present in the current
 scene, the editor will display a preview environment and sun instead. This can
 be disabled using the buttons at the top of the 3D editor:
 
-![image](img/environment_preview_sun_sky_toggle.webp)
+![](img/environment_preview_sun_sky_toggle.webp)
 
 Clicking on the 3 vertical dots on the right will display a dialog which allows
 you to customize the appearance of the preview environment:
 
-![image](img/environment_preview_sun_sky_dialog.webp)
+![](img/environment_preview_sun_sky_dialog.webp)
 
 **The preview sun and sky is only visible in the editor, not in the running
 project.** Using the buttons at the bottom of the dialog, you can add the
 preview sun and sky into the scene as nodes.
+
+#### TIP
+If you hold `Shift` while clicking **Add Sun to Scene** or **Add
+Environment to Scene** in the preview environment editor, this will add both
+a preview sun and environment to the current scene (as if you clicked both
+buttons separately). Use this to speed up project setup and prototyping.
 
 ## Camera attributes
 
@@ -70,7 +76,7 @@ Environment resource into a separate CameraAttributes resource. This allows
 adjusting those properties independently of other Environment settings more
 easily.
 
-The [CameraAttributes](../../classes/class_cameraattributes.md#class-cameraattributes) resource stores exposure and depth of field
+The CameraAttributes resource stores exposure and depth of field
 information. It also allows enabling automatic exposure adjustments depending on
 scene brightness.
 
@@ -88,7 +94,7 @@ are configured differently. If you don't know which one to choose, use
 **CameraAttributesPractical**.
 
 #### NOTE
-Using a [CameraAttributesPhysical](../../classes/class_cameraattributesphysical.md#class-cameraattributesphysical) on a Camera3D node will lock
+Using a CameraAttributesPhysical on a Camera3D node will lock
 out FOV and aspect adjustments in that Camera3D, as field of view is
 adjusted in the CameraAttributesPhysical resource instead. If used in a
 WorldEnvironment, the CameraAttributesPhysical will not override any
@@ -121,7 +127,7 @@ As a result, the background sky may greatly impact your scene's overall
 appearance, even if the sky is never directly visible on screen. This should be
 taken into account when tweaking lighting in your scene.
 
-![image](img/environment_background1.webp)
+![](img/environment_background1.webp)
 
 There are several background modes available:
 
@@ -137,7 +143,7 @@ There are several background modes available:
 - **Keep** does not draw any sky, keeping what was present on previous frames
   instead. This improves performance in purely indoor scenes, but creates a
   "hall of mirrors" visual glitch if the sky is visible at any time.
-- **Camera Feed** displays a [CameraFeed](../../classes/class_camerafeed.md#class-camerafeed) from a physical camera as the
+- **Camera Feed** displays a CameraFeed from a physical camera as the
   background, useful for AR games on mobile devices.
 
 ### Sky materials
@@ -177,7 +183,7 @@ To resolve this, select the panorama texture in the FileSystem dock, go to
 the Import dock, enable **HDR Clamp Exposure** then click **Reimport**.
 
 If you need a custom sky material (e.g. for procedural clouds), you can
-create a custom [sky shader](../shaders/shader_reference/sky_shader.md#doc-sky-shader).
+create a custom [sky shader](../shaders/shader_reference/sky_shader.md).
 
 ### Ambient light
 
@@ -212,7 +218,7 @@ means that only the ambient sky is used. The ambient color is ignored unless
 
 Here is a comparison of how different ambient light affects a scene:
 
-![image](img/environment_ambient2.webp)
+![](img/environment_ambient2.webp)
 
 Finally, there is an **Energy** setting which is a multiplier. It's useful when
 working with HDR.
@@ -220,12 +226,12 @@ working with HDR.
 In general, you should only rely on ambient light alone for simple scenes or
 large exteriors. You may also do so to boost performance. Ambient light is fast
 to render, but it doesn't provide the best lighting quality. It's better to
-generate ambient light from [ReflectionProbe](global_illumination/reflection_probes.md#doc-reflection-probes),
-[VoxelGI](global_illumination/using_voxel_gi.md#doc-using-voxel-gi) or [SDFGI](global_illumination/using_sdfgi.md#doc-using-sdfgi), as these
+generate ambient light from [ReflectionProbe](global_illumination/reflection_probes.md),
+[VoxelGI](global_illumination/using_voxel_gi.md) or [SDFGI](global_illumination/using_sdfgi.md), as these
 will simulate how indirect light propagates more accurately. Below is a comparison,
 in terms of quality, between using a flat ambient color and a VoxelGI:
 
-![image](img/environment_ambient_comparison.webp)
+![](img/environment_ambient_comparison.webp)
 
 Using one of the methods described above will replace constant ambient
 lighting with ambient lighting from the probes.
@@ -294,9 +300,9 @@ The tone mapping options are:
 The Environment resource supports many popular mid- and post-processing effects.
 
 #### NOTE
-Screen-space effects such as ,
-,
- and glow do not operate on
+Screen-space effects such as SSR,
+SSAO,
+SSIL and glow do not operate on
 geometry that is located outside the camera view or is occluded by other
 opaque geometry. Consider this when tweaking their settings to avoid
 distracting changes during gameplay.
@@ -307,12 +313,12 @@ distracting changes during gameplay.
 Mobile or Compatibility.*
 
 While Godot supports several sources of reflection data such as
-[Reflection probes](global_illumination/reflection_probes.md#doc-reflection-probes), they may not provide enough detail for all
+[Reflection probes](global_illumination/reflection_probes.md), they may not provide enough detail for all
 situations. Scenarios where screen-space reflections make the most sense are
 when objects are in contact with each other (object over floor, over a table,
 floating on water, etc).
 
-![image](img/environment_ssr.webp)
+![](img/environment_ssr.webp)
 
 On top of providing more detail, screen-space reflections also work in real-time
 (while other types of reflections are usually precomputed). This can be used to
@@ -369,36 +375,36 @@ This can be simulated with Screen Space Ambient Occlusion. As you can see in the
 image below, its purpose is to make sure concave areas are darker, simulating
 a narrower path for the light to enter:
 
-![image](img/environment_ssao.webp)
+![](img/environment_ssao.webp)
 
 It is a common mistake to enable this effect, turn on a light, and not be able to
-appreciate it. This is because 
+appreciate it. This is because SSAO
 only acts on *ambient* light. It does not affect direct light.
 
 This is why, in the image above, the effect is less noticeable under the direct
 light (on the left). If you want to force
- to work with direct light too,
+SSAO to work with direct light too,
 use the **Light Affect** parameter. Even though this is not physically correct,
 some artists like how it looks.
 
- looks best when combined with a
+SSAO looks best when combined with a
 real source of indirect light, like VoxelGI:
 
-![image](img/environment_ssao2.webp)
+![](img/environment_ssao2.webp)
 
-Tweaking  is possible with several
+Tweaking SSAO is possible with several
 parameters:
 
-![image](img/environment_ssao_parameters.webp)
+![](img/environment_ssao_parameters.webp)
 - **Radius:** The distance at which objects can occlude each other when
   calculating screen-space ambient occlusion. Higher values will result in
   occlusion over a greater distance at the cost of performance and quality.
 - **Intensity:** The primary screen-space ambient occlusion intensity. Acts as a
   multiplier for the screen-space ambient occlusion effect. A higher value
   results in darker occlusion.
-  Since  is a screen-space effect,
+  Since SSAO is a screen-space effect,
   it's recommended to remain conservative with this value.
-   that is too strong can be
+  SSAO that is too strong can be
   distracting during gameplay.
 - **Power:** The distribution of occlusion. A higher value results in darker
   occlusion, similar to **Intensity**, but with a sharper falloff.
@@ -415,7 +421,7 @@ parameters:
 - **Light Affect:** The screen-space ambient occlusion intensity in direct
   light. In real life, ambient occlusion only applies to indirect light, which
   means its effects can't be seen in direct light. Values higher than 0 will
-  make the  effect visible in
+  make the SSAO effect visible in
   direct light. Values above `0.0` are not physically accurate, but some
   artists prefer this effect.
 - **AO Channel Affect** The screen-space ambient occlusion intensity on
@@ -458,25 +464,25 @@ parameters can be adjusted.
 *This feature is only available when using the Forward+ renderer, not
 Mobile or Compatibility.*
 
- provides indirect lighting for
+SSIL provides indirect lighting for
 small details or dynamic geometry that other global illumination techniques
 cannot cover. This applies to bounced diffuse lighting, but also emissive
-materials. When  is enabled on its
+materials. When SSIL is enabled on its
 own, the effect may not be that noticeable, which is intended.
 
-Instead,  is meant to be used as a
+Instead, SSIL is meant to be used as a
 *complement* to other global illumination techniques such as VoxelGI, SDFGI and
-LightmapGI.  also provides
+LightmapGI. SSIL also provides
 a subtle ambient occlusion effect, similar to SSAO, but with less detail.
 
 This feature only provides indirect lighting. It is not a full global illumination
 solution. This makes it different from screen-space global illumination (SSGI)
-offered by other 3D engines. 
-can be combined with  and/or
- for greater visual quality
+offered by other 3D engines. SSIL
+can be combined with SSR and/or
+SSAO for greater visual quality
 (at the cost of performance).
 
-Tweaking  is possible with several parameters:
+Tweaking SSIL is possible with several parameters:
 
 - **Radius:** The distance that bounced lighting can travel when using the
   screen space indirect lighting effect. A larger value will result in light
@@ -521,7 +527,7 @@ Additionally, you can adjust the quality of SSIL in the project settings'
 - **Fadeout To:** Distance at which the screen-space indirect lighting is fully
   faded out. Use this to hide screen-space indirect lighting from far away.
 
-![image](img/environment_ssil.webp)
+![](img/environment_ssil.webp)
 
 ### Signed Distance Field Global Illumination (SDFGI)
 
@@ -530,13 +536,13 @@ Mobile or Compatibility.*
 
 Signed distance field global illumination (SDFGI) is a form of real-time global
 illumination. It is not a screen-space effect, which means it can provide global
-illumination for off-screen elements (unlike ).
+illumination for off-screen elements (unlike SSIL).
 
 #### SEE ALSO
-See [Signed distance field global illumination (SDFGI)](global_illumination/using_sdfgi.md#doc-using-sdfgi) for instructions on setting up this global
+See [Signed distance field global illumination (SDFGI)](global_illumination/using_sdfgi.md) for instructions on setting up this global
 illumination technique.
 
-![image](img/environment_sdfgi.webp)
+![](img/environment_sdfgi.webp)
 
 ### Glow
 
@@ -553,7 +559,7 @@ In photography and film, when light amount exceeds the maximum *luminance*
 (brightness) supported by the media, it generally bleeds outwards to darker
 regions of the image. This is simulated in Godot with the **Glow** effect.
 
-![image](img/environment_glow1.webp)
+![](img/environment_glow1.webp)
 
 By default, even if the effect is enabled, it will be weak or invisible. One of
 two conditions need to happen for it to actually show:
@@ -565,11 +571,11 @@ two conditions need to happen for it to actually show:
      that allows scaling (making brighter or darker) the light surpassing the
      threshold.
 
-![image](img/environment_glow_threshold.webp)
+![](img/environment_glow_threshold.webp)
 - 1. The **Bloom** property has a value greater than `0.0`. As it increases,
      it sends the whole screen to the glow processor at higher amounts.
 
-![image](img/environment_glow_bloom.webp)
+![](img/environment_glow_bloom.webp)
 
 Both will cause the light to start bleeding out of the brighter areas.
 
@@ -603,12 +609,12 @@ To change the glow effect size and shape, Godot provides **Levels**. Smaller
 levels are strong glows that appear around objects, while large levels are hazy
 glows covering the whole screen:
 
-![image](img/environment_glow_layers.webp)
+![](img/environment_glow_layers.webp)
 
 The real strength of this system, though, is to combine levels to create more
 interesting glow patterns:
 
-![image](img/environment_glow_layers2.webp)
+![](img/environment_glow_layers2.webp)
 
 Finally, the glow effect can be controlled using a *glow map*, which is a
 texture that determines how bright glow should be on each part of the screen.
@@ -622,7 +628,7 @@ There are 2 main use cases for a glow map texture:
 - Create a "lens dirt" effect using a dirt pattern texture.
 - Make glow less strong on specific parts of the screen by using a gradient texture.
 
-![image](img/environment_glow_map.webp)
+![](img/environment_glow_map.webp)
 
 By default, glow uses a bicubic scaling filter on desktop platforms and a
 bilinear scaling filter on mobile platforms. The bicubic scaling filter results
@@ -633,7 +639,7 @@ The scale mode can be controlled using the
 This setting is only effective when using the Forward+ or Mobile renderers,
 as Compatibility uses a different glow implementation.
 
-![image](img/environment_and_post_processing_glow_scale_mode.webp)
+![](img/environment_and_post_processing_glow_scale_mode.webp)
 
 ### Using glow in 2D
 
@@ -646,22 +652,26 @@ There are 2 ways to use glow in 2D:
   Intensity slider in the color picker). Enabling HDR can also reduce banding in the 2D
   rendering output.
   - To enable HDR in 2D, open the Project Settings, enable
-    [Rendering > Viewport > HDR 2D](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d)
+    Rendering > Viewport > HDR 2D
     then restart the editor.
 - If you want to maximize performance, you can leave HDR disabled for 2D
   rendering. However, you will have less control on which objects glow.
   - Enable glow, set the environment background mode to **Canvas** then decrease
     **Glow HDR Threshold** so that pixels that are not overbright will still
     glow. To prevent UI elements from glowing, make them children of a
-    [CanvasLayer](../../classes/class_canvaslayer.md#class-canvaslayer) node. You can control which layers are affected by
+    CanvasLayer node. You can control which layers are affected by
     glow using the **Background > Canvas Max Layer** property of the Environment
     resource.
 
 ![Example of using glow in a 2D scene](img/environment_and_post_processing_glow_in_2d.webp)
 
+*Example of using glow in a 2D scene. HDR 2D is enabled, while coins and the
+bullet have their **Modulate** property increased to overbright values using the
+Intensity slider in the color picker.*
+
 #### WARNING
 The 2D renderer renders in linear color space if the
-[Rendering > Viewport > HDR 2D](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d)
+Rendering > Viewport > HDR 2D
 project setting is enabled, so the `source_color` hint must also be used
 for uniform samplers that are used as color input in `canvas_item` shaders.
 If this is not done, the texture will appear washed out.
@@ -680,7 +690,7 @@ more visible. This also affects the editor's own rendering.
 Glow can be used to blur the whole viewport, which is useful for background blur
 when a menu is open. Only 3D rendering will be affected unless the environment's
 background mode is set to **Canvas**. To prevent UI elements from being blurred
-when using the Canvas background mode, make them children of a [CanvasLayer](../../classes/class_canvaslayer.md#class-canvaslayer)
+when using the Canvas background mode, make them children of a CanvasLayer
 node. You can control which layers are affected by this blurring effect using the
 **Background > Canvas Max Layer** property of the Environment resource.
 
@@ -696,11 +706,13 @@ To use glow as a blurring solution:
 
 ![Example of using glow to blur the 2D rendering in the menu's background](img/environment_and_post_processing_glow_blur.webp)
 
+*Example of using glow to blur the 2D rendering in the menu's background*
+
 ### Fog
 
 #### NOTE
 This section refers to non-volumetric fog only.
-It is possible to use both non-volumetric fog and [Volumetric fog and fog volumes](volumetric_fog.md#doc-volumetric-fog)
+It is possible to use both non-volumetric fog and [Volumetric fog and fog volumes](volumetric_fog.md)
 at the same time.
 
 Fog, as in real life, makes distant objects fade away into a uniform color.
@@ -710,7 +722,7 @@ There are two kinds of fog in Godot:
 - **Height Fog:** This one is applied to any objects below (or above) a certain
   height, regardless of the distance from the camera.
 
-![image](img/environment_fog_depth_height.webp)
+![](img/environment_fog_depth_height.webp)
 
 Both of these fog types can have their curves tweaked, making their transition more or less sharp.
 
@@ -732,7 +744,7 @@ scattering is applied on top of aerial perspective.
 
 #### NOTE
 Fog can cause banding to appear on the viewport, especially at
-higher density levels. See [Color banding](3d_rendering_limitations.md#doc-3d-rendering-limitations-color-banding)
+higher density levels. See [Color banding](3d_rendering_limitations.md)
 for guidance on reducing banding.
 
 ### Volumetric Fog
@@ -741,21 +753,21 @@ Volumetric fog provides a realistic fog effect to the scene, with fog color
 being affected by the lights that traverse the fog.
 
 #### SEE ALSO
-See [Volumetric fog and fog volumes](volumetric_fog.md#doc-volumetric-fog) for documentation on setting up volumetric fog.
+See [Volumetric fog and fog volumes](volumetric_fog.md) for documentation on setting up volumetric fog.
 
 ### Adjustments
 
 At the end of processing, Godot offers the possibility to do some standard
 image adjustments.
 
-![image](img/environment_adjustments.webp)
+![](img/environment_adjustments.webp)
 
 **Basic BCS adjustments**
 
 The first adjustment is being able to change the typical **Brightness**, **Contrast**,
 and **Saturation** properties:
 
-![image](img/environment_adjustments_bcs.webp)
+![](img/environment_adjustments_bcs.webp)
 
 **Color correction using a 1D gradient**
 
@@ -767,11 +779,11 @@ part of the gradient represents white in the source image.
 
 A linear black-to-white gradient like the following one will produce no effect:
 
-![image](img/environment_adjustments_default_gradient.webp)
+![](img/environment_adjustments_default_gradient.webp)
 
 But creating custom ones will allow to map each channel to a different color:
 
-![image](img/environment_adjustments_custom_gradient.webp)
+![](img/environment_adjustments_custom_gradient.webp)
 
 **Color correction using a 3D LUT**
 
@@ -785,7 +797,7 @@ performance reasons. A LUT texture's resolution is typically 17×17×17, 33×33�
 For this to work, the look-up texture's import mode must be set to Texture3D
 in the Import dock (instead of being imported as a regular Texture2D):
 
-![image](img/environment_adjustments_3d_lut_import.webp)
+![](img/environment_adjustments_3d_lut_import.webp)
 
 Make sure to configure the number of horizontal and vertical slices to import as
 well. If you don't do this, the LUT texture will not affect the viewport
@@ -796,7 +808,7 @@ through the texture's layers.
 You can use this neutral 33×33×33 LUT template as a base (right-click and choose
 **Save as…**):
 
-![image](img/environment_adjustments_3d_lut_template.webp)
+![](img/environment_adjustments_3d_lut_template.webp)
 
 With the above LUT template, after changing its import mode to **Texture3D**,
 set its number of **Horizontal** slices to `33` in the Import dock then click
@@ -813,7 +825,7 @@ applied to the game engine to perform the same color correction in real-time.
 For example, modifying the LUT template in an image editor to give it a
 "sepia" look results in the image on the right:
 
-![image](img/environment_adjustments_3d_lut_comparison.webp)
+![](img/environment_adjustments_3d_lut_comparison.webp)
 
 #### NOTE
 Adjustments and color correction are applied *after* tonemapping.
@@ -833,7 +845,7 @@ This effect simulates focal distance on cameras. It blurs objects behind
 a given range. It has an initial **Distance** with a **Transition** region
 (in world units):
 
-![image](img/environment_dof_far.webp)
+![](img/environment_dof_far.webp)
 
 The **Amount** parameter controls the amount of blur. For larger blurs, tweaking
 the depth of field quality in the advanced project settings may be needed to
@@ -845,7 +857,7 @@ This effect simulates focal distance on cameras. It blurs objects close
 to the camera (acts in the opposite direction as far blur).
 It has an initial **Distance** with a **Transition** region (in world units):
 
-![image](img/environment_dof_near.webp)
+![](img/environment_dof_near.webp)
 
 The **Amount** parameter controls the amount of blur. For larger blurs, tweaking
 the depth of field quality in the advanced project settings may be needed to
@@ -855,7 +867,7 @@ It is common to use both blurs together to focus the viewer's attention on a
 given object, or create a so-called
 ["tilt shift" effect](https://en.wikipedia.org/wiki/Miniature_faking).
 
-![image](img/environment_mixed_blur.webp)
+![](img/environment_mixed_blur.webp)
 
 ### Exposure
 
@@ -879,7 +891,7 @@ Auto exposure needs to evaluate the scene's brightness every frame, which
 has a moderate performance cost. Therefore, it's recommended to leave Auto
 Exposure disabled if it doesn't make much of a difference in your scene.
 
-![image](img/environment_hdr_autoexp.webp)
+![](img/environment_hdr_autoexp.webp)
 
 The simplest way to use auto exposure is to make sure outdoor lights (or other
 strong lights) have energy beyond 1.0. This is done by tweaking their **Energy**
@@ -891,12 +903,12 @@ By combining Auto Exposure with Glow
 post-processing, pixels that go over the tonemap **White** will bleed to the
 glow buffer, creating the typical bloom effect in photography.
 
-![image](img/environment_hdr_bloom.webp)
+![](img/environment_hdr_bloom.webp)
 
 The user-controllable values in the Auto Exposure section come with sensible
 defaults, but you can still tweak them:
 
-![image](img/environment_hdr.webp)
+![](img/environment_hdr.webp)
 - **Scale:** Value to scale the lighting. Higher values produce brighter
   images, and lower values produce darker ones.
 - **Min Sensitivity / Min Exposure Value:** Minimum luminance that auto exposure
@@ -916,5 +928,5 @@ between 50 and 3200, with higher values resulting in higher final exposure. In
 real life, daytime photography generally uses ISO values between 100 and 800.
 
 #### SEE ALSO
-See [Physical light and camera units](physical_light_and_camera_units.md#doc-physical-light-and-camera-units) if you wish to use real world
+See [Physical light and camera units](physical_light_and_camera_units.md) if you wish to use real world
 units to configure your camera's exposure, field of view and depth of field.

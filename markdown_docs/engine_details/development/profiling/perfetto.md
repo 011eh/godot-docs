@@ -1,7 +1,7 @@
 # Perfetto
 
 #### SEE ALSO
-Please see the [tracing profiler instructions](index.md#doc-tracing-profilers) for more information.
+Please see the [tracing profiler instructions](index.md) for more information.
 
 [Perfetto](https://perfetto.dev) is the default tracing system for Android. In fact, its system tracing
 service has been built into the platform since Android 9.
@@ -18,7 +18,7 @@ downloaded from the [GitHub Releases page](https://github.com/godotengine/godot/
 - In the **Project > Export** dialog, **Advanced Options** and **Use Gradle Build** must be enabled.
 - Point **Android Source Template** to the downloaded export template.
 
-![image](img/cpp_profiler_perfetto_gradle_build_config.webp)
+![](img/cpp_profiler_perfetto_gradle_build_config.webp)
 
 Follow the instructions in the Configuration section to
 learn how to configure and create a trace.
@@ -34,7 +34,7 @@ learn how to configure and create a trace.
   - **Use Gradle Build** must be disabled
 - Point **Custom Template** to the downloaded export templates.
 
-![image](img/cpp_profiler_perfetto_non_gradle_build_config.webp)
+![](img/cpp_profiler_perfetto_non_gradle_build_config.webp)
 
 Follow the instructions in the Configuration section to
 learn how to configure and create a trace.
@@ -49,7 +49,7 @@ python misc/scripts/install_perfetto.py
 ```
 
 Next, build the Android debug or release templates for your architecture using
-`scons` (per [Compiling for Android](../compiling/compiling_for_android.md#doc-compiling-for-android)), but
+`scons` (per [Compiling for Android](../compiling/compiling_for_android.md)), but
 adding the `profiler=perfetto` argument.
 
 #### NOTE
@@ -130,7 +130,7 @@ To see the Godot events, expand the row for your application by clicking on its
 Android *Unique Name* / *Package Name* / *App ID* (Perfetto will also include some events from system
 services in the trace).
 
-![image](img/cpp_profiler_perfetto.webp)
+![](img/cpp_profiler_perfetto.webp)
 
 Then you can use the `WASD` keys to navigate the graph:
 

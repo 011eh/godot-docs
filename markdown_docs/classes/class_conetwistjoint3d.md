@@ -1,6 +1,6 @@
 # ConeTwistJoint3D
 
-**Inherits:** [Joint3D](class_joint3d.md#class-joint3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Joint3D **<** Node3D **<** Node **<** Object
 
 A physics joint that connects two 3D physics bodies in a way that simulates a ball-and-socket joint.
 
@@ -10,18 +10,20 @@ A physics joint that connects two 3D physics bodies in a way that simulates a ba
 
 ## Properties
 
-| [float](class_float.md#class-float)   | bias             | `0.3`       |
-|---------------------------------------|-----------------------------------------------------------|-------------|
-| [float](class_float.md#class-float)   | relaxation | `1.0`       |
-| [float](class_float.md#class-float)   | softness     | `0.8`       |
-| [float](class_float.md#class-float)   | swing_span | `0.7853982` |
-| [float](class_float.md#class-float)   | twist_span | `3.1415927` |
+| | | |
+|---|---|---|
+| float | bias | `0.3` |
+| float | relaxation | `1.0` |
+| float | softness | `0.8` |
+| float | swing_span | `0.7853982` |
+| float | twist_span | `3.1415927` |
 
 ## Methods
 
-| [float](class_float.md#class-float)   | get_param(param: Param)                                             |
-|---------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                       | set_param(param: Param, value: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| float | get_param(param: Param) const |
+| void | set_param(param: Param, value: float) |
 
 ---
 
@@ -67,10 +69,10 @@ Represents the size of the Param enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **bias** = `0.3`
+float **bias** = `0.3`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The speed with which the swing or twist will take place.
 
@@ -78,28 +80,28 @@ The higher, the faster.
 
 ---
 
-[float](class_float.md#class-float) **relaxation** = `1.0`
+float **relaxation** = `1.0`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 Defines, how fast the swing- and twist-speed-difference on both sides gets synced.
 
 ---
 
-[float](class_float.md#class-float) **softness** = `0.8`
+float **softness** = `0.8`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 The ease with which the joint starts to twist. If it's too low, it takes more force to start twisting the joint.
 
 ---
 
-[float](class_float.md#class-float) **swing_span** = `0.7853982`
+float **swing_span** = `0.7853982`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 Swing is rotation from side to side, around the axis perpendicular to the twist axis.
 
@@ -111,10 +113,10 @@ If below 0.05, this behavior is locked.
 
 ---
 
-[float](class_float.md#class-float) **twist_span** = `3.1415927`
+float **twist_span** = `3.1415927`
 
--  **set_param**(param: Param, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param**(param: Param) 
+- void **set_param**(param: Param, value: float)
+- float **get_param**(param: Param) const
 
 Twist is the rotation around the twist axis, this value defined how far the joint can twist.
 
@@ -124,12 +126,12 @@ Twist is locked if below 0.05.
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **get_param**(param: Param)
+float **get_param**(param: Param) const
 
 Returns the value of the specified parameter.
 
 ---
 
- **set_param**(param: Param, value: [float](class_float.md#class-float))
+void **set_param**(param: Param, value: float)
 
 Sets the value of the specified parameter.

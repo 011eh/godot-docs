@@ -25,10 +25,10 @@ providing some matching visuals in the player's hands. Here are some notable exa
 - In *Resident Evil 2*, the color of the light indicates your health (green for full, yellow for medium, red for low).
 - In *Star Wars Jedi: Fallen Order*, the color of the light matches your lightsaber's color.
 
-Use the method [Input.set_joy_light()](../../classes/class_input.md#class-input-method-set-joy-light) to set the color
+Use the method Input.set_joy_light() to set the color
 of a given controller's LEDs.
 
-To determine if a given controller supports setting LED lights, use the [Input.has_joy_light()](../../classes/class_input.md#class-input-method-has-joy-light)
+To determine if a given controller supports setting LED lights, use the Input.has_joy_light()
 method. The PlayStation DualShock and DualSense controllers are known to support LED lights.
 
 The following `_process()` method sets the LED color according to the currently pressed button,
@@ -92,15 +92,15 @@ There are several controller brands that have implemented gyroscope and accelero
 into their modern controllers, the biggest two being PlayStation and Nintendo.
 Note that the Xbox controllers don't have motion sensors inside of them.
 
-To check if a connected controller has motion sensors, use [Input.has_joy_motion_sensors()](../../classes/class_input.md#class-input-method-has-joy-motion-sensors).
+To check if a connected controller has motion sensors, use Input.has_joy_motion_sensors().
 
 Motion sensors are disabled by default to avoid draining the controller battery when games don't use those features.
-To enable them, call [Input.set_joy_motion_sensors_enabled()](../../classes/class_input.md#class-input-method-set-joy-motion-sensors-enabled).
+To enable them, call Input.set_joy_motion_sensors_enabled().
 
 Note that the axes of the values that controller's motion sensors report are always relative to the controller's natural orientation.
 Here's an image of the axes mapping for more clarity:
 
-![image](img/controller_axes.webp)
+![](img/controller_axes.webp)
 
 The controller's gyroscope values show rotation around their respective axes:
 
@@ -126,7 +126,7 @@ Here are some notable examples of gyroscope use in games:
 
 The following example rotates an object using a controller's gyroscope sensor.
 You can also access this example by taking a look at the
-[Input.start_joy_motion_sensors_calibration()](../../classes/class_input.md#class-input-method-start-joy-motion-sensors-calibration) documentation.
+Input.start_joy_motion_sensors_calibration() documentation.
 
 ```gdscript
 const GYRO_SENSITIVITY = 10.0
@@ -169,8 +169,8 @@ func move_object(delta):
     node.rotation.y += -gyro.x * GYRO_SENSITIVITY * delta  # Use rotation around the X axis (pitch) here.
 ```
 
-Note that before using the gyroscope's data, we must first calibrate it by calling [Input.start_joy_motion_sensors_calibration()](../../classes/class_input.md#class-input-method-start-joy-motion-sensors-calibration)
-and [Input.stop_joy_motion_sensors_calibration()](../../classes/class_input.md#class-input-method-stop-joy-motion-sensors-calibration).
+Note that before using the gyroscope's data, we must first calibrate it by calling Input.start_joy_motion_sensors_calibration()
+and Input.stop_joy_motion_sensors_calibration().
 That's because modern gyroscopes often need calibration. This is like how a weighing scale can need calibration to tell it what "zero" is.
 Like a weighing scale, only a correctly calibrated gyroscope will give an accurate reading.
 During calibration, the user sets the controller down on a flat surface.
@@ -181,7 +181,7 @@ See [the article on GyroWiki](http://gyrowiki.jibbsmart.com/blog:good-gyro-contr
 for information on how to use gyroscope input as a mouse.
 
 After the controller's gyroscope has been enabled and correctly calibrated,
-you can read its reported values by using [Input.get_joy_gyroscope()](../../classes/class_input.md#class-input-method-get-joy-gyroscope).
+you can read its reported values by using Input.get_joy_gyroscope().
 
 ### Accelerometer
 

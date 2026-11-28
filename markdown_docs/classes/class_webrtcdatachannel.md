@@ -1,31 +1,33 @@
 # WebRTCDataChannel
 
-**Inherits:** [PacketPeer](class_packetpeer.md#class-packetpeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PacketPeer **<** RefCounted **<** Object
 
-**Inherited By:** [WebRTCDataChannelExtension](class_webrtcdatachannelextension.md#class-webrtcdatachannelextension)
+**Inherited By:** WebRTCDataChannelExtension
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ## Properties
 
-| WriteMode   | write_mode   | `1`   |
-|--------------------------------------------------|--------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| WriteMode | write_mode | `1` |
 
 ## Methods
 
-|                                                       | close()                                       |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                         | get_buffered_amount()           |
-| [int](class_int.md#class-int)                         | get_id()                                     |
-| [String](class_string.md#class-string)                | get_label()                               |
-| [int](class_int.md#class-int)                         | get_max_packet_life_time() |
-| [int](class_int.md#class-int)                         | get_max_retransmits()           |
-| [String](class_string.md#class-string)                | get_protocol()                         |
-| ChannelState  | get_ready_state()                   |
-| [bool](class_bool.md#class-bool)                      | is_negotiated()                       |
-| [bool](class_bool.md#class-bool)                      | is_ordered()                             |
-| [Error](class_@globalscope.md#enum-globalscope-error) | poll()                                         |
-| [bool](class_bool.md#class-bool)                      | was_string_packet()               |
+| | |
+|---|---|
+| void | close() |
+| int | get_buffered_amount() const |
+| int | get_id() const |
+| String | get_label() const |
+| int | get_max_packet_life_time() const |
+| int | get_max_retransmits() const |
+| String | get_protocol() const |
+| ChannelState | get_ready_state() const |
+| bool | is_negotiated() const |
+| bool | is_ordered() const |
+| Error | poll() |
+| bool | was_string_packet() const |
 
 ---
 
@@ -67,7 +69,7 @@ The channel was closed, or connection failed.
 
 WriteMode **write_mode** = `1`
 
--  **set_write_mode**(value: WriteMode)
+- void **set_write_mode**(value: WriteMode)
 - WriteMode **get_write_mode**()
 
 The transfer mode to use when sending outgoing packet. Either text or binary.
@@ -76,19 +78,19 @@ The transfer mode to use when sending outgoing packet. Either text or binary.
 
 ## Method Descriptions
 
- **close**()
+void **close**()
 
 Closes this data channel, notifying the other peer.
 
 ---
 
-[int](class_int.md#class-int) **get_buffered_amount**()
+int **get_buffered_amount**() const
 
 Returns the number of bytes currently queued to be sent over this channel.
 
 ---
 
-[int](class_int.md#class-int) **get_id**()
+int **get_id**() const
 
 Returns the ID assigned to this channel during creation (or auto-assigned during negotiation).
 
@@ -96,13 +98,13 @@ If the channel is not negotiated out-of-band the ID will only be available after
 
 ---
 
-[String](class_string.md#class-string) **get_label**()
+String **get_label**() const
 
 Returns the label assigned to this channel during creation.
 
 ---
 
-[int](class_int.md#class-int) **get_max_packet_life_time**()
+int **get_max_packet_life_time**() const
 
 Returns the `maxPacketLifeTime` value assigned to this channel during creation.
 
@@ -110,7 +112,7 @@ Will be `65535` if not specified.
 
 ---
 
-[int](class_int.md#class-int) **get_max_retransmits**()
+int **get_max_retransmits**() const
 
 Returns the `maxRetransmits` value assigned to this channel during creation.
 
@@ -118,36 +120,36 @@ Will be `65535` if not specified.
 
 ---
 
-[String](class_string.md#class-string) **get_protocol**()
+String **get_protocol**() const
 
 Returns the sub-protocol assigned to this channel during creation. An empty string if not specified.
 
 ---
 
-ChannelState **get_ready_state**()
+ChannelState **get_ready_state**() const
 
 Returns the current state of this channel.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_negotiated**()
+bool **is_negotiated**() const
 
 Returns `true` if this channel was created with out-of-band configuration.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_ordered**()
+bool **is_ordered**() const
 
 Returns `true` if this channel was created with ordering enabled (default).
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **poll**()
+Error **poll**()
 
 Reserved, but not used for now.
 
 ---
 
-[bool](class_bool.md#class-bool) **was_string_packet**()
+bool **was_string_packet**() const
 
 Returns `true` if the last received packet was transferred as text. See write_mode.

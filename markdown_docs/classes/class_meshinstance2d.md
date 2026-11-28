@@ -1,16 +1,16 @@
 # MeshInstance2D
 
-**Inherits:** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node2D **<** CanvasItem **<** Node **<** Object
 
-Node used for displaying a [Mesh](class_mesh.md#class-mesh) in 2D.
+Node used for displaying a Mesh in 2D.
 
 ## Description
 
-Node used for displaying a [Mesh](class_mesh.md#class-mesh) in 2D. This can be faster to render compared to displaying a [Sprite2D](class_sprite2d.md#class-sprite2d) node with large transparent areas, especially if the node takes up a lot of space on screen at high viewport resolutions. This is because using a mesh designed to fit the sprite's opaque areas will reduce GPU fill rate utilization (at the cost of increased vertex processing utilization).
+Node used for displaying a Mesh in 2D. This can be faster to render compared to displaying a Sprite2D node with large transparent areas, especially if the node takes up a lot of space on screen at high viewport resolutions. This is because using a mesh designed to fit the sprite's opaque areas will reduce GPU fill rate utilization (at the cost of increased vertex processing utilization).
 
-When a [Mesh](class_mesh.md#class-mesh) has to be instantiated more than thousands of times close to each other, consider using a [MultiMesh](class_multimesh.md#class-multimesh) in a [MultiMeshInstance2D](class_multimeshinstance2d.md#class-multimeshinstance2d) instead.
+When a Mesh has to be instantiated more than thousands of times close to each other, consider using a MultiMesh in a MultiMeshInstance2D instead.
 
-A **MeshInstance2D** can be created from an existing [Sprite2D](class_sprite2d.md#class-sprite2d) via a tool in the editor toolbar. Select the [Sprite2D](class_sprite2d.md#class-sprite2d) node, then choose **Sprite2D > Convert to MeshInstance2D** at the top of the 2D editor viewport.
+A **MeshInstance2D** can be created from an existing Sprite2D via a tool in the editor toolbar. Select the Sprite2D node, then choose **Sprite2D > Convert to MeshInstance2D** at the top of the 2D editor viewport.
 
 ## Tutorials
 
@@ -18,9 +18,10 @@ A **MeshInstance2D** can be created from an existing [Sprite2D](class_sprite2d.m
 
 ## Properties
 
-| [Mesh](class_mesh.md#class-mesh)                | mesh       |
-|-------------------------------------------------|---------------------------------------------------|
-| [Texture2D](class_texture2d.md#class-texture2d) | texture |
+| | |
+|---|---|
+| Mesh | mesh |
+| Texture2D | texture |
 
 ---
 
@@ -34,18 +35,18 @@ Emitted when the texture is changed.
 
 ## Property Descriptions
 
-[Mesh](class_mesh.md#class-mesh) **mesh**
+Mesh **mesh**
 
--  **set_mesh**(value: [Mesh](class_mesh.md#class-mesh))
-- [Mesh](class_mesh.md#class-mesh) **get_mesh**()
+- void **set_mesh**(value: Mesh)
+- Mesh **get_mesh**()
 
-The [Mesh](class_mesh.md#class-mesh) that will be drawn by the **MeshInstance2D**.
+The Mesh that will be drawn by the **MeshInstance2D**.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
-The [Texture2D](class_texture2d.md#class-texture2d) that will be used if using the default [CanvasItemMaterial](class_canvasitemmaterial.md#class-canvasitemmaterial). Can be accessed as `TEXTURE` in CanvasItem shader.
+The Texture2D that will be used if using the default CanvasItemMaterial. Can be accessed as `TEXTURE` in CanvasItem shader.

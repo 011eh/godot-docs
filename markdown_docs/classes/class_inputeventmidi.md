@@ -1,6 +1,6 @@
 # InputEventMIDI
 
-**Inherits:** [InputEvent](class_inputevent.md#class-inputevent) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** InputEvent **<** Resource **<** RefCounted **<** Object
 
 Represents a MIDI message from a MIDI device, such as a musical keyboard.
 
@@ -10,7 +10,7 @@ InputEventMIDI stores information about messages from [MIDI](https://en.wikipedi
 
 MIDI messages can be received over a 5-pin MIDI connector or over USB. If your device supports both be sure to check the settings in the device to see which output it is using.
 
-By default, Godot does not detect MIDI devices. You need to call [OS.open_midi_inputs()](class_os.md#class-os-method-open-midi-inputs), first. You can check which devices are detected with [OS.get_connected_midi_inputs()](class_os.md#class-os-method-get-connected-midi-inputs), and close the connection with [OS.close_midi_inputs()](class_os.md#class-os-method-close-midi-inputs).
+By default, Godot does not detect MIDI devices. You need to call OS.open_midi_inputs(), first. You can check which devices are detected with OS.get_connected_midi_inputs(), and close the connection with OS.close_midi_inputs().
 
 GDScript
 
@@ -68,7 +68,7 @@ private void PrintMIDIInfo(InputEventMidi midiEvent)
 
 **Note:** Godot does not support MIDI output, so there is no way to emit MIDI messages from Godot. Only MIDI input is supported.
 
-**Note:** On the Web platform, using MIDI input requires a browser permission to be granted first. This permission request is performed when calling [OS.open_midi_inputs()](class_os.md#class-os-method-open-midi-inputs). MIDI input will not work until the user accepts the permission request.
+**Note:** On the Web platform, using MIDI input requires a browser permission to be granted first. This permission request is performed when calling OS.open_midi_inputs(). MIDI input will not work until the user accepts the permission request.
 
 ## Tutorials
 
@@ -78,51 +78,52 @@ private void PrintMIDIInfo(InputEventMidi midiEvent)
 
 ## Properties
 
-| [int](class_int.md#class-int)                                     | channel                     | `0`   |
-|-------------------------------------------------------------------|-----------------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)                                     | controller_number | `0`   |
-| [int](class_int.md#class-int)                                     | controller_value   | `0`   |
-| [int](class_int.md#class-int)                                     | instrument               | `0`   |
-| [MIDIMessage](class_@globalscope.md#enum-globalscope-midimessage) | message                     | `0`   |
-| [int](class_int.md#class-int)                                     | pitch                         | `0`   |
-| [int](class_int.md#class-int)                                     | pressure                   | `0`   |
-| [int](class_int.md#class-int)                                     | velocity                   | `0`   |
+| | | |
+|---|---|---|
+| int | channel | `0` |
+| int | controller_number | `0` |
+| int | controller_value | `0` |
+| int | instrument | `0` |
+| MIDIMessage | message | `0` |
+| int | pitch | `0` |
+| int | pressure | `0` |
+| int | velocity | `0` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **channel** = `0`
+int **channel** = `0`
 
--  **set_channel**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_channel**()
+- void **set_channel**(value: int)
+- int **get_channel**()
 
 The MIDI channel of this message, ranging from `0` to `15`. MIDI channel `9` is reserved for percussion instruments.
 
 ---
 
-[int](class_int.md#class-int) **controller_number** = `0`
+int **controller_number** = `0`
 
--  **set_controller_number**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_controller_number**()
+- void **set_controller_number**(value: int)
+- int **get_controller_number**()
 
-The unique number of the controller, if message is [@GlobalScope.MIDI_MESSAGE_CONTROL_CHANGE](class_@globalscope.md#class-globalscope-constant-midi-message-control-change), otherwise this is `0`. This value can be used to identify sliders for volume, balance, and panning, as well as switches and pedals on the MIDI device. See the [General MIDI specification](https://en.wikipedia.org/wiki/General_MIDI#Controller_events) for a small list.
-
----
-
-[int](class_int.md#class-int) **controller_value** = `0`
-
--  **set_controller_value**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_controller_value**()
-
-The value applied to the controller. If message is [@GlobalScope.MIDI_MESSAGE_CONTROL_CHANGE](class_@globalscope.md#class-globalscope-constant-midi-message-control-change), this value ranges from `0` to `127`, otherwise it is `0`. See also controller_value.
+The unique number of the controller, if message is @GlobalScope.MIDI_MESSAGE_CONTROL_CHANGE, otherwise this is `0`. This value can be used to identify sliders for volume, balance, and panning, as well as switches and pedals on the MIDI device. See the [General MIDI specification](https://en.wikipedia.org/wiki/General_MIDI#Controller_events) for a small list.
 
 ---
 
-[int](class_int.md#class-int) **instrument** = `0`
+int **controller_value** = `0`
 
--  **set_instrument**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_instrument**()
+- void **set_controller_value**(value: int)
+- int **get_controller_value**()
+
+The value applied to the controller. If message is @GlobalScope.MIDI_MESSAGE_CONTROL_CHANGE, this value ranges from `0` to `127`, otherwise it is `0`. See also controller_value.
+
+---
+
+int **instrument** = `0`
+
+- void **set_instrument**(value: int)
+- int **get_instrument**()
 
 The instrument (also called *program* or *preset*) used on this MIDI message. This value ranges from `0` to `127`.
 
@@ -130,21 +131,21 @@ To see what each value means, refer to the [General MIDI's instrument list](http
 
 ---
 
-[MIDIMessage](class_@globalscope.md#enum-globalscope-midimessage) **message** = `0`
+MIDIMessage **message** = `0`
 
--  **set_message**(value: [MIDIMessage](class_@globalscope.md#enum-globalscope-midimessage))
-- [MIDIMessage](class_@globalscope.md#enum-globalscope-midimessage) **get_message**()
+- void **set_message**(value: MIDIMessage)
+- MIDIMessage **get_message**()
 
-Represents the type of MIDI message (see the [MIDIMessage](class_@globalscope.md#enum-globalscope-midimessage) enum).
+Represents the type of MIDI message (see the MIDIMessage enum).
 
 For more information, see the [MIDI message status byte list chart](https://www.midi.org/specifications-old/item/table-2-expanded-messages-list-status-bytes).
 
 ---
 
-[int](class_int.md#class-int) **pitch** = `0`
+int **pitch** = `0`
 
--  **set_pitch**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_pitch**()
+- void **set_pitch**(value: int)
+- int **get_pitch**()
 
 The pitch index number of this MIDI message. This value ranges from `0` to `127`.
 
@@ -152,10 +153,10 @@ On a piano, the **middle C** is `60`, followed by a **C-sharp** (`61`), then a *
 
 ---
 
-[int](class_int.md#class-int) **pressure** = `0`
+int **pressure** = `0`
 
--  **set_pressure**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_pressure**()
+- void **set_pressure**(value: int)
+- int **get_pressure**()
 
 The strength of the key being pressed. This value ranges from `0` to `127`.
 
@@ -163,14 +164,14 @@ The strength of the key being pressed. This value ranges from `0` to `127`.
 
 ---
 
-[int](class_int.md#class-int) **velocity** = `0`
+int **velocity** = `0`
 
--  **set_velocity**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_velocity**()
+- void **set_velocity**(value: int)
+- int **get_velocity**()
 
 The velocity of the MIDI message. This value ranges from `0` to `127`. For a musical keyboard, this corresponds to how quickly the key was pressed, and is rarely above `110` in practice.
 
-**Note:** Some MIDI devices may send a [@GlobalScope.MIDI_MESSAGE_NOTE_ON](class_@globalscope.md#class-globalscope-constant-midi-message-note-on) message with `0` velocity and expect it to be treated the same as a [@GlobalScope.MIDI_MESSAGE_NOTE_OFF](class_@globalscope.md#class-globalscope-constant-midi-message-note-off) message. If necessary, this can be handled with a few lines of code:
+**Note:** Some MIDI devices may send a @GlobalScope.MIDI_MESSAGE_NOTE_ON message with `0` velocity and expect it to be treated the same as a @GlobalScope.MIDI_MESSAGE_NOTE_OFF message. If necessary, this can be handled with a few lines of code:
 
 ```gdscript
 func _input(event):

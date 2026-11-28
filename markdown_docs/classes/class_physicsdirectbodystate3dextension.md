@@ -1,367 +1,368 @@
 # PhysicsDirectBodyState3DExtension
 
-**Inherits:** [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d) **<** [Object](class_object.md#class-object)
+**Inherits:** PhysicsDirectBodyState3D **<** Object
 
-Provides virtual methods that can be overridden to create custom [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d) implementations.
+Provides virtual methods that can be overridden to create custom PhysicsDirectBodyState3D implementations.
 
 ## Description
 
-This class extends [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d) by providing additional virtual methods that can be overridden. When these methods are overridden, they will be called instead of the internal methods of the physics server.
+This class extends PhysicsDirectBodyState3D by providing additional virtual methods that can be overridden. When these methods are overridden, they will be called instead of the internal methods of the physics server.
 
-Intended for use with GDExtension to create custom implementations of [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d).
+Intended for use with GDExtension to create custom implementations of PhysicsDirectBodyState3D.
 
 ## Methods
 
-|                                                                                                 | \_add_constant_central_force(force: [Vector3](class_vector3.md#class-vector3))                                      |
-|-------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                                 | \_add_constant_force(force: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3)) |
-|                                                                                                 | \_add_constant_torque(torque: [Vector3](class_vector3.md#class-vector3))                                                   |
-|                                                                                                 | \_apply_central_force(force: [Vector3](class_vector3.md#class-vector3))                                                    |
-|                                                                                                 | \_apply_central_impulse(impulse: [Vector3](class_vector3.md#class-vector3))                                              |
-|                                                                                                 | \_apply_force(force: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3))               |
-|                                                                                                 | \_apply_impulse(impulse: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3))         |
-|                                                                                                 | \_apply_torque(torque: [Vector3](class_vector3.md#class-vector3))                                                                 |
-|                                                                                                 | \_apply_torque_impulse(impulse: [Vector3](class_vector3.md#class-vector3))                                                |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_angular_velocity()                                                                                                  |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_center_of_mass()                                                                                                      |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_center_of_mass_local()                                                                                          |
-| [int](class_int.md#class-int)                                                                   | \_get_collision_layer()                                                                                                    |
-| [int](class_int.md#class-int)                                                                   | \_get_collision_mask()                                                                                                      |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_constant_force()                                                                                                      |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_constant_torque()                                                                                                    |
-| [RID](class_rid.md#class-rid)                                                                   | \_get_contact_collider(contact_idx: [int](class_int.md#class-int))                                                        |
-| [int](class_int.md#class-int)                                                                   | \_get_contact_collider_id(contact_idx: [int](class_int.md#class-int))                                                  |
-| [Object](class_object.md#class-object)                                                          | \_get_contact_collider_object(contact_idx: [int](class_int.md#class-int))                                          |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_contact_collider_position(contact_idx: [int](class_int.md#class-int))                                      |
-| [int](class_int.md#class-int)                                                                   | \_get_contact_collider_shape(contact_idx: [int](class_int.md#class-int))                                            |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_contact_collider_velocity_at_position(contact_idx: [int](class_int.md#class-int))              |
-| [int](class_int.md#class-int)                                                                   | \_get_contact_count()                                                                                                        |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_contact_impulse(contact_idx: [int](class_int.md#class-int))                                                          |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_contact_local_normal(contact_idx: [int](class_int.md#class-int))                                                |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_contact_local_position(contact_idx: [int](class_int.md#class-int))                                            |
-| [int](class_int.md#class-int)                                                                   | \_get_contact_local_shape(contact_idx: [int](class_int.md#class-int))                                                  |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_contact_local_velocity_at_position(contact_idx: [int](class_int.md#class-int))                    |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_inverse_inertia()                                                                                                    |
-| [Basis](class_basis.md#class-basis)                                                             | \_get_inverse_inertia_tensor()                                                                                      |
-| [float](class_float.md#class-float)                                                             | \_get_inverse_mass()                                                                                                          |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_linear_velocity()                                                                                                    |
-| [Basis](class_basis.md#class-basis)                                                             | \_get_principal_inertia_axes()                                                                                      |
-| [PhysicsDirectSpaceState3D](class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d) | \_get_space_state()                                                                                                            |
-| [float](class_float.md#class-float)                                                             | \_get_step()                                                                                                                          |
-| [float](class_float.md#class-float)                                                             | \_get_total_angular_damp()                                                                                              |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_total_gravity()                                                                                                        |
-| [float](class_float.md#class-float)                                                             | \_get_total_linear_damp()                                                                                                |
-| [Transform3D](class_transform3d.md#class-transform3d)                                           | \_get_transform()                                                                                                                |
-| [Vector3](class_vector3.md#class-vector3)                                                       | \_get_velocity_at_local_position(local_position: [Vector3](class_vector3.md#class-vector3))                     |
-|                                                                                                 | \_integrate_forces()                                                                                                          |
-| [bool](class_bool.md#class-bool)                                                                | \_is_sleeping()                                                                                                                    |
-|                                                                                                 | \_set_angular_velocity(velocity: [Vector3](class_vector3.md#class-vector3))                                               |
-|                                                                                                 | \_set_collision_layer(layer: [int](class_int.md#class-int))                                                                |
-|                                                                                                 | \_set_collision_mask(mask: [int](class_int.md#class-int))                                                                   |
-|                                                                                                 | \_set_constant_force(force: [Vector3](class_vector3.md#class-vector3))                                                      |
-|                                                                                                 | \_set_constant_torque(torque: [Vector3](class_vector3.md#class-vector3))                                                   |
-|                                                                                                 | \_set_linear_velocity(velocity: [Vector3](class_vector3.md#class-vector3))                                                 |
-|                                                                                                 | \_set_sleep_state(enabled: [bool](class_bool.md#class-bool))                                                                   |
-|                                                                                                 | \_set_transform(transform: [Transform3D](class_transform3d.md#class-transform3d))                                                |
+| | |
+|---|---|
+| void | \_add_constant_central_force(force: Vector3) virtual required |
+| void | \_add_constant_force(force: Vector3, position: Vector3) virtual required |
+| void | \_add_constant_torque(torque: Vector3) virtual required |
+| void | \_apply_central_force(force: Vector3) virtual required |
+| void | \_apply_central_impulse(impulse: Vector3) virtual required |
+| void | \_apply_force(force: Vector3, position: Vector3) virtual required |
+| void | \_apply_impulse(impulse: Vector3, position: Vector3) virtual required |
+| void | \_apply_torque(torque: Vector3) virtual required |
+| void | \_apply_torque_impulse(impulse: Vector3) virtual required |
+| Vector3 | \_get_angular_velocity() virtual required const |
+| Vector3 | \_get_center_of_mass() virtual required const |
+| Vector3 | \_get_center_of_mass_local() virtual required const |
+| int | \_get_collision_layer() virtual required const |
+| int | \_get_collision_mask() virtual required const |
+| Vector3 | \_get_constant_force() virtual required const |
+| Vector3 | \_get_constant_torque() virtual required const |
+| RID | \_get_contact_collider(contact_idx: int) virtual required const |
+| int | \_get_contact_collider_id(contact_idx: int) virtual required const |
+| Object | \_get_contact_collider_object(contact_idx: int) virtual required const |
+| Vector3 | \_get_contact_collider_position(contact_idx: int) virtual required const |
+| int | \_get_contact_collider_shape(contact_idx: int) virtual required const |
+| Vector3 | \_get_contact_collider_velocity_at_position(contact_idx: int) virtual required const |
+| int | \_get_contact_count() virtual required const |
+| Vector3 | \_get_contact_impulse(contact_idx: int) virtual required const |
+| Vector3 | \_get_contact_local_normal(contact_idx: int) virtual required const |
+| Vector3 | \_get_contact_local_position(contact_idx: int) virtual required const |
+| int | \_get_contact_local_shape(contact_idx: int) virtual required const |
+| Vector3 | \_get_contact_local_velocity_at_position(contact_idx: int) virtual required const |
+| Vector3 | \_get_inverse_inertia() virtual required const |
+| Basis | \_get_inverse_inertia_tensor() virtual required const |
+| float | \_get_inverse_mass() virtual required const |
+| Vector3 | \_get_linear_velocity() virtual required const |
+| Basis | \_get_principal_inertia_axes() virtual required const |
+| PhysicsDirectSpaceState3D | \_get_space_state() virtual required |
+| float | \_get_step() virtual required const |
+| float | \_get_total_angular_damp() virtual required const |
+| Vector3 | \_get_total_gravity() virtual required const |
+| float | \_get_total_linear_damp() virtual required const |
+| Transform3D | \_get_transform() virtual required const |
+| Vector3 | \_get_velocity_at_local_position(local_position: Vector3) virtual required const |
+| void | \_integrate_forces() virtual required |
+| bool | \_is_sleeping() virtual required const |
+| void | \_set_angular_velocity(velocity: Vector3) virtual required |
+| void | \_set_collision_layer(layer: int) virtual required |
+| void | \_set_collision_mask(mask: int) virtual required |
+| void | \_set_constant_force(force: Vector3) virtual required |
+| void | \_set_constant_torque(torque: Vector3) virtual required |
+| void | \_set_linear_velocity(velocity: Vector3) virtual required |
+| void | \_set_sleep_state(enabled: bool) virtual required |
+| void | \_set_transform(transform: Transform3D) virtual required |
 
 ---
 
 ## Method Descriptions
 
- **\_add_constant_central_force**(force: [Vector3](class_vector3.md#class-vector3))
+void **\_add_constant_central_force**(force: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_add_constant_force**(force: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3))
+void **\_add_constant_force**(force: Vector3, position: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_add_constant_torque**(torque: [Vector3](class_vector3.md#class-vector3))
+void **\_add_constant_torque**(torque: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_apply_central_force**(force: [Vector3](class_vector3.md#class-vector3))
+void **\_apply_central_force**(force: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_apply_central_impulse**(impulse: [Vector3](class_vector3.md#class-vector3))
+void **\_apply_central_impulse**(impulse: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_apply_force**(force: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3))
+void **\_apply_force**(force: Vector3, position: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_apply_impulse**(impulse: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3))
+void **\_apply_impulse**(impulse: Vector3, position: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_apply_torque**(torque: [Vector3](class_vector3.md#class-vector3))
+void **\_apply_torque**(torque: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_apply_torque_impulse**(impulse: [Vector3](class_vector3.md#class-vector3))
+void **\_apply_torque_impulse**(impulse: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_angular_velocity**()
+Vector3 **\_get_angular_velocity**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_center_of_mass**()
+Vector3 **\_get_center_of_mass**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_center_of_mass_local**()
+Vector3 **\_get_center_of_mass_local**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_collision_layer**()
+int **\_get_collision_layer**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_collision_mask**()
+int **\_get_collision_mask**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_constant_force**()
+Vector3 **\_get_constant_force**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_constant_torque**()
+Vector3 **\_get_constant_torque**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[RID](class_rid.md#class-rid) **\_get_contact_collider**(contact_idx: [int](class_int.md#class-int))
+RID **\_get_contact_collider**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_contact_collider_id**(contact_idx: [int](class_int.md#class-int))
+int **\_get_contact_collider_id**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Object](class_object.md#class-object) **\_get_contact_collider_object**(contact_idx: [int](class_int.md#class-int))
+Object **\_get_contact_collider_object**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_contact_collider_position**(contact_idx: [int](class_int.md#class-int))
+Vector3 **\_get_contact_collider_position**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_contact_collider_shape**(contact_idx: [int](class_int.md#class-int))
+int **\_get_contact_collider_shape**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_contact_collider_velocity_at_position**(contact_idx: [int](class_int.md#class-int))
+Vector3 **\_get_contact_collider_velocity_at_position**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_contact_count**()
+int **\_get_contact_count**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_contact_impulse**(contact_idx: [int](class_int.md#class-int))
+Vector3 **\_get_contact_impulse**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_contact_local_normal**(contact_idx: [int](class_int.md#class-int))
+Vector3 **\_get_contact_local_normal**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_contact_local_position**(contact_idx: [int](class_int.md#class-int))
+Vector3 **\_get_contact_local_position**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_contact_local_shape**(contact_idx: [int](class_int.md#class-int))
+int **\_get_contact_local_shape**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_contact_local_velocity_at_position**(contact_idx: [int](class_int.md#class-int))
+Vector3 **\_get_contact_local_velocity_at_position**(contact_idx: int) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_inverse_inertia**()
+Vector3 **\_get_inverse_inertia**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Basis](class_basis.md#class-basis) **\_get_inverse_inertia_tensor**()
+Basis **\_get_inverse_inertia_tensor**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[float](class_float.md#class-float) **\_get_inverse_mass**()
+float **\_get_inverse_mass**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_linear_velocity**()
+Vector3 **\_get_linear_velocity**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Basis](class_basis.md#class-basis) **\_get_principal_inertia_axes**()
+Basis **\_get_principal_inertia_axes**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[PhysicsDirectSpaceState3D](class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d) **\_get_space_state**()
+PhysicsDirectSpaceState3D **\_get_space_state**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[float](class_float.md#class-float) **\_get_step**()
+float **\_get_step**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[float](class_float.md#class-float) **\_get_total_angular_damp**()
+float **\_get_total_angular_damp**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_total_gravity**()
+Vector3 **\_get_total_gravity**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[float](class_float.md#class-float) **\_get_total_linear_damp**()
+float **\_get_total_linear_damp**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **\_get_transform**()
+Transform3D **\_get_transform**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_velocity_at_local_position**(local_position: [Vector3](class_vector3.md#class-vector3))
+Vector3 **\_get_velocity_at_local_position**(local_position: Vector3) virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_integrate_forces**()
+void **\_integrate_forces**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_sleeping**()
+bool **\_is_sleeping**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_angular_velocity**(velocity: [Vector3](class_vector3.md#class-vector3))
+void **\_set_angular_velocity**(velocity: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_collision_layer**(layer: [int](class_int.md#class-int))
+void **\_set_collision_layer**(layer: int) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_collision_mask**(mask: [int](class_int.md#class-int))
+void **\_set_collision_mask**(mask: int) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_constant_force**(force: [Vector3](class_vector3.md#class-vector3))
+void **\_set_constant_force**(force: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_constant_torque**(torque: [Vector3](class_vector3.md#class-vector3))
+void **\_set_constant_torque**(torque: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_linear_velocity**(velocity: [Vector3](class_vector3.md#class-vector3))
+void **\_set_linear_velocity**(velocity: Vector3) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_sleep_state**(enabled: [bool](class_bool.md#class-bool))
+void **\_set_sleep_state**(enabled: bool) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_set_transform**(transform: [Transform3D](class_transform3d.md#class-transform3d))
+void **\_set_transform**(transform: Transform3D) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!

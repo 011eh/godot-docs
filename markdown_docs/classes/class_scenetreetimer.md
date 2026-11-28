@@ -1,14 +1,14 @@
 # SceneTreeTimer
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 One-shot timer.
 
 ## Description
 
-A one-shot timer managed by the scene tree, which emits timeout on completion. See also [SceneTree.create_timer()](class_scenetree.md#class-scenetree-method-create-timer).
+A one-shot timer managed by the scene tree, which emits timeout on completion. See also SceneTree.create_timer().
 
-As opposed to [Timer](class_timer.md#class-timer), it does not require the instantiation of a node. Commonly used to create a one-shot delay timer as in the following example:
+As opposed to Timer, it does not require the instantiation of a node. Commonly used to create a one-shot delay timer as in the following example:
 
 GDScript
 
@@ -30,14 +30,15 @@ public async Task SomeFunction()
 }
 ```
 
-The timer will be dereferenced after its time elapses. To preserve the timer, you can keep a reference to it. See [RefCounted](class_refcounted.md#class-refcounted).
+The timer will be dereferenced after its time elapses. To preserve the timer, you can keep a reference to it. See RefCounted.
 
-**Note:** The timer is processed after all of the nodes in the current frame, i.e. node's [Node._process()](class_node.md#class-node-private-method-process) method would be called before the timer (or [Node._physics_process()](class_node.md#class-node-private-method-physics-process) if `process_in_physics` in [SceneTree.create_timer()](class_scenetree.md#class-scenetree-method-create-timer) has been set to `true`).
+**Note:** The timer is processed after all of the nodes in the current frame, i.e. node's Node._process() method would be called before the timer (or Node._physics_process() if `process_in_physics` in SceneTree.create_timer() has been set to `true`).
 
 ## Properties
 
-| [float](class_float.md#class-float)   | time_left   |
-|---------------------------------------|---------------------------------------------------------|
+| | |
+|---|---|
+| float | time_left |
 
 ---
 
@@ -51,9 +52,9 @@ Emitted when the timer reaches 0.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **time_left**
+float **time_left**
 
--  **set_time_left**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_time_left**()
+- void **set_time_left**(value: float)
+- float **get_time_left**()
 
 The time remaining (in seconds).

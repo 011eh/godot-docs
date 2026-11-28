@@ -1,6 +1,6 @@
 # NativeMenu
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 A server interface for OS native menus.
 
@@ -8,7 +8,7 @@ A server interface for OS native menus.
 
 **NativeMenu** handles low-level access to the OS native global menu bar and popup menus.
 
-**Note:** This is low-level API, consider using [MenuBar](class_menubar.md#class-menubar) with [MenuBar.prefer_global_menu](class_menubar.md#class-menubar-property-prefer-global-menu) set to `true`, and [PopupMenu](class_popupmenu.md#class-popupmenu) with [PopupMenu.prefer_native_menu](class_popupmenu.md#class-popupmenu-property-prefer-native-menu) set to `true`.
+**Note:** This is low-level API, consider using MenuBar with MenuBar.prefer_global_menu set to `true`, and PopupMenu with PopupMenu.prefer_native_menu set to `true`.
 
 To create a menu, use create_menu(), add menu items using `add_*_item` methods. To remove a menu, use free_menu().
 
@@ -42,76 +42,77 @@ func _exit_tree():
 
 ## Methods
 
-| [int](class_int.md#class-int)                     | add_check_item(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)                                                                                                    |
-|---------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                     | add_icon_check_item(rid: [RID](class_rid.md#class-rid), icon: [Texture2D](class_texture2d.md#class-texture2d), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)                                   |
-| [int](class_int.md#class-int)                     | add_icon_item(rid: [RID](class_rid.md#class-rid), icon: [Texture2D](class_texture2d.md#class-texture2d), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)                                               |
-| [int](class_int.md#class-int)                     | add_icon_radio_check_item(rid: [RID](class_rid.md#class-rid), icon: [Texture2D](class_texture2d.md#class-texture2d), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)                       |
-| [int](class_int.md#class-int)                     | add_item(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)                                                                                                                |
-| [int](class_int.md#class-int)                     | add_multistate_item(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), max_states: [int](class_int.md#class-int), default_state: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1) |
-| [int](class_int.md#class-int)                     | add_radio_check_item(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)                                                                                        |
-| [int](class_int.md#class-int)                     | add_separator(rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                     | add_submenu_item(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), submenu_rid: [RID](class_rid.md#class-rid), tag: [Variant](class_variant.md#class-variant) = null, index: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                                                                      |
-|                                                   | clear(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [RID](class_rid.md#class-rid)                     | create_menu()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                     | find_item_index_with_submenu(rid: [RID](class_rid.md#class-rid), submenu_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                     | find_item_index_with_tag(rid: [RID](class_rid.md#class-rid), tag: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                     | find_item_index_with_text(rid: [RID](class_rid.md#class-rid), text: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                   | free_menu(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [Key](class_@globalscope.md#enum-globalscope-key) | get_item_accelerator(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [Callable](class_callable.md#class-callable)      | get_item_callback(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                     | get_item_count(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [Texture2D](class_texture2d.md#class-texture2d)   | get_item_icon(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                     | get_item_indentation_level(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [Callable](class_callable.md#class-callable)      | get_item_key_callback(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                     | get_item_max_states(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [int](class_int.md#class-int)                     | get_item_state(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [RID](class_rid.md#class-rid)                     | get_item_submenu(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [Variant](class_variant.md#class-variant)         | get_item_tag(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)            | get_item_text(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [String](class_string.md#class-string)            | get_item_tooltip(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)               | get_minimum_width(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [Callable](class_callable.md#class-callable)      | get_popup_close_callback(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [Callable](class_callable.md#class-callable)      | get_popup_open_callback(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [Vector2](class_vector2.md#class-vector2)         | get_size(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [RID](class_rid.md#class-rid)                     | get_system_menu(menu_id: SystemMenus)                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)            | get_system_menu_name(menu_id: SystemMenus)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [String](class_string.md#class-string)            | get_system_menu_text(menu_id: SystemMenus)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                  | has_feature(feature: Feature)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                  | has_menu(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                  | has_system_menu(menu_id: SystemMenus)                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                  | is_item_checkable(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                  | is_item_checked(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                  | is_item_disabled(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                  | is_item_hidden(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                  | is_item_radio_checkable(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                  | is_opened(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                  | is_system_menu(rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                   | popup(rid: [RID](class_rid.md#class-rid), position: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                   | remove_item(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|                                                   | set_interface_direction(rid: [RID](class_rid.md#class-rid), is_rtl: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                   | set_item_accelerator(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), keycode: [Key](class_@globalscope.md#enum-globalscope-key))                                                                                                                                                                                                                                                                                                                                                           |
-|                                                   | set_item_callback(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                   | set_item_checkable(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), checkable: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                              |
-|                                                   | set_item_checked(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), checked: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                   | set_item_disabled(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                 |
-|                                                   | set_item_hidden(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), hidden: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                   | set_item_hover_callbacks(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                                                                                                       |
-|                                                   | set_item_icon(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), icon: [Texture2D](class_texture2d.md#class-texture2d))                                                                                                                                                                                                                                                                                                                                                                              |
-|                                                   | set_item_indentation_level(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), level: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                     | set_item_index(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), target_idx: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                        |
-|                                                   | set_item_key_callback(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), key_callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                                                                                                         |
-|                                                   | set_item_max_states(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), max_states: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                              |
-|                                                   | set_item_radio_checkable(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), checkable: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                  |
-|                                                   | set_item_state(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), state: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                   | set_item_submenu(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), submenu_rid: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                   | set_item_tag(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), tag: [Variant](class_variant.md#class-variant))                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                   | set_item_text(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), text: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                   | set_item_tooltip(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), tooltip: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                              |
-|                                                   | set_minimum_width(rid: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|                                                   | set_popup_close_callback(rid: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                                                                                                                                           |
-|                                                   | set_popup_open_callback(rid: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                                                                                                                                             |
-|                                                   | set_system_menu_text(menu_id: SystemMenus, name: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                                                                                           |
+| | |
+|---|---|
+| int | add_check_item(rid: RID, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_icon_check_item(rid: RID, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_icon_item(rid: RID, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_icon_radio_check_item(rid: RID, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_item(rid: RID, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_multistate_item(rid: RID, label: String, max_states: int, default_state: int, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_radio_check_item(rid: RID, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1) |
+| int | add_separator(rid: RID, index: int = -1) |
+| int | add_submenu_item(rid: RID, label: String, submenu_rid: RID, tag: Variant = null, index: int = -1) |
+| void | clear(rid: RID) |
+| RID | create_menu() |
+| int | find_item_index_with_submenu(rid: RID, submenu_rid: RID) const |
+| int | find_item_index_with_tag(rid: RID, tag: Variant) const |
+| int | find_item_index_with_text(rid: RID, text: String) const |
+| void | free_menu(rid: RID) |
+| Key | get_item_accelerator(rid: RID, idx: int) const |
+| Callable | get_item_callback(rid: RID, idx: int) const |
+| int | get_item_count(rid: RID) const |
+| Texture2D | get_item_icon(rid: RID, idx: int) const |
+| int | get_item_indentation_level(rid: RID, idx: int) const |
+| Callable | get_item_key_callback(rid: RID, idx: int) const |
+| int | get_item_max_states(rid: RID, idx: int) const |
+| int | get_item_state(rid: RID, idx: int) const |
+| RID | get_item_submenu(rid: RID, idx: int) const |
+| Variant | get_item_tag(rid: RID, idx: int) const |
+| String | get_item_text(rid: RID, idx: int) const |
+| String | get_item_tooltip(rid: RID, idx: int) const |
+| float | get_minimum_width(rid: RID) const |
+| Callable | get_popup_close_callback(rid: RID) const |
+| Callable | get_popup_open_callback(rid: RID) const |
+| Vector2 | get_size(rid: RID) const |
+| RID | get_system_menu(menu_id: SystemMenus) const |
+| String | get_system_menu_name(menu_id: SystemMenus) const |
+| String | get_system_menu_text(menu_id: SystemMenus) const |
+| bool | has_feature(feature: Feature) const |
+| bool | has_menu(rid: RID) const |
+| bool | has_system_menu(menu_id: SystemMenus) const |
+| bool | is_item_checkable(rid: RID, idx: int) const |
+| bool | is_item_checked(rid: RID, idx: int) const |
+| bool | is_item_disabled(rid: RID, idx: int) const |
+| bool | is_item_hidden(rid: RID, idx: int) const |
+| bool | is_item_radio_checkable(rid: RID, idx: int) const |
+| bool | is_opened(rid: RID) const |
+| bool | is_system_menu(rid: RID) const |
+| void | popup(rid: RID, position: Vector2i) |
+| void | remove_item(rid: RID, idx: int) |
+| void | set_interface_direction(rid: RID, is_rtl: bool) |
+| void | set_item_accelerator(rid: RID, idx: int, keycode: Key) |
+| void | set_item_callback(rid: RID, idx: int, callback: Callable) |
+| void | set_item_checkable(rid: RID, idx: int, checkable: bool) |
+| void | set_item_checked(rid: RID, idx: int, checked: bool) |
+| void | set_item_disabled(rid: RID, idx: int, disabled: bool) |
+| void | set_item_hidden(rid: RID, idx: int, hidden: bool) |
+| void | set_item_hover_callbacks(rid: RID, idx: int, callback: Callable) |
+| void | set_item_icon(rid: RID, idx: int, icon: Texture2D) |
+| void | set_item_indentation_level(rid: RID, idx: int, level: int) |
+| int | set_item_index(rid: RID, idx: int, target_idx: int) |
+| void | set_item_key_callback(rid: RID, idx: int, key_callback: Callable) |
+| void | set_item_max_states(rid: RID, idx: int, max_states: int) |
+| void | set_item_radio_checkable(rid: RID, idx: int, checkable: bool) |
+| void | set_item_state(rid: RID, idx: int, state: int) |
+| void | set_item_submenu(rid: RID, idx: int, submenu_rid: RID) |
+| void | set_item_tag(rid: RID, idx: int, tag: Variant) |
+| void | set_item_text(rid: RID, idx: int, text: String) |
+| void | set_item_tooltip(rid: RID, idx: int, tooltip: String) |
+| void | set_minimum_width(rid: RID, width: float) |
+| void | set_popup_close_callback(rid: RID, callback: Callable) |
+| void | set_popup_open_callback(rid: RID, callback: Callable) |
+| void | set_system_menu_text(menu_id: SystemMenus, name: String) |
 
 ---
 
@@ -171,13 +172,13 @@ Dock icon right-click menu ID (on macOS this menu include standard application c
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **add_check_item**(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_check_item**(rid: RID, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new checkable item with text `label` to the global menu `rid`.
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** The `callback` and `key_callback` Callables need to accept exactly one Variant parameter, the parameter passed to the Callables will be the value passed to `tag`.
 
@@ -187,13 +188,13 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_icon_check_item**(rid: [RID](class_rid.md#class-rid), icon: [Texture2D](class_texture2d.md#class-texture2d), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_icon_check_item**(rid: RID, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new checkable item with text `label` and icon `icon` to the global menu `rid`.
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** The `callback` and `key_callback` Callables need to accept exactly one Variant parameter, the parameter passed to the Callables will be the value passed to `tag`.
 
@@ -203,13 +204,13 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_icon_item**(rid: [RID](class_rid.md#class-rid), icon: [Texture2D](class_texture2d.md#class-texture2d), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_icon_item**(rid: RID, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new item with text `label` and icon `icon` to the global menu `rid`.
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** The `callback` and `key_callback` Callables need to accept exactly one Variant parameter, the parameter passed to the Callables will be the value passed to `tag`.
 
@@ -219,13 +220,13 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_icon_radio_check_item**(rid: [RID](class_rid.md#class-rid), icon: [Texture2D](class_texture2d.md#class-texture2d), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_icon_radio_check_item**(rid: RID, icon: Texture2D, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new radio-checkable item with text `label` and icon `icon` to the global menu `rid`.
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** Radio-checkable items just display a checkmark, but don't have any built-in checking behavior and must be checked/unchecked manually. See set_item_checked() for more info on how to control it.
 
@@ -237,13 +238,13 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_item**(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_item**(rid: RID, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new item with text `label` to the global menu `rid`.
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** The `callback` and `key_callback` Callables need to accept exactly one Variant parameter, the parameter passed to the Callables will be the value passed to `tag`.
 
@@ -253,7 +254,7 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_multistate_item**(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), max_states: [int](class_int.md#class-int), default_state: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_multistate_item**(rid: RID, label: String, max_states: int, default_state: int, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new item with text `label` to the global menu `rid`.
 
@@ -261,7 +262,7 @@ Contrarily to normal binary items, multistate items can have more than two state
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** By default, there's no indication of the current item state, it should be changed manually.
 
@@ -273,13 +274,13 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_radio_check_item**(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable) = Callable(), key_callback: [Callable](class_callable.md#class-callable) = Callable(), tag: [Variant](class_variant.md#class-variant) = null, accelerator: [Key](class_@globalscope.md#enum-globalscope-key) = 0, index: [int](class_int.md#class-int) = -1)
+int **add_radio_check_item**(rid: RID, label: String, callback: Callable = Callable(), key_callback: Callable = Callable(), tag: Variant = null, accelerator: Key = 0, index: int = -1)
 
 Adds a new radio-checkable item with text `label` to the global menu `rid`.
 
 Returns index of the inserted item, it's not guaranteed to be the same as `index` value.
 
-An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+An `accelerator` can optionally be defined, which is a keyboard shortcut that can be pressed to trigger the menu button even if it's not currently open. The `accelerator` is generally a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** Radio-checkable items just display a checkmark, but don't have any built-in checking behavior and must be checked/unchecked manually. See set_item_checked() for more info on how to control it.
 
@@ -291,7 +292,7 @@ An `accelerator` can optionally be defined, which is a keyboard shortcut that ca
 
 ---
 
-[int](class_int.md#class-int) **add_separator**(rid: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int) = -1)
+int **add_separator**(rid: RID, index: int = -1)
 
 Adds a separator between items to the global menu `rid`. Separators also occupy an index.
 
@@ -301,7 +302,7 @@ Returns index of the inserted item, it's not guaranteed to be the same as `index
 
 ---
 
-[int](class_int.md#class-int) **add_submenu_item**(rid: [RID](class_rid.md#class-rid), label: [String](class_string.md#class-string), submenu_rid: [RID](class_rid.md#class-rid), tag: [Variant](class_variant.md#class-variant) = null, index: [int](class_int.md#class-int) = -1)
+int **add_submenu_item**(rid: RID, label: String, submenu_rid: RID, tag: Variant = null, index: int = -1)
 
 Adds an item that will act as a submenu of the global menu `rid`. The `submenu_rid` argument is the RID of the global menu that will be shown when the item is clicked.
 
@@ -311,7 +312,7 @@ Returns index of the inserted item, it's not guaranteed to be the same as `index
 
 ---
 
- **clear**(rid: [RID](class_rid.md#class-rid))
+void **clear**(rid: RID)
 
 Removes all items from the global menu `rid`.
 
@@ -319,7 +320,7 @@ Removes all items from the global menu `rid`.
 
 ---
 
-[RID](class_rid.md#class-rid) **create_menu**()
+RID **create_menu**()
 
 Creates a new global menu object.
 
@@ -327,7 +328,7 @@ Creates a new global menu object.
 
 ---
 
-[int](class_int.md#class-int) **find_item_index_with_submenu**(rid: [RID](class_rid.md#class-rid), submenu_rid: [RID](class_rid.md#class-rid))
+int **find_item_index_with_submenu**(rid: RID, submenu_rid: RID) const
 
 Returns the index of the item with the submenu specified by `submenu_rid`. Indices are automatically assigned to each item by the engine.
 
@@ -335,7 +336,7 @@ Returns the index of the item with the submenu specified by `submenu_rid`. Indic
 
 ---
 
-[int](class_int.md#class-int) **find_item_index_with_tag**(rid: [RID](class_rid.md#class-rid), tag: [Variant](class_variant.md#class-variant))
+int **find_item_index_with_tag**(rid: RID, tag: Variant) const
 
 Returns the index of the item with the specified `tag`. Indices are automatically assigned to each item by the engine.
 
@@ -343,7 +344,7 @@ Returns the index of the item with the specified `tag`. Indices are automaticall
 
 ---
 
-[int](class_int.md#class-int) **find_item_index_with_text**(rid: [RID](class_rid.md#class-rid), text: [String](class_string.md#class-string))
+int **find_item_index_with_text**(rid: RID, text: String) const
 
 Returns the index of the item with the specified `text`. Indices are automatically assigned to each item by the engine.
 
@@ -351,7 +352,7 @@ Returns the index of the item with the specified `text`. Indices are automatical
 
 ---
 
- **free_menu**(rid: [RID](class_rid.md#class-rid))
+void **free_menu**(rid: RID)
 
 Frees a global menu object created by this **NativeMenu**.
 
@@ -359,7 +360,7 @@ Frees a global menu object created by this **NativeMenu**.
 
 ---
 
-[Key](class_@globalscope.md#enum-globalscope-key) **get_item_accelerator**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+Key **get_item_accelerator**(rid: RID, idx: int) const
 
 Returns the accelerator of the item at index `idx`. Accelerators are special combinations of keys that activate the item, no matter which control is focused.
 
@@ -367,7 +368,7 @@ Returns the accelerator of the item at index `idx`. Accelerators are special com
 
 ---
 
-[Callable](class_callable.md#class-callable) **get_item_callback**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+Callable **get_item_callback**(rid: RID, idx: int) const
 
 Returns the callback of the item at index `idx`.
 
@@ -375,7 +376,7 @@ Returns the callback of the item at index `idx`.
 
 ---
 
-[int](class_int.md#class-int) **get_item_count**(rid: [RID](class_rid.md#class-rid))
+int **get_item_count**(rid: RID) const
 
 Returns number of items in the global menu `rid`.
 
@@ -383,7 +384,7 @@ Returns number of items in the global menu `rid`.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **get_item_icon**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+Texture2D **get_item_icon**(rid: RID, idx: int) const
 
 Returns the icon of the item at index `idx`.
 
@@ -391,7 +392,7 @@ Returns the icon of the item at index `idx`.
 
 ---
 
-[int](class_int.md#class-int) **get_item_indentation_level**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+int **get_item_indentation_level**(rid: RID, idx: int) const
 
 Returns the horizontal offset of the item at the given `idx`.
 
@@ -399,7 +400,7 @@ Returns the horizontal offset of the item at the given `idx`.
 
 ---
 
-[Callable](class_callable.md#class-callable) **get_item_key_callback**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+Callable **get_item_key_callback**(rid: RID, idx: int) const
 
 Returns the callback of the item accelerator at index `idx`.
 
@@ -407,7 +408,7 @@ Returns the callback of the item accelerator at index `idx`.
 
 ---
 
-[int](class_int.md#class-int) **get_item_max_states**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+int **get_item_max_states**(rid: RID, idx: int) const
 
 Returns number of states of a multistate item. See add_multistate_item() for details.
 
@@ -415,7 +416,7 @@ Returns number of states of a multistate item. See add_multistate_item() for det
 
 ---
 
-[int](class_int.md#class-int) **get_item_state**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+int **get_item_state**(rid: RID, idx: int) const
 
 Returns the state of a multistate item. See add_multistate_item() for details.
 
@@ -423,7 +424,7 @@ Returns the state of a multistate item. See add_multistate_item() for details.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_item_submenu**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+RID **get_item_submenu**(rid: RID, idx: int) const
 
 Returns the submenu ID of the item at index `idx`. See add_submenu_item() for more info on how to add a submenu.
 
@@ -431,7 +432,7 @@ Returns the submenu ID of the item at index `idx`. See add_submenu_item() for mo
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_item_tag**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+Variant **get_item_tag**(rid: RID, idx: int) const
 
 Returns the metadata of the specified item, which might be of any type. You can set it with set_item_tag(), which provides a simple way of assigning context data to items.
 
@@ -439,7 +440,7 @@ Returns the metadata of the specified item, which might be of any type. You can 
 
 ---
 
-[String](class_string.md#class-string) **get_item_text**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+String **get_item_text**(rid: RID, idx: int) const
 
 Returns the text of the item at index `idx`.
 
@@ -447,7 +448,7 @@ Returns the text of the item at index `idx`.
 
 ---
 
-[String](class_string.md#class-string) **get_item_tooltip**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+String **get_item_tooltip**(rid: RID, idx: int) const
 
 Returns the tooltip associated with the specified index `idx`.
 
@@ -455,7 +456,7 @@ Returns the tooltip associated with the specified index `idx`.
 
 ---
 
-[float](class_float.md#class-float) **get_minimum_width**(rid: [RID](class_rid.md#class-rid))
+float **get_minimum_width**(rid: RID) const
 
 Returns global menu minimum width.
 
@@ -463,7 +464,7 @@ Returns global menu minimum width.
 
 ---
 
-[Callable](class_callable.md#class-callable) **get_popup_close_callback**(rid: [RID](class_rid.md#class-rid))
+Callable **get_popup_close_callback**(rid: RID) const
 
 Returns global menu close callback.
 
@@ -471,7 +472,7 @@ Returns global menu close callback.
 
 ---
 
-[Callable](class_callable.md#class-callable) **get_popup_open_callback**(rid: [RID](class_rid.md#class-rid))
+Callable **get_popup_open_callback**(rid: RID) const
 
 Returns global menu open callback.
 
@@ -479,7 +480,7 @@ Returns global menu open callback.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_size**(rid: [RID](class_rid.md#class-rid))
+Vector2 **get_size**(rid: RID) const
 
 Returns global menu size.
 
@@ -487,7 +488,7 @@ Returns global menu size.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_system_menu**(menu_id: SystemMenus)
+RID **get_system_menu**(menu_id: SystemMenus) const
 
 Returns RID of a special system menu.
 
@@ -495,7 +496,7 @@ Returns RID of a special system menu.
 
 ---
 
-[String](class_string.md#class-string) **get_system_menu_name**(menu_id: SystemMenus)
+String **get_system_menu_name**(menu_id: SystemMenus) const
 
 Returns readable name of a special system menu.
 
@@ -503,7 +504,7 @@ Returns readable name of a special system menu.
 
 ---
 
-[String](class_string.md#class-string) **get_system_menu_text**(menu_id: SystemMenus)
+String **get_system_menu_text**(menu_id: SystemMenus) const
 
 Returns the text of the system menu item.
 
@@ -511,7 +512,7 @@ Returns the text of the system menu item.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_feature**(feature: Feature)
+bool **has_feature**(feature: Feature) const
 
 Returns `true` if the specified `feature` is supported by the current **NativeMenu**, `false` otherwise.
 
@@ -519,7 +520,7 @@ Returns `true` if the specified `feature` is supported by the current **NativeMe
 
 ---
 
-[bool](class_bool.md#class-bool) **has_menu**(rid: [RID](class_rid.md#class-rid))
+bool **has_menu**(rid: RID) const
 
 Returns `true` if `rid` is valid global menu.
 
@@ -527,7 +528,7 @@ Returns `true` if `rid` is valid global menu.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_system_menu**(menu_id: SystemMenus)
+bool **has_system_menu**(menu_id: SystemMenus) const
 
 Returns `true` if a special system menu is supported.
 
@@ -535,7 +536,7 @@ Returns `true` if a special system menu is supported.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_item_checkable**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+bool **is_item_checkable**(rid: RID, idx: int) const
 
 Returns `true` if the item at index `idx` is checkable in some way, i.e. if it has a checkbox or radio button.
 
@@ -543,7 +544,7 @@ Returns `true` if the item at index `idx` is checkable in some way, i.e. if it h
 
 ---
 
-[bool](class_bool.md#class-bool) **is_item_checked**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+bool **is_item_checked**(rid: RID, idx: int) const
 
 Returns `true` if the item at index `idx` is checked.
 
@@ -551,7 +552,7 @@ Returns `true` if the item at index `idx` is checked.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_item_disabled**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+bool **is_item_disabled**(rid: RID, idx: int) const
 
 Returns `true` if the item at index `idx` is disabled. When it is disabled it can't be selected, or its action invoked.
 
@@ -561,7 +562,7 @@ See set_item_disabled() for more info on how to disable an item.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_item_hidden**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+bool **is_item_hidden**(rid: RID, idx: int) const
 
 Returns `true` if the item at index `idx` is hidden.
 
@@ -571,7 +572,7 @@ See set_item_hidden() for more info on how to hide an item.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_item_radio_checkable**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+bool **is_item_radio_checkable**(rid: RID, idx: int) const
 
 Returns `true` if the item at index `idx` has radio button-style checkability.
 
@@ -581,7 +582,7 @@ Returns `true` if the item at index `idx` has radio button-style checkability.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_opened**(rid: [RID](class_rid.md#class-rid))
+bool **is_opened**(rid: RID) const
 
 Returns `true` if the menu is currently opened.
 
@@ -589,7 +590,7 @@ Returns `true` if the menu is currently opened.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_system_menu**(rid: [RID](class_rid.md#class-rid))
+bool **is_system_menu**(rid: RID) const
 
 Return `true` is global menu is a special system menu.
 
@@ -597,7 +598,7 @@ Return `true` is global menu is a special system menu.
 
 ---
 
- **popup**(rid: [RID](class_rid.md#class-rid), position: [Vector2i](class_vector2i.md#class-vector2i))
+void **popup**(rid: RID, position: Vector2i)
 
 Shows the global menu at `position` in the screen coordinates.
 
@@ -605,7 +606,7 @@ Shows the global menu at `position` in the screen coordinates.
 
 ---
 
- **remove_item**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int))
+void **remove_item**(rid: RID, idx: int)
 
 Removes the item at index `idx` from the global menu `rid`.
 
@@ -615,7 +616,7 @@ Removes the item at index `idx` from the global menu `rid`.
 
 ---
 
- **set_interface_direction**(rid: [RID](class_rid.md#class-rid), is_rtl: [bool](class_bool.md#class-bool))
+void **set_interface_direction**(rid: RID, is_rtl: bool)
 
 Sets the menu text layout direction from right-to-left if `is_rtl` is `true`.
 
@@ -623,15 +624,15 @@ Sets the menu text layout direction from right-to-left if `is_rtl` is `true`.
 
 ---
 
- **set_item_accelerator**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), keycode: [Key](class_@globalscope.md#enum-globalscope-key))
+void **set_item_accelerator**(rid: RID, idx: int, keycode: Key)
 
-Sets the accelerator of the item at index `idx`. `keycode` can be a single [Key](class_@globalscope.md#enum-globalscope-key), or a combination of [KeyModifierMask](class_@globalscope.md#enum-globalscope-keymodifiermask)s and [Key](class_@globalscope.md#enum-globalscope-key)s using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
+Sets the accelerator of the item at index `idx`. `keycode` can be a single Key, or a combination of KeyModifierMasks and Keys using bitwise OR such as `KEY_MASK_CTRL | KEY_A` (`Ctrl + A`).
 
 **Note:** This method is implemented only on macOS.
 
 ---
 
- **set_item_callback**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable))
+void **set_item_callback**(rid: RID, idx: int, callback: Callable)
 
 Sets the callback of the item at index `idx`. Callback is emitted when an item is pressed.
 
@@ -641,7 +642,7 @@ Sets the callback of the item at index `idx`. Callback is emitted when an item i
 
 ---
 
- **set_item_checkable**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), checkable: [bool](class_bool.md#class-bool))
+void **set_item_checkable**(rid: RID, idx: int, checkable: bool)
 
 Sets whether the item at index `idx` has a checkbox. If `false`, sets the type of the item to plain text.
 
@@ -649,7 +650,7 @@ Sets whether the item at index `idx` has a checkbox. If `false`, sets the type o
 
 ---
 
- **set_item_checked**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), checked: [bool](class_bool.md#class-bool))
+void **set_item_checked**(rid: RID, idx: int, checked: bool)
 
 Sets the checkstate status of the item at index `idx`.
 
@@ -657,7 +658,7 @@ Sets the checkstate status of the item at index `idx`.
 
 ---
 
- **set_item_disabled**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool))
+void **set_item_disabled**(rid: RID, idx: int, disabled: bool)
 
 Enables/disables the item at index `idx`. When it is disabled, it can't be selected and its action can't be invoked.
 
@@ -665,7 +666,7 @@ Enables/disables the item at index `idx`. When it is disabled, it can't be selec
 
 ---
 
- **set_item_hidden**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), hidden: [bool](class_bool.md#class-bool))
+void **set_item_hidden**(rid: RID, idx: int, hidden: bool)
 
 Hides/shows the item at index `idx`. When it is hidden, an item does not appear in a menu and its action cannot be invoked.
 
@@ -673,7 +674,7 @@ Hides/shows the item at index `idx`. When it is hidden, an item does not appear 
 
 ---
 
- **set_item_hover_callbacks**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), callback: [Callable](class_callable.md#class-callable))
+void **set_item_hover_callbacks**(rid: RID, idx: int, callback: Callable)
 
 Sets the callback of the item at index `idx`. The callback is emitted when an item is hovered.
 
@@ -683,9 +684,9 @@ Sets the callback of the item at index `idx`. The callback is emitted when an it
 
 ---
 
- **set_item_icon**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), icon: [Texture2D](class_texture2d.md#class-texture2d))
+void **set_item_icon**(rid: RID, idx: int, icon: Texture2D)
 
-Replaces the [Texture2D](class_texture2d.md#class-texture2d) icon of the specified `idx`.
+Replaces the Texture2D icon of the specified `idx`.
 
 **Note:** This method is implemented on macOS and Windows.
 
@@ -693,7 +694,7 @@ Replaces the [Texture2D](class_texture2d.md#class-texture2d) icon of the specifi
 
 ---
 
- **set_item_indentation_level**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), level: [int](class_int.md#class-int))
+void **set_item_indentation_level**(rid: RID, idx: int, level: int)
 
 Sets the horizontal offset of the item at the given `idx`.
 
@@ -701,7 +702,7 @@ Sets the horizontal offset of the item at the given `idx`.
 
 ---
 
-[int](class_int.md#class-int) **set_item_index**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), target_idx: [int](class_int.md#class-int))
+int **set_item_index**(rid: RID, idx: int, target_idx: int)
 
 Changes the index of the item at index `idx` to be at index `target_idx`. This can be used to move an item above other items.
 
@@ -713,7 +714,7 @@ Returns the new index of the moved item, it's not guaranteed to be the same as `
 
 ---
 
- **set_item_key_callback**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), key_callback: [Callable](class_callable.md#class-callable))
+void **set_item_key_callback**(rid: RID, idx: int, key_callback: Callable)
 
 Sets the callback of the item at index `idx`. Callback is emitted when its accelerator is activated.
 
@@ -723,7 +724,7 @@ Sets the callback of the item at index `idx`. Callback is emitted when its accel
 
 ---
 
- **set_item_max_states**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), max_states: [int](class_int.md#class-int))
+void **set_item_max_states**(rid: RID, idx: int, max_states: int)
 
 Sets number of state of a multistate item. See add_multistate_item() for details.
 
@@ -731,7 +732,7 @@ Sets number of state of a multistate item. See add_multistate_item() for details
 
 ---
 
- **set_item_radio_checkable**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), checkable: [bool](class_bool.md#class-bool))
+void **set_item_radio_checkable**(rid: RID, idx: int, checkable: bool)
 
 Sets the type of the item at the specified index `idx` to radio button. If `false`, sets the type of the item to plain text.
 
@@ -741,7 +742,7 @@ Sets the type of the item at the specified index `idx` to radio button. If `fals
 
 ---
 
- **set_item_state**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), state: [int](class_int.md#class-int))
+void **set_item_state**(rid: RID, idx: int, state: int)
 
 Sets the state of a multistate item. See add_multistate_item() for details.
 
@@ -749,7 +750,7 @@ Sets the state of a multistate item. See add_multistate_item() for details.
 
 ---
 
- **set_item_submenu**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), submenu_rid: [RID](class_rid.md#class-rid))
+void **set_item_submenu**(rid: RID, idx: int, submenu_rid: RID)
 
 Sets the submenu RID of the item at index `idx`. The submenu is a global menu that would be shown when the item is clicked.
 
@@ -757,7 +758,7 @@ Sets the submenu RID of the item at index `idx`. The submenu is a global menu th
 
 ---
 
- **set_item_tag**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), tag: [Variant](class_variant.md#class-variant))
+void **set_item_tag**(rid: RID, idx: int, tag: Variant)
 
 Sets the metadata of an item, which may be of any type. You can later get it with get_item_tag(), which provides a simple way of assigning context data to items.
 
@@ -765,7 +766,7 @@ Sets the metadata of an item, which may be of any type. You can later get it wit
 
 ---
 
- **set_item_text**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), text: [String](class_string.md#class-string))
+void **set_item_text**(rid: RID, idx: int, text: String)
 
 Sets the text of the item at index `idx`.
 
@@ -773,15 +774,15 @@ Sets the text of the item at index `idx`.
 
 ---
 
- **set_item_tooltip**(rid: [RID](class_rid.md#class-rid), idx: [int](class_int.md#class-int), tooltip: [String](class_string.md#class-string))
+void **set_item_tooltip**(rid: RID, idx: int, tooltip: String)
 
-Sets the [String](class_string.md#class-string) tooltip of the item at the specified index `idx`.
+Sets the String tooltip of the item at the specified index `idx`.
 
 **Note:** This method is implemented only on macOS.
 
 ---
 
- **set_minimum_width**(rid: [RID](class_rid.md#class-rid), width: [float](class_float.md#class-float))
+void **set_minimum_width**(rid: RID, width: float)
 
 Sets the minimum width of the global menu.
 
@@ -789,7 +790,7 @@ Sets the minimum width of the global menu.
 
 ---
 
- **set_popup_close_callback**(rid: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))
+void **set_popup_close_callback**(rid: RID, callback: Callable)
 
 Registers callable to emit when the menu is about to show.
 
@@ -799,7 +800,7 @@ Registers callable to emit when the menu is about to show.
 
 ---
 
- **set_popup_open_callback**(rid: [RID](class_rid.md#class-rid), callback: [Callable](class_callable.md#class-callable))
+void **set_popup_open_callback**(rid: RID, callback: Callable)
 
 Registers callable to emit after the menu is closed.
 
@@ -807,7 +808,7 @@ Registers callable to emit after the menu is closed.
 
 ---
 
- **set_system_menu_text**(menu_id: SystemMenus, name: [String](class_string.md#class-string))
+void **set_system_menu_text**(menu_id: SystemMenus, name: String)
 
 Sets the text of the system menu item.
 

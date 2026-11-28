@@ -1,14 +1,14 @@
 # SphereOccluder3D
 
-**Inherits:** [Occluder3D](class_occluder3d.md#class-occluder3d) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Occluder3D **<** Resource **<** RefCounted **<** Object
 
-Spherical shape for use with occlusion culling in [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d).
+Spherical shape for use with occlusion culling in OccluderInstance3D.
 
 ## Description
 
 **SphereOccluder3D** stores a sphere shape that can be used by the engine's occlusion culling system.
 
-See [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d)'s documentation for instructions on setting up occlusion culling.
+See OccluderInstance3D's documentation for instructions on setting up occlusion culling.
 
 ## Tutorials
 
@@ -16,16 +16,17 @@ See [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d)'s
 
 ## Properties
 
-| [float](class_float.md#class-float)   | radius   | `1.0`   |
-|---------------------------------------|-----------------------------------------------------|---------|
+| | | |
+|---|---|---|
+| float | radius | `1.0` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **radius** = `1.0`
+float **radius** = `1.0`
 
--  **set_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radius**()
+- void **set_radius**(value: float)
+- float **get_radius**()
 
 The sphere's radius in 3D units.

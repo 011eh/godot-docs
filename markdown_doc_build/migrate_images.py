@@ -2,7 +2,7 @@ import os, re, shutil, hashlib, collections
 
 root = 'markdown_docs'
 imgroot = os.path.join(root, 'img')
-exts = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp')
+exts = ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.webm', '.mp4', '.ogv')
 link_re = re.compile(r'(!?\[[^\]]*\]\()([^)\s]+?)(\s+"[^"]*")?(\))')
 
 
@@ -121,6 +121,10 @@ def make_repl(md):
         if src and src in assigned:
             name = assigned[src]
         else:
+            # Reusing already-flattened output requires no source lookup.
+            # Check before the basename fallback, which may be ambiguous.
+            if path.startswith('img/') and os.path.isfile(os.path.join(root, path)):
+                return m.group(0)
             # Fallback: match by basename (handles Sphinx "_images/" full-size
             # links and other forms that don't resolve to a source path).
             cands = base_lookup.get(os.path.basename(path), set())

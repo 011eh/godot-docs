@@ -1,6 +1,6 @@
 # Optimizing Navigation Performance
 
-![image](img/nav_optimization.webp)
+![](img/nav_optimization.webp)
 
 Common Navigation related performance problems can be categorized into the following topics:
 
@@ -14,6 +14,11 @@ In the following sections information can be found on how to identify and fix or
 
 ## Performance problems with parsing scene tree nodes
 
+#### TIP
+Prefer using simple shapes with as few edges as possible e.g. nothing rounded like a circle, sphere or torus.
+
+Prefer using physics collision shapes over complex visual meshes as source geometry as meshes need to be copied from the GPU and are commonly much more detailed than necessary.
+
 In general avoid using very complex geometry as source geometry for baking navigation meshes.
 E.g. never use a very detailed visual mesh, as parsing its shape to data arrays and voxelizing it for the navigation mesh baking will take a long time for no real quality gain on the final navigation mesh.
 Instead, use a very simplified level of detail version of a shape. Even better, use very primitive shapes like boxes and rectangles that only roughly cover the same geometry but still yield a baked result good enough for pathfinding.
@@ -25,6 +30,13 @@ This requires locking the RenderingServer thread and can severely impact framera
 If the rendering runs single-threaded, the framerate impact might be even worse and the mesh parsing might freeze the entire game for a few seconds on complex meshes.
 
 ## Performance problems with navigation mesh baking
+
+#### TIP
+At runtime, always prefer to use a background thread for baking navigation meshes.
+
+Increase NavigationMesh `cell_size` and `cell_height` to create less voxels.
+
+Change the `SamplePartitionType` from watershed to monotone or layers to gain baking performance.
 
 #### WARNING
 NEVER scale source geometry with nodes to avoid precision errors. Most scale applies only visually and shapes that are very large at their base scale require still a lot of extra processing even while downscaled.
@@ -43,6 +55,11 @@ E.g. if a mesh is downscaled visually in the Editor, e.g. the scale set to 0.001
 
 ## Performance problems with NavigationAgent path queries
 
+#### TIP
+Avoid unnecessary path resets and queries every frame in NavigationAgent scripts.
+
+Avoid updating all NavigationAgent paths in the same frame.
+
 Logical errors and wasteful operations in the custom NavigationAgent scripts are very common causes of performance issues, e.g. watch out for resetting the path every single frame.
 By default NavigationAgents are optimized to only query new paths when the target position changes, the navigation map changes or they are forced too far away from the desired path distance.
 
@@ -58,6 +75,9 @@ Divide the total number of NavigationAgents into update groups or use random tim
 
 ## Performance problems with the actual path search
 
+#### TIP
+Optimize overdetailed navigation meshes by reducing the amount of polygons and edges.
+
 The cost of the actual path search correlates directly with the amount of navigation mesh polygons and edges and not the real size of a game world.
 If a giant game world uses very optimized navigation meshes with only few polygons that cover large areas, performance should be acceptable.
 If the game world is splintered into very small navigation meshes that each have tiny polygons (like for TileMaps) pathfinding performance will be reduced.
@@ -68,6 +88,9 @@ In normal path searches where the target position can be reached quickly the pat
 If the target position can not be reached the pathfinding has to do a far longer search through the available polygons to confirm that the position is absolutely not reachable.
 
 ## Performance problems with navigation map synchronization
+
+#### TIP
+Merge navigation meshes polygons by vertex instead of by edge connection wherever possible.
 
 When changes are made to e.g. navigation meshes or navigation regions, the NavigationServer needs to synchronize the navigation map.
 Depending on the complexity of navigation meshes, this can take a significant amount of time which may impact the framerate.

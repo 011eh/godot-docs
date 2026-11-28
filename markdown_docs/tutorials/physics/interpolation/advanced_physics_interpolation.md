@@ -8,16 +8,16 @@ and the smoothest possible experience.
 
 Even with physics interpolation active, there may be some local situations where
 you would benefit from disabling automatic interpolation for a
-[Node](../../../classes/class_node.md#class-node) (or branch of the [SceneTree](../../../classes/class_scenetree.md#class-scenetree)), and
+Node (or branch of the SceneTree), and
 have the finer control of performing interpolation manually.
 
-This is possible using the [Node.physics_interpolation_mode](../../../classes/class_node.md#class-node-property-physics-interpolation-mode)
+This is possible using the Node.physics_interpolation_mode
 property which is present in all Nodes. If you for example, turn off interpolation
 for a Node, the children will recursively also be affected (as they default to
 inheriting the parent setting). This means you can easily disable interpolation for
 an entire subscene.
 
-![image](img/physics_interpolation_mode.webp)
+![](img/physics_interpolation_mode.webp)
 
 It is worth noting that, both in 2D and 3D, physics interpolation is performed
 on the **local transform** of each instance. During rendering, interpolated local
@@ -34,7 +34,7 @@ Cameras.
 
 ### Cameras
 
-In many cases, a [Camera3D](../../../classes/class_camera3d.md#class-camera3d) can use automatic interpolation
+In many cases, a Camera3D can use automatic interpolation
 just like any other node. However, for best results, especially at low physics tick
 rates, it is recommended that you take a manual approach to camera interpolation.
 
@@ -57,8 +57,8 @@ There are two ways of doing this:
 
 1. Move the Camera3D so it is independent on its own branch, rather than being a child of a moving object.
 
-![image](img/fti_camera_worldspace.webp)
-1. Call [Node3D.top_level](../../../classes/class_node3d.md#class-node3d-property-top-level) and set this to `true`, which will make the Camera ignore the transform of its parent.
+![](img/fti_camera_worldspace.webp)
+1. Call Node3D.top_level and set this to `true`, which will make the Camera ignore the transform of its parent.
 
 #### Typical example
 
@@ -78,8 +78,8 @@ What we really want to focus the camera on, is not the position of the target on
 the physics tick, but the *interpolated* position, i.e. the position at which the
 target will be rendered.
 
-We can do this using the [Node3D.get_global_transform_interpolated](../../../classes/class_node3d.md#class-node3d-method-get-global-transform-interpolated)
-function. This acts exactly like getting [Node3D.global_transform](../../../classes/class_node3d.md#class-node3d-property-global-transform)
+We can do this using the Node3D.get_global_transform_interpolated
+function. This acts exactly like getting Node3D.global_transform
 but it gives you the *interpolated* transform (during a `_process()` call).
 
 #### IMPORTANT
@@ -137,7 +137,7 @@ follow these mouse movements on the next frame, rather than waiting until the ne
 physics tick.
 
 In this situation, it can be better to disable physics interpolation for the camera
-node (using [Node.physics_interpolation_mode](../../../classes/class_node.md#class-node-property-physics-interpolation-mode))
+node (using Node.physics_interpolation_mode)
 and directly apply the mouse input to the camera rotation, rather than apply it in
 `_physics_process`.
 
@@ -145,10 +145,10 @@ Sometimes, especially with cameras, you will want to use a combination of
 interpolation and non-interpolation:
 
 - A first person camera may position the camera at a player location (perhaps using
-  [Node3D.get_global_transform_interpolated](../../../classes/class_node3d.md#class-node3d-method-get-global-transform-interpolated)),
+  Node3D.get_global_transform_interpolated),
   but control the Camera rotation from mouse look *without* interpolation.
 - A third person camera may similarly determine the look at (target location) of the camera using
-  [Node3D.get_global_transform_interpolated](../../../classes/class_node3d.md#class-node3d-method-get-global-transform-interpolated),
+  Node3D.get_global_transform_interpolated,
   but position the camera using mouse look *without* interpolation.
 
 There are many permutations and variations of camera types, but it should be clear
@@ -171,7 +171,7 @@ some extra functions for controlling interpolation functionality on a
 *per-instance* basis. You should explore these functions if you are using
 interpolated MultiMeshes.
 
-- [MultiMesh.reset_instance_physics_interpolation](../../../classes/class_multimesh.md#class-multimesh-method-reset-instance-physics-interpolation)
-- [MultiMesh.set_buffer_interpolated](../../../classes/class_multimesh.md#class-multimesh-method-set-buffer-interpolated)
+- MultiMesh.reset_instance_physics_interpolation
+- MultiMesh.set_buffer_interpolated
 
-Full details are in the [MultiMesh](../../../classes/class_multimesh.md#class-multimesh) documentation.
+Full details are in the MultiMesh documentation.

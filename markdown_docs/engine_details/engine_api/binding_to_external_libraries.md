@@ -2,7 +2,7 @@
 
 ## Modules
 
-The Summator example in [Custom modules in C++](custom_modules_in_cpp.md#doc-custom-modules-in-cpp) is great for small,
+The Summator example in [Custom modules in C++](custom_modules_in_cpp.md) is great for small,
 custom modules, but what if you want to use a larger, external library?
 Let's look at an example using [Festival](https://www.cstr.ed.ac.uk/projects/festival/),
 a speech synthesis (text-to-speech) library written in C++.
@@ -14,6 +14,8 @@ godot/modules/tts/
 ```
 
 Next, you will create a header file with a TTS class:
+
+*godot/modules/tts/tts.h*
 
 ```cpp
 #pragma once
@@ -34,6 +36,8 @@ public:
 ```
 
 And then you'll add the cpp file.
+
+*godot/modules/tts/tts.cpp*
 
 ```cpp
 #include "tts.h"
@@ -70,11 +74,15 @@ These files must be in the top-level folder of your module (next to your
 
 These files should contain the following:
 
+*godot/modules/tts/register_types.h*
+
 ```cpp
 void initialize_tts_module(ModuleInitializationLevel p_level);
 void uninitialize_tts_module(ModuleInitializationLevel p_level);
 /* yes, the word in the middle must be the same as the module folder name */
 ```
+
+*godot/modules/tts/register_types.cpp*
 
 ```cpp
 #include "register_types.h"
@@ -96,6 +104,8 @@ void uninitialize_tts_module(ModuleInitializationLevel p_level) {
 
 Next, you need to create an `SCsub` file so the build system compiles
 this module:
+
+*godot/modules/tts/SCsub*
 
 ```python
 Import('env')
@@ -147,6 +157,8 @@ the external library as a GDExtension.
 To add include directories for the compiler to look at you can append it to the
 environment's paths:
 
+*godot/modules/tts/SCsub*
+
 ```python
 # These paths are relative to /modules/tts/
 env_tts.Append(CPPPATH=["speech_tools/include", "festival/src/include"])
@@ -167,6 +179,8 @@ env.Append(LIBS=['Festival', 'estools', 'estbase', 'eststring'])
 If you want to add custom compiler flags when building your module, you need to clone
 env first, so it won't add those flags to whole Godot build (which can cause errors).
 Example SCsub with custom flags:
+
+*godot/modules/tts/SCsub*
 
 ```python
 Import('env')

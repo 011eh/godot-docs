@@ -1,8 +1,8 @@
 # OpenXRBindingModifier
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [OpenXRActionBindingModifier](class_openxractionbindingmodifier.md#class-openxractionbindingmodifier), [OpenXRIPBindingModifier](class_openxripbindingmodifier.md#class-openxripbindingmodifier)
+**Inherited By:** OpenXRActionBindingModifier, OpenXRIPBindingModifier
 
 Binding modifier base class.
 
@@ -12,21 +12,22 @@ Binding modifier base class. Subclasses implement various modifiers that alter h
 
 ## Methods
 
-| [String](class_string.md#class-string)                            | \_get_description()         |
-|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray) | \_get_ip_modification() |
+| | |
+|---|---|
+| String | \_get_description() virtual required const |
+| PackedByteArray | \_get_ip_modification() virtual required |
 
 ---
 
 ## Method Descriptions
 
-[String](class_string.md#class-string) **\_get_description**()
+String **\_get_description**() virtual required const
 
 Return the description of this class that is used for the title bar of the binding modifier editor.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **\_get_ip_modification**()
+PackedByteArray **\_get_ip_modification**() virtual required
 
 Returns the data that is sent to OpenXR when submitting the suggested interacting bindings this modifier is a part of.
 

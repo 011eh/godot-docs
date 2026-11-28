@@ -1,16 +1,16 @@
 # StaticBody2D
 
-**Inherits:** [PhysicsBody2D](class_physicsbody2d.md#class-physicsbody2d) **<** [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d) **<** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** PhysicsBody2D **<** CollisionObject2D **<** Node2D **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [AnimatableBody2D](class_animatablebody2d.md#class-animatablebody2d)
+**Inherited By:** AnimatableBody2D
 
 A 2D physics body that can't be moved by external forces. When moved manually, it doesn't affect other bodies in its path.
 
 ## Description
 
-A static 2D physics body. It can't be moved by external forces or contacts, but can be moved manually by other means such as code, [AnimationMixer](class_animationmixer.md#class-animationmixer)s (with [AnimationMixer.callback_mode_process](class_animationmixer.md#class-animationmixer-property-callback-mode-process) set to [AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS](class_animationmixer.md#class-animationmixer-constant-animation-callback-mode-process-physics)), and [RemoteTransform2D](class_remotetransform2d.md#class-remotetransform2d).
+A static 2D physics body. It can't be moved by external forces or contacts, but can be moved manually by other means such as code, AnimationMixers (with AnimationMixer.callback_mode_process set to AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS), and RemoteTransform2D.
 
-When **StaticBody2D** is moved, it is teleported to its new position without affecting other physics bodies in its path. If this is not desired, use [AnimatableBody2D](class_animatablebody2d.md#class-animatablebody2d) instead.
+When **StaticBody2D** is moved, it is teleported to its new position without affecting other physics bodies in its path. If this is not desired, use AnimatableBody2D instead.
 
 **StaticBody2D** is useful for completely static objects like floors and walls, as well as moving surfaces like conveyor belts and circular revolving platforms (by using constant_linear_velocity and constant_angular_velocity).
 
@@ -21,37 +21,38 @@ When **StaticBody2D** is moved, it is teleported to its new position without aff
 
 ## Properties
 
-| [float](class_float.md#class-float)                               | constant_angular_velocity   | `0.0`           |
-|-------------------------------------------------------------------|---------------------------------------------------------------------------------------|-----------------|
-| [Vector2](class_vector2.md#class-vector2)                         | constant_linear_velocity     | `Vector2(0, 0)` |
-| [PhysicsMaterial](class_physicsmaterial.md#class-physicsmaterial) | physics_material_override   |                 |
+| | | |
+|---|---|---|
+| float | constant_angular_velocity | `0.0` |
+| Vector2 | constant_linear_velocity | `Vector2(0, 0)` |
+| PhysicsMaterial | physics_material_override | |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **constant_angular_velocity** = `0.0`
+float **constant_angular_velocity** = `0.0`
 
--  **set_constant_angular_velocity**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_constant_angular_velocity**()
+- void **set_constant_angular_velocity**(value: float)
+- float **get_constant_angular_velocity**()
 
 The body's constant angular velocity. This does not rotate the body, but affects touching bodies, as if it were rotating.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **constant_linear_velocity** = `Vector2(0, 0)`
+Vector2 **constant_linear_velocity** = `Vector2(0, 0)`
 
--  **set_constant_linear_velocity**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_constant_linear_velocity**()
+- void **set_constant_linear_velocity**(value: Vector2)
+- Vector2 **get_constant_linear_velocity**()
 
 The body's constant linear velocity. This does not move the body, but affects touching bodies, as if it were moving.
 
 ---
 
-[PhysicsMaterial](class_physicsmaterial.md#class-physicsmaterial) **physics_material_override**
+PhysicsMaterial **physics_material_override**
 
--  **set_physics_material_override**(value: [PhysicsMaterial](class_physicsmaterial.md#class-physicsmaterial))
-- [PhysicsMaterial](class_physicsmaterial.md#class-physicsmaterial) **get_physics_material_override**()
+- void **set_physics_material_override**(value: PhysicsMaterial)
+- PhysicsMaterial **get_physics_material_override**()
 
 The physics material override for the body.
 

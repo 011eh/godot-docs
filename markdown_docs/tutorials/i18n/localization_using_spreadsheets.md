@@ -19,14 +19,14 @@ We recommend using [LibreOffice](https://www.libreoffice.org/) or Google Sheets 
 
 CSV files must be formatted as follows:
 
-| keys   | <lang1>   | <lang2>   | <langN>   |
-|--------|-----------|-----------|-----------|
-| KEY1   | string    | string    | string    |
-| KEY2   | string    | string    | string    |
-| KEYN   | string    | string    | string    |
+| keys | <lang1> | <lang2> | <langN> |
+|---|---|---|---|
+| KEY1 | string | string | string |
+| KEY2 | string | string | string |
+| KEYN | string | string | string |
 
 The "lang" tags must represent a language, which must be one of the [valid
-locales](locales.md#doc-locales) supported by the engine, or they must start with an underscore (`_`),
+locales](locales.md) supported by the engine, or they must start with an underscore (`_`),
 which means the related column is served as comment and won't be imported.
 The `KEY` tags must be unique and represent a string universally. By convention, these are
 usually in uppercase to differentiate them from other strings. These keys will be replaced at
@@ -35,12 +35,12 @@ runtime by the matching translated string. Note that the case is important:
 The top-left cell is ignored and can be left empty or having any content.
 Here's an example:
 
-| keys   | en                    | es                     | ja             |
-|--------|-----------------------|------------------------|----------------|
-| GREET  | Hello, friend!        | Hola, amigo!           | こんにちは          |
-| ASK    | How are you?          | Cómo está?             | 元気ですか          |
-| BYE    | Goodbye               | Adiós                  | さようなら          |
-| QUOTE  | "Hello" said the man. | "Hola" dijo el hombre. | 「こんにちは」男は言いました |
+| keys | en | es | ja |
+|---|---|---|---|
+| GREET | Hello, friend! | Hola, amigo! | こんにちは |
+| ASK | How are you? | Cómo está? | 元気ですか |
+| BYE | Goodbye | Adiós | さようなら |
+| QUOTE | "Hello" said the man. | "Hola" dijo el hombre. | 「こんにちは」男は言いました |
 
 The same example is shown below as a comma-separated plain text file,
 which should be the result of editing the above in a spreadsheet.
@@ -63,7 +63,7 @@ QUOTE,"""Hello"" said the man.","""Hola"" dijo el hombre.",「こんにちは」
 ### Specifying plural forms
 
 Since Godot 4.6, it is possible to specify
-[plural forms](internationalizing_games.md#doc-internationalizing-games-pluralization) in CSV files.
+[plural forms](internationalizing_games.md) in CSV files.
 
 This is done by adding a column named `?plural` anywhere in the table
 (except on the first column, which is reserved for translation keys).
@@ -81,12 +81,12 @@ There is %d apple,There are %d apples,Il y a %d pomme,Есть %d яблоко,�
 
 #### NOTE
 Automatic Control translation is not supported when using plural forms. You must
-translate the string manually using [tr_n()](../../classes/class_object.md#class-object-method-tr-n).
+translate the string manually using tr_n().
 
 ### Specifying translation contexts
 
 Since Godot 4.6, it is possible to specify
-[translation contexts](internationalizing_games.md#doc-internationalizing-games-translation-contexts)
+[translation contexts](internationalizing_games.md)
 in CSV files. This can be used to disambiguate identical source strings that
 have different meanings. While this is generally not needed when using translation
 keys `LIKE_THIS`, it's useful when using plain English text as translation keys.
@@ -105,8 +105,8 @@ Letter,Message,Courrier,Письмо,手紙,信件
 
 #### NOTE
 Automatic Control translation is not supported when using context. You must
-translate the string manually using [tr()](../../classes/class_object.md#class-object-method-tr)
-or [tr_n()](../../classes/class_object.md#class-object-method-tr-n).
+translate the string manually using tr()
+or tr_n().
 
 ## CSV importer
 
@@ -122,7 +122,7 @@ Select the `.csv` file and access the Import dock to define import
 options. You can toggle the compression of the imported translations, and
 select the delimiter to use when parsing the CSV file.
 
-![image](img/import_csv.webp)
+![](img/import_csv.webp)
 
 Be sure to click Reimport after any change to these options.
 
@@ -130,5 +130,5 @@ Be sure to click Reimport after any change to these options.
 
 Once a CSV file is imported, it is **not** automatically registered as a translation
 source for the project. Remember to follow the steps described in
-[Configuring the imported translation](internationalizing_games.md#doc-internationalizing-games-configuring-imported-translation) so that the
+[Configuring the imported translation](internationalizing_games.md) so that the
 translation is actually used when running the project.

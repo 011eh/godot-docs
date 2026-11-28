@@ -1,6 +1,6 @@
 # EditorContextMenuPlugin
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Plugin for adding custom context menus in the editor.
 
@@ -12,12 +12,13 @@ Currently, context menus are supported for three commonly used areas: the file s
 
 ## Methods
 
-|    | \_popup_menu(paths: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))                                                                                                                             |
-|----|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    | add_context_menu_item(name: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable), icon: [Texture2D](class_texture2d.md#class-texture2d) = null)                             |
-|    | add_context_menu_item_from_shortcut(name: [String](class_string.md#class-string), shortcut: [Shortcut](class_shortcut.md#class-shortcut), icon: [Texture2D](class_texture2d.md#class-texture2d) = null) |
-|    | add_context_submenu_item(name: [String](class_string.md#class-string), menu: [PopupMenu](class_popupmenu.md#class-popupmenu), icon: [Texture2D](class_texture2d.md#class-texture2d) = null)                        |
-|    | add_menu_shortcut(shortcut: [Shortcut](class_shortcut.md#class-shortcut), callback: [Callable](class_callable.md#class-callable))                                                                                         |
+| | |
+|---|---|
+| void | \_popup_menu(paths: PackedStringArray) virtual |
+| void | add_context_menu_item(name: String, callback: Callable, icon: Texture2D = null) |
+| void | add_context_menu_item_from_shortcut(name: String, shortcut: Shortcut, icon: Texture2D = null) |
+| void | add_context_submenu_item(name: String, menu: PopupMenu, icon: Texture2D = null) |
+| void | add_menu_shortcut(shortcut: Shortcut, callback: Callable) |
 
 ---
 
@@ -51,47 +52,47 @@ func _popup_menu(paths):
 
 ContextMenuSlot **CONTEXT_SLOT_SCRIPT_EDITOR_CODE** = `4`
 
-Context menu of Script editor's code editor. \_popup_menu() will be called with the path to the [CodeEdit](class_codeedit.md#class-codeedit) node. You can fetch it using this code:
+Context menu of Script editor's code editor. \_popup_menu() will be called with the path to the CodeEdit node. You can fetch it using this code:
 
 ```gdscript
 func _popup_menu(paths):
     var code_edit = Engine.get_main_loop().root.get_node(paths[0]);
 ```
 
-The option callback will receive reference to that node. You can use [CodeEdit](class_codeedit.md#class-codeedit) methods to perform symbol lookups etc.
+The option callback will receive reference to that node. You can use CodeEdit methods to perform symbol lookups etc.
 
 ContextMenuSlot **CONTEXT_SLOT_SCENE_TABS** = `5`
 
-Context menu of scene tabs. \_popup_menu() will be called with the path of the clicked scene, or empty [PackedStringArray](class_packedstringarray.md#class-packedstringarray) if the menu was opened on empty space. The option callback will receive the path of the clicked scene, or empty [String](class_string.md#class-string) if none was clicked.
+Context menu of scene tabs. \_popup_menu() will be called with the path of the clicked scene, or empty PackedStringArray if the menu was opened on empty space. The option callback will receive the path of the clicked scene, or empty String if none was clicked.
 
 ContextMenuSlot **CONTEXT_SLOT_2D_EDITOR** = `6`
 
-Context menu of 2D editor's basic right-click menu. \_popup_menu() will be called with paths to all [CanvasItem](class_canvasitem.md#class-canvasitem) nodes under the cursor. You can fetch them using this code:
+Context menu of 2D editor's basic right-click menu. \_popup_menu() will be called with paths to all CanvasItem nodes under the cursor. You can fetch them using this code:
 
 ```gdscript
 func _popup_menu(paths):
     var canvas_item = Engine.get_main_loop().root.get_node(paths[0]); # Replace 0 with the desired index.
 ```
 
-The paths array is empty if there weren't any nodes under cursor. The option callback will receive a typed array of [CanvasItem](class_canvasitem.md#class-canvasitem) nodes.
+The paths array is empty if there weren't any nodes under cursor. The option callback will receive a typed array of CanvasItem nodes.
 
 ContextMenuSlot **CONTEXT_SLOT_INSPECTOR_PROPERTY** = `7`
 
-Context menu of the inspectors right-click menu. \_popup_menu() will be called with an array of two items: The first will be the object's ID, the second will be the property name. An object can be retrieved from it's ID via [@GlobalScope.instance_from_id()](class_@globalscope.md#class-globalscope-method-instance-from-id) after converting it to an int. The option callback will receive the EditorProperty directly.
+Context menu of the inspectors right-click menu. \_popup_menu() will be called with an array of two items: The first will be the object's ID, the second will be the property name. An object can be retrieved from it's ID via @GlobalScope.instance_from_id() after converting it to an int. The option callback will receive the EditorProperty directly.
 
 ---
 
 ## Method Descriptions
 
- **\_popup_menu**(paths: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+void **\_popup_menu**(paths: PackedStringArray) virtual
 
 Called when creating a context menu, custom options can be added by using the add_context_menu_item() or add_context_menu_item_from_shortcut() functions. `paths` contains currently selected paths (depending on menu), which can be used to conditionally add options.
 
 ---
 
- **add_context_menu_item**(name: [String](class_string.md#class-string), callback: [Callable](class_callable.md#class-callable), icon: [Texture2D](class_texture2d.md#class-texture2d) = null)
+void **add_context_menu_item**(name: String, callback: Callable, icon: Texture2D = null)
 
-Add custom option to the context menu of the plugin's specified slot. When the option is activated, `callback` will be called. Callback should take single [Array](class_array.md#class-array) argument; array contents depend on context menu slot.
+Add custom option to the context menu of the plugin's specified slot. When the option is activated, `callback` will be called. Callback should take single Array argument; array contents depend on context menu slot.
 
 ```gdscript
 func _popup_menu(paths):
@@ -102,7 +103,7 @@ If you want to assign shortcut to the menu item, use add_context_menu_item_from_
 
 ---
 
- **add_context_menu_item_from_shortcut**(name: [String](class_string.md#class-string), shortcut: [Shortcut](class_shortcut.md#class-shortcut), icon: [Texture2D](class_texture2d.md#class-texture2d) = null)
+void **add_context_menu_item_from_shortcut**(name: String, shortcut: Shortcut, icon: Texture2D = null)
 
 Add custom option to the context menu of the plugin's specified slot. The option will have the `shortcut` assigned and reuse its callback. The shortcut has to be registered beforehand with add_menu_shortcut().
 
@@ -116,9 +117,9 @@ func _popup_menu(paths):
 
 ---
 
- **add_context_submenu_item**(name: [String](class_string.md#class-string), menu: [PopupMenu](class_popupmenu.md#class-popupmenu), icon: [Texture2D](class_texture2d.md#class-texture2d) = null)
+void **add_context_submenu_item**(name: String, menu: PopupMenu, icon: Texture2D = null)
 
-Add a submenu to the context menu of the plugin's specified slot. The submenu is not automatically handled, you need to connect to its signals yourself. Also the submenu is freed on every popup, so provide a new [PopupMenu](class_popupmenu.md#class-popupmenu) every time.
+Add a submenu to the context menu of the plugin's specified slot. The submenu is not automatically handled, you need to connect to its signals yourself. Also the submenu is freed on every popup, so provide a new PopupMenu every time.
 
 ```gdscript
 func _popup_menu(paths):
@@ -132,9 +133,9 @@ func _popup_menu(paths):
 
 ---
 
- **add_menu_shortcut**(shortcut: [Shortcut](class_shortcut.md#class-shortcut), callback: [Callable](class_callable.md#class-callable))
+void **add_menu_shortcut**(shortcut: Shortcut, callback: Callable)
 
-Registers a shortcut associated with the plugin's context menu. This method should be called once (e.g. in plugin's [Object._init()](class_object.md#class-object-private-method-init)). `callback` will be called when user presses the specified `shortcut` while the menu's context is in effect (e.g. FileSystem dock is focused). Callback should take single [Array](class_array.md#class-array) argument; array contents depend on context menu slot.
+Registers a shortcut associated with the plugin's context menu. This method should be called once (e.g. in plugin's Object._init()). `callback` will be called when user presses the specified `shortcut` while the menu's context is in effect (e.g. FileSystem dock is focused). Callback should take single Array argument; array contents depend on context menu slot.
 
 ```gdscript
 func _init():

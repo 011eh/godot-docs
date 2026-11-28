@@ -1,6 +1,6 @@
 # SubViewport
 
-**Inherits:** [Viewport](class_viewport.md#class-viewport) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Viewport **<** Node **<** Object
 
 An interface to a game world that doesn't create a window or draw to the screen directly.
 
@@ -8,9 +8,9 @@ An interface to a game world that doesn't create a window or draw to the screen 
 
 **SubViewport** Isolates a rectangular region of a scene to be displayed independently. This can be used, for example, to display UI in 3D space.
 
-**Note:** **SubViewport** is a [Viewport](class_viewport.md#class-viewport) that isn't a [Window](class_window.md#class-window), i.e. it doesn't draw anything by itself. To display anything, **SubViewport** must have a non-zero size and be either put inside a [SubViewportContainer](class_subviewportcontainer.md#class-subviewportcontainer) or assigned to a [ViewportTexture](class_viewporttexture.md#class-viewporttexture).
+**Note:** **SubViewport** is a Viewport that isn't a Window, i.e. it doesn't draw anything by itself. To display anything, **SubViewport** must have a non-zero size and be either put inside a SubViewportContainer or assigned to a ViewportTexture.
 
-**Note:** [InputEvent](class_inputevent.md#class-inputevent)s are not passed to a standalone **SubViewport** by default. To ensure [InputEvent](class_inputevent.md#class-inputevent) propagation, a **SubViewport** can be placed inside of a [SubViewportContainer](class_subviewportcontainer.md#class-subviewportcontainer).
+**Note:** InputEvents are not passed to a standalone **SubViewport** by default. To ensure InputEvent propagation, a **SubViewport** can be placed inside of a SubViewportContainer.
 
 ## Tutorials
 
@@ -25,13 +25,14 @@ An interface to a game world that doesn't create a window or draw to the screen 
 
 ## Properties
 
-| ClearMode     | render_target_clear_mode   | `0`                  |
-|----------------------------------------------|------------------------------------------------------------------------------------|----------------------|
-| UpdateMode   | render_target_update_mode | `2`                  |
-| [Vector2i](class_vector2i.md#class-vector2i) | size                                           | `Vector2i(512, 512)` |
-| [Vector2i](class_vector2i.md#class-vector2i) | size_2d_override                   | `Vector2i(0, 0)`     |
-| [bool](class_bool.md#class-bool)             | size_2d_override_stretch   | `false`              |
-| [int](class_int.md#class-int)                | view_count                               | `1`                  |
+| | | |
+|---|---|---|
+| ClearMode | render_target_clear_mode | `0` |
+| UpdateMode | render_target_update_mode | `2` |
+| Vector2i | size | `Vector2i(512, 512)` |
+| Vector2i | size_2d_override | `Vector2i(0, 0)` |
+| bool | size_2d_override_stretch | `false` |
+| int | view_count | `1` |
 
 ---
 
@@ -81,7 +82,7 @@ Always update the render target.
 
 ClearMode **render_target_clear_mode** = `0`
 
--  **set_clear_mode**(value: ClearMode)
+- void **set_clear_mode**(value: ClearMode)
 - ClearMode **get_clear_mode**()
 
 The clear mode when the sub-viewport is used as a render target.
@@ -92,45 +93,45 @@ The clear mode when the sub-viewport is used as a render target.
 
 UpdateMode **render_target_update_mode** = `2`
 
--  **set_update_mode**(value: UpdateMode)
+- void **set_update_mode**(value: UpdateMode)
 - UpdateMode **get_update_mode**()
 
 The update mode when the sub-viewport is used as a render target.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **size** = `Vector2i(512, 512)`
+Vector2i **size** = `Vector2i(512, 512)`
 
--  **set_size**(value: [Vector2i](class_vector2i.md#class-vector2i))
-- [Vector2i](class_vector2i.md#class-vector2i) **get_size**()
+- void **set_size**(value: Vector2i)
+- Vector2i **get_size**()
 
 The width and height of the sub-viewport. Must be set to a value greater than or equal to 2 pixels on both dimensions. Otherwise, nothing will be displayed.
 
-**Note:** If the parent node is a [SubViewportContainer](class_subviewportcontainer.md#class-subviewportcontainer) and its [SubViewportContainer.stretch](class_subviewportcontainer.md#class-subviewportcontainer-property-stretch) is `true`, the viewport size cannot be changed manually.
+**Note:** If the parent node is a SubViewportContainer and its SubViewportContainer.stretch is `true`, the viewport size cannot be changed manually.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **size_2d_override** = `Vector2i(0, 0)`
+Vector2i **size_2d_override** = `Vector2i(0, 0)`
 
--  **set_size_2d_override**(value: [Vector2i](class_vector2i.md#class-vector2i))
-- [Vector2i](class_vector2i.md#class-vector2i) **get_size_2d_override**()
+- void **set_size_2d_override**(value: Vector2i)
+- Vector2i **get_size_2d_override**()
 
 The 2D size override of the sub-viewport. If either the width or height is `0`, the override is disabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **size_2d_override_stretch** = `false`
+bool **size_2d_override_stretch** = `false`
 
--  **set_size_2d_override_stretch**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_size_2d_override_stretch_enabled**()
+- void **set_size_2d_override_stretch**(value: bool)
+- bool **is_size_2d_override_stretch_enabled**()
 
 If `true`, the 2D size override affects stretch as well.
 
 ---
 
-[int](class_int.md#class-int) **view_count** = `1`
+int **view_count** = `1`
 
--  **set_view_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_view_count**()
+- void **set_view_count**(value: int)
+- int **get_view_count**()
 
 The number of view layers we are rendering to. Set this to `2` to enable stereo rendering.

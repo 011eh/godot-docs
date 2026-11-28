@@ -1,30 +1,31 @@
 # CapsuleShape2D
 
-**Inherits:** [Shape2D](class_shape2d.md#class-shape2d) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Shape2D **<** Resource **<** RefCounted **<** Object
 
 A 2D capsule shape used for physics collision.
 
 ## Description
 
-A 2D capsule shape, intended for use in physics. Usually used to provide a shape for a [CollisionShape2D](class_collisionshape2d.md#class-collisionshape2d).
+A 2D capsule shape, intended for use in physics. Usually used to provide a shape for a CollisionShape2D.
 
-**Performance:** **CapsuleShape2D** is fast to check collisions against, but it is slower than [RectangleShape2D](class_rectangleshape2d.md#class-rectangleshape2d) and [CircleShape2D](class_circleshape2d.md#class-circleshape2d).
+**Performance:** **CapsuleShape2D** is fast to check collisions against, but it is slower than RectangleShape2D and CircleShape2D.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | height         | `30.0`   |
-|---------------------------------------|---------------------------------------------------------|----------|
-| [float](class_float.md#class-float)   | mid_height |          |
-| [float](class_float.md#class-float)   | radius         | `10.0`   |
+| | | |
+|---|---|---|
+| float | height | `30.0` |
+| float | mid_height | |
+| float | radius | `10.0` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **height** = `30.0`
+float **height** = `30.0`
 
--  **set_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_height**()
+- void **set_height**(value: float)
+- float **get_height**()
 
 The capsule's full height, including the semicircles.
 
@@ -32,19 +33,19 @@ The capsule's full height, including the semicircles.
 
 ---
 
-[float](class_float.md#class-float) **mid_height**
+float **mid_height**
 
--  **set_mid_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_mid_height**()
+- void **set_mid_height**(value: float)
+- float **get_mid_height**()
 
 The capsule's height, excluding the semicircles. This is the height of the central rectangular part in the middle of the capsule, and is the distance between the centers of the two semicircles. This is a wrapper for height.
 
 ---
 
-[float](class_float.md#class-float) **radius** = `10.0`
+float **radius** = `10.0`
 
--  **set_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radius**()
+- void **set_radius**(value: float)
+- float **get_radius**()
 
 The capsule's radius.
 

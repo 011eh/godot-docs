@@ -2,7 +2,7 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [GLTFDocument](class_gltfdocument.md#class-gltfdocument) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** GLTFDocument **<** Resource **<** RefCounted **<** Object
 
 Handles FBX documents.
 

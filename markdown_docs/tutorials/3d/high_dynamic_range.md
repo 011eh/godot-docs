@@ -30,7 +30,7 @@ for display on a particular display type.
 
 #### NOTE
 Godot supports high dynamic range *output*. You can read more about this
-on the [HDR output](../rendering/hdr_output.md#doc-hdr-output) page.
+on the [HDR output](../rendering/hdr_output.md) page.
 
 For advanced users, it possible to get a non-tonemapped image
 of the viewport with full HDR data, which can then be saved to an OpenEXR file.
@@ -56,7 +56,7 @@ However, Godot only supports sRGB and HDR displays.
 The sRGB standard is based around the nonlinear relationship between the current
 to light output of common desktop computing CRT displays.
 
-![image](img/hdr_gamma.png)
+![](img/hdr_gamma.png)
 
 The mathematics of a scene-referred model require that we multiply the scene by
 different values to adjust the intensities and exposure to different
@@ -91,7 +91,7 @@ or they don't support it on compressed texture formats (iOS for example).
 
 After all the rendering is done, the scene linear render requires transforming
 to a suitable output such as an sRGB display. To do this, enable sRGB conversion
-in the current [Environment](../../classes/class_environment.md#class-environment) (more on that below).
+in the current Environment (more on that below).
 
 Keep in mind that the **sRGB -> Display Linear** and **Display Linear -> sRGB**
 conversions must always be **both** enabled. Failing to enable one of them will
@@ -100,8 +100,8 @@ indie games.
 
 ## Parameters of HDR
 
-HDR settings can be found in the [Environment](../../classes/class_environment.md#class-environment)
+HDR settings can be found in the Environment
 resource. Most of the time, these are found inside a
-[WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment)
+WorldEnvironment
 node or set in a Camera node. For more information, see
-[Environment and post-processing](environment_and_post_processing.md#doc-environment-and-post-processing).
+[Environment and post-processing](environment_and_post_processing.md).

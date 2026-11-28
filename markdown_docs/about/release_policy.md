@@ -28,6 +28,11 @@ term adapted to the complexity of a game engine:
   might sometimes require changing a feature's behavior or modifying a class's
   interface, even if the rest of the engine API remains backwards compatible.
 
+#### TIP
+Upgrading to a new minor version is recommended for all users,
+but some testing is necessary to ensure that your project still behaves as
+expected.
+
 - The `patch` version is incremented for maintenance releases which focus on
   fixing bugs and security issues, implementing new requirements for platform
   support, and backporting safe usability enhancements. Patch releases are
@@ -35,6 +40,10 @@ term adapted to the complexity of a game engine:
 
   Patch versions may include minor new features which do not impact the
   existing API, and thus have no risk of impacting existing projects.
+
+#### TIP
+Updating to new patch versions is therefore considered safe and strongly
+recommended to all users of a given stable branch.
 
 We call `major.minor` combinations *stable branches*. Each stable branch
 starts with a `major.minor` release (without the `0` for `patch`) and is
@@ -60,29 +69,30 @@ If you experience an issue using an older patch release, please upgrade to the
 latest patch release of that series and test again before reporting an issue
 on GitHub.
 
-| **Version**            | **Release date**   | **Support level**                                                                                                                                                    |
-|------------------------|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | | |
+|---|---|---|
+| **Version** | **Release date** | **Support level** |
 | Godot 4.8<br/>(master) | Q4 2026 (estimate) | ![unstable](img/unstable.png) *Development.* Receives new features, usability and<br/>performance improvements, as well as bug fixes, while under development. |
-| Godot 4.7              | June 2026          | ![supported](img/supported.png) Receives fixes for bugs and security issues, as well as<br/>patches that enable platform support.                              |
-| Godot 4.6              | January 2026       | ![supported](img/supported.png) Receives fixes for bugs and security issues, as well as<br/>patches that enable platform support.                              |
-| Godot 4.5              | September 2025     | ![partial](img/partial.png) Receives fixes for security and platform support issues only.                                                                      |
-| Godot 4.4              | March 2025         | ![eol](img/eol.png) No longer supported (last update: 4.4.1).                                                                                                  |
-| Godot 4.3              | August 2024        | ![eol](img/eol.png) No longer supported (last update: 4.3).                                                                                                    |
-| Godot 4.2              | November 2023      | ![eol](img/eol.png) No longer supported (last update: 4.2.2).                                                                                                  |
-| Godot 4.1              | July 2023          | ![eol](img/eol.png) No longer supported (last update: 4.1.4).                                                                                                  |
-| Godot 4.0              | March 2023         | ![eol](img/eol.png) No longer supported (last update: 4.0.4).                                                                                                  |
-| Godot 3.7<br/>(3.x)    | No ETA for now     | ![supported](img/supported.png) *Beta.* Receives new features, usability and performance<br/>improvements, as well as bug fixes, while under development.      |
-| Godot 3.6              | September 2024     | ![supported](img/supported.png) Receives fixes for bugs and security issues, as well as<br/>patches that enable platform support.                              |
-| Godot 3.5              | August 2022        | ![eol](img/eol.png) No longer supported (last update: 3.5.3).                                                                                                  |
-| Godot 3.4              | November 2021      | ![eol](img/eol.png) No longer supported (last update: 3.4.5).                                                                                                  |
-| Godot 3.3              | April 2021         | ![eol](img/eol.png) No longer supported (last update: 3.3.4).                                                                                                  |
-| Godot 3.2              | January 2020       | ![eol](img/eol.png) No longer supported (last update: 3.2.3).                                                                                                  |
-| Godot 3.1              | March 2019         | ![eol](img/eol.png) No longer supported (last update: 3.1.2).                                                                                                  |
-| Godot 3.0              | January 2018       | ![eol](img/eol.png) No longer supported (last update: 3.0.6).                                                                                                  |
-| Godot 2.1              | July 2016          | ![eol](img/eol.png) No longer supported (last update: 2.1.6).                                                                                                  |
-| Godot 2.0              | February 2016      | ![eol](img/eol.png) No longer supported (last update: 2.0.4.1).                                                                                                |
-| Godot 1.1              | May 2015           | ![eol](img/eol.png) No longer supported.                                                                                                                       |
-| Godot 1.0              | December 2014      | ![eol](img/eol.png) No longer supported.                                                                                                                       |
+| Godot 4.7 | June 2026 | ![supported](img/supported.png) Receives fixes for bugs and security issues, as well as<br/>patches that enable platform support. |
+| Godot 4.6 | January 2026 | ![supported](img/supported.png) Receives fixes for bugs and security issues, as well as<br/>patches that enable platform support. |
+| Godot 4.5 | September 2025 | ![partial](img/partial.png) Receives fixes for security and platform support issues only. |
+| Godot 4.4 | March 2025 | ![eol](img/eol.png) No longer supported (last update: 4.4.1). |
+| Godot 4.3 | August 2024 | ![eol](img/eol.png) No longer supported (last update: 4.3). |
+| Godot 4.2 | November 2023 | ![eol](img/eol.png) No longer supported (last update: 4.2.2). |
+| Godot 4.1 | July 2023 | ![eol](img/eol.png) No longer supported (last update: 4.1.4). |
+| Godot 4.0 | March 2023 | ![eol](img/eol.png) No longer supported (last update: 4.0.4). |
+| Godot 3.7<br/>(3.x) | No ETA for now | ![supported](img/supported.png) *Beta.* Receives new features, usability and performance<br/>improvements, as well as bug fixes, while under development. |
+| Godot 3.6 | September 2024 | ![supported](img/supported.png) Receives fixes for bugs and security issues, as well as<br/>patches that enable platform support. |
+| Godot 3.5 | August 2022 | ![eol](img/eol.png) No longer supported (last update: 3.5.3). |
+| Godot 3.4 | November 2021 | ![eol](img/eol.png) No longer supported (last update: 3.4.5). |
+| Godot 3.3 | April 2021 | ![eol](img/eol.png) No longer supported (last update: 3.3.4). |
+| Godot 3.2 | January 2020 | ![eol](img/eol.png) No longer supported (last update: 3.2.3). |
+| Godot 3.1 | March 2019 | ![eol](img/eol.png) No longer supported (last update: 3.1.2). |
+| Godot 3.0 | January 2018 | ![eol](img/eol.png) No longer supported (last update: 3.0.6). |
+| Godot 2.1 | July 2016 | ![eol](img/eol.png) No longer supported (last update: 2.1.6). |
+| Godot 2.0 | February 2016 | ![eol](img/eol.png) No longer supported (last update: 2.0.4.1). |
+| Godot 1.1 | May 2015 | ![eol](img/eol.png) No longer supported. |
+| Godot 1.0 | December 2014 | ![eol](img/eol.png) No longer supported. |
 
 **Legend:**
 ![supported](img/supported.png) Full support –
@@ -94,7 +104,7 @@ Pre-release Godot versions aren't intended to be used in production and are
 provided for testing purposes only.
 
 #### SEE ALSO
-See [Upgrading from Godot 3 to Godot 4](../tutorials/migrating/upgrading_to_godot_4.md#doc-upgrading-to-godot-4) for instructions on migrating a project
+See [Upgrading from Godot 3 to Godot 4](../tutorials/migrating/upgrading_to_godot_4.md) for instructions on migrating a project
 from Godot 3.x to 4.x.
 
 ## Which version should I use for a new project?
@@ -103,7 +113,7 @@ We recommend using Godot 4.x for new projects, as the Godot 4.x series will be
 supported long after 3.x stops receiving updates in the future. One caveat is
 that a lot of third-party documentation hasn't been updated for Godot 4.x yet.
 If you have to follow a tutorial designed for Godot 3.x, we recommend keeping
-[Upgrading from Godot 3 to Godot 4](../tutorials/migrating/upgrading_to_godot_4.md#doc-upgrading-to-godot-4) open in a separate tab to check which methods
+[Upgrading from Godot 3 to Godot 4](../tutorials/migrating/upgrading_to_godot_4.md) open in a separate tab to check which methods
 have been renamed (if you get a script error while trying to use a specific node
 or method that was renamed in Godot 4.x).
 
@@ -221,4 +231,4 @@ When modifying a method's signature in any fashion (including adding an
 optional parameter), a GDExtension compatibility method must be created.
 This ensures that existing GDExtensions continue to work across patch and
 minor releases, so that users don't have to recompile them.
-See [Handling compatibility breakages](../engine_details/development/handling_compatibility_breakages.md#doc-handling-compatibility-breakages) for more information.
+See [Handling compatibility breakages](../engine_details/development/handling_compatibility_breakages.md) for more information.

@@ -19,6 +19,15 @@ use cases:
 - If your player doesn't use a sprite, but draws itself using code, you can make
   that drawing code execute in the editor to see your player.
 
+#### DANGER
+`@tool` scripts run inside the editor, and let you access the scene tree
+of the currently edited scene. This is a powerful feature which also comes
+with caveats, as the editor does not include protections for potential
+misuse of `@tool` scripts.
+Be **extremely** cautious when manipulating the scene tree, especially via
+Node.queue_free, as it can cause
+crashes if you free a node while the editor runs logic involving it.
+
 ## How to use `@tool`
 
 To turn a script into a tool, add the `@tool` annotation at the top of your code.
@@ -107,7 +116,7 @@ files without `@tool`, which means you cannot call methods or reference member
 variables from them otherwise. However, since static methods, constants and
 enums can be used without creating an instance, it is possible to call them or
 reference them from a `@tool` script onto other non-tool scripts. One exception to
-this are [static variables](../scripting/gdscript/gdscript_basics.md#doc-gdscript-basics-static-variables).
+this are [static variables](../scripting/gdscript/gdscript_basics.md).
 If you try to read a static variable's value in a script that does not have
 `@tool`, it will always return `null` but won't print a warning or error
 when doing so. This restriction does not apply to static methods, which can be
@@ -121,7 +130,7 @@ specify the `@tool` annotation.
 Modifications in the editor are permanent, with no undo/redo possible. For
 example, in the next section when we remove the script, the node will keep its
 rotation. Be careful to avoid making unwanted modifications. Consider setting up
-[version control](../best_practices/version_control_systems.md#doc-version-control-systems) to avoid losing work in
+[version control](../best_practices/version_control_systems.md) to avoid losing work in
 case you make a mistake.
 
 ## Debugging
@@ -130,7 +139,7 @@ While the debugger and breakpoints cannot be used directly with tool scripts, it
 to launch a new instance of the editor and debug from there. To do this, navigate to
 **Debug > Customize Run Instances...** and specify --editor in **Main Run Args**.
 
-See [Overview of debugging tools](../scripting/debug/overview_of_debugging_tools.md#doc-overview-of-debugging-tools) for more information.
+See [Overview of debugging tools](../scripting/debug/overview_of_debugging_tools.md) for more information.
 
 Additionally, you can use print statements to display the contents of variables instead.
 
@@ -171,7 +180,7 @@ If you run the game, it will also rotate.
 You may need to restart the editor. This is a known bug found in all Godot 4 versions:
 [GH-66381](https://github.com/godotengine/godot/issues/66381).
 
-![image](img/rotating_in_editor.gif)
+![](img/rotating_in_editor.gif)
 
 #### NOTE
 If you don't see the changes, reload the scene (close it and open it again).
@@ -525,7 +534,7 @@ help you and your team avoid mistakes when setting up scenes.
 
 When using node configuration warnings, when any value that should affect or
 remove the warning changes, you need to call
-[update_configuration_warnings](../../classes/class_node.md#class-node-method-update-configuration-warnings) .
+update_configuration_warnings .
 By default, the warning only updates when closing and reopening the scene.
 
 GDScript
@@ -570,7 +579,7 @@ not available in the editor out of the box. Some examples might be:
 - Replace nodes that were copy-pasted with scene instances to make them easier
   to modify later.
 
-This is available in Godot by extending [EditorScript](../../classes/class_editorscript.md#class-editorscript) in a script.
+This is available in Godot by extending EditorScript in a script.
 This provides a way to run individual scripts in the editor without having to
 create an editor plugin.
 
@@ -580,6 +589,8 @@ tree icon to choose an object to extend from (or enter `EditorScript` directly
 in the field on the left, though note this is case-sensitive):
 
 ![Creating an editor script in the script editor creation dialog](img/running_code_in_the_editor_creating_editor_script.webp)
+
+*Creating an editor script in the script editor creation dialog*
 
 This will automatically select a script template that is suited for
 EditorScripts, with a `_run()` method already inserted:
@@ -637,11 +648,15 @@ GDScript. Please refer to the above alternative approaches to run custom C#
 EditorScripts.
 
 Keep in mind C# tool scripts will only appear in the command palette when
-denoted by the [GlobalClass](../scripting/c_sharp/c_sharp_global_classes.md#doc-c-sharp-global-classes)
+denoted by the [GlobalClass](../scripting/c_sharp/c_sharp_global_classes.md)
 attribute.
 
+#### DANGER
+EditorScripts have no undo/redo functionality, so **make sure to save your
+scene before running one** if the script is designed to modify any data.
+
 To access nodes in the currently edited scene, use the
-[EditorInterface.get_edited_scene_root()](../../classes/class_editorinterface.md#class-editorinterface-method-get-edited-scene-root)
+EditorInterface.get_edited_scene_root()
 method which returns the root Node of the currently edited scene. Here's an
 example that recursively gets all nodes in the currently edited scene and
 doubles the range of all OmniLight3D nodes:
@@ -697,19 +712,26 @@ public partial class ScaleOmniLights : EditorScript
 ```
 
 In the above example, we also call
-[EditorScript.mark_scene_as_unsaved()](../../classes/class_editorinterface.md#class-editorinterface-method-mark-scene-as-unsaved)
+EditorScript.mark_scene_as_unsaved()
 after any modification that affects the scene's state. This allows the editor to
 display the scene as "unsaved" (i.e. with an asterisk next to the name). This way,
 you also get a confirmation when trying to close the scene with unsaved changes.
+
+#### TIP
+You can change the currently edited scene at the top of the editor even
+while the Script view is open. This will affect the return value of
+EditorInterface.get_edited_scene_root,
+so make sure you've selected the scene you intend to iterate upon before
+running the script.
 
 ## Instancing scenes
 
 You can instantiate packed scenes normally and add them to the scene currently
 opened in the editor. By default, nodes or scenes added with
-[Node.add_child(node)](../../classes/class_node.md#class-node-method-add-child) are **not** visible
+Node.add_child(node) are **not** visible
 in the Scene tree dock and are **not** persisted to disk. If you wish the node
 or scene to be visible in the scene tree dock and persisted to disk when saving
-the scene, you need to set the child node's [owner](../../classes/class_node.md#class-node-property-owner)
+the scene, you need to set the child node's owner
 property to the currently edited scene root.
 
 If you are using `@tool`:
@@ -740,7 +762,7 @@ public override void _Ready()
 }
 ```
 
-If you are using [EditorScript](../../classes/class_editorscript.md#class-editorscript):
+If you are using EditorScript:
 
 GDScript
 
@@ -776,8 +798,8 @@ public override void _Run()
 Changes made by tool scripts and EditorScript (such as adding nodes or modifying properties)
 do **not** automatically mark the scene as unsaved. To show the asterisk `(*)`
 and prevent accidental data loss, call
-[EditorInterface.mark_scene_as_unsaved()](../../classes/class_editorinterface.md#class-editorinterface-method-mark-scene-as-unsaved)
-after modifications, or use [EditorUndoRedoManager](../../classes/class_editorundoredomanager.md#class-editorundoredomanager) for undo support.
+EditorInterface.mark_scene_as_unsaved()
+after modifications, or use EditorUndoRedoManager for undo support.
 
 #### WARNING
 Using `@tool` improperly can yield many errors. It is advised to first

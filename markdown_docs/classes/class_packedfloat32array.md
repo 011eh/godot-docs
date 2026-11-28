@@ -6,56 +6,59 @@ A packed array of 32-bit floating-point values.
 
 An array specifically designed to hold 32-bit floating-point values (float). Packs data tightly, so it saves memory for large array sizes.
 
-If you need to pack 64-bit floats tightly, see [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array).
+If you need to pack 64-bit floats tightly, see PackedFloat64Array.
 
 **Note:** Packed arrays are always passed by reference. To get a copy of an array that can be modified independently of the original array, use duplicate(). This is *not* the case for built-in properties and methods. In these cases the returned packed array is a copy, and changing it will *not* affect the original value. To update a built-in property of this type, modify the returned array and then assign it to the property again.
 
 **Note:** In a boolean context, a packed array will evaluate to `false` if it's empty. Otherwise, a packed array will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Constructors
 
-| PackedFloat32Array   | PackedFloat32Array()                                                      |
-|---------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| PackedFloat32Array   | PackedFloat32Array(from: PackedFloat32Array) |
-| PackedFloat32Array   | PackedFloat32Array(from: [Array](class_array.md#class-array))             |
+| | |
+|---|---|
+| PackedFloat32Array | PackedFloat32Array() |
+| PackedFloat32Array | PackedFloat32Array(from: PackedFloat32Array) |
+| PackedFloat32Array | PackedFloat32Array(from: Array) |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                  | append(value: [float](class_float.md#class-float))                                                    |
-|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                   | append_array(array: PackedFloat32Array)                            |
-| [int](class_int.md#class-int)                                     | bsearch(value: [float](class_float.md#class-float), before: [bool](class_bool.md#class-bool) = true) |
-|                                                                   | clear()                                                                                                |
-| [int](class_int.md#class-int)                                     | count(value: [float](class_float.md#class-float))                                                      |
-| PackedFloat32Array                   | duplicate()                                                                                        |
-| [bool](class_bool.md#class-bool)                                  | erase(value: [float](class_float.md#class-float))                                                      |
-|                                                                   | fill(value: [float](class_float.md#class-float))                                                        |
-| [int](class_int.md#class-int)                                     | find(value: [float](class_float.md#class-float), from: [int](class_int.md#class-int) = 0)               |
-| [float](class_float.md#class-float)                               | get(index: [int](class_int.md#class-int))                                                                |
-| [bool](class_bool.md#class-bool)                                  | has(value: [float](class_float.md#class-float))                                                          |
-| [int](class_int.md#class-int)                                     | insert(at_index: [int](class_int.md#class-int), value: [float](class_float.md#class-float))           |
-| [bool](class_bool.md#class-bool)                                  | is_empty()                                                                                          |
-| [bool](class_bool.md#class-bool)                                  | push_back(value: [float](class_float.md#class-float))                                              |
-|                                                                   | remove_at(index: [int](class_int.md#class-int))                                                    |
-| [int](class_int.md#class-int)                                     | resize(new_size: [int](class_int.md#class-int))                                                       |
-|                                                                   | reverse()                                                                                            |
-| [int](class_int.md#class-int)                                     | rfind(value: [float](class_float.md#class-float), from: [int](class_int.md#class-int) = -1)            |
-|                                                                   | set(index: [int](class_int.md#class-int), value: [float](class_float.md#class-float))                    |
-| [int](class_int.md#class-int)                                     | size()                                                                                                  |
-| PackedFloat32Array                   | slice(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647)           |
-|                                                                   | sort()                                                                                                  |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray) | to_byte_array()                                                                                |
+| | |
+|---|---|
+| bool | append(value: float) |
+| void | append_array(array: PackedFloat32Array) |
+| int | bsearch(value: float, before: bool = true) const |
+| void | clear() |
+| int | count(value: float) const |
+| PackedFloat32Array | duplicate() const |
+| bool | erase(value: float) |
+| void | fill(value: float) |
+| int | find(value: float, from: int = 0) const |
+| float | get(index: int) const |
+| bool | has(value: float) const |
+| int | insert(at_index: int, value: float) |
+| bool | is_empty() const |
+| bool | push_back(value: float) |
+| void | remove_at(index: int) |
+| int | resize(new_size: int) |
+| void | reverse() |
+| int | rfind(value: float, from: int = -1) const |
+| void | set(index: int, value: float) |
+| int | size() const |
+| PackedFloat32Array | slice(begin: int, end: int = 2147483647) const |
+| void | sort() |
+| PackedByteArray | to_byte_array() const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)                | operator !=(right: PackedFloat32Array)   |
-|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| PackedFloat32Array | operator +(right: PackedFloat32Array)    |
-| [bool](class_bool.md#class-bool)                | operator ==(right: PackedFloat32Array)    |
-| [float](class_float.md#class-float)             | operator [](index: [int](class_int.md#class-int))                                    |
+| | |
+|---|---|
+| bool | operator !=(right: PackedFloat32Array) |
+| PackedFloat32Array | operator +(right: PackedFloat32Array) |
+| bool | operator ==(right: PackedFloat32Array) |
+| float | operator [](index: int) |
 
 ---
 
@@ -73,79 +76,79 @@ Constructs a **PackedFloat32Array** as a copy of the given **PackedFloat32Array*
 
 ---
 
-PackedFloat32Array **PackedFloat32Array**(from: [Array](class_array.md#class-array))
+PackedFloat32Array **PackedFloat32Array**(from: Array)
 
-Constructs a new **PackedFloat32Array**. Optionally, you can pass in a generic [Array](class_array.md#class-array) that will be converted.
+Constructs a new **PackedFloat32Array**. Optionally, you can pass in a generic Array that will be converted.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **append**(value: [float](class_float.md#class-float))
+bool **append**(value: float)
 
 Appends an element at the end of the array (alias of push_back()).
 
 ---
 
- **append_array**(array: PackedFloat32Array)
+void **append_array**(array: PackedFloat32Array)
 
 Appends a **PackedFloat32Array** at the end of this array.
 
 ---
 
-[int](class_int.md#class-int) **bsearch**(value: [float](class_float.md#class-float), before: [bool](class_bool.md#class-bool) = true)
+int **bsearch**(value: float, before: bool = true) const
 
 Finds the index of an existing value (or the insertion index that maintains sorting order, if the value is not yet present in the array) using binary search. Optionally, a `before` specifier can be passed. If `false`, the returned index comes after all existing entries of the value in the array.
 
 **Note:** Calling bsearch() on an unsorted array results in unexpected behavior.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
- **clear**()
+void **clear**()
 
 Clears the array. This is equivalent to using resize() with a size of `0`.
 
 ---
 
-[int](class_int.md#class-int) **count**(value: [float](class_float.md#class-float))
+int **count**(value: float) const
 
 Returns the number of times an element is in the array.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
-PackedFloat32Array **duplicate**()
+PackedFloat32Array **duplicate**() const
 
 Creates a copy of the array, and returns it.
 
 ---
 
-[bool](class_bool.md#class-bool) **erase**(value: [float](class_float.md#class-float))
+bool **erase**(value: float)
 
 Removes the first occurrence of a value from the array and returns `true`. If the value does not exist in the array, nothing happens and `false` is returned. To remove an element by index, use remove_at() instead.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
- **fill**(value: [float](class_float.md#class-float))
+void **fill**(value: float)
 
 Assigns the given value to all elements in the array. This can typically be used together with resize() to create an array with a given size and initialized elements.
 
 ---
 
-[int](class_int.md#class-int) **find**(value: [float](class_float.md#class-float), from: [int](class_int.md#class-int) = 0)
+int **find**(value: float, from: int = 0) const
 
 Searches the array for a value and returns its index or `-1` if not found. Optionally, the initial search index can be passed.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
-[float](class_float.md#class-float) **get**(index: [int](class_int.md#class-int))
+float **get**(index: int) const
 
 Returns the 32-bit float at the given `index` in the array. If `index` is out-of-bounds or negative, this method fails and returns `0.0`.
 
@@ -153,73 +156,73 @@ This method is similar (but not identical) to the `[]` operator. Most notably, w
 
 ---
 
-[bool](class_bool.md#class-bool) **has**(value: [float](class_float.md#class-float))
+bool **has**(value: float) const
 
 Returns `true` if the array contains `value`.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
-[int](class_int.md#class-int) **insert**(at_index: [int](class_int.md#class-int), value: [float](class_float.md#class-float))
+int **insert**(at_index: int, value: float)
 
 Inserts a new element at a given position in the array. The position must be valid, or at the end of the array (`idx == size()`).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the array is empty.
 
 ---
 
-[bool](class_bool.md#class-bool) **push_back**(value: [float](class_float.md#class-float))
+bool **push_back**(value: float)
 
 Appends an element at the end of the array.
 
 ---
 
- **remove_at**(index: [int](class_int.md#class-int))
+void **remove_at**(index: int)
 
 Removes an element from the array by index.
 
 ---
 
-[int](class_int.md#class-int) **resize**(new_size: [int](class_int.md#class-int))
+int **resize**(new_size: int)
 
 Sets the size of the array. If the array is grown, reserves elements at the end of the array. If the array is shrunk, truncates the array to the new size. Calling resize() once and assigning the new values is faster than adding new elements one by one.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the following [Error](class_@globalscope.md#enum-globalscope-error) constants if this method fails: [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) if the size is negative, or [@GlobalScope.ERR_OUT_OF_MEMORY](class_@globalscope.md#class-globalscope-constant-err-out-of-memory) if allocations fail. Use size() to find the actual size of the array after resize.
+Returns @GlobalScope.OK on success, or one of the following Error constants if this method fails: @GlobalScope.ERR_INVALID_PARAMETER if the size is negative, or @GlobalScope.ERR_OUT_OF_MEMORY if allocations fail. Use size() to find the actual size of the array after resize.
 
 ---
 
- **reverse**()
+void **reverse**()
 
 Reverses the order of the elements in the array.
 
 ---
 
-[int](class_int.md#class-int) **rfind**(value: [float](class_float.md#class-float), from: [int](class_int.md#class-int) = -1)
+int **rfind**(value: float, from: int = -1) const
 
 Searches the array in reverse order. Optionally, a start search index can be passed. If negative, the start index is considered relative to the end of the array.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
- **set**(index: [int](class_int.md#class-int), value: [float](class_float.md#class-float))
+void **set**(index: int, value: float)
 
 Changes the float at the given index.
 
 ---
 
-[int](class_int.md#class-int) **size**()
+int **size**() const
 
 Returns the number of elements in the array.
 
 ---
 
-PackedFloat32Array **slice**(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647)
+PackedFloat32Array **slice**(begin: int, end: int = 2147483647) const
 
 Returns the slice of the **PackedFloat32Array**, from `begin` (inclusive) to `end` (exclusive), as a new **PackedFloat32Array**.
 
@@ -229,17 +232,17 @@ If either `begin` or `end` are negative, they will be relative to the end of the
 
 ---
 
- **sort**()
+void **sort**()
 
 Sorts the elements of the array in ascending order.
 
-**Note:** [@GDScript.NAN](class_@gdscript.md#class-gdscript-constant-nan) doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
+**Note:** @GDScript.NAN doesn't behave the same as other numbers. Therefore, the results from this method may not be accurate if NaNs are included.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_byte_array**()
+PackedByteArray **to_byte_array**() const
 
-Returns a copy of the data converted to a [PackedByteArray](class_packedbytearray.md#class-packedbytearray), where each element has been encoded as 4 bytes.
+Returns a copy of the data converted to a PackedByteArray, where each element has been encoded as 4 bytes.
 
 The size of the new array will be `float32_array.size() * 4`.
 
@@ -247,7 +250,7 @@ The size of the new array will be `float32_array.size() * 4`.
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: PackedFloat32Array)
+bool **operator !=**(right: PackedFloat32Array)
 
 Returns `true` if contents of the arrays differ.
 
@@ -259,14 +262,14 @@ Returns a new **PackedFloat32Array** with contents of `right` added at the end o
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: PackedFloat32Array)
+bool **operator ==**(right: PackedFloat32Array)
 
 Returns `true` if contents of both arrays are the same, i.e. they have all equal floats at the corresponding indices.
 
 ---
 
-[float](class_float.md#class-float) **operator []**(index: [int](class_int.md#class-int))
+float **operator []**(index: int)
 
-Returns the [float](class_float.md#class-float) at index `index`. Negative indices can be used to access the elements starting from the end. Using index out of array's bounds will result in an error.
+Returns the float at index `index`. Negative indices can be used to access the elements starting from the end. Using index out of array's bounds will result in an error.
 
-Note that [float](class_float.md#class-float) type is 64-bit, unlike the values stored in the array.
+Note that float type is 64-bit, unlike the values stored in the array.

@@ -1,14 +1,14 @@
 # MultiplayerAPIExtension
 
-**Inherits:** [MultiplayerAPI](class_multiplayerapi.md#class-multiplayerapi) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** MultiplayerAPI **<** RefCounted **<** Object
 
-Base class used for extending the [MultiplayerAPI](class_multiplayerapi.md#class-multiplayerapi).
+Base class used for extending the MultiplayerAPI.
 
 ## Description
 
-This class can be used to extend or replace the default [MultiplayerAPI](class_multiplayerapi.md#class-multiplayerapi) implementation via script or extensions.
+This class can be used to extend or replace the default MultiplayerAPI implementation via script or extensions.
 
-The following example extend the default implementation ([SceneMultiplayer](class_scenemultiplayer.md#class-scenemultiplayer)) by logging every RPC being made, and every object being configured for replication.
+The following example extend the default implementation (SceneMultiplayer) by logging every RPC being made, and every object being configured for replication.
 
 GDScript
 
@@ -73,7 +73,7 @@ func _get_peer_ids() -> PackedInt32Array:
     return base_multiplayer.get_peers()
 ```
 
-Then in your main scene or in an autoload call [SceneTree.set_multiplayer()](class_scenetree.md#class-scenetree-method-set-multiplayer) to start using your custom [MultiplayerAPI](class_multiplayerapi.md#class-multiplayerapi):
+Then in your main scene or in an autoload call SceneTree.set_multiplayer() to start using your custom MultiplayerAPI:
 
 GDScript
 
@@ -84,73 +84,74 @@ func _enter_tree():
     get_tree().set_multiplayer(LogMultiplayer.new())
 ```
 
-Native extensions can alternatively use the [MultiplayerAPI.set_default_interface()](class_multiplayerapi.md#class-multiplayerapi-method-set-default-interface) method during initialization to configure themselves as the default implementation.
+Native extensions can alternatively use the MultiplayerAPI.set_default_interface() method during initialization to configure themselves as the default implementation.
 
 ## Methods
 
-| [MultiplayerPeer](class_multiplayerpeer.md#class-multiplayerpeer)    | \_get_multiplayer_peer()                                                                                                                                                         |
-|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array) | \_get_peer_ids()                                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | \_get_remote_sender_id()                                                                                                                                                         |
-| [int](class_int.md#class-int)                                        | \_get_unique_id()                                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | \_object_configuration_add(object: [Object](class_object.md#class-object), configuration: [Variant](class_variant.md#class-variant))                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | \_object_configuration_remove(object: [Object](class_object.md#class-object), configuration: [Variant](class_variant.md#class-variant))                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | \_poll()                                                                                                                                                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)                | \_rpc(peer: [int](class_int.md#class-int), object: [Object](class_object.md#class-object), method: [StringName](class_stringname.md#class-stringname), args: [Array](class_array.md#class-array)) |
-|                                                                      | \_set_multiplayer_peer(multiplayer_peer: [MultiplayerPeer](class_multiplayerpeer.md#class-multiplayerpeer))                                                                      |
+| | |
+|---|---|
+| MultiplayerPeer | \_get_multiplayer_peer() virtual |
+| PackedInt32Array | \_get_peer_ids() virtual const |
+| int | \_get_remote_sender_id() virtual const |
+| int | \_get_unique_id() virtual const |
+| Error | \_object_configuration_add(object: Object, configuration: Variant) virtual |
+| Error | \_object_configuration_remove(object: Object, configuration: Variant) virtual |
+| Error | \_poll() virtual |
+| Error | \_rpc(peer: int, object: Object, method: StringName, args: Array) virtual |
+| void | \_set_multiplayer_peer(multiplayer_peer: MultiplayerPeer) virtual |
 
 ---
 
 ## Method Descriptions
 
-[MultiplayerPeer](class_multiplayerpeer.md#class-multiplayerpeer) **\_get_multiplayer_peer**()
+MultiplayerPeer **\_get_multiplayer_peer**() virtual
 
-Called when the [MultiplayerAPI.multiplayer_peer](class_multiplayerapi.md#class-multiplayerapi-property-multiplayer-peer) is retrieved.
-
----
-
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **\_get_peer_ids**()
-
-Callback for [MultiplayerAPI.get_peers()](class_multiplayerapi.md#class-multiplayerapi-method-get-peers).
+Called when the MultiplayerAPI.multiplayer_peer is retrieved.
 
 ---
 
-[int](class_int.md#class-int) **\_get_remote_sender_id**()
+PackedInt32Array **\_get_peer_ids**() virtual const
 
-Callback for [MultiplayerAPI.get_remote_sender_id()](class_multiplayerapi.md#class-multiplayerapi-method-get-remote-sender-id).
-
----
-
-[int](class_int.md#class-int) **\_get_unique_id**()
-
-Callback for [MultiplayerAPI.get_unique_id()](class_multiplayerapi.md#class-multiplayerapi-method-get-unique-id).
+Callback for MultiplayerAPI.get_peers().
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_object_configuration_add**(object: [Object](class_object.md#class-object), configuration: [Variant](class_variant.md#class-variant))
+int **\_get_remote_sender_id**() virtual const
 
-Callback for [MultiplayerAPI.object_configuration_add()](class_multiplayerapi.md#class-multiplayerapi-method-object-configuration-add).
-
----
-
-[Error](class_@globalscope.md#enum-globalscope-error) **\_object_configuration_remove**(object: [Object](class_object.md#class-object), configuration: [Variant](class_variant.md#class-variant))
-
-Callback for [MultiplayerAPI.object_configuration_remove()](class_multiplayerapi.md#class-multiplayerapi-method-object-configuration-remove).
+Callback for MultiplayerAPI.get_remote_sender_id().
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_poll**()
+int **\_get_unique_id**() virtual const
 
-Callback for [MultiplayerAPI.poll()](class_multiplayerapi.md#class-multiplayerapi-method-poll).
-
----
-
-[Error](class_@globalscope.md#enum-globalscope-error) **\_rpc**(peer: [int](class_int.md#class-int), object: [Object](class_object.md#class-object), method: [StringName](class_stringname.md#class-stringname), args: [Array](class_array.md#class-array))
-
-Callback for [MultiplayerAPI.rpc()](class_multiplayerapi.md#class-multiplayerapi-method-rpc).
+Callback for MultiplayerAPI.get_unique_id().
 
 ---
 
- **\_set_multiplayer_peer**(multiplayer_peer: [MultiplayerPeer](class_multiplayerpeer.md#class-multiplayerpeer))
+Error **\_object_configuration_add**(object: Object, configuration: Variant) virtual
 
-Called when the [MultiplayerAPI.multiplayer_peer](class_multiplayerapi.md#class-multiplayerapi-property-multiplayer-peer) is set.
+Callback for MultiplayerAPI.object_configuration_add().
+
+---
+
+Error **\_object_configuration_remove**(object: Object, configuration: Variant) virtual
+
+Callback for MultiplayerAPI.object_configuration_remove().
+
+---
+
+Error **\_poll**() virtual
+
+Callback for MultiplayerAPI.poll().
+
+---
+
+Error **\_rpc**(peer: int, object: Object, method: StringName, args: Array) virtual
+
+Callback for MultiplayerAPI.rpc().
+
+---
+
+void **\_set_multiplayer_peer**(multiplayer_peer: MultiplayerPeer) virtual
+
+Called when the MultiplayerAPI.multiplayer_peer is set.

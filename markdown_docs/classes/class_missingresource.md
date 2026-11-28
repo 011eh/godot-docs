@@ -1,6 +1,6 @@
 # MissingResource
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 An internal editor class intended for keeping the data of unrecognized resources.
 
@@ -12,26 +12,27 @@ This is an internal editor class intended for keeping data of resources of unkno
 
 ## Properties
 
-| [String](class_string.md#class-string)   | original_class             |
-|------------------------------------------|------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)         | recording_properties |
+| | |
+|---|---|
+| String | original_class |
+| bool | recording_properties |
 
 ---
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **original_class**
+String **original_class**
 
--  **set_original_class**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_original_class**()
+- void **set_original_class**(value: String)
+- String **get_original_class**()
 
-The name of the class this resource was supposed to be (see [Object.get_class()](class_object.md#class-object-method-get-class)).
+The name of the class this resource was supposed to be (see Object.get_class()).
 
 ---
 
-[bool](class_bool.md#class-bool) **recording_properties**
+bool **recording_properties**
 
--  **set_recording_properties**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_recording_properties**()
+- void **set_recording_properties**(value: bool)
+- bool **is_recording_properties**()
 
-If set to `true`, allows new properties to be added on top of the existing ones with [Object.set()](class_object.md#class-object-method-set).
+If set to `true`, allows new properties to be added on top of the existing ones with Object.set().

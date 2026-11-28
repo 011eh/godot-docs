@@ -1,22 +1,23 @@
 # CanvasItemMaterial
 
-**Inherits:** [Material](class_material.md#class-material) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Material **<** Resource **<** RefCounted **<** Object
 
-A material for [CanvasItem](class_canvasitem.md#class-canvasitem)s.
+A material for CanvasItems.
 
 ## Description
 
-**CanvasItemMaterial**s provide a means of modifying the textures associated with a CanvasItem. They specialize in describing blend and lighting behaviors for textures. Use a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial) to more fully customize a material's interactions with a [CanvasItem](class_canvasitem.md#class-canvasitem).
+**CanvasItemMaterial**s provide a means of modifying the textures associated with a CanvasItem. They specialize in describing blend and lighting behaviors for textures. Use a ShaderMaterial to more fully customize a material's interactions with a CanvasItem.
 
 ## Properties
 
-| BlendMode   | blend_mode                           | `0`     |
-|---------------------------------------------------|---------------------------------------------------------------------------------------|---------|
-| LightMode   | light_mode                           | `0`     |
-| [int](class_int.md#class-int)                     | particles_anim_h_frames |         |
-| [bool](class_bool.md#class-bool)                  | particles_anim_loop         |         |
-| [int](class_int.md#class-int)                     | particles_anim_v_frames |         |
-| [bool](class_bool.md#class-bool)                  | particles_animation         | `false` |
+| | | |
+|---|---|---|
+| BlendMode | blend_mode | `0` |
+| LightMode | light_mode | `0` |
+| int | particles_anim_h_frames | |
+| bool | particles_anim_loop | |
+| int | particles_anim_v_frames | |
+| bool | particles_animation | `false` |
 
 ---
 
@@ -66,7 +67,7 @@ Render the material as if there were only light.
 
 BlendMode **blend_mode** = `0`
 
--  **set_blend_mode**(value: BlendMode)
+- void **set_blend_mode**(value: BlendMode)
 - BlendMode **get_blend_mode**()
 
 The manner in which a material's rendering is applied to underlying textures.
@@ -75,28 +76,28 @@ The manner in which a material's rendering is applied to underlying textures.
 
 LightMode **light_mode** = `0`
 
--  **set_light_mode**(value: LightMode)
+- void **set_light_mode**(value: LightMode)
 - LightMode **get_light_mode**()
 
 The manner in which material reacts to lighting.
 
 ---
 
-[int](class_int.md#class-int) **particles_anim_h_frames**
+int **particles_anim_h_frames**
 
--  **set_particles_anim_h_frames**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_particles_anim_h_frames**()
+- void **set_particles_anim_h_frames**(value: int)
+- int **get_particles_anim_h_frames**()
 
-The number of columns in the spritesheet assigned as [Texture2D](class_texture2d.md#class-texture2d) for a [GPUParticles2D](class_gpuparticles2d.md#class-gpuparticles2d) or [CPUParticles2D](class_cpuparticles2d.md#class-cpuparticles2d).
+The number of columns in the spritesheet assigned as Texture2D for a GPUParticles2D or CPUParticles2D.
 
 **Note:** This property is only used and visible in the editor if particles_animation is `true`.
 
 ---
 
-[bool](class_bool.md#class-bool) **particles_anim_loop**
+bool **particles_anim_loop**
 
--  **set_particles_anim_loop**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_particles_anim_loop**()
+- void **set_particles_anim_loop**(value: bool)
+- bool **get_particles_anim_loop**()
 
 If `true`, the particles animation will loop.
 
@@ -104,22 +105,22 @@ If `true`, the particles animation will loop.
 
 ---
 
-[int](class_int.md#class-int) **particles_anim_v_frames**
+int **particles_anim_v_frames**
 
--  **set_particles_anim_v_frames**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_particles_anim_v_frames**()
+- void **set_particles_anim_v_frames**(value: int)
+- int **get_particles_anim_v_frames**()
 
-The number of rows in the spritesheet assigned as [Texture2D](class_texture2d.md#class-texture2d) for a [GPUParticles2D](class_gpuparticles2d.md#class-gpuparticles2d) or [CPUParticles2D](class_cpuparticles2d.md#class-cpuparticles2d).
+The number of rows in the spritesheet assigned as Texture2D for a GPUParticles2D or CPUParticles2D.
 
 **Note:** This property is only used and visible in the editor if particles_animation is `true`.
 
 ---
 
-[bool](class_bool.md#class-bool) **particles_animation** = `false`
+bool **particles_animation** = `false`
 
--  **set_particles_animation**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_particles_animation**()
+- void **set_particles_animation**(value: bool)
+- bool **get_particles_animation**()
 
-If `true`, enable spritesheet-based animation features when assigned to [GPUParticles2D](class_gpuparticles2d.md#class-gpuparticles2d) and [CPUParticles2D](class_cpuparticles2d.md#class-cpuparticles2d) nodes. The [ParticleProcessMaterial.anim_speed_max](class_particleprocessmaterial.md#class-particleprocessmaterial-property-anim-speed-max) or [CPUParticles2D.anim_speed_max](class_cpuparticles2d.md#class-cpuparticles2d-property-anim-speed-max) should also be set to a positive value for the animation to play.
+If `true`, enable spritesheet-based animation features when assigned to GPUParticles2D and CPUParticles2D nodes. The ParticleProcessMaterial.anim_speed_max or CPUParticles2D.anim_speed_max should also be set to a positive value for the animation to play.
 
 This property (and other `particles_anim_*` properties that depend on it) has no effect on other types of nodes.

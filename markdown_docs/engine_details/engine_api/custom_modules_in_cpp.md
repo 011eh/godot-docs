@@ -28,7 +28,7 @@ instead. Adding C++ modules can be useful in the following scenarios:
 
 #### NOTE
 While it is possible to use modules for custom game logic,
-[GDExtension](gdextension/index.md#doc-gdextension) is generally more suited as it doesn't
+[GDExtension](gdextension/index.md) is generally more suited as it doesn't
 require recompiling the engine after every code change.
 
 C++ modules are mainly needed when GDExtension doesn't suffice and deeper engine
@@ -37,7 +37,7 @@ integration is required.
 ## Creating a new module
 
 Before creating a module, make sure to [download the source code of Godot
-and compile it](../development/compiling/index.md#toc-devel-compiling).
+and compile it](../development/compiling/index.md).
 
 To create a new module, the first step is creating a directory inside
 `modules/`. If you want to maintain the module separately, you can checkout
@@ -45,6 +45,8 @@ a different VCS into modules and use it.
 
 The example module will be called "summator" (`godot/modules/summator`).
 Inside we will create a summator class:
+
+*godot/modules/summator/summator.h*
 
 ```cpp
 #pragma once
@@ -69,6 +71,8 @@ public:
 ```
 
 And then the cpp file.
+
+*godot/modules/summator/summator.cpp*
 
 ```cpp
 #include "summator.h"
@@ -112,6 +116,8 @@ These files must be in the top-level folder of your module (next to your
 
 These files should contain the following:
 
+*godot/modules/summator/register_types.h*
+
 ```cpp
 #include "modules/register_module_types.h"
 
@@ -119,6 +125,8 @@ void initialize_summator_module(ModuleInitializationLevel p_level);
 void uninitialize_summator_module(ModuleInitializationLevel p_level);
 /* yes, the word in the middle must be the same as the module folder name */
 ```
+
+*godot/modules/summator/register_types.cpp*
 
 ```cpp
 #include "register_types.h"
@@ -143,6 +151,8 @@ void uninitialize_summator_module(ModuleInitializationLevel p_level) {
 
 Next, we need to create an `SCsub` file so the build system compiles
 this module:
+
+*godot/modules/summator/SCsub*
 
 ```python
 # SCsub
@@ -176,6 +186,8 @@ If you want to add custom compiler flags when building your module, you need to 
 `env` first, so it won't add those flags to whole Godot build (which can cause errors).
 Example `SCsub` with custom flags:
 
+*godot/modules/summator/SCsub*
+
 ```python
 Import('env')
 
@@ -190,6 +202,8 @@ module_env.Append(CCFLAGS=['-O2'])
 
 And finally, the configuration file for the module, this is a
 Python script that must be named `config.py`:
+
+*godot/modules/summator/config.py*
 
 ```python
 # config.py
@@ -240,7 +254,7 @@ The output will be `60`.
 #### SEE ALSO
 The previous Summator example is great for small, custom modules,
 but what if you want to use a larger, external library? Refer to
-[Binding to external libraries](binding_to_external_libraries.md#doc-binding-to-external-libraries) for details about binding to
+[Binding to external libraries](binding_to_external_libraries.md) for details about binding to
 external libraries.
 
 #### WARNING
@@ -249,7 +263,7 @@ If your module is meant to be accessed from the running project
 template you plan to use, then specify the path to the custom
 template in each export preset. Otherwise, you'll get errors when
 running the project as the module isn't compiled in the export
-template. See the [Compiling](../development/compiling/index.md#toc-devel-compiling) pages
+template. See the [Compiling](../development/compiling/index.md) pages
 for more information.
 
 ## Compiling a module externally
@@ -297,7 +311,7 @@ means that things like generating module documentation may rely on a
 specific path structure on your machine.
 
 #### SEE ALSO
-[Introduction to the buildsystem - Custom modules build option](../development/compiling/introduction_to_the_buildsystem.md#doc-buildsystem-custom-modules).
+[Introduction to the buildsystem - Custom modules build option](../development/compiling/introduction_to_the_buildsystem.md).
 
 ## Customizing module types initialization
 
@@ -337,6 +351,8 @@ method which will be called before anything else during the
 
 We now need to add this method to `register_types` header and source files:
 
+*godot/modules/summator/register_types.h*
+
 ```cpp
 #define MODULE_SUMMATOR_HAS_PREREGISTER
 void preregister_summator_types();
@@ -350,6 +366,8 @@ Unlike other register methods, we have to explicitly define
 `MODULE_SUMMATOR_HAS_PREREGISTER` to let the build system know what
 relevant method calls to include at compile time. The module's name
 has to be converted to uppercase as well.
+
+*godot/modules/summator/register_types.cpp*
 
 ```cpp
 #include "register_types.h"
@@ -405,6 +423,27 @@ know which registered classes belong to the module. You need to list all of your
 classes here. The classes that you don't list will end up in the
 main `doc/classes` directory.
 
+#### TIP
+You can use Git to check if you have missed some of your classes by checking the
+untracked files with `git status`. For example:
+
+```gdscript
+git status
+```
+
+Example output:
+
+```gdscript
+Untracked files:
+    (use "git add <file>..." to include in what will be committed)
+
+    doc/classes/MyClass2D.xml
+    doc/classes/MyClass4D.xml
+    doc/classes/MyClass5D.xml
+    doc/classes/MyClass6D.xml
+    ...
+```
+
 1. Now we can generate the documentation:
 
 We can do this via running Godot's doctool i.e. `godot --doctool <path>`,
@@ -448,7 +487,7 @@ ERROR: Can't write doc file: docs/doc/classes/@GDScript.xml
 
 It's possible to write self-contained unit tests as part of a C++ module. If you
 are not familiar with the unit testing process in Godot yet, please refer to
-[Unit testing](../architecture/unit_testing.md#doc-unit-testing).
+[Unit testing](../architecture/unit_testing.md).
 
 The procedure is the following:
 
@@ -464,6 +503,8 @@ cd tests
    with `test_` so that the build system can collect it and include it as part
    of the `tests/test_main.cpp` where the tests are run.
 2. Write some test cases. Here's an example:
+
+*godot/modules/summator/tests/test_summator.h*
 
 ```cpp
 #pragma once
@@ -509,7 +550,7 @@ Similarly to how you can write self-contained documentation within a module,
 you can also create your own custom icons for classes to appear in the editor.
 
 For the actual process of creating editor icons to be integrated within the engine,
-please refer to [Editor icons](../editor/creating_icons.md#doc-editor-icons) first.
+please refer to [Editor icons](../editor/creating_icons.md) first.
 
 Once you've created your icon(s), proceed with the following steps:
 
@@ -541,10 +582,10 @@ Remember to:
 But this is not all, depending what you do, you will be greeted with
 some (hopefully positive) surprises.
 
-- If you inherit from [Node](../../classes/class_node.md#class-node) (or any derived node type, such as
+- If you inherit from Node (or any derived node type, such as
   Sprite2D), your new class will appear in the editor, in the inheritance
   tree in the "Add Node" dialog.
-- If you inherit from [Resource](../../classes/class_resource.md#class-resource), it will appear in the resource
+- If you inherit from Resource, it will appear in the resource
   list, and all the exposed properties can be serialized when
   saved/loaded.
 - By this same logic, you can extend the Editor and almost any area of

@@ -25,11 +25,11 @@ information about 2D, 3D, physics, rendering and performance, and much more.
 
 Here are the sections we recommend you to explore next:
 
-1. Read the [Scripting section](../../tutorials/scripting/index.md#toc-scripting-core-features) to learn essential programming features you'll use
+1. Read the [Scripting section](../../tutorials/scripting/index.md) to learn essential programming features you'll use
    in every project.
-2. The [3D](../../tutorials/3d/index.md#toc-learn-features-3d) and [Physics](../../tutorials/physics/index.md#toc-learn-features-physics) sections will teach you more about 3D game creation in the
+2. The [3D](../../tutorials/3d/index.md) and [Physics](../../tutorials/physics/index.md) sections will teach you more about 3D game creation in the
    engine.
-3. [Inputs](../../tutorials/inputs/index.md#toc-learn-features-inputs) is another important one for any game project.
+3. [Inputs](../../tutorials/inputs/index.md) is another important one for any game project.
 
 You can start with these or, if you prefer, look at the sidebar menu on the left
 and pick your options.

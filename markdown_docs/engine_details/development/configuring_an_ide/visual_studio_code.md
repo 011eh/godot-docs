@@ -3,11 +3,11 @@
 #### NOTE
 This documentation is for contributions to the game engine, and not using
 Visual Studio Code as a C# or GDScript editor. To code C# or GDScript in an external editor, see
-[the C# guide to configure an external editor](../../../tutorials/scripting/c_sharp/c_sharp_basics.md#doc-c-sharp-setup-external-editor) or
-[the GDScript guide to using an external text editor](../../../tutorials/editor/external_editor.md#doc-external-editor).
+[the C# guide to configure an external editor](../../../tutorials/scripting/c_sharp/c_sharp_basics.md) or
+[the GDScript guide to using an external text editor](../../../tutorials/editor/external_editor.md).
 
 [Visual Studio Code](https://code.visualstudio.com) is a free cross-platform code editor
-by [Microsoft](https://microsoft.com) (not to be confused with [Visual Studio](visual_studio.md#doc-configuring-an-ide-vs)).
+by [Microsoft](https://microsoft.com) (not to be confused with [Visual Studio](visual_studio.md)).
 
 ## Importing the project
 
@@ -20,15 +20,18 @@ by [Microsoft](https://microsoft.com) (not to be confused with [Visual Studio](v
   **File > Open Folder...**.
 - Press `Ctrl + Shift + P` to open the command prompt window and enter *Configure Task*.
 
-![image](img/vscode_configure_task.png)
+![](img/vscode_configure_task.png)
 - Select the **Create tasks.json file from template** option.
 
-![image](img/vscode_create_tasksjson.png)
+![](img/vscode_create_tasksjson.png)
 - Then select **Others**.
 
-![image](img/vscode_create_tasksjson_others.png)
+![](img/vscode_create_tasksjson_others.png)
 - If there is no such option as **Create tasks.json file from template** available, either delete the file if it already exists in your folder or create a `.vscode/tasks.json` file manually. See [Tasks in Visual Studio Code](https://code.visualstudio.com/docs/editor/tasks#_custom-tasks) for more details on tasks.
 - Within the `tasks.json` file find the `"tasks"` array and add a new section to it:
+
+   *.vscode/tasks.json*
+
   ```js
   {
     "label": "build",
@@ -43,10 +46,12 @@ by [Microsoft](https://microsoft.com) (not to be confused with [Visual Studio](v
   }
   ```
 
-![image](img/vscode_3_tasks.json.png)
+![](img/vscode_3_tasks.json.png)
+
+*An example of a filled out `tasks.json`.*
 
 Arguments can be different based on your own setup and needs. See
-[Introduction to the buildsystem](../compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem) for a full list of arguments.
+[Introduction to the buildsystem](../compiling/introduction_to_the_buildsystem.md) for a full list of arguments.
 
 ## Debugging the project
 
@@ -55,7 +60,7 @@ To run and debug the project you need to create a new configuration in the `laun
 - Press `Ctrl + Shift + D` to open the Run panel.
 - If `launch.json` file is missing you will be prompted to create a new one.
 
-![image](img/vscode_1_create_launch.json.png)
+![](img/vscode_1_create_launch.json.png)
 - Select **C++ (GDB/LLDB)**. There may be another platform-specific option here. If selected,
   adjust the configuration example provided accordingly.
 - Within the `launch.json` file find the `"configurations"` array and add a new section to it:
@@ -164,7 +169,9 @@ macOS_arm64
 }
 ```
 
-![image](img/vscode_2_launch.json.png)
+![](img/vscode_2_launch.json.png)
+
+*An example of a filled out `launch.json`.*
 
 #### NOTE
 Due to sporadic performance issues, it is recommended to use LLDB over GDB on Unix-based systems.
@@ -173,7 +180,7 @@ is installed for configurations using lldb.
 
 If you encounter issues with lldb, you may consider using gdb (see the LinuxBSD_gdb configuration).
 
-Do note that lldb may work better with LLVM-based builds. See [Compiling for Linux, \*BSD](../compiling/compiling_for_linuxbsd.md#doc-compiling-for-linuxbsd) for further information.
+Do note that lldb may work better with LLVM-based builds. See [Compiling for Linux, \*BSD](../compiling/compiling_for_linuxbsd.md) for further information.
 
 The name under `program` depends on your build configuration,
 e.g. `godot.linuxbsd.editor.dev.x86_64` for 64-bit LinuxBSD platform with
@@ -188,11 +195,14 @@ To fix include errors you may be having, you need to configure some settings in 
 - First, make sure to build the project since some files need to be generated.
 - Edit the C/C++ Configuration file either with the UI or with text:
 
-![image](img/vscode_edit_configurations.webp)
+![](img/vscode_edit_configurations.webp)
 - Add an include path for your platform, for example, `${workspaceFolder}/platform/windows`.
 - Add defines for the editor `TOOLS_ENABLED`, debug builds `DEBUG_ENABLED`, and tests `TESTS_ENABLED`.
-- Make sure the compiler path is configured correctly to the compiler you are using. See [Introduction to the buildsystem](../compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem) for further information on your platform.
+- Make sure the compiler path is configured correctly to the compiler you are using. See [Introduction to the buildsystem](../compiling/introduction_to_the_buildsystem.md) for further information on your platform.
 - The `c_cpp_properties.json` file should look similar to this for Windows:
+
+   *.vscode/c_cpp_properties.json*
+
   ```js
   {
     "configurations": [

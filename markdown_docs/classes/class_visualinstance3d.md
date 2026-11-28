@@ -1,112 +1,114 @@
 # VisualInstance3D
 
-**Inherits:** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node3D **<** Node **<** Object
 
-**Inherited By:** [Decal](class_decal.md#class-decal), [FogVolume](class_fogvolume.md#class-fogvolume), [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d), [GPUParticlesAttractor3D](class_gpuparticlesattractor3d.md#class-gpuparticlesattractor3d), [GPUParticlesCollision3D](class_gpuparticlescollision3d.md#class-gpuparticlescollision3d), [Light3D](class_light3d.md#class-light3d), [LightmapGI](class_lightmapgi.md#class-lightmapgi), [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d), [OpenXRVisibilityMask](class_openxrvisibilitymask.md#class-openxrvisibilitymask), [ReflectionProbe](class_reflectionprobe.md#class-reflectionprobe), [RootMotionView](class_rootmotionview.md#class-rootmotionview), [VisibleOnScreenNotifier3D](class_visibleonscreennotifier3d.md#class-visibleonscreennotifier3d), [VoxelGI](class_voxelgi.md#class-voxelgi)
+**Inherited By:** Decal, FogVolume, GeometryInstance3D, GPUParticlesAttractor3D, GPUParticlesCollision3D, Light3D, LightmapGI, OccluderInstance3D, OpenXRVisibilityMask, ReflectionProbe, RootMotionView, VisibleOnScreenNotifier3D, VoxelGI
 
 Parent of all visual 3D nodes.
 
 ## Description
 
-The **VisualInstance3D** is used to connect a resource to a visual representation. All visual 3D nodes inherit from the **VisualInstance3D**. In general, you should not access the **VisualInstance3D** properties directly as they are accessed and managed by the nodes that inherit from **VisualInstance3D**. **VisualInstance3D** is the node representation of the [RenderingServer](class_renderingserver.md#class-renderingserver) instance.
+The **VisualInstance3D** is used to connect a resource to a visual representation. All visual 3D nodes inherit from the **VisualInstance3D**. In general, you should not access the **VisualInstance3D** properties directly as they are accessed and managed by the nodes that inherit from **VisualInstance3D**. **VisualInstance3D** is the node representation of the RenderingServer instance.
 
 ## Properties
 
-| [int](class_int.md#class-int)       | layers                                   | `1`   |
-|-------------------------------------|-------------------------------------------------------------------------------------|-------|
-| [float](class_float.md#class-float) | sorting_offset                   | `0.0` |
-| [bool](class_bool.md#class-bool)    | sorting_use_aabb_center |       |
+| | | |
+|---|---|---|
+| int | layers | `1` |
+| float | sorting_offset | `0.0` |
+| bool | sorting_use_aabb_center | |
 
 ## Methods
 
-| [AABB](class_aabb.md#class-aabb)   | \_get_aabb()                                                                                                   |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [AABB](class_aabb.md#class-aabb)   | get_aabb()                                                                                                             |
-| [RID](class_rid.md#class-rid)      | get_base()                                                                                                             |
-| [RID](class_rid.md#class-rid)      | get_instance()                                                                                                     |
-| [bool](class_bool.md#class-bool)   | get_layer_mask_value(layer_number: [int](class_int.md#class-int))                                          |
-|                                    | set_base(base: [RID](class_rid.md#class-rid))                                                                          |
-|                                    | set_layer_mask_value(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool)) |
+| | |
+|---|---|
+| AABB | \_get_aabb() virtual const |
+| AABB | get_aabb() const |
+| RID | get_base() const |
+| RID | get_instance() const |
+| bool | get_layer_mask_value(layer_number: int) const |
+| void | set_base(base: RID) |
+| void | set_layer_mask_value(layer_number: int, value: bool) |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **layers** = `1`
+int **layers** = `1`
 
--  **set_layer_mask**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_layer_mask**()
+- void **set_layer_mask**(value: int)
+- int **get_layer_mask**()
 
 The render layer(s) this **VisualInstance3D** is drawn on.
 
-This object will only be visible for [Camera3D](class_camera3d.md#class-camera3d)s whose cull mask includes any of the render layers this **VisualInstance3D** is set to.
+This object will only be visible for Camera3Ds whose cull mask includes any of the render layers this **VisualInstance3D** is set to.
 
-For [Light3D](class_light3d.md#class-light3d)s, this can be used to control which **VisualInstance3D**s are affected by a specific light. For [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d), this can be used to control which particles are effected by a specific attractor. For [Decal](class_decal.md#class-decal)s, this can be used to control which **VisualInstance3D**s are affected by a specific decal.
+For Light3Ds, this can be used to control which **VisualInstance3D**s are affected by a specific light. For GPUParticles3D, this can be used to control which particles are effected by a specific attractor. For Decals, this can be used to control which **VisualInstance3D**s are affected by a specific decal.
 
 To adjust layers more easily using a script, use get_layer_mask_value() and set_layer_mask_value().
 
-**Note:** [VoxelGI](class_voxelgi.md#class-voxelgi), SDFGI and [LightmapGI](class_lightmapgi.md#class-lightmapgi) will always take all layers into account to determine what contributes to global illumination. If this is an issue, set [GeometryInstance3D.gi_mode](class_geometryinstance3d.md#class-geometryinstance3d-property-gi-mode) to [GeometryInstance3D.GI_MODE_DISABLED](class_geometryinstance3d.md#class-geometryinstance3d-constant-gi-mode-disabled) for meshes and [Light3D.light_bake_mode](class_light3d.md#class-light3d-property-light-bake-mode) to [Light3D.BAKE_DISABLED](class_light3d.md#class-light3d-constant-bake-disabled) for lights to exclude them from global illumination.
+**Note:** VoxelGI, SDFGI and LightmapGI will always take all layers into account to determine what contributes to global illumination. If this is an issue, set GeometryInstance3D.gi_mode to GeometryInstance3D.GI_MODE_DISABLED for meshes and Light3D.light_bake_mode to Light3D.BAKE_DISABLED for lights to exclude them from global illumination.
 
 ---
 
-[float](class_float.md#class-float) **sorting_offset** = `0.0`
+float **sorting_offset** = `0.0`
 
--  **set_sorting_offset**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_sorting_offset**()
+- void **set_sorting_offset**(value: float)
+- float **get_sorting_offset**()
 
 The amount by which the depth of this **VisualInstance3D** will be adjusted when sorting by depth. Uses the same units as the engine (which are typically meters). Adjusting it to a higher value will make the **VisualInstance3D** reliably draw on top of other **VisualInstance3D**s that are otherwise positioned at the same spot. To ensure it always draws on top of other objects around it (not positioned at the same spot), set the value to be greater than the distance between this **VisualInstance3D** and the other nearby **VisualInstance3D**s.
 
 ---
 
-[bool](class_bool.md#class-bool) **sorting_use_aabb_center**
+bool **sorting_use_aabb_center**
 
--  **set_sorting_use_aabb_center**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_sorting_use_aabb_center**()
+- void **set_sorting_use_aabb_center**(value: bool)
+- bool **is_sorting_use_aabb_center**()
 
-If `true`, the object is sorted based on the [AABB](class_aabb.md#class-aabb) center. The object will be sorted based on the global position otherwise.
+If `true`, the object is sorted based on the AABB center. The object will be sorted based on the global position otherwise.
 
-The [AABB](class_aabb.md#class-aabb) center based sorting is generally more accurate for 3D models. The position based sorting instead allows to better control the drawing order when working with [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) and [CPUParticles3D](class_cpuparticles3d.md#class-cpuparticles3d).
+The AABB center based sorting is generally more accurate for 3D models. The position based sorting instead allows to better control the drawing order when working with GPUParticles3D and CPUParticles3D.
 
 ---
 
 ## Method Descriptions
 
-[AABB](class_aabb.md#class-aabb) **\_get_aabb**()
+AABB **\_get_aabb**() virtual const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[AABB](class_aabb.md#class-aabb) **get_aabb**()
+AABB **get_aabb**() const
 
-Returns the [AABB](class_aabb.md#class-aabb) (also known as the bounding box) for this **VisualInstance3D**.
-
----
-
-[RID](class_rid.md#class-rid) **get_base**()
-
-Returns the RID of the resource associated with this **VisualInstance3D**. For example, if the Node is a [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d), this will return the RID of the associated [Mesh](class_mesh.md#class-mesh).
+Returns the AABB (also known as the bounding box) for this **VisualInstance3D**.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_instance**()
+RID **get_base**() const
 
-Returns the RID of this instance. This RID is the same as the RID returned by [RenderingServer.instance_create()](class_renderingserver.md#class-renderingserver-method-instance-create). This RID is needed if you want to call [RenderingServer](class_renderingserver.md#class-renderingserver) functions directly on this **VisualInstance3D**.
+Returns the RID of the resource associated with this **VisualInstance3D**. For example, if the Node is a MeshInstance3D, this will return the RID of the associated Mesh.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_layer_mask_value**(layer_number: [int](class_int.md#class-int))
+RID **get_instance**() const
+
+Returns the RID of this instance. This RID is the same as the RID returned by RenderingServer.instance_create(). This RID is needed if you want to call RenderingServer functions directly on this **VisualInstance3D**.
+
+---
+
+bool **get_layer_mask_value**(layer_number: int) const
 
 Returns whether or not the specified layer of the layers is enabled, given a `layer_number` between 1 and 20.
 
 ---
 
- **set_base**(base: [RID](class_rid.md#class-rid))
+void **set_base**(base: RID)
 
-Sets the resource that is instantiated by this **VisualInstance3D**, which changes how the engine handles the **VisualInstance3D** under the hood. Equivalent to [RenderingServer.instance_set_base()](class_renderingserver.md#class-renderingserver-method-instance-set-base).
+Sets the resource that is instantiated by this **VisualInstance3D**, which changes how the engine handles the **VisualInstance3D** under the hood. Equivalent to RenderingServer.instance_set_base().
 
 ---
 
- **set_layer_mask_value**(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))
+void **set_layer_mask_value**(layer_number: int, value: bool)
 
 Based on `value`, enables or disables the specified layer in the layers, given a `layer_number` between 1 and 20.

@@ -2,8 +2,8 @@
 
 #### SEE ALSO
 This section is about exporting a build of your project. If you're trying
-to export properties from a script, see [GDScript exported properties](../scripting/gdscript/gdscript_exports.md#doc-gdscript-exports) or
-[C# exported properties](../scripting/c_sharp/c_sharp_exports.md#doc-c-sharp-exports).
+to export properties from a script, see [GDScript exported properties](../scripting/gdscript/gdscript_exports.md) or
+[C# exported properties](../scripting/c_sharp/c_sharp_exports.md).
 
 * [Exporting projects](exporting_projects.md)
 * [Exporting packs, patches, and mods](exporting_pcks.md)

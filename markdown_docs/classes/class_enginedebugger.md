@@ -1,6 +1,6 @@
 # EngineDebugger
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Exposes the internal debugger.
 
@@ -10,48 +10,49 @@ Exposes the internal debugger.
 
 ## Methods
 
-|                                  | clear_breakpoints()                                                                                                                                                                                     |
-|----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                  | debug(can_continue: [bool](class_bool.md#class-bool) = true, is_error_breakpoint: [bool](class_bool.md#class-bool) = false)                                                                                         |
-| [int](class_int.md#class-int)    | get_depth()                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)    | get_lines_left()                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool) | has_capture(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                         |
-| [bool](class_bool.md#class-bool) | has_profiler(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                       |
-|                                  | insert_breakpoint(line: [int](class_int.md#class-int), source: [StringName](class_stringname.md#class-stringname))                                                                                      |
-| [bool](class_bool.md#class-bool) | is_active()                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool) | is_breakpoint(line: [int](class_int.md#class-int), source: [StringName](class_stringname.md#class-stringname))                                                                                              |
-| [bool](class_bool.md#class-bool) | is_profiling(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                       |
-| [bool](class_bool.md#class-bool) | is_skipping_breakpoints()                                                                                                                                                                         |
-|                                  | line_poll()                                                                                                                                                                                                     |
-|                                  | profiler_add_frame_data(name: [StringName](class_stringname.md#class-stringname), data: [Array](class_array.md#class-array))                                                                      |
-|                                  | profiler_enable(name: [StringName](class_stringname.md#class-stringname), enable: [bool](class_bool.md#class-bool), arguments: [Array](class_array.md#class-array) = [])                                  |
-|                                  | register_message_capture(name: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable))                                                       |
-|                                  | register_profiler(name: [StringName](class_stringname.md#class-stringname), profiler: [EngineProfiler](class_engineprofiler.md#class-engineprofiler))                                                   |
-|                                  | remove_breakpoint(line: [int](class_int.md#class-int), source: [StringName](class_stringname.md#class-stringname))                                                                                      |
-|                                  | script_debug(language: [ScriptLanguage](class_scriptlanguage.md#class-scriptlanguage), can_continue: [bool](class_bool.md#class-bool) = true, is_error_breakpoint: [bool](class_bool.md#class-bool) = false) |
-|                                  | send_message(message: [String](class_string.md#class-string), data: [Array](class_array.md#class-array))                                                                                                     |
-|                                  | set_depth(depth: [int](class_int.md#class-int))                                                                                                                                                                 |
-|                                  | set_lines_left(lines: [int](class_int.md#class-int))                                                                                                                                                       |
-|                                  | unregister_message_capture(name: [StringName](class_stringname.md#class-stringname))                                                                                                           |
-|                                  | unregister_profiler(name: [StringName](class_stringname.md#class-stringname))                                                                                                                         |
+| | |
+|---|---|
+| void | clear_breakpoints() |
+| void | debug(can_continue: bool = true, is_error_breakpoint: bool = false) |
+| int | get_depth() const |
+| int | get_lines_left() const |
+| bool | has_capture(name: StringName) |
+| bool | has_profiler(name: StringName) |
+| void | insert_breakpoint(line: int, source: StringName) |
+| bool | is_active() |
+| bool | is_breakpoint(line: int, source: StringName) const |
+| bool | is_profiling(name: StringName) |
+| bool | is_skipping_breakpoints() const |
+| void | line_poll() |
+| void | profiler_add_frame_data(name: StringName, data: Array) |
+| void | profiler_enable(name: StringName, enable: bool, arguments: Array = []) |
+| void | register_message_capture(name: StringName, callable: Callable) |
+| void | register_profiler(name: StringName, profiler: EngineProfiler) |
+| void | remove_breakpoint(line: int, source: StringName) |
+| void | script_debug(language: ScriptLanguage, can_continue: bool = true, is_error_breakpoint: bool = false) |
+| void | send_message(message: String, data: Array) |
+| void | set_depth(depth: int) |
+| void | set_lines_left(lines: int) |
+| void | unregister_message_capture(name: StringName) |
+| void | unregister_profiler(name: StringName) |
 
 ---
 
 ## Method Descriptions
 
- **clear_breakpoints**()
+void **clear_breakpoints**()
 
 Clears all breakpoints.
 
 ---
 
- **debug**(can_continue: [bool](class_bool.md#class-bool) = true, is_error_breakpoint: [bool](class_bool.md#class-bool) = false)
+void **debug**(can_continue: bool = true, is_error_breakpoint: bool = false)
 
 Starts a debug break in script execution, optionally specifying whether the program can continue based on `can_continue` and whether the break was due to a breakpoint.
 
 ---
 
-[int](class_int.md#class-int) **get_depth**()
+int **get_depth**() const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -59,7 +60,7 @@ Returns the current debug depth.
 
 ---
 
-[int](class_int.md#class-int) **get_lines_left**()
+int **get_lines_left**() const
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -67,101 +68,101 @@ Returns the number of lines that remain.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_capture**(name: [StringName](class_stringname.md#class-stringname))
+bool **has_capture**(name: StringName)
 
 Returns `true` if a capture with the given name is present otherwise `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_profiler**(name: [StringName](class_stringname.md#class-stringname))
+bool **has_profiler**(name: StringName)
 
 Returns `true` if a profiler with the given name is present otherwise `false`.
 
 ---
 
- **insert_breakpoint**(line: [int](class_int.md#class-int), source: [StringName](class_stringname.md#class-stringname))
+void **insert_breakpoint**(line: int, source: StringName)
 
 Inserts a new breakpoint with the given `source` and `line`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_active**()
+bool **is_active**()
 
 Returns `true` if the debugger is active otherwise `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_breakpoint**(line: [int](class_int.md#class-int), source: [StringName](class_stringname.md#class-stringname))
+bool **is_breakpoint**(line: int, source: StringName) const
 
 Returns `true` if the given `source` and `line` represent an existing breakpoint.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_profiling**(name: [StringName](class_stringname.md#class-stringname))
+bool **is_profiling**(name: StringName)
 
 Returns `true` if a profiler with the given name is present and active otherwise `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_skipping_breakpoints**()
+bool **is_skipping_breakpoints**() const
 
 Returns `true` if the debugger is skipping breakpoints otherwise `false`.
 
 ---
 
- **line_poll**()
+void **line_poll**()
 
 Forces a processing loop of debugger events. The purpose of this method is just processing events every now and then when the script might get too busy, so that bugs like infinite loops can be caught.
 
 ---
 
- **profiler_add_frame_data**(name: [StringName](class_stringname.md#class-stringname), data: [Array](class_array.md#class-array))
+void **profiler_add_frame_data**(name: StringName, data: Array)
 
 Calls the `add` callable of the profiler with given `name` and `data`.
 
 ---
 
- **profiler_enable**(name: [StringName](class_stringname.md#class-stringname), enable: [bool](class_bool.md#class-bool), arguments: [Array](class_array.md#class-array) = [])
+void **profiler_enable**(name: StringName, enable: bool, arguments: Array = [])
 
 Calls the `toggle` callable of the profiler with given `name` and `arguments`. Enables/Disables the same profiler depending on `enable` argument.
 
 ---
 
- **register_message_capture**(name: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable))
+void **register_message_capture**(name: StringName, callable: Callable)
 
 Registers a message capture with given `name`. If `name` is "my_message" then messages starting with "my_message:" will be called with the given callable.
 
 The callable must accept a message string and a data array as argument. The callable should return `true` if the message is recognized.
 
-**Note:** The callable will receive the message with the prefix stripped, unlike [EditorDebuggerPlugin._capture()](class_editordebuggerplugin.md#class-editordebuggerplugin-private-method-capture). See the [EditorDebuggerPlugin](class_editordebuggerplugin.md#class-editordebuggerplugin) description for an example.
+**Note:** The callable will receive the message with the prefix stripped, unlike EditorDebuggerPlugin._capture(). See the EditorDebuggerPlugin description for an example.
 
 ---
 
- **register_profiler**(name: [StringName](class_stringname.md#class-stringname), profiler: [EngineProfiler](class_engineprofiler.md#class-engineprofiler))
+void **register_profiler**(name: StringName, profiler: EngineProfiler)
 
-Registers a profiler with the given `name`. See [EngineProfiler](class_engineprofiler.md#class-engineprofiler) for more information.
+Registers a profiler with the given `name`. See EngineProfiler for more information.
 
 ---
 
- **remove_breakpoint**(line: [int](class_int.md#class-int), source: [StringName](class_stringname.md#class-stringname))
+void **remove_breakpoint**(line: int, source: StringName)
 
 Removes a breakpoint with the given `source` and `line`.
 
 ---
 
- **script_debug**(language: [ScriptLanguage](class_scriptlanguage.md#class-scriptlanguage), can_continue: [bool](class_bool.md#class-bool) = true, is_error_breakpoint: [bool](class_bool.md#class-bool) = false)
+void **script_debug**(language: ScriptLanguage, can_continue: bool = true, is_error_breakpoint: bool = false)
 
 Starts a debug break in script execution, optionally specifying whether the program can continue based on `can_continue` and whether the break was due to a breakpoint.
 
 ---
 
- **send_message**(message: [String](class_string.md#class-string), data: [Array](class_array.md#class-array))
+void **send_message**(message: String, data: Array)
 
 Sends a message with given `message` and `data` array.
 
 ---
 
- **set_depth**(depth: [int](class_int.md#class-int))
+void **set_depth**(depth: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -169,7 +170,7 @@ Sets the current debugging depth.
 
 ---
 
- **set_lines_left**(lines: [int](class_int.md#class-int))
+void **set_lines_left**(lines: int)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -177,12 +178,12 @@ Sets the current debugging lines that remain.
 
 ---
 
- **unregister_message_capture**(name: [StringName](class_stringname.md#class-stringname))
+void **unregister_message_capture**(name: StringName)
 
 Unregisters the message capture with given `name`.
 
 ---
 
- **unregister_profiler**(name: [StringName](class_stringname.md#class-stringname))
+void **unregister_profiler**(name: StringName)
 
 Unregisters a profiler with given `name`.

@@ -1,12 +1,12 @@
 # ZIPReader
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Allows reading the content of a ZIP file.
 
 ## Description
 
-This class implements a reader that can extract the content of individual files inside a ZIP archive. See also [ZIPPacker](class_zippacker.md#class-zippacker).
+This class implements a reader that can extract the content of individual files inside a ZIP archive. See also ZIPPacker.
 
 ```gdscript
 # Read a single file from a ZIP archive.
@@ -48,25 +48,26 @@ func extract_all_from_zip():
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | close()                                                                                                                                      |
-|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                        | file_exists(path: [String](class_string.md#class-string), case_sensitive: [bool](class_bool.md#class-bool) = true)                     |
-| [int](class_int.md#class-int)                                           | get_compression_level(path: [String](class_string.md#class-string), case_sensitive: [bool](class_bool.md#class-bool) = true) |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_files()                                                                                                                              |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | open(path: [String](class_string.md#class-string))                                                                                            |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | read_file(path: [String](class_string.md#class-string), case_sensitive: [bool](class_bool.md#class-bool) = true)                         |
+| | |
+|---|---|
+| Error | close() |
+| bool | file_exists(path: String, case_sensitive: bool = true) |
+| int | get_compression_level(path: String, case_sensitive: bool = true) |
+| PackedStringArray | get_files() |
+| Error | open(path: String) |
+| PackedByteArray | read_file(path: String, case_sensitive: bool = true) |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **close**()
+Error **close**()
 
 Closes the underlying resources used by this instance.
 
 ---
 
-[bool](class_bool.md#class-bool) **file_exists**(path: [String](class_string.md#class-string), case_sensitive: [bool](class_bool.md#class-bool) = true)
+bool **file_exists**(path: String, case_sensitive: bool = true)
 
 Returns `true` if the file exists in the loaded zip archive.
 
@@ -74,13 +75,13 @@ Must be called after open().
 
 ---
 
-[int](class_int.md#class-int) **get_compression_level**(path: [String](class_string.md#class-string), case_sensitive: [bool](class_bool.md#class-bool) = true)
+int **get_compression_level**(path: String, case_sensitive: bool = true)
 
 Returns the compression level of the file in the loaded zip archive. Returns `-1` if the file doesn't exist or any other error occurs. Must be called after open().
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_files**()
+PackedStringArray **get_files**()
 
 Returns the list of names of all files in the loaded archive.
 
@@ -88,13 +89,13 @@ Must be called after open().
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **open**(path: [String](class_string.md#class-string))
+Error **open**(path: String)
 
 Opens the zip archive at the given `path` and reads its file index.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **read_file**(path: [String](class_string.md#class-string), case_sensitive: [bool](class_bool.md#class-bool) = true)
+PackedByteArray **read_file**(path: String, case_sensitive: bool = true)
 
 Loads the whole content of a file in the loaded zip archive into memory and returns it.
 

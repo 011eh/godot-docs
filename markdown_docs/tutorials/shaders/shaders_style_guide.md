@@ -321,7 +321,7 @@ const float GOLDEN_RATIO = 1.618;
 
 ### Preprocessor directives
 
-[Shader preprocessor](shader_reference/shader_preprocessor.md#doc-shader-preprocessor) directives should be written in CONSTANT_\_CASE.
+[Shader preprocessor](shader_reference/shader_preprocessor.md) directives should be written in CONSTANT_\_CASE.
 Directives should be written without any indentation before them, even if
 nested within a function.
 

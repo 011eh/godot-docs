@@ -3,7 +3,7 @@
 #### SEE ALSO
 This page describes how to export a Godot project to iOS.
 If you're looking to compile export template binaries from source instead,
-read [Compiling for iOS](../../engine_details/development/compiling/compiling_for_ios.md#doc-compiling-for-ios).
+read [Compiling for iOS](../../engine_details/development/compiling/compiling_for_ios.md).
 
 These are the steps to load a Godot project in Xcode. This allows you to
 build and deploy to an iOS device, build a release for the App Store, and
@@ -11,7 +11,7 @@ do everything else you can normally do with Xcode.
 
 #### ATTENTION
 Projects written in C# can be exported to iOS as of Godot 4.2, but support
-is experimental and [some limitations apply](../scripting/c_sharp/index.md#doc-c-sharp-platforms).
+is experimental and [some limitations apply](../scripting/c_sharp/index.md).
 
 ## Requirements
 
@@ -47,7 +47,7 @@ After you click **Export Project**, there are still two important options left:
 
 > * **Path** is an empty folder that will contain the exported Xcode project files.
 > * **File** will be the name of the Xcode project and several project specific files and directories.
-![image](img/ios_export_file.webp)
+![](img/ios_export_file.webp)
 
 #### NOTE
 This tutorial uses **exported_xcode_project_name**, but you will use your
@@ -60,7 +60,7 @@ this can lead to corruption in your XCode project file.
 
 When the export completes, the output folder should look like this:
 
-![image](img/ios_export_output.webp)
+![](img/ios_export_output.webp)
 
 #### WARNING
 The iOS simulator only supports the `Compatibility` renderer.
@@ -93,26 +93,26 @@ to prevent signing issues in Xcode.
 1. Start from an exported iOS project (follow the steps above).
 2. In Finder, drag the Godot project folder into the Xcode file browser.
 
-![image](img/ios_export_add_dir.webp)
+![](img/ios_export_add_dir.webp)
 1. In the dialog, make sure to select Action: **Reference files in place** and Groups: **Create folders**. Uncheck Targets: **exported_xcode_project_name**.
 
-![image](img/ios_export_file_ref.webp)
+![](img/ios_export_file_ref.webp)
 1. See the **godot_project_to_export** folder in the Xcode file browser.
 2. Select the godot project in the Project navigator. Then on the other side of the XCode window, in the File Inspector, make these selections:
 
 > * **Location**: Relative to Project
 > * **Build Rules**: Apply Once to Folder
 > * add your project to **Target Membership**
-![image](img/ios_export_file_inspector.webp)![image](img/ios_export_target_membership.webp)
+![](img/ios_export_file_inspector.webp)![](img/ios_export_target_membership.webp)
 1. Delete **exported_xcode_project_name.pck** from the Xcode project in the project navigator.
 
-![image](img/ios_export_delete_pck.webp)
+![](img/ios_export_delete_pck.webp)
 
 8. Open **exported_xcode_project_name-Info.plist** and add a string property named
 **godot_path** (this is the real key name) with a value **godot_project_to_export**
 (this is the name of your project)
 
-![image](img/ios_export_set_path.webp)
+![](img/ios_export_set_path.webp)
 
 That's it! You can now edit your project in the Godot editor and build it
 in Xcode when you want to run it on a device.
@@ -120,7 +120,7 @@ in Xcode when you want to run it on a device.
 ## Plugins for iOS
 
 Special iOS plugins can be used in Godot. Check out the
-[Creating iOS plugins](../platform/ios/ios_plugin.md#doc-ios-plugin) page.
+[Creating iOS plugins](../platform/ios/ios_plugin.md) page.
 
 ## Environment variables
 
@@ -130,10 +130,10 @@ the export menu.
 
 #### iOS export environment variables
 
-| Export option                                             | Environment variable                          |
-|-----------------------------------------------------------|-----------------------------------------------|
-| Encryption / Encryption Key                               | `GODOT_SCRIPT_ENCRYPTION_KEY`                 |
-| Options / Application / Provisioning Profile UUID Debug   | `GODOT_IOS_PROVISIONING_PROFILE_UUID_DEBUG`   |
+| Export option | Environment variable |
+|---|---|
+| Encryption / Encryption Key | `GODOT_SCRIPT_ENCRYPTION_KEY` |
+| Options / Application / Provisioning Profile UUID Debug | `GODOT_IOS_PROVISIONING_PROFILE_UUID_DEBUG` |
 | Options / Application / Provisioning Profile UUID Release | `GODOT_IOS_PROVISIONING_PROFILE_UUID_RELEASE` |
 
 ## Troubleshooting
@@ -170,4 +170,4 @@ After running this command, Godot should be able to successfully export to iOS.
 ## Export options
 
 You can find a full list of export options available in the
-[EditorExportPlatformIOS](../../classes/class_editorexportplatformios.md#class-editorexportplatformios) class reference.
+EditorExportPlatformIOS class reference.

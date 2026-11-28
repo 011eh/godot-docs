@@ -4,7 +4,7 @@ This page explains how to code using an external text editor.
 
 #### NOTE
 To code C# in an external editor, see
-[the C# guide to configure an external editor](../scripting/c_sharp/c_sharp_basics.md#doc-c-sharp-setup-external-editor).
+[the C# guide to configure an external editor](../scripting/c_sharp/c_sharp_basics.md).
 
 Godot can be used with an external text editor, such as Sublime Text or Visual
 Studio Code. Browse to the relevant editor settings:
@@ -12,30 +12,32 @@ Studio Code. Browse to the relevant editor settings:
 
 ![Text Editor > External section of the Editor Settings](img/editor_external_editor_settings.webp)
 
+ ***Text Editor > External** section of the Editor Settings*
+
 There are two text fields: the executable path and command-line flags. The flags
 allow you to integrate the editor with Godot, passing it the file path to open
 and other relevant arguments. Godot will replace the following placeholders in
 the flags string:
 
-| Field in Exec Flags   | Is replaced with                           |
-|-----------------------|--------------------------------------------|
-| `{project}`           | The absolute path to the project directory |
-| `{file}`              | The absolute path to the file              |
-| `{col}`               | The column number of the error             |
-| `{line}`              | The line number of the error               |
+| Field in Exec Flags | Is replaced with |
+|---|---|
+| `{project}` | The absolute path to the project directory |
+| `{file}` | The absolute path to the file |
+| `{col}` | The column number of the error |
+| `{line}` | The line number of the error |
 
 Some example **Exec Flags** for various editors include:
 
-| Editor             | Exec Flags                             |
-|--------------------|----------------------------------------|
-| Geany/Kate         | `{file} --line {line} --column {col}`  |
-| Atom               | `{file}:{line}`                        |
-| JetBrains Rider    | `{project} --line {line} {file}`       |
+| Editor | Exec Flags |
+|---|---|
+| Geany/Kate | `{file} --line {line} --column {col}` |
+| Atom | `{file}:{line}` |
+| JetBrains Rider | `{project} --line {line} {file}` |
 | Visual Studio Code | `{project} --goto {file}:{line}:{col}` |
-| Vim (gVim)         | `"+call cursor({line}, {col})" {file}` |
-| Emacs              | `emacs +{line}:{col} {file}`           |
-| Sublime Text/Zed   | `{project} {file}:{line}:{col}`        |
-| Visual Studio\*    | `/edit "{file}"`                       |
+| Vim (gVim) | `"+call cursor({line}, {col})" {file}` |
+| Emacs | `emacs +{line}:{col} {file}` |
+| Sublime Text/Zed | `{project} {file}:{line}:{col}` |
+| Visual Studio\* | `/edit "{file}"` |
 
 \*: Arguments are not automatically detected, so you must fill them in manually.
 
@@ -62,7 +64,7 @@ enable **Editor > Editor Settings > Text Editor > Behavior > Auto Reload Scripts
 ## Using External Editor in Debugger
 
 Using external editor in debugger is determined by a separate option in settings.
-For details, see [Script editor debug tools and options](../scripting/debug/overview_of_debugging_tools.md#doc-debugger-tools-and-options).
+For details, see [Script editor debug tools and options](../scripting/debug/overview_of_debugging_tools.md).
 
 ## Official editor plugins
 
@@ -85,7 +87,7 @@ You need to install the official [Visual Studio Code plugin](https://github.com/
 
 For **LSP**, follow [these instructions](https://github.com/godotengine/godot-vscode-plugin#gdscript_lsp_server_port) to change the default LSP port. The connection status can be checked on the status bar:
 
-![image](img/lsp_vscode_status.png)
+![](img/lsp_vscode_status.png)
 
 For **DAP**, specify the `debugServer` property in your `launch.json` file:
 

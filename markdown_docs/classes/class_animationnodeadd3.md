@@ -1,12 +1,12 @@
 # AnimationNodeAdd3
 
-**Inherits:** [AnimationNodeSync](class_animationnodesync.md#class-animationnodesync) **<** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationNodeSync **<** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-Blends two of three animations additively inside of an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree).
+Blends two of three animations additively inside of an AnimationNodeBlendTree.
 
 ## Description
 
-A resource to add to an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree). Blends two animations out of three additively out of three based on the amount value.
+A resource to add to an AnimationNodeBlendTree. Blends two animations out of three additively out of three based on the amount value.
 
 This animation node has three inputs:
 

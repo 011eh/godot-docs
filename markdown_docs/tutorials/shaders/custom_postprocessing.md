@@ -3,30 +3,32 @@
 ## Introduction
 
 Godot provides many post-processing effects out of the box, including Bloom,
-DOF, and SSAO, which are described in [Environment and post-processing](../3d/environment_and_post_processing.md#doc-environment-and-post-processing).
+DOF, and SSAO, which are described in [Environment and post-processing](../3d/environment_and_post_processing.md).
 However, advanced use cases may require custom effects. This article explains how
 to write your own custom effects.
 
 The easiest way to implement a custom post-processing shader is to use Godot's
 built-in ability to read from the screen texture. If you're not familiar with
 this, you should read the
-[Screen Reading Shaders Tutorial](screen-reading_shaders.md#doc-screen-reading-shaders) first.
+[Screen Reading Shaders Tutorial](screen-reading_shaders.md) first.
 
 ## Single pass post-processing
 
 Post-processing effects are shaders applied to a frame after Godot has rendered
-it. To apply a shader to a frame, create a [CanvasLayer](../../classes/class_canvaslayer.md#class-canvaslayer), and give it a [ColorRect](../../classes/class_colorrect.md#class-colorrect). Assign a
-new [ShaderMaterial](../../classes/class_shadermaterial.md#class-shadermaterial) to the newly created
+it. To apply a shader to a frame, create a CanvasLayer, and give it a ColorRect. Assign a
+new ShaderMaterial to the newly created
 `ColorRect`, and set the `ColorRect`'s anchor preset to Full Rect:
 
 ![Setting the anchor preset to Full Rect on the ColorRect node](img/custom_postprocessing_anchors_preset_full_rect.webp)
 
+*Setting the anchor preset to Full Rect on the ColorRect node*
+
 Your scene tree will look something like this:
 
-![image](img/post_tree1.png)
+![](img/post_tree1.png)
 
 #### NOTE
-Another more efficient method is to use a [BackBufferCopy](../../classes/class_backbuffercopy.md#class-backbuffercopy) to copy a region of the screen to a buffer and to
+Another more efficient method is to use a BackBufferCopy to copy a region of the screen to a buffer and to
 access it in a shader script through a `sampler2D` using
 `hint_screen_texture`.
 
@@ -37,11 +39,11 @@ to other render passes and buffers not exposed by Godot (such as depth or
 normal/roughness). You only have access to the rendered frame and buffers
 exposed by Godot as samplers.
 
-For this demo, we will use this [Sprite](../../classes/class_sprite2d.md#class-sprite2d) of a sheep.
+For this demo, we will use this Sprite of a sheep.
 
-![image](img/post_example1.png)
+![](img/post_example1.png)
 
-Assign a new [Shader](../../classes/class_shader.md#class-shader) to the `ColorRect`'s
+Assign a new Shader to the `ColorRect`'s
 `ShaderMaterial`. You can access the frame's texture and UV with a
 `sampler2D` using `hint_screen_texture` and the built-in `SCREEN_UV`
 uniforms.
@@ -79,7 +81,7 @@ void fragment() {
 
 The sheep will look something like this:
 
-![image](img/post_example2.png)
+![](img/post_example2.png)
 
 ## Multi-pass post-processing
 
@@ -96,7 +98,7 @@ shader.
 
 Your scene tree will look something like this:
 
-![image](img/post_tree2.png)
+![](img/post_tree2.png)
 
 As an example, you could write a full screen Gaussian blur effect by attaching
 the following pieces of code to each of the `ColorRect` nodes. The order in
@@ -147,4 +149,4 @@ void fragment() {
 Using the above code, you should end up with a full screen blur effect like
 below.
 
-![image](img/post_example3.png)
+![](img/post_example3.png)

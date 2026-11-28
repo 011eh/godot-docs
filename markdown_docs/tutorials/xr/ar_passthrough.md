@@ -14,7 +14,7 @@ result is used.
 Passthrough is implemented very differently across platforms.
 
 In Godot 4.3 we have implemented a unified approach that is explained on this help page
-so you don't need to worry about these differences, the [XRInterface](../../classes/class_xrinterface.md#class-xrinterface)
+so you don't need to worry about these differences, the XRInterface
 implementation is now responsible for applying the correct platform-dependent method <sup>1</sup>.
 
 For headsets such as the Meta Quest and HTC Elite you will need to use the
@@ -31,14 +31,14 @@ This mode determines how the (real world) environment is blended with the virtua
 
 #### Blend modes
 
-| Blend mode                    | Description                                                                                                                                                                                                                                                                                            |
-|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| XR_ENV_BLEND_MODE_OPAQUE      | The rendered image is opaque, we do not see the real world. We're in VR mode.<br/>This will turn off passthrough if video-passthrough is used.                                                                                                                                                         |
-| XR_ENV_BLEND_MODE_ADDITIVE    | The rendered image is added to the real world and will look semi transparent.<br/>This mode is generally used with see-through devices that are unable to obscure<br/>the real world.<br/>This will turn on passthrough if video-passthrough is used.                                                  |
+| Blend mode | Description |
+|---|---|
+| XR_ENV_BLEND_MODE_OPAQUE | The rendered image is opaque, we do not see the real world. We're in VR mode.<br/>This will turn off passthrough if video-passthrough is used. |
+| XR_ENV_BLEND_MODE_ADDITIVE | The rendered image is added to the real world and will look semi transparent.<br/>This mode is generally used with see-through devices that are unable to obscure<br/>the real world.<br/>This will turn on passthrough if video-passthrough is used. |
 | XR_ENV_BLEND_MODE_ALPHA_BLEND | The rendered image is alpha blended with the real world.<br/>On see-through devices that support this, the alpha will control the translucency<br/>of the optics.<br/>On video-passthrough devices alpha blending is applied with the video image.<br/>passthrough will also be enabled if applicable. |
 
 You can set the environment blend mode for your application through the `environment_blend_mode`
-property of the [XRInterface](../../classes/class_xrinterface.md#class-xrinterface) instance.
+property of the XRInterface instance.
 
 You can query the supported blend modes on the hardware using the
 `get_supported_environment_blend_modes` property on the same instance.
@@ -46,7 +46,7 @@ You can query the supported blend modes on the hardware using the
 ## Configuring your background
 
 When setting the blend mode to `XR_ENV_BLEND_MODE_ALPHA_BLEND` you must set
-the `transparent_bg` property on [Viewport](../../classes/class_viewport.md#class-viewport) to true.
+the `transparent_bg` property on Viewport to true.
 When using the `XR_ENV_BLEND_MODE_ADDITIVE` blend mode you should set your
 background color to black.
 
@@ -67,14 +67,14 @@ Godot will select this blend mode at startup if available.
 If not available Godot will default to the first supported blend mode provided
 by the XR runtime.
 
-![image](img/openxr_default_blend_mode.webp)
+![](img/openxr_default_blend_mode.webp)
 
 For passthrough devices OpenXR requires additional settings to be configured.
 These settings are platform-dependent and provided through the OpenXR vendors plugin.
 
 For example, these are the settings required on Meta Quest:
 
-![image](img/openxr_export_passthrough.webp)
+![](img/openxr_export_passthrough.webp)
 
 The `Passthrough` setting defines whether passthrough is supported or even required.
 
@@ -139,6 +139,8 @@ This has two consequences:
   objects cast shadows on real world objects <sup>2</sup>.
 
 ![Image showing shadow to opacity being used to show the user's desk.](img/xr_passthrough_example.webp)
+
+*Image showing shadow to opacity being used to show the user's desk.*
 
 This enabled the following use cases:
 

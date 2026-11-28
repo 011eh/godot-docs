@@ -9,7 +9,7 @@ Do not use any of them in code that will be part of a release build.
 The navigation debug visualizations are enabled by default inside the editor.
 To visualize navigation meshes and connections at runtime too, enable the option **Visible Navigation** in the editor **Debug** menu.
 
-![image](img/navigation_debug_toggle.png)
+![](img/navigation_debug_toggle.png)
 
 In Godot debug builds the navigation debug can also be toggled through the NavigationServer singletons from scripts.
 
@@ -27,7 +27,7 @@ NavigationServer2D.SetDebugEnabled(false);
 NavigationServer3D.SetDebugEnabled(true);
 ```
 
-Debug visualizations are currently based on Nodes in the SceneTree. If the [NavigationServer2D](../../classes/class_navigationserver2d.md#class-navigationserver2d) or [NavigationServer3D](../../classes/class_navigationserver3d.md#class-navigationserver3d)
+Debug visualizations are currently based on Nodes in the SceneTree. If the NavigationServer2D or NavigationServer3D
 APIs are used exclusively then changes will not be reflected by the debug navigation tools.
 
 ## Navigation debug settings
@@ -35,7 +35,7 @@ APIs are used exclusively then changes will not be reflected by the debug naviga
 The appearance of navigation debug can be changed in the ProjectSettings under `debug/shapes/navigation`.
 Certain debug features can also be enabled or disabled at will but may require a scene restart to take effect.
 
-![image](img/nav_debug_settings.png)
+![](img/nav_debug_settings.png)
 
 ## Debug navigation mesh polygons
 
@@ -44,7 +44,7 @@ If `enable_edge_lines_xray` is also enabled, the edges of navigation meshes will
 
 If `enable_geometry_face_random_color` is enabled, the color of each navigation mesh face will be mixed with a random color that is itself mixed with the color specified in `geometry_face_color`.
 
-![image](img/nav_debug_xray_edge_lines.png)
+![](img/nav_debug_xray_edge_lines.png)
 
 ## Debug edge connections
 
@@ -52,7 +52,7 @@ When two navigation meshes are connected within `edge_connection_margin` distanc
 The color of the overlay is controlled by `edge_connection_color`.
 The connections can be made visible through geometry with `enable_edge_connections_xray`.
 
-![image](img/nav_edge_connection2d.gif)![image](img/nav_edge_connection3d.gif)
+![](img/nav_edge_connection2d.gif)![](img/nav_edge_connection3d.gif)
 
 #### NOTE
 Edge connections are only visible when the NavigationServer is active.
@@ -61,7 +61,7 @@ Edge connections are only visible when the NavigationServer is active.
 
 To measure NavigationServer performance a dedicated monitor exists that can be found within the Editor Debugger under *Debugger->Monitors->Navigation Process*.
 
-![image](img/navigation_debug_performance1.webp)
+![](img/navigation_debug_performance1.webp)
 
 Navigation Process shows how long the NavigationServer spends updating its internals this update frame in milliseconds.
 Navigation Process works similar to Process for visual frame rendering and Physics Process for collision and fixed updates.
@@ -76,7 +76,7 @@ Note that since the NavigationServer process update happens in the middle of the
 
 Navigation also provides more detailed statistics about the current navigation related objects and navigation map composition on the NavigationServer.
 
-![image](img/navigation_debug_performance2.webp)
+![](img/navigation_debug_performance2.webp)
 
 Navigation statistics shown here can not be judged as good or bad for performance as it depends entirely on the project what can be considered as reasonable or horribly excessive.
 

@@ -1,12 +1,12 @@
 # UPNP
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Universal Plug and Play (UPnP) functions for network device discovery, querying and port forwarding.
 
 ## Description
 
-This class can be used to discover compatible [UPNPDevice](class_upnpdevice.md#class-upnpdevice)s on the local network and execute commands on them, like managing port mappings (for port forwarding/NAT traversal) and querying the local and remote network IP address. Note that methods on this class are synchronous and block the calling thread.
+This class can be used to discover compatible UPNPDevices on the local network and execute commands on them, like managing port mappings (for port forwarding/NAT traversal) and querying the local and remote network IP address. Note that methods on this class are synchronous and block the calling thread.
 
 To forward a specific port (here `7777`, note both discover() and add_port_mapping() can return errors that should be checked):
 
@@ -22,7 +22,7 @@ To close a specific port (e.g. after you have finished using it):
 upnp.delete_port_mapping(port)
 ```
 
-**Note:** UPnP discovery blocks the current thread. To perform discovery without blocking the main thread, use [Thread](class_thread.md#class-thread)s like this:
+**Note:** UPnP discovery blocks the current thread. To perform discovery without blocking the main thread, use Threads like this:
 
 ```gdscript
 # Emitted when UPnP port mapping setup is completed (regardless of success or failure).
@@ -70,25 +70,27 @@ func _exit_tree():
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)       | discover_ipv6                 | `false`   |
-|----------------------------------------|---------------------------------------------------------------------|-----------|
-| [int](class_int.md#class-int)          | discover_local_port     | `0`       |
-| [String](class_string.md#class-string) | discover_multicast_if | `""`      |
+| | | |
+|---|---|---|
+| bool | discover_ipv6 | `false` |
+| int | discover_local_port | `0` |
+| String | discover_multicast_if | `""` |
 
 ## Methods
 
-|                                                    | add_device(device: [UPNPDevice](class_upnpdevice.md#class-upnpdevice))                                                                                                                                                                                               |
-|----------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                      | add_port_mapping(port: [int](class_int.md#class-int), port_internal: [int](class_int.md#class-int) = 0, desc: [String](class_string.md#class-string) = "", proto: [String](class_string.md#class-string) = "UDP", duration: [int](class_int.md#class-int) = 0) |
-|                                                    | clear_devices()                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                      | delete_port_mapping(port: [int](class_int.md#class-int), proto: [String](class_string.md#class-string) = "UDP")                                                                                                                                             |
-| [int](class_int.md#class-int)                      | discover(timeout: [int](class_int.md#class-int) = 2000, ttl: [int](class_int.md#class-int) = 2, device_filter: [String](class_string.md#class-string) = "InternetGatewayDevice")                                                                                       |
-| [UPNPDevice](class_upnpdevice.md#class-upnpdevice) | get_device(index: [int](class_int.md#class-int))                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                      | get_device_count()                                                                                                                                                                                                                                             |
-| [UPNPDevice](class_upnpdevice.md#class-upnpdevice) | get_gateway()                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)             | query_external_address()                                                                                                                                                                                                                                 |
-|                                                    | remove_device(index: [int](class_int.md#class-int))                                                                                                                                                                                                               |
-|                                                    | set_device(index: [int](class_int.md#class-int), device: [UPNPDevice](class_upnpdevice.md#class-upnpdevice))                                                                                                                                                         |
+| | |
+|---|---|
+| void | add_device(device: UPNPDevice) |
+| int | add_port_mapping(port: int, port_internal: int = 0, desc: String = "", proto: String = "UDP", duration: int = 0) const |
+| void | clear_devices() |
+| int | delete_port_mapping(port: int, proto: String = "UDP") const |
+| int | discover(timeout: int = 2000, ttl: int = 2, device_filter: String = "InternetGatewayDevice") |
+| UPNPDevice | get_device(index: int) const |
+| int | get_device_count() const |
+| UPNPDevice | get_gateway() const |
+| String | query_external_address() const |
+| void | remove_device(index: int) |
+| void | set_device(index: int, device: UPNPDevice) |
 
 ---
 
@@ -102,11 +104,11 @@ UPNP command or discovery was successful.
 
 UPNPResult **UPNP_RESULT_NOT_AUTHORIZED** = `1`
 
-Not authorized to use the command on the [UPNPDevice](class_upnpdevice.md#class-upnpdevice). May be returned when the user disabled UPNP on their router.
+Not authorized to use the command on the UPNPDevice. May be returned when the user disabled UPNP on their router.
 
 UPNPResult **UPNP_RESULT_PORT_MAPPING_NOT_FOUND** = `2`
 
-No port mapping was found for the given port, protocol combination on the given [UPNPDevice](class_upnpdevice.md#class-upnpdevice).
+No port mapping was found for the given port, protocol combination on the given UPNPDevice.
 
 UPNPResult **UPNP_RESULT_INCONSISTENT_PARAMETERS** = `3`
 
@@ -114,7 +116,7 @@ Inconsistent parameters.
 
 UPNPResult **UPNP_RESULT_NO_SUCH_ENTRY_IN_ARRAY** = `4`
 
-No such entry in array. May be returned if a given port, protocol combination is not found on a [UPNPDevice](class_upnpdevice.md#class-upnpdevice).
+No such entry in array. May be returned if a given port, protocol combination is not found on a UPNPDevice.
 
 UPNPResult **UPNP_RESULT_ACTION_FAILED** = `5`
 
@@ -122,15 +124,15 @@ The action failed.
 
 UPNPResult **UPNP_RESULT_SRC_IP_WILDCARD_NOT_PERMITTED** = `6`
 
-The [UPNPDevice](class_upnpdevice.md#class-upnpdevice) does not allow wildcard values for the source IP address.
+The UPNPDevice does not allow wildcard values for the source IP address.
 
 UPNPResult **UPNP_RESULT_EXT_PORT_WILDCARD_NOT_PERMITTED** = `7`
 
-The [UPNPDevice](class_upnpdevice.md#class-upnpdevice) does not allow wildcard values for the external port.
+The UPNPDevice does not allow wildcard values for the external port.
 
 UPNPResult **UPNP_RESULT_INT_PORT_WILDCARD_NOT_PERMITTED** = `8`
 
-The [UPNPDevice](class_upnpdevice.md#class-upnpdevice) does not allow wildcard values for the internal port.
+The UPNPDevice does not allow wildcard values for the internal port.
 
 UPNPResult **UPNP_RESULT_REMOTE_HOST_MUST_BE_WILDCARD** = `9`
 
@@ -206,7 +208,7 @@ No gateway available. You may need to call discover() first, or discovery didn't
 
 UPNPResult **UPNP_RESULT_NO_DEVICES** = `27`
 
-No devices available. You may need to call discover() first, or discovery didn't detect any valid [UPNPDevice](class_upnpdevice.md#class-upnpdevice)s.
+No devices available. You may need to call discover() first, or discovery didn't detect any valid UPNPDevices.
 
 UPNPResult **UPNP_RESULT_UNKNOWN_ERROR** = `28`
 
@@ -216,28 +218,28 @@ Unknown error.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **discover_ipv6** = `false`
+bool **discover_ipv6** = `false`
 
--  **set_discover_ipv6**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_discover_ipv6**()
+- void **set_discover_ipv6**(value: bool)
+- bool **is_discover_ipv6**()
 
-If `true`, IPv6 is used for [UPNPDevice](class_upnpdevice.md#class-upnpdevice) discovery.
+If `true`, IPv6 is used for UPNPDevice discovery.
 
 ---
 
-[int](class_int.md#class-int) **discover_local_port** = `0`
+int **discover_local_port** = `0`
 
--  **set_discover_local_port**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_discover_local_port**()
+- void **set_discover_local_port**(value: int)
+- int **get_discover_local_port**()
 
 If `0`, the local port to use for discovery is chosen automatically by the system. If `1`, discovery will be done from the source port 1900 (same as destination port). Otherwise, the value will be used as the port.
 
 ---
 
-[String](class_string.md#class-string) **discover_multicast_if** = `""`
+String **discover_multicast_if** = `""`
 
--  **set_discover_multicast_if**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_discover_multicast_if**()
+- void **set_discover_multicast_if**(value: String)
+- String **get_discover_multicast_if**()
 
 Multicast interface to use for discovery. Uses the default multicast interface if empty.
 
@@ -245,13 +247,13 @@ Multicast interface to use for discovery. Uses the default multicast interface i
 
 ## Method Descriptions
 
- **add_device**(device: [UPNPDevice](class_upnpdevice.md#class-upnpdevice))
+void **add_device**(device: UPNPDevice)
 
-Adds the given [UPNPDevice](class_upnpdevice.md#class-upnpdevice) to the list of discovered devices.
+Adds the given UPNPDevice to the list of discovered devices.
 
 ---
 
-[int](class_int.md#class-int) **add_port_mapping**(port: [int](class_int.md#class-int), port_internal: [int](class_int.md#class-int) = 0, desc: [String](class_string.md#class-string) = "", proto: [String](class_string.md#class-string) = "UDP", duration: [int](class_int.md#class-int) = 0)
+int **add_port_mapping**(port: int, port_internal: int = 0, desc: String = "", proto: String = "UDP", duration: int = 0) const
 
 Adds a mapping to forward the external `port` (between 1 and 65535, although recommended to use port 1024 or above) on the default gateway (see get_gateway()) to the `port_internal` on the local machine for the given protocol `proto` (either `"TCP"` or `"UDP"`, with UDP being the default). If a port mapping for the given port and protocol combination already exists on that gateway device, this method tries to overwrite it. If that is not desired, you can retrieve the gateway manually with get_gateway() and call add_port_mapping() on it, if any. Note that forwarding a well-known port (below 1024) with UPnP may fail depending on the device.
 
@@ -267,21 +269,21 @@ See UPNPResult for possible return values.
 
 ---
 
- **clear_devices**()
+void **clear_devices**()
 
 Clears the list of discovered devices.
 
 ---
 
-[int](class_int.md#class-int) **delete_port_mapping**(port: [int](class_int.md#class-int), proto: [String](class_string.md#class-string) = "UDP")
+int **delete_port_mapping**(port: int, proto: String = "UDP") const
 
 Deletes the port mapping for the given port and protocol combination on the default gateway (see get_gateway()) if one exists. `port` must be a valid port between 1 and 65535, `proto` can be either `"TCP"` or `"UDP"`. May be refused for mappings pointing to addresses other than this one, for well-known ports (below 1024), or for mappings not added via UPnP. See UPNPResult for possible return values.
 
 ---
 
-[int](class_int.md#class-int) **discover**(timeout: [int](class_int.md#class-int) = 2000, ttl: [int](class_int.md#class-int) = 2, device_filter: [String](class_string.md#class-string) = "InternetGatewayDevice")
+int **discover**(timeout: int = 2000, ttl: int = 2, device_filter: String = "InternetGatewayDevice")
 
-Discovers local [UPNPDevice](class_upnpdevice.md#class-upnpdevice)s. Clears the list of previously discovered devices.
+Discovers local UPNPDevices. Clears the list of previously discovered devices.
 
 Filters for IGD (InternetGatewayDevice) type devices by default, as those manage port forwarding. `timeout` is the time to wait for responses in milliseconds. `ttl` is the time-to-live; only touch this if you know what you're doing.
 
@@ -289,36 +291,36 @@ See UPNPResult for possible return values.
 
 ---
 
-[UPNPDevice](class_upnpdevice.md#class-upnpdevice) **get_device**(index: [int](class_int.md#class-int))
+UPNPDevice **get_device**(index: int) const
 
-Returns the [UPNPDevice](class_upnpdevice.md#class-upnpdevice) at the given `index`.
-
----
-
-[int](class_int.md#class-int) **get_device_count**()
-
-Returns the number of discovered [UPNPDevice](class_upnpdevice.md#class-upnpdevice)s.
+Returns the UPNPDevice at the given `index`.
 
 ---
 
-[UPNPDevice](class_upnpdevice.md#class-upnpdevice) **get_gateway**()
+int **get_device_count**() const
 
-Returns the default gateway. That is the first discovered [UPNPDevice](class_upnpdevice.md#class-upnpdevice) that is also a valid IGD (InternetGatewayDevice).
-
----
-
-[String](class_string.md#class-string) **query_external_address**()
-
-Returns the external [IP](class_ip.md#class-ip) address of the default gateway (see get_gateway()) as string. Returns an empty string on error.
+Returns the number of discovered UPNPDevices.
 
 ---
 
- **remove_device**(index: [int](class_int.md#class-int))
+UPNPDevice **get_gateway**() const
+
+Returns the default gateway. That is the first discovered UPNPDevice that is also a valid IGD (InternetGatewayDevice).
+
+---
+
+String **query_external_address**() const
+
+Returns the external IP address of the default gateway (see get_gateway()) as string. Returns an empty string on error.
+
+---
+
+void **remove_device**(index: int)
 
 Removes the device at `index` from the list of discovered devices.
 
 ---
 
- **set_device**(index: [int](class_int.md#class-int), device: [UPNPDevice](class_upnpdevice.md#class-upnpdevice))
+void **set_device**(index: int, device: UPNPDevice)
 
 Sets the device at `index` from the list of discovered devices to `device`.

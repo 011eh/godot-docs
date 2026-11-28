@@ -2,17 +2,17 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
-A node for driving body meshes from [XRBodyTracker](class_xrbodytracker.md#class-xrbodytracker) data.
+A node for driving body meshes from XRBodyTracker data.
 
 ## Description
 
-This node uses body tracking data from an [XRBodyTracker](class_xrbodytracker.md#class-xrbodytracker) to pose the skeleton of a body mesh.
+This node uses body tracking data from an XRBodyTracker to pose the skeleton of a body mesh.
 
-Positioning of the body is performed by creating an [XRNode3D](class_xrnode3d.md#class-xrnode3d) ancestor of the body mesh driven by the same [XRBodyTracker](class_xrbodytracker.md#class-xrbodytracker).
+Positioning of the body is performed by creating an XRNode3D ancestor of the body mesh driven by the same XRBodyTracker.
 
-The body tracking position-data is scaled by [Skeleton3D.motion_scale](class_skeleton3d.md#class-skeleton3d-property-motion-scale) when applied to the skeleton, which can be used to adjust the tracked body to match the scale of the body model.
+The body tracking position-data is scaled by Skeleton3D.motion_scale when applied to the skeleton, which can be used to adjust the tracked body to match the scale of the body model.
 
 ## Tutorials
 
@@ -20,10 +20,11 @@ The body tracking position-data is scaled by [Skeleton3D.motion_scale](class_ske
 
 ## Properties
 
-| [StringName](class_stringname.md#class-stringname)   | body_tracker   | `&"/user/body_tracker"`   |
-|------------------------------------------------------|-----------------------------------------------------------------|---------------------------|
-| [BodyUpdate]    | body_update     | `7`                       |
-| BoneUpdate      | bone_update     | `0`                       |
+| | | |
+|---|---|---|
+| StringName | body_tracker | `&"/user/body_tracker"` |
+| BitField[BodyUpdate] | body_update | `7` |
+| BoneUpdate | bone_update | `0` |
 
 ---
 
@@ -63,19 +64,19 @@ Represents the size of the BoneUpdate enum.
 
 ## Property Descriptions
 
-[StringName](class_stringname.md#class-stringname) **body_tracker** = `&"/user/body_tracker"`
+StringName **body_tracker** = `&"/user/body_tracker"`
 
--  **set_body_tracker**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_body_tracker**()
+- void **set_body_tracker**(value: StringName)
+- StringName **get_body_tracker**()
 
-The name of the [XRBodyTracker](class_xrbodytracker.md#class-xrbodytracker) registered with [XRServer](class_xrserver.md#class-xrserver) to obtain the body tracking data from.
+The name of the XRBodyTracker registered with XRServer to obtain the body tracking data from.
 
 ---
 
-[BodyUpdate] **body_update** = `7`
+BitField[BodyUpdate] **body_update** = `7`
 
--  **set_body_update**(value: [BodyUpdate])
-- [BodyUpdate] **get_body_update**()
+- void **set_body_update**(value: BitField[BodyUpdate])
+- BitField[BodyUpdate] **get_body_update**()
 
 Specifies the body parts to update.
 
@@ -83,7 +84,7 @@ Specifies the body parts to update.
 
 BoneUpdate **bone_update** = `0`
 
--  **set_bone_update**(value: BoneUpdate)
+- void **set_bone_update**(value: BoneUpdate)
 - BoneUpdate **get_bone_update**()
 
 Specifies the type of updates to perform on the bones.

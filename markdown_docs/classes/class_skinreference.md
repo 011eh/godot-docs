@@ -1,39 +1,40 @@
 # SkinReference
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-A reference-counted holder object for a skeleton RID used in the [RenderingServer](class_renderingserver.md#class-renderingserver).
+A reference-counted holder object for a skeleton RID used in the RenderingServer.
 
 ## Description
 
-An internal object containing a mapping from a [Skin](class_skin.md#class-skin) used within the context of a particular [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) to refer to the skeleton's [RID](class_rid.md#class-rid) in the RenderingServer.
+An internal object containing a mapping from a Skin used within the context of a particular MeshInstance3D to refer to the skeleton's RID in the RenderingServer.
 
-See also [MeshInstance3D.get_skin_reference()](class_meshinstance3d.md#class-meshinstance3d-method-get-skin-reference) and [RenderingServer.instance_attach_skeleton()](class_renderingserver.md#class-renderingserver-method-instance-attach-skeleton).
+See also MeshInstance3D.get_skin_reference() and RenderingServer.instance_attach_skeleton().
 
-Note that despite the similar naming, the skeleton RID used in the [RenderingServer](class_renderingserver.md#class-renderingserver) does not have a direct one-to-one correspondence to a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node.
+Note that despite the similar naming, the skeleton RID used in the RenderingServer does not have a direct one-to-one correspondence to a Skeleton3D node.
 
-In particular, a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node with no [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) children may be unknown to the [RenderingServer](class_renderingserver.md#class-renderingserver).
+In particular, a Skeleton3D node with no MeshInstance3D children may be unknown to the RenderingServer.
 
-On the other hand, a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) with multiple [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) nodes which each have different [MeshInstance3D.skin](class_meshinstance3d.md#class-meshinstance3d-property-skin) objects may have multiple SkinReference instances (and hence, multiple skeleton [RID](class_rid.md#class-rid)s).
+On the other hand, a Skeleton3D with multiple MeshInstance3D nodes which each have different MeshInstance3D.skin objects may have multiple SkinReference instances (and hence, multiple skeleton RIDs).
 
 ## Methods
 
-| [RID](class_rid.md#class-rid)    | get_skeleton()    |
-|----------------------------------|---------------------------------------------------------------|
-| [Skin](class_skin.md#class-skin) | get_skin()            |
+| | |
+|---|---|
+| RID | get_skeleton() const |
+| Skin | get_skin() const |
 
 ---
 
 ## Method Descriptions
 
-[RID](class_rid.md#class-rid) **get_skeleton**()
+RID **get_skeleton**() const
 
-Returns the [RID](class_rid.md#class-rid) owned by this SkinReference, as returned by [RenderingServer.skeleton_create()](class_renderingserver.md#class-renderingserver-method-skeleton-create).
+Returns the RID owned by this SkinReference, as returned by RenderingServer.skeleton_create().
 
 ---
 
-[Skin](class_skin.md#class-skin) **get_skin**()
+Skin **get_skin**() const
 
-Returns the [Skin](class_skin.md#class-skin) connected to this SkinReference. In the case of [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) with no [MeshInstance3D.skin](class_meshinstance3d.md#class-meshinstance3d-property-skin) assigned, this will reference an internal default [Skin](class_skin.md#class-skin) owned by that [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d).
+Returns the Skin connected to this SkinReference. In the case of MeshInstance3D with no MeshInstance3D.skin assigned, this will reference an internal default Skin owned by that MeshInstance3D.
 
-Note that a single [Skin](class_skin.md#class-skin) may have more than one **SkinReference** in the case that it is shared by meshes across multiple [Skeleton3D](class_skeleton3d.md#class-skeleton3d) nodes.
+Note that a single Skin may have more than one **SkinReference** in the case that it is shared by meshes across multiple Skeleton3D nodes.

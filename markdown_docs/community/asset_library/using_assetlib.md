@@ -90,7 +90,7 @@ new functions:
 ![image6](img/assetlib_login_header.webp)
 
 You can learn how to submit assets to the Library, and what the asset submission
-guidelines are, in the next part of this tutorial, [Submitting to the Asset Library](submitting_to_assetlib.md#doc-submitting-to-assetlib).
+guidelines are, in the next part of this tutorial, [Submitting to the Asset Library](submitting_to_assetlib.md).
 
 ## In the editor
 

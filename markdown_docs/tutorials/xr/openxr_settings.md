@@ -4,7 +4,7 @@ OpenXR has its own set of settings that are applied when OpenXR starts.
 While it is possible for OpenXR extensions implemented through Godot plugins to add additional settings,
 we will only discuss the settings in the core of Godot here.
 
-![image](img/openxr_settings.webp)
+![](img/openxr_settings.webp)
 
 ## General settings
 
@@ -12,7 +12,7 @@ we will only discuss the settings in the core of Godot here.
 
 This setting enables the OpenXR module when Godot starts.
 This is required when the Vulkan backend is used.
-For other backends you can enable OpenXR at any time by calling `initialize` on the [OpenXRInterface](../../classes/class_openxrinterface.md#class-openxrinterface).
+For other backends you can enable OpenXR at any time by calling `initialize` on the OpenXRInterface.
 
 This also needs to be enabled to get access to the action map editor.
 
@@ -62,11 +62,11 @@ This reference space however does not prevent the user from walking away so you 
 if you wish to prevent the user from leaving the vehicle they are controlling, which could potentially be game breaking.
 
 This reference space is the best option for games like flight simulators or racing simulators
-where we want to place the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node where the player's head should be.
+where we want to place the XROrigin3D node where the player's head should be.
 
 When the user enacts the recenter option on their headset, the method of which is different per XR runtime,
-the XR runtime will move the [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) to the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
-The [OpenXRInterface](../../classes/class_openxrinterface.md#class-openxrinterface) will also emit the `pose_recentered` signal
+the XR runtime will move the XRCamera3D to the XROrigin3D node.
+The OpenXRInterface will also emit the `pose_recentered` signal
 so your game can react accordingly.
 
 #### NOTE
@@ -84,20 +84,20 @@ It is however a stationary point in the real world.
 
 This reference space is the best option for room scale games where the user is expected to walk around a larger space,
 or for games where there is a need to switch between game modes.
-See [Room Scale](xr_room_scale.md#doc-xr-room-scale) for more information.
+See [Room Scale](xr_room_scale.md) for more information.
 
 When the user enacts the recenter option on their headset, the method of which is different per XR runtime,
 the XR runtime will not change the origin point.
-The [OpenXRInterface](../../classes/class_openxrinterface.md#class-openxrinterface) will emit the `pose_recentered` signal
+The OpenXRInterface will emit the `pose_recentered` signal
 and it is up to the game to react appropriately.
 Not doing so will prevent your game from being accepted on various stores.
 
-In Godot you can do this by calling the `center_on_hmd` function on the [XRServer](../../classes/class_xrserver.md#class-xrserver):
+In Godot you can do this by calling the `center_on_hmd` function on the XRServer:
 
-- Calling `XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, false)` will move the [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) node
-  to the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node similar to the `Local` reference space.
-- Calling `XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, true)` will move the [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) node
-  above the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node keeping the player's height, similar to the `Local Floor` reference space.
+- Calling `XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, false)` will move the XRCamera3D node
+  to the XROrigin3D node similar to the `Local` reference space.
+- Calling `XRServer.center_on_hmd(XRServer.RESET_BUT_KEEP_TILT, true)` will move the XRCamera3D node
+  above the XROrigin3D node keeping the player's height, similar to the `Local Floor` reference space.
 
 #### NOTE
 Any other XR tracked elements such as controllers or anchors will also be adjusted accordingly.
@@ -117,9 +117,9 @@ or for AR type games where the user's interface elements are bound to the origin
 and are quickly placed at the player's location on recenter.
 
 When the user enacts the recenter option on their headset, the method of which is different per XR runtime,
-the XR runtime will move the [XRCamera3D](../../classes/class_xrcamera3d.md#class-xrcamera3d) above the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node
+the XR runtime will move the XRCamera3D above the XROrigin3D node
 but keeping the player's height.
-The [OpenXRInterface](../../classes/class_openxrinterface.md#class-openxrinterface) will also emit the `pose_recentered` signal
+The OpenXRInterface will also emit the `pose_recentered` signal
 so your game can react accordingly.
 
 #### WARNING
@@ -163,7 +163,7 @@ The higher the level, the better the performance gains, but also the more reduct
 
 #### NOTE
 **Compatibility renderer only**,
-for Mobile and Forward+ renderer, set the `vrs_mode` property on [Viewport](../../classes/class_viewport.md#class-viewport) to `VRS_XR`.
+for Mobile and Forward+ renderer, set the `vrs_mode` property on Viewport to `VRS_XR`.
 
 #### WARNING
 This feature is disabled if post effects are used such as glow, bloom, or DOF.
@@ -234,7 +234,7 @@ come from optical hand tracking sensors or any other applicable source.
 
 If your game only supports controllers this should be turned off.
 
-See the page on [hand tracking](openxr_hand_tracking.md#doc-openxr-hand-tracking) for additional details.
+See the page on [hand tracking](openxr_hand_tracking.md) for additional details.
 
 ### Hand Tracking Unobstructed Data Source
 
@@ -267,7 +267,7 @@ interaction even if a controller is being held.
 
 This extension and its settings are used to obtain and interact with
 information about the user's real world environment. You can find more detailed
-information on how it works on the [spatial entities page](openxr_spatial_entities.md#doc-openxr-spatial-entities).
+information on how it works on the [spatial entities page](openxr_spatial_entities.md).
 
 ### Eye Gaze Interaction
 
@@ -279,11 +279,11 @@ In order to use this functionality you need to edit your action map and add a ne
 say `eye_pose`.
 Now add a new interaction profile for the eye gaze interaction and map the `eye_pose`:
 
-![image](img/openxr_eye_gaze_interaction.webp)
+![](img/openxr_eye_gaze_interaction.webp)
 
 Don't forget to save!
 
-Next add a new [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node to your origin node
+Next add a new XRController3D node to your origin node
 and set its `tracker` property to `/user/eyes_ext`
 and set its `pose` property to `eye_pose`.
 
@@ -293,13 +293,13 @@ Now you can add things to this controller node such as a raycast, and control th
 
 This extension is used to query the XR runtime for 3D assets of the hardware being
 used, usually a controller, as well as the position of that hardware. You can find a
-detailed guide on how to use it [here](openxr_render_models.md#doc-openxr-render-models).
+detailed guide on how to use it [here](openxr_render_models.md).
 
 ## Binding Modifiers
 
 These control whether or not binding modifiers can be used. Binding modifiers are
 used to apply thresholds or offset values. You can find information on how to use
-and set them up on the XR action map page [here](xr_action_map.md#doc-binding-modifiers).
+and set them up on the XR action map page [here](xr_action_map.md).
 
 ### Analog Threshold
 

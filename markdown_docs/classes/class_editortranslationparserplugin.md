@@ -1,6 +1,6 @@
 # EditorTranslationParserPlugin
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Plugin for adding custom parsers to extract strings that are to be translated from custom files (.csv, .json etc.).
 
@@ -8,7 +8,7 @@ Plugin for adding custom parsers to extract strings that are to be translated fr
 
 **EditorTranslationParserPlugin** is invoked when a file is being parsed to extract strings that require translation. To define the parsing and string extraction logic, override the \_parse_file() method in script.
 
-The return value should be an [Array](class_array.md#class-array) of [PackedStringArray](class_packedstringarray.md#class-packedstringarray)s, one for each extracted translatable string. Each entry should contain `[msgid, msgctxt, msgid_plural, comment, source_line]`, where all except `msgid` are optional. Empty strings will be ignored.
+The return value should be an Array of PackedStringArrays, one for each extracted translatable string. Each entry should contain `[msgid, msgctxt, msgid_plural, comment, source_line]`, where all except `msgid` are optional. Empty strings will be ignored.
 
 The extracted strings will be written into a translation template file selected by user under "Template Generation" in "Localization" tab in "Project Settings" menu.
 
@@ -88,7 +88,7 @@ ret.Add(["A test without context", "", "plurals"]);
 ret.Add(["Only with context", "a friendly context"]);
 ```
 
-**Note:** If you override parsing logic for standard script types (GDScript, C#, etc.), it would be better to load the `path` argument using [ResourceLoader.load()](class_resourceloader.md#class-resourceloader-method-load). This is because built-in scripts are loaded as [Resource](class_resource.md#class-resource) type, not [FileAccess](class_fileaccess.md#class-fileaccess) type. For example:
+**Note:** If you override parsing logic for standard script types (GDScript, C#, etc.), it would be better to load the `path` argument using ResourceLoader.load(). This is because built-in scripts are loaded as Resource type, not FileAccess type. For example:
 
 GDScript
 
@@ -120,22 +120,23 @@ public override string[] _GetRecognizedExtensions()
 
 Alternatively, the plugin can directly modify the final list of strings, by implementing \_customize_strings().
 
-To use **EditorTranslationParserPlugin**, register it using the [EditorPlugin.add_translation_parser_plugin()](class_editorplugin.md#class-editorplugin-method-add-translation-parser-plugin) method first.
+To use **EditorTranslationParserPlugin**, register it using the EditorPlugin.add_translation_parser_plugin() method first.
 
 ## Methods
 
-| [Array](class_array.md#class-array)[[PackedStringArray](class_packedstringarray.md#class-packedstringarray)]   | \_customize_strings(strings: [Array](class_array.md#class-array)[[PackedStringArray](class_packedstringarray.md#class-packedstringarray)])     |
-|----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                                        | \_get_recognized_extensions()                                                                                                          |
-| [Array](class_array.md#class-array)[[PackedStringArray](class_packedstringarray.md#class-packedstringarray)]   | \_parse_file(path: [String](class_string.md#class-string))                                                                                            |
+| | |
+|---|---|
+| Array[PackedStringArray] | \_customize_strings(strings: Array[PackedStringArray]) virtual const |
+| PackedStringArray | \_get_recognized_extensions() virtual const |
+| Array[PackedStringArray] | \_parse_file(path: String) virtual |
 
 ---
 
 ## Method Descriptions
 
-[Array](class_array.md#class-array)[[PackedStringArray](class_packedstringarray.md#class-packedstringarray)] **\_customize_strings**(strings: [Array](class_array.md#class-array)[[PackedStringArray](class_packedstringarray.md#class-packedstringarray)])
+Array[PackedStringArray] **\_customize_strings**(strings: Array[PackedStringArray]) virtual const
 
-Called after parsing all files. You can modify the `strings` array to add or remove entries from the final list of strings, then return it after modifications. Each entry is a [PackedStringArray](class_packedstringarray.md#class-packedstringarray) like explained in the **EditorTranslationParserPlugin**'s description.
+Called after parsing all files. You can modify the `strings` array to add or remove entries from the final list of strings, then return it after modifications. Each entry is a PackedStringArray like explained in the **EditorTranslationParserPlugin**'s description.
 
 ```gdscript
 @tool
@@ -153,12 +154,12 @@ func _customize_strings(strings):
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_recognized_extensions**()
+PackedStringArray **\_get_recognized_extensions**() virtual const
 
 Gets the list of file extensions to associate with this parser, e.g. `["csv"]`.
 
 ---
 
-[Array](class_array.md#class-array)[[PackedStringArray](class_packedstringarray.md#class-packedstringarray)] **\_parse_file**(path: [String](class_string.md#class-string))
+Array[PackedStringArray] **\_parse_file**(path: String) virtual
 
 Override this method to define a custom parsing logic to extract the translatable strings.

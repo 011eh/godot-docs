@@ -1,6 +1,6 @@
 # WebXRInterface
 
-**Inherits:** [XRInterface](class_xrinterface.md#class-xrinterface) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRInterface **<** RefCounted **<** Object
 
 XR interface using WebXR.
 
@@ -98,7 +98,7 @@ func _webxr_session_failed(message):
 
 There are a couple ways to handle "controller" input:
 
-- Using [XRController3D](class_xrcontroller3d.md#class-xrcontroller3d) nodes and their [XRController3D.button_pressed](class_xrcontroller3d.md#class-xrcontroller3d-signal-button-pressed) and [XRController3D.button_released](class_xrcontroller3d.md#class-xrcontroller3d-signal-button-released) signals. This is how controllers are typically handled in XR apps in Godot, however, this will only work with advanced VR controllers like the Oculus Touch or Index controllers, for example.
+- Using XRController3D nodes and their XRController3D.button_pressed and XRController3D.button_released signals. This is how controllers are typically handled in XR apps in Godot, however, this will only work with advanced VR controllers like the Oculus Touch or Index controllers, for example.
 - Using the select, squeeze and related signals. This method will work for both advanced VR controllers, and non-traditional input sources like a tap on the screen, a spoken voice command or a button press on the device itself.
 
 You can use both methods to allow your game or app to support a wider or narrower set of devices and input methods, or to allow more advanced interactions with more advanced devices.
@@ -109,25 +109,27 @@ You can use both methods to allow your game or app to support a wider or narrowe
 
 ## Properties
 
-| [String](class_string.md#class-string)   | enabled_features                               |
-|------------------------------------------|---------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)   | optional_features                             |
-| [String](class_string.md#class-string)   | reference_space_type                       |
-| [String](class_string.md#class-string)   | requested_reference_space_types |
-| [String](class_string.md#class-string)   | required_features                             |
-| [String](class_string.md#class-string)   | session_mode                                       |
-| [String](class_string.md#class-string)   | visibility_state                               |
+| | |
+|---|---|
+| String | enabled_features |
+| String | optional_features |
+| String | reference_space_type |
+| String | requested_reference_space_types |
+| String | required_features |
+| String | session_mode |
+| String | visibility_state |
 
 ## Methods
 
-| [Array](class_array.md#class-array)                                           | get_available_display_refresh_rates()                                         |
-|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)                                           | get_display_refresh_rate()                                                               |
-| TargetRayMode                           | get_input_source_target_ray_mode(input_source_id: [int](class_int.md#class-int)) |
-| [XRControllerTracker](class_xrcontrollertracker.md#class-xrcontrollertracker) | get_input_source_tracker(input_source_id: [int](class_int.md#class-int))                 |
-| [bool](class_bool.md#class-bool)                                              | is_input_source_active(input_source_id: [int](class_int.md#class-int))                     |
-|                                                                               | is_session_supported(session_mode: [String](class_string.md#class-string))                   |
-|                                                                               | set_display_refresh_rate(refresh_rate: [float](class_float.md#class-float))              |
+| | |
+|---|---|
+| Array | get_available_display_refresh_rates() const |
+| float | get_display_refresh_rate() const |
+| TargetRayMode | get_input_source_target_ray_mode(input_source_id: int) const |
+| XRControllerTracker | get_input_source_tracker(input_source_id: int) const |
+| bool | is_input_source_active(input_source_id: int) const |
+| void | is_session_supported(session_mode: String) |
+| void | set_display_refresh_rate(refresh_rate: float) |
 
 ---
 
@@ -143,13 +145,13 @@ Emitted after the display's refresh rate has changed.
 
 Emitted to indicate that the reference space has been reset or reconfigured.
 
-When (or whether) this is emitted depends on the user's browser or device, but may include when the user has changed the dimensions of their play space (which you may be able to access via [XRInterface.get_play_area()](class_xrinterface.md#class-xrinterface-method-get-play-area)) or pressed/held a button to recenter their position.
+When (or whether) this is emitted depends on the user's browser or device, but may include when the user has changed the dimensions of their play space (which you may be able to access via XRInterface.get_play_area()) or pressed/held a button to recenter their position.
 
 See [WebXR's XRReferenceSpace reset event](https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpace/reset_event) for more information.
 
 ---
 
-**select**(input_source_id: [int](class_int.md#class-int))
+**select**(input_source_id: int)
 
 Emitted after one of the input sources has finished its "primary action".
 
@@ -157,7 +159,7 @@ Use get_input_source_tracker() and get_input_source_target_ray_mode() to get mor
 
 ---
 
-**selectend**(input_source_id: [int](class_int.md#class-int))
+**selectend**(input_source_id: int)
 
 Emitted when one of the input sources has finished its "primary action".
 
@@ -165,7 +167,7 @@ Use get_input_source_tracker() and get_input_source_target_ray_mode() to get mor
 
 ---
 
-**selectstart**(input_source_id: [int](class_int.md#class-int))
+**selectstart**(input_source_id: int)
 
 Emitted when one of the input source has started its "primary action".
 
@@ -181,9 +183,9 @@ At this point, you should do `get_viewport().use_xr = false` to instruct Godot t
 
 ---
 
-**session_failed**(message: [String](class_string.md#class-string))
+**session_failed**(message: String)
 
-Emitted by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) if the session fails to start.
+Emitted by XRInterface.initialize() if the session fails to start.
 
 `message` may optionally contain an error message from WebXR, or an empty string if no message is available.
 
@@ -191,19 +193,19 @@ Emitted by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-met
 
 **session_started**()
 
-Emitted by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) if the session is successfully started.
+Emitted by XRInterface.initialize() if the session is successfully started.
 
 At this point, it's safe to do `get_viewport().use_xr = true` to instruct Godot to start rendering to the XR device.
 
 ---
 
-**session_supported**(session_mode: [String](class_string.md#class-string), supported: [bool](class_bool.md#class-bool))
+**session_supported**(session_mode: String, supported: bool)
 
 Emitted by is_session_supported() to indicate if the given `session_mode` is supported or not.
 
 ---
 
-**squeeze**(input_source_id: [int](class_int.md#class-int))
+**squeeze**(input_source_id: int)
 
 Emitted after one of the input sources has finished its "primary squeeze action".
 
@@ -211,7 +213,7 @@ Use get_input_source_tracker() and get_input_source_target_ray_mode() to get mor
 
 ---
 
-**squeezeend**(input_source_id: [int](class_int.md#class-int))
+**squeezeend**(input_source_id: int)
 
 Emitted when one of the input sources has finished its "primary squeeze action".
 
@@ -219,7 +221,7 @@ Use get_input_source_tracker() and get_input_source_target_ray_mode() to get mor
 
 ---
 
-**squeezestart**(input_source_id: [int](class_int.md#class-int))
+**squeezestart**(input_source_id: int)
 
 Emitted when one of the input sources has started its "primary squeeze action".
 
@@ -257,11 +259,11 @@ Target ray from touch screen, mouse or other tactile input device.
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **enabled_features**
+String **enabled_features**
 
-- [String](class_string.md#class-string) **get_enabled_features**()
+- String **get_enabled_features**()
 
-A comma-separated list of features that were successfully enabled by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) when setting up the WebXR session.
+A comma-separated list of features that were successfully enabled by XRInterface.initialize() when setting up the WebXR session.
 
 This may include features requested by setting required_features and optional_features, and will only be available after session_started has been emitted.
 
@@ -269,12 +271,12 @@ This may include features requested by setting required_features and optional_fe
 
 ---
 
-[String](class_string.md#class-string) **optional_features**
+String **optional_features**
 
--  **set_optional_features**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_optional_features**()
+- void **set_optional_features**(value: String)
+- String **get_optional_features**()
 
-A comma-seperated list of optional features used by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) when setting up the WebXR session.
+A comma-seperated list of optional features used by XRInterface.initialize() when setting up the WebXR session.
 
 If a user's browser or device doesn't support one of the given features, initialization will continue, but you won't be able to use the requested feature.
 
@@ -284,22 +286,22 @@ See the MDN documentation on [WebXR's session features](https://developer.mozill
 
 ---
 
-[String](class_string.md#class-string) **reference_space_type**
+String **reference_space_type**
 
-- [String](class_string.md#class-string) **get_reference_space_type**()
+- String **get_reference_space_type**()
 
-The reference space type (from the list of requested types set in the requested_reference_space_types property), that was ultimately used by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) when setting up the WebXR session.
+The reference space type (from the list of requested types set in the requested_reference_space_types property), that was ultimately used by XRInterface.initialize() when setting up the WebXR session.
 
 Possible values come from [WebXR's XRReferenceSpaceType](https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpaceType). If you want to use a particular reference space type, it must be listed in either required_features or optional_features.
 
 ---
 
-[String](class_string.md#class-string) **requested_reference_space_types**
+String **requested_reference_space_types**
 
--  **set_requested_reference_space_types**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_requested_reference_space_types**()
+- void **set_requested_reference_space_types**(value: String)
+- String **get_requested_reference_space_types**()
 
-A comma-seperated list of reference space types used by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) when setting up the WebXR session.
+A comma-seperated list of reference space types used by XRInterface.initialize() when setting up the WebXR session.
 
 The reference space types are requested in order, and the first one supported by the user's device or browser will be used. The reference_space_type property contains the reference space type that was ultimately selected.
 
@@ -309,12 +311,12 @@ Possible values come from [WebXR's XRReferenceSpaceType](https://developer.mozil
 
 ---
 
-[String](class_string.md#class-string) **required_features**
+String **required_features**
 
--  **set_required_features**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_required_features**()
+- void **set_required_features**(value: String)
+- String **get_required_features**()
 
-A comma-seperated list of required features used by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) when setting up the WebXR session.
+A comma-seperated list of required features used by XRInterface.initialize() when setting up the WebXR session.
 
 If a user's browser or device doesn't support one of the given features, initialization will fail and session_failed will be emitted.
 
@@ -324,12 +326,12 @@ See the MDN documentation on [WebXR's session features](https://developer.mozill
 
 ---
 
-[String](class_string.md#class-string) **session_mode**
+String **session_mode**
 
--  **set_session_mode**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_session_mode**()
+- void **set_session_mode**(value: String)
+- String **get_session_mode**()
 
-The session mode used by [XRInterface.initialize()](class_xrinterface.md#class-xrinterface-method-initialize) when setting up the WebXR session.
+The session mode used by XRInterface.initialize() when setting up the WebXR session.
 
 This doesn't have any effect on the interface when already initialized.
 
@@ -337,9 +339,9 @@ Possible values come from [WebXR's XRSessionMode](https://developer.mozilla.org/
 
 ---
 
-[String](class_string.md#class-string) **visibility_state**
+String **visibility_state**
 
-- [String](class_string.md#class-string) **get_visibility_state**()
+- String **get_visibility_state**()
 
 Indicates if the WebXR session's imagery is visible to the user.
 
@@ -349,19 +351,19 @@ Possible values come from [WebXR's XRVisibilityState](https://developer.mozilla.
 
 ## Method Descriptions
 
-[Array](class_array.md#class-array) **get_available_display_refresh_rates**()
+Array **get_available_display_refresh_rates**() const
 
 Returns display refresh rates supported by the current HMD. Only returned if this feature is supported by the web browser and after the interface has been initialized.
 
 ---
 
-[float](class_float.md#class-float) **get_display_refresh_rate**()
+float **get_display_refresh_rate**() const
 
 Returns the display refresh rate for the current HMD. Not supported on all HMDs and browsers. It may not report an accurate value until after using set_display_refresh_rate().
 
 ---
 
-TargetRayMode **get_input_source_target_ray_mode**(input_source_id: [int](class_int.md#class-int))
+TargetRayMode **get_input_source_target_ray_mode**(input_source_id: int) const
 
 Returns the target ray mode for the given `input_source_id`.
 
@@ -369,11 +371,11 @@ This can help interpret the input coming from that input source. See [XRInputSou
 
 ---
 
-[XRControllerTracker](class_xrcontrollertracker.md#class-xrcontrollertracker) **get_input_source_tracker**(input_source_id: [int](class_int.md#class-int))
+XRControllerTracker **get_input_source_tracker**(input_source_id: int) const
 
-Gets an [XRControllerTracker](class_xrcontrollertracker.md#class-xrcontrollertracker) for the given `input_source_id`.
+Gets an XRControllerTracker for the given `input_source_id`.
 
-In the context of WebXR, an input source can be an advanced VR controller like the Oculus Touch or Index controllers, or even a tap on the screen, a spoken voice command or a button press on the device itself. When a non-traditional input source is used, interpret the position and orientation of the [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker) as a ray pointing at the object the user wishes to interact with.
+In the context of WebXR, an input source can be an advanced VR controller like the Oculus Touch or Index controllers, or even a tap on the screen, a spoken voice command or a button press on the device itself. When a non-traditional input source is used, interpret the position and orientation of the XRPositionalTracker as a ray pointing at the object the user wishes to interact with.
 
 Use this method to get information about the input source that triggered one of these signals:
 
@@ -386,13 +388,13 @@ Use this method to get information about the input source that triggered one of 
 
 ---
 
-[bool](class_bool.md#class-bool) **is_input_source_active**(input_source_id: [int](class_int.md#class-int))
+bool **is_input_source_active**(input_source_id: int) const
 
 Returns `true` if there is an active input source with the given `input_source_id`.
 
 ---
 
- **is_session_supported**(session_mode: [String](class_string.md#class-string))
+void **is_session_supported**(session_mode: String)
 
 Checks if the given `session_mode` is supported by the user's browser.
 
@@ -402,6 +404,6 @@ This method returns nothing, instead it emits the session_supported signal with 
 
 ---
 
- **set_display_refresh_rate**(refresh_rate: [float](class_float.md#class-float))
+void **set_display_refresh_rate**(refresh_rate: float)
 
 Sets the display refresh rate for the current HMD. Not supported on all HMDs and browsers. It won't take effect right away until after display_refresh_rate_changed is emitted.

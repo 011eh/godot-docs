@@ -2,9 +2,9 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [OpenXRSpatialCapabilityConfigurationAnchor](class_openxrspatialcapabilityconfigurationanchor.md#class-openxrspatialcapabilityconfigurationanchor), [OpenXRSpatialCapabilityConfigurationAprilTag](class_openxrspatialcapabilityconfigurationapriltag.md#class-openxrspatialcapabilityconfigurationapriltag), [OpenXRSpatialCapabilityConfigurationAruco](class_openxrspatialcapabilityconfigurationaruco.md#class-openxrspatialcapabilityconfigurationaruco), [OpenXRSpatialCapabilityConfigurationMicroQrCode](class_openxrspatialcapabilityconfigurationmicroqrcode.md#class-openxrspatialcapabilityconfigurationmicroqrcode), [OpenXRSpatialCapabilityConfigurationPlaneTracking](class_openxrspatialcapabilityconfigurationplanetracking.md#class-openxrspatialcapabilityconfigurationplanetracking), [OpenXRSpatialCapabilityConfigurationQrCode](class_openxrspatialcapabilityconfigurationqrcode.md#class-openxrspatialcapabilityconfigurationqrcode)
+**Inherited By:** OpenXRSpatialCapabilityConfigurationAnchor, OpenXRSpatialCapabilityConfigurationAprilTag, OpenXRSpatialCapabilityConfigurationAruco, OpenXRSpatialCapabilityConfigurationMicroQrCode, OpenXRSpatialCapabilityConfigurationPlaneTracking, OpenXRSpatialCapabilityConfigurationQrCode
 
 Wrapper base class for OpenXR Spatial Capability Configuration headers.
 
@@ -14,29 +14,30 @@ Wrapper base class for OpenXR Spatial Capability Configuration headers. This cla
 
 ## Methods
 
-| [int](class_int.md#class-int)    | \_get_configuration()             |
-|----------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool) | \_has_valid_configuration() |
-| [int](class_int.md#class-int)    | get_configuration()                       |
-| [bool](class_bool.md#class-bool) | has_valid_configuration()           |
+| | |
+|---|---|
+| int | \_get_configuration() virtual |
+| bool | \_has_valid_configuration() virtual const |
+| int | get_configuration() |
+| bool | has_valid_configuration() const |
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **\_get_configuration**()
+int **\_get_configuration**() virtual
 
 Return a pointer (encoded as an `int64_t`) to a struct holding the spatial capability configuration data. The memory for this struct should remain accessible as long as this object remains instantiated.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_valid_configuration**()
+bool **\_has_valid_configuration**() virtual const
 
 Return `true` if this object contains a valid configuration that can be retrieved when calling \_get_configuration().
 
 ---
 
-[int](class_int.md#class-int) **get_configuration**()
+int **get_configuration**()
 
 Gets a pointer to the `XrSpatialCapabilityConfigurationBaseHeaderEXT` struct.
 
@@ -44,6 +45,6 @@ Gets a pointer to the `XrSpatialCapabilityConfigurationBaseHeaderEXT` struct.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_valid_configuration**()
+bool **has_valid_configuration**() const
 
-Returns `true` if this object contains a valid configuration that can be used when calling [OpenXRSpatialEntityExtension.create_spatial_context()](class_openxrspatialentityextension.md#class-openxrspatialentityextension-method-create-spatial-context).
+Returns `true` if this object contains a valid configuration that can be used when calling OpenXRSpatialEntityExtension.create_spatial_context().

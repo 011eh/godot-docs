@@ -32,8 +32,8 @@ gdb godot
 ```
 
 You can learn more about these launch options and other command line arguments
-in the [command line tutorial](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial).
+in the [command line tutorial](../../../tutorials/editor/command_line_tutorial.md).
 
 If you're using a code editor or an IDE to debug Godot, check out our
-[configuration guides](../configuring_an_ide/index.md#doc-configuring-an-ide), which cover the setup
+[configuration guides](../configuring_an_ide/index.md), which cover the setup
 process for building and debugging with your particular editor.

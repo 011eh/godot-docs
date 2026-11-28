@@ -1,18 +1,18 @@
 # Tween
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Lightweight object used for general-purpose animation via script, using [Tweener](class_tweener.md#class-tweener)s.
+Lightweight object used for general-purpose animation via script, using Tweeners.
 
 ## Description
 
 Tweens are mostly useful for animations requiring a numerical property to be interpolated over a range of values. The name *tween* comes from *in-betweening*, an animation technique where you specify *keyframes* and the computer interpolates the frames that appear between them. Animating something with a **Tween** is called tweening.
 
-**Tween** is more suited than [AnimationPlayer](class_animationplayer.md#class-animationplayer) for animations where you don't know the final values in advance. For example, interpolating a dynamically-chosen camera zoom value is best done with a **Tween**; it would be difficult to do the same thing with an [AnimationPlayer](class_animationplayer.md#class-animationplayer) node. Tweens are also more light-weight than [AnimationPlayer](class_animationplayer.md#class-animationplayer), so they are very much suited for simple animations or general tasks that don't require visual tweaking provided by the editor. They can be used in a "fire-and-forget" manner for some logic that normally would be done by code. You can e.g. make something shoot periodically by using a looped [CallbackTweener](class_callbacktweener.md#class-callbacktweener) with a delay.
+**Tween** is more suited than AnimationPlayer for animations where you don't know the final values in advance. For example, interpolating a dynamically-chosen camera zoom value is best done with a **Tween**; it would be difficult to do the same thing with an AnimationPlayer node. Tweens are also more light-weight than AnimationPlayer, so they are very much suited for simple animations or general tasks that don't require visual tweaking provided by the editor. They can be used in a "fire-and-forget" manner for some logic that normally would be done by code. You can e.g. make something shoot periodically by using a looped CallbackTweener with a delay.
 
-A **Tween** can be created by using either [SceneTree.create_tween()](class_scenetree.md#class-scenetree-method-create-tween) or [Node.create_tween()](class_node.md#class-node-method-create-tween). **Tween**s created manually (i.e. by using `Tween.new()`) are invalid and can't be used for tweening values.
+A **Tween** can be created by using either SceneTree.create_tween() or Node.create_tween(). **Tween**s created manually (i.e. by using `Tween.new()`) are invalid and can't be used for tweening values.
 
-A tween animation is created by adding [Tweener](class_tweener.md#class-tweener)s to the **Tween** object, using tween_property(), tween_interval(), tween_callback(), tween_method(), tween_subtween(), or tween_await():
+A tween animation is created by adding Tweeners to the **Tween** object, using tween_property(), tween_interval(), tween_callback(), tween_method(), tween_subtween(), or tween_await():
 
 GDScript
 
@@ -32,9 +32,9 @@ tween.TweenProperty(GetNode("Sprite"), "scale", Vector2.Zero, 1.0f);
 tween.TweenCallback(Callable.From(GetNode("Sprite").QueueFree));
 ```
 
-This sequence will make the `$Sprite` node turn red, then shrink, before finally calling [Node.queue_free()](class_node.md#class-node-method-queue-free) to free the sprite. [Tweener](class_tweener.md#class-tweener)s are executed one after another by default. This behavior can be changed using parallel() and set_parallel().
+This sequence will make the `$Sprite` node turn red, then shrink, before finally calling Node.queue_free() to free the sprite. Tweeners are executed one after another by default. This behavior can be changed using parallel() and set_parallel().
 
-When a [Tweener](class_tweener.md#class-tweener) is created with one of the `tween_*` methods, a chained method call can be used to tweak the properties of this [Tweener](class_tweener.md#class-tweener). For example, if you want to set a different transition type in the above example, you can use set_trans():
+When a Tweener is created with one of the `tween_*` methods, a chained method call can be used to tweak the properties of this Tweener. For example, if you want to set a different transition type in the above example, you can use set_trans():
 
 GDScript
 
@@ -54,7 +54,7 @@ tween.TweenProperty(GetNode("Sprite"), "scale", Vector2.Zero, 1.0f).SetTrans(Twe
 tween.TweenCallback(Callable.From(GetNode("Sprite").QueueFree));
 ```
 
-Most of the **Tween** methods can be chained this way too. In the following example the **Tween** is bound to the running script's node and a default transition is set for its [Tweener](class_tweener.md#class-tweener)s:
+Most of the **Tween** methods can be chained this way too. In the following example the **Tween** is bound to the running script's node and a default transition is set for its Tweeners:
 
 GDScript
 
@@ -119,45 +119,46 @@ public void Animate()
 }
 ```
 
-Some [Tweener](class_tweener.md#class-tweener)s use transitions and eases. The first accepts a TransitionType constant, and refers to the way the timing of the animation is handled (see [easings.net](https://easings.net/) for some examples). The second accepts an EaseType constant, and controls where the `trans_type` is applied to the interpolation (in the beginning, the end, or both). If you don't know which transition and easing to pick, you can try different TransitionType constants with EASE_IN_OUT, and use the one that looks best.
+Some Tweeners use transitions and eases. The first accepts a TransitionType constant, and refers to the way the timing of the animation is handled (see [easings.net](https://easings.net/) for some examples). The second accepts an EaseType constant, and controls where the `trans_type` is applied to the interpolation (in the beginning, the end, or both). If you don't know which transition and easing to pick, you can try different TransitionType constants with EASE_IN_OUT, and use the one that looks best.
 
 [Tween easing and transition types cheatsheet](https://raw.githubusercontent.com/godotengine/godot-docs/master/img/tween_cheatsheet.webp)
 
 **Note:** Tweens are not designed to be reused and trying to do so results in an undefined behavior. Create a new Tween for each animation and every time you replay an animation from start. Keep in mind that Tweens start immediately, so only create a Tween when you want to start animating.
 
-**Note:** The tween is processed after all of the nodes in the current frame, i.e. node's [Node._process()](class_node.md#class-node-private-method-process) method would be called before the tween (or [Node._physics_process()](class_node.md#class-node-private-method-physics-process) depending on the value passed to set_process_mode()).
+**Note:** The tween is processed after all of the nodes in the current frame, i.e. node's Node._process() method would be called before the tween (or Node._physics_process() depending on the value passed to set_process_mode()).
 
 ## Methods
 
-| Tween                                             | bind_node(node: [Node](class_node.md#class-node))                                                                                                                                                                                                                                                                                                    |
-|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Tween                                             | chain()                                                                                                                                                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                  | custom_step(delta: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                     | get_loops_left()                                                                                                                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                               | get_total_elapsed_time()                                                                                                                                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                  | has_tweeners()                                                                                                                                                                                                                                                                                                                                    |
-| [Variant](class_variant.md#class-variant)                         | interpolate_value(initial_value: [Variant](class_variant.md#class-variant), delta_value: [Variant](class_variant.md#class-variant), elapsed_time: [float](class_float.md#class-float), duration: [float](class_float.md#class-float), trans_type: TransitionType, ease_type: EaseType) |
-| [bool](class_bool.md#class-bool)                                  | is_running()                                                                                                                                                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                  | is_valid()                                                                                                                                                                                                                                                                                                                                            |
-|                                                                   | kill()                                                                                                                                                                                                                                                                                                                                                    |
-| Tween                                             | parallel()                                                                                                                                                                                                                                                                                                                                            |
-|                                                                   | pause()                                                                                                                                                                                                                                                                                                                                                  |
-|                                                                   | play()                                                                                                                                                                                                                                                                                                                                                    |
-| Tween                                             | set_ease(ease: EaseType)                                                                                                                                                                                                                                                                                                      |
-| Tween                                             | set_ignore_time_scale(ignore: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                                                   |
-| Tween                                             | set_loops(loops: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                                                                  |
-| Tween                                             | set_parallel(parallel: [bool](class_bool.md#class-bool) = true)                                                                                                                                                                                                                                                                                   |
-| Tween                                             | set_pause_mode(mode: TweenPauseMode)                                                                                                                                                                                                                                                                              |
-| Tween                                             | set_process_mode(mode: TweenProcessMode)                                                                                                                                                                                                                                                                      |
-| Tween                                             | set_speed_scale(speed: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                    |
-| Tween                                             | set_trans(trans: TransitionType)                                                                                                                                                                                                                                                                                       |
-|                                                                   | stop()                                                                                                                                                                                                                                                                                                                                                    |
-| [AwaitTweener](class_awaittweener.md#class-awaittweener)          | tween_await(signal: [Signal](class_signal.md#class-signal))                                                                                                                                                                                                                                                                                        |
-| [CallbackTweener](class_callbacktweener.md#class-callbacktweener) | tween_callback(callback: [Callable](class_callable.md#class-callable))                                                                                                                                                                                                                                                                          |
-| [IntervalTweener](class_intervaltweener.md#class-intervaltweener) | tween_interval(time: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                       |
-| [MethodTweener](class_methodtweener.md#class-methodtweener)       | tween_method(method: [Callable](class_callable.md#class-callable), from: [Variant](class_variant.md#class-variant), to: [Variant](class_variant.md#class-variant), duration: [float](class_float.md#class-float))                                                                                                                                 |
-| [PropertyTweener](class_propertytweener.md#class-propertytweener) | tween_property(object: [Object](class_object.md#class-object), property: [NodePath](class_nodepath.md#class-nodepath), final_val: [Variant](class_variant.md#class-variant), duration: [float](class_float.md#class-float))                                                                                                                     |
-| [SubtweenTweener](class_subtweentweener.md#class-subtweentweener) | tween_subtween(subtween: Tween)                                                                                                                                                                                                                                                                                                 |
+| | |
+|---|---|
+| Tween | bind_node(node: Node) |
+| Tween | chain() |
+| bool | custom_step(delta: float) |
+| int | get_loops_left() const |
+| float | get_total_elapsed_time() const |
+| bool | has_tweeners() const |
+| Variant | interpolate_value(initial_value: Variant, delta_value: Variant, elapsed_time: float, duration: float, trans_type: TransitionType, ease_type: EaseType) static |
+| bool | is_running() |
+| bool | is_valid() |
+| void | kill() |
+| Tween | parallel() |
+| void | pause() |
+| void | play() |
+| Tween | set_ease(ease: EaseType) |
+| Tween | set_ignore_time_scale(ignore: bool = true) |
+| Tween | set_loops(loops: int = 0) |
+| Tween | set_parallel(parallel: bool = true) |
+| Tween | set_pause_mode(mode: TweenPauseMode) |
+| Tween | set_process_mode(mode: TweenProcessMode) |
+| Tween | set_speed_scale(speed: float) |
+| Tween | set_trans(trans: TransitionType) |
+| void | stop() |
+| AwaitTweener | tween_await(signal: Signal) |
+| CallbackTweener | tween_callback(callback: Callable) |
+| IntervalTweener | tween_interval(time: float) |
+| MethodTweener | tween_method(method: Callable, from: Variant, to: Variant, duration: float) |
+| PropertyTweener | tween_property(object: Object, property: NodePath, final_val: Variant, duration: float) |
+| SubtweenTweener | tween_subtween(subtween: Tween) |
 
 ---
 
@@ -169,15 +170,15 @@ Emitted when the **Tween** has finished all tweening. Never emitted when the **T
 
 ---
 
-**loop_finished**(loop_count: [int](class_int.md#class-int))
+**loop_finished**(loop_count: int)
 
 Emitted when a full loop is complete (see set_loops()), providing the loop index. This signal is not emitted after the final loop, use finished instead for this case.
 
 ---
 
-**step_finished**(idx: [int](class_int.md#class-int))
+**step_finished**(idx: int)
 
-Emitted when one step of the **Tween** is complete, providing the step index. One step is either a single [Tweener](class_tweener.md#class-tweener) or a group of [Tweener](class_tweener.md#class-tweener)s running in parallel.
+Emitted when one step of the **Tween** is complete, providing the step index. One step is either a single Tweener or a group of Tweeners running in parallel.
 
 ---
 
@@ -187,11 +188,11 @@ enum **TweenProcessMode**:
 
 TweenProcessMode **TWEEN_PROCESS_PHYSICS** = `0`
 
-The **Tween** updates after each physics frame (see [Node._physics_process()](class_node.md#class-node-private-method-physics-process)).
+The **Tween** updates after each physics frame (see Node._physics_process()).
 
 TweenProcessMode **TWEEN_PROCESS_IDLE** = `1`
 
-The **Tween** updates after each process frame (see [Node._process()](class_node.md#class-node-private-method-process)).
+The **Tween** updates after each process frame (see Node._process()).
 
 ---
 
@@ -199,15 +200,15 @@ enum **TweenPauseMode**:
 
 TweenPauseMode **TWEEN_PAUSE_BOUND** = `0`
 
-If the **Tween** has a bound node, it will process when that node can process (see [Node.process_mode](class_node.md#class-node-property-process-mode)). Otherwise it's the same as TWEEN_PAUSE_STOP.
+If the **Tween** has a bound node, it will process when that node can process (see Node.process_mode). Otherwise it's the same as TWEEN_PAUSE_STOP.
 
 TweenPauseMode **TWEEN_PAUSE_STOP** = `1`
 
-If [SceneTree](class_scenetree.md#class-scenetree) is paused, the **Tween** will also pause.
+If SceneTree is paused, the **Tween** will also pause.
 
 TweenPauseMode **TWEEN_PAUSE_PROCESS** = `2`
 
-The **Tween** will process regardless of whether [SceneTree](class_scenetree.md#class-scenetree) is paused.
+The **Tween** will process regardless of whether SceneTree is paused.
 
 ---
 
@@ -285,17 +286,17 @@ A combination of EASE_IN and EASE_OUT. The interpolation is fastest at both ends
 
 ## Method Descriptions
 
-Tween **bind_node**(node: [Node](class_node.md#class-node))
+Tween **bind_node**(node: Node)
 
-Binds this **Tween** with the given `node`. **Tween**s are processed directly by the [SceneTree](class_scenetree.md#class-scenetree), so they run independently of the animated nodes. When you bind a [Node](class_node.md#class-node) with the **Tween**, the **Tween** will halt the animation when the object is not inside tree and the **Tween** will be automatically killed when the bound object is freed. Also TWEEN_PAUSE_BOUND will make the pausing behavior dependent on the bound node.
+Binds this **Tween** with the given `node`. **Tween**s are processed directly by the SceneTree, so they run independently of the animated nodes. When you bind a Node with the **Tween**, the **Tween** will halt the animation when the object is not inside tree and the **Tween** will be automatically killed when the bound object is freed. Also TWEEN_PAUSE_BOUND will make the pausing behavior dependent on the bound node.
 
-For a shorter way to create and bind a **Tween**, you can use [Node.create_tween()](class_node.md#class-node-method-create-tween).
+For a shorter way to create and bind a **Tween**, you can use Node.create_tween().
 
 ---
 
 Tween **chain**()
 
-Used to chain two [Tweener](class_tweener.md#class-tweener)s after set_parallel() is called with `true`.
+Used to chain two Tweeners after set_parallel() is called with `true`.
 
 GDScript
 
@@ -317,21 +318,21 @@ tween.Chain().TweenProperty(...); // Will run after two above are finished.
 
 ---
 
-[bool](class_bool.md#class-bool) **custom_step**(delta: [float](class_float.md#class-float))
+bool **custom_step**(delta: float)
 
 Processes the **Tween** by the given `delta` value, in seconds. This is mostly useful for manual control when the **Tween** is paused. It can also be used to end the **Tween** animation immediately, by setting `delta` longer than the whole duration of the **Tween** animation.
 
-Returns `true` if the **Tween** still has [Tweener](class_tweener.md#class-tweener)s that haven't finished.
+Returns `true` if the **Tween** still has Tweeners that haven't finished.
 
 ---
 
-[int](class_int.md#class-int) **get_loops_left**()
+int **get_loops_left**() const
 
 Returns the number of remaining loops for this **Tween** (see set_loops()). A return value of `-1` indicates an infinitely looping **Tween**, and a return value of `0` indicates that the **Tween** has already finished.
 
 ---
 
-[float](class_float.md#class-float) **get_total_elapsed_time**()
+float **get_total_elapsed_time**() const
 
 Returns the total time in seconds the **Tween** has been animating (i.e. the time since it started, not counting pauses etc.). The time is affected by set_speed_scale(), and stop() will reset it to `0`.
 
@@ -339,15 +340,15 @@ Returns the total time in seconds the **Tween** has been animating (i.e. the tim
 
 ---
 
-[bool](class_bool.md#class-bool) **has_tweeners**()
+bool **has_tweeners**() const
 
-Returns `true` if any [Tweener](class_tweener.md#class-tweener) has been added to the **Tween** and the **Tween** is valid. Useful when tweeners are added dynamically and the tween can end up empty. Killing an empty tween before it starts will prevent errors.
+Returns `true` if any Tweener has been added to the **Tween** and the **Tween** is valid. Useful when tweeners are added dynamically and the tween can end up empty. Killing an empty tween before it starts will prevent errors.
 
 ---
 
-[Variant](class_variant.md#class-variant) **interpolate_value**(initial_value: [Variant](class_variant.md#class-variant), delta_value: [Variant](class_variant.md#class-variant), elapsed_time: [float](class_float.md#class-float), duration: [float](class_float.md#class-float), trans_type: TransitionType, ease_type: EaseType)
+Variant **interpolate_value**(initial_value: Variant, delta_value: Variant, elapsed_time: float, duration: float, trans_type: TransitionType, ease_type: EaseType) static
 
-This method can be used for manual interpolation of a value, when you don't want **Tween** to do animating for you. It's similar to [@GlobalScope.lerp()](class_@globalscope.md#class-globalscope-method-lerp), but with support for custom transition and easing.
+This method can be used for manual interpolation of a value, when you don't want **Tween** to do animating for you. It's similar to @GlobalScope.lerp(), but with support for custom transition and easing.
 
 `initial_value` is the starting value of the interpolation.
 
@@ -361,19 +362,19 @@ This method can be used for manual interpolation of a value, when you don't want
 
 ---
 
-[bool](class_bool.md#class-bool) **is_running**()
+bool **is_running**()
 
 Returns whether the **Tween** is currently running, i.e. it wasn't paused and it's not finished.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid**()
+bool **is_valid**()
 
-Returns whether the **Tween** is valid. A valid **Tween** is a **Tween** contained by the scene tree (i.e. the array from [SceneTree.get_processed_tweens()](class_scenetree.md#class-scenetree-method-get-processed-tweens) will contain this **Tween**). A **Tween** might become invalid when it has finished tweening, is killed, or when created with `Tween.new()`. Invalid **Tween**s can't have [Tweener](class_tweener.md#class-tweener)s appended.
+Returns whether the **Tween** is valid. A valid **Tween** is a **Tween** contained by the scene tree (i.e. the array from SceneTree.get_processed_tweens() will contain this **Tween**). A **Tween** might become invalid when it has finished tweening, is killed, or when created with `Tween.new()`. Invalid **Tween**s can't have Tweeners appended.
 
 ---
 
- **kill**()
+void **kill**()
 
 Aborts all tweening operations and invalidates the **Tween**.
 
@@ -381,7 +382,7 @@ Aborts all tweening operations and invalidates the **Tween**.
 
 Tween **parallel**()
 
-Makes the next [Tweener](class_tweener.md#class-tweener) run parallelly to the previous one.
+Makes the next Tweener run parallelly to the previous one.
 
 GDScript
 
@@ -401,21 +402,21 @@ tween.Parallel().TweenProperty(...);
 tween.Parallel().TweenProperty(...);
 ```
 
-All [Tweener](class_tweener.md#class-tweener)s in the example will run at the same time.
+All Tweeners in the example will run at the same time.
 
 You can make the **Tween** parallel by default by using set_parallel().
 
 ---
 
- **pause**()
+void **pause**()
 
 Pauses the tweening. The animation can be resumed by using play().
 
-**Note:** If a Tween is paused and not bound to any node, it will exist indefinitely until manually started or invalidated. If you lose a reference to such Tween, you can retrieve it using [SceneTree.get_processed_tweens()](class_scenetree.md#class-scenetree-method-get-processed-tweens).
+**Note:** If a Tween is paused and not bound to any node, it will exist indefinitely until manually started or invalidated. If you lose a reference to such Tween, you can retrieve it using SceneTree.get_processed_tweens().
 
 ---
 
- **play**()
+void **play**()
 
 Resumes a paused or stopped **Tween**.
 
@@ -423,7 +424,7 @@ Resumes a paused or stopped **Tween**.
 
 Tween **set_ease**(ease: EaseType)
 
-Sets the default ease type for [PropertyTweener](class_propertytweener.md#class-propertytweener)s and [MethodTweener](class_methodtweener.md#class-methodtweener)s appended after this method.
+Sets the default ease type for PropertyTweeners and MethodTweeners appended after this method.
 
 Before this method is called, the default ease type is EASE_IN_OUT.
 
@@ -447,25 +448,25 @@ tween.TweenProperty(this, "rotation_degrees", 45.0, 0.5); // Uses EaseType.In.
 
 ---
 
-Tween **set_ignore_time_scale**(ignore: [bool](class_bool.md#class-bool) = true)
+Tween **set_ignore_time_scale**(ignore: bool = true)
 
-If `ignore` is `true`, the tween will ignore [Engine.time_scale](class_engine.md#class-engine-property-time-scale) and update with the real, elapsed time. This affects all [Tweener](class_tweener.md#class-tweener)s and their delays. Default value is `false`.
+If `ignore` is `true`, the tween will ignore Engine.time_scale and update with the real, elapsed time. This affects all Tweeners and their delays. Default value is `false`.
 
 ---
 
-Tween **set_loops**(loops: [int](class_int.md#class-int) = 0)
+Tween **set_loops**(loops: int = 0)
 
 Sets the number of times the tweening sequence will be repeated, i.e. `set_loops(2)` will run the animation twice.
 
 Calling this method without arguments will make the **Tween** run infinitely, until either it is killed with kill(), the **Tween**'s bound node is freed, or all the animated objects have been freed (which makes further animation impossible).
 
-**Warning:** Make sure to always add some duration/delay when using infinite loops. To prevent the game freezing, 0-duration looped animations (e.g. a single [CallbackTweener](class_callbacktweener.md#class-callbacktweener) with no delay) are stopped after a small number of loops, which may produce unexpected results. If a **Tween**'s lifetime depends on some node, always use bind_node().
+**Warning:** Make sure to always add some duration/delay when using infinite loops. To prevent the game freezing, 0-duration looped animations (e.g. a single CallbackTweener with no delay) are stopped after a small number of loops, which may produce unexpected results. If a **Tween**'s lifetime depends on some node, always use bind_node().
 
 ---
 
-Tween **set_parallel**(parallel: [bool](class_bool.md#class-bool) = true)
+Tween **set_parallel**(parallel: bool = true)
 
-If `parallel` is `true`, the [Tweener](class_tweener.md#class-tweener)s appended after this method will by default run simultaneously, as opposed to sequentially.
+If `parallel` is `true`, the Tweeners appended after this method will by default run simultaneously, as opposed to sequentially.
 
 **Note:** Just like with parallel(), the tweener added right before this method will also be part of the parallel step.
 
@@ -479,7 +480,7 @@ tween.tween_property(self, "modulate", Color.GREEN, 0.5) # Runs together with th
 
 Tween **set_pause_mode**(mode: TweenPauseMode)
 
-Determines the behavior of the **Tween** when the [SceneTree](class_scenetree.md#class-scenetree) is paused.
+Determines the behavior of the **Tween** when the SceneTree is paused.
 
 Default value is TWEEN_PAUSE_BOUND.
 
@@ -487,21 +488,21 @@ Default value is TWEEN_PAUSE_BOUND.
 
 Tween **set_process_mode**(mode: TweenProcessMode)
 
-Determines whether the **Tween** should run after process frames (see [Node._process()](class_node.md#class-node-private-method-process)) or physics frames (see [Node._physics_process()](class_node.md#class-node-private-method-physics-process)).
+Determines whether the **Tween** should run after process frames (see Node._process()) or physics frames (see Node._physics_process()).
 
 Default value is TWEEN_PROCESS_IDLE.
 
 ---
 
-Tween **set_speed_scale**(speed: [float](class_float.md#class-float))
+Tween **set_speed_scale**(speed: float)
 
-Scales the speed of tweening. This affects all [Tweener](class_tweener.md#class-tweener)s and their delays.
+Scales the speed of tweening. This affects all Tweeners and their delays.
 
 ---
 
 Tween **set_trans**(trans: TransitionType)
 
-Sets the default transition type for [PropertyTweener](class_propertytweener.md#class-propertytweener)s and [MethodTweener](class_methodtweener.md#class-methodtweener)s appended after this method.
+Sets the default transition type for PropertyTweeners and MethodTweeners appended after this method.
 
 Before this method is called, the default transition type is TRANS_LINEAR.
 
@@ -514,11 +515,11 @@ tween.tween_property(self, "rotation_degrees", 45.0, 0.5) # Uses TRANS_SINE.
 
 ---
 
- **stop**()
+void **stop**()
 
-Stops the tweening and resets the **Tween** to its initial state. This will not remove any appended [Tweener](class_tweener.md#class-tweener)s.
+Stops the tweening and resets the **Tween** to its initial state. This will not remove any appended Tweeners.
 
-**Note:** This does *not* reset targets of [PropertyTweener](class_propertytweener.md#class-propertytweener)s to their values when the **Tween** first started.
+**Note:** This does *not* reset targets of PropertyTweeners to their values when the **Tween** first started.
 
 ```gdscript
 var tween = create_tween()
@@ -536,17 +537,17 @@ tween.stop()
 tween.play()
 ```
 
-**Note:** If a Tween is stopped and not bound to any node, it will exist indefinitely until manually started or invalidated. If you lose a reference to such Tween, you can retrieve it using [SceneTree.get_processed_tweens()](class_scenetree.md#class-scenetree-method-get-processed-tweens).
+**Note:** If a Tween is stopped and not bound to any node, it will exist indefinitely until manually started or invalidated. If you lose a reference to such Tween, you can retrieve it using SceneTree.get_processed_tweens().
 
 ---
 
-[AwaitTweener](class_awaittweener.md#class-awaittweener) **tween_await**(signal: [Signal](class_signal.md#class-signal))
+AwaitTweener **tween_await**(signal: Signal)
 
-Creates and appends an [AwaitTweener](class_awaittweener.md#class-awaittweener). This method can be used to await a signal to be emitted and create asynchronous animations or cutscenes.
+Creates and appends an AwaitTweener. This method can be used to await a signal to be emitted and create asynchronous animations or cutscenes.
 
-The animation will not progress to the next step until the awaited signal is emitted or the connection becomes invalid (e.g. as a result of freeing the target object). If you know that the emission may not happen, use [AwaitTweener.set_timeout()](class_awaittweener.md#class-awaittweener-method-set-timeout).
+The animation will not progress to the next step until the awaited signal is emitted or the connection becomes invalid (e.g. as a result of freeing the target object). If you know that the emission may not happen, use AwaitTweener.set_timeout().
 
-**Note:** The awaited signal should be emitted during the step when [AwaitTweener](class_awaittweener.md#class-awaittweener) is active.
+**Note:** The awaited signal should be emitted during the step when AwaitTweener is active.
 
 **Example:** An object launches itself and explodes upon collision or after 4 seconds.
 
@@ -578,9 +579,9 @@ tween.parallel().tween_callback(method_that_emits_signal)
 
 ---
 
-[CallbackTweener](class_callbacktweener.md#class-callbacktweener) **tween_callback**(callback: [Callable](class_callable.md#class-callable))
+CallbackTweener **tween_callback**(callback: Callable)
 
-Creates and appends a [CallbackTweener](class_callbacktweener.md#class-callbacktweener). This method can be used to call an arbitrary method in any object. Use [Callable.bind()](class_callable.md#class-callable-method-bind) to bind additional arguments for the call.
+Creates and appends a CallbackTweener. This method can be used to call an arbitrary method in any object. Use Callable.bind() to bind additional arguments for the call.
 
 **Example:** Object that keeps shooting every 1 second:
 
@@ -619,9 +620,9 @@ tween.TweenCallback(Callable.From(() => sprite.Modulate = Colors.Blue)).SetDelay
 
 ---
 
-[IntervalTweener](class_intervaltweener.md#class-intervaltweener) **tween_interval**(time: [float](class_float.md#class-float))
+IntervalTweener **tween_interval**(time: float)
 
-Creates and appends an [IntervalTweener](class_intervaltweener.md#class-intervaltweener). This method can be used to create delays in the tween animation, as an alternative to using the delay in other [Tweener](class_tweener.md#class-tweener)s, or when there's no animation (in which case the **Tween** acts as a timer). `time` is the length of the interval, in seconds.
+Creates and appends an IntervalTweener. This method can be used to create delays in the tween animation, as an alternative to using the delay in other Tweeners, or when there's no animation (in which case the **Tween** acts as a timer). `time` is the length of the interval, in seconds.
 
 **Example:** Creating an interval in code execution:
 
@@ -669,9 +670,9 @@ tween.TweenInterval(2.0f);
 
 ---
 
-[MethodTweener](class_methodtweener.md#class-methodtweener) **tween_method**(method: [Callable](class_callable.md#class-callable), from: [Variant](class_variant.md#class-variant), to: [Variant](class_variant.md#class-variant), duration: [float](class_float.md#class-float))
+MethodTweener **tween_method**(method: Callable, from: Variant, to: Variant, duration: float)
 
-Creates and appends a [MethodTweener](class_methodtweener.md#class-methodtweener). This method is similar to a combination of tween_callback() and tween_property(). It calls a method over time with a tweened value provided as an argument. The value is tweened between `from` and `to` over the time specified by `duration`, in seconds. Use [Callable.bind()](class_callable.md#class-callable-method-bind) to bind additional arguments for the call. You can use [MethodTweener.set_ease()](class_methodtweener.md#class-methodtweener-method-set-ease) and [MethodTweener.set_trans()](class_methodtweener.md#class-methodtweener-method-set-trans) to tweak the easing and transition of the value or [MethodTweener.set_delay()](class_methodtweener.md#class-methodtweener-method-set-delay) to delay the tweening.
+Creates and appends a MethodTweener. This method is similar to a combination of tween_callback() and tween_property(). It calls a method over time with a tweened value provided as an argument. The value is tweened between `from` and `to` over the time specified by `duration`, in seconds. Use Callable.bind() to bind additional arguments for the call. You can use MethodTweener.set_ease() and MethodTweener.set_trans() to tweak the easing and transition of the value or MethodTweener.set_delay() to delay the tweening.
 
 **Example:** Making a 3D object look from one point to another point:
 
@@ -689,7 +690,7 @@ Tween tween = CreateTween();
 tween.TweenMethod(Callable.From((Vector3 target) => LookAt(target, Vector3.Up)), new Vector3(-1.0f, 0.0f, -1.0f), new Vector3(1.0f, 0.0f, -1.0f), 1.0f); // Use lambdas to bind additional arguments for the call.
 ```
 
-**Example:** Setting the text of a [Label](class_label.md#class-label), using an intermediate method and after a delay:
+**Example:** Setting the text of a Label, using an intermediate method and after a delay:
 
 GDScript
 
@@ -721,9 +722,9 @@ private void SetLabelText(int value)
 
 ---
 
-[PropertyTweener](class_propertytweener.md#class-propertytweener) **tween_property**(object: [Object](class_object.md#class-object), property: [NodePath](class_nodepath.md#class-nodepath), final_val: [Variant](class_variant.md#class-variant), duration: [float](class_float.md#class-float))
+PropertyTweener **tween_property**(object: Object, property: NodePath, final_val: Variant, duration: float)
 
-Creates and appends a [PropertyTweener](class_propertytweener.md#class-propertytweener). This method tweens a `property` of an `object` between an initial value and `final_val` in a span of time equal to `duration`, in seconds. The initial value by default is the property's value at the time the tweening of the [PropertyTweener](class_propertytweener.md#class-propertytweener) starts.
+Creates and appends a PropertyTweener. This method tweens a `property` of an `object` between an initial value and `final_val` in a span of time equal to `duration`, in seconds. The initial value by default is the property's value at the time the tweening of the PropertyTweener starts.
 
 GDScript
 
@@ -741,7 +742,7 @@ tween.TweenProperty(GetNode("Sprite"), "position", new Vector2(100.0f, 200.0f), 
 tween.TweenProperty(GetNode("Sprite"), "position", new Vector2(200.0f, 300.0f), 1.0f);
 ```
 
-will move the sprite to position (100, 200) and then to (200, 300). If you use [PropertyTweener.from()](class_propertytweener.md#class-propertytweener-method-from) or [PropertyTweener.from_current()](class_propertytweener.md#class-propertytweener-method-from-current), the starting position will be overwritten by the given value instead. See other methods in [PropertyTweener](class_propertytweener.md#class-propertytweener) to see how the tweening can be tweaked further.
+will move the sprite to position (100, 200) and then to (200, 300). If you use PropertyTweener.from() or PropertyTweener.from_current(), the starting position will be overwritten by the given value instead. See other methods in PropertyTweener to see how the tweening can be tweaked further.
 
 **Note:** You can find the correct property name by hovering over the property in the Inspector. You can also provide the components of a property directly by using `"property:component"` (eg. `position:x`), where it would only apply to that particular component.
 
@@ -765,9 +766,9 @@ tween.TweenProperty(GetNode("Sprite"), "position", Vector2.Right * 300.0f, 1.0f)
 
 ---
 
-[SubtweenTweener](class_subtweentweener.md#class-subtweentweener) **tween_subtween**(subtween: Tween)
+SubtweenTweener **tween_subtween**(subtween: Tween)
 
-Creates and appends a [SubtweenTweener](class_subtweentweener.md#class-subtweentweener). This method can be used to nest `subtween` within this **Tween**, allowing for the creation of more complex and composable sequences.
+Creates and appends a SubtweenTweener. This method can be used to nest `subtween` within this **Tween**, allowing for the creation of more complex and composable sequences.
 
 ```gdscript
 # Subtween will rotate the object.

@@ -139,7 +139,7 @@ public partial class PrintHello : Button
 ```
 
 Then connect the "pressed" signal to itself. If you need help with signals,
-see the [Using signals](../../../getting_started/step_by_step/signals.md#doc-signals) article.
+see the [Using signals](../../../getting_started/step_by_step/signals.md) article.
 
 We are done with the main screen panel. Save the scene as `main_panel.tscn`.
 

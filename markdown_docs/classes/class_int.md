@@ -6,9 +6,9 @@ A built-in type for integers.
 
 Signed 64-bit integer type. This means that it can take values from `-2^63` to `2^63 - 1`, i.e. from `-9223372036854775808` to `9223372036854775807`. When it exceeds these bounds, it will wrap around.
 
-**int**s can be automatically converted to [float](class_float.md#class-float)s when necessary, for example when passing them as arguments in functions. The [float](class_float.md#class-float) will be as close to the original integer as possible.
+**int**s can be automatically converted to floats when necessary, for example when passing them as arguments in functions. The float will be as close to the original integer as possible.
 
-Likewise, [float](class_float.md#class-float)s can be automatically converted into **int**s. This will truncate the [float](class_float.md#class-float), discarding anything after the floating-point.
+Likewise, floats can be automatically converted into **int**s. This will truncate the float, discarding anything after the floating-point.
 
 **Note:** In a boolean context, an **int** will evaluate to `false` if it equals `0`, and to `true` otherwise.
 
@@ -55,55 +55,57 @@ int z = 10_000_000; // z is 10000000
 
 ## Constructors
 
-| int   | int()                                             |
-|---------------------|---------------------------------------------------------------------------------|
-| int   | int(from: int)                      |
-| int   | int(from: [String](class_string.md#class-string)) |
-| int   | int(from: [bool](class_bool.md#class-bool))       |
-| int   | int(from: [float](class_float.md#class-float))    |
+| | |
+|---|---|
+| int | int() |
+| int | int(from: int) |
+| int | int(from: String) |
+| int | int(from: bool) |
+| int | int(from: float) |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)                   | operator !=(right: [float](class_float.md#class-float))                     |
-|----------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                   | operator !=(right: int)                                         |
-| int                                  | operator %(right: int)                                          |
-| int                                  | operator &(right: int)                                        |
-| [Color](class_color.md#class-color)                | operator \*(right: [Color](class_color.md#class-color))                     |
-| [Quaternion](class_quaternion.md#class-quaternion) | operator \*(right: [Quaternion](class_quaternion.md#class-quaternion)) |
-| [Vector2](class_vector2.md#class-vector2)          | operator \*(right: [Vector2](class_vector2.md#class-vector2))             |
-| [Vector2i](class_vector2i.md#class-vector2i)       | operator \*(right: [Vector2i](class_vector2i.md#class-vector2i))         |
-| [Vector3](class_vector3.md#class-vector3)          | operator \*(right: [Vector3](class_vector3.md#class-vector3))             |
-| [Vector3i](class_vector3i.md#class-vector3i)       | operator \*(right: [Vector3i](class_vector3i.md#class-vector3i))         |
-| [Vector4](class_vector4.md#class-vector4)          | operator \*(right: [Vector4](class_vector4.md#class-vector4))             |
-| [Vector4i](class_vector4i.md#class-vector4i)       | operator \*(right: [Vector4i](class_vector4i.md#class-vector4i))         |
-| [float](class_float.md#class-float)                | operator \*(right: [float](class_float.md#class-float))                     |
-| int                                  | operator \*(right: int)                                         |
-| [float](class_float.md#class-float)                | operator \*\*(right: [float](class_float.md#class-float))                   |
-| int                                  | operator \*\*(right: int)                                       |
-| [float](class_float.md#class-float)                | operator +(right: [float](class_float.md#class-float))                      |
-| int                                  | operator +(right: int)                                          |
-| [float](class_float.md#class-float)                | operator -(right: [float](class_float.md#class-float))                      |
-| int                                  | operator -(right: int)                                          |
-| [float](class_float.md#class-float)                | operator /(right: [float](class_float.md#class-float))                      |
-| int                                  | operator /(right: int)                                          |
-| [bool](class_bool.md#class-bool)                   | operator <(right: [float](class_float.md#class-float))                       |
-| [bool](class_bool.md#class-bool)                   | operator <(right: int)                                           |
-| int                                  | operator <<(right: int)                                        |
-| [bool](class_bool.md#class-bool)                   | operator <=(right: [float](class_float.md#class-float))                     |
-| [bool](class_bool.md#class-bool)                   | operator <=(right: int)                                         |
-| [bool](class_bool.md#class-bool)                   | operator ==(right: [float](class_float.md#class-float))                      |
-| [bool](class_bool.md#class-bool)                   | operator ==(right: int)                                          |
-| [bool](class_bool.md#class-bool)                   | operator >(right: [float](class_float.md#class-float))                       |
-| [bool](class_bool.md#class-bool)                   | operator >(right: int)                                           |
-| [bool](class_bool.md#class-bool)                   | operator >=(right: [float](class_float.md#class-float))                     |
-| [bool](class_bool.md#class-bool)                   | operator >=(right: int)                                         |
-| int                                  | operator >>(right: int)                                        |
-| int                                  | operator ^(right: int)                                        |
-| int                                  | operator unary+()                                                              |
-| int                                  | operator unary-()                                                             |
-| int                                  | operator |(right: int)                                         |
-| int                                  | operator ~()                                                                    |
+| | |
+|---|---|
+| bool | operator !=(right: float) |
+| bool | operator !=(right: int) |
+| int | operator %(right: int) |
+| int | operator &(right: int) |
+| Color | operator \*(right: Color) |
+| Quaternion | operator \*(right: Quaternion) |
+| Vector2 | operator \*(right: Vector2) |
+| Vector2i | operator \*(right: Vector2i) |
+| Vector3 | operator \*(right: Vector3) |
+| Vector3i | operator \*(right: Vector3i) |
+| Vector4 | operator \*(right: Vector4) |
+| Vector4i | operator \*(right: Vector4i) |
+| float | operator \*(right: float) |
+| int | operator \*(right: int) |
+| float | operator \*\*(right: float) |
+| int | operator \*\*(right: int) |
+| float | operator +(right: float) |
+| int | operator +(right: int) |
+| float | operator -(right: float) |
+| int | operator -(right: int) |
+| float | operator /(right: float) |
+| int | operator /(right: int) |
+| bool | operator <(right: float) |
+| bool | operator <(right: int) |
+| int | operator <<(right: int) |
+| bool | operator <=(right: float) |
+| bool | operator <=(right: int) |
+| bool | operator ==(right: float) |
+| bool | operator ==(right: int) |
+| bool | operator >(right: float) |
+| bool | operator >(right: int) |
+| bool | operator >=(right: float) |
+| bool | operator >=(right: int) |
+| int | operator >>(right: int) |
+| int | operator ^(right: int) |
+| int | operator unary+() |
+| int | operator unary-() |
+| int | operator |(right: int) |
+| int | operator ~() |
 
 ---
 
@@ -121,33 +123,33 @@ Constructs an **int** as a copy of the given **int**.
 
 ---
 
-int **int**(from: [String](class_string.md#class-string))
+int **int**(from: String)
 
-Constructs a new **int** from a [String](class_string.md#class-string), following the same rules as [String.to_int()](class_string.md#class-string-method-to-int).
-
----
-
-int **int**(from: [bool](class_bool.md#class-bool))
-
-Constructs a new **int** from a [bool](class_bool.md#class-bool). `true` is converted to `1` and `false` is converted to `0`.
+Constructs a new **int** from a String, following the same rules as String.to_int().
 
 ---
 
-int **int**(from: [float](class_float.md#class-float))
+int **int**(from: bool)
 
-Constructs a new **int** from a [float](class_float.md#class-float). This will truncate the [float](class_float.md#class-float), discarding anything after the floating point.
+Constructs a new **int** from a bool. `true` is converted to `1` and `false` is converted to `0`.
+
+---
+
+int **int**(from: float)
+
+Constructs a new **int** from a float. This will truncate the float, discarding anything after the floating point.
 
 ---
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: [float](class_float.md#class-float))
+bool **operator !=**(right: float)
 
-Returns `true` if the **int** is not equivalent to the [float](class_float.md#class-float).
+Returns `true` if the **int** is not equivalent to the float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator !=**(right: int)
+bool **operator !=**(right: int)
 
 Returns `true` if the **int**s are not equal.
 
@@ -155,7 +157,7 @@ Returns `true` if the **int**s are not equal.
 
 int **operator %**(right: int)
 
-Returns the remainder after dividing two **int**s. Uses truncated division, which returns a negative number if the dividend is negative. If this is not desired, consider using [@GlobalScope.posmod()](class_@globalscope.md#class-globalscope-method-posmod).
+Returns the remainder after dividing two **int**s. Uses truncated division, which returns a negative number if the dividend is negative. If this is not desired, consider using @GlobalScope.posmod().
 
 ```gdscript
 print(6 % 2) # Prints 0
@@ -184,21 +186,21 @@ if flags & 0b011:
 
 ---
 
-[Color](class_color.md#class-color) **operator \***(right: [Color](class_color.md#class-color))
+Color **operator \***(right: Color)
 
-Multiplies each component of the [Color](class_color.md#class-color) by the **int**.
-
----
-
-[Quaternion](class_quaternion.md#class-quaternion) **operator \***(right: [Quaternion](class_quaternion.md#class-quaternion))
-
-Multiplies each component of the [Quaternion](class_quaternion.md#class-quaternion) by the **int**. This operation is not meaningful on its own, but it can be used as a part of a larger expression.
+Multiplies each component of the Color by the **int**.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **operator \***(right: [Vector2](class_vector2.md#class-vector2))
+Quaternion **operator \***(right: Quaternion)
 
-Multiplies each component of the [Vector2](class_vector2.md#class-vector2) by the **int**.
+Multiplies each component of the Quaternion by the **int**. This operation is not meaningful on its own, but it can be used as a part of a larger expression.
+
+---
+
+Vector2 **operator \***(right: Vector2)
+
+Multiplies each component of the Vector2 by the **int**.
 
 ```gdscript
 print(2 * Vector2(1, 4)) # Prints (2, 8)
@@ -206,39 +208,39 @@ print(2 * Vector2(1, 4)) # Prints (2, 8)
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **operator \***(right: [Vector2i](class_vector2i.md#class-vector2i))
+Vector2i **operator \***(right: Vector2i)
 
-Multiplies each component of the [Vector2i](class_vector2i.md#class-vector2i) by the **int**.
-
----
-
-[Vector3](class_vector3.md#class-vector3) **operator \***(right: [Vector3](class_vector3.md#class-vector3))
-
-Multiplies each component of the [Vector3](class_vector3.md#class-vector3) by the **int**.
+Multiplies each component of the Vector2i by the **int**.
 
 ---
 
-[Vector3i](class_vector3i.md#class-vector3i) **operator \***(right: [Vector3i](class_vector3i.md#class-vector3i))
+Vector3 **operator \***(right: Vector3)
 
-Multiplies each component of the [Vector3i](class_vector3i.md#class-vector3i) by the **int**.
-
----
-
-[Vector4](class_vector4.md#class-vector4) **operator \***(right: [Vector4](class_vector4.md#class-vector4))
-
-Multiplies each component of the [Vector4](class_vector4.md#class-vector4) by the **int**.
+Multiplies each component of the Vector3 by the **int**.
 
 ---
 
-[Vector4i](class_vector4i.md#class-vector4i) **operator \***(right: [Vector4i](class_vector4i.md#class-vector4i))
+Vector3i **operator \***(right: Vector3i)
 
-Multiplies each component of the [Vector4i](class_vector4i.md#class-vector4i) by the **int**.
+Multiplies each component of the Vector3i by the **int**.
 
 ---
 
-[float](class_float.md#class-float) **operator \***(right: [float](class_float.md#class-float))
+Vector4 **operator \***(right: Vector4)
 
-Multiplies the [float](class_float.md#class-float) by the **int**. The result is a [float](class_float.md#class-float).
+Multiplies each component of the Vector4 by the **int**.
+
+---
+
+Vector4i **operator \***(right: Vector4i)
+
+Multiplies each component of the Vector4i by the **int**.
+
+---
+
+float **operator \***(right: float)
+
+Multiplies the float by the **int**. The result is a float.
 
 ---
 
@@ -248,9 +250,9 @@ Multiplies the two **int**s.
 
 ---
 
-[float](class_float.md#class-float) **operator \*\***(right: [float](class_float.md#class-float))
+float **operator \*\***(right: float)
 
-Raises an **int** to a power of a [float](class_float.md#class-float). The result is a [float](class_float.md#class-float).
+Raises an **int** to a power of a float. The result is a float.
 
 ```gdscript
 print(2 ** 0.5) # Prints 1.4142135623731
@@ -268,9 +270,9 @@ print(3 ** 4) # Prints 81
 
 ---
 
-[float](class_float.md#class-float) **operator +**(right: [float](class_float.md#class-float))
+float **operator +**(right: float)
 
-Adds the **int** and the [float](class_float.md#class-float). The result is a [float](class_float.md#class-float).
+Adds the **int** and the float. The result is a float.
 
 ---
 
@@ -280,9 +282,9 @@ Adds the two **int**s.
 
 ---
 
-[float](class_float.md#class-float) **operator -**(right: [float](class_float.md#class-float))
+float **operator -**(right: float)
 
-Subtracts the [float](class_float.md#class-float) from the **int**. The result is a [float](class_float.md#class-float).
+Subtracts the float from the **int**. The result is a float.
 
 ---
 
@@ -292,9 +294,9 @@ Subtracts the two **int**s.
 
 ---
 
-[float](class_float.md#class-float) **operator /**(right: [float](class_float.md#class-float))
+float **operator /**(right: float)
 
-Divides the **int** by the [float](class_float.md#class-float). The result is a [float](class_float.md#class-float).
+Divides the **int** by the float. The result is a float.
 
 ```gdscript
 print(10 / 3.0) # Prints 3.33333333333333
@@ -304,7 +306,7 @@ print(10 / 3.0) # Prints 3.33333333333333
 
 int **operator /**(right: int)
 
-Divides the two **int**s. The result is an **int**. This will truncate the [float](class_float.md#class-float), discarding anything after the floating point.
+Divides the two **int**s. The result is an **int**. This will truncate the float, discarding anything after the floating point.
 
 ```gdscript
 print(6 / 2) # Prints 3
@@ -313,13 +315,13 @@ print(5 / 3) # Prints 1
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <**(right: [float](class_float.md#class-float))
+bool **operator <**(right: float)
 
-Returns `true` if the **int** is less than the [float](class_float.md#class-float).
+Returns `true` if the **int** is less than the float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <**(right: int)
+bool **operator <**(right: int)
 
 Returns `true` if the left **int** is less than the right **int**.
 
@@ -336,49 +338,49 @@ print(0b1010 << 3) # Prints 80 (binary 1010000)
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <=**(right: [float](class_float.md#class-float))
+bool **operator <=**(right: float)
 
-Returns `true` if the **int** is less than or equal to the [float](class_float.md#class-float).
+Returns `true` if the **int** is less than or equal to the float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <=**(right: int)
+bool **operator <=**(right: int)
 
 Returns `true` if the left **int** is less than or equal to the right **int**.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: [float](class_float.md#class-float))
+bool **operator ==**(right: float)
 
-Returns `true` if the **int** is equal to the [float](class_float.md#class-float).
+Returns `true` if the **int** is equal to the float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: int)
+bool **operator ==**(right: int)
 
 Returns `true` if the two **int**s are equal.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >**(right: [float](class_float.md#class-float))
+bool **operator >**(right: float)
 
-Returns `true` if the **int** is greater than the [float](class_float.md#class-float).
+Returns `true` if the **int** is greater than the float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >**(right: int)
+bool **operator >**(right: int)
 
 Returns `true` if the left **int** is greater than the right **int**.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >=**(right: [float](class_float.md#class-float))
+bool **operator >=**(right: float)
 
-Returns `true` if the **int** is greater than or equal to the [float](class_float.md#class-float).
+Returns `true` if the **int** is greater than or equal to the float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >=**(right: int)
+bool **operator >=**(right: int)
 
 Returns `true` if the left **int** is greater than or equal to the right **int**.
 

@@ -1,8 +1,8 @@
 # VisualShaderNodeCubemap
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-A [Cubemap](class_cubemap.md#class-cubemap) sampling node to be used within the visual shader graph.
+A Cubemap sampling node to be used within the visual shader graph.
 
 ## Description
 
@@ -10,10 +10,11 @@ Translated to `texture(cubemap, vec3)` in the shader language. Returns a color v
 
 ## Properties
 
-| [TextureLayered](class_texturelayered.md#class-texturelayered)   | cube_map         |     |
-|------------------------------------------------------------------|----------------------------------------------------------------------|-----|
-| Source                   | source             | `0` |
-| TextureType         | texture_type | `0` |
+| | | |
+|---|---|---|
+| TextureLayered | cube_map | |
+| Source | source | `0` |
+| TextureType | texture_type | `0` |
 
 ---
 
@@ -23,11 +24,11 @@ enum **Source**:
 
 Source **SOURCE_TEXTURE** = `0`
 
-Use the [Cubemap](class_cubemap.md#class-cubemap) set via cube_map. If this is set to source, the `samplerCube` port is ignored.
+Use the Cubemap set via cube_map. If this is set to source, the `samplerCube` port is ignored.
 
 Source **SOURCE_PORT** = `1`
 
-Use the [Cubemap](class_cubemap.md#class-cubemap) sampler reference passed via the `samplerCube` port. If this is set to source, the cube_map texture is ignored.
+Use the Cubemap sampler reference passed via the `samplerCube` port. If this is set to source, the cube_map texture is ignored.
 
 Source **SOURCE_MAX** = `2`
 
@@ -57,18 +58,18 @@ Represents the size of the TextureType enum.
 
 ## Property Descriptions
 
-[TextureLayered](class_texturelayered.md#class-texturelayered) **cube_map**
+TextureLayered **cube_map**
 
--  **set_cube_map**(value: [TextureLayered](class_texturelayered.md#class-texturelayered))
-- [TextureLayered](class_texturelayered.md#class-texturelayered) **get_cube_map**()
+- void **set_cube_map**(value: TextureLayered)
+- TextureLayered **get_cube_map**()
 
-The [Cubemap](class_cubemap.md#class-cubemap) texture to sample when using SOURCE_TEXTURE as source.
+The Cubemap texture to sample when using SOURCE_TEXTURE as source.
 
 ---
 
 Source **source** = `0`
 
--  **set_source**(value: Source)
+- void **set_source**(value: Source)
 - Source **get_source**()
 
 Defines which source should be used for the sampling.
@@ -77,7 +78,7 @@ Defines which source should be used for the sampling.
 
 TextureType **texture_type** = `0`
 
--  **set_texture_type**(value: TextureType)
+- void **set_texture_type**(value: TextureType)
 - TextureType **get_texture_type**()
 
 Defines the type of data provided by the source texture.

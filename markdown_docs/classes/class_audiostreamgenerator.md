@@ -1,12 +1,12 @@
 # AudioStreamGenerator
 
-**Inherits:** [AudioStream](class_audiostream.md#class-audiostream) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStream **<** Resource **<** RefCounted **<** Object
 
 An audio stream with utilities for procedural sound generation.
 
 ## Description
 
-**AudioStreamGenerator** is a type of audio stream that does not play back sounds on its own; instead, it expects a script to generate audio data for it. See also [AudioStreamGeneratorPlayback](class_audiostreamgeneratorplayback.md#class-audiostreamgeneratorplayback).
+**AudioStreamGenerator** is a type of audio stream that does not play back sounds on its own; instead, it expects a script to generate audio data for it. See also AudioStreamGeneratorPlayback.
 
 Here's a sample on how to use it to generate a sine wave:
 
@@ -68,7 +68,7 @@ public void FillBuffer()
 
 In the example above, the "AudioStreamPlayer" node must use an **AudioStreamGenerator** as its stream. The `fill_buffer` function provides audio data for approximating a sine wave.
 
-See also [AudioEffectSpectrumAnalyzer](class_audioeffectspectrumanalyzer.md#class-audioeffectspectrumanalyzer) for performing real-time audio spectrum analysis.
+See also AudioEffectSpectrumAnalyzer for performing real-time audio spectrum analysis.
 
 **Note:** Due to performance constraints, this class is best used from C# or from a compiled language via GDExtension. If you still want to use this class from GDScript, consider using a lower mix_rate such as 11,025 Hz or 22,050 Hz.
 
@@ -79,10 +79,11 @@ See also [AudioEffectSpectrumAnalyzer](class_audioeffectspectrumanalyzer.md#clas
 
 ## Properties
 
-| [float](class_float.md#class-float)                                                   | buffer_length   | `0.5`     |
-|---------------------------------------------------------------------------------------|-----------------------------------------------------------------------|-----------|
-| [float](class_float.md#class-float)                                                   | mix_rate             | `44100.0` |
-| AudioStreamGeneratorMixRate | mix_rate_mode   | `2`       |
+| | | |
+|---|---|---|
+| float | buffer_length | `0.5` |
+| float | mix_rate | `44100.0` |
+| AudioStreamGeneratorMixRate | mix_rate_mode | `2` |
 
 ---
 
@@ -92,11 +93,11 @@ enum **AudioStreamGeneratorMixRate**:
 
 AudioStreamGeneratorMixRate **MIX_RATE_OUTPUT** = `0`
 
-Current [AudioServer](class_audioserver.md#class-audioserver) output mixing rate.
+Current AudioServer output mixing rate.
 
 AudioStreamGeneratorMixRate **MIX_RATE_INPUT** = `1`
 
-Current [AudioServer](class_audioserver.md#class-audioserver) input mixing rate.
+Current AudioServer input mixing rate.
 
 AudioStreamGeneratorMixRate **MIX_RATE_CUSTOM** = `2`
 
@@ -110,19 +111,19 @@ Maximum value for the mixing rate mode enum.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **buffer_length** = `0.5`
+float **buffer_length** = `0.5`
 
--  **set_buffer_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_buffer_length**()
+- void **set_buffer_length**(value: float)
+- float **get_buffer_length**()
 
 The length of the buffer to generate (in seconds). Lower values result in less latency, but require the script to generate audio data faster, resulting in increased CPU usage and more risk for audio cracking if the CPU can't keep up.
 
 ---
 
-[float](class_float.md#class-float) **mix_rate** = `44100.0`
+float **mix_rate** = `44100.0`
 
--  **set_mix_rate**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_mix_rate**()
+- void **set_mix_rate**(value: float)
+- float **get_mix_rate**()
 
 The sample rate to use (in Hz). Higher values are more demanding for the CPU to generate, but result in better quality.
 
@@ -132,13 +133,13 @@ According to the [Nyquist-Shannon sampling theorem](https://en.wikipedia.org/wik
 
 **Note:** **AudioStreamGenerator** is not automatically resampling input data, to produce expected result mix_rate_mode should match the sampling rate of input data.
 
-**Note:** If you are using [AudioEffectCapture](class_audioeffectcapture.md#class-audioeffectcapture) as the source of your data, set mix_rate_mode to MIX_RATE_INPUT or MIX_RATE_OUTPUT to automatically match current [AudioServer](class_audioserver.md#class-audioserver) mixing rate.
+**Note:** If you are using AudioEffectCapture as the source of your data, set mix_rate_mode to MIX_RATE_INPUT or MIX_RATE_OUTPUT to automatically match current AudioServer mixing rate.
 
 ---
 
 AudioStreamGeneratorMixRate **mix_rate_mode** = `2`
 
--  **set_mix_rate_mode**(value: AudioStreamGeneratorMixRate)
+- void **set_mix_rate_mode**(value: AudioStreamGeneratorMixRate)
 - AudioStreamGeneratorMixRate **get_mix_rate_mode**()
 
-Mixing rate mode. If set to MIX_RATE_CUSTOM, mix_rate is used, otherwise current [AudioServer](class_audioserver.md#class-audioserver) mixing rate is used.
+Mixing rate mode. If set to MIX_RATE_CUSTOM, mix_rate is used, otherwise current AudioServer mixing rate is used.

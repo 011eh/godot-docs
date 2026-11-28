@@ -2,12 +2,12 @@
 
 ## Introduction
 
-It is often desired to use  connections (also
-known as  connections) for communications
+It is often desired to use TLS connections (also
+known as SSL connections) for communications
 to avoid "man in the middle" attacks. Godot has a connection wrapper,
-[StreamPeerTLS](../../classes/class_streampeertls.md#class-streampeertls), which can take a regular connection
-and add security around it. The [HTTPClient](../../classes/class_httpclient.md#class-httpclient) and
-[HTTPRequest](../../classes/class_httprequest.md#class-httprequest) classes also support HTTPS using
+StreamPeerTLS, which can take a regular connection
+and add security around it. The HTTPClient and
+HTTPRequest classes also support HTTPS using
 this same wrapper.
 
 Godot will try to use the TLS certificate bundle provided by the operating system,
@@ -18,6 +18,8 @@ as a fallback.
 You can alternatively force your own certificate bundle in the Project Settings:
 
 ![Setting the TLS certificate bundle override project setting](img/tls_certificates_project_setting.webp)
+
+*Setting the TLS certificate bundle override project setting*
 
 When set, this file *overrides* the operating system provided bundle by default.
 This file should contain any number of public certificates in
@@ -59,11 +61,11 @@ compromised.
 #### WARNING
 When specifying a self-signed certificate as TLS bundle in the project
 settings, normal domain name validation is enforced via the certificate
- and alternative names. See
-[TLSOptions](../../classes/class_tlsoptions.md#class-tlsoptions) to customize domain name validation.
+CN and alternative names. See
+TLSOptions to customize domain name validation.
 
 For development purposes Godot can generate self-signed certificates via
-[Crypto.generate_self_signed_certificate](../../classes/class_crypto.md#class-crypto-method-generate-self-signed-certificate).
+Crypto.generate_self_signed_certificate.
 
 Alternatively, OpenSSL has some documentation about [generating keys](https://raw.githubusercontent.com/openssl/openssl/master/doc/HOWTO/keys.txt)
 and [certificates](https://raw.githubusercontent.com/openssl/openssl/master/doc/HOWTO/certificates.txt).

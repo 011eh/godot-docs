@@ -1,7 +1,7 @@
 # Blender ESCN exporter
 
 To export from Blender to Godot 4.x, use one of the
-[available 3D formats](../importing_3d_scenes/available_formats.md#doc-importing-3d-scenes-available-formats).
+[available 3D formats](../importing_3d_scenes/available_formats.md).
 
 The plugin [Godot Blender Exporter](https://github.com/godotengine/godot-blender-exporter)
 is not maintained or supported in Godot 4.x. While not officially supported, the plugin may

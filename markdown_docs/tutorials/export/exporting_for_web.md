@@ -3,7 +3,7 @@
 #### SEE ALSO
 This page describes how to export a Godot project to HTML5.
 If you're looking to compile editor or export template binaries from source instead,
-read [Compiling for the Web](../../engine_details/development/compiling/compiling_for_web.md#doc-compiling-for-web).
+read [Compiling for the Web](../../engine_details/development/compiling/compiling_for_web.md).
 
 HTML5 export allows publishing games made in Godot Engine to the browser.
 This requires support for [WebAssembly](https://webassembly.org/) and [WebGL 2.0](https://www.khronos.org/webgl/)
@@ -15,6 +15,14 @@ web. See [this blog post](https://godotengine.org/article/platform-state-in-csha
 for more information.
 
 To use C# on web platforms, use Godot 3 instead.
+
+#### TIP
+Use the browser-integrated developer console, usually opened
+with `F12` or `Ctrl + Shift + I` (`Cmd + Option + I` on macOS), to view
+**debug information** like JavaScript, engine, and WebGL errors.
+
+If the shortcut doesn't work, it's because Godot actually captures the input.
+You can still open the developer console by accessing the browser's menu.
 
 #### NOTE
 Due to security concerns with `SharedArrayBuffer` due to various exploits,
@@ -66,19 +74,19 @@ Chromium-based browser or Firefox if possible.
 ## Mobile considerations
 
 The Web export can run on mobile platforms with some caveats. While native
-[Android](exporting_for_android.md#doc-exporting-for-android) and [iOS](exporting_for_ios.md#doc-exporting-for-ios)
+[Android](exporting_for_android.md) and [iOS](exporting_for_ios.md)
 exports will always perform better by a significant margin, the Web export
 allows people to run your project without going through app stores.
 
 Remember that CPU and GPU performance is at a premium when running on mobile devices.
 This is even more the case when running a project exported to Web (as it's
-WebAssembly instead of native code). See [Performance](../performance/index.md#doc-performance) section of the
+WebAssembly instead of native code). See [Performance](../performance/index.md) section of the
 documentation for advice on optimizing your project. If your project runs on
-platforms other than Web, you can use [Feature tags](feature_tags.md#doc-feature-tags) to apply
+platforms other than Web, you can use [Feature tags](feature_tags.md) to apply
 low-end-oriented settings when running the project exported to Web.
 
 To speed up loading times on mobile devices, you should also
-[compile an optimized export template](../../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size)
+[compile an optimized export template](../../engine_details/development/compiling/optimizing_for_size.md)
 with unused features disabled. Depending on the features used by your project,
 this can reduce the size of the WebAssembly payload significantly,
 making it faster to download and initialize (even when cached).
@@ -90,15 +98,15 @@ platform. This **Sample** playback mode allows for low latency even when the
 project is exported without thread support, but it has several limitations:
 
 - AudioEffects are not supported.
-- [Reverberation and doppler](../audio/audio_streams.md#doc-audio-streams-reverb-buses) effects are not supported.
+- [Reverberation and doppler](../audio/audio_streams.md) effects are not supported.
 - Procedural audio generation is not supported.
 - Positional audio may not always work correctly depending on the node's properties.
 
 To use Godot's own audio playback system on the web platform, you can change the
 default playback mode using the **Audio > General > Default Playback Type.web**
 project setting, or change the **Playback Type** property to **Stream** on an
-[AudioStreamPlayer](../../classes/class_audiostreamplayer.md#class-audiostreamplayer), [AudioStreamPlayer2D](../../classes/class_audiostreamplayer2d.md#class-audiostreamplayer2d) or
-[AudioStreamPlayer3D](../../classes/class_audiostreamplayer3d.md#class-audiostreamplayer3d) node. This leads to increased latency
+AudioStreamPlayer, AudioStreamPlayer2D or
+AudioStreamPlayer3D node. This leads to increased latency
 (especially when thread support is disabled), but it allows the full suite
 of Godot's audio features to work.
 
@@ -110,13 +118,13 @@ game in the default browser for testing.
 
 If your project uses GDExtension, **Extension Support** needs to be enabled.
 
-If you plan to use [VRAM compression](../assets_pipeline/importing_images.md#doc-importing-images) make sure that
+If you plan to use [VRAM compression](../assets_pipeline/importing_images.md) make sure that
 **VRAM Texture Compression** is enabled for the targeted platforms (enabling
 both **For Desktop** and **For Mobile** will result in a bigger, but more
 compatible export).
 
 If a path to a **Custom HTML shell** file is given, it will be used instead of
-the default HTML page. See [Custom HTML page for Web export](../platform/web/customizing_html5_shell.md#doc-customizing-html5-shell).
+the default HTML page. See [Custom HTML page for Web export](../platform/web/customizing_html5_shell.md).
 
 **Head Include** is appended into the `<head>` element of the generated
 HTML page. This allows to, for example, load webfonts and third-party
@@ -127,7 +135,7 @@ If you want to use a fixed size instead regardless of the browser window size,
 change **Canvas Resize Policy** to **None**. This allows controlling the window
 size with custom JavaScript code in the HTML shell. You can also set it to
 **Project** to make it behave closer to a native export, according to the
-[project settings](../rendering/multiple_resolutions.md#doc-multiple-resolutions).
+[project settings](../rendering/multiple_resolutions.md).
 
 #### IMPORTANT
 Each project must generate their own HTML file. On export,
@@ -140,14 +148,14 @@ option.
 ### Thread and extension support
 
 If **Thread Support** is enabled, the exported project will be able to
-[make use of multithreading](../performance/using_multiple_threads.md#doc-using-multiple-threads) to improve
+[make use of multithreading](../performance/using_multiple_threads.md) to improve
 performance. This also allows for low-latency audio playback
 when the playback type is set to **Stream** (instead of the default **Sample**
 that is used in web exports). Enabling this feature requires the use of
 cross-origin isolation headers, which are described in the
 Serving the files section below.
 
-If **Extensions Support** is enabled, [GDExtensions](../../engine_details/engine_api/gdextension/what_is_gdextension.md#doc-what-is-gdextension)
+If **Extensions Support** is enabled, [GDExtensions](../../engine_details/engine_api/gdextension/what_is_gdextension.md)
 will be able to be loaded. Note that GDExtensions still need to be specifically
 compiled for the web platform to work. Like thread support, enabling this feature
 requires the use of cross-origin isolation headers.
@@ -223,12 +231,12 @@ Browsers do not allow arbitrarily **entering full screen**. The same goes for
 **capturing the cursor**. Instead, these actions have to occur as a response to
 a JavaScript input event. In Godot, this means entering full screen from within
 a pressed input event callback such as `_input` or `_unhandled_input`.
-Querying the [Input](../../classes/class_input.md#class-input) singleton is not sufficient, the relevant
+Querying the Input singleton is not sufficient, the relevant
 input event must currently be active.
 
 For the same reason, the full screen project setting doesn't work unless the
 engine is started from within a valid input event handler. This requires
-[customization of the HTML page](../platform/web/customizing_html5_shell.md#doc-customizing-html5-shell).
+[customization of the HTML page](../platform/web/customizing_html5_shell.md).
 
 ### Audio
 
@@ -258,9 +266,9 @@ Please note that audio effects aren't yet implemented for samples.
 
 Low-level networking is not implemented due to lacking support in browsers.
 
-Currently, only [HTTP client](../networking/http_client_class.md#doc-http-client-class),
-[HTTP requests](../networking/http_request_class.md#doc-http-request-class),
-[WebSocket (client)](../networking/websocket.md#doc-websocket) and [WebRTC](../networking/webrtc.md#doc-webrtc) are
+Currently, only [HTTP client](../networking/http_client_class.md),
+[HTTP requests](../networking/http_request_class.md),
+[WebSocket (client)](../networking/websocket.md) and [WebRTC](../networking/webrtc.md) are
 supported.
 
 The HTTP classes also have several restrictions on the HTML5 platform:
@@ -297,11 +305,11 @@ Requires a secure context.
 
 Exporting for the web generates several files to be served from a web server,
 including a default HTML page for presentation. A custom HTML file can be
-used, see [Custom HTML page for Web export](../platform/web/customizing_html5_shell.md#doc-customizing-html5-shell).
+used, see [Custom HTML page for Web export](../platform/web/customizing_html5_shell.md).
 
 #### WARNING
 Only when exporting with **Use Threads**, to ensure low audio latency and the
-ability to use [Thread](../../classes/class_thread.md#class-thread) in web exports, Godot 4 web exports use
+ability to use Thread in web exports, Godot 4 web exports use
 [SharedArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer).
 This requires a secure context,
 while also requiring the following CORS headers to be set when serving the files:
@@ -354,9 +362,34 @@ supported on your web server for further file size savings.
 **Hosts that don't provide on-the-fly compression:** itch.io, GitLab Pages
 ([supports manual gzip precompression](https://docs.gitlab.com/user/project/pages/introduction/#serving-compressed-assets))
 
+#### TIP
+The Godot repository includes a
+[Python script to host a local web server](https://raw.githubusercontent.com/godotengine/godot/master/platform/web/serve.py).
+This script is intended for testing the web editor, but it can also be used to test exported projects.
+
+Save the linked script to a file called `serve.py`, move this file to the
+folder containing the exported project's `index.html`, then run the
+following command in a command prompt within the same folder:
+
+```gdscript
+# You may need to replace `python` with `python3` on some platforms.
+python serve.py --root .
+```
+
+On Windows, you can open a command prompt in the current folder by holding
+`Shift` and right-clicking on empty space in Windows Explorer, then
+choosing **Open PowerShell window here**.
+
+This will serve the contents of the current folder and open the default web
+browser automatically.
+
+Note that for production use cases, this Python-based web server should not
+be used. Instead, you should use an established web server such as Apache or
+nginx.
+
 ## Interacting with the browser and JavaScript
 
-See the [dedicated page](../platform/web/javascript_bridge.md#doc-web-javascript-bridge) on how to interact
+See the [dedicated page](../platform/web/javascript_bridge.md) on how to interact
 with JavaScript and access some unique Web browser features.
 
 ## Environment variables
@@ -367,8 +400,8 @@ the export menu.
 
 #### HTML5 export environment variables
 
-| Export option               | Environment variable          |
-|-----------------------------|-------------------------------|
+| Export option | Environment variable |
+|---|---|
 | Encryption / Encryption Key | `GODOT_SCRIPT_ENCRYPTION_KEY` |
 
 ## Troubleshooting
@@ -391,6 +424,8 @@ next to the service worker that is currently registered, then reload the page.
 
 ![Unregistering the service worker in Chromium-based browsers' DevTools](img/exporting_for_web_reset_unregister_service_worker_chromium.webp)
 
+*Unregistering the service worker in Chromium-based browsers' DevTools*
+
 The procedure is similar in Firefox. Open developer tools by pressing
 `F12` or `Ctrl + Shift + I` (`Cmd + Option + I` on macOS),
 click on the Application tab in DevTools (it may be hidden behind a chevron
@@ -399,7 +434,9 @@ service worker that is currently registered, then reload the page.
 
 ![Unregistering the service worker in Firefox's DevTools](img/exporting_for_web_reset_unregister_service_worker_firefox.webp)
 
+*Unregistering the service worker in Firefox's DevTools*
+
 ## Export options
 
 You can find a full list of export options available in the
-[EditorExportPlatformWeb](../../classes/class_editorexportplatformweb.md#class-editorexportplatformweb) class reference.
+EditorExportPlatformWeb class reference.

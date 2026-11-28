@@ -1,6 +1,6 @@
 # Performance
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Exposes performance-related data.
 
@@ -18,15 +18,16 @@ You can add custom monitors using the add_custom_monitor() method. Custom monito
 
 ## Methods
 
-|                                                                                         | add_custom_monitor(id: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable), arguments: [Array](class_array.md#class-array) = [], type: MonitorType = 0)   |
-|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Variant](class_variant.md#class-variant)                                               | get_custom_monitor(id: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                        |
-| [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] | get_custom_monitor_names()                                                                                                                                                                                                                  |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)                    | get_custom_monitor_types()                                                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                                     | get_monitor(monitor: Monitor)                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                           | get_monitor_modification_time()                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                        | has_custom_monitor(id: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                        |
-|                                                                                         | remove_custom_monitor(id: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                  |
+| | |
+|---|---|
+| void | add_custom_monitor(id: StringName, callable: Callable, arguments: Array = [], type: MonitorType = 0) |
+| Variant | get_custom_monitor(id: StringName) |
+| Array[StringName] | get_custom_monitor_names() |
+| PackedInt32Array | get_custom_monitor_types() |
+| float | get_monitor(monitor: Monitor) const |
+| int | get_monitor_modification_time() |
+| bool | has_custom_monitor(id: StringName) |
+| void | remove_custom_monitor(id: StringName) |
 
 ---
 
@@ -106,7 +107,7 @@ The amount of render buffer memory used (in bytes). *Lower is better.*
 
 Monitor **PHYSICS_2D_ACTIVE_OBJECTS** = `17`
 
-Number of active [RigidBody2D](class_rigidbody2d.md#class-rigidbody2d) nodes in the game. *Lower is better.*
+Number of active RigidBody2D nodes in the game. *Lower is better.*
 
 Monitor **PHYSICS_2D_COLLISION_PAIRS** = `18`
 
@@ -118,7 +119,7 @@ Number of islands in the 2D physics engine. *Lower is better.*
 
 Monitor **PHYSICS_3D_ACTIVE_OBJECTS** = `20`
 
-Number of active [RigidBody3D](class_rigidbody3d.md#class-rigidbody3d) and [VehicleBody3D](class_vehiclebody3d.md#class-vehiclebody3d) nodes in the game. *Lower is better.*
+Number of active RigidBody3D and VehicleBody3D nodes in the game. *Lower is better.*
 
 Monitor **PHYSICS_3D_COLLISION_PAIRS** = `21`
 
@@ -130,47 +131,47 @@ Number of islands in the 3D physics engine. *Lower is better.*
 
 Monitor **AUDIO_OUTPUT_LATENCY** = `23`
 
-Output latency of the [AudioServer](class_audioserver.md#class-audioserver). Equivalent to calling [AudioServer.get_output_latency()](class_audioserver.md#class-audioserver-method-get-output-latency), it is not recommended to call this every frame.
+Output latency of the AudioServer. Equivalent to calling AudioServer.get_output_latency(), it is not recommended to call this every frame.
 
 Monitor **NAVIGATION_ACTIVE_MAPS** = `24`
 
-Number of active navigation maps in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d). This also includes the empty default navigation maps created by [World2D](class_world2d.md#class-world2d) and [World3D](class_world3d.md#class-world3d) instances.
+Number of active navigation maps in NavigationServer2D and NavigationServer3D. This also includes the empty default navigation maps created by World2D and World3D instances.
 
 Monitor **NAVIGATION_REGION_COUNT** = `25`
 
-Number of active navigation regions in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation regions in NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_AGENT_COUNT** = `26`
 
-Number of active navigation agents processing avoidance in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation agents processing avoidance in NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_LINK_COUNT** = `27`
 
-Number of active navigation links in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation links in NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_POLYGON_COUNT** = `28`
 
-Number of navigation mesh polygons in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of navigation mesh polygons in NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_EDGE_COUNT** = `29`
 
-Number of navigation mesh polygon edges in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of navigation mesh polygon edges in NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_EDGE_MERGE_COUNT** = `30`
 
-Number of navigation mesh polygon edges that were merged due to edge key overlap in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of navigation mesh polygon edges that were merged due to edge key overlap in NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_EDGE_CONNECTION_COUNT** = `31`
 
-Number of polygon edges that are considered connected by edge proximity [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of polygon edges that are considered connected by edge proximity NavigationServer2D and NavigationServer3D.
 
 Monitor **NAVIGATION_EDGE_FREE_COUNT** = `32`
 
-Number of navigation mesh polygon edges that could not be merged in [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d). The edges still may be connected by edge proximity or with links.
+Number of navigation mesh polygon edges that could not be merged in NavigationServer2D and NavigationServer3D. The edges still may be connected by edge proximity or with links.
 
 Monitor **NAVIGATION_OBSTACLE_COUNT** = `33`
 
-Number of active navigation obstacles in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation obstacles in the NavigationServer2D and NavigationServer3D.
 
 Monitor **PIPELINE_COMPILATIONS_CANVAS** = `34`
 
@@ -194,83 +195,83 @@ Number of pipeline compilations that were triggered to optimize the current scen
 
 Monitor **NAVIGATION_2D_ACTIVE_MAPS** = `39`
 
-Number of active navigation maps in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d). This also includes the empty default navigation maps created by [World2D](class_world2d.md#class-world2d) instances.
+Number of active navigation maps in the NavigationServer2D. This also includes the empty default navigation maps created by World2D instances.
 
 Monitor **NAVIGATION_2D_REGION_COUNT** = `40`
 
-Number of active navigation regions in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of active navigation regions in the NavigationServer2D.
 
 Monitor **NAVIGATION_2D_AGENT_COUNT** = `41`
 
-Number of active navigation agents processing avoidance in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of active navigation agents processing avoidance in the NavigationServer2D.
 
 Monitor **NAVIGATION_2D_LINK_COUNT** = `42`
 
-Number of active navigation links in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of active navigation links in the NavigationServer2D.
 
 Monitor **NAVIGATION_2D_POLYGON_COUNT** = `43`
 
-Number of navigation mesh polygons in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of navigation mesh polygons in the NavigationServer2D.
 
 Monitor **NAVIGATION_2D_EDGE_COUNT** = `44`
 
-Number of navigation mesh polygon edges in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of navigation mesh polygon edges in the NavigationServer2D.
 
 Monitor **NAVIGATION_2D_EDGE_MERGE_COUNT** = `45`
 
-Number of navigation mesh polygon edges that were merged due to edge key overlap in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of navigation mesh polygon edges that were merged due to edge key overlap in the NavigationServer2D.
 
 Monitor **NAVIGATION_2D_EDGE_CONNECTION_COUNT** = `46`
 
-Number of polygon edges that are considered connected by edge proximity [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of polygon edges that are considered connected by edge proximity NavigationServer2D.
 
 Monitor **NAVIGATION_2D_EDGE_FREE_COUNT** = `47`
 
-Number of navigation mesh polygon edges that could not be merged in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d). The edges still may be connected by edge proximity or with links.
+Number of navigation mesh polygon edges that could not be merged in the NavigationServer2D. The edges still may be connected by edge proximity or with links.
 
 Monitor **NAVIGATION_2D_OBSTACLE_COUNT** = `48`
 
-Number of active navigation obstacles in the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d).
+Number of active navigation obstacles in the NavigationServer2D.
 
 Monitor **NAVIGATION_3D_ACTIVE_MAPS** = `49`
 
-Number of active navigation maps in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d). This also includes the empty default navigation maps created by [World3D](class_world3d.md#class-world3d) instances.
+Number of active navigation maps in the NavigationServer3D. This also includes the empty default navigation maps created by World3D instances.
 
 Monitor **NAVIGATION_3D_REGION_COUNT** = `50`
 
-Number of active navigation regions in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation regions in the NavigationServer3D.
 
 Monitor **NAVIGATION_3D_AGENT_COUNT** = `51`
 
-Number of active navigation agents processing avoidance in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation agents processing avoidance in the NavigationServer3D.
 
 Monitor **NAVIGATION_3D_LINK_COUNT** = `52`
 
-Number of active navigation links in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation links in the NavigationServer3D.
 
 Monitor **NAVIGATION_3D_POLYGON_COUNT** = `53`
 
-Number of navigation mesh polygons in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of navigation mesh polygons in the NavigationServer3D.
 
 Monitor **NAVIGATION_3D_EDGE_COUNT** = `54`
 
-Number of navigation mesh polygon edges in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of navigation mesh polygon edges in the NavigationServer3D.
 
 Monitor **NAVIGATION_3D_EDGE_MERGE_COUNT** = `55`
 
-Number of navigation mesh polygon edges that were merged due to edge key overlap in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of navigation mesh polygon edges that were merged due to edge key overlap in the NavigationServer3D.
 
 Monitor **NAVIGATION_3D_EDGE_CONNECTION_COUNT** = `56`
 
-Number of polygon edges that are considered connected by edge proximity [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of polygon edges that are considered connected by edge proximity NavigationServer3D.
 
 Monitor **NAVIGATION_3D_EDGE_FREE_COUNT** = `57`
 
-Number of navigation mesh polygon edges that could not be merged in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d). The edges still may be connected by edge proximity or with links.
+Number of navigation mesh polygon edges that could not be merged in the NavigationServer3D. The edges still may be connected by edge proximity or with links.
 
 Monitor **NAVIGATION_3D_OBSTACLE_COUNT** = `58`
 
-Number of active navigation obstacles in the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Number of active navigation obstacles in the NavigationServer3D.
 
 Monitor **MONITOR_MAX** = `59`
 
@@ -300,7 +301,7 @@ Monitor output is formatted as a percentage. Submitted values should represent a
 
 ## Method Descriptions
 
- **add_custom_monitor**(id: [StringName](class_stringname.md#class-stringname), callable: [Callable](class_callable.md#class-callable), arguments: [Array](class_array.md#class-array) = [], type: MonitorType = 0)
+void **add_custom_monitor**(id: StringName, callable: Callable, arguments: Array = [], type: MonitorType = 0)
 
 Adds a custom monitor with the name `id`. You can specify the category of the monitor using slash delimiters in `id` (for example: `"Game/NumberOfNPCs"`). If there is more than one slash delimiter, then the default category is used. The default category is `"Custom"`. Prints an error if given `id` is already present.
 
@@ -361,25 +362,25 @@ Callables are called with arguments supplied in argument array.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_custom_monitor**(id: [StringName](class_stringname.md#class-stringname))
+Variant **get_custom_monitor**(id: StringName)
 
 Returns the value of custom monitor with given `id`. The callable is called to get the value of custom monitor. See also has_custom_monitor(). Prints an error if the given `id` is absent.
 
 ---
 
-[Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] **get_custom_monitor_names**()
+Array[StringName] **get_custom_monitor_names**()
 
-Returns the names of active custom monitors in an [Array](class_array.md#class-array).
-
----
-
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **get_custom_monitor_types**()
-
-Returns the MonitorType values of active custom monitors in an [Array](class_array.md#class-array).
+Returns the names of active custom monitors in an Array.
 
 ---
 
-[float](class_float.md#class-float) **get_monitor**(monitor: Monitor)
+PackedInt32Array **get_custom_monitor_types**()
+
+Returns the MonitorType values of active custom monitors in an Array.
+
+---
+
+float **get_monitor**(monitor: Monitor) const
 
 Returns the value of one of the available built-in monitors. You should provide one of the Monitor constants as the argument, like this:
 
@@ -399,18 +400,18 @@ See get_custom_monitor() to query custom performance monitors' values.
 
 ---
 
-[int](class_int.md#class-int) **get_monitor_modification_time**()
+int **get_monitor_modification_time**()
 
-Returns the last tick in which custom monitor was added/removed (in microseconds since the engine started). This is set to [Time.get_ticks_usec()](class_time.md#class-time-method-get-ticks-usec) when the monitor is updated.
+Returns the last tick in which custom monitor was added/removed (in microseconds since the engine started). This is set to Time.get_ticks_usec() when the monitor is updated.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_custom_monitor**(id: [StringName](class_stringname.md#class-stringname))
+bool **has_custom_monitor**(id: StringName)
 
 Returns `true` if custom monitor with the given `id` is present, `false` otherwise.
 
 ---
 
- **remove_custom_monitor**(id: [StringName](class_stringname.md#class-stringname))
+void **remove_custom_monitor**(id: StringName)
 
 Removes the custom monitor with given `id`. Prints an error if the given `id` is already absent.

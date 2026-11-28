@@ -7,7 +7,7 @@ and much more.
 ## Basic rectangle blitting
 
 The most basic operation on a drawable texture is
-[blit_rect()](../../classes/class_drawabletexture2d.md#class-drawabletexture2d-method-blit-rect).
+blit_rect().
 Blitting (copying) the whole of one texture into the given rectangle on the `DrawableTexture`.
 
 ```gdscript
@@ -37,7 +37,7 @@ all the mipmap layers, you should draw to the texture, then call
 ## Blend modes and texture blit shaders
 
 The drawing process for `blit_rect()` and DrawableTextures is governed by a
-[texture blit shader](../shaders/shader_reference/texture_blit_shader.md#doc-texture-blit-shader). Even when the user does
+[texture blit shader](../shaders/shader_reference/texture_blit_shader.md). Even when the user does
 not supply one, the engine has a default texture blit shader it uses.
 
 ```glsl
@@ -69,7 +69,7 @@ engine defaults to `blend_mix` if no blend mode is specified in
 The premultiplied alpha blend mode is *not* supported here.
 
 It is also possible to use a different blend mode than the one specified in the shader.
-To do so, you can instantiate and pass in a new [BlitMaterial](../../classes/class_blitmaterial.md#class-blitmaterial)
+To do so, you can instantiate and pass in a new BlitMaterial
 in the script.
 
 ```gdscript
@@ -89,7 +89,7 @@ same texture.
 
 ## Using multiple blits in a single texture
 
-DrawableTextures also have a [blit_rect_multi()](../../classes/class_drawabletexture2d.md#class-drawabletexture2d-method-blit-rect-multi)
+DrawableTextures also have a blit_rect_multi()
 method, which allows for up to 4 inputs and outputs in the same step.
 
 ```gdscript
@@ -116,7 +116,7 @@ One of the most intuitive uses for DrawableTextures is for, well, drawing!
 For this example, we're going to start a new project, and create
 a new UI scene with a Control node at its root.
 
-Next, you'll need to create a [TextureRect](../../classes/class_texturerect.md#class-texturerect) node, which is going to
+Next, you'll need to create a TextureRect node, which is going to
 be our user's canvas. Size it appropriately for your screen, and then attach a
 new script to it. The start of this script should initialize the TextureRect's
 texture to a new DrawableTexture.
@@ -168,7 +168,7 @@ if event is InputEventMouseMotion and drawing:
 ```
 
 The drawing now looks much more natural and colorful. To further customize this,
-you could connect a [ColorPickerButton](../../classes/class_colorpickerbutton.md#class-colorpickerbutton) node to the script to store
+you could connect a ColorPickerButton node to the script to store
 the user's color choice for the `modulate` parameter of `blit_rect()`. You
 could also store a brush size variable, give the user a way to adjust it, and
 incorporate it into the rectangle calculation so the user can draw larger or

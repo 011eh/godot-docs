@@ -15,7 +15,7 @@ that the screen resolution has changed and the controls need to be
 re-positioned. Some will need to follow the bottom of the screen, others
 the top of the screen, or maybe the right or left margins.
 
-![image](img/anchors.png)
+![](img/anchors.png)
 
 This is done by editing the *anchor offsets* of controls, which behave similar
 to a margin. To access these settings, you will first need to select the *Custom*
@@ -26,7 +26,7 @@ to the respective edges of the control. By default, all of
 them represent a distance in pixels relative to the top-left corner of
 the parent control or (in case there is no parent control) the viewport.
 
-![image](img/offset.webp)
+![](img/offset.webp)
 
 So to make the control wider you can make the right offset larger and/or
 make the left offset smaller. This lets you set the exact placement
@@ -46,7 +46,7 @@ anchor point, you must change the offset value to be negative.
 For example: when horizontal anchors are changed to `1.0`, the offset values
 become relative to the top-right corner of the parent control or viewport.
 
-![image](img/offset_end.webp)
+![](img/offset_end.webp)
 
 Adjusting the two horizontal or the two vertical anchors to different
 values will make the control change size when the parent control does.
@@ -55,7 +55,7 @@ parent's bottom-right, while the top-left control offsets are still
 anchored to the top-left of the parent, so when re-sizing the parent,
 the control will always cover it, leaving a 20 pixel offset:
 
-![image](img/offset_around.webp)
+![](img/offset_around.webp)
 
 ## Centering a control
 
@@ -110,4 +110,4 @@ Instead of manually adjusting the offset and anchor values, you can use the
 toolbar's Anchor menu, above the viewport. Besides centering, it gives you many
 options to align and resize control nodes.
 
-![image](img/anchor_presets.webp)
+![](img/anchor_presets.webp)

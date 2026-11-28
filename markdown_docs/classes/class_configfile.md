@@ -1,12 +1,12 @@
 # ConfigFile
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Helper class to handle INI-style files.
 
 ## Description
 
-This helper class can be used to store [Variant](class_variant.md#class-variant) values on the filesystem using INI-style formatting. The stored values are identified by a section and a key:
+This helper class can be used to store Variant values on the filesystem using INI-style formatting. The stored values are identified by a section and a key:
 
 ```text
 [section]
@@ -109,139 +109,140 @@ ConfigFiles can also contain manually written comment lines starting with a semi
 
 ## Methods
 
-|                                                                         | clear()                                                                                                                                                                |
-|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)                                  | encode_to_text()                                                                                                                                              |
-|                                                                         | erase_section(section: [String](class_string.md#class-string))                                                                                                 |
-|                                                                         | erase_section_key(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string))                                            |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_section_keys(section: [String](class_string.md#class-string))                                                                                           |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_sections()                                                                                                                                                  |
-| [Variant](class_variant.md#class-variant)                               | get_value(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string), default: [Variant](class_variant.md#class-variant) = null) |
-| [bool](class_bool.md#class-bool)                                        | has_section(section: [String](class_string.md#class-string))                                                                                                     |
-| [bool](class_bool.md#class-bool)                                        | has_section_key(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string))                                                |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | load(path: [String](class_string.md#class-string))                                                                                                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | load_encrypted(path: [String](class_string.md#class-string), key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                          |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | load_encrypted_pass(path: [String](class_string.md#class-string), password: [String](class_string.md#class-string))                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | parse(data: [String](class_string.md#class-string))                                                                                                                    |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | save(path: [String](class_string.md#class-string))                                                                                                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | save_encrypted(path: [String](class_string.md#class-string), key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                          |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | save_encrypted_pass(path: [String](class_string.md#class-string), password: [String](class_string.md#class-string))                                      |
-|                                                                         | set_value(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string), value: [Variant](class_variant.md#class-variant))          |
+| | |
+|---|---|
+| void | clear() |
+| String | encode_to_text() const |
+| void | erase_section(section: String) |
+| void | erase_section_key(section: String, key: String) |
+| PackedStringArray | get_section_keys(section: String) const |
+| PackedStringArray | get_sections() const |
+| Variant | get_value(section: String, key: String, default: Variant = null) const |
+| bool | has_section(section: String) const |
+| bool | has_section_key(section: String, key: String) const |
+| Error | load(path: String) |
+| Error | load_encrypted(path: String, key: PackedByteArray) |
+| Error | load_encrypted_pass(path: String, password: String) |
+| Error | parse(data: String) |
+| Error | save(path: String) |
+| Error | save_encrypted(path: String, key: PackedByteArray) |
+| Error | save_encrypted_pass(path: String, password: String) |
+| void | set_value(section: String, key: String, value: Variant) |
 
 ---
 
 ## Method Descriptions
 
- **clear**()
+void **clear**()
 
 Removes the entire contents of the config.
 
 ---
 
-[String](class_string.md#class-string) **encode_to_text**()
+String **encode_to_text**() const
 
 Obtain the text version of this config file (the same text that would be written to a file).
 
 ---
 
- **erase_section**(section: [String](class_string.md#class-string))
+void **erase_section**(section: String)
 
 Deletes the specified section along with all the key-value pairs inside. Raises an error if the section does not exist.
 
 ---
 
- **erase_section_key**(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string))
+void **erase_section_key**(section: String, key: String)
 
 Deletes the specified key in a section. Raises an error if either the section or the key do not exist.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_section_keys**(section: [String](class_string.md#class-string))
+PackedStringArray **get_section_keys**(section: String) const
 
 Returns an array of all defined key identifiers in the specified section. Raises an error and returns an empty array if the section does not exist.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_sections**()
+PackedStringArray **get_sections**() const
 
 Returns an array of all defined section identifiers.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_value**(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string), default: [Variant](class_variant.md#class-variant) = null)
+Variant **get_value**(section: String, key: String, default: Variant = null) const
 
 Returns the current value for the specified section and key. If either the section or the key do not exist, the method returns the fallback `default` value. If `default` is not specified or set to `null`, an error is also raised.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_section**(section: [String](class_string.md#class-string))
+bool **has_section**(section: String) const
 
 Returns `true` if the specified section exists.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_section_key**(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string))
+bool **has_section_key**(section: String, key: String) const
 
 Returns `true` if the specified section-key pair exists.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **load**(path: [String](class_string.md#class-string))
+Error **load**(path: String)
 
 Loads the config file specified as a parameter. The file's contents are parsed and loaded in the **ConfigFile** object which the method was called on.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **load_encrypted**(path: [String](class_string.md#class-string), key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **load_encrypted**(path: String, key: PackedByteArray)
 
 Loads the encrypted config file specified as a parameter, using the provided `key` to decrypt it. The file's contents are parsed and loaded in the **ConfigFile** object which the method was called on.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **load_encrypted_pass**(path: [String](class_string.md#class-string), password: [String](class_string.md#class-string))
+Error **load_encrypted_pass**(path: String, password: String)
 
 Loads the encrypted config file specified as a parameter, using the provided `password` to decrypt it. The file's contents are parsed and loaded in the **ConfigFile** object which the method was called on.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **parse**(data: [String](class_string.md#class-string))
+Error **parse**(data: String)
 
 Parses the passed string as the contents of a config file. The string is parsed and loaded in the ConfigFile object which the method was called on.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save**(path: [String](class_string.md#class-string))
+Error **save**(path: String)
 
 Saves the contents of the **ConfigFile** object to the file specified as a parameter. The output file uses an INI-style structure.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save_encrypted**(path: [String](class_string.md#class-string), key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **save_encrypted**(path: String, key: PackedByteArray)
 
 Saves the contents of the **ConfigFile** object to the AES-256 encrypted file specified as a parameter, using the provided `key` to encrypt it. The output file uses an INI-style structure.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save_encrypted_pass**(path: [String](class_string.md#class-string), password: [String](class_string.md#class-string))
+Error **save_encrypted_pass**(path: String, password: String)
 
 Saves the contents of the **ConfigFile** object to the AES-256 encrypted file specified as a parameter, using the provided `password` to encrypt it. The output file uses an INI-style structure.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the other [Error](class_@globalscope.md#enum-globalscope-error) values if the operation failed.
+Returns @GlobalScope.OK on success, or one of the other Error values if the operation failed.
 
 ---
 
- **set_value**(section: [String](class_string.md#class-string), key: [String](class_string.md#class-string), value: [Variant](class_variant.md#class-variant))
+void **set_value**(section: String, key: String, value: Variant)
 
 Assigns a value to the specified key of the specified section. If either the section or the key do not exist, they are created. Passing a `null` value deletes the specified key if it exists, and deletes the section if it ends up empty once the key has been removed.

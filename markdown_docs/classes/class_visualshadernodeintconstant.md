@@ -1,6 +1,6 @@
 # VisualShaderNodeIntConstant
 
-**Inherits:** [VisualShaderNodeConstant](class_visualshadernodeconstant.md#class-visualshadernodeconstant) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeConstant **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A scalar integer constant to be used within the visual shader graph.
 
@@ -10,16 +10,17 @@ Translated to `int` in the shader language.
 
 ## Properties
 
-| [int](class_int.md#class-int)   | constant   | `0`   |
-|---------------------------------|--------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | constant | `0` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **constant** = `0`
+int **constant** = `0`
 
--  **set_constant**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_constant**()
+- void **set_constant**(value: int)
+- int **get_constant**()
 
 An integer constant which represents a state of this node.

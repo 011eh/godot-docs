@@ -23,11 +23,11 @@ precise playback timing.
 
 ## Using the system clock to sync
 
-As mentioned before, If you call [AudioStreamPlayer.play()](../../classes/class_audiostreamplayer.md#class-audiostreamplayer-method-play), sound will not begin immediately, but when the audio thread processes the next chunk.
+As mentioned before, If you call AudioStreamPlayer.play(), sound will not begin immediately, but when the audio thread processes the next chunk.
 
-This delay can't be avoided but it can be estimated by calling [AudioServer.get_time_to_next_mix()](../../classes/class_audioserver.md#class-audioserver-method-get-time-to-next-mix).
+This delay can't be avoided but it can be estimated by calling AudioServer.get_time_to_next_mix().
 
-The output latency (what happens after the mix) can also be estimated by calling [AudioServer.get_output_latency()](../../classes/class_audioserver.md#class-audioserver-method-get-output-latency).
+The output latency (what happens after the mix) can also be estimated by calling AudioServer.get_output_latency().
 
 Add these two and it's possible to guess almost exactly when sound or music will begin playing in the speakers during  *\_process()*:
 
@@ -81,9 +81,9 @@ For a rhythm game where a song begins and ends after a few minutes, this approac
 
 ## Using the sound hardware clock to sync
 
-Using [AudioStreamPlayer.get_playback_position()](../../classes/class_audiostreamplayer.md#class-audiostreamplayer-method-get-playback-position) to obtain the current position for the song sounds ideal, but it's not that useful as-is. This value will increment in chunks (every time the audio callback mixed a block of sound), so many calls can return the same value. Added to this, the value will be out of sync with the speakers too because of the previously mentioned reasons.
+Using AudioStreamPlayer.get_playback_position() to obtain the current position for the song sounds ideal, but it's not that useful as-is. This value will increment in chunks (every time the audio callback mixed a block of sound), so many calls can return the same value. Added to this, the value will be out of sync with the speakers too because of the previously mentioned reasons.
 
-To compensate for the "chunked" output, there is a function that can help: [AudioServer.get_time_since_last_mix()](../../classes/class_audioserver.md#class-audioserver-method-get-time-since-last-mix).
+To compensate for the "chunked" output, there is a function that can help: AudioServer.get_time_since_last_mix().
 
 Adding the return value from this function to *get_playback_position()* increases precision:
 

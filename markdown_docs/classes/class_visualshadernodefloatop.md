@@ -1,6 +1,6 @@
 # VisualShaderNodeFloatOp
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A floating-point scalar operator to be used within the visual shader graph.
 
@@ -10,8 +10,9 @@ Applies operator to two floating-point inputs: `a` and `b`.
 
 ## Properties
 
-| Operator   | operator   | `0`   |
-|------------------------------------------------------|----------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Operator | operator | `0` |
 
 ---
 
@@ -69,7 +70,7 @@ Represents the size of the Operator enum.
 
 Operator **operator** = `0`
 
--  **set_operator**(value: Operator)
+- void **set_operator**(value: Operator)
 - Operator **get_operator**()
 
 An operator to be applied to the inputs.

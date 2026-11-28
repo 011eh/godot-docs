@@ -1,12 +1,12 @@
 # AudioEffectHighPassFilter
 
-**Inherits:** [AudioEffectFilter](class_audioeffectfilter.md#class-audioeffectfilter) **<** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffectFilter **<** AudioEffect **<** Resource **<** RefCounted **<** Object
 
 Adds a high-pass filter to an audio bus.
 
 ## Description
 
-A "high-pass" filter attenuates frequencies lower than [AudioEffectFilter.cutoff_hz](class_audioeffectfilter.md#class-audioeffectfilter-property-cutoff-hz) and allows higher frequencies to pass unchanged.
+A "high-pass" filter attenuates frequencies lower than AudioEffectFilter.cutoff_hz and allows higher frequencies to pass unchanged.
 
 This filter can be used to remove "strength" from a sound, and give low-end space for basses and impact sounds.
 

@@ -21,12 +21,12 @@ demo project.
 
 ## Label3D
 
-![image](img/label_3d.png)
+![](img/label_3d.png)
 
 Label3D behaves like a Label node, but in 3D space. Unlike the Label node, this
 Label3D node does **not** inherit properties of a GUI theme. However, its look
 remains customizable and uses the same font subresource as Control nodes
-(including support for  font
+(including support for MSDF font
 rendering).
 
 ### Advantages
@@ -36,12 +36,12 @@ rendering).
   (re)generate, especially for long text. This can avoid stuttering during
   gameplay on low-end CPUs or mobile.
 - Label3D can use bitmap fonts and dynamic fonts (with and without
-   or mipmaps). This makes it
+  MSDF or mipmaps). This makes it
   more flexible on that aspect compared to TextMesh, especially for rendering
   fonts with self-intersecting outlines or colored fonts (emoji).
 
 #### SEE ALSO
-See [Using Fonts](../ui/gui_using_fonts.md#doc-gui-using-fonts) for guidelines on configuring font imports.
+See [Using Fonts](../ui/gui_using_fonts.md) for guidelines on configuring font imports.
 
 ### Limitations
 
@@ -58,16 +58,16 @@ Cut**, at the cost of less smooth text rendering. The **Opaque Pre-Pass**
 transparency mode can preserve text smoothness while allowing the Label3D to
 cast shadows, but some transparency sorting issues will remain.
 
-See [Transparency sorting](3d_rendering_limitations.md#doc-3d-rendering-limitations-transparency-sorting)
+See [Transparency sorting](3d_rendering_limitations.md)
 section in the 3D rendering limitations page for more information.
 
 Text rendering quality can also suffer when the Label3D is viewed at a distance. To improve
-text rendering quality, [enable mipmaps on the font](../ui/gui_using_fonts.md#doc-using-fonts-mipmaps) or
-[switch the font to use MSDF rendering](../ui/gui_using_fonts.md#doc-using-fonts-msdf).
+text rendering quality, [enable mipmaps on the font](../ui/gui_using_fonts.md) or
+[switch the font to use MSDF rendering](../ui/gui_using_fonts.md).
 
 ## TextMesh
 
-![image](img/text_mesh.png)
+![](img/text_mesh.png)
 
 The TextMesh resource has similarities to Label3D. They both display text in a
 3D scene, and will use the same font subresource. However, instead of generating
@@ -79,7 +79,7 @@ also have a material applied to it (including custom shaders).
 Here is an example of a texture and how it's applied to the mesh. You can use
 the texture below as a reference for the generated mesh's UV map:
 
-![image](img/text_mesh_texture.png)![image](img/text_mesh_textured.png)
+![](img/text_mesh_texture.png)![](img/text_mesh_textured.png)
 
 ### Advantages
 
@@ -104,13 +104,13 @@ There are some limitations to TextMesh:
 - Antialiasing the text rendering requires a full-scene antialiasing method to
   be enabled such as MSAA, FXAA and temporal antialiasing (TAA). If no
   antialiasing method is enabled, text will appear grainy, especially at a
-  distance. See [3D antialiasing](3d_antialiasing.md#doc-3d-antialiasing) for more information.
+  distance. See [3D antialiasing](3d_antialiasing.md) for more information.
 
 ## Projected Label node (or any other Control)
 
 There is a last solution that is more complex to set up, but provides the most
 flexibility: projecting a 2D node onto 3D space. This can be achieved using the
-return value of [unproject_position](../../classes/class_camera3d.md#class-camera3d-method-unproject-position)
+return value of unproject_position
 method on a Camera3D node in a script's `_process()` function. This return value
 should then be used to set the `position` property of a Control node.
 

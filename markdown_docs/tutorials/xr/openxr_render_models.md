@@ -37,7 +37,7 @@ to prevent clipping of the fingers.
 
 ## OpenXR Render models node
 
-The [OpenXRRenderModelManager](../../classes/class_openxrrendermodelmanager.md#class-openxrrendermodelmanager)
+The OpenXRRenderModelManager
 node can be used to automate most of the render models functionality.
 This node keeps track of the active render models currently made
 available by the XR runtime.
@@ -45,17 +45,17 @@ available by the XR runtime.
 It will create child nodes for each active render model resulting in
 that render model being displayed.
 
-This node must have an [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node as an
+This node must have an XROrigin3D node as an
 ancestor.
 
 If `tracker` is set to `Any` our node will show all render models
 currently being tracked. In this scenario this node must be a direct
-child of our [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
+child of our XROrigin3D node.
 
 If `tracker` is set to `None set` our node will only show render
 models for which no tracker has been identified. In this scenario this
 node must also be a direct child of our
-[XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
+XROrigin3D node.
 
 If `tracker` is set to `Left Hand` or `Right Hand` our node will
 only show render models related to our left or right hand respectively.
@@ -70,7 +70,7 @@ You should always test this as this will lead to unwanted behavior.
 
 In this scenario we can also specify an action for a pose in the action map
 by setting the `make_local_to_pose` property to the pose action.
-Use this in combination with an [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d)
+Use this in combination with an XRController3D
 node that is using the same pose and you can now add a layer that allows
 you to deviate from the tracked position of both your controller and the
 related render model (see example below).
@@ -88,10 +88,10 @@ This falls beyond the scope of this documentation.
 You can download [our render models demo](https://github.com/godotengine/godot-demo-projects/tree/master/xr/openxr_render_models)
 which implements the setup described below.
 
-![image](img/openxr_render_models_setup.webp)
+![](img/openxr_render_models_setup.webp)
 
-In this setup we find an [OpenXRRenderModelManager](../../classes/class_openxrrendermodelmanager.md#class-openxrrendermodelmanager)
-node directly underneath our [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
+In this setup we find an OpenXRRenderModelManager
+node directly underneath our XROrigin3D node.
 On this node our `target` property is set to `None set` and will handle
 showing all render models that are currently not related to our left or
 right hand controllers.
@@ -99,7 +99,7 @@ right hand controllers.
 We then see the same setup for our left and right hand so we'll focus on
 just the left hand.
 
-We have an [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) that will track the
+We have an XRController3D that will track the
 location of our hand.
 
 #### NOTE
@@ -108,7 +108,7 @@ arguably more suitable and predictable however it is not supported
 by all XR runtimes. See the hand tracking demo project for a
 solution to switching between these poses based on what is supported.
 
-As a child of the node we have an [AnimatableBody3D](../../classes/class_animatablebody3d.md#class-animatablebody3d)
+As a child of the node we have an AnimatableBody3D
 node that follows the tracked location of the hand **but** will interact
 with physics objects to stop the player's hand from going through walls etc.
 This node has a collision shape that encapsulates the hand.
@@ -142,7 +142,7 @@ func _physics_process(_delta):
     move_and_collide(dest_transform.origin - global_position)
 ```
 
-Finally we see another [OpenXRRenderModelManager](../../classes/class_openxrrendermodelmanager.md#class-openxrrendermodelmanager)
+Finally we see another OpenXRRenderModelManager
 node, this one with `target` set to the appropriate hand and
 `make_local_to_pose` set to the correct pose.
 This will ensure that the render models related to this hand are properly
@@ -154,7 +154,7 @@ shown and offset if our collision handler has altered the location.
 
 ## Render model node
 
-The [OpenXRRenderModel](../../classes/class_openxrrendermodel.md#class-openxrrendermodel) node implements
+The OpenXRRenderModel node implements
 all the logic to display and position a given render model provided by
 the render models API.
 
@@ -177,7 +177,7 @@ you can connect to the `render_model_top_level_path_changes` signal
 and react to these changes.
 
 Depending on your setup of the
-[OpenXRRenderModelManager](../../classes/class_openxrrendermodelmanager.md#class-openxrrendermodelmanager) nodes,
+OpenXRRenderModelManager nodes,
 render models will be removed or added as their top level path changes.
 
 ## Backend access
@@ -187,7 +187,7 @@ for us but it is possible to interact with the data that drives
 this directly and create your own implementation.
 
 For this you can access the
-[OpenXRRenderModelExtension](../../classes/class_openxrrendermodelextension.md#class-openxrrendermodelextension)
+OpenXRRenderModelExtension
 singleton.
 
 This object also lets you query whether render models are
@@ -218,15 +218,15 @@ below:
 
 #### Render modele extension functions
 
-| Function                                   | Description                                                                                                                                                        |
-|--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| render_model_get_all                       | Provides an array of RIDs for all render models<br/>that are being tracked.                                                                                        |
-| render_model_new_scene_instance            | Provides a new scene that contains all meshes<br/>needed to display the render model.                                                                              |
-| render_model_get_subaction_paths           | Provides a list of subaction paths from your<br/>action map related to this render mode.                                                                           |
-| render_model_get_top_level_path            | Returns the top level path associated with this<br/>render model (if any).<br/>Use the `render_model_top_level_path_changed`<br/>signal to react to this changing. |
-| render_model_get_confidence                | Returns the tracking confidence for the tracking<br/>data for this render model.                                                                                   |
-| render_model_get_root_transform            | Returns the root transform for this render model<br/>within our current reference space. This can be<br/>used to place the render model in space.                  |
-| render_model_get_animatable_node_count     | Returns the number of nodes in our render model<br/>scene that can be animated                                                                                     |
-| render_model_get_animatable_node_name      | Returns the name of the node that we can animate.<br/>Note that this node can be any number of levels<br/>deep within the scene.                                   |
-| render_model_is_animatable_node_visible    | Returns true if this animatable node should be<br/>visible                                                                                                         |
-| render_model_get_animatable_node_transform | Returns the transform for this animatable node.<br/>This is a local transform that can be directly<br/>applied.                                                    |
+| Function | Description |
+|---|---|
+| render_model_get_all | Provides an array of RIDs for all render models<br/>that are being tracked. |
+| render_model_new_scene_instance | Provides a new scene that contains all meshes<br/>needed to display the render model. |
+| render_model_get_subaction_paths | Provides a list of subaction paths from your<br/>action map related to this render mode. |
+| render_model_get_top_level_path | Returns the top level path associated with this<br/>render model (if any).<br/>Use the `render_model_top_level_path_changed`<br/>signal to react to this changing. |
+| render_model_get_confidence | Returns the tracking confidence for the tracking<br/>data for this render model. |
+| render_model_get_root_transform | Returns the root transform for this render model<br/>within our current reference space. This can be<br/>used to place the render model in space. |
+| render_model_get_animatable_node_count | Returns the number of nodes in our render model<br/>scene that can be animated |
+| render_model_get_animatable_node_name | Returns the name of the node that we can animate.<br/>Note that this node can be any number of levels<br/>deep within the scene. |
+| render_model_is_animatable_node_visible | Returns true if this animatable node should be<br/>visible |
+| render_model_get_animatable_node_transform | Returns the transform for this animatable node.<br/>This is a local transform that can be directly<br/>applied. |

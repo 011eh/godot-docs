@@ -20,26 +20,26 @@ upgrade to version 50 or later to use HDR output on Wayland.
 
 You can enable HDR output in any new or existing project using these steps:
 
-1. Ensure *no* [Environment](../../classes/class_environment.md#class-environment) resources use SDR-only features:
+1. Ensure *no* Environment resources use SDR-only features:
 
 - Tonemap Mode: Filmic or ACES
 - Glow Blend Mode: Soft Light
 - Adjustments: Color Correction
 
-1. Configure the [Renderer](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-renderer-rendering-method)
+1. Configure the Renderer
    project setting to `mobile` or `forward_plus`.
-2. Configure the [Rendering Device Driver](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-rendering-device-driver)
+2. Configure the Rendering Device Driver
    advanced project setting to `metal` for iOS and `d3d12` for Windows.
-3. Configure the [Display Server Driver.linuxbsd](../../classes/class_projectsettings.md#class-projectsettings-property-display-display-server-driver-linuxbsd)
-   advanced project setting to `wayland` and enable the [Prefer Wayland](../../classes/class_editorsettings.md#class-editorsettings-property-run-platforms-linuxbsd-prefer-wayland)
+3. Configure the Display Server Driver.linuxbsd
+   advanced project setting to `wayland` and enable the Prefer Wayland
    editor setting.
-4. Turn on the [HDR 2D](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-viewport-hdr-2d) project
-   setting and enable [use_hdr_2d](../../classes/class_viewport.md#class-viewport-property-use-hdr-2d) for all
-   [SubViewports](../../classes/class_subviewport.md#class-subviewport) and [Windows](../../classes/class_window.md#class-window) that should support
+4. Turn on the HDR 2D project
+   setting and enable use_hdr_2d for all
+   SubViewports and Windows that should support
    HDR output.
-5. Turn on the [Request HDR Output](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-hdr-request-hdr-output)
-   project setting and enable [hdr_output_requested](../../classes/class_window.md#class-window-property-hdr-output-requested)
-   for all other [Windows](../../classes/class_window.md#class-window) that should support HDR output.
+5. Turn on the Request HDR Output
+   project setting and enable hdr_output_requested
+   for all other Windows that should support HDR output.
 6.  *[Optional]* Provide in-game HDR settings by copying the example from the
    [HDR output demo project](https://github.com/godotengine/godot-demo-projects/tree/master/misc/hdr_output)
    to your project.
@@ -59,20 +59,20 @@ configured for HDR output.
 
 ### HDR output in the Godot editor
 
-The Godot editor will use HDR output for its main window when the [Request HDR Output](../../classes/class_projectsettings.md#class-projectsettings-property-display-window-hdr-request-hdr-output)
+The Godot editor will use HDR output for its main window when the Request HDR Output
 project setting has been
 enabled. You can tell if your game is running in SDR or HDR output mode based on the text on the
 right side of game view toolbar: Your game is running in HDR mode when the text "HDR" appears next
 to the window size.
 
-![image](img/rendering_hdr_output_game_view.webp)
+![](img/rendering_hdr_output_game_view.webp)
 
-The number in parentheses next to the "HDR" text is the current [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+The number in parentheses next to the "HDR" text is the current output max linear value
 which is described in the following sections. You can toggle the game's
-[Window.hdr_output_requested](../../classes/class_window.md#class-window-property-hdr-output-requested) property in the game
+Window.hdr_output_requested property in the game
 window options menu:
 
-![image](img/rendering_hdr_output_game_window_options.webp)
+![](img/rendering_hdr_output_game_window_options.webp)
 
 ## HDR output fundamentals
 
@@ -80,39 +80,39 @@ Godot uses the [Extended Dynamic Range (EDR)](https://developer.apple.com/videos
 paradigm for HDR output. While SDR
 output allows color component values between `0.0` and `1.0` to be displayed, HDR output
 allows values higher than `1.0`. The maximum value that can be displayed is provided by
-[Window.get_output_max_linear_value()](../../classes/class_window.md#class-window-method-get-output-max-linear-value) and
+Window.get_output_max_linear_value() and
 this method is valid when using SDR or HDR.
 
-![image](img/rendering_hdr_output_fundamentals.webp)
+![](img/rendering_hdr_output_fundamentals.webp)
 
 #### NOTE
 These graphs are presented as SDR images that do not contain any HDR color. To compensate for
 this limitation, the grayscale bars along each axis have a glow effect applied to represent
 values that are outside of the SDR range. The "output max value" in this graph represents the
 maximum linear color component value returned by
-[Window.get_output_max_linear_value()](../../classes/class_window.md#class-window-method-get-output-max-linear-value).
+Window.get_output_max_linear_value().
 
 ## Designing for HDR output
 
 There are two primary approaches to make the most of HDR output: using the
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) and using
+output max linear value and using
 tonemapping.
 
 While both approaches can be used in the same project, tonemapping should be used to produce HDR
-output from a [Viewport](../../classes/class_viewport.md#class-viewport) that uses lighting that exceeds the capabilities of an
+output from a Viewport that uses lighting that exceeds the capabilities of an
 SDR screen, indirect lighting, global illumination, emissive materials, post-processing effects, or
 any other techniques that make use of the colors values in the scene.
 
-The [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) should only be
+The output max linear value should only be
 used to present colors directly to the screen without tonemapping and without influencing lighting,
 post-processing effects, or surrounding color. This makes the
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) well suited for
-[CanvasItems](../../classes/class_canvasitem.md#class-canvasitem) or unshaded materials in a scene that has no lighting or basic
+output max linear value well suited for
+CanvasItems or unshaded materials in a scene that has no lighting or basic
 lighting that otherwise does not exceed the capabilities of an SDR screen.
 
-The [Viewport.own_world_3d](../../classes/class_viewport.md#class-viewport-property-own-world-3d) property can be used to
-separate which [Viewports](../../classes/class_viewport.md#class-viewport) are affected by tonemapping and other
-[WorldEnvironment](../../classes/class_worldenvironment.md#class-worldenvironment) effects.
+The Viewport.own_world_3d property can be used to
+separate which Viewports are affected by tonemapping and other
+WorldEnvironment effects.
 
 ### Using output max linear value
 
@@ -120,33 +120,33 @@ In a traditional SDR-only game, the brightest presentation of a color is limited
 red, green, or blue component of the color reaching a maximum of `1.0`. When using a modern HDR
 screen this limitation no longer applies and color components above `1.0` can be accurately
 presented. Godot provides the maximum color component value that can be presented by the screen
-through the [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value). This
+through the output max linear value. This
 value can be used in both SDR and HDR, which makes it easy to build your game for both output
 modes without needing to change behavior based on whether or not HDR output is enabled.
 
-The [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) may change
+The output max linear value may change
 often as the player adjusts their device brightness, enables or disables HDR output on their
 device, or moves the game window between screens, so it's important to retrieve this value every
-frame or use the [output max linear value changed](../../classes/class_window.md#class-window-signal-output-max-linear-value-changed)
+frame or use the output max linear value changed
 signal. The value will always equal `1.0` in SDR mode and may also equal `1.0` when HDR output
 is enabled and the player has adjusted their screen to its maximum brightness.
 
-It is best to use this [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+It is best to use this output max linear value
 with "highlights" and special effects that
 are either brief or involve a small portion of the screen; if the majority of the screen is
 presented at this maximum brightness for more than a short time, it will cause the game to appear
 uncomfortably bright, as if the game is ignoring the device brightness setting. You may also find
 that some effects look best when limited to a maximum linear value that is greater than `1.0`,
-but less than the [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value).
+but less than the output max linear value.
 You can read more about how it is sometimes desirable to limit the maximum HDR value in the
 [HDR and User Interfaces](https://android-developers.googleblog.com/2025/09/hdr-and-user-interfaces.html)
 post of the Android Developers Blog.
 
 Transforming a color to be the brightest the screen can present can be done with a script. When
-working with [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem), it may be convenient to apply the resulting modified color
-to the [modulate](../../classes/class_canvasitem.md#class-canvasitem-property-modulate) or
-[self_modulate](../../classes/class_canvasitem.md#class-canvasitem-property-self-modulate) property with the base color of the
-[CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) set to [white](../../classes/class_color.md#class-color-constant-white). The following script
+working with CanvasItem, it may be convenient to apply the resulting modified color
+to the modulate or
+self_modulate property with the base color of the
+CanvasItem set to white. The following script
 demonstrates this:
 
 GDScript
@@ -197,58 +197,58 @@ includes more advanced versions of this script and examples of how this approach
 
 ### Using Tonemapping
 
-To produce HDR output without using the [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+To produce HDR output without using the output max linear value
 your scenes will need color values
 that exceed what an SDR screen can present, so it is important to use a tonemapper like
-[Reinhard](../../classes/class_environment.md#class-environment-constant-tone-mapper-reinhardt) or
-[AgX](../../classes/class_environment.md#class-environment-constant-tone-mapper-agx) to handle display of these bright scene
+Reinhard or
+AgX to handle display of these bright scene
 values on both SDR and HDR screens.
 
 **Tonemapping and HDR**
 
 The primary role of a tonemapper is to reduce the dynamic range of a natural scene with a very
 high dynamic range of brightness to a smaller dynamic range that can be presented on a screen.
-Tonemappers in Godot use the [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+Tonemappers in Godot use the output max linear value
 to determine the output range that the screen is capable of presenting. For example, with the
-[Reinhard](../../classes/class_environment.md#class-environment-constant-tone-mapper-reinhardt) tonemapper in Godot, linear
-scene values in the range of `0.0` to [tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-white)
+Reinhard tonemapper in Godot, linear
+scene values in the range of `0.0` to tonemap white
 are mapped to an output range of `0.0` to
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value).
+output max linear value.
 
-![image](img/rendering_hdr_output_sdr_tonemap.webp)
+![](img/rendering_hdr_output_sdr_tonemap.webp)
 
-With this approach, you can adjust [tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-white)
-to be sure that any linear scene value below [tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-white)
+With this approach, you can adjust tonemap white
+to be sure that any linear scene value below tonemap white
 will be shown without clipping. This ensures that details are not lost when presenting the image
 on a screen with a lower dynamic range than the original scene.
 
-![image](img/rendering_hdr_output_tonemap_white.jpg)
+![](img/rendering_hdr_output_tonemap_white.jpg)
 
-While this behavior is perfectly stable in SDR, where the [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+While this behavior is perfectly stable in SDR, where the output max linear value
 is fixed at `1.0`, this behavior is dynamic with HDR based on the capabilities of the screen:
 
-![image](img/rendering_hdr_output_hdr_tonemap.webp)
+![](img/rendering_hdr_output_hdr_tonemap.webp)
 
 As shown in the graphs above, the
-[Reinhard](../../classes/class_environment.md#class-environment-constant-tone-mapper-reinhardt) tonemapper will behave the same
-as the [Linear](../../classes/class_environment.md#class-environment-constant-tone-mapper-linear) tonemapper when
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) is equal to or higher than
-[tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-white). This allows for accurate color
+Reinhard tonemapper will behave the same
+as the Linear tonemapper when
+output max linear value is equal to or higher than
+tonemap white. This allows for accurate color
 reproduction on HDR screens that are capable of reproducing the original brighter scene values.
-When [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) has increased
-to be higher than [tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-white), tonemap white
+When output max linear value has increased
+to be higher than tonemap white, tonemap white
 will be adjusted to match this output max linear value.
 
-The [AgX](../../classes/class_environment.md#class-environment-constant-tone-mapper-agx) tonemapper behaves similar to
-[Reinhard](../../classes/class_environment.md#class-environment-constant-tone-mapper-reinhardt) in this way, but its
-[tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-agx-white) is always multiplied by
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value). The
-[Linear](../../classes/class_environment.md#class-environment-constant-tone-mapper-linear) tonemapper applies no tonemapping at
-all; its [tonemap white](../../classes/class_environment.md#class-environment-property-tonemap-white) equals
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) in all scenarios. The
-[Filmic](../../classes/class_environment.md#class-environment-constant-tone-mapper-filmic) and
-[ACES](../../classes/class_environment.md#class-environment-constant-tone-mapper-aces) tonemappers ignore
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) entirely and always produce an
+The AgX tonemapper behaves similar to
+Reinhard in this way, but its
+tonemap white is always multiplied by
+output max linear value. The
+Linear tonemapper applies no tonemapping at
+all; its tonemap white equals
+output max linear value in all scenarios. The
+Filmic and
+ACES tonemappers ignore
+output max linear value entirely and always produce an
 image in the SDR range.
 
 ### Why not mix output max linear value with other techniques?
@@ -256,19 +256,19 @@ image in the SDR range.
 Tonemapping, indirect lighting, global illumination, and post-processing effects all depend on
 stable scene color values to produce consistent and predictable results in both SDR and HDR modes.
 If a developer uses these types of techniques with a scene that has color values that change based
-on [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value), the results will
+on output max linear value, the results will
 no longer be similar for screens with different capabilities.
 
 For example, the strength of the glow effect
 is directly influenced by the brightness of the scene. If the scene brightness changes based on
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value), then the glow
+output max linear value, then the glow
 strength will change as well: a larger
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) will produce a
+output max linear value will produce a
 stronger glow effect, which is generally an undesirable behavior.
 
 ## Absolute luminance values
 
-When using HDR output, [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+When using HDR output, output max linear value
 is calculated based on the reference white luminance and the maximum luminance of the screen.
 
 ### Reference white luminance
@@ -282,7 +282,7 @@ brightness. On desktop or laptop computers, there are different ways to adjust t
 luminance depending on the operating system.
 
 This value is typically around 100 to 300 nits and is always represented by an
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) of exactly `1.0`.
+output max linear value of exactly `1.0`.
 This value may also be referred to as "paper white" or the "SDR white level".
 
 #### NOTE
@@ -309,13 +309,13 @@ brightness* HDR display setting and also opposite of other platforms.
 
 ### Output max linear value in practice
 
-When in HDR mode, the [output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value)
+When in HDR mode, the output max linear value
 will increase as the user decreases their
 reference luminance because more HDR headroom becomes available. Similarly, as the user increases
 their reference luminance, they will have less HDR headroom available and
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) will decrease. In some cases when using
+output max linear value will decrease. In some cases when using
 HDR mode with the highest reference luminance,
-[output max linear value](../../classes/class_window.md#class-window-method-get-output-max-linear-value) will equal `1.0`, matching SDR behavior,
+output max linear value will equal `1.0`, matching SDR behavior,
 because no HDR headroom is available.
 
 ## Not all screens are equal

@@ -1,7 +1,7 @@
 # Building from source
 
 Godot prides itself on being very easy to build, by C++ project standards.
-[Godot uses the SCons build system](../../../about/faq.md#doc-faq-why-scons), and after the initial
+[Godot uses the SCons build system](../../../about/faq.md), and after the initial
 setup compiling the engine for your current platform should be as easy as running:
 
 ```shell

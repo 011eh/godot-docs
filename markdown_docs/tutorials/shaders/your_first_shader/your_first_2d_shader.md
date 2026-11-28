@@ -4,7 +4,7 @@
 
 Shaders are special programs that execute on the GPU and are used for rendering
 graphics. All modern rendering is done with shaders. For a more detailed
-description of what shaders are please see [What are shaders](../introduction_to_shaders.md#doc-introduction-to-shaders).
+description of what shaders are please see [What are shaders](../introduction_to_shaders.md).
 
 This tutorial will focus on the practical aspects of writing shader programs by
 walking you through the process of writing a shader with both vertex and
@@ -12,24 +12,24 @@ fragment functions. This tutorial targets absolute beginners to shaders.
 
 #### NOTE
 If you have experience writing shaders and are just looking for an
-overview of how shaders work in Godot, see the [Shading Reference](../shader_reference/index.md#toc-shading-reference).
+overview of how shaders work in Godot, see the [Shading Reference](../shader_reference/index.md).
 
 ## Setup
 
-[CanvasItem shaders](../shader_reference/canvas_item_shader.md#doc-canvas-item-shader) are used to draw all 2D
-objects in Godot, while [Spatial](../shader_reference/spatial_shader.md#doc-spatial-shader) shaders are used
+[CanvasItem shaders](../shader_reference/canvas_item_shader.md) are used to draw all 2D
+objects in Godot, while [Spatial](../shader_reference/spatial_shader.md) shaders are used
 to draw all 3D objects.
 
-In order to use a shader it must be attached inside a [Material](../../../classes/class_material.md#class-material) which must be attached to an object. Materials are a type of
-[Resource](../../scripting/resources.md#doc-resources). To draw multiple objects with the same
+In order to use a shader it must be attached inside a Material which must be attached to an object. Materials are a type of
+[Resource](../../scripting/resources.md). To draw multiple objects with the same
 material, the material must be attached to each object.
 
-All objects derived from a [CanvasItem](../../../classes/class_canvasitem.md#class-canvasitem) have a material
-property. This includes all [GUI elements](../../../classes/class_control.md#class-control), [Sprite2Ds](../../../classes/class_sprite2d.md#class-sprite2d), [TileMapLayers](../../../classes/class_tilemaplayer.md#class-tilemaplayer), [MeshInstance2Ds](../../../classes/class_meshinstance2d.md#class-meshinstance2d) etc. They also have an option to inherit their parent's
+All objects derived from a CanvasItem have a material
+property. This includes all GUI elements, Sprite2Ds, TileMapLayers, MeshInstance2Ds etc. They also have an option to inherit their parent's
 material. This can be useful if you have a large number of nodes that you want
 to use the same material.
 
-To begin, create a Sprite2D node. [You can use any CanvasItem](../../2d/custom_drawing_in_2d.md#doc-custom-drawing-in-2d),
+To begin, create a Sprite2D node. [You can use any CanvasItem](../../2d/custom_drawing_in_2d.md),
 so long as it is drawing to the canvas, so for this tutorial we will use a Sprite2D,
 as it is the easiest CanvasItem to start drawing with.
 
@@ -45,8 +45,8 @@ output of spatial shaders. So what you are seeing is the output of the default
 Spatial Shader.
 
 #### NOTE
-Materials that inherit from the [Material](../../../classes/class_material.md#class-material) resource, such as [StandardMaterial3D](../../../classes/class_standardmaterial3d.md#class-standardmaterial3d)
-and [ParticleProcessMaterial](../../../classes/class_particleprocessmaterial.md#class-particleprocessmaterial), can be converted to a [ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial)
+Materials that inherit from the Material resource, such as StandardMaterial3D
+and ParticleProcessMaterial, can be converted to a ShaderMaterial
 and their existing properties will be converted to an accompanying text shader.
 To do so, right-click on the material in the FileSystem dock and choose
 **Convert to ShaderMaterial**. You can also do so by right-clicking on any
@@ -90,7 +90,7 @@ every pixel.
 
 We do so by writing a `vec4` to the built-in variable `COLOR`. `vec4` is
 shorthand for constructing a vector with 4 numbers. For more information about
-vectors see the [Vector math tutorial](../../math/vector_math.md#doc-vector-math). `COLOR` is both
+vectors see the [Vector math tutorial](../../math/vector_math.md). `COLOR` is both
 an input variable to the fragment function and the final output from it.
 
 ```glsl
@@ -99,7 +99,7 @@ void fragment(){
 }
 ```
 
-![image](img/blue-box.png)
+![](img/blue-box.png)
 
 Congratulations! You're done. You have successfully written your first shader in
 Godot.
@@ -116,14 +116,14 @@ other functions or to assign values to `COLOR` directly.
 
 `UV` varies between 0-1 from left-right and from top-bottom.
 
-![image](img/iconuv.png)
+![](img/iconuv.png)
 ```glsl
 void fragment() {
   COLOR = vec4(UV, 0.5, 1.0);
 }
 ```
 
-![image](img/UV.png)
+![](img/UV.png)
 
 ### Using `TEXTURE` built-in
 
@@ -151,7 +151,7 @@ void fragment(){
 }
 ```
 
-![image](img/blue-tex.png)
+![](img/blue-tex.png)
 
 ### Uniform input
 
@@ -164,7 +164,7 @@ You can use uniforms by defining them at the top of your shader like so:
 uniform float size;
 ```
 
-For more information about usage see the [Shading Language doc](../shader_reference/shading_language.md#doc-shading-language).
+For more information about usage see the [Shading Language doc](../shader_reference/shading_language.md).
 
 Add a uniform to change the amount of blue in our Sprite2D.
 

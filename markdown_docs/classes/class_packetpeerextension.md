@@ -1,39 +1,40 @@
 # PacketPeerExtension
 
-**Inherits:** [PacketPeer](class_packetpeer.md#class-packetpeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PacketPeer **<** RefCounted **<** Object
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ## Methods
 
-| [int](class_int.md#class-int)                         | \_get_available_packet_count()                                     |
-|-------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                         | \_get_max_packet_size()                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error) | \_get_packet(r_buffer: `const uint8_t **`, r_buffer_size: `int32_t*`)              |
-| [Error](class_@globalscope.md#enum-globalscope-error) | \_put_packet(buffer: `const uint8_t*`, buffer_size: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| int | \_get_available_packet_count() virtual required const |
+| int | \_get_max_packet_size() virtual required const |
+| Error | \_get_packet(r_buffer: `const uint8_t **`, r_buffer_size: `int32_t*`) virtual |
+| Error | \_put_packet(buffer: `const uint8_t*`, buffer_size: int) virtual |
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **\_get_available_packet_count**()
+int **\_get_available_packet_count**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **\_get_max_packet_size**()
+int **\_get_max_packet_size**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_get_packet**(r_buffer: `const uint8_t **`, r_buffer_size: `int32_t*`)
+Error **\_get_packet**(r_buffer: `const uint8_t **`, r_buffer_size: `int32_t*`) virtual
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_put_packet**(buffer: `const uint8_t*`, buffer_size: [int](class_int.md#class-int))
+Error **\_put_packet**(buffer: `const uint8_t*`, buffer_size: int) virtual
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!

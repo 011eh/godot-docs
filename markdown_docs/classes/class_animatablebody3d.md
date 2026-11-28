@@ -1,12 +1,12 @@
 # AnimatableBody3D
 
-**Inherits:** [StaticBody3D](class_staticbody3d.md#class-staticbody3d) **<** [PhysicsBody3D](class_physicsbody3d.md#class-physicsbody3d) **<** [CollisionObject3D](class_collisionobject3d.md#class-collisionobject3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** StaticBody3D **<** PhysicsBody3D **<** CollisionObject3D **<** Node3D **<** Node **<** Object
 
 A 3D physics body that can't be moved by external forces. When moved manually, it affects other bodies in its path.
 
 ## Description
 
-An animatable 3D physics body. It can't be moved by external forces or contacts, but can be moved manually by other means such as code, [AnimationMixer](class_animationmixer.md#class-animationmixer)s (with [AnimationMixer.callback_mode_process](class_animationmixer.md#class-animationmixer-property-callback-mode-process) set to [AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS](class_animationmixer.md#class-animationmixer-constant-animation-callback-mode-process-physics)), and [RemoteTransform3D](class_remotetransform3d.md#class-remotetransform3d).
+An animatable 3D physics body. It can't be moved by external forces or contacts, but can be moved manually by other means such as code, AnimationMixers (with AnimationMixer.callback_mode_process set to AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS), and RemoteTransform3D.
 
 When **AnimatableBody3D** is moved, its linear and angular velocity are estimated and used to affect other physics bodies in its path. This makes it useful for moving platforms, doors, and other moving objects.
 
@@ -20,16 +20,17 @@ When **AnimatableBody3D** is moved, its linear and angular velocity are estimate
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | sync_to_physics   | `true`   |
-|------------------------------------|-----------------------------------------------------------------------|----------|
+| | | |
+|---|---|---|
+| bool | sync_to_physics | `true` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **sync_to_physics** = `true`
+bool **sync_to_physics** = `true`
 
--  **set_sync_to_physics**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_sync_to_physics_enabled**()
+- void **set_sync_to_physics**(value: bool)
+- bool **is_sync_to_physics_enabled**()
 
-If `true`, the body's movement will be synchronized to the physics frame. This is useful when animating movement via [AnimationPlayer](class_animationplayer.md#class-animationplayer), for example on moving platforms. Do **not** use together with [PhysicsBody3D.move_and_collide()](class_physicsbody3d.md#class-physicsbody3d-method-move-and-collide).
+If `true`, the body's movement will be synchronized to the physics frame. This is useful when animating movement via AnimationPlayer, for example on moving platforms. Do **not** use together with PhysicsBody3D.move_and_collide().

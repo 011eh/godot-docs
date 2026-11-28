@@ -7,13 +7,14 @@ Run from the `godot-docs` conda env:
 
 Steps:
     1. Sphinx markdown build            -> markdown_docs/*.md (+ scattered img/)
-    2. clean_md.py                      -> strip HTML comments & <a id> anchors
-    3. migrate_images.py                -> flatten images into markdown_docs/img/
+    2. clean_md.py                      -> strip markup and normalize line endings
+    3. compact_md.py                    -> compact links and table whitespace
+    4. migrate_images.py                -> flatten images into markdown_docs/img/
                                            and rewrite every image reference
-    4. verify.py                        -> assert 0 broken / 0 stray / 0 orphan
+    5. verify.py                        -> assert 0 broken / 0 stray, report orphans
 
 Options:
-    --skip-build   reuse the existing markdown_docs/ output (steps 2-4 only)
+    --skip-build   reuse the existing markdown_docs/ output (steps 2-5 only)
 
 Everything runs with the SAME interpreter that launched this script, so make
 sure it is the `godot-docs` env's python.
@@ -33,6 +34,9 @@ SPHINX_CMD = [
     PY, "-m", "sphinx",
     "-T", "-j", "auto",
     "-b", "markdown",
+    "-c", "markdown_doc_build/sphinx_conf",
+    "-a",
+    "--no-color",
     "-d", "_build/doctrees",
     "-D", "language=en",
     ".", OUT,
@@ -64,7 +68,7 @@ def sphinx_build():
 
 def main():
     skip_build = "--skip-build" in sys.argv
-    steps = 3 if skip_build else 4
+    steps = 4 if skip_build else 5
     n = 0
 
     if not skip_build:
@@ -75,11 +79,15 @@ def main():
         print("--skip-build: reusing existing markdown_docs/ output")
 
     n += 1
-    banner(n, steps, "Clean .md (HTML comments + <a id> anchors)")
+    banner(n, steps, "Clean .md (HTML comments + <a id> anchors + LF)")
     run([PY, os.path.join("markdown_doc_build", "clean_md.py")])
 
     n += 1
-    banner(n, steps, "Flatten images -> img/ and rewrite references")
+    banner(n, steps, "Compact Markdown markup")
+    run([PY, os.path.join("markdown_doc_build", "compact_md.py")])
+
+    n += 1
+    banner(n, steps, "Flatten images and videos -> img/ and rewrite references")
     run([PY, os.path.join("markdown_doc_build", "migrate_images.py")])
 
     n += 1

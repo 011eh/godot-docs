@@ -1,6 +1,6 @@
 # GDScript
 
-**Inherits:** [Script](class_script.md#class-script) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Script **<** Resource **<** RefCounted **<** Object
 
 A script implemented in the GDScript programming language.
 
@@ -8,9 +8,9 @@ A script implemented in the GDScript programming language.
 
 A script implemented in the GDScript programming language, saved with the `.gd` extension. The script extends the functionality of all objects that instantiate it.
 
-Calling new() creates a new instance of the script. [Object.set_script()](class_object.md#class-object-method-set-script) extends an existing object, if that object's class matches one of the script's base classes.
+Calling new() creates a new instance of the script. Object.set_script() extends an existing object, if that object's class matches one of the script's base classes.
 
-If you are looking for GDScript's built-in functions, see [@GDScript](class_@gdscript.md#class-gdscript) instead.
+If you are looking for GDScript's built-in functions, see @GDScript instead.
 
 ## Tutorials
 
@@ -18,14 +18,15 @@ If you are looking for GDScript's built-in functions, see [@GDScript](class_@gds
 
 ## Methods
 
-| [Variant](class_variant.md#class-variant)   | new(...)    |
-|---------------------------------------------|-------------------------------------------|
+| | |
+|---|---|
+| Variant | new(...) vararg |
 
 ---
 
 ## Method Descriptions
 
-[Variant](class_variant.md#class-variant) **new**(...)
+Variant **new**(...) vararg
 
 Returns a new instance of the script.
 

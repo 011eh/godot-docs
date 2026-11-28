@@ -48,7 +48,7 @@ You can see how Godot's support for multiple resolutions works in action using t
 A base size for the window can be specified in the Project Settings under
 **Display → Window**.
 
-![image](img/screenres.webp)
+![](img/screenres.webp)
 
 However, what it does is not completely obvious; the engine will *not*
 attempt to switch the monitor to this resolution. Rather, think of this
@@ -65,12 +65,12 @@ screen sizes.
 On this page, *window* refers to the screen area allotted to your game
 by the system, while *viewport* refers to the root object (accessible
 from `get_tree().root`) which the game controls to fill this screen area.
-This viewport is a [Window](../../classes/class_window.md#class-window) instance. Recall from the
-[introduction](viewports.md#doc-viewports) that *all* Window objects are viewports.
+This viewport is a Window instance. Recall from the
+[introduction](viewports.md) that *all* Window objects are viewports.
 
 To configure the stretch base size at runtime from a script, use the
 `get_tree().root.content_scale_size` property (see
-[Window.content_scale_size](../../classes/class_window.md#class-window-property-content-scale-size)).
+Window.content_scale_size).
 Changing this value can indirectly change the size of 2D elements. However, to
 provide a user-accessible scaling option, using
 Stretch Scale is recommended as it's easier to
@@ -97,7 +97,7 @@ time this is done.
 There are several types of devices, with several types of screens, which
 in turn have different pixel density and resolutions. Handling all of
 them can be a lot of work, so Godot tries to make the developer's life a
-little easier. The [Viewport](../../classes/class_viewport.md#class-viewport)
+little easier. The Viewport
 node has several functions to handle resizing, and the root node of the
 scene tree is always a viewport (scenes loaded are instanced as a child
 of it, and it can always be accessed by calling
@@ -108,21 +108,28 @@ most flexible way to deal with the problem, it can be a lot of work,
 code and guessing, so Godot provides a set of parameters in the
 project settings to handle multiple resolutions.
 
+#### TIP
+To render 3D at a lower resolution than 2D elements (without needing
+separate viewports), you can use Godot's
+[resolution scaling](../3d/resolution_scaling.md) support. This is a good way
+to improve performance significantly in GPU-bottlenecked scenarios.
+This works with any stretch mode and stretch aspect combination.
+
 ## Stretch settings
 
 #### NOTE
 When testing different stretch modes and stretch aspect settings, make sure
-[game embedding](../editor/game_embedding.md#doc-game-embedding) is configured to use the Stretch to Fit
+[game embedding](../editor/game_embedding.md) is configured to use the Stretch to Fit
 scaling option:
 
-![image](img/multiple_resolutions_game_embedding_size_dropdown.webp)
+![](img/multiple_resolutions_game_embedding_size_dropdown.webp)
 
 This ensures the viewport size always matches the window size, like when
 game embedding is disabled.
 
 Stretch settings are located in the project settings and provide several options:
 
-![image](img/stretchsettings.webp)
+![](img/stretchsettings.webp)
 
 ### Stretch Mode
 
@@ -130,13 +137,13 @@ The **Stretch Mode** setting defines how the base size is stretched to fit
 the resolution of the window or screen. The animations below use a "base
 size" of just 16×9 pixels to demonstrate the effect of different stretch
 modes. A single sprite, also 16×9 pixels in size, covers the entire viewport,
-and a diagonal [Line2D](../../classes/class_line2d.md#class-line2d) is added on top of it:
+and a diagonal Line2D is added on top of it:
 
-![image](img/stretch_demo_scene.png)
+![](img/stretch_demo_scene.png)
 - **Stretch Mode = Disabled** (default): No stretching happens. One
   unit in the scene corresponds to one pixel on the screen. In this
   mode, the **Stretch Aspect** setting has no effect.
-  ![image](img/stretch_disabled_expand.gif)
+  ![](img/stretch_disabled_expand.gif)
 - **Stretch Mode = Canvas Items**: In this mode, the base size specified in
   width and height in the project settings is
   stretched to cover the whole screen (taking the **Stretch Aspect**
@@ -144,19 +151,19 @@ and a diagonal [Line2D](../../classes/class_line2d.md#class-line2d) is added on 
   directly at the target resolution. 3D is unaffected,
   while in 2D, there is no longer a 1:1 correspondence between sprite
   pixels and screen pixels, which may result in scaling artifacts.
-  ![image](img/stretch_2d_expand.gif)
+  ![](img/stretch_2d_expand.gif)
 - **Stretch Mode = Viewport**: Viewport scaling means that the size of
-  the root [Viewport](../../classes/class_viewport.md#class-viewport) is set precisely to the
+  the root Viewport is set precisely to the
   base size specified in the Project Settings' **Display** section.
   The scene is rendered to this viewport first. Finally, this viewport
   is scaled to fit the screen (taking the **Stretch Aspect** setting into
   account).
-  ![image](img/stretch_viewport_expand.gif)
+  ![](img/stretch_viewport_expand.gif)
 
 To configure the stretch mode at runtime from a script, use the
 `get_tree().root.content_scale_mode` property (see
-[Window.content_scale_mode](../../classes/class_window.md#class-window-property-content-scale-mode)
-and the [ContentScaleMode](../../classes/class_window.md#enum-window-contentscalemode) enum).
+Window.content_scale_mode
+and the ContentScaleMode enum).
 
 ### Stretch Aspect
 
@@ -173,7 +180,7 @@ to the region outside the blue frame you see in the 2D editor.
   to exactly fill the screen, even if it's wider or narrower. This may
   result in nonuniform stretching: things looking wider or taller than
   designed.
-  ![image](img/stretch_viewport_ignore.gif)
+  ![](img/stretch_viewport_ignore.gif)
 - **Stretch Aspect = Keep**: Keep aspect ratio when stretching the
   screen. This means that the viewport retains its original size
   regardless of the screen resolution, and black bars will be added to
@@ -183,7 +190,7 @@ to the region outside the blue frame you see in the 2D editor.
   This is a good option if you know the aspect ratio of your target
   devices in advance, or if you don't want to handle different aspect
   ratios.
-  ![image](img/stretch_viewport_keep.gif)
+  ![](img/stretch_viewport_keep.gif)
 - **Stretch Aspect = Keep Width**: Keep aspect ratio when stretching the
   screen. If the screen is wider than the base size, black bars are
   added at the left and right (pillarboxing). But if the screen is
@@ -193,8 +200,8 @@ to the region outside the blue frame you see in the 2D editor.
 
   This is usually the best option for creating GUIs or HUDs that scale,
   so some controls can be anchored to the bottom
-  ([Size and anchors](../ui/size_and_anchors.md#doc-size-and-anchors)).
-  ![image](img/stretch_viewport_keep_width.gif)
+  ([Size and anchors](../ui/size_and_anchors.md)).
+  ![](img/stretch_viewport_keep_width.gif)
 - **Stretch Aspect = Keep Height**: Keep aspect ratio when stretching
   the screen. If the screen is taller than the base size, black
   bars are added at the top and bottom (letterboxing). But if the
@@ -204,19 +211,30 @@ to the region outside the blue frame you see in the 2D editor.
 
   This is usually the best option for 2D games that scroll horizontally
   (like runners or platformers).
-  ![image](img/stretch_viewport_keep_height.gif)
+  ![](img/stretch_viewport_keep_height.gif)
 - **Stretch Aspect = Expand**: Keep aspect ratio when stretching the
   screen, but keep neither the base width nor height. Depending on the
   screen aspect ratio, the viewport will either be larger in the
   horizontal direction (if the screen is wider than the base size) or
   in the vertical direction (if the screen is taller than the original
   size).
-  ![image](img/stretch_viewport_expand.gif)
+  ![](img/stretch_viewport_expand.gif)
+
+#### TIP
+To support both portrait and landscape mode with a similar automatically
+determined scale factor, set your project's base resolution to be a *square*
+(1:1 aspect ratio) instead of a rectangle. For instance, if you wish to design
+for 1280×720 as the base resolution but wish to support both portrait and
+landscape mode, use 720×720 as the project's base window size in the
+Project Settings.
+
+To allow the user to choose their preferred screen orientation at runtime,
+remember to set **Display > Window > Handheld > Orientation** to `sensor`.
 
 To configure the stretch aspect at runtime from a script, use the
 `get_tree().root.content_scale_aspect` property (see
-[Window.content_scale_aspect](../../classes/class_window.md#class-window-property-content-scale-aspect)
-and the [ContentScaleAspect](../../classes/class_window.md#enum-window-contentscaleaspect) enum).
+Window.content_scale_aspect
+and the ContentScaleAspect enum).
 
 ### Stretch Scale
 
@@ -239,7 +257,7 @@ by **Scale**. This makes pixels look larger and reduces rendering resolution
 
 To configure the stretch scale at runtime from a script, use the
 `get_tree().root.content_scale_factor` property (see
-[Window.content_scale_factor](../../classes/class_window.md#class-window-property-content-scale-factor)).
+Window.content_scale_factor).
 
 You can also adjust the scale at which the default project theme is generated
 using the **GUI > Theme > Default Theme Scale** project setting. This can be
@@ -263,10 +281,14 @@ with the stretch scale mode set to `fractional`:
 
 ![Fractional scaling example (incorrect pixel art appearance)](img/multiple_resolutions_pixel_art_fractional_scaling.webp)
 
+*Checkerboard doesn't look "even". Line widths in the logo and text varies wildly.*
+
 This pixel art is also displayed with the `viewport` stretch mode, but the
 stretch scale mode is set to `integer` this time:
 
 ![Integer scaling example (correct pixel art appearance)](img/multiple_resolutions_pixel_art_integer_scaling.webp)
+
+*Checkerboard looks perfectly even. Line widths are consistent.*
 
 For example, if your viewport base size is 640×360 and the window size is 1366×768:
 
@@ -286,6 +308,21 @@ rounding it *down* to the nearest integer value. This can be used for 3D games
 that have a pixel art UI, so that the visible area in the 3D viewport doesn't
 reduce in size (which occurs when using `canvas_items` or `viewport` stretch
 mode with the `integer` scale mode).
+
+#### TIP
+Games should use the **Exclusive Fullscreen** window mode, as opposed to
+**Fullscreen** which is designed to prevent Windows from automatically
+treating the window as if it was exclusive fullscreen.
+
+**Fullscreen** is meant to be used by GUI applications that want to use
+per-pixel transparency without a risk of having it disabled by the OS. It
+achieves this by leaving a 1-pixel line at the bottom of the screen. By
+contrast, **Exclusive Fullscreen** uses the actual screen size and allows
+Windows to reduce jitter and input lag for fullscreen games.
+
+When using integer scaling, this is particularly important as the 1-pixel
+height reduction from the **Fullscreen** mode can cause integer scaling to
+use a smaller scale factor than expected.
 
 ## Common use case scenarios
 
@@ -312,7 +349,7 @@ ratios well.
 - Set the stretch aspect to `expand`. This allows for supporting multiple aspect ratios
   and makes better use of tall smartphone displays (such as 18:9 or 19:9 aspect ratios).
 - Configure Control nodes' anchors to snap to the correct corners using the **Layout** menu.
-- For 3D games, consider exposing [Resolution scaling](../3d/resolution_scaling.md#doc-resolution-scaling) in the game's options menu
+- For 3D games, consider exposing [Resolution scaling](../3d/resolution_scaling.md) in the game's options menu
   to allow players to adjust the 3D rendering resolution separately from UI elements.
   This is useful for performance tuning, especially on lower-end hardware.
 
@@ -362,6 +399,13 @@ to change the display orientation project setting.
   and makes better use of tall smartphone displays (such as 18:9 or 19:9 aspect ratios).
 - Configure Control nodes' anchors to snap to the correct corners using the **Layout** menu.
 
+#### TIP
+To better support tablets and foldable phones (which frequently feature
+displays with aspect ratios close to 4:3), consider using a base resolution
+that has a 4:3 aspect ratio while following the rest of the instructions
+here. For instance, you can set the base window width to `1280` and the
+base window height to `960`.
+
 ### Mobile game in portrait mode
 
 - Set the base window width to `720` and window height to `1280`.
@@ -381,6 +425,13 @@ to change the display orientation project setting.
 - Set the stretch aspect to `expand`. This allows for supporting multiple aspect ratios
   and makes better use of tall smartphone displays (such as 18:9 or 19:9 aspect ratios).
 - Configure Control nodes' anchors to snap to the correct corners using the **Layout** menu.
+
+#### TIP
+To better support tablets and foldable phones (which frequently feature
+displays with aspect ratios close to 4:3), consider using a base resolution
+that has a 3:4 aspect ratio while following the rest of the instructions
+here. For instance, you can set the base window width to `960` and the
+base window height to `1280`.
 
 ### Non-game application
 
@@ -408,7 +459,7 @@ Since Godot projects are DPI-aware, they may appear at a very small window size
 when launching on an hiDPI display (proportionally to the screen resolution).
 For a game, the most common way to work around this issue is to make them
 fullscreen by default. Alternatively, you could set the window size in an
-[autoload](../scripting/singletons_autoload.md#doc-singletons-autoload)'s `_ready()` function according to
+[autoload](../scripting/singletons_autoload.md)'s `_ready()` function according to
 the screen size.
 
 To ensure 2D elements don't appear too small on hiDPI displays:
@@ -417,9 +468,9 @@ To ensure 2D elements don't appear too small on hiDPI displays:
   elements are automatically resized according to the current window size.
 - For non-game applications, use the `disabled` stretch mode and set the
   stretch scale to a value corresponding to the display scale factor in an
-  [autoload](../scripting/singletons_autoload.md#doc-singletons-autoload)'s `_ready()` function.
+  [autoload](../scripting/singletons_autoload.md)'s `_ready()` function.
   The display scale factor is set in the operating system's settings and can be queried
-  using [screen_get_scale](../../classes/class_displayserver.md#class-displayserver-method-screen-get-scale). This
+  using screen_get_scale. This
   method is currently implemented on Android, iOS, Linux (Wayland only), macOS and Web.
   On other platforms, you'll have to implement a method to guess the display
   scale factor based on the screen resolution (with a setting to let the
@@ -444,7 +495,7 @@ Font oversampling is enabled by default, but it can be disabled by unchecking
 **GUI > Fonts > Dynamic Fonts > Use Oversampling** in the Project Settings.
 
 Image oversampling is disabled by default, and can be enabled for specific
-images in SVG format by changing their import type to [DPITexture](../../classes/class_dpitexture.md#class-dpitexture) in
+images in SVG format by changing their import type to DPITexture in
 the Import dock. Other image formats do not support oversampling, as they store
 bitmap data instead of vectors.
 
@@ -466,10 +517,10 @@ work, but may result in aliasing on the shorter axis as oversampling is always
 applied uniformly.
 
 #### NOTE
-Control's [offset_transform_enabled](../../classes/class_control.md#class-control-property-offset-transform-enabled)
+Control's offset_transform_enabled
 property is taken into account by scale-based oversampling, but only if
-[offset_transform_visual_only](../../classes/class_control.md#class-control-property-offset-transform-visual-only) is *disabled*.
-When [offset_transform_visual_only](../../classes/class_control.md#class-control-property-offset-transform-visual-only) is enabled,
+offset_transform_visual_only is *disabled*.
+When offset_transform_visual_only is enabled,
 it does not affect the node's actual scale (as used for input coordinates),
 but only its visual representation. Therefore, it is ignored by oversampling.
 
@@ -478,11 +529,11 @@ but only its visual representation. Therefore, it is ignored by oversampling.
 If the game has a very high base resolution (e.g. 3840×2160), aliasing might
 appear when downsampling to something considerably lower like 1280×720.
 
-To resolve this, you can [enable mipmaps](../assets_pipeline/importing_images.md#doc-importing-images-mipmaps) on
+To resolve this, you can [enable mipmaps](../assets_pipeline/importing_images.md) on
 all your 2D textures. However, enabling mipmaps will increase memory usage which
 can be an issue on low-end mobile devices.
 
-For SVG images, you can also change their import type to [DPITexture](../../classes/class_dpitexture.md#class-dpitexture) in the Import dock
+For SVG images, you can also change their import type to DPITexture in the Import dock
 to benefit from automatic oversampling as described above. This avoids aliasing by re-rasterizing
 the texture when the scale factor changes.
 
@@ -490,7 +541,7 @@ the texture when the scale factor changes.
 
 Once scaling for different resolutions is accounted for, make sure that
 your *user interface* also scales for different aspect ratios. This can be
-done using [anchors](../ui/size_and_anchors.md#doc-size-and-anchors) and/or [containers](../ui/gui_containers.md#doc-gui-containers).
+done using [anchors](../ui/size_and_anchors.md) and/or [containers](../ui/gui_containers.md).
 
 ## Field of view scaling
 
@@ -507,7 +558,7 @@ smartphones with an aspect ratio taller than 16:9 (e.g. 19:9) will use a
 ## Scaling 2D and 3D elements differently
 
 To render 3D at a different resolution from 2D elements (such as the UI), use Godot's
-[resolution scaling](../3d/resolution_scaling.md#doc-resolution-scaling) functionality. This allows you to
+[resolution scaling](../3d/resolution_scaling.md) functionality. This allows you to
 control the resolution scale factor used for 3D without needing to use a separate Viewport
 node. This can either be used to improve performance by rendering 3D at a lower resolution,
 or improve quality via supersampling.

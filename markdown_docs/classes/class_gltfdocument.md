@@ -1,8 +1,8 @@
 # GLTFDocument
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [FBXDocument](class_fbxdocument.md#class-fbxdocument)
+**Inherited By:** FBXDocument
 
 Class for importing and exporting glTF files in and out of Godot.
 
@@ -10,9 +10,9 @@ Class for importing and exporting glTF files in and out of Godot.
 
 GLTFDocument supports reading data from a glTF file, buffer, or Godot scene. This data can then be written to the filesystem, buffer, or used to create a Godot scene.
 
-All of the data in a glTF scene is stored in the [GLTFState](class_gltfstate.md#class-gltfstate) class. GLTFDocument processes state objects, but does not contain any scene data itself. GLTFDocument has member variables to store export configuration settings such as the image format, but is otherwise stateless. Multiple scenes can be processed with the same settings using the same GLTFDocument object and different [GLTFState](class_gltfstate.md#class-gltfstate) objects.
+All of the data in a glTF scene is stored in the GLTFState class. GLTFDocument processes state objects, but does not contain any scene data itself. GLTFDocument has member variables to store export configuration settings such as the image format, but is otherwise stateless. Multiple scenes can be processed with the same settings using the same GLTFDocument object and different GLTFState objects.
 
-GLTFDocument can be extended with arbitrary functionality by extending the [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) class and registering it with GLTFDocument via register_gltf_document_extension(). This allows for custom data to be imported and exported.
+GLTFDocument can be extended with arbitrary functionality by extending the GLTFDocumentExtension class and registering it with GLTFDocument via register_gltf_document_extension(). This allows for custom data to be imported and exported.
 
 ## Tutorials
 
@@ -22,29 +22,31 @@ GLTFDocument can be extended with arbitrary functionality by extending the [GLTF
 
 ## Properties
 
-| [String](class_string.md#class-string)              | fallback_image_format   | `"None"`   |
-|-----------------------------------------------------|-------------------------------------------------------------------------------|------------|
-| [float](class_float.md#class-float)                 | fallback_image_quality | `0.25`     |
-| [String](class_string.md#class-string)              | image_format                     | `"PNG"`    |
-| [float](class_float.md#class-float)                 | lossy_quality                   | `0.75`     |
-| RootNodeMode     | root_node_mode                 | `0`        |
-| TextureMapMode | texture_map_mode             | `1`        |
-| VisibilityMode | visibility_mode               | `0`        |
+| | | |
+|---|---|---|
+| String | fallback_image_format | `"None"` |
+| float | fallback_image_quality | `0.25` |
+| String | image_format | `"PNG"` |
+| float | lossy_quality | `0.75` |
+| RootNodeMode | root_node_mode | `0` |
+| TextureMapMode | texture_map_mode | `1` |
+| VisibilityMode | visibility_mode | `0` |
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)                                     | append_from_buffer(bytes: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), base_path: [String](class_string.md#class-string), state: [GLTFState](class_gltfstate.md#class-gltfstate), flags: [int](class_int.md#class-int) = 0)     |
-|-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)                                     | append_from_file(path: [String](class_string.md#class-string), state: [GLTFState](class_gltfstate.md#class-gltfstate), flags: [int](class_int.md#class-int) = 0, base_path: [String](class_string.md#class-string) = "")                                |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                     | append_from_scene(node: [Node](class_node.md#class-node), state: [GLTFState](class_gltfstate.md#class-gltfstate), flags: [int](class_int.md#class-int) = 0)                                                                                            |
-| [GLTFObjectModelProperty](class_gltfobjectmodelproperty.md#class-gltfobjectmodelproperty) | export_object_model_property(state: [GLTFState](class_gltfstate.md#class-gltfstate), node_path: [NodePath](class_nodepath.md#class-nodepath), godot_node: [Node](class_node.md#class-node), gltf_node_index: [int](class_int.md#class-int)) |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)                         | generate_buffer(state: [GLTFState](class_gltfstate.md#class-gltfstate))                                                                                                                                                                                  |
-| [Node](class_node.md#class-node)                                                          | generate_scene(state: [GLTFState](class_gltfstate.md#class-gltfstate), bake_fps: [float](class_float.md#class-float) = 30, trimming: [bool](class_bool.md#class-bool) = false, remove_immutable_tracks: [bool](class_bool.md#class-bool) = true)          |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                   | get_supported_gltf_extensions()                                                                                                                                                                                                            |
-| [GLTFObjectModelProperty](class_gltfobjectmodelproperty.md#class-gltfobjectmodelproperty) | import_object_model_property(state: [GLTFState](class_gltfstate.md#class-gltfstate), json_pointer: [String](class_string.md#class-string))                                                                                                  |
-|                                                                                           | register_gltf_document_extension(extension: [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension), first_priority: [bool](class_bool.md#class-bool) = false)                                              |
-|                                                                                           | unregister_gltf_document_extension(extension: [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension))                                                                                                    |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                     | write_to_filesystem(state: [GLTFState](class_gltfstate.md#class-gltfstate), path: [String](class_string.md#class-string))                                                                                                                            |
+| | |
+|---|---|
+| Error | append_from_buffer(bytes: PackedByteArray, base_path: String, state: GLTFState, flags: int = 0) |
+| Error | append_from_file(path: String, state: GLTFState, flags: int = 0, base_path: String = "") |
+| Error | append_from_scene(node: Node, state: GLTFState, flags: int = 0) |
+| GLTFObjectModelProperty | export_object_model_property(state: GLTFState, node_path: NodePath, godot_node: Node, gltf_node_index: int) static |
+| PackedByteArray | generate_buffer(state: GLTFState) |
+| Node | generate_scene(state: GLTFState, bake_fps: float = 30, trimming: bool = false, remove_immutable_tracks: bool = true) |
+| PackedStringArray | get_supported_gltf_extensions() static |
+| GLTFObjectModelProperty | import_object_model_property(state: GLTFState, json_pointer: String) static |
+| void | register_gltf_document_extension(extension: GLTFDocumentExtension, first_priority: bool = false) static |
+| void | unregister_gltf_document_extension(extension: GLTFDocumentExtension) static |
+| Error | write_to_filesystem(state: GLTFState, path: String) |
 
 ---
 
@@ -74,7 +76,7 @@ Import the texture maps in the glTF file as they are, without trying to fit them
 
 TextureMapMode **TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL** = `1`
 
-Import the texture maps in the glTF file remapped to the most suitable texture slots based on Godot's [StandardMaterial3D](class_standardmaterial3d.md#class-standardmaterial3d) class. This is the default behavior.
+Import the texture maps in the glTF file remapped to the most suitable texture slots based on Godot's StandardMaterial3D class. This is the default behavior.
 
 ---
 
@@ -104,17 +106,17 @@ If you don't need material features that require tangents, disabling this can re
 
 ImportFlags **IMPORT_FLAG_USE_NAMED_SKIN_BINDS** = `16`
 
-If checked, use named [Skin](class_skin.md#class-skin)s for animation. The [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) node contains 3 properties of relevance here: a skeleton [NodePath](class_nodepath.md#class-nodepath) pointing to the [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node (usually `..`), a mesh, and a skin:
+If checked, use named Skins for animation. The MeshInstance3D node contains 3 properties of relevance here: a skeleton NodePath pointing to the Skeleton3D node (usually `..`), a mesh, and a skin:
 
-- The [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node contains a list of bones with names, their pose and rest, a name, and a parent bone.
+- The Skeleton3D node contains a list of bones with names, their pose and rest, a name, and a parent bone.
 - The mesh is all of the raw vertex data needed to display a mesh. In terms of the mesh, it knows how vertices are weight-painted and uses some internal numbering often imported from 3D modeling software.
-- The skin contains the information necessary to bind this mesh onto this Skeleton3D. For each of the internal bone IDs chosen by the 3D modeling software, it contains two things. Firstly, a matrix known as the Bind Pose Matrix, Inverse Bind Matrix, or IBM for short. Secondly, the [Skin](class_skin.md#class-skin) contains each bone's name (if this flag is enabled), or the bone's index within the [Skeleton3D](class_skeleton3d.md#class-skeleton3d) list (if this flag is disabled).
+- The skin contains the information necessary to bind this mesh onto this Skeleton3D. For each of the internal bone IDs chosen by the 3D modeling software, it contains two things. Firstly, a matrix known as the Bind Pose Matrix, Inverse Bind Matrix, or IBM for short. Secondly, the Skin contains each bone's name (if this flag is enabled), or the bone's index within the Skeleton3D list (if this flag is disabled).
 
-Together, this information is enough to tell Godot how to use the bone poses in the [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node to render the mesh from each [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d). Note that each [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) may share binds, as is common in models exported from Blender, or each [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) may use a separate [Skin](class_skin.md#class-skin) object, as is common in models exported from other tools such as Maya.
+Together, this information is enough to tell Godot how to use the bone poses in the Skeleton3D node to render the mesh from each MeshInstance3D. Note that each MeshInstance3D may share binds, as is common in models exported from Blender, or each MeshInstance3D may use a separate Skin object, as is common in models exported from other tools such as Maya.
 
 ImportFlags **IMPORT_FLAG_DISCARD_MESHES_AND_MATERIALS** = `32`
 
-Ignore meshes and materials on import. When importing a scene as an [AnimationLibrary](class_animationlibrary.md#class-animationlibrary), this flag is always enabled.
+Ignore meshes and materials on import. When importing a scene as an AnimationLibrary, this flag is always enabled.
 
 ImportFlags **IMPORT_FLAG_FORCE_DISABLE_MESH_COMPRESSION** = `64`
 
@@ -124,41 +126,41 @@ If `true`, mesh compression will not be used. Consider enabling if you notice bl
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **fallback_image_format** = `"None"`
+String **fallback_image_format** = `"None"`
 
--  **set_fallback_image_format**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_fallback_image_format**()
+- void **set_fallback_image_format**(value: String)
+- String **get_fallback_image_format**()
 
 The user-friendly name of the fallback image format. This is used when exporting the glTF file, including writing to a file and writing to a byte array.
 
-This property may only be one of "None", "PNG", or "JPEG", and is only used when the image_format is not one of "None", "PNG", or "JPEG". If having multiple extension image formats is desired, that can be done using a [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) class - this property only covers the use case of providing a base glTF fallback image when using a custom image format.
+This property may only be one of "None", "PNG", or "JPEG", and is only used when the image_format is not one of "None", "PNG", or "JPEG". If having multiple extension image formats is desired, that can be done using a GLTFDocumentExtension class - this property only covers the use case of providing a base glTF fallback image when using a custom image format.
 
 ---
 
-[float](class_float.md#class-float) **fallback_image_quality** = `0.25`
+float **fallback_image_quality** = `0.25`
 
--  **set_fallback_image_quality**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fallback_image_quality**()
+- void **set_fallback_image_quality**(value: float)
+- float **get_fallback_image_quality**()
 
 The quality of the fallback image, if any. For PNG files, this downscales the image on both dimensions by this factor. For JPEG files, this is the lossy quality of the image. A low value is recommended, since including multiple high quality images in a glTF file defeats the file size gains of using a more efficient image format.
 
 ---
 
-[String](class_string.md#class-string) **image_format** = `"PNG"`
+String **image_format** = `"PNG"`
 
--  **set_image_format**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_image_format**()
+- void **set_image_format**(value: String)
+- String **get_image_format**()
 
 The user-friendly name of the export image format. This is used when exporting the glTF file, including writing to a file and writing to a byte array.
 
-By default, Godot allows the following options: "None", "PNG", "JPEG", "Lossless WebP", and "Lossy WebP". Support for more image formats can be added in [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) classes. A single extension class can provide multiple options for the specific format to use, or even an option that uses multiple formats at once.
+By default, Godot allows the following options: "None", "PNG", "JPEG", "Lossless WebP", and "Lossy WebP". Support for more image formats can be added in GLTFDocumentExtension classes. A single extension class can provide multiple options for the specific format to use, or even an option that uses multiple formats at once.
 
 ---
 
-[float](class_float.md#class-float) **lossy_quality** = `0.75`
+float **lossy_quality** = `0.75`
 
--  **set_lossy_quality**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_lossy_quality**()
+- void **set_lossy_quality**(value: float)
+- float **get_lossy_quality**()
 
 If image_format is a lossy image format, this determines the lossy quality of the image. On a range of `0.0` to `1.0`, where `0.0` is the lowest quality and `1.0` is the highest quality. A lossy quality of `1.0` is not the same as lossless.
 
@@ -166,7 +168,7 @@ If image_format is a lossy image format, this determines the lossy quality of th
 
 RootNodeMode **root_node_mode** = `0`
 
--  **set_root_node_mode**(value: RootNodeMode)
+- void **set_root_node_mode**(value: RootNodeMode)
 - RootNodeMode **get_root_node_mode**()
 
 How to process the root node during export. The default and recommended value is ROOT_NODE_MODE_SINGLE_ROOT.
@@ -177,16 +179,16 @@ How to process the root node during export. The default and recommended value is
 
 TextureMapMode **texture_map_mode** = `1`
 
--  **set_texture_map_mode**(value: TextureMapMode)
+- void **set_texture_map_mode**(value: TextureMapMode)
 - TextureMapMode **get_texture_map_mode**()
 
-How to handle texture maps during import. The default and recommended value is TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL, which automatically remaps from glTF's flexible texture map system to the more specific texture map slots in Godot's [StandardMaterial3D](class_standardmaterial3d.md#class-standardmaterial3d) class. Alternatively, TEXTURE_MAP_MODE_DO_NOT_REMAP can be used to preserve the original texture maps from the glTF file, which may be desirable if using the glTF file with custom shaders, but may not display correctly with Godot's built-in materials.
+How to handle texture maps during import. The default and recommended value is TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL, which automatically remaps from glTF's flexible texture map system to the more specific texture map slots in Godot's StandardMaterial3D class. Alternatively, TEXTURE_MAP_MODE_DO_NOT_REMAP can be used to preserve the original texture maps from the glTF file, which may be desirable if using the glTF file with custom shaders, but may not display correctly with Godot's built-in materials.
 
 ---
 
 VisibilityMode **visibility_mode** = `0`
 
--  **set_visibility_mode**(value: VisibilityMode)
+- void **set_visibility_mode**(value: VisibilityMode)
 - VisibilityMode **get_visibility_mode**()
 
 How to deal with node visibility during export. This setting does nothing if all nodes are visible. The default and recommended value is VISIBILITY_MODE_INCLUDE_REQUIRED, which uses the `KHR_node_visibility` extension.
@@ -195,78 +197,78 @@ How to deal with node visibility during export. This setting does nothing if all
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **append_from_buffer**(bytes: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), base_path: [String](class_string.md#class-string), state: [GLTFState](class_gltfstate.md#class-gltfstate), flags: [int](class_int.md#class-int) = 0)
+Error **append_from_buffer**(bytes: PackedByteArray, base_path: String, state: GLTFState, flags: int = 0)
 
-Takes a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) defining a glTF and imports the data to the given [GLTFState](class_gltfstate.md#class-gltfstate) object through the `state` parameter.
+Takes a PackedByteArray defining a glTF and imports the data to the given GLTFState object through the `state` parameter.
 
 **Note:** The `base_path` tells append_from_buffer() where to find dependencies and can be empty.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **append_from_file**(path: [String](class_string.md#class-string), state: [GLTFState](class_gltfstate.md#class-gltfstate), flags: [int](class_int.md#class-int) = 0, base_path: [String](class_string.md#class-string) = "")
+Error **append_from_file**(path: String, state: GLTFState, flags: int = 0, base_path: String = "")
 
-Takes a path to a glTF file and imports the data at that file path to the given [GLTFState](class_gltfstate.md#class-gltfstate) object through the `state` parameter.
+Takes a path to a glTF file and imports the data at that file path to the given GLTFState object through the `state` parameter.
 
 **Note:** The `base_path` tells append_from_file() where to find dependencies and can be empty.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **append_from_scene**(node: [Node](class_node.md#class-node), state: [GLTFState](class_gltfstate.md#class-gltfstate), flags: [int](class_int.md#class-int) = 0)
+Error **append_from_scene**(node: Node, state: GLTFState, flags: int = 0)
 
-Takes a Godot Engine scene node and exports it and its descendants to the given [GLTFState](class_gltfstate.md#class-gltfstate) object through the `state` parameter.
-
----
-
-[GLTFObjectModelProperty](class_gltfobjectmodelproperty.md#class-gltfobjectmodelproperty) **export_object_model_property**(state: [GLTFState](class_gltfstate.md#class-gltfstate), node_path: [NodePath](class_nodepath.md#class-nodepath), godot_node: [Node](class_node.md#class-node), gltf_node_index: [int](class_int.md#class-int))
-
-Determines a mapping between the given Godot `node_path` and the corresponding glTF Object Model JSON pointer(s) in the generated glTF file. The details of this mapping are returned in a [GLTFObjectModelProperty](class_gltfobjectmodelproperty.md#class-gltfobjectmodelproperty) object. Additional mappings can be supplied via the [GLTFDocumentExtension._import_object_model_property()](class_gltfdocumentextension.md#class-gltfdocumentextension-private-method-import-object-model-property) callback method.
+Takes a Godot Engine scene node and exports it and its descendants to the given GLTFState object through the `state` parameter.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **generate_buffer**(state: [GLTFState](class_gltfstate.md#class-gltfstate))
+GLTFObjectModelProperty **export_object_model_property**(state: GLTFState, node_path: NodePath, godot_node: Node, gltf_node_index: int) static
 
-Takes a [GLTFState](class_gltfstate.md#class-gltfstate) object through the `state` parameter and returns a glTF [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
+Determines a mapping between the given Godot `node_path` and the corresponding glTF Object Model JSON pointer(s) in the generated glTF file. The details of this mapping are returned in a GLTFObjectModelProperty object. Additional mappings can be supplied via the GLTFDocumentExtension._import_object_model_property() callback method.
 
 ---
 
-[Node](class_node.md#class-node) **generate_scene**(state: [GLTFState](class_gltfstate.md#class-gltfstate), bake_fps: [float](class_float.md#class-float) = 30, trimming: [bool](class_bool.md#class-bool) = false, remove_immutable_tracks: [bool](class_bool.md#class-bool) = true)
+PackedByteArray **generate_buffer**(state: GLTFState)
 
-Takes a [GLTFState](class_gltfstate.md#class-gltfstate) object through the `state` parameter and returns a Godot Engine scene node.
+Takes a GLTFState object through the `state` parameter and returns a glTF PackedByteArray.
+
+---
+
+Node **generate_scene**(state: GLTFState, bake_fps: float = 30, trimming: bool = false, remove_immutable_tracks: bool = true)
+
+Takes a GLTFState object through the `state` parameter and returns a Godot Engine scene node.
 
 The `bake_fps` parameter overrides the bake_fps in `state`.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_supported_gltf_extensions**()
+PackedStringArray **get_supported_gltf_extensions**() static
 
-Returns a list of all support glTF extensions, including extensions supported directly by the engine, and extensions supported by user plugins registering [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) classes.
+Returns a list of all support glTF extensions, including extensions supported directly by the engine, and extensions supported by user plugins registering GLTFDocumentExtension classes.
 
 **Note:** If this method is run before a GLTFDocumentExtension is registered, its extensions won't be included in the list. Be sure to only run this method after all extensions are registered. If you run this when the engine starts, consider waiting a frame before calling this method to ensure all extensions are registered.
 
 ---
 
-[GLTFObjectModelProperty](class_gltfobjectmodelproperty.md#class-gltfobjectmodelproperty) **import_object_model_property**(state: [GLTFState](class_gltfstate.md#class-gltfstate), json_pointer: [String](class_string.md#class-string))
+GLTFObjectModelProperty **import_object_model_property**(state: GLTFState, json_pointer: String) static
 
-Determines a mapping between the given glTF Object Model `json_pointer` and the corresponding Godot node path(s) in the generated Godot scene. The details of this mapping are returned in a [GLTFObjectModelProperty](class_gltfobjectmodelproperty.md#class-gltfobjectmodelproperty) object. Additional mappings can be supplied via the [GLTFDocumentExtension._export_object_model_property()](class_gltfdocumentextension.md#class-gltfdocumentextension-private-method-export-object-model-property) callback method.
-
----
-
- **register_gltf_document_extension**(extension: [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension), first_priority: [bool](class_bool.md#class-bool) = false)
-
-Registers the given [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) instance with GLTFDocument. If `first_priority` is `true`, this extension will be run first. Otherwise, it will be run last.
-
-**Note:** Like GLTFDocument itself, all GLTFDocumentExtension classes must be stateless in order to function properly. If you need to store data, use the `set_additional_data` and `get_additional_data` methods in [GLTFState](class_gltfstate.md#class-gltfstate) or [GLTFNode](class_gltfnode.md#class-gltfnode).
+Determines a mapping between the given glTF Object Model `json_pointer` and the corresponding Godot node path(s) in the generated Godot scene. The details of this mapping are returned in a GLTFObjectModelProperty object. Additional mappings can be supplied via the GLTFDocumentExtension._export_object_model_property() callback method.
 
 ---
 
- **unregister_gltf_document_extension**(extension: [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension))
+void **register_gltf_document_extension**(extension: GLTFDocumentExtension, first_priority: bool = false) static
 
-Unregisters the given [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) instance.
+Registers the given GLTFDocumentExtension instance with GLTFDocument. If `first_priority` is `true`, this extension will be run first. Otherwise, it will be run last.
+
+**Note:** Like GLTFDocument itself, all GLTFDocumentExtension classes must be stateless in order to function properly. If you need to store data, use the `set_additional_data` and `get_additional_data` methods in GLTFState or GLTFNode.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **write_to_filesystem**(state: [GLTFState](class_gltfstate.md#class-gltfstate), path: [String](class_string.md#class-string))
+void **unregister_gltf_document_extension**(extension: GLTFDocumentExtension) static
 
-Takes a [GLTFState](class_gltfstate.md#class-gltfstate) object through the `state` parameter and writes a glTF file to the filesystem.
+Unregisters the given GLTFDocumentExtension instance.
+
+---
+
+Error **write_to_filesystem**(state: GLTFState, path: String)
+
+Takes a GLTFState object through the `state` parameter and writes a glTF file to the filesystem.
 
 **Note:** The extension of the glTF file determines if it is a .glb binary file or a .gltf text file.

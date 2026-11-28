@@ -1,6 +1,6 @@
 # The JavaScriptBridge singleton
 
-In web builds, the [JavaScriptBridge](../../../classes/class_javascriptbridge.md#class-javascriptbridge) singleton
+In web builds, the JavaScriptBridge singleton
 allows interaction with JavaScript and web browsers, and can be used to implement some
 functionalities unique to the web platform.
 
@@ -11,10 +11,10 @@ with external JavaScript code like third-party SDKs, libraries, or
 simply to access browser features that are not directly exposed by Godot.
 
 The `JavaScriptBridge` singleton provides methods to wrap a native JavaScript object into
-a Godot [JavaScriptObject](../../../classes/class_javascriptobject.md#class-javascriptobject) that tries to feel
+a Godot JavaScriptObject that tries to feel
 natural in the context of Godot scripting (e.g. GDScript and C#).
 
-The [JavaScriptBridge.get_interface()](../../../classes/class_javascriptbridge.md#class-javascriptbridge-method-get-interface)
+The JavaScriptBridge.get_interface()
 method retrieves an object in the global scope.
 
 ```gdscript
@@ -27,7 +27,7 @@ func _ready():
     console.log("test")
 ```
 
-The [JavaScriptBridge.create_object()](../../../classes/class_javascriptbridge.md#class-javascriptbridge-method-create-object)
+The JavaScriptBridge.create_object()
 creates a new object via the JavaScript `new` constructor.
 
 ```gdscript
@@ -89,8 +89,8 @@ func _my_callback(args):
 ```
 
 #### WARNING
-Callback methods created via [JavaScriptBridge.get_interface()](../../../classes/class_javascriptbridge.md#class-javascriptbridge-method-get-interface)
-(`_my_callback` in the above example) **must** take exactly one [Array](../../../classes/class_array.md#class-array)
+Callback methods created via JavaScriptBridge.get_interface()
+(`_my_callback` in the above example) **must** take exactly one Array
 argument, which is going to be the JavaScript [arguments object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/arguments)
 converted to an array. Otherwise, the callback method will not be called.
 
@@ -131,8 +131,8 @@ func _on_permissions(args):
 
 You most likely can. First, you have to
 include your library in the page. You can customize the
-[Head Include](../../export/exporting_for_web.md#doc-javascript-export-options) during export (see below),
-or even [write your own template](customizing_html5_shell.md#doc-customizing-html5-shell).
+[Head Include](../../export/exporting_for_web.md) during export (see below),
+or even [write your own template](customizing_html5_shell.md).
 
 In the example below, we customize the `Head Include` to add an external library
 ([axios](https://axios-http.com/)) from a content delivery network, and a
@@ -197,10 +197,10 @@ private void MyFunc()
 The value of the last JavaScript statement is converted to a GDScript value and
 returned by `eval()` under certain circumstances:
 
-> * JavaScript `number` is returned as [float](../../../classes/class_float.md#class-float)
-> * JavaScript `boolean` is returned as [bool](../../../classes/class_bool.md#class-bool)
-> * JavaScript `string` is returned as [String](../../../classes/class_string.md#class-string)
-> * JavaScript `ArrayBuffer`, `TypedArray`, and `DataView` are returned as [PackedByteArray](../../../classes/class_packedbytearray.md#class-packedbytearray)
+> * JavaScript `number` is returned as float
+> * JavaScript `boolean` is returned as bool
+> * JavaScript `string` is returned as String
+> * JavaScript `ArrayBuffer`, `TypedArray`, and `DataView` are returned as PackedByteArray
 
 GDScript
 
@@ -222,11 +222,11 @@ private void MyFunc2()
 
 Any other JavaScript value is returned as `null`.
 
-HTML5 export templates may be [built](../../../engine_details/development/compiling/compiling_for_web.md#doc-compiling-for-web) without
+HTML5 export templates may be [built](../../../engine_details/development/compiling/compiling_for_web.md) without
 support for the singleton to improve security. With such templates, and on
 platforms other than HTML5, calling `JavaScriptBridge.eval` will also return
 `null`. The availability of the singleton can be checked with the
-`web` [feature tag](../../export/feature_tags.md#doc-feature-tags):
+`web` [feature tag](../../export/feature_tags.md):
 
 GDScript
 
@@ -256,6 +256,10 @@ private void MyFunc3()
 }
 ```
 
+#### TIP
+GDScript's multi-line strings, surrounded by 3 quotes `"""` as in
+`my_func3()` above, are useful to keep JavaScript code readable.
+
 The `eval` method also accepts a second, optional Boolean argument, which
 specifies whether to execute the code in the global execution context,
 defaulting to `false` to prevent polluting the global namespace:
@@ -284,7 +288,7 @@ private void MyFunc4()
 
 Downloading files (e.g. a save game) from the Godot Web export to the user's computer can be done by directly interacting with JavaScript, but given it is a
 very common use case, Godot exposes this functionality to scripting via
-a dedicated [JavaScriptBridge.download_buffer()](../../../classes/class_javascriptbridge.md#class-javascriptbridge-method-download-buffer)
+a dedicated JavaScriptBridge.download_buffer()
 function which lets you download any generated buffer.
 
 Here is a minimal example on how to use it:

@@ -9,7 +9,7 @@ to the background.
 
 ## Handling the notification
 
-On desktop and web platforms, [Node](../../classes/class_node.md#class-node) receives a special
+On desktop and web platforms, Node receives a special
 `NOTIFICATION_WM_CLOSE_REQUEST` notification when quitting is requested from
 the window manager.
 
@@ -72,9 +72,9 @@ On Android, pressing the Back button will exit the application if
 ## Sending your own quit notification
 
 While forcing the application to close can be done by calling
-[SceneTree.quit](../../classes/class_scenetree.md#class-scenetree-method-quit), doing so will not send
+SceneTree.quit, doing so will not send
 the `NOTIFICATION_WM_CLOSE_REQUEST` to the nodes in the scene tree.
-Quitting by calling [SceneTree.quit](../../classes/class_scenetree.md#class-scenetree-method-quit) will
+Quitting by calling SceneTree.quit will
 not allow custom actions to complete (such as saving, confirming the quit,
 or debugging), even if you try to delay the line that forces the quit.
 
@@ -95,5 +95,5 @@ GetTree().Root.PropagateNotification((int)NotificationWMCloseRequest);
 
 Sending this notification will inform all nodes about the program termination,
 but will not terminate the program itself *unlike in 3.X*. In order to achieve
-the previous behavior, [SceneTree.quit](../../classes/class_scenetree.md#class-scenetree-method-quit) should
+the previous behavior, SceneTree.quit should
 be called after the notification.

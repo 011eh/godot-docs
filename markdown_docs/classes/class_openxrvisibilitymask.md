@@ -1,6 +1,6 @@
 # OpenXRVisibilityMask
 
-**Inherits:** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 Draws a stereo correct visibility mask.
 

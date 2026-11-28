@@ -1,8 +1,8 @@
 # OpenXRIPBindingModifier
 
-**Inherits:** [OpenXRBindingModifier](class_openxrbindingmodifier.md#class-openxrbindingmodifier) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRBindingModifier **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [OpenXRDpadBindingModifier](class_openxrdpadbindingmodifier.md#class-openxrdpadbindingmodifier)
+**Inherited By:** OpenXRDpadBindingModifier
 
 Binding modifier that applies directly on an interaction profile.
 

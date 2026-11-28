@@ -1,7 +1,7 @@
 # Localization using gettext (PO files)
 
 In addition to importing translations in
-[CSV format](localization_using_spreadsheets.md#doc-localization-using-spreadsheets), Godot also
+[CSV format](localization_using_spreadsheets.md), Godot also
 supports loading translation files written in the GNU gettext format
 (text-based `.po` and compiled `.mo`).
 
@@ -72,6 +72,8 @@ Add… button to specify the path to your project's scenes and scripts that
 contain localizable strings:
 
 ![Creating a PO template in the Localization > Template Generation tab of the Project Settings](img/localization_using_gettext_pot_generation.webp)
+
+*Creating a PO template in the Localization > Template Generation tab of the Project Settings*
 
 After adding at least one scene or script, click Generate in the
 top-right corner, then specify the path to the output file with a `pot` file extension. This file can be
@@ -154,7 +156,7 @@ in the file dialog. The locale will be inferred from the
 `"Language: <code>\n"` property in the messages file.
 
 #### NOTE
-See [Internationalizing games](internationalizing_games.md#doc-internationalizing-games) for more information on
+See [Internationalizing games](internationalizing_games.md) for more information on
 importing and testing translations in Godot.
 
 ## Updating message files to follow the PO template
@@ -310,4 +312,4 @@ If you have any extra file format to deal with, you could write a custom plugin
 to parse and and extract the strings from the custom file. This custom plugin
 will extract the strings and write into the POT file when you hit **Generate POT**.
 To learn more about how to create the translation parser plugin, see
-[EditorTranslationParserPlugin](../../classes/class_editortranslationparserplugin.md#class-editortranslationparserplugin).
+EditorTranslationParserPlugin.

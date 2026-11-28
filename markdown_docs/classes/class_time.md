@@ -1,6 +1,6 @@
 # Time
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 A singleton for working with time data.
 
@@ -18,28 +18,29 @@ When getting time information from the system, the time can either be in the loc
 
 ## Methods
 
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_date_dict_from_system(utc: [bool](class_bool.md#class-bool) = false)                                                                                       |
-|------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_date_dict_from_unix_time(unix_time_val: [int](class_int.md#class-int))                                                                                  |
-| [String](class_string.md#class-string)               | get_date_string_from_system(utc: [bool](class_bool.md#class-bool) = false)                                                                                   |
-| [String](class_string.md#class-string)               | get_date_string_from_unix_time(unix_time_val: [int](class_int.md#class-int))                                                                              |
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_datetime_dict_from_datetime_string(datetime: [String](class_string.md#class-string), weekday: [bool](class_bool.md#class-bool))               |
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_datetime_dict_from_system(utc: [bool](class_bool.md#class-bool) = false)                                                                               |
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_datetime_dict_from_unix_time(unix_time_val: [int](class_int.md#class-int))                                                                          |
-| [String](class_string.md#class-string)               | get_datetime_string_from_datetime_dict(datetime: [Dictionary](class_dictionary.md#class-dictionary), use_space: [bool](class_bool.md#class-bool)) |
-| [String](class_string.md#class-string)               | get_datetime_string_from_system(utc: [bool](class_bool.md#class-bool) = false, use_space: [bool](class_bool.md#class-bool) = false)                      |
-| [String](class_string.md#class-string)               | get_datetime_string_from_unix_time(unix_time_val: [int](class_int.md#class-int), use_space: [bool](class_bool.md#class-bool) = false)                 |
-| [String](class_string.md#class-string)               | get_offset_string_from_offset_minutes(offset_minutes: [int](class_int.md#class-int))                                                               |
-| [int](class_int.md#class-int)                        | get_ticks_msec()                                                                                                                                                          |
-| [int](class_int.md#class-int)                        | get_ticks_usec()                                                                                                                                                          |
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_time_dict_from_system(utc: [bool](class_bool.md#class-bool) = false)                                                                                       |
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_time_dict_from_unix_time(unix_time_val: [int](class_int.md#class-int))                                                                                  |
-| [String](class_string.md#class-string)               | get_time_string_from_system(utc: [bool](class_bool.md#class-bool) = false)                                                                                   |
-| [String](class_string.md#class-string)               | get_time_string_from_unix_time(unix_time_val: [int](class_int.md#class-int))                                                                              |
-| [Dictionary](class_dictionary.md#class-dictionary)   | get_time_zone_from_system()                                                                                                                                    |
-| [int](class_int.md#class-int)                        | get_unix_time_from_datetime_dict(datetime: [Dictionary](class_dictionary.md#class-dictionary))                                                          |
-| [int](class_int.md#class-int)                        | get_unix_time_from_datetime_string(datetime: [String](class_string.md#class-string))                                                                  |
-| [float](class_float.md#class-float)                  | get_unix_time_from_system()                                                                                                                                    |
+| | |
+|---|---|
+| Dictionary | get_date_dict_from_system(utc: bool = false) const |
+| Dictionary | get_date_dict_from_unix_time(unix_time_val: int) const |
+| String | get_date_string_from_system(utc: bool = false) const |
+| String | get_date_string_from_unix_time(unix_time_val: int) const |
+| Dictionary | get_datetime_dict_from_datetime_string(datetime: String, weekday: bool) const |
+| Dictionary | get_datetime_dict_from_system(utc: bool = false) const |
+| Dictionary | get_datetime_dict_from_unix_time(unix_time_val: int) const |
+| String | get_datetime_string_from_datetime_dict(datetime: Dictionary, use_space: bool) const |
+| String | get_datetime_string_from_system(utc: bool = false, use_space: bool = false) const |
+| String | get_datetime_string_from_unix_time(unix_time_val: int, use_space: bool = false) const |
+| String | get_offset_string_from_offset_minutes(offset_minutes: int) const |
+| int | get_ticks_msec() const |
+| int | get_ticks_usec() const |
+| Dictionary | get_time_dict_from_system(utc: bool = false) const |
+| Dictionary | get_time_dict_from_unix_time(unix_time_val: int) const |
+| String | get_time_string_from_system(utc: bool = false) const |
+| String | get_time_string_from_unix_time(unix_time_val: int) const |
+| Dictionary | get_time_zone_from_system() const |
+| int | get_unix_time_from_datetime_dict(datetime: Dictionary) const |
+| int | get_unix_time_from_datetime_string(datetime: String) const |
+| float | get_unix_time_from_system() const |
 
 ---
 
@@ -131,7 +132,7 @@ The day of the week Saturday, represented numerically as `6`.
 
 ## Method Descriptions
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_date_dict_from_system**(utc: [bool](class_bool.md#class-bool) = false)
+Dictionary **get_date_dict_from_system**(utc: bool = false) const
 
 Returns the current date as a dictionary of keys: `year`, `month`, `day`, and `weekday`.
 
@@ -139,13 +140,13 @@ The returned values are in the system's local time when `utc` is `false`, otherw
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_date_dict_from_unix_time**(unix_time_val: [int](class_int.md#class-int))
+Dictionary **get_date_dict_from_unix_time**(unix_time_val: int) const
 
 Converts the given Unix timestamp to a dictionary of keys: `year`, `month`, `day`, and `weekday`.
 
 ---
 
-[String](class_string.md#class-string) **get_date_string_from_system**(utc: [bool](class_bool.md#class-bool) = false)
+String **get_date_string_from_system**(utc: bool = false) const
 
 Returns the current date as an ISO 8601 date string (YYYY-MM-DD).
 
@@ -153,13 +154,13 @@ The returned values are in the system's local time when `utc` is `false`, otherw
 
 ---
 
-[String](class_string.md#class-string) **get_date_string_from_unix_time**(unix_time_val: [int](class_int.md#class-int))
+String **get_date_string_from_unix_time**(unix_time_val: int) const
 
 Converts the given Unix timestamp to an ISO 8601 date string (YYYY-MM-DD).
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_datetime_dict_from_datetime_string**(datetime: [String](class_string.md#class-string), weekday: [bool](class_bool.md#class-bool))
+Dictionary **get_datetime_dict_from_datetime_string**(datetime: String, weekday: bool) const
 
 Converts the given ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS) to a dictionary of keys: `year`, `month`, `day`, `weekday`, `hour`, `minute`, and `second`.
 
@@ -169,13 +170,13 @@ If `weekday` is `false`, then the `weekday` entry is excluded (the calculation i
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_datetime_dict_from_system**(utc: [bool](class_bool.md#class-bool) = false)
+Dictionary **get_datetime_dict_from_system**(utc: bool = false) const
 
 Returns the current date as a dictionary of keys: `year`, `month`, `day`, `weekday`, `hour`, `minute`, `second`, and `dst` (Daylight Savings Time).
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_datetime_dict_from_unix_time**(unix_time_val: [int](class_int.md#class-int))
+Dictionary **get_datetime_dict_from_unix_time**(unix_time_val: int) const
 
 Converts the given Unix timestamp to a dictionary of keys: `year`, `month`, `day`, `weekday`, `hour`, `minute`, and `second`.
 
@@ -183,7 +184,7 @@ The returned Dictionary's values will be the same as the get_datetime_dict_from_
 
 ---
 
-[String](class_string.md#class-string) **get_datetime_string_from_datetime_dict**(datetime: [Dictionary](class_dictionary.md#class-dictionary), use_space: [bool](class_bool.md#class-bool))
+String **get_datetime_string_from_datetime_dict**(datetime: Dictionary, use_space: bool) const
 
 Converts the given dictionary of keys to an ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS).
 
@@ -195,7 +196,7 @@ If `use_space` is `true`, the date and time bits are separated by an empty space
 
 ---
 
-[String](class_string.md#class-string) **get_datetime_string_from_system**(utc: [bool](class_bool.md#class-bool) = false, use_space: [bool](class_bool.md#class-bool) = false)
+String **get_datetime_string_from_system**(utc: bool = false, use_space: bool = false) const
 
 Returns the current date and time as an ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS).
 
@@ -205,7 +206,7 @@ If `use_space` is `true`, the date and time bits are separated by an empty space
 
 ---
 
-[String](class_string.md#class-string) **get_datetime_string_from_unix_time**(unix_time_val: [int](class_int.md#class-int), use_space: [bool](class_bool.md#class-bool) = false)
+String **get_datetime_string_from_unix_time**(unix_time_val: int, use_space: bool = false) const
 
 Converts the given Unix timestamp to an ISO 8601 date and time string (YYYY-MM-DDTHH:MM:SS).
 
@@ -213,13 +214,13 @@ If `use_space` is `true`, the date and time bits are separated by an empty space
 
 ---
 
-[String](class_string.md#class-string) **get_offset_string_from_offset_minutes**(offset_minutes: [int](class_int.md#class-int))
+String **get_offset_string_from_offset_minutes**(offset_minutes: int) const
 
 Converts the given timezone offset in minutes to a timezone offset string. For example, -480 returns "-08:00", 345 returns "+05:45", and 0 returns "+00:00".
 
 ---
 
-[int](class_int.md#class-int) **get_ticks_msec**()
+int **get_ticks_msec**() const
 
 Returns the amount of time passed in milliseconds since the engine started.
 
@@ -227,7 +228,7 @@ Will always be positive or 0 and uses a 64-bit value (it will wrap after roughly
 
 ---
 
-[int](class_int.md#class-int) **get_ticks_usec**()
+int **get_ticks_usec**() const
 
 Returns the amount of time passed in microseconds since the engine started.
 
@@ -235,7 +236,7 @@ Will always be positive or 0 and uses a 64-bit value (it will wrap after roughly
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_time_dict_from_system**(utc: [bool](class_bool.md#class-bool) = false)
+Dictionary **get_time_dict_from_system**(utc: bool = false) const
 
 Returns the current time as a dictionary of keys: `hour`, `minute`, and `second`.
 
@@ -243,13 +244,13 @@ The returned values are in the system's local time when `utc` is `false`, otherw
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_time_dict_from_unix_time**(unix_time_val: [int](class_int.md#class-int))
+Dictionary **get_time_dict_from_unix_time**(unix_time_val: int) const
 
 Converts the given time to a dictionary of keys: `hour`, `minute`, and `second`.
 
 ---
 
-[String](class_string.md#class-string) **get_time_string_from_system**(utc: [bool](class_bool.md#class-bool) = false)
+String **get_time_string_from_system**(utc: bool = false) const
 
 Returns the current time as an ISO 8601 time string (HH:MM:SS).
 
@@ -257,13 +258,13 @@ The returned values are in the system's local time when `utc` is `false`, otherw
 
 ---
 
-[String](class_string.md#class-string) **get_time_string_from_unix_time**(unix_time_val: [int](class_int.md#class-int))
+String **get_time_string_from_unix_time**(unix_time_val: int) const
 
 Converts the given Unix timestamp to an ISO 8601 time string (HH:MM:SS).
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_time_zone_from_system**()
+Dictionary **get_time_zone_from_system**() const
 
 Returns the current time zone as a dictionary of keys: `bias` and `name`.
 
@@ -272,7 +273,7 @@ Returns the current time zone as a dictionary of keys: `bias` and `name`.
 
 ---
 
-[int](class_int.md#class-int) **get_unix_time_from_datetime_dict**(datetime: [Dictionary](class_dictionary.md#class-dictionary))
+int **get_unix_time_from_datetime_dict**(datetime: Dictionary) const
 
 Converts a dictionary of time values to a Unix timestamp.
 
@@ -286,7 +287,7 @@ You can pass the output from get_datetime_dict_from_unix_time() directly into th
 
 ---
 
-[int](class_int.md#class-int) **get_unix_time_from_datetime_string**(datetime: [String](class_string.md#class-string))
+int **get_unix_time_from_datetime_string**(datetime: String) const
 
 Converts the given ISO 8601 date and/or time string to a Unix timestamp. The string can contain a date only, a time only, or both.
 
@@ -296,8 +297,8 @@ Converts the given ISO 8601 date and/or time string to a Unix timestamp. The str
 
 ---
 
-[float](class_float.md#class-float) **get_unix_time_from_system**()
+float **get_unix_time_from_system**() const
 
 Returns the current Unix timestamp in seconds based on the system time in UTC. This method is implemented by the operating system and always returns the time in UTC. The Unix timestamp is the number of seconds passed since 1970-01-01 at 00:00:00, the [Unix epoch](https://en.wikipedia.org/wiki/Unix_time).
 
-**Note:** Unlike other methods that use integer timestamps, this method returns the timestamp as a [float](class_float.md#class-float) for sub-second precision.
+**Note:** Unlike other methods that use integer timestamps, this method returns the timestamp as a float for sub-second precision.

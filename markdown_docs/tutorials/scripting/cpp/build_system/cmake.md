@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 This page documents how to compile godot-cpp. If you're looking to compile
-Godot instead, see [Introduction to the buildsystem](../../../../engine_details/development/compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+Godot instead, see [Introduction to the buildsystem](../../../../engine_details/development/compiling/introduction_to_the_buildsystem.md).
 
 Beside the [SCons](http://cmake.org) based build system, godot-cpp also provides a [CMakeLists.txt](https://github.com/godotengine/godot-cpp/blob/master/CMakeLists.txt)
 file to support users that prefer using [CMake](http://scons.org) over SCons for their build

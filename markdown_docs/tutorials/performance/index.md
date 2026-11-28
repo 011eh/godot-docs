@@ -31,7 +31,7 @@ flexibility over performance.
 
 With this clear, the aim of this tutorial section is to explain how to get the
 maximum performance out of Godot. While the tutorials can be read in any order,
-it is a good idea to start from [General optimization tips](general_optimization.md#doc-general-optimization).
+it is a good idea to start from [General optimization tips](general_optimization.md).
 
 ## Common
 

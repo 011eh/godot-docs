@@ -1,14 +1,14 @@
 # BoneMap
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Describes a mapping of bone names for retargeting [Skeleton3D](class_skeleton3d.md#class-skeleton3d) into common names defined by a [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile).
+Describes a mapping of bone names for retargeting Skeleton3D into common names defined by a SkeletonProfile.
 
 ## Description
 
-This class contains a dictionary that uses a list of bone names in [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) as key names.
+This class contains a dictionary that uses a list of bone names in SkeletonProfile as key names.
 
-By assigning the actual [Skeleton3D](class_skeleton3d.md#class-skeleton3d) bone name as the key value, it maps the [Skeleton3D](class_skeleton3d.md#class-skeleton3d) to the [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile).
+By assigning the actual Skeleton3D bone name as the key value, it maps the Skeleton3D to the SkeletonProfile.
 
 ## Tutorials
 
@@ -16,15 +16,17 @@ By assigning the actual [Skeleton3D](class_skeleton3d.md#class-skeleton3d) bone 
 
 ## Properties
 
-| [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile)   | profile   |
-|---------------------------------------------------------------------|----------------------------------------------|
+| | |
+|---|---|
+| SkeletonProfile | profile |
 
 ## Methods
 
-| [StringName](class_stringname.md#class-stringname)   | find_profile_bone_name(skeleton_bone_name: [StringName](class_stringname.md#class-stringname))                                                                        |
-|------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [StringName](class_stringname.md#class-stringname)   | get_skeleton_bone_name(profile_bone_name: [StringName](class_stringname.md#class-stringname))                                                                         |
-|                                                      | set_skeleton_bone_name(profile_bone_name: [StringName](class_stringname.md#class-stringname), skeleton_bone_name: [StringName](class_stringname.md#class-stringname)) |
+| | |
+|---|---|
+| StringName | find_profile_bone_name(skeleton_bone_name: StringName) const |
+| StringName | get_skeleton_bone_name(profile_bone_name: StringName) const |
+| void | set_skeleton_bone_name(profile_bone_name: StringName, skeleton_bone_name: StringName) |
 
 ---
 
@@ -44,26 +46,26 @@ This signal is emitted when change the value in profile or change the reference 
 
 ## Property Descriptions
 
-[SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) **profile**
+SkeletonProfile **profile**
 
--  **set_profile**(value: [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile))
-- [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) **get_profile**()
+- void **set_profile**(value: SkeletonProfile)
+- SkeletonProfile **get_profile**()
 
-A [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile) of the mapping target. Key names in the **BoneMap** are synchronized with it.
+A SkeletonProfile of the mapping target. Key names in the **BoneMap** are synchronized with it.
 
 ---
 
 ## Method Descriptions
 
-[StringName](class_stringname.md#class-stringname) **find_profile_bone_name**(skeleton_bone_name: [StringName](class_stringname.md#class-stringname))
+StringName **find_profile_bone_name**(skeleton_bone_name: StringName) const
 
-Returns a profile bone name having `skeleton_bone_name`. If not found, an empty [StringName](class_stringname.md#class-stringname) will be returned.
+Returns a profile bone name having `skeleton_bone_name`. If not found, an empty StringName will be returned.
 
 In the retargeting process, the returned bone name is the bone name of the target skeleton.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_skeleton_bone_name**(profile_bone_name: [StringName](class_stringname.md#class-stringname))
+StringName **get_skeleton_bone_name**(profile_bone_name: StringName) const
 
 Returns a skeleton bone name is mapped to `profile_bone_name`.
 
@@ -71,7 +73,7 @@ In the retargeting process, the returned bone name is the bone name of the sourc
 
 ---
 
- **set_skeleton_bone_name**(profile_bone_name: [StringName](class_stringname.md#class-stringname), skeleton_bone_name: [StringName](class_stringname.md#class-stringname))
+void **set_skeleton_bone_name**(profile_bone_name: StringName, skeleton_bone_name: StringName)
 
 Maps a skeleton bone name to `profile_bone_name`.
 

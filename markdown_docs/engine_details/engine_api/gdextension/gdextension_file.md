@@ -5,17 +5,17 @@
 The `.gdextension` file in your project contains the instructions for how to load
 the GDExtension. The instructions are separated into specific sections. This page
 should give you a quick overview of the different options available to you. For an introduction
-how to get started with C++ (godot-cpp), take a look at the [GDExtension C++ Example](../../../tutorials/scripting/cpp/gdextension_cpp_example.md#doc-godot-cpp-getting-started).
+how to get started with C++ (godot-cpp), take a look at the [GDExtension C++ Example](../../../tutorials/scripting/cpp/gdextension_cpp_example.md).
 
 ## Configuration section
 
-| Property                  | Type    | Description                                                                                                                                                                                                                                                                           |
-|---------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **entry_symbol**          | String  | Name of the entry function for initializing the GDExtension. This function should be defined in<br/>the `register_types.cpp` file when using godot-cpp. Adding this is necessary for the extension to<br/>work.                                                                       |
-| **compatibility_minimum** | String  | Minimum compatible version. This prevents older versions of Godot from loading extensions that<br/>depend on features from newer versions of Godot. **Only supported in Godot 4.1 or later**                                                                                          |
-| **compatibility_maximum** | String  | Maximum compatible version. This prevents newer versions of Godot from loading the extension.<br/>**Only supported in Godot 4.3 or later**                                                                                                                                            |
-| **reloadable**            | Boolean | Reloads the extension upon recompilation. Reloading is supported for the godot-cpp binding in<br/>Godot 4.2 or later. Other language bindings may or may not support it as well. This flag should be<br/>mainly used for developing or debugging an extension.                        |
-| **android_aar_plugin**    | Boolean | The GDExtension is part of a [v2 Android plugin](../../../tutorials/platform/android/android_plugin.md#doc-android-plugin). During export this flag<br/>will indicate to the editor that the GDExtension native shared libraries are exported by the Android<br/>plugin AAR binaries. |
+| Property | Type | Description |
+|---|---|---|
+| **entry_symbol** | String | Name of the entry function for initializing the GDExtension. This function should be defined in<br/>the `register_types.cpp` file when using godot-cpp. Adding this is necessary for the extension to<br/>work. |
+| **compatibility_minimum** | String | Minimum compatible version. This prevents older versions of Godot from loading extensions that<br/>depend on features from newer versions of Godot. **Only supported in Godot 4.1 or later** |
+| **compatibility_maximum** | String | Maximum compatible version. This prevents newer versions of Godot from loading the extension.<br/>**Only supported in Godot 4.3 or later** |
+| **reloadable** | Boolean | Reloads the extension upon recompilation. Reloading is supported for the godot-cpp binding in<br/>Godot 4.2 or later. Other language bindings may or may not support it as well. This flag should be<br/>mainly used for developing or debugging an extension. |
+| **android_aar_plugin** | Boolean | The GDExtension is part of a [v2 Android plugin](../../../tutorials/platform/android/android_plugin.md). During export this flag<br/>will indicate to the editor that the GDExtension native shared libraries are exported by the Android<br/>plugin AAR binaries. |
 
 ## Libraries section
 
@@ -60,40 +60,40 @@ linux.release.editor.x86_64 = "./bin/libgdexample.linux.template_release.x86_64.
 linux.release.x86_64 = "./bin/libgdexample.linux.noeditor.template_release.x86_64.so"
 ```
 
-Here are lists of some of the available built-in options (for more look at the [feature tags](../../../tutorials/export/feature_tags.md#doc-feature-tags)):
+Here are lists of some of the available built-in options (for more look at the [feature tags](../../../tutorials/export/feature_tags.md)):
 
 ### Running system
 
-| Flag         | Description                   |
-|--------------|-------------------------------|
-| **windows**  | Windows operating system      |
-| **macos**    | Mac operating system          |
-| **linux**    | Linux operating system        |
-| **bsd**      | BSD operating system          |
+| Flag | Description |
+|---|---|
+| **windows** | Windows operating system |
+| **macos** | Mac operating system |
+| **linux** | Linux operating system |
+| **bsd** | BSD operating system |
 | **linuxbsd** | Linux or BSD operating system |
-| **android**  | Android operating system      |
-| **ios**      | iOS operating system          |
-| **web**      | Web browser                   |
+| **android** | Android operating system |
+| **ios** | iOS operating system |
+| **web** | Web browser |
 
 ### Build
 
-| Flag        | Description                                                                  |
-|-------------|------------------------------------------------------------------------------|
-| **debug**   | Build with debugging features (editor builds always have debugging features) |
-| **release** | Optimized build without debugging features                                   |
-| **editor**  | Editor build                                                                 |
+| Flag | Description |
+|---|---|
+| **debug** | Build with debugging features (editor builds always have debugging features) |
+| **release** | Optimized build without debugging features |
+| **editor** | Editor build |
 
 ### Architecture
 
-| Flag       | Description                |
-|------------|----------------------------|
-| **double** | double-precision build     |
-| **single** | single-precision build     |
-| **x86_64** | 64-bit x86 build           |
-| **arm64**  | 64-bit ARM build           |
-| **rv64**   | 64-bit RISC-V build        |
-| **riscv**  | RISC-V build (any bitness) |
-| **wasm32** | 32-bit WebAssembly build   |
+| Flag | Description |
+|---|---|
+| **double** | double-precision build |
+| **single** | single-precision build |
+| **x86_64** | 64-bit x86 build |
+| **arm64** | 64-bit ARM build |
+| **rv64** | 64-bit RISC-V build |
+| **riscv** | RISC-V build (any bitness) |
+| **wasm32** | 32-bit WebAssembly build |
 
 ## Icons section
 
@@ -115,7 +115,7 @@ image in the Import dock:
 - **Editor > Convert Colors with Editor Theme**.
 
 Enabling both options ensures the icon behaves as closely as possible to
-the stock editor icons. Read the guide for [creating icons](../../editor/creating_icons.md#doc-editor-icons)
+the stock editor icons. Read the guide for [creating icons](../../editor/creating_icons.md)
 for more information.
 
 ## Dependencies section

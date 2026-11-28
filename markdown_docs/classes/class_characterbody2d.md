@@ -1,14 +1,14 @@
 # CharacterBody2D
 
-**Inherits:** [PhysicsBody2D](class_physicsbody2d.md#class-physicsbody2d) **<** [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d) **<** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** PhysicsBody2D **<** CollisionObject2D **<** Node2D **<** CanvasItem **<** Node **<** Object
 
 A 2D physics body specialized for characters moved by script.
 
 ## Description
 
-**CharacterBody2D** is a specialized class for physics bodies that are meant to be user-controlled. They are not affected by physics at all, but they affect other physics bodies in their path. They are mainly used to provide high-level API to move objects with wall and slope detection (move_and_slide() method) in addition to the general collision detection provided by [PhysicsBody2D.move_and_collide()](class_physicsbody2d.md#class-physicsbody2d-method-move-and-collide). This makes it useful for highly configurable physics bodies that must move in specific ways and collide with the world, as is often the case with user-controlled characters.
+**CharacterBody2D** is a specialized class for physics bodies that are meant to be user-controlled. They are not affected by physics at all, but they affect other physics bodies in their path. They are mainly used to provide high-level API to move objects with wall and slope detection (move_and_slide() method) in addition to the general collision detection provided by PhysicsBody2D.move_and_collide(). This makes it useful for highly configurable physics bodies that must move in specific ways and collide with the world, as is often the case with user-controlled characters.
 
-For game objects that don't require complex movement or collision detection, such as moving platforms, [AnimatableBody2D](class_animatablebody2d.md#class-animatablebody2d) is simpler to configure.
+For game objects that don't require complex movement or collision detection, such as moving platforms, AnimatableBody2D is simpler to configure.
 
 ## Tutorials
 
@@ -21,44 +21,46 @@ For game objects that don't require complex movement or collision detection, suc
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                         | floor_block_on_wall     | `true`           |
-|----------------------------------------------------------|--------------------------------------------------------------------------------|------------------|
-| [bool](class_bool.md#class-bool)                         | floor_constant_speed   | `false`          |
-| [float](class_float.md#class-float)                      | floor_max_angle             | `0.7853982`      |
-| [float](class_float.md#class-float)                      | floor_snap_length         | `1.0`            |
-| [bool](class_bool.md#class-bool)                         | floor_stop_on_slope     | `true`           |
-| [int](class_int.md#class-int)                            | max_slides                       | `4`              |
-| MotionMode           | motion_mode                     | `0`              |
-| [int](class_int.md#class-int)                            | platform_floor_layers | `4294967295`     |
-| PlatformOnLeave | platform_on_leave         | `0`              |
-| [int](class_int.md#class-int)                            | platform_wall_layers   | `0`              |
-| [float](class_float.md#class-float)                      | safe_margin                     | `0.08`           |
-| [bool](class_bool.md#class-bool)                         | slide_on_ceiling           | `true`           |
-| [Vector2](class_vector2.md#class-vector2)                | up_direction                   | `Vector2(0, -1)` |
-| [Vector2](class_vector2.md#class-vector2)                | velocity                           | `Vector2(0, 0)`  |
-| [float](class_float.md#class-float)                      | wall_min_slide_angle   | `0.2617994`      |
+| | | |
+|---|---|---|
+| bool | floor_block_on_wall | `true` |
+| bool | floor_constant_speed | `false` |
+| float | floor_max_angle | `0.7853982` |
+| float | floor_snap_length | `1.0` |
+| bool | floor_stop_on_slope | `true` |
+| int | max_slides | `4` |
+| MotionMode | motion_mode | `0` |
+| int | platform_floor_layers | `4294967295` |
+| PlatformOnLeave | platform_on_leave | `0` |
+| int | platform_wall_layers | `0` |
+| float | safe_margin | `0.08` |
+| bool | slide_on_ceiling | `true` |
+| Vector2 | up_direction | `Vector2(0, -1)` |
+| Vector2 | velocity | `Vector2(0, 0)` |
+| float | wall_min_slide_angle | `0.2617994` |
 
 ## Methods
 
-|                                                                                  | apply_floor_snap()                                                                       |
-|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)                                              | get_floor_angle(up_direction: [Vector2](class_vector2.md#class-vector2) = Vector2(0, -1)) |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_floor_normal()                                                                       |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_last_motion()                                                                         |
-| [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) | get_last_slide_collision()                                                       |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_platform_velocity()                                                             |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_position_delta()                                                                   |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_real_velocity()                                                                     |
-| [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) | get_slide_collision(slide_idx: [int](class_int.md#class-int))                         |
-| [int](class_int.md#class-int)                                                    | get_slide_collision_count()                                                     |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_wall_normal()                                                                         |
-| [bool](class_bool.md#class-bool)                                                 | is_on_ceiling()                                                                             |
-| [bool](class_bool.md#class-bool)                                                 | is_on_ceiling_only()                                                                   |
-| [bool](class_bool.md#class-bool)                                                 | is_on_floor()                                                                                 |
-| [bool](class_bool.md#class-bool)                                                 | is_on_floor_only()                                                                       |
-| [bool](class_bool.md#class-bool)                                                 | is_on_wall()                                                                                   |
-| [bool](class_bool.md#class-bool)                                                 | is_on_wall_only()                                                                         |
-| [bool](class_bool.md#class-bool)                                                 | move_and_slide()                                                                           |
+| | |
+|---|---|
+| void | apply_floor_snap() |
+| float | get_floor_angle(up_direction: Vector2 = Vector2(0, -1)) const |
+| Vector2 | get_floor_normal() const |
+| Vector2 | get_last_motion() const |
+| KinematicCollision2D | get_last_slide_collision() |
+| Vector2 | get_platform_velocity() const |
+| Vector2 | get_position_delta() const |
+| Vector2 | get_real_velocity() const |
+| KinematicCollision2D | get_slide_collision(slide_idx: int) |
+| int | get_slide_collision_count() const |
+| Vector2 | get_wall_normal() const |
+| bool | is_on_ceiling() const |
+| bool | is_on_ceiling_only() const |
+| bool | is_on_floor() const |
+| bool | is_on_floor_only() const |
+| bool | is_on_wall() const |
+| bool | is_on_wall_only() const |
+| bool | move_and_slide() |
 
 ---
 
@@ -94,19 +96,19 @@ Do nothing when leaving a platform.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **floor_block_on_wall** = `true`
+bool **floor_block_on_wall** = `true`
 
--  **set_floor_block_on_wall_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_floor_block_on_wall_enabled**()
+- void **set_floor_block_on_wall_enabled**(value: bool)
+- bool **is_floor_block_on_wall_enabled**()
 
 If `true`, the body will be able to move on the floor only. This option avoids to be able to walk on walls, it will however allow to slide down along them.
 
 ---
 
-[bool](class_bool.md#class-bool) **floor_constant_speed** = `false`
+bool **floor_constant_speed** = `false`
 
--  **set_floor_constant_speed_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_floor_constant_speed_enabled**()
+- void **set_floor_constant_speed_enabled**(value: bool)
+- bool **is_floor_constant_speed_enabled**()
 
 If `false` (by default), the body will move faster on downward slopes and slower on upward slopes.
 
@@ -114,19 +116,19 @@ If `true`, the body will always move at the same speed on the ground no matter t
 
 ---
 
-[float](class_float.md#class-float) **floor_max_angle** = `0.7853982`
+float **floor_max_angle** = `0.7853982`
 
--  **set_floor_max_angle**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_floor_max_angle**()
+- void **set_floor_max_angle**(value: float)
+- float **get_floor_max_angle**()
 
 Maximum angle (in radians) where a slope is still considered a floor (or a ceiling), rather than a wall, when calling move_and_slide(). The default value equals 45 degrees.
 
 ---
 
-[float](class_float.md#class-float) **floor_snap_length** = `1.0`
+float **floor_snap_length** = `1.0`
 
--  **set_floor_snap_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_floor_snap_length**()
+- void **set_floor_snap_length**(value: float)
+- float **get_floor_snap_length**()
 
 Sets a snapping distance. When set to a value different from `0.0`, the body is kept attached to slopes when calling move_and_slide(). The snapping vector is determined by the given distance along the opposite direction of the up_direction.
 
@@ -134,10 +136,10 @@ As long as the snapping vector is in contact with the ground and the body moves 
 
 ---
 
-[bool](class_bool.md#class-bool) **floor_stop_on_slope** = `true`
+bool **floor_stop_on_slope** = `true`
 
--  **set_floor_stop_on_slope_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_floor_stop_on_slope_enabled**()
+- void **set_floor_stop_on_slope_enabled**(value: bool)
+- bool **is_floor_stop_on_slope_enabled**()
 
 If `true`, the body will not slide on slopes when calling move_and_slide() when the body is standing still.
 
@@ -145,10 +147,10 @@ If `false`, the body will slide on floor's slopes when velocity applies a downwa
 
 ---
 
-[int](class_int.md#class-int) **max_slides** = `4`
+int **max_slides** = `4`
 
--  **set_max_slides**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_slides**()
+- void **set_max_slides**(value: int)
+- int **get_max_slides**()
 
 Maximum number of times the body can change direction before it stops when calling move_and_slide(). Must be greater than zero.
 
@@ -156,17 +158,17 @@ Maximum number of times the body can change direction before it stops when calli
 
 MotionMode **motion_mode** = `0`
 
--  **set_motion_mode**(value: MotionMode)
+- void **set_motion_mode**(value: MotionMode)
 - MotionMode **get_motion_mode**()
 
 Sets the motion mode which defines the behavior of move_and_slide().
 
 ---
 
-[int](class_int.md#class-int) **platform_floor_layers** = `4294967295`
+int **platform_floor_layers** = `4294967295`
 
--  **set_platform_floor_layers**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_platform_floor_layers**()
+- void **set_platform_floor_layers**(value: int)
+- int **get_platform_floor_layers**()
 
 Collision layers that will be included for detecting floor bodies that will act as moving platforms to be followed by the **CharacterBody2D**. By default, all floor bodies are detected and propagate their velocity.
 
@@ -174,26 +176,26 @@ Collision layers that will be included for detecting floor bodies that will act 
 
 PlatformOnLeave **platform_on_leave** = `0`
 
--  **set_platform_on_leave**(value: PlatformOnLeave)
+- void **set_platform_on_leave**(value: PlatformOnLeave)
 - PlatformOnLeave **get_platform_on_leave**()
 
 Sets the behavior to apply when you leave a moving platform. By default, to be physically accurate, when you leave the last platform velocity is applied.
 
 ---
 
-[int](class_int.md#class-int) **platform_wall_layers** = `0`
+int **platform_wall_layers** = `0`
 
--  **set_platform_wall_layers**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_platform_wall_layers**()
+- void **set_platform_wall_layers**(value: int)
+- int **get_platform_wall_layers**()
 
 Collision layers that will be included for detecting wall bodies that will act as moving platforms to be followed by the **CharacterBody2D**. By default, all wall bodies are ignored.
 
 ---
 
-[float](class_float.md#class-float) **safe_margin** = `0.08`
+float **safe_margin** = `0.08`
 
--  **set_safe_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_safe_margin**()
+- void **set_safe_margin**(value: float)
+- float **get_safe_margin**()
 
 Extra margin used for collision recovery when calling move_and_slide().
 
@@ -205,28 +207,28 @@ A lower value forces the collision algorithm to use more exact detection, so it 
 
 ---
 
-[bool](class_bool.md#class-bool) **slide_on_ceiling** = `true`
+bool **slide_on_ceiling** = `true`
 
--  **set_slide_on_ceiling_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_slide_on_ceiling_enabled**()
+- void **set_slide_on_ceiling_enabled**(value: bool)
+- bool **is_slide_on_ceiling_enabled**()
 
 If `true`, during a jump against the ceiling, the body will slide, if `false` it will be stopped and will fall vertically.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **up_direction** = `Vector2(0, -1)`
+Vector2 **up_direction** = `Vector2(0, -1)`
 
--  **set_up_direction**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_up_direction**()
+- void **set_up_direction**(value: Vector2)
+- Vector2 **get_up_direction**()
 
-Vector pointing upwards, used to determine what is a wall and what is a floor (or a ceiling) when calling move_and_slide(). Defaults to [Vector2.UP](class_vector2.md#class-vector2-constant-up). As the vector will be normalized it can't be equal to [Vector2.ZERO](class_vector2.md#class-vector2-constant-zero), if you want all collisions to be reported as walls, consider using MOTION_MODE_FLOATING as motion_mode.
+Vector pointing upwards, used to determine what is a wall and what is a floor (or a ceiling) when calling move_and_slide(). Defaults to Vector2.UP. As the vector will be normalized it can't be equal to Vector2.ZERO, if you want all collisions to be reported as walls, consider using MOTION_MODE_FLOATING as motion_mode.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **velocity** = `Vector2(0, 0)`
+Vector2 **velocity** = `Vector2(0, 0)`
 
--  **set_velocity**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_velocity**()
+- void **set_velocity**(value: Vector2)
+- Vector2 **get_velocity**()
 
 Current velocity vector in pixels per second, used and modified during calls to move_and_slide().
 
@@ -234,10 +236,10 @@ Current velocity vector in pixels per second, used and modified during calls to 
 
 ---
 
-[float](class_float.md#class-float) **wall_min_slide_angle** = `0.2617994`
+float **wall_min_slide_angle** = `0.2617994`
 
--  **set_wall_min_slide_angle**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_wall_min_slide_angle**()
+- void **set_wall_min_slide_angle**(value: float)
+- float **get_wall_min_slide_angle**()
 
 Minimum angle (in radians) where the body is allowed to slide when it encounters a wall. The default value equals 15 degrees. This property only affects movement when motion_mode is MOTION_MODE_FLOATING.
 
@@ -245,19 +247,19 @@ Minimum angle (in radians) where the body is allowed to slide when it encounters
 
 ## Method Descriptions
 
- **apply_floor_snap**()
+void **apply_floor_snap**()
 
 Allows to manually apply a snap to the floor regardless of the body's velocity. This function does nothing when is_on_floor() returns `true`.
 
 ---
 
-[float](class_float.md#class-float) **get_floor_angle**(up_direction: [Vector2](class_vector2.md#class-vector2) = Vector2(0, -1))
+float **get_floor_angle**(up_direction: Vector2 = Vector2(0, -1)) const
 
-Returns the floor's collision angle at the last collision point according to `up_direction`, which is [Vector2.UP](class_vector2.md#class-vector2-constant-up) by default. This value is always positive and only valid after calling move_and_slide() and when is_on_floor() returns `true`.
+Returns the floor's collision angle at the last collision point according to `up_direction`, which is Vector2.UP by default. This value is always positive and only valid after calling move_and_slide() and when is_on_floor() returns `true`.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_floor_normal**()
+Vector2 **get_floor_normal**() const
 
 Returns the collision normal of the floor at the last collision point. Only valid after calling move_and_slide() and when is_on_floor() returns `true`.
 
@@ -265,39 +267,39 @@ Returns the collision normal of the floor at the last collision point. Only vali
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_last_motion**()
+Vector2 **get_last_motion**() const
 
 Returns the last motion applied to the **CharacterBody2D** during the last call to move_and_slide(). The movement can be split into multiple motions when sliding occurs, and this method return the last one, which is useful to retrieve the current direction of the movement.
 
 ---
 
-[KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) **get_last_slide_collision**()
+KinematicCollision2D **get_last_slide_collision**()
 
-Returns a [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) if a collision occurred. The returned value contains information about the latest collision that occurred during the last call to move_and_slide(). Returns `null` if no collision occurred. See also get_slide_collision().
+Returns a KinematicCollision2D if a collision occurred. The returned value contains information about the latest collision that occurred during the last call to move_and_slide(). Returns `null` if no collision occurred. See also get_slide_collision().
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_platform_velocity**()
+Vector2 **get_platform_velocity**() const
 
 Returns the linear velocity of the platform at the last collision point. Only valid after calling move_and_slide().
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_position_delta**()
+Vector2 **get_position_delta**() const
 
 Returns the travel (position delta) that occurred during the last call to move_and_slide().
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_real_velocity**()
+Vector2 **get_real_velocity**() const
 
 Returns the current real velocity since the last call to move_and_slide(). For example, when you climb a slope, you will move diagonally even though the velocity is horizontal. This method returns the diagonal movement, as opposed to velocity which returns the requested velocity.
 
 ---
 
-[KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) **get_slide_collision**(slide_idx: [int](class_int.md#class-int))
+KinematicCollision2D **get_slide_collision**(slide_idx: int)
 
-Returns a [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d), which contains information about a collision that occurred during the last call to move_and_slide(). Since the body can collide several times in a single call to move_and_slide(), you must specify the index of the collision in the range 0 to (get_slide_collision_count() - 1). See also get_last_slide_collision().
+Returns a KinematicCollision2D, which contains information about a collision that occurred during the last call to move_and_slide(). Since the body can collide several times in a single call to move_and_slide(), you must specify the index of the collision in the range 0 to (get_slide_collision_count() - 1). See also get_last_slide_collision().
 
 **Example:** Iterate through the collisions with a `for` loop:
 
@@ -321,13 +323,13 @@ for (int i = 0; i < GetSlideCollisionCount(); i++)
 
 ---
 
-[int](class_int.md#class-int) **get_slide_collision_count**()
+int **get_slide_collision_count**() const
 
 Returns the number of times the body collided and changed direction during the last call to move_and_slide().
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_wall_normal**()
+Vector2 **get_wall_normal**() const
 
 Returns the collision normal of the wall at the last collision point. Only valid after calling move_and_slide() and when is_on_wall() returns `true`.
 
@@ -335,47 +337,47 @@ Returns the collision normal of the wall at the last collision point. Only valid
 
 ---
 
-[bool](class_bool.md#class-bool) **is_on_ceiling**()
+bool **is_on_ceiling**() const
 
 Returns `true` if the body collided with the ceiling on the last call of move_and_slide(). Otherwise, returns `false`. The up_direction and floor_max_angle are used to determine whether a surface is "ceiling" or not.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_on_ceiling_only**()
+bool **is_on_ceiling_only**() const
 
 Returns `true` if the body collided only with the ceiling on the last call of move_and_slide(). Otherwise, returns `false`. The up_direction and floor_max_angle are used to determine whether a surface is "ceiling" or not.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_on_floor**()
+bool **is_on_floor**() const
 
 Returns `true` if the body collided with the floor on the last call of move_and_slide(). Otherwise, returns `false`. The up_direction and floor_max_angle are used to determine whether a surface is "floor" or not.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_on_floor_only**()
+bool **is_on_floor_only**() const
 
 Returns `true` if the body collided only with the floor on the last call of move_and_slide(). Otherwise, returns `false`. The up_direction and floor_max_angle are used to determine whether a surface is "floor" or not.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_on_wall**()
+bool **is_on_wall**() const
 
 Returns `true` if the body collided with a wall on the last call of move_and_slide(). Otherwise, returns `false`. The up_direction and floor_max_angle are used to determine whether a surface is "wall" or not.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_on_wall_only**()
+bool **is_on_wall_only**() const
 
 Returns `true` if the body collided only with a wall on the last call of move_and_slide(). Otherwise, returns `false`. The up_direction and floor_max_angle are used to determine whether a surface is "wall" or not.
 
 ---
 
-[bool](class_bool.md#class-bool) **move_and_slide**()
+bool **move_and_slide**()
 
-Moves the body based on velocity. If the body collides with another, it will slide along the other body (by default only on floor) rather than stop immediately. If the other body is a **CharacterBody2D** or [RigidBody2D](class_rigidbody2d.md#class-rigidbody2d), it will also be affected by the motion of the other body. You can use this to make moving and rotating platforms, or to make nodes push other nodes.
+Moves the body based on velocity. If the body collides with another, it will slide along the other body (by default only on floor) rather than stop immediately. If the other body is a **CharacterBody2D** or RigidBody2D, it will also be affected by the motion of the other body. You can use this to make moving and rotating platforms, or to make nodes push other nodes.
 
-This method should be used in [Node._physics_process()](class_node.md#class-node-private-method-physics-process) (or in a method called by [Node._physics_process()](class_node.md#class-node-private-method-physics-process)), as it uses the physics step's `delta` value automatically in calculations. Otherwise, the simulation will run at an incorrect speed.
+This method should be used in Node._physics_process() (or in a method called by Node._physics_process()), as it uses the physics step's `delta` value automatically in calculations. Otherwise, the simulation will run at an incorrect speed.
 
 Modifies velocity if a slide collision occurred. To get the latest collision call get_last_slide_collision(), for detailed information about collisions that occurred, use get_slide_collision().
 

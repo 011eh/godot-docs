@@ -1,14 +1,14 @@
 # PhysicalBone3D
 
-**Inherits:** [PhysicsBody3D](class_physicsbody3d.md#class-physicsbody3d) **<** [CollisionObject3D](class_collisionobject3d.md#class-collisionobject3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** PhysicsBody3D **<** CollisionObject3D **<** Node3D **<** Node **<** Object
 
-A physics body used to make bones in a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) react to physics.
+A physics body used to make bones in a Skeleton3D react to physics.
 
 ## Description
 
-The **PhysicalBone3D** node is a physics body that can be used to make bones in a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) react to physics.
+The **PhysicalBone3D** node is a physics body that can be used to make bones in a Skeleton3D react to physics.
 
-**Note:** In order to detect physical bones with raycasts, the [SkeletonModifier3D.active](class_skeletonmodifier3d.md#class-skeletonmodifier3d-property-active) property of the parent [PhysicalBoneSimulator3D](class_physicalbonesimulator3d.md#class-physicalbonesimulator3d) must be `true` and the [Skeleton3D](class_skeleton3d.md#class-skeleton3d)'s bone must be assigned to **PhysicalBone3D** correctly; it means that get_bone_id() should return a valid id (`>= 0`).
+**Note:** In order to detect physical bones with raycasts, the SkeletonModifier3D.active property of the parent PhysicalBoneSimulator3D must be `true` and the Skeleton3D's bone must be assigned to **PhysicalBone3D** correctly; it means that get_bone_id() should return a valid id (`>= 0`).
 
 ## Tutorials
 
@@ -16,33 +16,35 @@ The **PhysicalBone3D** node is a physics body that can be used to make bones in 
 
 ## Properties
 
-| [float](class_float.md#class-float)                   | angular_damp           | `0.0`                                             |
-|-------------------------------------------------------|-----------------------------------------------------------------------|---------------------------------------------------|
-| DampMode             | angular_damp_mode | `0`                                               |
-| [Vector3](class_vector3.md#class-vector3)             | angular_velocity   | `Vector3(0, 0, 0)`                                |
-| [Transform3D](class_transform3d.md#class-transform3d) | body_offset             | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
-| [float](class_float.md#class-float)                   | bounce                       | `0.0`                                             |
-| [bool](class_bool.md#class-bool)                      | can_sleep                 | `true`                                            |
-| [bool](class_bool.md#class-bool)                      | custom_integrator | `false`                                           |
-| [float](class_float.md#class-float)                   | friction                   | `1.0`                                             |
-| [float](class_float.md#class-float)                   | gravity_scale         | `1.0`                                             |
-| [Transform3D](class_transform3d.md#class-transform3d) | joint_offset           | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
-| [Vector3](class_vector3.md#class-vector3)             | joint_rotation       | `Vector3(0, 0, 0)`                                |
-| JointType           | joint_type               | `0`                                               |
-| [float](class_float.md#class-float)                   | linear_damp             | `0.0`                                             |
-| DampMode             | linear_damp_mode   | `0`                                               |
-| [Vector3](class_vector3.md#class-vector3)             | linear_velocity     | `Vector3(0, 0, 0)`                                |
-| [float](class_float.md#class-float)                   | mass                           | `1.0`                                             |
+| | | |
+|---|---|---|
+| float | angular_damp | `0.0` |
+| DampMode | angular_damp_mode | `0` |
+| Vector3 | angular_velocity | `Vector3(0, 0, 0)` |
+| Transform3D | body_offset | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
+| float | bounce | `0.0` |
+| bool | can_sleep | `true` |
+| bool | custom_integrator | `false` |
+| float | friction | `1.0` |
+| float | gravity_scale | `1.0` |
+| Transform3D | joint_offset | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
+| Vector3 | joint_rotation | `Vector3(0, 0, 0)` |
+| JointType | joint_type | `0` |
+| float | linear_damp | `0.0` |
+| DampMode | linear_damp_mode | `0` |
+| Vector3 | linear_velocity | `Vector3(0, 0, 0)` |
+| float | mass | `1.0` |
 
 ## Methods
 
-|                                  | \_integrate_forces(state: [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d))        |
-|----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                  | apply_central_impulse(impulse: [Vector3](class_vector3.md#class-vector3))                                                         |
-|                                  | apply_impulse(impulse: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 0, 0)) |
-| [int](class_int.md#class-int)    | get_bone_id()                                                                                                                               |
-| [bool](class_bool.md#class-bool) | get_simulate_physics()                                                                                                             |
-| [bool](class_bool.md#class-bool) | is_simulating_physics()                                                                                                           |
+| | |
+|---|---|
+| void | \_integrate_forces(state: PhysicsDirectBodyState3D) virtual |
+| void | apply_central_impulse(impulse: Vector3) |
+| void | apply_impulse(impulse: Vector3, position: Vector3 = Vector3(0, 0, 0)) |
+| int | get_bone_id() const |
+| bool | get_simulate_physics() |
+| bool | is_simulating_physics() |
 
 ---
 
@@ -90,48 +92,48 @@ A 6 degrees of freedom joint is applied to the PhysicsBone3D.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **angular_damp** = `0.0`
+float **angular_damp** = `0.0`
 
--  **set_angular_damp**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_angular_damp**()
+- void **set_angular_damp**(value: float)
+- float **get_angular_damp**()
 
-Damps the body's rotation. By default, the body will use the [ProjectSettings.physics/3d/default_angular_damp](class_projectsettings.md#class-projectsettings-property-physics-3d-default-angular-damp) project setting or any value override set by an [Area3D](class_area3d.md#class-area3d) the body is in. Depending on angular_damp_mode, you can set angular_damp to be added to or to replace the body's damping value.
+Damps the body's rotation. By default, the body will use the ProjectSettings.physics/3d/default_angular_damp project setting or any value override set by an Area3D the body is in. Depending on angular_damp_mode, you can set angular_damp to be added to or to replace the body's damping value.
 
-See [ProjectSettings.physics/3d/default_angular_damp](class_projectsettings.md#class-projectsettings-property-physics-3d-default-angular-damp) for more details about damping.
+See ProjectSettings.physics/3d/default_angular_damp for more details about damping.
 
 ---
 
 DampMode **angular_damp_mode** = `0`
 
--  **set_angular_damp_mode**(value: DampMode)
+- void **set_angular_damp_mode**(value: DampMode)
 - DampMode **get_angular_damp_mode**()
 
 Defines how angular_damp is applied.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **angular_velocity** = `Vector3(0, 0, 0)`
+Vector3 **angular_velocity** = `Vector3(0, 0, 0)`
 
--  **set_angular_velocity**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_angular_velocity**()
+- void **set_angular_velocity**(value: Vector3)
+- Vector3 **get_angular_velocity**()
 
 The PhysicalBone3D's rotational velocity in *radians* per second.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **body_offset** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
+Transform3D **body_offset** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
 
--  **set_body_offset**(value: [Transform3D](class_transform3d.md#class-transform3d))
-- [Transform3D](class_transform3d.md#class-transform3d) **get_body_offset**()
+- void **set_body_offset**(value: Transform3D)
+- Transform3D **get_body_offset**()
 
 Sets the body's transform.
 
 ---
 
-[float](class_float.md#class-float) **bounce** = `0.0`
+float **bounce** = `0.0`
 
--  **set_bounce**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_bounce**()
+- void **set_bounce**(value: float)
+- float **get_bounce**()
 
 The body's bounciness. Values range from `0` (no bounce) to `1` (full bounciness).
 
@@ -139,57 +141,57 @@ The body's bounciness. Values range from `0` (no bounce) to `1` (full bounciness
 
 ---
 
-[bool](class_bool.md#class-bool) **can_sleep** = `true`
+bool **can_sleep** = `true`
 
--  **set_can_sleep**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_able_to_sleep**()
+- void **set_can_sleep**(value: bool)
+- bool **is_able_to_sleep**()
 
 If `true`, the body is deactivated when there is no movement, so it will not take part in the simulation until it is awakened by an external force.
 
 ---
 
-[bool](class_bool.md#class-bool) **custom_integrator** = `false`
+bool **custom_integrator** = `false`
 
--  **set_use_custom_integrator**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_custom_integrator**()
+- void **set_use_custom_integrator**(value: bool)
+- bool **is_using_custom_integrator**()
 
 If `true`, the standard force integration (like gravity or damping) will be disabled for this body. Other than collision response, the body will only move as determined by the \_integrate_forces() method, if that virtual method is overridden.
 
-Setting this property will call the method [PhysicsServer3D.body_set_omit_force_integration()](class_physicsserver3d.md#class-physicsserver3d-method-body-set-omit-force-integration) internally.
+Setting this property will call the method PhysicsServer3D.body_set_omit_force_integration() internally.
 
 ---
 
-[float](class_float.md#class-float) **friction** = `1.0`
+float **friction** = `1.0`
 
--  **set_friction**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_friction**()
+- void **set_friction**(value: float)
+- float **get_friction**()
 
 The body's friction, from `0` (frictionless) to `1` (max friction).
 
 ---
 
-[float](class_float.md#class-float) **gravity_scale** = `1.0`
+float **gravity_scale** = `1.0`
 
--  **set_gravity_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_gravity_scale**()
+- void **set_gravity_scale**(value: float)
+- float **get_gravity_scale**()
 
-This is multiplied by [ProjectSettings.physics/3d/default_gravity](class_projectsettings.md#class-projectsettings-property-physics-3d-default-gravity) to produce this body's gravity. For example, a value of `1.0` will apply normal gravity, `2.0` will apply double the gravity, and `0.5` will apply half the gravity to this body.
+This is multiplied by ProjectSettings.physics/3d/default_gravity to produce this body's gravity. For example, a value of `1.0` will apply normal gravity, `2.0` will apply double the gravity, and `0.5` will apply half the gravity to this body.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **joint_offset** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
+Transform3D **joint_offset** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
 
--  **set_joint_offset**(value: [Transform3D](class_transform3d.md#class-transform3d))
-- [Transform3D](class_transform3d.md#class-transform3d) **get_joint_offset**()
+- void **set_joint_offset**(value: Transform3D)
+- Transform3D **get_joint_offset**()
 
 Sets the joint's transform.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **joint_rotation** = `Vector3(0, 0, 0)`
+Vector3 **joint_rotation** = `Vector3(0, 0, 0)`
 
--  **set_joint_rotation**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_joint_rotation**()
+- void **set_joint_rotation**(value: Vector3)
+- Vector3 **get_joint_rotation**()
 
 Sets the joint's rotation in radians.
 
@@ -197,46 +199,46 @@ Sets the joint's rotation in radians.
 
 JointType **joint_type** = `0`
 
--  **set_joint_type**(value: JointType)
+- void **set_joint_type**(value: JointType)
 - JointType **get_joint_type**()
 
 Sets the joint type.
 
 ---
 
-[float](class_float.md#class-float) **linear_damp** = `0.0`
+float **linear_damp** = `0.0`
 
--  **set_linear_damp**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_linear_damp**()
+- void **set_linear_damp**(value: float)
+- float **get_linear_damp**()
 
-Damps the body's movement. By default, the body will use [ProjectSettings.physics/3d/default_linear_damp](class_projectsettings.md#class-projectsettings-property-physics-3d-default-linear-damp) or any value override set by an [Area3D](class_area3d.md#class-area3d) the body is in. Depending on linear_damp_mode, linear_damp may be added to or replace the body's damping value.
+Damps the body's movement. By default, the body will use ProjectSettings.physics/3d/default_linear_damp or any value override set by an Area3D the body is in. Depending on linear_damp_mode, linear_damp may be added to or replace the body's damping value.
 
-See [ProjectSettings.physics/3d/default_linear_damp](class_projectsettings.md#class-projectsettings-property-physics-3d-default-linear-damp) for more details about damping.
+See ProjectSettings.physics/3d/default_linear_damp for more details about damping.
 
 ---
 
 DampMode **linear_damp_mode** = `0`
 
--  **set_linear_damp_mode**(value: DampMode)
+- void **set_linear_damp_mode**(value: DampMode)
 - DampMode **get_linear_damp_mode**()
 
 Defines how linear_damp is applied.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **linear_velocity** = `Vector3(0, 0, 0)`
+Vector3 **linear_velocity** = `Vector3(0, 0, 0)`
 
--  **set_linear_velocity**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_linear_velocity**()
+- void **set_linear_velocity**(value: Vector3)
+- Vector3 **get_linear_velocity**()
 
 The body's linear velocity in units per second. Can be used sporadically, but **don't set this every frame**, because physics may run in another thread and runs at a different granularity. Use \_integrate_forces() as your process loop for precise control of the body state.
 
 ---
 
-[float](class_float.md#class-float) **mass** = `1.0`
+float **mass** = `1.0`
 
--  **set_mass**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_mass**()
+- void **set_mass**(value: float)
+- float **get_mass**()
 
 The body's mass.
 
@@ -244,13 +246,13 @@ The body's mass.
 
 ## Method Descriptions
 
- **\_integrate_forces**(state: [PhysicsDirectBodyState3D](class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d))
+void **\_integrate_forces**(state: PhysicsDirectBodyState3D) virtual
 
 Called during physics processing, allowing you to read and safely modify the simulation state for the object. By default, it is called before the standard force integration, but the custom_integrator property allows you to disable the standard force integration and do fully custom force integration for a body.
 
 ---
 
- **apply_central_impulse**(impulse: [Vector3](class_vector3.md#class-vector3))
+void **apply_central_impulse**(impulse: Vector3)
 
 Applies a directional impulse without affecting rotation.
 
@@ -260,7 +262,7 @@ This is equivalent to using apply_impulse() at the body's center of mass.
 
 ---
 
- **apply_impulse**(impulse: [Vector3](class_vector3.md#class-vector3), position: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 0, 0))
+void **apply_impulse**(impulse: Vector3, position: Vector3 = Vector3(0, 0, 0))
 
 Applies a positioned impulse to the PhysicsBone3D.
 
@@ -270,18 +272,18 @@ An impulse is time-independent! Applying an impulse every frame would result in 
 
 ---
 
-[int](class_int.md#class-int) **get_bone_id**()
+int **get_bone_id**() const
 
 Returns the unique identifier of the PhysicsBone3D.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_simulate_physics**()
+bool **get_simulate_physics**()
 
 Returns `true` if the PhysicsBone3D is allowed to simulate physics.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_simulating_physics**()
+bool **is_simulating_physics**()
 
 Returns `true` if the PhysicsBone3D is currently simulating physics.

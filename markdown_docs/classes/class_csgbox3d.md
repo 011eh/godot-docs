@@ -1,6 +1,6 @@
 # CSGBox3D
 
-**Inherits:** [CSGPrimitive3D](class_csgprimitive3d.md#class-csgprimitive3d) **<** [CSGShape3D](class_csgshape3d.md#class-csgshape3d) **<** [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d) **<** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** CSGPrimitive3D **<** CSGShape3D **<** GeometryInstance3D **<** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 A CSG Box shape.
 
@@ -8,7 +8,7 @@ A CSG Box shape.
 
 This node allows you to create a box for use with the CSG system.
 
-**Note:** CSG nodes are intended to be used for level prototyping. Creating CSG nodes has a significant CPU cost compared to creating a [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) with a [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh). Moving a CSG node within another CSG node also has a significant CPU cost, so it should be avoided during gameplay.
+**Note:** CSG nodes are intended to be used for level prototyping. Creating CSG nodes has a significant CPU cost compared to creating a MeshInstance3D with a PrimitiveMesh. Moving a CSG node within another CSG node also has a significant CPU cost, so it should be avoided during gameplay.
 
 ## Tutorials
 
@@ -16,26 +16,27 @@ This node allows you to create a box for use with the CSG system.
 
 ## Properties
 
-| [Material](class_material.md#class-material)   | material   |                    |
-|------------------------------------------------|-------------------------------------------------|--------------------|
-| [Vector3](class_vector3.md#class-vector3)      | size           | `Vector3(1, 1, 1)` |
+| | | |
+|---|---|---|
+| Material | material | |
+| Vector3 | size | `Vector3(1, 1, 1)` |
 
 ---
 
 ## Property Descriptions
 
-[Material](class_material.md#class-material) **material**
+Material **material**
 
--  **set_material**(value: [Material](class_material.md#class-material))
-- [Material](class_material.md#class-material) **get_material**()
+- void **set_material**(value: Material)
+- Material **get_material**()
 
 The material used to render the box.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **size** = `Vector3(1, 1, 1)`
+Vector3 **size** = `Vector3(1, 1, 1)`
 
--  **set_size**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_size**()
+- void **set_size**(value: Vector3)
+- Vector3 **get_size**()
 
 The box's width, height and depth.

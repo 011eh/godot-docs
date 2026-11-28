@@ -1,12 +1,12 @@
 # TextServerDummy
 
-**Inherits:** [TextServerExtension](class_textserverextension.md#class-textserverextension) **<** [TextServer](class_textserver.md#class-textserver) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** TextServerExtension **<** TextServer **<** RefCounted **<** Object
 
 A dummy text server that can't render text or manage fonts.
 
 ## Description
 
-A dummy [TextServer](class_textserver.md#class-textserver) interface that doesn't do anything. Useful for freeing up memory when rendering text is not needed, as text servers are resource-intensive. It can also be used for performance comparisons in complex GUIs to check the impact of text rendering.
+A dummy TextServer interface that doesn't do anything. Useful for freeing up memory when rendering text is not needed, as text servers are resource-intensive. It can also be used for performance comparisons in complex GUIs to check the impact of text rendering.
 
 A dummy text server is always available at the start of a project. Here's how to access it:
 
@@ -21,4 +21,4 @@ if dummy_text_server != null:
             TextServerManager.remove_interface(text_server)
 ```
 
-The command line argument `--text-driver Dummy` (case-sensitive) can be used to force the "Dummy" [TextServer](class_textserver.md#class-textserver) on any project.
+The command line argument `--text-driver Dummy` (case-sensitive) can be used to force the "Dummy" TextServer on any project.

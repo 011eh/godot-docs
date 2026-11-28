@@ -8,11 +8,11 @@ path again, the previous loaded Resource will be referenced. Naturally,
 loaded resources must be stateless.
 
 This guide assumes the reader knows how to create C++ modules and Godot
-data types. If not, refer to this guide: [Custom modules in C++](custom_modules_in_cpp.md#doc-custom-modules-in-cpp)
+data types. If not, refer to this guide: [Custom modules in C++](custom_modules_in_cpp.md)
 
 ### References
 
-- [ResourceLoader](../../classes/class_resourceloader.md#class-resourceloader)
+- ResourceLoader
 - [core/io/resource_loader.cpp](https://github.com/godotengine/godot/blob/master/core/io/resource_loader.cpp)
 
 ## What for?
@@ -44,6 +44,8 @@ In addition, ResourceFormatLoaders must convert file paths into
 resources with the `load` function. To load a resource, `load` must
 read and handle data serialization.
 
+*resource_loader_json.h*
+
 ```cpp
 #pragma once
 
@@ -58,6 +60,8 @@ public:
     virtual String get_resource_type(const String &p_path) const;
 };
 ```
+
+*resource_loader_json.cpp*
 
 ```cpp
 #include "resource_loader_json.h"
@@ -93,6 +97,8 @@ bool ResourceFormatLoaderJson::handles_type(const String &p_type) const {
 If you'd like to be able to edit and save a resource, you can implement a
 `ResourceFormatSaver`:
 
+*resource_saver_json.h*
+
 ```cpp
 #pragma once
 
@@ -106,6 +112,8 @@ public:
     virtual void get_recognized_extensions(const RES &p_resource, List<String> *r_extensions) const;
 };
 ```
+
+*resource_saver_json.cpp*
 
 ```cpp
 #include "resource_saver_json.h"
@@ -132,11 +140,13 @@ void ResourceFormatSaverJson::get_recognized_extensions(const RES &p_resource, L
 
 ## Creating custom data types
 
-Godot may not have a proper substitute within its [Core types](../architecture/core_types.md#doc-core-types)
+Godot may not have a proper substitute within its [Core types](../architecture/core_types.md)
 or managed resources. Godot needs a new registered data type to
 understand additional binary formats such as machine learning models.
 
 Here is an example of creating a custom datatype:
+
+*resource_json.h*
 
 ```cpp
 #pragma once
@@ -166,6 +176,8 @@ public:
     Dictionary get_dict();
 };
 ```
+
+*resource_json.cpp*
 
 ```cpp
 #include "resource_json.h"
@@ -278,10 +290,14 @@ Godot registers `ResourcesFormatLoader` with a `ResourceLoader`
 handler. The handler selects the proper loader automatically
 when `load` is called.
 
+*register_types.h*
+
 ```cpp
 void register_json_types();
 void unregister_json_types();
 ```
+
+*register_types.cpp*
 
 ```cpp
 #include "register_types.h"

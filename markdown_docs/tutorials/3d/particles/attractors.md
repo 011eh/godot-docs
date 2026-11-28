@@ -4,8 +4,8 @@
 
 Particle attractors are nodes that apply a force to all particles within their reach. They pull
 particles closer or push them away based on the direction of that force. There are three types
-of attractors: [GPUParticlesAttractorBox3D](../../../classes/class_gpuparticlesattractorbox3d.md#class-gpuparticlesattractorbox3d), [GPUParticlesAttractorSphere3D](../../../classes/class_gpuparticlesattractorsphere3d.md#class-gpuparticlesattractorsphere3d),
-and [GPUParticlesAttractorVectorField3D](../../../classes/class_gpuparticlesattractorvectorfield3d.md#class-gpuparticlesattractorvectorfield3d). You can instantiate them at runtime and
+of attractors: GPUParticlesAttractorBox3D, GPUParticlesAttractorSphere3D,
+and GPUParticlesAttractorVectorField3D. You can instantiate them at runtime and
 change their properties from gameplay code; you can even animate and combine them for complex
 attraction effects.
 
@@ -19,6 +19,8 @@ Like most properties in Godot, you can also change this at runtime.
 ## Common properties
 
 ![Common particle attractor properties](img/particle_attractor_common.webp)
+
+*Common attractor properties*
 
 There are some properties that you can find on all attractors. They're located in the
 `GPUParticlesAttractor3D` section in the inspector.
@@ -37,6 +39,10 @@ attractor.
 
 ![Different attractor attenuation curves](img/particle_attractor_curve.webp)
 
+*Strength increase variations: constantly over the distance to the attractor (left), fast
+at the boundary border and slowly at the center (middle), slowly at the boundary and
+fast at the center (right).*
+
 The `Directionality` property changes the direction towards which particles are pulled.
 At a value of `0.0`, there is no directionality, which means that particles are pulled towards
 the attractor's center. At `1.0`, the attractor is fully directional, which means particles
@@ -46,14 +52,19 @@ the `+Z`-axis.
 
 ![Different attractor directionality values](img/particle_attractor_direction.webp)
 
+*No directionality (left) vs. full directionality (right). Notice how the particles move along
+the attractor's local Z-axis.*
+
 The `Cull Mask` property controls which particle systems are affected by an attractor based
-on each system's [visibility layers](../../../classes/class_visualinstance3d.md#class-visualinstance3d). A particle system is only
+on each system's visibility layers. A particle system is only
 affected by an attractor if at least one of the system's visibility layers is enabled in the
 attractor's cull mask.
 
 ## Box attractors
 
 ![Particle attractor box](img/particle_attractor_box_entry.webp)
+
+*Box attractor in the node list*
 
 Box attractors have a box-shaped influence region. You control their size with the `Extents`
 property. Box extents always measure half of the sides of its bounds, so a value of
@@ -65,9 +76,13 @@ moving node for more dynamic effects.
 
 ![Box attractor parts particle field](img/particle_attractor_box.webp)
 
+*A box attractor with a negative strength value parts a particle field as it moves through it.*
+
 ## Sphere attractors
 
 ![Particle attractor sphere](img/particle_attractor_sphere_entry.webp)
+
+*Sphere attractor in the node list*
 
 Sphere attractors have a spherical influence region. You control their size with the `Radius`
 property. While box attractors don't have to be perfect cubes, sphere attractors will always be
@@ -80,9 +95,13 @@ moving node for more dynamic effects.
 
 ![Sphere attractor parts particle field](img/particle_attractor_sphere.webp)
 
+*A sphere attractor with a negative strength value parts a particle field as it moves through it.*
+
 ## Vector field attractors
 
 ![Particle attractor vector field](img/particle_attractor_vector_entry.webp)
+
+*Vector field attractor in the node list*
 
 A vector field is a 3D area that contains vectors positioned on a grid. The grid density controls
 how many vectors there are and how far they're spread apart. Each vector in a vector field points
@@ -95,7 +114,7 @@ direction to match that vector's direction. The particle's speed depends on the 
 
 Like box attractors, vector field attractors have a box-shaped influence region. You control their size with the `Extents`
 property, where a value of `(X=1.0,Y=1.0,Z=1.0)` creates a box with an influence region that is
-2 meters wide on each side. The `Texture` property takes a [3D texture](../../../classes/class_texture3d.md#class-texture3d)
+2 meters wide on each side. The `Texture` property takes a 3D texture
 where every pixel represents a vector with the pixel's color interpreted as the vector's direction and size.
 
 #### NOTE
@@ -117,4 +136,12 @@ To create a vector field attractor, add a new child node to your scene and selec
 from the list of available nodes. You can animate the attractor's position or attach it to a
 moving node for more dynamic effects.
 
+#### TIP
+If you don't have external tools to create vector field textures, you can use
+a NoiseTexture3D with a Color Ramp attached as a vector field texture. The
+Color Ramp can be modified to adjust how much each coordinate is affected by
+the vector field.
+
 ![Vector field attractor in a field of particles](img/particle_attractor_vector.webp)
+
+*Two particle systems are affected by the same vector field attractor. [`Click here to download the 3D texture`](img/particle_vector_field_16x16x16.bmp).*

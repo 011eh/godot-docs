@@ -14,14 +14,14 @@ parameters and then adding randomness to them.
 
 ### Particle nodes
 
-Godot provides two different nodes for 2D particles, [GPUParticles2D](../../classes/class_gpuparticles2d.md#class-gpuparticles2d)
-and [CPUParticles2D](../../classes/class_cpuparticles2d.md#class-cpuparticles2d). GPUParticles2D is more advanced and uses the
+Godot provides two different nodes for 2D particles, GPUParticles2D
+and CPUParticles2D. GPUParticles2D is more advanced and uses the
 GPU to process particle effects. CPUParticles2D is a CPU-driven option with
 near-feature parity with GPUParticles2D, but lower performance when using large
 amounts of particles. On the other hand, CPUParticles2D may perform better on
 low-end systems or in GPU-bottlenecked situations.
 
-While GPUParticles2D is configured via a [ParticleProcessMaterial](../../classes/class_particleprocessmaterial.md#class-particleprocessmaterial)
+While GPUParticles2D is configured via a ParticleProcessMaterial
 (and optionally with a custom shader), the matching options are provided via
 node properties in CPUParticles2D (with the exception of the trail settings).
 
@@ -34,7 +34,7 @@ You can convert a CPUParticles2D node into a GPUParticles2D node by clicking on
 the node in the scene tree, selecting the 2D workspace, and selecting
 **CPUParticles2D > Convert to GPUParticles2D** in the toolbar.
 
-![image](img/particles_convert.webp)
+![](img/particles_convert.webp)
 
 It is also possible to convert a GPUParticles2D node to a CPUParticles2D node,
 however there may be issues if you use GPU-only features.
@@ -50,12 +50,12 @@ To add a process material to your particles node, go to `Process Material` in
 your inspector panel. Click on the box next to `Material`, and from the dropdown
 menu select `New ParticleProcessMaterial`.
 
-![image](img/particles_material.webp)
+![](img/particles_material.webp)
 
 Your GPUParticles2D node should now be emitting
 white points downward.
 
-![image](img/particles1.png)
+![](img/particles1.png)
 
 ### Texture
 
@@ -66,7 +66,7 @@ spritesheet for particles.
 
 The texture is set via the **Texture** property:
 
-![image](img/particles2.webp)
+![](img/particles2.webp)
 
 #### Using an animation flipbook
 
@@ -77,25 +77,41 @@ flipbook images online, or pre-render them using external tools such as [Blender
 
 ![Example of a particle system that uses a flipbook texture](img/particles_flipbook_result.webp)
 
+*Example of a particle system that uses a flipbook texture*
+
 Using an animation flipbook requires additional configuration compared to a
 single texture. For demonstration purposes, we'll use this texture with 5
 columns and 7 rows (right-click and choose **Save as…**):
 
 ![Particle flipbook texture example](img/particles_flipbook_example.webp)
 
+*Credit: [JoesAlotofthings](https://opengameart.org/content/alot-of-particles-indispersal-special-effect-alotofparticles30)
+(CC BY 4.0)*
+
 To use an animation flipbook, you must create a new CanvasItemMaterial in the
 Material section of the GPUParticles2D (or CPUParticles2D) node:
 
 ![Creating a CanvasItemMaterial at the bottom of the particles node inspector](img/particles_flipbook_create_canvasitemmaterial.webp)
+
+*Creating a CanvasItemMaterial at the bottom of the particles node inspector*
 
 In this CanvasItemMaterial, enable **Particle Animation** and set **H Frames** and **V Frames**
 to the number of columns and rows present in your flipbook texture:
 
 ![Configuring the CanvasItemMaterial for the example flipbook texture](img/particles_flipbook_configure_canvasitemmaterial.webp)
 
-Once this is done, the [Animation section](particle_process_material_2d.md#doc-particle-systems-2d-animation)
+*Configuring the CanvasItemMaterial for the example flipbook texture*
+
+Once this is done, the [Animation section](particle_process_material_2d.md)
 in ParticleProcessMaterial (for GPUParticles2D) or in the CPUParticles2D inspector
 will be effective.
+
+#### TIP
+If your flipbook texture has a black background instead of a transparent
+background, you will also need to set the blend mode to **Add** instead of
+**Mix** for correct display. Alternatively, you can modify the texture to
+have a transparent background in an image editor. In [GIMP](https://gimp.org),
+this can be done using the **Color > Color to Alpha** menu.
 
 ## Time parameters
 
@@ -106,11 +122,11 @@ ends, a new particle is created to replace it.
 
 Lifetime: 0.5
 
-![image](img/paranim14.gif)
+![](img/paranim14.gif)
 
 Lifetime: 4.0
 
-![image](img/paranim15.gif)
+![](img/paranim15.gif)
 
 ### One Shot
 
@@ -143,7 +159,7 @@ this, and forces particles to be emitted all together. Ranges are:
 Values in the middle are also allowed. This feature is useful for
 creating explosions or sudden bursts of particles:
 
-![image](img/paranim18.gif)
+![](img/paranim18.gif)
 
 ### Randomness
 
@@ -198,12 +214,12 @@ By default, this option is off. It means that the space that particles are
 emitted to is global, and **not** relative to the node. If the node is moved,
 existing particles are not moved with it:
 
-![image](img/paranim21.gif)
+![](img/paranim21.gif)
 
 If enabled, particles will emit to local space, meaning that if the
 node is moved, already emitted particles are also affected:
 
-![image](img/paranim20.gif)
+![](img/paranim20.gif)
 
 ### Draw Order
 
@@ -213,4 +229,4 @@ means particles are drawn according to their emission order (default).
 
 ## Particle Process Material Settings
 
-For information on the settings in the ParticleProcessMaterial see [this page](particle_process_material_2d.md#doc-particle-process-material-2d).
+For information on the settings in the ParticleProcessMaterial see [this page](particle_process_material_2d.md).

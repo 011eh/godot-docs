@@ -1,6 +1,6 @@
 # Gradient
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 A color transition.
 
@@ -8,28 +8,30 @@ A color transition.
 
 This resource describes a color transition by defining a set of colored points and how to interpolate between them.
 
-See also [Curve](class_curve.md#class-curve) which supports more complex easing methods, but does not support colors.
+See also Curve which supports more complex easing methods, but does not support colors.
 
 ## Properties
 
-| [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray)       | colors                                       | `PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1)`   |
-|----------------------------------------------------------------------------|---------------------------------------------------------------------------------|----------------------------------------------|
-| ColorSpace                                    | interpolation_color_space | `0`                                          |
-| InterpolationMode                      | interpolation_mode               | `0`                                          |
-| [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) | offsets                                     | `PackedFloat32Array(0, 1)`                   |
+| | | |
+|---|---|---|
+| PackedColorArray | colors | `PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1)` |
+| ColorSpace | interpolation_color_space | `0` |
+| InterpolationMode | interpolation_mode | `0` |
+| PackedFloat32Array | offsets | `PackedFloat32Array(0, 1)` |
 
 ## Methods
 
-|                                     | add_point(offset: [float](class_float.md#class-float), color: [Color](class_color.md#class-color))   |
-|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| [Color](class_color.md#class-color) | get_color(point: [int](class_int.md#class-int))                                                      |
-| [float](class_float.md#class-float) | get_offset(point: [int](class_int.md#class-int))                                                    |
-| [int](class_int.md#class-int)       | get_point_count()                                                                              |
-|                                     | remove_point(point: [int](class_int.md#class-int))                                                |
-|                                     | reverse()                                                                                              |
-| [Color](class_color.md#class-color) | sample(offset: [float](class_float.md#class-float))                                                     |
-|                                     | set_color(point: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))          |
-|                                     | set_offset(point: [int](class_int.md#class-int), offset: [float](class_float.md#class-float))       |
+| | |
+|---|---|
+| void | add_point(offset: float, color: Color) |
+| Color | get_color(point: int) |
+| float | get_offset(point: int) |
+| int | get_point_count() const |
+| void | remove_point(point: int) |
+| void | reverse() |
+| Color | sample(offset: float) |
+| void | set_color(point: int, color: Color) |
+| void | set_offset(point: int, offset: float) |
 
 ---
 
@@ -69,22 +71,22 @@ ColorSpace **GRADIENT_COLOR_SPACE_OKLAB** = `2`
 
 ## Property Descriptions
 
-[PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) **colors** = `PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1)`
+PackedColorArray **colors** = `PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1)`
 
--  **set_colors**(value: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray))
-- [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) **get_colors**()
+- void **set_colors**(value: PackedColorArray)
+- PackedColorArray **get_colors**()
 
-Gradient's colors as a [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray).
+Gradient's colors as a PackedColorArray.
 
 **Note:** Setting this property updates all colors at once. To update any color individually use set_color().
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedColorArray for more details.
 
 ---
 
 ColorSpace **interpolation_color_space** = `0`
 
--  **set_interpolation_color_space**(value: ColorSpace)
+- void **set_interpolation_color_space**(value: ColorSpace)
 - ColorSpace **get_interpolation_color_space**()
 
 The color space used to interpolate between points of the gradient. It does not affect the returned colors, which will always use nonlinear sRGB encoding.
@@ -95,59 +97,59 @@ The color space used to interpolate between points of the gradient. It does not 
 
 InterpolationMode **interpolation_mode** = `0`
 
--  **set_interpolation_mode**(value: InterpolationMode)
+- void **set_interpolation_mode**(value: InterpolationMode)
 - InterpolationMode **get_interpolation_mode**()
 
 The algorithm used to interpolate between points of the gradient.
 
 ---
 
-[PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) **offsets** = `PackedFloat32Array(0, 1)`
+PackedFloat32Array **offsets** = `PackedFloat32Array(0, 1)`
 
--  **set_offsets**(value: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))
-- [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) **get_offsets**()
+- void **set_offsets**(value: PackedFloat32Array)
+- PackedFloat32Array **get_offsets**()
 
-Gradient's offsets as a [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array).
+Gradient's offsets as a PackedFloat32Array.
 
 **Note:** Setting this property updates all offsets at once. To update any offset individually use set_offset().
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedFloat32Array for more details.
 
 ---
 
 ## Method Descriptions
 
- **add_point**(offset: [float](class_float.md#class-float), color: [Color](class_color.md#class-color))
+void **add_point**(offset: float, color: Color)
 
 Adds the specified color to the gradient, with the specified offset.
 
 ---
 
-[Color](class_color.md#class-color) **get_color**(point: [int](class_int.md#class-int))
+Color **get_color**(point: int)
 
 Returns the color of the gradient color at index `point`.
 
 ---
 
-[float](class_float.md#class-float) **get_offset**(point: [int](class_int.md#class-int))
+float **get_offset**(point: int)
 
 Returns the offset of the gradient color at index `point`.
 
 ---
 
-[int](class_int.md#class-int) **get_point_count**()
+int **get_point_count**() const
 
 Returns the number of colors in the gradient.
 
 ---
 
- **remove_point**(point: [int](class_int.md#class-int))
+void **remove_point**(point: int)
 
 Removes the color at index `point`.
 
 ---
 
- **reverse**()
+void **reverse**()
 
 Reverses/mirrors the gradient.
 
@@ -155,18 +157,18 @@ Reverses/mirrors the gradient.
 
 ---
 
-[Color](class_color.md#class-color) **sample**(offset: [float](class_float.md#class-float))
+Color **sample**(offset: float)
 
-Returns the interpolated color specified by `offset`. `offset` should be between `0.0` and `1.0` (inclusive). Using a value lower than `0.0` will return the same color as `0.0`, and using a value higher than `1.0` will return the same color as `1.0`. If your input value is not within this range, consider using [@GlobalScope.remap()](class_@globalscope.md#class-globalscope-method-remap) on the input value with output values set to `0.0` and `1.0`.
+Returns the interpolated color specified by `offset`. `offset` should be between `0.0` and `1.0` (inclusive). Using a value lower than `0.0` will return the same color as `0.0`, and using a value higher than `1.0` will return the same color as `1.0`. If your input value is not within this range, consider using @GlobalScope.remap() on the input value with output values set to `0.0` and `1.0`.
 
 ---
 
- **set_color**(point: [int](class_int.md#class-int), color: [Color](class_color.md#class-color))
+void **set_color**(point: int, color: Color)
 
 Sets the color of the gradient color at index `point`.
 
 ---
 
- **set_offset**(point: [int](class_int.md#class-int), offset: [float](class_float.md#class-float))
+void **set_offset**(point: int, offset: float)
 
 Sets the offset for the gradient color at index `point`.

@@ -2,20 +2,21 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [OpenXRSpatialComponentData](class_openxrspatialcomponentdata.md#class-openxrspatialcomponentdata) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRSpatialComponentData **<** RefCounted **<** Object
 
 Object for storing the queries marker result data.
 
 ## Description
 
-Object for storing the queries marker result data when calling [OpenXRSpatialEntityExtension.query_snapshot()](class_openxrspatialentityextension.md#class-openxrspatialentityextension-method-query-snapshot).
+Object for storing the queries marker result data when calling OpenXRSpatialEntityExtension.query_snapshot().
 
 ## Methods
 
-| [Variant](class_variant.md#class-variant)                       | get_marker_data(snapshot: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))    |
-|-----------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                                   | get_marker_id(index: [int](class_int.md#class-int))                                                 |
-| MarkerType | get_marker_type(index: [int](class_int.md#class-int))                                             |
+| | |
+|---|---|
+| Variant | get_marker_data(snapshot: RID, index: int) const |
+| int | get_marker_id(index: int) const |
+| MarkerType | get_marker_type(index: int) const |
 
 ---
 
@@ -51,18 +52,18 @@ Maximum value for this enum.
 
 ## Method Descriptions
 
-[Variant](class_variant.md#class-variant) **get_marker_data**(snapshot: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+Variant **get_marker_data**(snapshot: RID, index: int) const
 
-Returns either a [String](class_string.md#class-string) or a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) buffer with data for the marker at this `index`. Only applicable for QR code markers.
+Returns either a String or a PackedByteArray buffer with data for the marker at this `index`. Only applicable for QR code markers.
 
 ---
 
-[int](class_int.md#class-int) **get_marker_id**(index: [int](class_int.md#class-int))
+int **get_marker_id**(index: int) const
 
 Returns the marker ID for the marker at this `index`. Only applicable for Aruco or April Tag markers.
 
 ---
 
-MarkerType **get_marker_type**(index: [int](class_int.md#class-int))
+MarkerType **get_marker_type**(index: int) const
 
 Returns the marker type for the marker at this `index`.

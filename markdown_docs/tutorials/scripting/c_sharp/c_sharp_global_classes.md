@@ -2,12 +2,12 @@
 
 Global classes (also known as named scripts) are types registered in Godot's
 editor so they can be used more conveniently.
-[In GDScript](../gdscript/gdscript_basics.md#doc-gdscript-basics-class-name), this is achieved
+[In GDScript](../gdscript/gdscript_basics.md), this is achieved
 using the `class_name` keyword at the top of a script. This page describes how
 to achieve the same effect in C#.
 
 - Global classes show up in the *Add Node* and *Create Resource* dialogs.
-- If an [exported property](c_sharp_exports.md#doc-c-sharp-exports) is a global class, the
+- If an [exported property](c_sharp_exports.md) is a global class, the
   inspector restricts assignment, allowing only instances of that global class
   or any derived classes.
 
@@ -29,7 +29,7 @@ For example, a global class named "MyNode" must have a file name of
 
 The `MyNode` type will be registered as a global class with the same name as the type's name.
 
-![image](img/globalclasses_addnode.webp)
+![](img/globalclasses_addnode.webp)
 
 The *Select a Node* window for the `MyNode` exported property filters the list
 of nodes in the scene to match the assignment restriction.
@@ -42,7 +42,7 @@ public partial class Main : Node
 }
 ```
 
-![image](img/globalclasses_exportednode.webp)
+![](img/globalclasses_exportednode.webp)
 
 If a custom type isn't registered as a global class, the assignment is
 restricted to the Godot type the custom type is based on. For example, inspector
@@ -76,13 +76,13 @@ public partial class Stats : Resource
 }
 ```
 
-![image](img/globalclasses_createresource.webp)
+![](img/globalclasses_createresource.webp)
 
-The `Stats` class is a custom resource registered as a global class. [Exporting properties](c_sharp_exports.md#doc-c-sharp-exports) of the
+The `Stats` class is a custom resource registered as a global class. [Exporting properties](c_sharp_exports.md) of the
 type `Stats` will only allow instances of this resource type to be assigned, and the inspector
 will let you create and load instances of this type easily.
 
-![image](img/globalclasses_exportedproperty1.webp)![image](img/globalclasses_exportedproperty2.webp)
+![](img/globalclasses_exportedproperty1.webp)![](img/globalclasses_exportedproperty2.webp)
 
 #### WARNING
 The Godot editor will hide these custom classes with names that begin with the prefix

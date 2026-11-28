@@ -21,10 +21,14 @@ left of the door):
 
 ![Example scene with an occlusion culling-friendly layout](img/occlusion_culling_scene_example.png)
 
+*Example scene with an occlusion culling-friendly layout*
+
 With occlusion culling disabled, all the rooms behind the lit room have to be
 rendered. The dynamic object also has to be rendered:
 
 ![Example scene with occlusion culling disabled (wireframe)](img/occlusion_culling_disabled.png)
+
+*Example scene with occlusion culling **disabled** (wireframe)*
 
 With occlusion culling enabled, only the rooms that are actually visible have to
 be rendered. The dynamic object is also occluded by the wall, and therefore no
@@ -32,11 +36,13 @@ longer has to be rendered:
 
 ![Example scene with occlusion culling enabled (wireframe)](img/occlusion_culling_enabled.png)
 
+*Example scene with occlusion culling **enabled** (wireframe)*
+
 Since the engine has less work to do (fewer vertices to render and fewer draw calls),
 performance will increase as long as there are enough occlusion culling opportunities
 in the scene. This means occlusion culling is most effective in indoor scenes,
 preferably with many smaller rooms instead of fewer larger rooms. Combine
-this with [Mesh level of detail (LOD)](mesh_lod.md#doc-mesh-lod) and [Visibility ranges (HLOD)](visibility_ranges.md#doc-visibility-ranges) to further improve
+this with [Mesh level of detail (LOD)](mesh_lod.md) and [Visibility ranges (HLOD)](visibility_ranges.md) to further improve
 performance gains.
 
 #### NOTE
@@ -67,8 +73,8 @@ to a low-resolution buffer on the CPU. This is done using
 the software raytracing library [Embree](https://github.com/embree/embree).
 
 The engine then uses this low-resolution buffer to test the occludee's
- against the occluder shapes.
-The occludee's  must be *fully occluded*
+AABB against the occluder shapes.
+The occludee's AABB must be *fully occluded*
 by the occluder shape to be culled.
 
 As a result, smaller objects are more likely to be effectively culled than
@@ -101,7 +107,7 @@ those to be treated as occluders, you have to manually create occluder
 shapes that (roughly) match their geometry.
 
 Since Godot 4.4, CSG nodes can be taken into account in the baking process if they are
-[converted to a MeshInstance3D](csg_tools.md#doc-csg-tools-converting-to-mesh-instance-3d)
+[converted to a MeshInstance3D](csg_tools.md)
 before baking occluders.
 
 This restriction does not apply to *occludees*. Any node type that inherits
@@ -203,7 +209,7 @@ other terrain shape.
 ### Avoid moving OccluderInstance3D nodes during gameplay
 
 This includes moving the parents of OccluderInstance3D nodes, as this will cause
-the nodes themselves to move in global space, therefore requiring the  to be rebuilt.
+the nodes themselves to move in global space, therefore requiring the BVH to be rebuilt.
 
 Toggling an OccluderInstance3D's visibility (or one of its parents' visibility)
 is not as expensive, as the update only needs to happen once (rather than

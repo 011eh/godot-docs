@@ -1,8 +1,8 @@
 # OpenXRActionMap
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Collection of [OpenXRActionSet](class_openxractionset.md#class-openxractionset) and [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile) resources for the OpenXR module.
+Collection of OpenXRActionSet and OpenXRInteractionProfile resources for the OpenXR module.
 
 ## Description
 
@@ -14,109 +14,111 @@ The action map therefore needs to be loaded at startup and can't be changed afte
 
 ## Properties
 
-| [Array](class_array.md#class-array)   | action_sets                   | `[]`   |
-|---------------------------------------|------------------------------------------------------------------------------|--------|
-| [Array](class_array.md#class-array)   | interaction_profiles | `[]`   |
+| | | |
+|---|---|---|
+| Array | action_sets | `[]` |
+| Array | interaction_profiles | `[]` |
 
 ## Methods
 
-|                                                                                              | add_action_set(action_set: [OpenXRActionSet](class_openxractionset.md#class-openxractionset))                                                             |
-|----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                              | add_interaction_profile(interaction_profile: [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile))       |
-|                                                                                              | create_default_action_sets()                                                                                                                  |
-| [OpenXRActionSet](class_openxractionset.md#class-openxractionset)                            | find_action_set(name: [String](class_string.md#class-string))                                                                                            |
-| [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile) | find_interaction_profile(name: [String](class_string.md#class-string))                                                                          |
-| [OpenXRActionSet](class_openxractionset.md#class-openxractionset)                            | get_action_set(idx: [int](class_int.md#class-int))                                                                                                        |
-| [int](class_int.md#class-int)                                                                | get_action_set_count()                                                                                                                              |
-| [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile) | get_interaction_profile(idx: [int](class_int.md#class-int))                                                                                      |
-| [int](class_int.md#class-int)                                                                | get_interaction_profile_count()                                                                                                            |
-|                                                                                              | remove_action_set(action_set: [OpenXRActionSet](class_openxractionset.md#class-openxractionset))                                                       |
-|                                                                                              | remove_interaction_profile(interaction_profile: [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile)) |
+| | |
+|---|---|
+| void | add_action_set(action_set: OpenXRActionSet) |
+| void | add_interaction_profile(interaction_profile: OpenXRInteractionProfile) |
+| void | create_default_action_sets() |
+| OpenXRActionSet | find_action_set(name: String) const |
+| OpenXRInteractionProfile | find_interaction_profile(name: String) const |
+| OpenXRActionSet | get_action_set(idx: int) const |
+| int | get_action_set_count() const |
+| OpenXRInteractionProfile | get_interaction_profile(idx: int) const |
+| int | get_interaction_profile_count() const |
+| void | remove_action_set(action_set: OpenXRActionSet) |
+| void | remove_interaction_profile(interaction_profile: OpenXRInteractionProfile) |
 
 ---
 
 ## Property Descriptions
 
-[Array](class_array.md#class-array) **action_sets** = `[]`
+Array **action_sets** = `[]`
 
--  **set_action_sets**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_action_sets**()
+- void **set_action_sets**(value: Array)
+- Array **get_action_sets**()
 
-Collection of [OpenXRActionSet](class_openxractionset.md#class-openxractionset)s that are part of this action map.
+Collection of OpenXRActionSets that are part of this action map.
 
 ---
 
-[Array](class_array.md#class-array) **interaction_profiles** = `[]`
+Array **interaction_profiles** = `[]`
 
--  **set_interaction_profiles**(value: [Array](class_array.md#class-array))
-- [Array](class_array.md#class-array) **get_interaction_profiles**()
+- void **set_interaction_profiles**(value: Array)
+- Array **get_interaction_profiles**()
 
-Collection of [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile)s that are part of this action map.
+Collection of OpenXRInteractionProfiles that are part of this action map.
 
 ---
 
 ## Method Descriptions
 
- **add_action_set**(action_set: [OpenXRActionSet](class_openxractionset.md#class-openxractionset))
+void **add_action_set**(action_set: OpenXRActionSet)
 
 Add an action set.
 
 ---
 
- **add_interaction_profile**(interaction_profile: [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile))
+void **add_interaction_profile**(interaction_profile: OpenXRInteractionProfile)
 
 Add an interaction profile.
 
 ---
 
- **create_default_action_sets**()
+void **create_default_action_sets**()
 
 Setup this action set with our default actions.
 
 ---
 
-[OpenXRActionSet](class_openxractionset.md#class-openxractionset) **find_action_set**(name: [String](class_string.md#class-string))
+OpenXRActionSet **find_action_set**(name: String) const
 
 Retrieve an action set by name.
 
 ---
 
-[OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile) **find_interaction_profile**(name: [String](class_string.md#class-string))
+OpenXRInteractionProfile **find_interaction_profile**(name: String) const
 
 Find an interaction profile by its name (path).
 
 ---
 
-[OpenXRActionSet](class_openxractionset.md#class-openxractionset) **get_action_set**(idx: [int](class_int.md#class-int))
+OpenXRActionSet **get_action_set**(idx: int) const
 
 Retrieve the action set at this index.
 
 ---
 
-[int](class_int.md#class-int) **get_action_set_count**()
+int **get_action_set_count**() const
 
 Retrieve the number of actions sets in our action map.
 
 ---
 
-[OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile) **get_interaction_profile**(idx: [int](class_int.md#class-int))
+OpenXRInteractionProfile **get_interaction_profile**(idx: int) const
 
 Get the interaction profile at this index.
 
 ---
 
-[int](class_int.md#class-int) **get_interaction_profile_count**()
+int **get_interaction_profile_count**() const
 
 Retrieve the number of interaction profiles in our action map.
 
 ---
 
- **remove_action_set**(action_set: [OpenXRActionSet](class_openxractionset.md#class-openxractionset))
+void **remove_action_set**(action_set: OpenXRActionSet)
 
 Remove an action set.
 
 ---
 
- **remove_interaction_profile**(interaction_profile: [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile))
+void **remove_interaction_profile**(interaction_profile: OpenXRInteractionProfile)
 
 Remove an interaction profile.

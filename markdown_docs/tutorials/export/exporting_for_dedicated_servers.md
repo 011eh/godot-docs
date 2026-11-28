@@ -2,7 +2,7 @@
 
 If you want to run a dedicated server for your project on a machine that doesn't
 have a GPU or display server available, you'll need to run Godot with the `headless`
-display server and `Dummy` [audio driver](../../classes/class_projectsettings.md#class-projectsettings-property-audio-driver-driver).
+display server and `Dummy` audio driver.
 
 Since Godot 4.0, this can be done by running a Godot binary on any platform with
 the `--headless` command line argument, or running a project exported as
@@ -34,7 +34,7 @@ There are two ways to export a project for a server:
 Both methods should result in identical output. The rest of the page will focus
 on the first approach.
 
-See [Exporting projects](exporting_projects.md#doc-exporting-projects) for more information.
+See [Exporting projects](exporting_projects.md) for more information.
 
 ## Exporting a project for a dedicated server
 
@@ -53,6 +53,8 @@ then select it, go to its **Resources** tab and change its export mode:
 
 ![Choosing the **Export as dedicated server** export mode in the export preset](img/exporting_for_dedicated_servers_export_mode.webp)
 
+*Choosing the **Export as dedicated server** export mode in the export preset*
+
 When this export mode is chosen, the `dedicated_server` feature tag is
 automatically added to the exported project.
 
@@ -66,6 +68,8 @@ After selecting this export mode, you will be presented with a list of resources
 in the project:
 
 ![Choosing resources to keep, keep with stripped visuals or remove](img/exporting_for_dedicated_servers_export_resources.webp)
+
+*Choosing resources to keep, keep with stripped visuals or remove*
 
 Ticking a box allows you to override options for the specified file or folder.
 Checking boxes does **not** affect which files are exported; this is done by the
@@ -88,6 +92,11 @@ The general recommendation is to use **Strip Visuals** whenever possible, unless
 the server needs to access image data such as pixels' colors. For example, if
 your server generates collision data based on an image's contents, you need to
 use **Keep** for that particular image.
+
+#### TIP
+To check the file structure of your exported PCK, use the **Export
+PCK/ZIP...** button with a `.zip` file extension, then open the resulting
+ZIP file in a file manager.
 
 #### WARNING
 Be careful when using the **Remove** mode, as scenes/resources that reference

@@ -4,7 +4,7 @@
 
 The following explains the differences of high- and low-level networking in Godot as well as some fundamentals. If you want to jump in head-first and add networking to your first nodes, skip to [Initializing the network]() below. But make sure to read the rest later on!
 
-Godot always supported standard low-level networking via ,  and some higher-level protocols such as  and .
+Godot always supported standard low-level networking via UDP, TCP and some higher-level protocols such as HTTP and SSL.
 These protocols are flexible and can be used for almost anything. However, using them to synchronize game state manually can be a large amount of work. Sometimes that work can't be avoided or is worth it, for example when working with a custom server implementation on the backend. But in most cases, it's worthwhile to consider Godot's high-level networking API, which sacrifices some of the fine-grained control of low-level networking for greater ease of use.
 
 This is due to the inherent limitations of the low-level protocols:
@@ -19,7 +19,7 @@ This is due to the inherent limitations of the low-level protocols:
 In general, TCP can be thought of as reliable, ordered, and slow; UDP as unreliable, unordered and fast.
 Because of the large difference in performance, it often makes sense to re-build the parts of TCP wanted for games (optional reliability and packet order), while avoiding the unwanted parts (congestion/traffic control features, Nagle's algorithm, etc). Due to this, most game engines come with such an implementation, and Godot is no exception.
 
-In summary, you can use the low-level networking API for maximum control and implement everything on top of bare network protocols or use the high-level API based on [SceneTree](../../classes/class_scenetree.md#class-scenetree) that does most of the heavy lifting behind the scenes in a generally optimized way.
+In summary, you can use the low-level networking API for maximum control and implement everything on top of bare network protocols or use the high-level API based on SceneTree that does most of the heavy lifting behind the scenes in a generally optimized way.
 
 #### NOTE
 Most of Godot's supported platforms offer all or most of the mentioned high- and low-level networking
@@ -50,15 +50,15 @@ always take care of any possible security concerns.
 
 Before going into how we would like to synchronize a game across the network, it can be helpful to understand how the base network API for synchronization works.
 
-Godot uses a mid-level object [MultiplayerPeer](../../classes/class_multiplayerpeer.md#class-multiplayerpeer).
+Godot uses a mid-level object MultiplayerPeer.
 This object is not meant to be created directly, but is designed so that several C++ implementations can provide it.
 
-This object extends from [PacketPeer](../../classes/class_packetpeer.md#class-packetpeer), so it inherits all the useful methods for serializing, sending and receiving data. On top of that, it adds methods to set a peer, transfer mode, etc. It also includes signals that will let you know when peers connect or disconnect.
+This object extends from PacketPeer, so it inherits all the useful methods for serializing, sending and receiving data. On top of that, it adds methods to set a peer, transfer mode, etc. It also includes signals that will let you know when peers connect or disconnect.
 
 This class interface can abstract most types of network layers, topologies and libraries. By default, Godot
-provides an implementation based on ENet ([ENetMultiplayerPeer](../../classes/class_enetmultiplayerpeer.md#class-enetmultiplayerpeer)),
-one based on WebRTC ([WebRTCMultiplayerPeer](../../classes/class_webrtcmultiplayerpeer.md#class-webrtcmultiplayerpeer)), and one based on WebSocket
-([WebSocketMultiplayerPeer](../../classes/class_websocketmultiplayerpeer.md#class-websocketmultiplayerpeer)), but this could be used to implement
+provides an implementation based on ENet (ENetMultiplayerPeer),
+one based on WebRTC (WebRTCMultiplayerPeer), and one based on WebSocket
+(WebSocketMultiplayerPeer), but this could be used to implement
 mobile APIs (for ad hoc WiFi, Bluetooth) or custom device/console-specific networking APIs.
 
 For most common cases, using this object directly is discouraged, as Godot provides even higher level networking facilities.
@@ -66,7 +66,7 @@ This object is still made available in case a game has specific needs for a lowe
 
 ## Hosting considerations
 
-When hosting a server, clients on your  can
+When hosting a server, clients on your LAN can
 connect using the internal IP address which is usually of the form
 `192.168.*.*`. This internal IP address is **not** reachable by
 non-LAN/Internet clients.
@@ -92,7 +92,7 @@ for full IPv6 support.
 
 ## Initializing the network
 
-High-level networking in Godot is managed by the [SceneTree](../../classes/class_scenetree.md#class-scenetree).
+High-level networking in Godot is managed by the SceneTree.
 
 Each node has a `multiplayer` property, which is a reference to the `MultiplayerAPI` instance configured for it
 by the scene tree. Initially, every node is configured with the same default `MultiplayerAPI` object.
@@ -294,7 +294,7 @@ The parameters and their functions are as follows:
 
 - `"authority"`: Only the multiplayer authority can call remotely.
   The authority is the server by default, but can be changed per-node using
-  [Node.set_multiplayer_authority](../../classes/class_node.md#class-node-method-set-multiplayer-authority).
+  Node.set_multiplayer_authority.
 - `"any_peer"`: Clients are allowed to call remotely. Useful for transferring user input.
 
 `sync`:
@@ -348,7 +348,7 @@ private void TransferSomeInput()
 ```
 
 #### NOTE
-RPC methods must be defined on [Node](../../classes/class_node.md#class-node)-derived classes. Attempting
+RPC methods must be defined on Node-derived classes. Attempting
 to use high-level RPC calls on methods defined only in non-Node classes
 (such as Resource) will result in runtime errors.
 
@@ -684,7 +684,7 @@ public partial class Game : Node3D // Or Node2D.
 
 Once you've made a multiplayer game, you may want to export it to run it on
 a dedicated server with no GPU available. See
-[Exporting for dedicated servers](../export/exporting_for_dedicated_servers.md#doc-exporting-for-dedicated-servers) for more information.
+[Exporting for dedicated servers](../export/exporting_for_dedicated_servers.md) for more information.
 
 #### NOTE
 The code samples on this page aren't designed to run on a dedicated
@@ -695,7 +695,7 @@ first player who joins can start the game.
 ## Authentication
 
 Before hosting your game online to a public audience, you may want to consider adding authentication and protecting your RPCs against unauthenticated access.
-You can use the [SceneMultiplayer](../../classes/class_scenemultiplayer.md#class-scenemultiplayer)'s built-in authentication mechanism for this.
+You can use the SceneMultiplayer's built-in authentication mechanism for this.
 
 On the server:
 
@@ -734,7 +734,7 @@ multiplayer.peer_authenticating.connect(func(peer_id: int):
         multiplayer.complete_auth(peer_id)
 ```
 
-As soon as both the client's and the server's [complete_auth()](../../classes/class_scenemultiplayer.md#class-scenemultiplayer-method-complete-auth)
+As soon as both the client's and the server's complete_auth()
 methods have been called, the connection is considered to be established and the
 `connected_to_server` and `peer_connected` signals fire.
 

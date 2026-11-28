@@ -1,6 +1,6 @@
 # ShaderIncludeDB
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Internal database of built in shader include files.
 
@@ -10,27 +10,28 @@ This object contains shader fragments from Godot's internal shaders. These can b
 
 ## Methods
 
-| [String](class_string.md#class-string)                                  | get_built_in_include_file(filename: [String](class_string.md#class-string))    |
-|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                        | has_built_in_include_file(filename: [String](class_string.md#class-string))    |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | list_built_in_include_files()                                                |
+| | |
+|---|---|
+| String | get_built_in_include_file(filename: String) static |
+| bool | has_built_in_include_file(filename: String) static |
+| PackedStringArray | list_built_in_include_files() static |
 
 ---
 
 ## Method Descriptions
 
-[String](class_string.md#class-string) **get_built_in_include_file**(filename: [String](class_string.md#class-string))
+String **get_built_in_include_file**(filename: String) static
 
 Returns the code for the built-in shader fragment. You can also access this in your shader code through `#include "filename"`.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_built_in_include_file**(filename: [String](class_string.md#class-string))
+bool **has_built_in_include_file**(filename: String) static
 
 Returns `true` if an include file with this name exists.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **list_built_in_include_files**()
+PackedStringArray **list_built_in_include_files**() static
 
 Returns a list of built-in include files that are currently registered.

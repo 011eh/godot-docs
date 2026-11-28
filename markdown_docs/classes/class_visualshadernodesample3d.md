@@ -1,8 +1,8 @@
 # VisualShaderNodeSample3D
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VisualShaderNodeTexture2DArray](class_visualshadernodetexture2darray.md#class-visualshadernodetexture2darray), [VisualShaderNodeTexture3D](class_visualshadernodetexture3d.md#class-visualshadernodetexture3d)
+**Inherited By:** VisualShaderNodeTexture2DArray, VisualShaderNodeTexture3D
 
 A base node for nodes which samples 3D textures in the visual shader graph.
 
@@ -12,8 +12,9 @@ A virtual class, use the descendants instead.
 
 ## Properties
 
-| Source   | source   | `0`   |
-|---------------------------------------------------|-------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Source | source | `0` |
 
 ---
 
@@ -39,7 +40,7 @@ Represents the size of the Source enum.
 
 Source **source** = `0`
 
--  **set_source**(value: Source)
+- void **set_source**(value: Source)
 - Source **get_source**()
 
 An input source type.

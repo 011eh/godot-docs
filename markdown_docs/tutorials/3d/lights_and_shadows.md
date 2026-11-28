@@ -8,13 +8,13 @@ result. Light can come from several types of sources in a scene:
 - From the material itself, in the form of the emission color (though it does
   not affect nearby objects unless baked or screen-space indirect lighting is enabled).
 - Light nodes: DirectionalLight3D, OmniLight3D and SpotLight3D.
-- Ambient light in the [Environment](../../classes/class_environment.md#class-environment) or
-  [Reflection probes](global_illumination/reflection_probes.md#doc-reflection-probes).
-- Global illumination ([LightmapGI](global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi),
-  [VoxelGI](global_illumination/using_voxel_gi.md#doc-using-voxel-gi) or [SDFGI](global_illumination/using_sdfgi.md#doc-using-sdfgi)).
+- Ambient light in the Environment or
+  [Reflection probes](global_illumination/reflection_probes.md).
+- Global illumination ([LightmapGI](global_illumination/using_lightmap_gi.md),
+  [VoxelGI](global_illumination/using_voxel_gi.md) or [SDFGI](global_illumination/using_sdfgi.md)).
 
 The emission color is a material property. You can read more about it
-in the [Standard Material 3D and ORM Material 3D](standard_material_3d.md#doc-standard-material-3d) tutorial.
+in the [Standard Material 3D and ORM Material 3D](standard_material_3d.md) tutorial.
 
 #### SEE ALSO
 You can compare various types of lights in action using the
@@ -22,28 +22,28 @@ You can compare various types of lights in action using the
 
 ## Light nodes
 
-There are three types of light nodes: [DirectionalLight3D](../../classes/class_directionallight3d.md#class-directionallight3d),
-[OmniLight3D](../../classes/class_omnilight3d.md#class-omnilight3d) and [SpotLight3D](../../classes/class_spotlight3d.md#class-spotlight3d). Let's take a look at the common
+There are three types of light nodes: DirectionalLight3D,
+OmniLight3D and SpotLight3D. Let's take a look at the common
 parameters for lights:
 
-![image](img/light_params.png)
+![](img/light_params.png)
 
 Each property has a specific function:
 
 - **Color:** Base color for emitted light.
-- **Energy:** Energy multiplier. This is useful for saturating lights or working with [High dynamic range lighting](high_dynamic_range.md#doc-high-dynamic-range).
-- **Indirect Energy:** Secondary multiplier used with indirect light (light bounces). This works with [Using Lightmap global illumination](global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi), VoxelGI or SDFGI.
+- **Energy:** Energy multiplier. This is useful for saturating lights or working with [High dynamic range lighting](high_dynamic_range.md).
+- **Indirect Energy:** Secondary multiplier used with indirect light (light bounces). This works with [Using Lightmap global illumination](global_illumination/using_lightmap_gi.md), VoxelGI or SDFGI.
 - **Volumetric Fog Energy:** Secondary multiplier used with volumetric fog. This only has an effect when volumetric fog is enabled.
 - **Negative:** Light becomes subtractive instead of additive. It's sometimes useful to manually compensate some dark corners.
 - **Specular:** Affects the intensity of the specular blob in objects affected by this light. At zero, this light becomes a pure diffuse light.
-- **Bake Mode:** Sets the bake mode for the light. See [Using Lightmap global illumination](global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi).
+- **Bake Mode:** Sets the bake mode for the light. See [Using Lightmap global illumination](global_illumination/using_lightmap_gi.md).
 - **Cull Mask:** Objects that are in the selected layers below will be affected by this light.
   Note that objects disabled via this cull mask will still cast shadows.
   If you don't want disabled objects to cast shadows, adjust the **Cast Shadow**
   property on the GeometryInstance3D to the desired value.
 
 #### SEE ALSO
-See [Physical light and camera units](physical_light_and_camera_units.md#doc-physical-light-and-camera-units) if you wish to use real world
+See [Physical light and camera units](physical_light_and_camera_units.md) if you wish to use real world
 units to configure your lights' intensity and color temperature.
 
 ## Light number limits
@@ -52,9 +52,9 @@ When using the Forward+ renderer, Godot uses a *clustering* approach for
 real-time lighting. As many lights as desired can be added (as long as
 performance allows). However, there's still a default limit of 512 *clustered
 elements* that can be present in the current camera view. A clustered element is
-an omni light, a spot light, a [decal](using_decals.md#doc-using-decals) or a
-[reflection probe](global_illumination/reflection_probes.md#doc-reflection-probes). This limit can be increased by adjusting
-[Max Clustered Elements](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-limits-cluster-builder-max-clustered-elements)
+an omni light, a spot light, a [decal](using_decals.md) or a
+[reflection probe](global_illumination/reflection_probes.md). This limit can be increased by adjusting
+Max Clustered Elements
 in **Project Settings > Rendering > Limits > Cluster Builder**.
 
 When using the Mobile renderer, there is a limitation of 8 OmniLights + 8 SpotLights
@@ -64,8 +64,8 @@ can be rendered in the current camera view. These limits currently cannot be cha
 When using the Compatibility renderer, up to 8 OmniLights + 8 SpotLights can be
 rendered per mesh resource. This limit can be increased in the advanced Project
 Settings by adjusting
-[Max Renderable Elements](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-limits-opengl-max-renderable-elements)
-and/or [Max Lights per Object](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-limits-opengl-max-lights-per-object)
+Max Renderable Elements
+and/or Max Lights per Object
 in **Rendering > Limits > OpenGL**, at the cost of performance and longer shader
 compilation times. The limit can also be decreased to reduce shader compilation
 times and improve performance slightly.
@@ -82,10 +82,10 @@ your meshes into smaller portions can also help, especially for level geometry
 (which also improves culling efficiency).
 
 If you need to render more lights than possible in a given renderer,
-consider using [baked lightmaps](global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi) with lights' bake
+consider using [baked lightmaps](global_illumination/using_lightmap_gi.md) with lights' bake
 mode set to **Static**. This allows lights to be fully baked, which also makes
 them much faster to render. You can also use emissive materials with any
-[global illumination](global_illumination/introduction_to_global_illumination.md#doc-introduction-to-global-illumination) technique
+[global illumination](global_illumination/introduction_to_global_illumination.md) technique
 as a replacement for light nodes that emit light over a large area.
 
 ## Shadow mapping
@@ -118,7 +118,7 @@ There is a list of generic shadow parameters, each also has a specific function:
 - **Caster Mask:** Shadows are only cast by objects in these layers. Note that
   this mask does not affect which objects shadows are cast *onto*.
 
-![image](img/lights_and_shadows_blur.webp)
+![](img/lights_and_shadows_blur.webp)
 
 ### Tweaking shadow bias
 
@@ -129,13 +129,13 @@ If the **Shadow Bias** or **Shadow Normal Bias** is set too low for a given ligh
 the shadow will be "smeared" onto the objects. This will cause the light's
 intended appearance to darken, and is called *shadow acne*:
 
-![image](img/lights_and_shadows_acne.webp)
+![](img/lights_and_shadows_acne.webp)
 
 On the other hand, if the **Shadow Bias** or **Shadow Normal Bias** is set too
 high for a given light, the shadow may appear to be disconnected from the
 object. This is called *peter-panning*:
 
-![image](img/lights_and_shadows_peter_panning.webp)
+![](img/lights_and_shadows_peter_panning.webp)
 
 In general, increasing **Shadow Normal Bias** is preferred over increasing
 **Shadow Bias**. Increasing **Shadow Normal Bias** does not cause as much
@@ -171,7 +171,7 @@ covering the whole scene. The directional light node is represented by a big arr
 indicates the direction of the light rays. However, the position of the node
 does not affect the lighting at all and can be anywhere.
 
-![image](img/light_directional.png)
+![](img/light_directional.png)
 
 Every face whose front-side is hit by the light rays is lit, while the others
 stay dark. Unlike most other light types, directional lights don't have specific
@@ -205,15 +205,15 @@ such an object will be rendered five times in total: once for each of the four s
 splits and once for the final scene rendering. This can impact performance, understanding
 this behavior is important for optimizing your scene and managing performance expectations.
 
-![image](img/lights_and_shadows_pssm_explained.webp)
+![](img/lights_and_shadows_pssm_explained.webp)
 
 With this, shadows become more detailed:
 
-![image](img/lights_and_shadows_directional_mode.webp)
+![](img/lights_and_shadows_directional_mode.webp)
 
 To control PSSM, a number of parameters are exposed:
 
-![image](img/lights_and_shadows_directional_shadow_params.webp)
+![](img/lights_and_shadows_directional_shadow_params.webp)
 
 Each split distance is controlled relative to the camera far (or shadow
 **Max Distance** if greater than `0.0`). `0.0` is the eye position and
@@ -235,7 +235,7 @@ Sometimes, the transition between a split and the next can look bad. To fix
 this, the **Blend Splits** option can be turned on, which sacrifices detail and
 performance in exchange for smoother transitions:
 
-![image](img/blend_splits.png)
+![](img/blend_splits.png)
 
 The **Shadow > Normal Bias** parameter can be used to fix special cases of
 self-shadowing when objects are perpendicular to the light. The only downside is
@@ -252,18 +252,18 @@ issues.
 Omni light is a point source that emits light spherically in all directions up to a given
 radius.
 
-![image](img/light_omni.png)
+![](img/light_omni.png)
 
 In real life, light attenuation is an inverse function, which means omni lights don't have a radius.
 This is a problem because it means computing several omni lights would become demanding.
 
 To solve this, a **Range** parameter is introduced together with an attenuation function.
 
-![image](img/light_omni_params.png)
+![](img/light_omni_params.png)
 
 These two parameters allow tweaking how this works visually in order to find aesthetically pleasing results.
 
-![image](img/light_attenuation.png)
+![](img/light_attenuation.png)
 
 A **Size** parameter is also available in OmniLight3D. Increasing this value
 will make the light fade out slower and shadows appear blurrier when far away
@@ -273,7 +273,7 @@ expensive, so check the recommendations in
 PCSS recommendations if setting this value above
 `0.0` on lights with shadows enabled.
 
-![image](img/lights_and_shadows_pcss.webp)
+![](img/lights_and_shadows_pcss.webp)
 
 ### Omni shadow mapping
 
@@ -286,7 +286,7 @@ is more correct, but slower. The default is **Cube**, but consider changing it
 to **Dual Paraboloid** for lights where it doesn't make much of a visual
 difference.
 
-![image](img/lights_and_shadows_dual_parabolid_vs_cubemap.webp)
+![](img/lights_and_shadows_dual_parabolid_vs_cubemap.webp)
 
 If the objects being rendered are mostly irregular and subdivided, Dual
 Paraboloid is usually enough. In any case, as these shadows are cached in a
@@ -299,11 +299,16 @@ texture. As a result, lights will usually appear to be darker once a projector
 texture is assigned; you can increase **Energy** to compensate for this.
 
 Omni light projector textures require a special 360° panorama mapping, similar
-to [PanoramaSkyMaterial](../../classes/class_panoramaskymaterial.md#class-panoramaskymaterial) textures.
+to PanoramaSkyMaterial textures.
 
 With the projector texture below, the following result is obtained:
 
-![image](img/lights_and_shadows_omni_projector_example.webp)![image](img/lights_and_shadows_omni_projector.webp)
+![](img/lights_and_shadows_omni_projector_example.webp)![](img/lights_and_shadows_omni_projector.webp)
+
+#### TIP
+If you've acquired omni projectors in the form of cubemap images, you can use
+[this web-based conversion tool](https://danilw.github.io/GLSL-howto/cubemap_to_panorama_js/cubemap_to_panorama.html)
+to convert them to a single panorama image.
 
 ## Spot light
 
@@ -332,11 +337,11 @@ texture is assigned; you can increase **Energy** to compensate for this.
 
 Unlike omni light projectors, a spot light projector texture doesn't need to
 follow a special format to look correct. It will be mapped in a way similar to a
-[decal](using_decals.md#doc-using-decals).
+[decal](using_decals.md).
 
 With the projector texture below, the following result is obtained:
 
-![image](img/lights_and_shadows_spot_projector_example.webp)![image](img/lights_and_shadows_spot_projector.webp)
+![](img/lights_and_shadows_spot_projector_example.webp)![](img/lights_and_shadows_spot_projector.webp)
 
 #### NOTE
 Spot lights with wide angles will have lower-quality shadows than spot
@@ -351,9 +356,9 @@ Sometimes, you want lighting to come from a large area instead of a single
 point. Area lights are useful for simulating soft, diffuse lighting, such as
 light coming from a window or a lit billboard.
 
-Godot provides the [AreaLight3D](../../classes/class_arealight3d.md#class-arealight3d) node for this purpose, which emits
+Godot provides the AreaLight3D node for this purpose, which emits
 light from a rectangular area. The node only emits light and has no other visual
-representation in the scene. The screenshots below use a [Sprite3D](../../classes/class_sprite3d.md#class-sprite3d)
+representation in the scene. The screenshots below use a Sprite3D
 node as a child of the area light for visualization purposes.
 
 #### WARNING
@@ -381,7 +386,7 @@ Shadows cast by an area light may look incorrect if the object casting shadows
 doesn't have enough subdivisions and it's very close to the area light.
 This is the same limitation as Dual Paraboloid shadow mode on an omni light.
 
-![image](img/lights_and_shadows_area_example.webp)
+![](img/lights_and_shadows_area_example.webp)
 
 #### NOTE
 Since area lights are difficult to simulate in a real-time rasterized
@@ -425,7 +430,7 @@ When using a textures that are transparent or black toward the edges, you might
 want to leave a gap of a few pixels to make sure the texture is blurred
 smoothly.
 
-![image](img/lights_and_shadows_area_texture.webp)
+![](img/lights_and_shadows_area_texture.webp)
 
 #### NOTE
 Changing the area light's texture at runtime can be expensive, especially if
@@ -448,11 +453,11 @@ the advanced Project Settings (**Rendering > Lights And Shadows > Positional Sha
 
 The resolution applies to the whole shadow atlas. This atlas is divided into four quadrants:
 
-![image](img/lights_and_shadows_shadow_quadrants.webp)
+![](img/lights_and_shadows_shadow_quadrants.webp)
 
 Each quadrant can be subdivided to allocate any number of shadow maps; the following is the default subdivision:
 
-![image](img/lights_and_shadows_shadow_quadrants2.webp)
+![](img/lights_and_shadows_shadow_quadrants2.webp)
 
 The shadow atlas allocates space as follows:
 
@@ -494,10 +499,10 @@ Shadow rendering is a critical topic in 3D rendering performance. It's important
 to make the right choices here to avoid creating bottlenecks.
 
 Directional shadow quality settings can be changed at runtime by calling the
-appropriate [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver) methods.
+appropriate RenderingServer methods.
 
 Positional (omni/spot) shadow quality settings can be changed at runtime on the
-root [Viewport](../../classes/class_viewport.md#class-viewport).
+root Viewport.
 
 ### Shadow map size
 
@@ -519,8 +524,8 @@ textures, as the texture detail will help make the dithering pattern less notice
 
 However, in projects with less detailed textures, the shadow dithering pattern
 may be more visible. To hide this pattern, you can either enable
-[Temporal antialiasing (TAA)](3d_antialiasing.md#doc-3d-antialiasing-taa), [AMD FidelityFX Super Resolution 2.2 (FSR2)](3d_antialiasing.md#doc-3d-antialiasing-fsr2),
-[Fast approximate antialiasing (FXAA)](3d_antialiasing.md#doc-3d-antialiasing-fxaa), or increase the shadow filter quality to
+[Temporal antialiasing (TAA)](3d_antialiasing.md), [AMD FidelityFX Super Resolution 2.2 (FSR2)](3d_antialiasing.md),
+[Fast approximate antialiasing (FXAA)](3d_antialiasing.md), or increase the shadow filter quality to
 **Soft Medium** or higher.
 
 The **Soft Very Low** setting will automatically decrease shadow blur to make
@@ -528,7 +533,7 @@ artifacts from the low sample count less visible. Conversely, the **Soft High**
 and **Soft Ultra** settings will automatically increase shadow blur to better
 make use of the increased sample count.
 
-![image](img/lights_and_shadows_filter_quality.webp)
+![](img/lights_and_shadows_filter_quality.webp)
 
 ### 16-bits versus 32-bit
 
@@ -547,7 +552,7 @@ OmniLight3D and SpotLight3D offer several properties to hide distant lights.
 This can improve performance significantly in large scenes with dozens of lights
 or more.
 
-- **Enabled:** Controls whether distance fade (a form of )
+- **Enabled:** Controls whether distance fade (a form of LOD)
   is enabled. The light will fade out over **Begin + Length**, after which it
   will be culled and not sent to the shader at all. Use this to reduce the number
   of active lights in a scene and thus improve performance.

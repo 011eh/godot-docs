@@ -17,7 +17,7 @@ don't need to reboot after installing the SDK, but you may need to close and
 reopen your current terminal.
 
 After installing the Vulkan SDK, run Godot with the `--gpu-validation`
-[command line argument](../../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial). You can also specify
+[command line argument](../../../../tutorials/editor/command_line_tutorial.md). You can also specify
 `--gpu-abort` which will make Godot quit as soon as a validation error happens.
 This can prevent your system from freezing if a validation error occurs.
 
@@ -30,7 +30,7 @@ instead.
 
 In practice, this means that using validation layers on macOS **requires**
 you to use a Godot build compiled with the `use_volk=yes` SCons option.
-[Compiling for macOS](../../compiling/compiling_for_macos.md#doc-compiling-for-macos). If testing validation layers on an exported
+[Compiling for macOS](../../compiling/compiling_for_macos.md). If testing validation layers on an exported
 project, you must recompile the export template and specify it as a custom
 export template in your project's macOS export preset.
 
@@ -42,7 +42,7 @@ reopen your current terminal.
 
 After installing the Vulkan SDK, run a Godot binary that was compiled with
 `use_volk=yes` SCons option. Specify the `--gpu-validation`
-[command line argument](../../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial).
+[command line argument](../../../../tutorials/editor/command_line_tutorial.md).
 You can also specify `--gpu-abort` which will make Godot quit as soon
 as a validation error happens. This can prevent your system from freezing
 if a validation error occurs.
@@ -115,7 +115,7 @@ You don't need to reboot after installing the validation layers, but you may
 need to close and reopen your current terminal.
 
 After installing the package, run Godot with the `--gpu-validation`
-[command line argument](../../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial). You can also specify
+[command line argument](../../../../tutorials/editor/command_line_tutorial.md). You can also specify
 `--gpu-abort` which will make Godot quit as soon as a validation error happens.
 This can prevent your system from freezing if a validation error occurs.
 
@@ -168,4 +168,4 @@ If the subdirectory `libs/debug/vulkan_validation_layers` doesn't exist, create 
 #### Compile and run the Android app
 
 Linked validation layers are automatically loaded and enabled in Android debug builds.
-You can use Godot's [One-click deploy](../../../../tutorials/export/one-click_deploy.md#doc-one-click-deploy) feature to quickly test your project with the validation layers enabled.
+You can use Godot's [One-click deploy](../../../../tutorials/export/one-click_deploy.md) feature to quickly test your project with the validation layers enabled.

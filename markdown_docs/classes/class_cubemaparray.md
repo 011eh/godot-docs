@@ -1,18 +1,18 @@
 # CubemapArray
 
-**Inherits:** [ImageTextureLayered](class_imagetexturelayered.md#class-imagetexturelayered) **<** [TextureLayered](class_texturelayered.md#class-texturelayered) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** ImageTextureLayered **<** TextureLayered **<** Texture **<** Resource **<** RefCounted **<** Object
 
-An array of [Cubemap](class_cubemap.md#class-cubemap)s, stored together and with a single reference.
+An array of Cubemaps, stored together and with a single reference.
 
 ## Description
 
-**CubemapArray**s are made of an array of [Cubemap](class_cubemap.md#class-cubemap)s. Like [Cubemap](class_cubemap.md#class-cubemap)s, they are made of multiple textures, the amount of which must be divisible by 6 (one for each face of the cube).
+**CubemapArray**s are made of an array of Cubemaps. Like Cubemaps, they are made of multiple textures, the amount of which must be divisible by 6 (one for each face of the cube).
 
-The primary benefit of **CubemapArray**s is that they can be accessed in shader code using a single texture reference. In other words, you can pass multiple [Cubemap](class_cubemap.md#class-cubemap)s into a shader using a single **CubemapArray**. [Cubemap](class_cubemap.md#class-cubemap)s are allocated in adjacent cache regions on the GPU, which makes **CubemapArray**s the most efficient way to store multiple [Cubemap](class_cubemap.md#class-cubemap)s.
+The primary benefit of **CubemapArray**s is that they can be accessed in shader code using a single texture reference. In other words, you can pass multiple Cubemaps into a shader using a single **CubemapArray**. Cubemaps are allocated in adjacent cache regions on the GPU, which makes **CubemapArray**s the most efficient way to store multiple Cubemaps.
 
-Godot uses **CubemapArray**s internally for many effects, including the [Sky](class_sky.md#class-sky) if you set [ProjectSettings.rendering/reflections/sky_reflections/texture_array_reflections](class_projectsettings.md#class-projectsettings-property-rendering-reflections-sky-reflections-texture-array-reflections) to `true`.
+Godot uses **CubemapArray**s internally for many effects, including the Sky if you set ProjectSettings.rendering/reflections/sky_reflections/texture_array_reflections to `true`.
 
-To create such a texture file yourself, reimport your image files using the Godot Editor import presets. To create a CubemapArray from code, use [ImageTextureLayered.create_from_images()](class_imagetexturelayered.md#class-imagetexturelayered-method-create-from-images) on an instance of the CubemapArray class.
+To create such a texture file yourself, reimport your image files using the Godot Editor import presets. To create a CubemapArray from code, use ImageTextureLayered.create_from_images() on an instance of the CubemapArray class.
 
 The expected image order is X+, X-, Y+, Y-, Z+, Z- (in Godot's coordinate system, so Y+ is "up" and Z- is "forward"). You can use one of the following templates as a base:
 
@@ -27,13 +27,14 @@ Multiple layers are stacked on top of each other when using the default vertical
 
 ## Methods
 
-| [Resource](class_resource.md#class-resource)   | create_placeholder()    |
-|------------------------------------------------|--------------------------------------------------------------------------|
+| | |
+|---|---|
+| Resource | create_placeholder() const |
 
 ---
 
 ## Method Descriptions
 
-[Resource](class_resource.md#class-resource) **create_placeholder**()
+Resource **create_placeholder**() const
 
-Creates a placeholder version of this resource ([PlaceholderCubemapArray](class_placeholdercubemaparray.md#class-placeholdercubemaparray)).
+Creates a placeholder version of this resource (PlaceholderCubemapArray).

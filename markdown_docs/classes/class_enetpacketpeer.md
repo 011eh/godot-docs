@@ -1,14 +1,14 @@
 # ENetPacketPeer
 
-**Inherits:** [PacketPeer](class_packetpeer.md#class-packetpeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PacketPeer **<** RefCounted **<** Object
 
 A wrapper class for an [ENetPeer](http://enet.bespin.org/group__peer.html).
 
 ## Description
 
-A PacketPeer implementation representing a peer of an [ENetConnection](class_enetconnection.md#class-enetconnection).
+A PacketPeer implementation representing a peer of an ENetConnection.
 
-This class cannot be instantiated directly but can be retrieved during [ENetConnection.service()](class_enetconnection.md#class-enetconnection-method-service) or via [ENetConnection.get_peers()](class_enetconnection.md#class-enetconnection-method-get-peers).
+This class cannot be instantiated directly but can be retrieved during ENetConnection.service() or via ENetConnection.get_peers().
 
 **Note:** When exporting to Android, make sure to enable the `INTERNET` permission in the Android export preset before exporting the project or using one-click deploy. Otherwise, network communication of any kind will be blocked by Android.
 
@@ -18,23 +18,24 @@ This class cannot be instantiated directly but can be retrieved during [ENetConn
 
 ## Methods
 
-| [int](class_int.md#class-int)                         | get_channels()                                                                                                                                              |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                         | get_packet_flags()                                                                                                                                      |
-| [String](class_string.md#class-string)                | get_remote_address()                                                                                                                                  |
-| [int](class_int.md#class-int)                         | get_remote_port()                                                                                                                                        |
-| PeerState           | get_state()                                                                                                                                                    |
-| [float](class_float.md#class-float)                   | get_statistic(statistic: PeerStatistic)                                                                              |
-| [bool](class_bool.md#class-bool)                      | is_active()                                                                                                                                                    |
-|                                                       | peer_disconnect(data: [int](class_int.md#class-int) = 0)                                                                                                 |
-|                                                       | peer_disconnect_later(data: [int](class_int.md#class-int) = 0)                                                                                     |
-|                                                       | peer_disconnect_now(data: [int](class_int.md#class-int) = 0)                                                                                         |
-|                                                       | ping()                                                                                                                                                              |
-|                                                       | ping_interval(ping_interval: [int](class_int.md#class-int))                                                                                                |
-|                                                       | reset()                                                                                                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error) | send(channel: [int](class_int.md#class-int), packet: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), flags: [int](class_int.md#class-int))       |
-|                                                       | set_timeout(timeout: [int](class_int.md#class-int), timeout_min: [int](class_int.md#class-int), timeout_max: [int](class_int.md#class-int))                  |
-|                                                       | throttle_configure(interval: [int](class_int.md#class-int), acceleration: [int](class_int.md#class-int), deceleration: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| int | get_channels() const |
+| int | get_packet_flags() const |
+| String | get_remote_address() const |
+| int | get_remote_port() const |
+| PeerState | get_state() const |
+| float | get_statistic(statistic: PeerStatistic) |
+| bool | is_active() const |
+| void | peer_disconnect(data: int = 0) |
+| void | peer_disconnect_later(data: int = 0) |
+| void | peer_disconnect_now(data: int = 0) |
+| void | ping() |
+| void | ping_interval(ping_interval: int) |
+| void | reset() |
+| Error | send(channel: int, packet: PackedByteArray, flags: int) |
+| void | set_timeout(timeout: int, timeout_min: int, timeout_max: int) |
+| void | throttle_configure(interval: int, acceleration: int, deceleration: int) |
 
 ---
 
@@ -170,91 +171,91 @@ Mark the packet to be sent unreliable even if the packet is too big and needs fr
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_channels**()
+int **get_channels**() const
 
 Returns the number of channels allocated for communication with peer.
 
 ---
 
-[int](class_int.md#class-int) **get_packet_flags**()
+int **get_packet_flags**() const
 
 Returns the ENet flags of the next packet in the received queue. See `FLAG_*` constants for available packet flags. Note that not all flags are replicated from the sending peer to the receiving peer.
 
 ---
 
-[String](class_string.md#class-string) **get_remote_address**()
+String **get_remote_address**() const
 
 Returns the IP address of this peer.
 
 ---
 
-[int](class_int.md#class-int) **get_remote_port**()
+int **get_remote_port**() const
 
 Returns the remote port of this peer.
 
 ---
 
-PeerState **get_state**()
+PeerState **get_state**() const
 
 Returns the current peer state.
 
 ---
 
-[float](class_float.md#class-float) **get_statistic**(statistic: PeerStatistic)
+float **get_statistic**(statistic: PeerStatistic)
 
 Returns the requested `statistic` for this peer.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_active**()
+bool **is_active**() const
 
-Returns `true` if the peer is currently active (i.e. the associated [ENetConnection](class_enetconnection.md#class-enetconnection) is still valid).
-
----
-
- **peer_disconnect**(data: [int](class_int.md#class-int) = 0)
-
-Request a disconnection from a peer. An [ENetConnection.EVENT_DISCONNECT](class_enetconnection.md#class-enetconnection-constant-event-disconnect) will be generated during [ENetConnection.service()](class_enetconnection.md#class-enetconnection-method-service) once the disconnection is complete.
+Returns `true` if the peer is currently active (i.e. the associated ENetConnection is still valid).
 
 ---
 
- **peer_disconnect_later**(data: [int](class_int.md#class-int) = 0)
+void **peer_disconnect**(data: int = 0)
 
-Request a disconnection from a peer, but only after all queued outgoing packets are sent. An [ENetConnection.EVENT_DISCONNECT](class_enetconnection.md#class-enetconnection-constant-event-disconnect) will be generated during [ENetConnection.service()](class_enetconnection.md#class-enetconnection-method-service) once the disconnection is complete.
-
----
-
- **peer_disconnect_now**(data: [int](class_int.md#class-int) = 0)
-
-Force an immediate disconnection from a peer. No [ENetConnection.EVENT_DISCONNECT](class_enetconnection.md#class-enetconnection-constant-event-disconnect) will be generated. The foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon return from this function.
+Request a disconnection from a peer. An ENetConnection.EVENT_DISCONNECT will be generated during ENetConnection.service() once the disconnection is complete.
 
 ---
 
- **ping**()
+void **peer_disconnect_later**(data: int = 0)
+
+Request a disconnection from a peer, but only after all queued outgoing packets are sent. An ENetConnection.EVENT_DISCONNECT will be generated during ENetConnection.service() once the disconnection is complete.
+
+---
+
+void **peer_disconnect_now**(data: int = 0)
+
+Force an immediate disconnection from a peer. No ENetConnection.EVENT_DISCONNECT will be generated. The foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon return from this function.
+
+---
+
+void **ping**()
 
 Sends a ping request to a peer. ENet automatically pings all connected peers at regular intervals, however, this function may be called to ensure more frequent ping requests.
 
 ---
 
- **ping_interval**(ping_interval: [int](class_int.md#class-int))
+void **ping_interval**(ping_interval: int)
 
 Sets the `ping_interval` in milliseconds at which pings will be sent to a peer. Pings are used both to monitor the liveness of the connection and also to dynamically adjust the throttle during periods of low traffic so that the throttle has reasonable responsiveness during traffic spikes. The default ping interval is `500` milliseconds.
 
 ---
 
- **reset**()
+void **reset**()
 
 Forcefully disconnects a peer. The foreign host represented by the peer is not notified of the disconnection and will timeout on its connection to the local host.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **send**(channel: [int](class_int.md#class-int), packet: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), flags: [int](class_int.md#class-int))
+Error **send**(channel: int, packet: PackedByteArray, flags: int)
 
 Queues a `packet` to be sent over the specified `channel`. See `FLAG_*` constants for available packet flags.
 
 ---
 
- **set_timeout**(timeout: [int](class_int.md#class-int), timeout_min: [int](class_int.md#class-int), timeout_max: [int](class_int.md#class-int))
+void **set_timeout**(timeout: int, timeout_min: int, timeout_max: int)
 
 Sets the timeout parameters for a peer. The timeout parameters control how and when a peer will timeout from a failure to acknowledge reliable traffic. Timeout values are expressed in milliseconds.
 
@@ -262,7 +263,7 @@ The `timeout` is a factor that, multiplied by a value based on the average round
 
 ---
 
- **throttle_configure**(interval: [int](class_int.md#class-int), acceleration: [int](class_int.md#class-int), deceleration: [int](class_int.md#class-int))
+void **throttle_configure**(interval: int, acceleration: int, deceleration: int)
 
 Configures throttle parameter for a peer.
 

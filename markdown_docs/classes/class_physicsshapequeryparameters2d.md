@@ -1,101 +1,102 @@
 # PhysicsShapeQueryParameters2D
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Provides parameters for [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d)'s methods.
+Provides parameters for PhysicsDirectSpaceState2D's methods.
 
 ## Description
 
-By changing various properties of this object, such as the shape, you can configure the parameters for [PhysicsDirectSpaceState2D](class_physicsdirectspacestate2d.md#class-physicsdirectspacestate2d)'s methods.
+By changing various properties of this object, such as the shape, you can configure the parameters for PhysicsDirectSpaceState2D's methods.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                                   | collide_with_areas   | `false`                         |
-|--------------------------------------------------------------------|------------------------------------------------------------------------------------------|---------------------------------|
-| [bool](class_bool.md#class-bool)                                   | collide_with_bodies | `true`                          |
-| [int](class_int.md#class-int)                                      | collision_mask           | `4294967295`                    |
-| [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] | exclude                         | `[]`                            |
-| [float](class_float.md#class-float)                                | margin                           | `0.0`                           |
-| [Vector2](class_vector2.md#class-vector2)                          | motion                           | `Vector2(0, 0)`                 |
-| [Resource](class_resource.md#class-resource)                       | shape                             |                                 |
-| [RID](class_rid.md#class-rid)                                      | shape_rid                     | `RID()`                         |
-| [Transform2D](class_transform2d.md#class-transform2d)              | transform                     | `Transform2D(1, 0, 0, 1, 0, 0)` |
+| | | |
+|---|---|---|
+| bool | collide_with_areas | `false` |
+| bool | collide_with_bodies | `true` |
+| int | collision_mask | `4294967295` |
+| Array[RID] | exclude | `[]` |
+| float | margin | `0.0` |
+| Vector2 | motion | `Vector2(0, 0)` |
+| Resource | shape | |
+| RID | shape_rid | `RID()` |
+| Transform2D | transform | `Transform2D(1, 0, 0, 1, 0, 0)` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **collide_with_areas** = `false`
+bool **collide_with_areas** = `false`
 
--  **set_collide_with_areas**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_collide_with_areas_enabled**()
+- void **set_collide_with_areas**(value: bool)
+- bool **is_collide_with_areas_enabled**()
 
-If `true`, the query will take [Area2D](class_area2d.md#class-area2d)s into account.
-
----
-
-[bool](class_bool.md#class-bool) **collide_with_bodies** = `true`
-
--  **set_collide_with_bodies**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_collide_with_bodies_enabled**()
-
-If `true`, the query will take [PhysicsBody2D](class_physicsbody2d.md#class-physicsbody2d)s into account.
+If `true`, the query will take Area2Ds into account.
 
 ---
 
-[int](class_int.md#class-int) **collision_mask** = `4294967295`
+bool **collide_with_bodies** = `true`
 
--  **set_collision_mask**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_collision_mask**()
+- void **set_collide_with_bodies**(value: bool)
+- bool **is_collide_with_bodies_enabled**()
+
+If `true`, the query will take PhysicsBody2Ds into account.
+
+---
+
+int **collision_mask** = `4294967295`
+
+- void **set_collision_mask**(value: int)
+- int **get_collision_mask**()
 
 The physics layers the query will detect (as a bitmask). By default, all collision layers are detected. See [Collision layers and masks](../tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation for more information.
 
 ---
 
-[Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] **exclude** = `[]`
+Array[RID] **exclude** = `[]`
 
--  **set_exclude**(value: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)])
-- [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] **get_exclude**()
+- void **set_exclude**(value: Array[RID])
+- Array[RID] **get_exclude**()
 
-The list of object [RID](class_rid.md#class-rid)s that will be excluded from collisions. Use [CollisionObject2D.get_rid()](class_collisionobject2d.md#class-collisionobject2d-method-get-rid) to get the [RID](class_rid.md#class-rid) associated with a [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d)-derived node.
+The list of object RIDs that will be excluded from collisions. Use CollisionObject2D.get_rid() to get the RID associated with a CollisionObject2D-derived node.
 
 **Note:** The returned array is copied and any changes to it will not update the original property value. To update the value you need to modify the returned array, and then assign it to the property again.
 
 ---
 
-[float](class_float.md#class-float) **margin** = `0.0`
+float **margin** = `0.0`
 
--  **set_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_margin**()
+- void **set_margin**(value: float)
+- float **get_margin**()
 
 The collision margin for the shape.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **motion** = `Vector2(0, 0)`
+Vector2 **motion** = `Vector2(0, 0)`
 
--  **set_motion**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_motion**()
+- void **set_motion**(value: Vector2)
+- Vector2 **get_motion**()
 
 The motion of the shape being queried for.
 
 ---
 
-[Resource](class_resource.md#class-resource) **shape**
+Resource **shape**
 
--  **set_shape**(value: [Resource](class_resource.md#class-resource))
-- [Resource](class_resource.md#class-resource) **get_shape**()
+- void **set_shape**(value: Resource)
+- Resource **get_shape**()
 
-The [Shape2D](class_shape2d.md#class-shape2d) that will be used for collision/intersection queries. This stores the actual reference which avoids the shape to be released while being used for queries, so always prefer using this over shape_rid.
+The Shape2D that will be used for collision/intersection queries. This stores the actual reference which avoids the shape to be released while being used for queries, so always prefer using this over shape_rid.
 
 ---
 
-[RID](class_rid.md#class-rid) **shape_rid** = `RID()`
+RID **shape_rid** = `RID()`
 
--  **set_shape_rid**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_shape_rid**()
+- void **set_shape_rid**(value: RID)
+- RID **get_shape_rid**()
 
-The queried shape's [RID](class_rid.md#class-rid) that will be used for collision/intersection queries. Use this over shape if you want to optimize for performance using the Servers API:
+The queried shape's RID that will be used for collision/intersection queries. Use this over shape if you want to optimize for performance using the Servers API:
 
 GDScript
 
@@ -131,9 +132,9 @@ PhysicsServer2D.FreeRid(shapeRid);
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **transform** = `Transform2D(1, 0, 0, 1, 0, 0)`
+Transform2D **transform** = `Transform2D(1, 0, 0, 1, 0, 0)`
 
--  **set_transform**(value: [Transform2D](class_transform2d.md#class-transform2d))
-- [Transform2D](class_transform2d.md#class-transform2d) **get_transform**()
+- void **set_transform**(value: Transform2D)
+- Transform2D **get_transform**()
 
 The queried shape's transform matrix.

@@ -2,7 +2,7 @@
 
 ## Downloading the Godot source code
 
-Before [getting into the SCons build system](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem)
+Before [getting into the SCons build system](introduction_to_the_buildsystem.md)
 and compiling Godot, you need to actually download the Godot source code.
 
 The source code is available on [GitHub](https://github.com/godotengine/godot)
@@ -58,4 +58,4 @@ You can get the source code for each release and pre-release in `.tar.xz` format
 This lacks version control information but has a slightly smaller download size.
 
 After downloading the Godot source code,
-you can [continue to compiling Godot](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+you can [continue to compiling Godot](introduction_to_the_buildsystem.md).

@@ -20,9 +20,9 @@ by an array of positions called "vertices". In Godot, geometry is represented by
 
 ## What is a Mesh?
 
-Many things in Godot have mesh in their name: the [Mesh](../../../classes/class_mesh.md#class-mesh), the
-[ArrayMesh](../../../classes/class_arraymesh.md#class-arraymesh), the [ImmediateMesh](../../../classes/class_immediatemesh.md#class-immediatemesh), the [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d), the
-[MultiMesh](../../../classes/class_multimesh.md#class-multimesh), and the [MultiMeshInstance3D](../../../classes/class_multimeshinstance3d.md#class-multimeshinstance3d). While they are all related, they have slightly
+Many things in Godot have mesh in their name: the Mesh, the
+ArrayMesh, the ImmediateMesh, the MeshInstance3D, the
+MultiMesh, and the MultiMeshInstance3D. While they are all related, they have slightly
 different uses.
 
 Meshes and ArrayMeshes are resources that are drawn using a MeshInstance3D node. Resources like
@@ -42,20 +42,20 @@ instance, but all the instances of each surface use the same material.
 
 A Mesh is composed of one or more surfaces. A surface is an array composed of multiple sub-arrays
 containing vertices, normals, UVs, etc. Normally the process of constructing surfaces and meshes is
-hidden from the user in the [RenderingServer](../../../classes/class_renderingserver.md#class-renderingserver), but with ArrayMeshes, the user can construct a Mesh
+hidden from the user in the RenderingServer, but with ArrayMeshes, the user can construct a Mesh
 manually by passing in an array containing the surface information.
 
 ### Surfaces
 
 Each surface has its own material. Alternatively, you can override the material for all surfaces
-in the Mesh when you use a MeshInstance3D using the [material_override](../../../classes/class_geometryinstance3d.md#class-geometryinstance3d-property-material-override) property.
+in the Mesh when you use a MeshInstance3D using the material_override property.
 
 ### Surface array
 
 The surface array is an array of length `ArrayMesh.ARRAY_MAX`. Each position in the array is
 filled with a sub-array containing per-vertex information. For example, the array located at
-`ArrayMesh.ARRAY_NORMAL` is a [PackedVector3Array](../../../classes/class_packedvector3array.md#class-packedvector3array) of vertex normals.
-See [Mesh.ArrayType](../../../classes/class_mesh.md#enum-mesh-arraytype) for more information.
+`ArrayMesh.ARRAY_NORMAL` is a PackedVector3Array of vertex normals.
+See Mesh.ArrayType for more information.
 
 The surface array can be indexed or non-indexed. Creating a non-indexed array is as easy as not assigning
 an array at the index `ArrayMesh.ARRAY_INDEX`. A non-indexed array stores unique vertex information for
@@ -75,20 +75,20 @@ be provided in the following tutorials.
 The ArrayMesh resource extends Mesh to add a few different quality of life functions and, most
 importantly, the ability to construct a Mesh surface through scripting.
 
-For more information about the ArrayMesh, please see the [ArrayMesh tutorial](arraymesh.md#doc-arraymesh).
+For more information about the ArrayMesh, please see the [ArrayMesh tutorial](arraymesh.md).
 
 ### MeshDataTool
 
 The MeshDataTool is a resource that converts Mesh data into arrays of vertices, faces, and edges that can
 be modified at runtime.
 
-For more information about the MeshDataTool, please see the [MeshDataTool tutorial](meshdatatool.md#doc-meshdatatool).
+For more information about the MeshDataTool, please see the [MeshDataTool tutorial](meshdatatool.md).
 
 ### SurfaceTool
 
 The SurfaceTool allows the creation of Meshes using an OpenGL 1.x immediate mode style interface.
 
-For more information about the SurfaceTool, please see the [SurfaceTool tutorial](surfacetool.md#doc-surfacetool).
+For more information about the SurfaceTool, please see the [SurfaceTool tutorial](surfacetool.md).
 
 ### ImmediateMesh
 
@@ -103,7 +103,7 @@ it is slow because the geometry is rebuilt each time you make a change. It is
 most useful for adding simple geometry for visual debugging (e.g. by drawing
 lines to visualize physics raycasts etc.).
 
-For more information about ImmediateMesh, please see the [ImmediateMesh tutorial](immediatemesh.md#doc-immediatemesh).
+For more information about ImmediateMesh, please see the [ImmediateMesh tutorial](immediatemesh.md).
 
 ## Which one should I use?
 

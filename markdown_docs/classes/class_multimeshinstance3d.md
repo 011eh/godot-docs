@@ -1,12 +1,12 @@
 # MultiMeshInstance3D
 
-**Inherits:** [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d) **<** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** GeometryInstance3D **<** VisualInstance3D **<** Node3D **<** Node **<** Object
 
-Node that instances a [MultiMesh](class_multimesh.md#class-multimesh).
+Node that instances a MultiMesh.
 
 ## Description
 
-**MultiMeshInstance3D** is a specialized node to instance [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d)s based on a [MultiMesh](class_multimesh.md#class-multimesh) resource.
+**MultiMeshInstance3D** is a specialized node to instance GeometryInstance3Ds based on a MultiMesh resource.
 
 This is useful to optimize the rendering of a high number of instances of a given mesh (for example trees in a forest or grass strands).
 
@@ -18,16 +18,17 @@ This is useful to optimize the rendering of a high number of instances of a give
 
 ## Properties
 
-| [MultiMesh](class_multimesh.md#class-multimesh)   | multimesh   |
-|---------------------------------------------------|--------------------------------------------------------------|
+| | |
+|---|---|
+| MultiMesh | multimesh |
 
 ---
 
 ## Property Descriptions
 
-[MultiMesh](class_multimesh.md#class-multimesh) **multimesh**
+MultiMesh **multimesh**
 
--  **set_multimesh**(value: [MultiMesh](class_multimesh.md#class-multimesh))
-- [MultiMesh](class_multimesh.md#class-multimesh) **get_multimesh**()
+- void **set_multimesh**(value: MultiMesh)
+- MultiMesh **get_multimesh**()
 
-The [MultiMesh](class_multimesh.md#class-multimesh) resource that will be used and shared among all instances of the **MultiMeshInstance3D**.
+The MultiMesh resource that will be used and shared among all instances of the **MultiMeshInstance3D**.

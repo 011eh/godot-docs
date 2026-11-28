@@ -16,5 +16,5 @@ dialog, and inherited scenes.
 
 #### SEE ALSO
 3D scenes can be loaded at runtime using
-[runtime file loading and saving](../../io/runtime_file_loading_and_saving.md#doc-runtime-file-loading-and-saving-3d-scenes),
+[runtime file loading and saving](../../io/runtime_file_loading_and_saving.md),
 including from an exported project.

@@ -1,6 +1,6 @@
 # DrawableTexture2D
 
-**Inherits:** [Texture2D](class_texture2d.md#class-texture2d) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Texture2D **<** Texture **<** Resource **<** RefCounted **<** Object
 
 A 2D texture that supports drawing to itself via Blit calls.
 
@@ -10,19 +10,21 @@ A 2D texture that can be modified via blit calls, copying from a target texture 
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | resource_local_to_scene   | `false` (overrides [Resource](class_resource.md#class-resource-property-resource-local-to-scene))   |
-|------------------------------------|---------------------------|-----------------------------------------------------------------------------------------------------|
+| | | |
+|---|---|---|
+| bool | resource_local_to_scene | `false` (overrides Resource) |
 
 ## Methods
 
-|                                  | blit_rect(rect: [Rect2i](class_rect2i.md#class-rect2i), source: [Texture2D](class_texture2d.md#class-texture2d), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), mipmap: [int](class_int.md#class-int) = 0, material: [Material](class_material.md#class-material) = null)                                                                                                                                                      |
-|----------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                  | blit_rect_multi(rect: [Rect2i](class_rect2i.md#class-rect2i), sources: [Array](class_array.md#class-array)[[Texture2D](class_texture2d.md#class-texture2d)], extra_targets: [Array](class_array.md#class-array)[DrawableTexture2D], modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), mipmap: [int](class_int.md#class-int) = 0, material: [Material](class_material.md#class-material) = null) |
-|                                  | generate_mipmaps()                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [bool](class_bool.md#class-bool) | get_use_mipmaps()                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|                                  | set_format(format: DrawableFormat)                                                                                                                                                                                                                                                                                                                                                                      |
-|                                  | set_use_mipmaps(mipmaps: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                  | setup(width: [int](class_int.md#class-int), height: [int](class_int.md#class-int), format: DrawableFormat, color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), use_mipmaps: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                            |
+| | |
+|---|---|
+| void | blit_rect(rect: Rect2i, source: Texture2D, modulate: Color = Color(1, 1, 1, 1), mipmap: int = 0, material: Material = null) |
+| void | blit_rect_multi(rect: Rect2i, sources: Array[Texture2D], extra_targets: Array[DrawableTexture2D], modulate: Color = Color(1, 1, 1, 1), mipmap: int = 0, material: Material = null) |
+| void | generate_mipmaps() |
+| bool | get_use_mipmaps() const |
+| void | set_format(format: DrawableFormat) |
+| void | set_use_mipmaps(mipmaps: bool) |
+| void | setup(width: int, height: int, format: DrawableFormat, color: Color = Color(1, 1, 1, 1), use_mipmaps: bool = false) |
 
 ---
 
@@ -52,7 +54,7 @@ OpenGL texture format GL_RGBA32F where there are four components, each a 32-bit 
 
 ## Method Descriptions
 
- **blit_rect**(rect: [Rect2i](class_rect2i.md#class-rect2i), source: [Texture2D](class_texture2d.md#class-texture2d), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), mipmap: [int](class_int.md#class-int) = 0, material: [Material](class_material.md#class-material) = null)
+void **blit_rect**(rect: Rect2i, source: Texture2D, modulate: Color = Color(1, 1, 1, 1), mipmap: int = 0, material: Material = null)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -60,7 +62,7 @@ Draws to given `rect` on this texture by copying from the given `source`. A `mod
 
 ---
 
- **blit_rect_multi**(rect: [Rect2i](class_rect2i.md#class-rect2i), sources: [Array](class_array.md#class-array)[[Texture2D](class_texture2d.md#class-texture2d)], extra_targets: [Array](class_array.md#class-array)[DrawableTexture2D], modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), mipmap: [int](class_int.md#class-int) = 0, material: [Material](class_material.md#class-material) = null)
+void **blit_rect_multi**(rect: Rect2i, sources: Array[Texture2D], extra_targets: Array[DrawableTexture2D], modulate: Color = Color(1, 1, 1, 1), mipmap: int = 0, material: Material = null)
 
 **Experimental:** This method may be changed or removed in future versions.
 
@@ -68,31 +70,31 @@ Draws to the given `rect` on this texture, as well as on up to 3 DrawableTexture
 
 ---
 
- **generate_mipmaps**()
+void **generate_mipmaps**()
 
 Re-calculates the mipmaps for this texture on demand.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_use_mipmaps**()
+bool **get_use_mipmaps**() const
 
 Returns `true` if mipmaps are set to be used on this DrawableTexture.
 
 ---
 
- **set_format**(format: DrawableFormat)
+void **set_format**(format: DrawableFormat)
 
 Sets the format of this DrawableTexture.
 
 ---
 
- **set_use_mipmaps**(mipmaps: [bool](class_bool.md#class-bool))
+void **set_use_mipmaps**(mipmaps: bool)
 
 Sets if mipmaps should be used on this DrawableTexture.
 
 ---
 
- **setup**(width: [int](class_int.md#class-int), height: [int](class_int.md#class-int), format: DrawableFormat, color: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), use_mipmaps: [bool](class_bool.md#class-bool) = false)
+void **setup**(width: int, height: int, format: DrawableFormat, color: Color = Color(1, 1, 1, 1), use_mipmaps: bool = false)
 
 **Experimental:** This method may be changed or removed in future versions.
 

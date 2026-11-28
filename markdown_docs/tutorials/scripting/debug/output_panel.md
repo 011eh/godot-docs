@@ -2,7 +2,7 @@
 
 The output panel is found at the bottom of the screen. Click on **Output** to open it.
 
-![image](img/overview_output.webp)
+![](img/overview_output.webp)
 
 The output panel provides several features to make viewing text printed by the
 project (and editor) easier.
@@ -44,55 +44,55 @@ in the top-right corner of the Output panel.
 
 Several methods are available to print messages:
 
-- [print()](../../../classes/class_@globalscope.md#class-globalscope-method-print): Prints a message.
+- print(): Prints a message.
   This method accepts multiple arguments which are concatenated together upon printing.
   This method has variants that separate arguments with tabs and spaces respectively:
-  [printt()](../../../classes/class_@globalscope.md#class-globalscope-method-printt) and [prints()](../../../classes/class_@globalscope.md#class-globalscope-method-prints).
-- [print_rich()](../../../classes/class_@globalscope.md#class-globalscope-method-print-rich): Same as `print()`,
+  printt() and prints().
+- print_rich(): Same as `print()`,
   but BBCode can be used to format the text that is printed (see below).
-- [push_error()](../../../classes/class_@globalscope.md#class-globalscope-method-push-error): Prints an error message.
+- push_error(): Prints an error message.
   When an error is printed in a running project, it's displayed in the **Debugger > Errors**
   tab instead.
-- [push_warning()](../../../classes/class_@globalscope.md#class-globalscope-method-push-warning): Prints a warning message.
+- push_warning(): Prints a warning message.
   When a warning is printed in a running project, it's displayed in the **Debugger > Errors**
   tab instead.
 
 For more complex use cases, these can be used:
 
-- [print_verbose()](../../../classes/class_@globalscope.md#class-globalscope-method-print-verbose): Same as `print()`,
+- print_verbose(): Same as `print()`,
   but only prints when verbose mode is enabled in the Project Settings
   or the project is run with the `--verbose` command line argument.
-- [printerr()](../../../classes/class_@globalscope.md#class-globalscope-method-printerr): Same as `print()`,
+- printerr(): Same as `print()`,
   but prints to the standard error stream instead of the standard output string.
   `push_error()` should be preferred in most cases.
-- [printraw()](../../../classes/class_@globalscope.md#class-globalscope-method-printraw): Same as `print()`,
+- printraw(): Same as `print()`,
   but prints without a blank line at the end. This is the only method
   that does **not** print to the editor Output panel.
   It prints to the standard output stream *only*, which means it's still included
   in file logging.
-- [print_debug()](../../../classes/class_@gdscript.md#class-gdscript-method-print-debug): Same as `print()`,
+- print_debug(): Same as `print()`,
   but adds the current stack frame on a new line at the end. Only supported when
   running from the editor, or when the project is exported in debug mode.
-- [print_stack()](../../../classes/class_@gdscript.md#class-gdscript-method-print-stack): Print a stack trace
+- print_stack(): Print a stack trace
   from the current location. Only supported when running from the editor,
   or when the project is exported in debug mode.
-- [print_tree()](../../../classes/class_node.md#class-node-method-print-tree): Prints the scene tree
+- print_tree(): Prints the scene tree
   relative to the current node. Useful for debugging node structures created at runtime.
-- [print_tree_pretty()](../../../classes/class_node.md#class-node-method-print-tree-pretty): Same as
+- print_tree_pretty(): Same as
   `print_tree()`, but with Unicode characters for a more tree-like appearance. This relies on
   [box-drawing characters](https://en.wikipedia.org/wiki/Box-drawing_characters),
   so it may not render correctly with all fonts.
 
 To get more advanced formatting capabilities, consider using
-[GDScript format strings](../gdscript/gdscript_format_string.md#doc-gdscript-printf) along with the above printing functions.
+[GDScript format strings](../gdscript/gdscript_format_string.md) along with the above printing functions.
 
 #### SEE ALSO
-The engine's logging facilities are covered in the [logging](../logging.md#doc-logging)
+The engine's logging facilities are covered in the [logging](../logging.md)
 documentation.
 
 ### Printing rich text
 
-Using [print_rich()](../../../classes/class_@globalscope.md#class-globalscope-method-print-rich), you can print
+Using print_rich(), you can print
 rich text to the editor Output panel and standard output (visible when the user
 runs the project from a terminal). This works by converting the BBCode to
 [ANSI escape codes](https://en.wikipedia.org/wiki/ANSI_escape_code) that the

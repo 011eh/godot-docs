@@ -1,7 +1,7 @@
 # Introduction to GUI skinning
 
 It is essential for a game to provide clear, informative, and yet visually
-pleasing user interface to its players. While [Control](../../classes/class_control.md#class-control)
+pleasing user interface to its players. While Control
 nodes come with a decently functional look out of the box, there is always
 room for uniqueness and case-specific tuning. For this purpose Godot engine
 includes a system for GUI skinning (or theming), which allows you to customize
@@ -10,7 +10,9 @@ the look of every control in your user interface, including your custom controls
 Here is an example of this system in action — a game with the GUI that is
 radically different from the default UI theme of the engine:
 
-![image](img/tank-kings-by-winterpixel-games.png)
+![](img/tank-kings-by-winterpixel-games.png)
+
+*A "Gear Up!" screen in Tank Kings, courtesy of Winterpixel Games*
 
 Beyond achieving a unique look for your game, this system also enables developers
 to provide customization options to the end users, including accessibility settings.
@@ -23,13 +25,13 @@ flavors to the sides in your team-based project.
 
 ## Basics of themes
 
-The skinning system is driven by the [Theme](../../classes/class_theme.md#class-theme) resource. Every
+The skinning system is driven by the Theme resource. Every
 Godot project has an inherent default theme that contains the settings used by
 the built-in control nodes. This is what gives the controls their distinct look
 out of the box. A theme only describes the configuration, however, and it is still
 the job of each individual control to use that configuration in the way it requires
 to display itself. This is important to remember when implementing
-[your own custom controls](custom_gui_controls.md#doc-custom-gui-controls).
+[your own custom controls](custom_gui_controls.md).
 
 #### NOTE
 Even the Godot editor itself relies on the default theme. But it doesn't look the
@@ -44,17 +46,17 @@ a unique name and must be one of the following data types:
 
 - **Color**
 
-  A [color](../../classes/class_color.md#class-color) value, which is often used for fonts
+  A color value, which is often used for fonts
   and backgrounds. Colors can also be used for modulation of controls
   and icons.
 - **Constant**
 
   An integer value, which can be used either for numeric properties of
-  controls (such as the item separation in a [BoxContainer](../../classes/class_boxcontainer.md#class-boxcontainer)),
-  or for boolean flags (such as the drawing of relationship lines in a [Tree](../../classes/class_tree.md#class-tree)).
+  controls (such as the item separation in a BoxContainer),
+  or for boolean flags (such as the drawing of relationship lines in a Tree).
 - **Font**
 
-  A [font](../../classes/class_font.md#class-font) resource, which is used by controls that
+  A font resource, which is used by controls that
   display text. Fonts contain most text rendering settings, except for
   its size and color. On top of that, alignment and text direction are
   controlled by individual controls.
@@ -64,13 +66,13 @@ a unique name and must be one of the following data types:
   size at which the text should be displayed.
 - **Icon**
 
-  A [texture](../../classes/class_texture2d.md#class-texture2d) resource, which is normally used
-  to display an icon (on a [Button](../../classes/class_button.md#class-button), for example).
+  A texture resource, which is normally used
+  to display an icon (on a Button, for example).
 - **StyleBox**
 
-  A [StyleBox](../../classes/class_stylebox.md#class-stylebox) resource, a collection of configuration
+  A StyleBox resource, a collection of configuration
   options which define the way a UI panel should be displayed. This is
-  not limited to the [Panel](../../classes/class_panel.md#class-panel) control, as styleboxes
+  not limited to the Panel control, as styleboxes
   are used by many controls for their backgrounds and overlays.
 
   Different controls will apply StyleBoxes in a different manner. Most notably,
@@ -143,7 +145,7 @@ input manually the name of a variation that is defined outside of those
 two places, but it is recommended to keep all variations to the project theme.
 
 You can learn more about creating and using theme type variations in a
-[dedicated article](gui_theme_type_variations.md#doc-gui-theme-type-variations).
+[dedicated article](gui_theme_type_variations.md).
 
 ## Customizing a control
 
@@ -154,13 +156,13 @@ the Inspector dock, or scripts. This allows to make granular changes to a
 particular part of the UI, while not affecting anything else in the project,
 including this control's children.
 
-![image](img/themecheck.webp)
+![](img/themecheck.webp)
 
 Local overrides are less useful for the visual flair of your user interface,
 especially if you aim for consistency. However, for layout nodes these are
-essential. Nodes such as [BoxContainer](../../classes/class_boxcontainer.md#class-boxcontainer) and
-[GridContainer](../../classes/class_gridcontainer.md#class-gridcontainer) use theme constants for defining
-separation between their children, and [MarginContainer](../../classes/class_margincontainer.md#class-margincontainer)
+essential. Nodes such as BoxContainer and
+GridContainer use theme constants for defining
+separation between their children, and MarginContainer
 stores its customizable margins in its theme items.
 
 Whenever a control has a local theme item override, this is the value that
@@ -174,15 +176,15 @@ with a custom theme. Custom themes can be applied in two ways: as a project sett
 and as a node property throughout the tree of control nodes.
 
 There are two project settings that can be adjusted to affect your entire project:
-[GUI > Theme > Custom](../../classes/class_projectsettings.md#class-projectsettings-property-gui-theme-custom) allows you to
-set a custom project-wide theme, and [GUI > Theme > Custom Font](../../classes/class_projectsettings.md#class-projectsettings-property-gui-theme-custom-font)
+GUI > Theme > Custom allows you to
+set a custom project-wide theme, and GUI > Theme > Custom Font
 does the same to the default fallback font. When a theme item is requested by a control
 node the custom project theme, if present, is checked first. Only if it doesn't have
 the item the default theme is checked.
 
 This allows you to configure the default look of every Godot control with a single
 theme resource, but you can go more granular than that. Every control node also has
-a [theme](../../classes/class_control.md#class-control-property-theme) property, which allows you to set a
+a theme property, which allows you to set a
 custom theme for the branch of nodes starting with that control. This means that the
 control and all of its children, and their children in turn, would first check that
 custom theme resource before falling back on the project and the default themes.

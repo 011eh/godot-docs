@@ -11,7 +11,7 @@ are actually implemented.
 **XR** is an umbrella term that covers all extended reality technologies supported by Godot.
 
 In practice, XR refers to the complete system exposed through the
-[XRServer](../../classes/class_xrserver.md#class-xrserver) and related APIs. This system abstracts away platform
+XRServer and related APIs. This system abstracts away platform
 differences and provides a unified way to build XR applications.
 
 XR includes:
@@ -42,7 +42,7 @@ In Godot, VR typically involves:
 - 6DOF (six degrees of freedom) tracking for head and controllers
 
 This is the most common use of XR in Godot. See
-[Setting up XR](setting_up_xr.md#doc-setting-up-xr) for how to get started.
+[Setting up XR](setting_up_xr.md) for how to get started.
 
 #### NOTE
 Even in VR applications, passthrough can be used if supported by the headset.
@@ -80,7 +80,7 @@ Outside of Godot, this type of experience is sometimes referred to as "Mixed Rea
 In Godot documentation, this is treated as Augmented Reality to avoid ambiguity.
 Passthrough is considered an implementation detail, not a separate category.
 
-See [AR passthrough](ar_passthrough.md#doc-openxr-passthrough) for an example of AR using the XR system.
+See [AR passthrough](ar_passthrough.md) for an example of AR using the XR system.
 
 #### NOTE
 Handheld platforms such as phones and tablets currently do not provide OpenXR support.

@@ -17,7 +17,7 @@ and return types.
 With static typing, GDScript can detect more errors without even running the code.
 Also type hints give you and your teammates more information as you're working,
 as the arguments' types show up when you call a method. Static typing improves
-editor autocompletion and [documentation](gdscript_documentation_comments.md#doc-gdscript-documentation-comments)
+editor autocompletion and [documentation](gdscript_documentation_comments.md)
 of your scripts.
 
 Imagine you're programming an inventory system. You code an `Item` class,
@@ -48,6 +48,14 @@ to the function. If you write the type explicitly however, you will get all
 methods, properties, constants, etc. from the value:
 
 ![Completion options for static typed code.](img/typed_gdscript_code_completion_typed.webp)
+
+#### TIP
+If you prefer static typing, we recommend enabling the
+**Text Editor > Completion > Add Type Hints** editor setting. Also consider
+enabling [some warnings]()
+
+ that are disabled by default.
+
 Also, typed GDScript improves performance by using optimized opcodes when operand/argument
 types are known at compile time. More GDScript optimizations are planned in the future,
 such as JIT/AOT compilation.
@@ -97,10 +105,10 @@ Here is a complete list of what can be used as a type hint:
    declaration, but increases readability. As a return type, forces the function
    to explicitly return some value.
 2.  *(Only return type)* `void`. Indicates that the function does not return any value.
-3. [Built-in types](gdscript_basics.md#doc-gdscript-builtin-types).
+3. [Built-in types](gdscript_basics.md).
 4. Native classes (`Object`, `Node`, `Area2D`, `Camera2D`, etc.).
-5. [Global classes](gdscript_basics.md#doc-gdscript-basics-class-name).
-6. [Inner classes](gdscript_basics.md#doc-gdscript-basics-inner-classes).
+5. [Global classes](gdscript_basics.md).
+6. [Inner classes](gdscript_basics.md).
 7. Global, native and custom named enums. Note that an enum type is just an `int`,
    there is no guarantee that the value belongs to the set of enum values.
 8. Constants (including local ones) if they contain a preloaded class or enum.
@@ -347,6 +355,8 @@ green at the left of the script editor.
 
 ![Unsafe vs Safe Line](img/typed_gdscript_safe_unsafe_line.webp)
 
+*Unsafe line (line 7) vs Safe Lines (line 6 and 8)*
+
 #### NOTE
 Safe lines do not always mean better or more reliable code. See the note above
 about the `as` keyword. For example:
@@ -421,7 +431,7 @@ func _on_area_2d_body_entered(body: PhysicsBody2D) -> void:
 
 #### NOTE
 Detailed documentation about the GDScript warning system has been moved to
-[GDScript warning system](warning_system.md#doc-gdscript-warning-system).
+[GDScript warning system](warning_system.md).
 
 Godot gives you warnings about your code as you write it. The engine identifies
 sections of your code that may lead to issues at runtime, but lets you decide
@@ -445,16 +455,16 @@ Currently, `UNSAFE_*` warnings do not cover all cases that unsafe lines cover.
 The following global scope methods are not statically typed, but they have
 typed counterparts available. These methods return statically typed values:
 
-| Method                                                                               | Statically typed equivalents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|--------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [abs()](../../../classes/class_@globalscope.md#class-globalscope-method-abs)         | [absf()](../../../classes/class_@globalscope.md#class-globalscope-method-absf),<br/>[absi()](../../../classes/class_@globalscope.md#class-globalscope-method-absi)<br/><br/><br/>[Vector2.abs()](../../../classes/class_vector2.md#class-vector2-method-abs),<br/>[Vector2i.abs()](../../../classes/class_vector2i.md#class-vector2i-method-abs)<br/><br/><br/>[Vector3.abs()](../../../classes/class_vector3.md#class-vector3-method-abs),<br/>[Vector3i.abs()](../../../classes/class_vector3i.md#class-vector3i-method-abs)<br/><br/><br/>[Vector4.abs()](../../../classes/class_vector4.md#class-vector4-method-abs),<br/>[Vector4i.abs()](../../../classes/class_vector4i.md#class-vector4i-method-abs)<br/><br/>                                                                                                                                                                                                              |
-| [ceil()](../../../classes/class_@globalscope.md#class-globalscope-method-ceil)       | [ceilf()](../../../classes/class_@globalscope.md#class-globalscope-method-ceilf),<br/>[ceili()](../../../classes/class_@globalscope.md#class-globalscope-method-ceili)<br/><br/><br/>[Vector2.ceil()](../../../classes/class_vector2.md#class-vector2-method-ceil)<br/><br/><br/>[Vector3.ceil()](../../../classes/class_vector3.md#class-vector3-method-ceil)<br/><br/><br/>[Vector4.ceil()](../../../classes/class_vector4.md#class-vector4-method-ceil)<br/><br/>                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| [clamp()](../../../classes/class_@globalscope.md#class-globalscope-method-clamp)     | [clampf()](../../../classes/class_@globalscope.md#class-globalscope-method-clampf),<br/>[clampi()](../../../classes/class_@globalscope.md#class-globalscope-method-clampi)<br/><br/><br/>[Vector2.clamp()](../../../classes/class_vector2.md#class-vector2-method-clamp),<br/>[Vector2i.clamp()](../../../classes/class_vector2i.md#class-vector2i-method-clamp)<br/><br/><br/>[Vector3.clamp()](../../../classes/class_vector3.md#class-vector3-method-clamp),<br/>[Vector3i.clamp()](../../../classes/class_vector3i.md#class-vector3i-method-clamp)<br/><br/><br/>[Vector4.clamp()](../../../classes/class_vector4.md#class-vector4-method-clamp),<br/>[Vector4i.clamp()](../../../classes/class_vector4i.md#class-vector4i-method-clamp)<br/><br/><br/>[Color.clamp()](../../../classes/class_color.md#class-color-method-clamp)<br/><br/><br/>(untyped `clamp()` does not work on Color)<br/><br/>                             |
-| [floor()](../../../classes/class_@globalscope.md#class-globalscope-method-floor)     | [floorf()](../../../classes/class_@globalscope.md#class-globalscope-method-floorf),<br/>[floori()](../../../classes/class_@globalscope.md#class-globalscope-method-floori)<br/><br/><br/>[Vector2.floor()](../../../classes/class_vector2.md#class-vector2-method-floor)<br/><br/><br/>[Vector3.floor()](../../../classes/class_vector3.md#class-vector3-method-floor)<br/><br/><br/>[Vector4.floor()](../../../classes/class_vector4.md#class-vector4-method-floor)<br/><br/>                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [lerp()](../../../classes/class_@globalscope.md#class-globalscope-method-lerp)       | [lerpf()](../../../classes/class_@globalscope.md#class-globalscope-method-lerpf)<br/><br/><br/>[Vector2.lerp()](../../../classes/class_vector2.md#class-vector2-method-lerp)<br/><br/><br/>[Vector3.lerp()](../../../classes/class_vector3.md#class-vector3-method-lerp)<br/><br/><br/>[Vector4.lerp()](../../../classes/class_vector4.md#class-vector4-method-lerp)<br/><br/><br/>[Color.lerp()](../../../classes/class_color.md#class-color-method-lerp)<br/><br/><br/>[Quaternion.slerp()](../../../classes/class_quaternion.md#class-quaternion-method-slerp)<br/><br/><br/>[Basis.slerp()](../../../classes/class_basis.md#class-basis-method-slerp)<br/><br/><br/>[Transform2D.interpolate_with()](../../../classes/class_transform2d.md#class-transform2d-method-interpolate-with)<br/><br/><br/>[Transform3D.interpolate_with()](../../../classes/class_transform3d.md#class-transform3d-method-interpolate-with)<br/><br/> |
-| [round()](../../../classes/class_@globalscope.md#class-globalscope-method-round)     | [roundf()](../../../classes/class_@globalscope.md#class-globalscope-method-roundf),<br/>[roundi()](../../../classes/class_@globalscope.md#class-globalscope-method-roundi)<br/><br/><br/>[Vector2.round()](../../../classes/class_vector2.md#class-vector2-method-round)<br/><br/><br/>[Vector3.round()](../../../classes/class_vector3.md#class-vector3-method-round)<br/><br/><br/>[Vector4.round()](../../../classes/class_vector4.md#class-vector4-method-round)<br/><br/>                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [sign()](../../../classes/class_@globalscope.md#class-globalscope-method-sign)       | [signf()](../../../classes/class_@globalscope.md#class-globalscope-method-signf)<br/><br/><br/>[signi()](../../../classes/class_@globalscope.md#class-globalscope-method-signi)<br/><br/><br/>[Vector2.sign()](../../../classes/class_vector2.md#class-vector2-method-sign),<br/>[Vector2i.sign()](../../../classes/class_vector2i.md#class-vector2i-method-sign)<br/><br/><br/>[Vector3.sign()](../../../classes/class_vector3.md#class-vector3-method-sign),<br/>[Vector3i.sign()](../../../classes/class_vector3i.md#class-vector3i-method-sign)<br/><br/><br/>[Vector4.sign()](../../../classes/class_vector4.md#class-vector4-method-sign),<br/>[Vector4i.sign()](../../../classes/class_vector4i.md#class-vector4i-method-sign)<br/><br/>                                                                                                                                                                                     |
-| [snapped()](../../../classes/class_@globalscope.md#class-globalscope-method-snapped) | [snappedf()](../../../classes/class_@globalscope.md#class-globalscope-method-snappedf)<br/><br/><br/>[snappedi()](../../../classes/class_@globalscope.md#class-globalscope-method-snappedi)<br/><br/><br/>[Vector2.snapped()](../../../classes/class_vector2.md#class-vector2-method-snapped),<br/>[Vector2i.snapped()](../../../classes/class_vector2i.md#class-vector2i-method-snapped)<br/><br/><br/>[Vector3.snapped()](../../../classes/class_vector3.md#class-vector3-method-snapped),<br/>[Vector3i.snapped()](../../../classes/class_vector3i.md#class-vector3i-method-snapped)<br/><br/><br/>[Vector4.snapped()](../../../classes/class_vector4.md#class-vector4-method-snapped),<br/>[Vector4i.snapped()](../../../classes/class_vector4i.md#class-vector4i-method-snapped)<br/><br/>                                                                                                                                     |
+| Method | Statically typed equivalents |
+|---|---|
+| abs() | absf(),<br/>absi()<br/><br/><br/>Vector2.abs(),<br/>Vector2i.abs()<br/><br/><br/>Vector3.abs(),<br/>Vector3i.abs()<br/><br/><br/>Vector4.abs(),<br/>Vector4i.abs()<br/><br/> |
+| ceil() | ceilf(),<br/>ceili()<br/><br/><br/>Vector2.ceil()<br/><br/><br/>Vector3.ceil()<br/><br/><br/>Vector4.ceil()<br/><br/> |
+| clamp() | clampf(),<br/>clampi()<br/><br/><br/>Vector2.clamp(),<br/>Vector2i.clamp()<br/><br/><br/>Vector3.clamp(),<br/>Vector3i.clamp()<br/><br/><br/>Vector4.clamp(),<br/>Vector4i.clamp()<br/><br/><br/>Color.clamp()<br/><br/><br/>(untyped `clamp()` does not work on Color)<br/><br/> |
+| floor() | floorf(),<br/>floori()<br/><br/><br/>Vector2.floor()<br/><br/><br/>Vector3.floor()<br/><br/><br/>Vector4.floor()<br/><br/> |
+| lerp() | lerpf()<br/><br/><br/>Vector2.lerp()<br/><br/><br/>Vector3.lerp()<br/><br/><br/>Vector4.lerp()<br/><br/><br/>Color.lerp()<br/><br/><br/>Quaternion.slerp()<br/><br/><br/>Basis.slerp()<br/><br/><br/>Transform2D.interpolate_with()<br/><br/><br/>Transform3D.interpolate_with()<br/><br/> |
+| round() | roundf(),<br/>roundi()<br/><br/><br/>Vector2.round()<br/><br/><br/>Vector3.round()<br/><br/><br/>Vector4.round()<br/><br/> |
+| sign() | signf()<br/><br/><br/>signi()<br/><br/><br/>Vector2.sign(),<br/>Vector2i.sign()<br/><br/><br/>Vector3.sign(),<br/>Vector3i.sign()<br/><br/><br/>Vector4.sign(),<br/>Vector4i.sign()<br/><br/> |
+| snapped() | snappedf()<br/><br/><br/>snappedi()<br/><br/><br/>Vector2.snapped(),<br/>Vector2i.snapped()<br/><br/><br/>Vector3.snapped(),<br/>Vector3i.snapped()<br/><br/><br/>Vector4.snapped(),<br/>Vector4i.snapped()<br/><br/> |
 
 When using static typing, use the typed global scope methods whenever possible.
 This ensures you have safe lines and benefit from typed instructions for

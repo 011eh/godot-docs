@@ -1,8 +1,8 @@
 # TileSetAtlasSource
 
-**Inherits:** [TileSetSource](class_tilesetsource.md#class-tilesetsource) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** TileSetSource **<** Resource **<** RefCounted **<** Object
 
-Exposes a 2D atlas texture as a set of tiles for a [TileSet](class_tileset.md#class-tileset) resource.
+Exposes a 2D atlas texture as a set of tiles for a TileSet resource.
 
 ## Description
 
@@ -12,53 +12,55 @@ Each tile can also have a size in the grid coordinates, making it more or less c
 
 Alternatives version of a tile can be created using create_alternative_tile(), which are then indexed using an alternative ID. The main tile (the one in the grid), is accessed with an alternative ID equal to 0.
 
-Each tile alternate has a set of properties that is defined by the source's [TileSet](class_tileset.md#class-tileset) layers. Those properties are stored in a TileData object that can be accessed and modified using get_tile_data().
+Each tile alternate has a set of properties that is defined by the source's TileSet layers. Those properties are stored in a TileData object that can be accessed and modified using get_tile_data().
 
 As TileData properties are stored directly in the TileSetAtlasSource resource, their properties might also be set using `TileSetAtlasSource.set("<coords_x>:<coords_y>/<alternative_id>/<tile_data_property>")`.
 
 ## Properties
 
-| [Vector2i](class_vector2i.md#class-vector2i)    | margins                         | `Vector2i(0, 0)`   |
-|-------------------------------------------------|-------------------------------------------------------------------------------|--------------------|
-| [Vector2i](class_vector2i.md#class-vector2i)    | separation                   | `Vector2i(0, 0)`   |
-| [Texture2D](class_texture2d.md#class-texture2d) | texture                         |                    |
-| [Vector2i](class_vector2i.md#class-vector2i)    | texture_region_size | `Vector2i(16, 16)` |
-| [bool](class_bool.md#class-bool)                | use_texture_padding | `true`             |
+| | | |
+|---|---|---|
+| Vector2i | margins | `Vector2i(0, 0)` |
+| Vector2i | separation | `Vector2i(0, 0)` |
+| Texture2D | texture | |
+| Vector2i | texture_region_size | `Vector2i(16, 16)` |
+| bool | use_texture_padding | `true` |
 
 ## Methods
 
-|                                                                            | clear_tiles_outside_texture()                                                                                                                                                                                                                                                                                                                                             |
-|----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                                              | create_alternative_tile(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_id_override: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                              |
-|                                                                            | create_tile(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), size: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(1, 1))                                                                                                                                                                                                                                              |
-| [Vector2i](class_vector2i.md#class-vector2i)                               | get_atlas_grid_size()                                                                                                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                              | get_next_alternative_tile_id(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                 |
-| [Texture2D](class_texture2d.md#class-texture2d)                            | get_runtime_texture()                                                                                                                                                                                                                                                                                                                                                             |
-| [Rect2i](class_rect2i.md#class-rect2i)                                     | get_runtime_tile_texture_region(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame: [int](class_int.md#class-int))                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                              | get_tile_animation_columns(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                     |
-| [float](class_float.md#class-float)                                        | get_tile_animation_frame_duration(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame_index: [int](class_int.md#class-int))                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                              | get_tile_animation_frames_count(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                           |
-| TileAnimationMode            | get_tile_animation_mode(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                           |
-| [Vector2i](class_vector2i.md#class-vector2i)                               | get_tile_animation_separation(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                        | get_tile_animation_speed(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                         |
-| [float](class_float.md#class-float)                                        | get_tile_animation_total_duration(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                       |
-| [Vector2i](class_vector2i.md#class-vector2i)                               | get_tile_at_coords(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                     |
-| [TileData](class_tiledata.md#class-tiledata)                               | get_tile_data(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_tile: [int](class_int.md#class-int))                                                                                                                                                                                                                                                              |
-| [Vector2i](class_vector2i.md#class-vector2i)                               | get_tile_size_in_atlas(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                             |
-| [Rect2i](class_rect2i.md#class-rect2i)                                     | get_tile_texture_region(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                                 |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | get_tiles_to_be_removed_on_change(texture: [Texture2D](class_texture2d.md#class-texture2d), margins: [Vector2i](class_vector2i.md#class-vector2i), separation: [Vector2i](class_vector2i.md#class-vector2i), texture_region_size: [Vector2i](class_vector2i.md#class-vector2i))                                                                                     |
-| [bool](class_bool.md#class-bool)                                           | has_room_for_tile(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), size: [Vector2i](class_vector2i.md#class-vector2i), animation_columns: [int](class_int.md#class-int), animation_separation: [Vector2i](class_vector2i.md#class-vector2i), frames_count: [int](class_int.md#class-int), ignored_tile: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1)) |
-| [bool](class_bool.md#class-bool)                                           | has_tiles_outside_texture()                                                                                                                                                                                                                                                                                                                                                 |
-|                                                                            | move_tile_in_atlas(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), new_atlas_coords: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1), new_size: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1))                                                                                                                                       |
-|                                                                            | remove_alternative_tile(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_tile: [int](class_int.md#class-int))                                                                                                                                                                                                                                          |
-|                                                                            | remove_tile(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                                                                                   |
-|                                                                            | set_alternative_tile_id(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_tile: [int](class_int.md#class-int), new_id: [int](class_int.md#class-int))                                                                                                                                                                                                   |
-|                                                                            | set_tile_animation_columns(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame_columns: [int](class_int.md#class-int))                                                                                                                                                                                                                                       |
-|                                                                            | set_tile_animation_frame_duration(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame_index: [int](class_int.md#class-int), duration: [float](class_float.md#class-float))                                                                                                                                                                            |
-|                                                                            | set_tile_animation_frames_count(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frames_count: [int](class_int.md#class-int))                                                                                                                                                                                                                              |
-|                                                                            | set_tile_animation_mode(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), mode: TileAnimationMode)                                                                                                                                                                                                                    |
-|                                                                            | set_tile_animation_separation(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), separation: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                     |
-|                                                                            | set_tile_animation_speed(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), speed: [float](class_float.md#class-float))                                                                                                                                                                                                                                             |
+| | |
+|---|---|
+| void | clear_tiles_outside_texture() |
+| int | create_alternative_tile(atlas_coords: Vector2i, alternative_id_override: int = -1) |
+| void | create_tile(atlas_coords: Vector2i, size: Vector2i = Vector2i(1, 1)) |
+| Vector2i | get_atlas_grid_size() const |
+| int | get_next_alternative_tile_id(atlas_coords: Vector2i) const |
+| Texture2D | get_runtime_texture() const |
+| Rect2i | get_runtime_tile_texture_region(atlas_coords: Vector2i, frame: int) const |
+| int | get_tile_animation_columns(atlas_coords: Vector2i) const |
+| float | get_tile_animation_frame_duration(atlas_coords: Vector2i, frame_index: int) const |
+| int | get_tile_animation_frames_count(atlas_coords: Vector2i) const |
+| TileAnimationMode | get_tile_animation_mode(atlas_coords: Vector2i) const |
+| Vector2i | get_tile_animation_separation(atlas_coords: Vector2i) const |
+| float | get_tile_animation_speed(atlas_coords: Vector2i) const |
+| float | get_tile_animation_total_duration(atlas_coords: Vector2i) const |
+| Vector2i | get_tile_at_coords(atlas_coords: Vector2i) const |
+| TileData | get_tile_data(atlas_coords: Vector2i, alternative_tile: int) const |
+| Vector2i | get_tile_size_in_atlas(atlas_coords: Vector2i) const |
+| Rect2i | get_tile_texture_region(atlas_coords: Vector2i, frame: int = 0) const |
+| PackedVector2Array | get_tiles_to_be_removed_on_change(texture: Texture2D, margins: Vector2i, separation: Vector2i, texture_region_size: Vector2i) |
+| bool | has_room_for_tile(atlas_coords: Vector2i, size: Vector2i, animation_columns: int, animation_separation: Vector2i, frames_count: int, ignored_tile: Vector2i = Vector2i(-1, -1)) const |
+| bool | has_tiles_outside_texture() const |
+| void | move_tile_in_atlas(atlas_coords: Vector2i, new_atlas_coords: Vector2i = Vector2i(-1, -1), new_size: Vector2i = Vector2i(-1, -1)) |
+| void | remove_alternative_tile(atlas_coords: Vector2i, alternative_tile: int) |
+| void | remove_tile(atlas_coords: Vector2i) |
+| void | set_alternative_tile_id(atlas_coords: Vector2i, alternative_tile: int, new_id: int) |
+| void | set_tile_animation_columns(atlas_coords: Vector2i, frame_columns: int) |
+| void | set_tile_animation_frame_duration(atlas_coords: Vector2i, frame_index: int, duration: float) |
+| void | set_tile_animation_frames_count(atlas_coords: Vector2i, frames_count: int) |
+| void | set_tile_animation_mode(atlas_coords: Vector2i, mode: TileAnimationMode) |
+| void | set_tile_animation_separation(atlas_coords: Vector2i, separation: Vector2i) |
+| void | set_tile_animation_speed(atlas_coords: Vector2i, speed: float) |
 
 ---
 
@@ -84,7 +86,7 @@ Represents the size of the TileAnimationMode enum.
 
 **TRANSFORM_FLIP_H** = `4096`
 
-Represents cell's horizontal flip flag. Should be used directly with [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer) to flip placed tiles by altering their alternative IDs.
+Represents cell's horizontal flip flag. Should be used directly with TileMapLayer to flip placed tiles by altering their alternative IDs.
 
 ```gdscript
 var alternate_id = $TileMapLayer.get_cell_alternative_tile(Vector2i(2, 2))
@@ -116,46 +118,46 @@ Represents cell's transposed flag. See TRANSFORM_FLIP_H for usage.
 
 ## Property Descriptions
 
-[Vector2i](class_vector2i.md#class-vector2i) **margins** = `Vector2i(0, 0)`
+Vector2i **margins** = `Vector2i(0, 0)`
 
--  **set_margins**(value: [Vector2i](class_vector2i.md#class-vector2i))
-- [Vector2i](class_vector2i.md#class-vector2i) **get_margins**()
+- void **set_margins**(value: Vector2i)
+- Vector2i **get_margins**()
 
 Margins, in pixels, to offset the origin of the grid in the texture.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **separation** = `Vector2i(0, 0)`
+Vector2i **separation** = `Vector2i(0, 0)`
 
--  **set_separation**(value: [Vector2i](class_vector2i.md#class-vector2i))
-- [Vector2i](class_vector2i.md#class-vector2i) **get_separation**()
+- void **set_separation**(value: Vector2i)
+- Vector2i **get_separation**()
 
 Separation, in pixels, between each tile texture region of the grid.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
 The atlas texture.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **texture_region_size** = `Vector2i(16, 16)`
+Vector2i **texture_region_size** = `Vector2i(16, 16)`
 
--  **set_texture_region_size**(value: [Vector2i](class_vector2i.md#class-vector2i))
-- [Vector2i](class_vector2i.md#class-vector2i) **get_texture_region_size**()
+- void **set_texture_region_size**(value: Vector2i)
+- Vector2i **get_texture_region_size**()
 
 The base tile size in the texture (in pixel). This size must be bigger than or equal to the TileSet's `tile_size` value.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_texture_padding** = `true`
+bool **use_texture_padding** = `true`
 
--  **set_use_texture_padding**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_use_texture_padding**()
+- void **set_use_texture_padding**(value: bool)
+- bool **get_use_texture_padding**()
 
 If `true`, generates an internal texture with an additional one pixel padding around each tile. Texture padding avoids a common artifact where lines appear between tiles.
 
@@ -165,13 +167,13 @@ Disabling this setting might lead a small performance improvement, as generating
 
 ## Method Descriptions
 
- **clear_tiles_outside_texture**()
+void **clear_tiles_outside_texture**()
 
 Removes all tiles that don't fit the available texture area. This method iterates over all the source's tiles, so it's advised to use has_tiles_outside_texture() beforehand.
 
 ---
 
-[int](class_int.md#class-int) **create_alternative_tile**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_id_override: [int](class_int.md#class-int) = -1)
+int **create_alternative_tile**(atlas_coords: Vector2i, alternative_id_override: int = -1)
 
 Creates an alternative tile for the tile at coordinates `atlas_coords`. If `alternative_id_override` is -1, give it an automatically generated unique ID, or assigns it the given ID otherwise.
 
@@ -179,31 +181,31 @@ Returns the new alternative identifier, or -1 if the alternative could not be cr
 
 ---
 
- **create_tile**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), size: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(1, 1))
+void **create_tile**(atlas_coords: Vector2i, size: Vector2i = Vector2i(1, 1))
 
 Creates a new tile at coordinates `atlas_coords` with the given `size`.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_atlas_grid_size**()
+Vector2i **get_atlas_grid_size**() const
 
 Returns the atlas grid size, which depends on how many tiles can fit in the texture. It thus depends on the texture's size, the atlas margins, and the tiles' texture_region_size.
 
 ---
 
-[int](class_int.md#class-int) **get_next_alternative_tile_id**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+int **get_next_alternative_tile_id**(atlas_coords: Vector2i) const
 
 Returns the alternative ID a following call to create_alternative_tile() would return.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **get_runtime_texture**()
+Texture2D **get_runtime_texture**() const
 
-If use_texture_padding is `false`, returns texture. Otherwise, returns an internal [ImageTexture](class_imagetexture.md#class-imagetexture) created that includes the padding.
+If use_texture_padding is `false`, returns texture. Otherwise, returns an internal ImageTexture created that includes the padding.
 
 ---
 
-[Rect2i](class_rect2i.md#class-rect2i) **get_runtime_tile_texture_region**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame: [int](class_int.md#class-int))
+Rect2i **get_runtime_tile_texture_region**(atlas_coords: Vector2i, frame: int) const
 
 Returns the region of the tile at coordinates `atlas_coords` for the given `frame` inside the texture returned by get_runtime_texture().
 
@@ -211,91 +213,91 @@ Returns the region of the tile at coordinates `atlas_coords` for the given `fram
 
 ---
 
-[int](class_int.md#class-int) **get_tile_animation_columns**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+int **get_tile_animation_columns**(atlas_coords: Vector2i) const
 
 Returns how many columns the tile at `atlas_coords` has in its animation layout.
 
 ---
 
-[float](class_float.md#class-float) **get_tile_animation_frame_duration**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame_index: [int](class_int.md#class-int))
+float **get_tile_animation_frame_duration**(atlas_coords: Vector2i, frame_index: int) const
 
 Returns the animation frame duration of frame `frame_index` for the tile at coordinates `atlas_coords`.
 
 ---
 
-[int](class_int.md#class-int) **get_tile_animation_frames_count**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+int **get_tile_animation_frames_count**(atlas_coords: Vector2i) const
 
 Returns how many animation frames has the tile at coordinates `atlas_coords`.
 
 ---
 
-TileAnimationMode **get_tile_animation_mode**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+TileAnimationMode **get_tile_animation_mode**(atlas_coords: Vector2i) const
 
 Returns the tile animation mode of the tile at `atlas_coords`. See also set_tile_animation_mode().
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_tile_animation_separation**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+Vector2i **get_tile_animation_separation**(atlas_coords: Vector2i) const
 
 Returns the separation (as in the atlas grid) between each frame of an animated tile at coordinates `atlas_coords`.
 
 ---
 
-[float](class_float.md#class-float) **get_tile_animation_speed**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+float **get_tile_animation_speed**(atlas_coords: Vector2i) const
 
 Returns the animation speed of the tile at coordinates `atlas_coords`.
 
 ---
 
-[float](class_float.md#class-float) **get_tile_animation_total_duration**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+float **get_tile_animation_total_duration**(atlas_coords: Vector2i) const
 
 Returns the sum of the sum of the frame durations of the tile at coordinates `atlas_coords`. This value needs to be divided by the animation speed to get the actual animation loop duration.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_tile_at_coords**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+Vector2i **get_tile_at_coords**(atlas_coords: Vector2i) const
 
 If there is a tile covering the `atlas_coords` coordinates, returns the top-left coordinates of the tile (thus its coordinate ID). Returns `Vector2i(-1, -1)` otherwise.
 
 ---
 
-[TileData](class_tiledata.md#class-tiledata) **get_tile_data**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_tile: [int](class_int.md#class-int))
+TileData **get_tile_data**(atlas_coords: Vector2i, alternative_tile: int) const
 
-Returns the [TileData](class_tiledata.md#class-tiledata) object for the given atlas coordinates and alternative ID.
+Returns the TileData object for the given atlas coordinates and alternative ID.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_tile_size_in_atlas**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+Vector2i **get_tile_size_in_atlas**(atlas_coords: Vector2i) const
 
 Returns the size of the tile (in the grid coordinates system) at coordinates `atlas_coords`.
 
 ---
 
-[Rect2i](class_rect2i.md#class-rect2i) **get_tile_texture_region**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame: [int](class_int.md#class-int) = 0)
+Rect2i **get_tile_texture_region**(atlas_coords: Vector2i, frame: int = 0) const
 
 Returns a tile's texture region in the atlas texture. For animated tiles, a `frame` argument might be provided for the different frames of the animation.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **get_tiles_to_be_removed_on_change**(texture: [Texture2D](class_texture2d.md#class-texture2d), margins: [Vector2i](class_vector2i.md#class-vector2i), separation: [Vector2i](class_vector2i.md#class-vector2i), texture_region_size: [Vector2i](class_vector2i.md#class-vector2i))
+PackedVector2Array **get_tiles_to_be_removed_on_change**(texture: Texture2D, margins: Vector2i, separation: Vector2i, texture_region_size: Vector2i)
 
 Returns an array of tiles coordinates ID that will be automatically removed when modifying one or several of those properties: `texture`, `margins`, `separation` or `texture_region_size`. This can be used to undo changes that would have caused tiles data loss.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_room_for_tile**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), size: [Vector2i](class_vector2i.md#class-vector2i), animation_columns: [int](class_int.md#class-int), animation_separation: [Vector2i](class_vector2i.md#class-vector2i), frames_count: [int](class_int.md#class-int), ignored_tile: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1))
+bool **has_room_for_tile**(atlas_coords: Vector2i, size: Vector2i, animation_columns: int, animation_separation: Vector2i, frames_count: int, ignored_tile: Vector2i = Vector2i(-1, -1)) const
 
 Returns whether there is enough room in an atlas to create/modify a tile with the given properties. If `ignored_tile` is provided, act as is the given tile was not present in the atlas. This may be used when you want to modify a tile's properties.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_tiles_outside_texture**()
+bool **has_tiles_outside_texture**() const
 
 Checks if the source has any tiles that don't fit the texture area (either partially or completely).
 
 ---
 
- **move_tile_in_atlas**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), new_atlas_coords: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1), new_size: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1))
+void **move_tile_in_atlas**(atlas_coords: Vector2i, new_atlas_coords: Vector2i = Vector2i(-1, -1), new_size: Vector2i = Vector2i(-1, -1))
 
 Move the tile and its alternatives at the `atlas_coords` coordinates to the `new_atlas_coords` coordinates with the `new_size` size. This functions will fail if a tile is already present in the given area.
 
@@ -305,7 +307,7 @@ To avoid an error, first check if a move is possible using has_room_for_tile().
 
 ---
 
- **remove_alternative_tile**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_tile: [int](class_int.md#class-int))
+void **remove_alternative_tile**(atlas_coords: Vector2i, alternative_tile: int)
 
 Remove a tile's alternative with alternative ID `alternative_tile`.
 
@@ -313,13 +315,13 @@ Calling this function with `alternative_tile` equals to 0 will fail, as the base
 
 ---
 
- **remove_tile**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i))
+void **remove_tile**(atlas_coords: Vector2i)
 
 Remove a tile and its alternative at coordinates `atlas_coords`.
 
 ---
 
- **set_alternative_tile_id**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), alternative_tile: [int](class_int.md#class-int), new_id: [int](class_int.md#class-int))
+void **set_alternative_tile_id**(atlas_coords: Vector2i, alternative_tile: int, new_id: int)
 
 Change a tile's alternative ID from `alternative_tile` to `new_id`.
 
@@ -327,36 +329,36 @@ Calling this function with `new_id` of 0 will fail, as the base tile alternative
 
 ---
 
- **set_tile_animation_columns**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame_columns: [int](class_int.md#class-int))
+void **set_tile_animation_columns**(atlas_coords: Vector2i, frame_columns: int)
 
 Sets the number of columns in the animation layout of the tile at coordinates `atlas_coords`. If set to 0, then the different frames of the animation are laid out as a single horizontal line in the atlas.
 
 ---
 
- **set_tile_animation_frame_duration**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frame_index: [int](class_int.md#class-int), duration: [float](class_float.md#class-float))
+void **set_tile_animation_frame_duration**(atlas_coords: Vector2i, frame_index: int, duration: float)
 
 Sets the animation frame `duration` of frame `frame_index` for the tile at coordinates `atlas_coords`.
 
 ---
 
- **set_tile_animation_frames_count**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), frames_count: [int](class_int.md#class-int))
+void **set_tile_animation_frames_count**(atlas_coords: Vector2i, frames_count: int)
 
 Sets how many animation frames the tile at coordinates `atlas_coords` has.
 
 ---
 
- **set_tile_animation_mode**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), mode: TileAnimationMode)
+void **set_tile_animation_mode**(atlas_coords: Vector2i, mode: TileAnimationMode)
 
 Sets the tile animation mode of the tile at `atlas_coords` to `mode`. See also get_tile_animation_mode().
 
 ---
 
- **set_tile_animation_separation**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), separation: [Vector2i](class_vector2i.md#class-vector2i))
+void **set_tile_animation_separation**(atlas_coords: Vector2i, separation: Vector2i)
 
 Sets the margin (in grid tiles) between each tile in the animation layout of the tile at coordinates `atlas_coords` has.
 
 ---
 
- **set_tile_animation_speed**(atlas_coords: [Vector2i](class_vector2i.md#class-vector2i), speed: [float](class_float.md#class-float))
+void **set_tile_animation_speed**(atlas_coords: Vector2i, speed: float)
 
 Sets the animation speed of the tile at coordinates `atlas_coords` has.

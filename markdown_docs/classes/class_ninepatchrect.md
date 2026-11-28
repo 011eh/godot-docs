@@ -1,6 +1,6 @@
 # NinePatchRect
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
 A control that displays a texture by keeping its corners intact, but tiling its edges and center.
 
@@ -10,23 +10,25 @@ Also known as 9-slice panels, **NinePatchRect** produces clean panels of any siz
 
 ## Properties
 
-| AxisStretchMode   | axis_stretch_horizontal   | `0`                                                                             |
-|----------------------------------------------------------|------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| AxisStretchMode   | axis_stretch_vertical       | `0`                                                                             |
-| [bool](class_bool.md#class-bool)                         | draw_center                           | `true`                                                                          |
-| [MouseFilter](class_control.md#enum-control-mousefilter) | mouse_filter                                                                       | `2` (overrides [Control](class_control.md#class-control-property-mouse-filter)) |
-| [int](class_int.md#class-int)                            | patch_margin_bottom           | `0`                                                                             |
-| [int](class_int.md#class-int)                            | patch_margin_left               | `0`                                                                             |
-| [int](class_int.md#class-int)                            | patch_margin_right             | `0`                                                                             |
-| [int](class_int.md#class-int)                            | patch_margin_top                 | `0`                                                                             |
-| [Rect2](class_rect2.md#class-rect2)                      | region_rect                           | `Rect2(0, 0, 0, 0)`                                                             |
-| [Texture2D](class_texture2d.md#class-texture2d)          | texture                                   |                                                                                 |
+| | | |
+|---|---|---|
+| AxisStretchMode | axis_stretch_horizontal | `0` |
+| AxisStretchMode | axis_stretch_vertical | `0` |
+| bool | draw_center | `true` |
+| MouseFilter | mouse_filter | `2` (overrides Control) |
+| int | patch_margin_bottom | `0` |
+| int | patch_margin_left | `0` |
+| int | patch_margin_right | `0` |
+| int | patch_margin_top | `0` |
+| Rect2 | region_rect | `Rect2(0, 0, 0, 0)` |
+| Texture2D | texture | |
 
 ## Methods
 
-| [int](class_int.md#class-int)   | get_patch_margin(margin: [Side](class_@globalscope.md#enum-globalscope-side))                                       |
-|---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                 | set_patch_margin(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| int | get_patch_margin(margin: Side) const |
+| void | set_patch_margin(margin: Side, value: int) |
 
 ---
 
@@ -60,7 +62,7 @@ Repeats the center texture across the NinePatchRect, but will also stretch the t
 
 AxisStretchMode **axis_stretch_horizontal** = `0`
 
--  **set_h_axis_stretch_mode**(value: AxisStretchMode)
+- void **set_h_axis_stretch_mode**(value: AxisStretchMode)
 - AxisStretchMode **get_h_axis_stretch_mode**()
 
 The stretch mode to use for horizontal stretching/tiling.
@@ -69,71 +71,71 @@ The stretch mode to use for horizontal stretching/tiling.
 
 AxisStretchMode **axis_stretch_vertical** = `0`
 
--  **set_v_axis_stretch_mode**(value: AxisStretchMode)
+- void **set_v_axis_stretch_mode**(value: AxisStretchMode)
 - AxisStretchMode **get_v_axis_stretch_mode**()
 
 The stretch mode to use for vertical stretching/tiling.
 
 ---
 
-[bool](class_bool.md#class-bool) **draw_center** = `true`
+bool **draw_center** = `true`
 
--  **set_draw_center**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_draw_center_enabled**()
+- void **set_draw_center**(value: bool)
+- bool **is_draw_center_enabled**()
 
 If `true`, draw the panel's center. Else, only draw the 9-slice's borders.
 
 ---
 
-[int](class_int.md#class-int) **patch_margin_bottom** = `0`
+int **patch_margin_bottom** = `0`
 
--  **set_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_patch_margin**(margin: Side, value: int)
+- int **get_patch_margin**(margin: Side) const
 
 The height of the 9-slice's bottom row. A margin of 16 means the 9-slice's bottom corners and side will have a height of 16 pixels. You can set all 4 margin values individually to create panels with non-uniform borders.
 
 ---
 
-[int](class_int.md#class-int) **patch_margin_left** = `0`
+int **patch_margin_left** = `0`
 
--  **set_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_patch_margin**(margin: Side, value: int)
+- int **get_patch_margin**(margin: Side) const
 
 The width of the 9-slice's left column. A margin of 16 means the 9-slice's left corners and side will have a width of 16 pixels. You can set all 4 margin values individually to create panels with non-uniform borders.
 
 ---
 
-[int](class_int.md#class-int) **patch_margin_right** = `0`
+int **patch_margin_right** = `0`
 
--  **set_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_patch_margin**(margin: Side, value: int)
+- int **get_patch_margin**(margin: Side) const
 
 The width of the 9-slice's right column. A margin of 16 means the 9-slice's right corners and side will have a width of 16 pixels. You can set all 4 margin values individually to create panels with non-uniform borders.
 
 ---
 
-[int](class_int.md#class-int) **patch_margin_top** = `0`
+int **patch_margin_top** = `0`
 
--  **set_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side)) 
+- void **set_patch_margin**(margin: Side, value: int)
+- int **get_patch_margin**(margin: Side) const
 
 The height of the 9-slice's top row. A margin of 16 means the 9-slice's top corners and side will have a height of 16 pixels. You can set all 4 margin values individually to create panels with non-uniform borders.
 
 ---
 
-[Rect2](class_rect2.md#class-rect2) **region_rect** = `Rect2(0, 0, 0, 0)`
+Rect2 **region_rect** = `Rect2(0, 0, 0, 0)`
 
--  **set_region_rect**(value: [Rect2](class_rect2.md#class-rect2))
-- [Rect2](class_rect2.md#class-rect2) **get_region_rect**()
+- void **set_region_rect**(value: Rect2)
+- Rect2 **get_region_rect**()
 
 Rectangular region of the texture to sample from. If you're working with an atlas, use this property to define the area the 9-slice should use. All other properties are relative to this one. If the rect is empty, NinePatchRect will use the whole texture.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
 The node's texture resource.
 
@@ -141,12 +143,12 @@ The node's texture resource.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side))
+int **get_patch_margin**(margin: Side) const
 
-Returns the size of the margin on the specified [Side](class_@globalscope.md#enum-globalscope-side).
+Returns the size of the margin on the specified Side.
 
 ---
 
- **set_patch_margin**(margin: [Side](class_@globalscope.md#enum-globalscope-side), value: [int](class_int.md#class-int))
+void **set_patch_margin**(margin: Side, value: int)
 
-Sets the size of the margin on the specified [Side](class_@globalscope.md#enum-globalscope-side) to `value` pixels.
+Sets the size of the margin on the specified Side to `value` pixels.

@@ -24,13 +24,13 @@ other preset will no longer be marked as runnable.
 
 - **Android:** Exports the project with debugging enabled and runs it on the
   connected device.
-  > - Make sure to follow the steps described in [Exporting for Android](exporting_for_android.md#doc-exporting-for-android).
+  > - Make sure to follow the steps described in [Exporting for Android](exporting_for_android.md).
   >   Otherwise, the one-click deploy button won't appear.
   > - If you have more than one device connected, Godot will ask you which device
   >   the project should be exported to.
 - **iOS:** Exports the project with debugging enabled and runs it on the
   connected device.
-  > - Make sure to follow the steps described in [Exporting for iOS](exporting_for_ios.md#doc-exporting-for-ios).
+  > - Make sure to follow the steps described in [Exporting for iOS](exporting_for_ios.md).
   >   Otherwise, the one-click deploy button won't appear.
   > - For each new bundle identifier, export the project, open it in the
   >   Xcode, and build at least once to create new provisioning profile or
@@ -80,7 +80,7 @@ other preset will no longer be marked as runnable.
   icons will appear in the top-right corner of the editor.
 - Click the button to export to the desired platform in one click.
 
-![image](img/remote_debug.webp)
+![](img/remote_debug.webp)
 
 ## Troubleshooting
 
@@ -142,5 +142,5 @@ is accessed through a domain name that is part of the TLS certificate.
 When using one-click deploy on different projects, it's possible that
 a previously edited project is being shown instead. This is due to service
 worker caching not being cleared automatically. See
-[Troubleshooting](exporting_for_web.md#doc-exporting-for-web-troubleshooting) for instructions on unregistering
+[Troubleshooting](exporting_for_web.md) for instructions on unregistering
 the service worker, which will effectively clear the cache and resolve the issue.

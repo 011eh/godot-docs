@@ -101,11 +101,16 @@ errors if anything's wrong.
 
 Alternatively, you can build Godot and open the modified page in the built-in
 code reference. To learn how to compile the engine, read the [compilation
-guide](../development/compiling/index.md#toc-devel-compiling).
+guide](../development/compiling/index.md).
 
 We recommend using a code editor that supports XML files like Vim, Atom, Visual Studio Code,
 Notepad++, or another to comfortably edit the file. You can also use their
 search feature to find classes and properties quickly.
+
+#### TIP
+If you use Visual Studio Code, you can install the
+[vscode-xml extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-xml)
+to get linting for class reference XML files.
 
 ### Improve formatting with BBCode style tags
 
@@ -117,37 +122,37 @@ In the tables below you can find the available tags, usage examples and the resu
 Whenever you link to a member of another class, you need to specify the class name.
 For links to the same class, the class name is optional and can be omitted.
 
-| Tag and Description                                                             | Example                            | Result                                                                                |
-|---------------------------------------------------------------------------------|------------------------------------|---------------------------------------------------------------------------------------|
-| `[Class]`<br/><br/><br/>Link to class<br/><br/>                                 | `Move the [Sprite2D].`             | Move the [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d).                  |
-| `[annotation Class.name]`<br/><br/><br/>Link to annotation<br/><br/>            | `See [annotation @GDScript.@rpc].` | See [@GDScript.@rpc](../../classes/class_@gdscript.md#class-gdscript-annotation-rpc). |
-| `[constant Class.name]`<br/><br/><br/>Link to constant<br/><br/>                | `See [constant Color.RED].`        | See [Color.RED](../../classes/class_color.md#class-color-constant-red).               |
-| `[enum Class.name]`<br/><br/><br/>Link to enum<br/><br/>                        | `See [enum Mesh.ArrayType].`       | See [Mesh.ArrayType](../../classes/class_mesh.md#enum-mesh-arraytype).                |
-| `[member Class.name]`<br/><br/><br/>Link to member<br/><br/>                    | `Get [member Node2D.scale].`       | Get [Node2D.scale](../../classes/class_node2d.md#class-node2d-property-scale).        |
-| `[method Class.name]`<br/><br/><br/>Link to method<br/><br/>                    | `Call [method Node3D.hide].`       | Call [Node3D.hide()](../../classes/class_node3d.md#class-node3d-method-hide).         |
-| `[constructor Class.name]`<br/><br/><br/>Link to built-in constructor<br/><br/> | `Use [constructor Color.Color].`   | Use  [Color.Color](../../classes/class_color.md#class-color-constructor-color).       |
-| `[operator Class.name]`<br/><br/><br/>Link to built-in operator<br/><br/>       | `Use [operator Color.operator *].` | Use  [Color.operator \*](../../classes/class_color.md#class-color-operator-mul-int).  |
-| `[signal Class.name]`<br/><br/><br/>Link to signal<br/><br/>                    | `Emit [signal Node.renamed].`      | Emit [Node.renamed](../../classes/class_node.md#class-node-signal-renamed).           |
-| `[theme_item Class.name]`<br/><br/><br/>Link to theme item<br/><br/>            | `See [theme_item Label.font].`     | See [Label.font](../../classes/class_label.md#class-label-theme-font-font).           |
-| `[param name]`<br/><br/><br/>Parameter name (as code)<br/><br/>                 | `Takes [param size] for the size.` | Takes `size` for the size.                                                            |
+| Tag and Description | Example | Result |
+|---|---|---|
+| `[Class]`<br/><br/><br/>Link to class<br/><br/> | `Move the [Sprite2D].` | Move the Sprite2D. |
+| `[annotation Class.name]`<br/><br/><br/>Link to annotation<br/><br/> | `See [annotation @GDScript.@rpc].` | See @GDScript.@rpc. |
+| `[constant Class.name]`<br/><br/><br/>Link to constant<br/><br/> | `See [constant Color.RED].` | See Color.RED. |
+| `[enum Class.name]`<br/><br/><br/>Link to enum<br/><br/> | `See [enum Mesh.ArrayType].` | See Mesh.ArrayType. |
+| `[member Class.name]`<br/><br/><br/>Link to member<br/><br/> | `Get [member Node2D.scale].` | Get Node2D.scale. |
+| `[method Class.name]`<br/><br/><br/>Link to method<br/><br/> | `Call [method Node3D.hide].` | Call Node3D.hide(). |
+| `[constructor Class.name]`<br/><br/><br/>Link to built-in constructor<br/><br/> | `Use [constructor Color.Color].` | Use  Color.Color. |
+| `[operator Class.name]`<br/><br/><br/>Link to built-in operator<br/><br/> | `Use [operator Color.operator *].` | Use  Color.operator \*. |
+| `[signal Class.name]`<br/><br/><br/>Link to signal<br/><br/> | `Emit [signal Node.renamed].` | Emit Node.renamed. |
+| `[theme_item Class.name]`<br/><br/><br/>Link to theme item<br/><br/> | `See [theme_item Label.font].` | See Label.font. |
+| `[param name]`<br/><br/><br/>Parameter name (as code)<br/><br/> | `Takes [param size] for the size.` | Takes `size` for the size. |
 
 #### NOTE
-Currently only [@GDScript](../../classes/class_@gdscript.md#class-gdscript) has annotations.
+Currently only @GDScript has annotations.
 
 #### Formatting text
 
-| Tag and Description                                                 | Example                                                                                           | Result                                                                                            |
-|---------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| `[br]`<br/><br/><br/>Line break<br/><br/>                           | `Line 1.[br]`<br/><br/><br/>`Line 2.`<br/><br/>                                                   | Line 1.<br/><br/><br/>Line 2.<br/><br/>                                                           |
-| `[lb]` `[rb]`<br/><br/><br/>`[` and `]` respectively<br/><br/>      | `[lb]b[rb]text[lb]/b[rb]`                                                                         | [b]text[/b]                                                                                       |
-| `[b]` `[/b]`<br/><br/><br/>Bold<br/><br/>                           | `Do [b]not[/b] call this method.`                                                                 | Do **not** call this method.                                                                      |
-| `[i]` `[/i]`<br/><br/><br/>Italic<br/><br/>                         | `Returns the [i]global[/i] position.`                                                             | Returns the *global* position.                                                                    |
-| `[u]` `[/u]`<br/><br/><br/>Underline<br/><br/>                      | `[u]Always[/u] use this method.`                                                                  | <u>Always</u> use this method.                                                                    |
-| `[s]` `[/s]`<br/><br/><br/>Strikethrough<br/><br/>                  | `[s]Outdated information.[/s]`                                                                    | <s>Outdated information.</s>                                                                      |
-| `[url]` `[/url]`<br/><br/><br/>Hyperlink<br/><br/>                  | `[url]https://example.com[/url]`<br/><br/><br/>`[url=https://example.com]Website[/url]`<br/><br/> | [https://example.com](https://example.com)<br/><br/><br/>[Website](https://example.com)<br/><br/> |
-| `[center]` `[/center]`<br/><br/><br/>Horizontal centering<br/><br/> | `[center]2 + 2 = 4[/center]`                                                                      | <center>2 + 2 = 4</center>                                                                        |
-| `[kbd]` `[/kbd]`<br/><br/><br/>Keyboard/mouse shortcut<br/><br/>    | `Press [kbd]Ctrl + C[/kbd].`                                                                      | Press `Ctrl + C`.                                                                                 |
-| `[code]` `[/code]`<br/><br/><br/>Inline code fragment<br/><br/>     | `Returns [code]true[/code].`                                                                      | Returns `true`.                                                                                   |
+| Tag and Description | Example | Result |
+|---|---|---|
+| `[br]`<br/><br/><br/>Line break<br/><br/> | `Line 1.[br]`<br/><br/><br/>`Line 2.`<br/><br/> | Line 1.<br/><br/><br/>Line 2.<br/><br/> |
+| `[lb]` `[rb]`<br/><br/><br/>`[` and `]` respectively<br/><br/> | `[lb]b[rb]text[lb]/b[rb]` | [b]text[/b] |
+| `[b]` `[/b]`<br/><br/><br/>Bold<br/><br/> | `Do [b]not[/b] call this method.` | Do **not** call this method. |
+| `[i]` `[/i]`<br/><br/><br/>Italic<br/><br/> | `Returns the [i]global[/i] position.` | Returns the *global* position. |
+| `[u]` `[/u]`<br/><br/><br/>Underline<br/><br/> | `[u]Always[/u] use this method.` | <u>Always</u> use this method. |
+| `[s]` `[/s]`<br/><br/><br/>Strikethrough<br/><br/> | `[s]Outdated information.[/s]` | <s>Outdated information.</s> |
+| `[url]` `[/url]`<br/><br/><br/>Hyperlink<br/><br/> | `[url]https://example.com[/url]`<br/><br/><br/>`[url=https://example.com]Website[/url]`<br/><br/> | [https://example.com](https://example.com)<br/><br/><br/>[Website](https://example.com)<br/><br/> |
+| `[center]` `[/center]`<br/><br/><br/>Horizontal centering<br/><br/> | `[center]2 + 2 = 4[/center]` | <center>2 + 2 = 4</center> |
+| `[kbd]` `[/kbd]`<br/><br/><br/>Keyboard/mouse shortcut<br/><br/> | `Press [kbd]Ctrl + C[/kbd].` | Press `Ctrl + C`. |
+| `[code]` `[/code]`<br/><br/><br/>Inline code fragment<br/><br/> | `Returns [code]true[/code].` | Returns `true`. |
 
 #### NOTE
 1. Some supported tags like `[color]` and `[font]` are not listed here because they are not recommended in the engine documentation.

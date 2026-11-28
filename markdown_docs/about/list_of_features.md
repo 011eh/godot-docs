@@ -10,7 +10,7 @@ Godot. Some of these features are not available in the
 ## Platforms
 
 #### SEE ALSO
-See [System requirements](system_requirements.md#doc-system-requirements) for hardware and software version requirements.
+See [System requirements](system_requirements.md) for hardware and software version requirements.
 
 #### NOTE
 For information about console support, see the [Godot website](https://godotengine.org/consoles/).
@@ -26,27 +26,27 @@ For information about console support, see the [Godot website](https://godotengi
   >   [Godot Engine buildroot](https://github.com/godotengine/buildroot),
   >   allowing for binaries that work across common Linux distributions.
 - Android (editor support is experimental).
-- [Web browsers](../tutorials/editor/using_the_web_editor.md#doc-using-the-web-editor). Experimental in 4.0,
+- [Web browsers](../tutorials/editor/using_the_web_editor.md). Experimental in 4.0,
   using Godot 3.x is recommended instead when targeting HTML5.
 
 #### NOTE
 Linux supports rv64 (RISC-V), ppc64 & ppc32 (PowerPC), and loongarch64. However
 you must compile the editor for that platform (as well as export templates)
 yourself, no official downloads are currently provided. RISC-V compiling
-instructions can be found on the [Compiling for Linux, \*BSD](../engine_details/development/compiling/compiling_for_linuxbsd.md#doc-compiling-for-linuxbsd) page.
+instructions can be found on the [Compiling for Linux, \*BSD](../engine_details/development/compiling/compiling_for_linuxbsd.md) page.
 
 **Runs exported projects:**
 
 - iOS.
 
 Godot aims to be as platform-independent as possible and can be
-[ported to new platforms](../engine_details/engine_api/custom_platform_ports.md#doc-custom-platform-ports) with relative ease.
+[ported to new platforms](../engine_details/engine_api/custom_platform_ports.md) with relative ease.
 
 #### NOTE
 Projects written in C# using Godot 4 currently cannot be exported to the
 web platform. To use C# on that platform, consider Godot 3 instead.
 Android and iOS platform support is available as of Godot 4.2, but is
-experimental and [some limitations apply](../tutorials/scripting/c_sharp/index.md#doc-c-sharp-platforms).
+experimental and [some limitations apply](../tutorials/scripting/c_sharp/index.md).
 
 ## Editor
 
@@ -55,17 +55,17 @@ experimental and [some limitations apply](../tutorials/scripting/c_sharp/index.m
 - Scene tree editor.
 - Built-in script editor. Also supports editing text files and using custom
   syntax highlighters.
-- Support for [external script editors](../tutorials/editor/external_editor.md#doc-external-editor) such as
+- Support for [external script editors](../tutorials/editor/external_editor.md) such as
   Visual Studio Code or Vim.
-- GDScript [debugger](../tutorials/scripting/debug/debugger_panel.md#doc-debugger-panel).
+- GDScript [debugger](../tutorials/scripting/debug/debugger_panel.md).
   > - Supports debugging in threads.
 - Visual profiler with CPU and GPU time indications for each step of the
   rendering pipeline.
 - Performance monitoring tools, including
-  [custom performance monitors](../tutorials/scripting/debug/custom_performance_monitors.md#doc-custom-performance-monitors).
-- Supports [tracing profilers](../engine_details/development/profiling/index.md#doc-tracing-profilers) like
-  [Tracy](../engine_details/development/profiling/tracy.md#doc-profiler-tracy) and [Perfetto](../engine_details/development/profiling/perfetto.md#doc-profiler-perfetto) for deeper optimization tasks.
-- Any script can be [run in the editor](../tutorials/plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor)
+  [custom performance monitors](../tutorials/scripting/debug/custom_performance_monitors.md).
+- Supports [tracing profilers](../engine_details/development/profiling/index.md) like
+  [Tracy](../engine_details/development/profiling/tracy.md) and [Perfetto](../engine_details/development/profiling/perfetto.md) for deeper optimization tasks.
+- Any script can be [run in the editor](../tutorials/plugins/running_code_in_the_editor.md)
   and provide custom functionality such as clickable buttons in the inspector,
   without needing to create an editor plugin.
 - Live script reloading.
@@ -77,7 +77,7 @@ experimental and [some limitations apply](../tutorials/scripting/c_sharp/index.m
   > - Changes *won't* reflect in the editor and *won't* be kept after closing the running project.
 - Run multiple simultaneous project instances from a single editor instance
   (useful for client/server testing).
-- Optional [game embedding](../tutorials/editor/game_embedding.md#doc-game-embedding) to run the project in a panel within the editor.
+- Optional [game embedding](../tutorials/editor/game_embedding.md) to run the project in a panel within the editor.
   - Select 2D and 3D nodes in the project's viewport to inspect them in the editor.
   - Move the camera within the project using the 2D and 3D camera overrides.
   - Supports time scale adjustments, pausing, and frame advance.
@@ -91,10 +91,10 @@ experimental and [some limitations apply](../tutorials/scripting/c_sharp/index.m
 **Plugins:**
 
 - Editor plugins can be downloaded from the
-  [asset library](../community/asset_library/what_is_assetlib.md#doc-what-is-assetlib) to extend editor functionality.
-- [Create your own plugins](../tutorials/plugins/editor/making_plugins.md#doc-making-plugins) using GDScript to add new
+  [asset library](../community/asset_library/what_is_assetlib.md) to extend editor functionality.
+- [Create your own plugins](../tutorials/plugins/editor/making_plugins.md) using GDScript to add new
   features or speed up your workflow.
-- [Download projects from the asset library](../community/asset_library/using_assetlib.md#doc-using-assetlib-editor)
+- [Download projects from the asset library](../community/asset_library/using_assetlib.md)
   in the Project Manager and import them directly.
 
 ## Rendering
@@ -113,23 +113,23 @@ Godot 4 includes three renderers:
   the web platform. This renderer uses **OpenGL** as the rendering driver.
 
 #### SEE ALSO
-See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) for a detailed comparison of the rendering methods.
+See [Overview of renderers](../tutorials/rendering/renderers.md) for a detailed comparison of the rendering methods.
 
 ## 2D graphics
 
 - Sprite, polygon and line rendering.
   > - High-level tools to draw lines and polygons such as
-  >   [Polygon2D](../classes/class_polygon2d.md#class-polygon2d) and [Line2D](../classes/class_line2d.md#class-line2d), with support for texturing.
+  >   Polygon2D and Line2D, with support for texturing.
 - AnimatedSprite2D as a helper for creating animated sprites.
 - Parallax layers.
   > - Pseudo-3D support including preview in the editor.
-- [2D lighting](../tutorials/2d/2d_lights_and_shadows.md#doc-2d-lights-and-shadows) with normal maps and specular maps.
+- [2D lighting](../tutorials/2d/2d_lights_and_shadows.md) with normal maps and specular maps.
   > - Point (omni/spot) and directional 2D lights.
   > - Hard or soft shadows (adjustable on a per-light basis).
-  > - Custom shaders can access a real-time 
-  >   representation of the 2D scene based on [LightOccluder2D](../classes/class_lightoccluder2d.md#class-lightoccluder2d) nodes,
+  > - Custom shaders can access a real-time SDF
+  >   representation of the 2D scene based on LightOccluder2D nodes,
   >   which can be used for improved 2D lighting effects including 2D global illumination.
-- [Font rendering](../tutorials/ui/gui_using_fonts.md#doc-gui-using-fonts) using bitmaps, rasterization using FreeType
+- [Font rendering](../tutorials/ui/gui_using_fonts.md) using bitmaps, rasterization using FreeType
   or multi-channel signed distance fields (MSDF).
   > - Bitmap fonts can be exported using tools like BMFont, or imported from images
   >   (for fixed-width fonts only).
@@ -145,27 +145,27 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
   > - Signed distance field fonts can be scaled at any resolution without
   >   requiring re-rasterization. Multi-channel usage makes SDF fonts scale down
   >   to lower sizes better compared to monochrome SDF fonts.
-- [Oversampling](../tutorials/rendering/multiple_resolutions.md#doc-multiple-resolutions-font-and-image-oversampling) for SVG images
-  using the [DPITexture](../classes/class_dpitexture.md#class-dpitexture) import type. This allows for sharper results when scaling
+- [Oversampling](../tutorials/rendering/multiple_resolutions.md) for SVG images
+  using the DPITexture import type. This allows for sharper results when scaling
   up the texture by re-rasterizing the SVG source image to a new resolution at run-time.
-  - Oversampling can optionally take individual [CanvasItem](../classes/class_canvasitem.md#class-canvasitem) scales into
+  - Oversampling can optionally take individual CanvasItem scales into
     account for crisper rendering when scaling nodes.
-- GPU-based [particles](../tutorials/2d/particle_systems_2d.md#doc-particle-systems-2d) with support for
-  [custom particle shaders](../tutorials/shaders/shader_reference/particle_shader.md#doc-particle-shader).
+- GPU-based [particles](../tutorials/2d/particle_systems_2d.md) with support for
+  [custom particle shaders](../tutorials/shaders/shader_reference/particle_shader.md).
 - CPU-based particles.
-- Optional [2D HDR rendering](../tutorials/3d/environment_and_post_processing.md#doc-environment-and-post-processing-using-glow-in-2d)
+- Optional [2D HDR rendering](../tutorials/3d/environment_and_post_processing.md)
   for better glow capabilities.
 - Optional debanding to reduce banding artifacts in gradients.
-- [HDR output](../tutorials/rendering/hdr_output.md#doc-hdr-output) on supported platforms and renderers.
+- [HDR output](../tutorials/rendering/hdr_output.md) on supported platforms and renderers.
 
 ## 2D tools
 
-- [TileMaps](../tutorials/2d/using_tilemaps.md#doc-using-tilemaps) for 2D tile-based level design.
+- [TileMaps](../tutorials/2d/using_tilemaps.md) for 2D tile-based level design.
 - 2D camera with built-in smoothing and drag margins.
 - Path2D node to represent a path in 2D space.
   > - Can be drawn in the editor or generated procedurally.
   > - PathFollow2D node to make nodes follow a Path2D.
-- [2D geometry helper class](../classes/class_geometry2d.md#class-geometry2d).
+- 2D geometry helper class.
 
 ## 2D physics
 
@@ -177,7 +177,7 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 - Character bodies.
 - Joints.
 - Areas to detect bodies entering or leaving it.
-- [Physics interpolation](../tutorials/physics/interpolation/index.md#doc-physics-interpolation).
+- [Physics interpolation](../tutorials/physics/interpolation/index.md).
 
 **Collision detection:**
 
@@ -188,11 +188,11 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 - Linear HDR internal lighting calculations.
 - Optional debanding to reduce banding artifacts in gradients.
-- [HDR output](../tutorials/rendering/hdr_output.md#doc-hdr-output) on supported platforms and renderers.
+- [HDR output](../tutorials/rendering/hdr_output.md) on supported platforms and renderers.
 - Perspective, orthographic and frustum-offset cameras.
 - When using the Forward+ renderer, a depth prepass is used to improve
   performance in complex scenes by reducing the cost of overdraw.
-- [Variable rate shading](../tutorials/3d/variable_rate_shading.md#doc-variable-rate-shading) on supported GPUs in Forward+ and Mobile.
+- [Variable rate shading](../tutorials/3d/variable_rate_shading.md) on supported GPUs in Forward+ and Mobile.
 
 **Physically-based rendering (built-in material features):**
 
@@ -213,10 +213,10 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 **Real-time lighting:**
 
-- [Directional lights](../tutorials/3d/lights_and_shadows.md#doc-lights-and-shadows-directional-light) (sun/moon).
-- [Omnidirectional lights](../tutorials/3d/lights_and_shadows.md#doc-lights-and-shadows-omni-light).
-- [Spot lights](../tutorials/3d/lights_and_shadows.md#doc-lights-and-shadows-spot-light) with adjustable cone angle and attenuation.
-- [Rectangular area lights](../tutorials/3d/lights_and_shadows.md#doc-lights-and-shadows-area-light) with an optional texture
+- [Directional lights](../tutorials/3d/lights_and_shadows.md) (sun/moon).
+- [Omnidirectional lights](../tutorials/3d/lights_and_shadows.md).
+- [Spot lights](../tutorials/3d/lights_and_shadows.md) with adjustable cone angle and attenuation.
+- [Rectangular area lights](../tutorials/3d/lights_and_shadows.md) with an optional texture
   to determine the shape and color.
 - Specular, indirect light, and volumetric fog energy can be adjusted on a per-light basis.
 - Adjustable light "size" for spherical omni and disc spot lights (will also make shadows
@@ -240,14 +240,14 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
   the light's shape.
 - Shadow normal offset bias and shadow pancaking to decrease the amount of
   visible shadow acne and peter-panning.
-- -like shadow blur based on the
+- PCSS-like shadow blur based on the
   light size and distance from the surface the shadow is cast on. Supported for
   all light types.
 - Adjustable shadow blur on a per-light basis.
 
 **Global illumination with indirect lighting:**
 
-- [Baked lightmaps](../tutorials/3d/global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi) (fast, but can't be updated at runtime).
+- [Baked lightmaps](../tutorials/3d/global_illumination/using_lightmap_gi.md) (fast, but can't be updated at runtime).
   > - Supports baking indirect light only or baking both direct and indirect lighting.
   >   The bake mode can be adjusted on a per-light basis to allow for hybrid light
   >   baking setups.
@@ -259,18 +259,18 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
   > - Lightmaps are baked on the GPU using compute shaders (much faster than
   >   CPU lightmapping). Baking can only be performed from the editor, not in
   >   exported projects.
-  > - Supports GPU-based [denoising](../tutorials/3d/global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi-denoising)
+  > - Supports GPU-based [denoising](../tutorials/3d/global_illumination/using_lightmap_gi.md)
   >   with JNLM out of the box, or higher-quality CPU/GPU-based denoising with
   >   OIDN (requires downloading OIDN separately).
   > - Lightmaps are rendered with bicubic filtering to reduce scaling artifacts.
-- [Voxel-based GI probes](../tutorials/3d/global_illumination/using_voxel_gi.md#doc-using-voxel-gi). Supports
+- [Voxel-based GI probes](../tutorials/3d/global_illumination/using_voxel_gi.md). Supports
   dynamic lights *and* dynamic occluders, while also supporting reflections.
   Requires a fast baking step which can be performed in the editor or at
   runtime (including from an exported project).
-- [Signed-distance field GI](../tutorials/3d/global_illumination/using_sdfgi.md#doc-using-sdfgi) designed for large open worlds.
+- [Signed-distance field GI](../tutorials/3d/global_illumination/using_sdfgi.md) designed for large open worlds.
   Supports dynamic lights, but not dynamic occluders. Supports reflections.
   No baking required.
-- [Screen-space indirect lighting (SSIL)](../tutorials/3d/environment_and_post_processing.md#doc-environment-and-post-processing-ssil)
+- [Screen-space indirect lighting (SSIL)](../tutorials/3d/environment_and_post_processing.md)
   at half or full resolution. Fully real-time and supports any kind of emissive
   light source (including decals).
 - VoxelGI and SDFGI use a deferred pass to allow for rendering GI at half
@@ -296,7 +296,7 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 **Decals:**
 
-- [Supports albedo](../tutorials/3d/using_decals.md#doc-using-decals), emissive, ,
+- [Supports albedo](../tutorials/3d/using_decals.md), emissive, ORM,
   and normal mapping.
 - Texture channels are smoothly overlaid on top of the underlying material,
   with support for normal/ORM-only decals.
@@ -315,7 +315,7 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 - Panorama sky (using an HDRI).
 - Procedural sky and Physically-based sky that respond to the DirectionalLights in the scene.
-- Support for [custom sky shaders](../tutorials/shaders/shader_reference/sky_shader.md#doc-sky-shader), which can be animated.
+- Support for [custom sky shaders](../tutorials/shaders/shader_reference/sky_shader.md), which can be animated.
 - The radiance map used for ambient and specular light can be updated in
   real-time depending on the quality settings chosen.
 
@@ -331,7 +331,7 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 **Volumetric fog:**
 
-- Global [volumetric fog](../tutorials/3d/volumetric_fog.md#doc-volumetric-fog) that reacts to lights and shadows.
+- Global [volumetric fog](../tutorials/3d/volumetric_fog.md) that reacts to lights and shadows.
 - Volumetric fog can take indirect light into account when using VoxelGI or SDFGI.
 - Fog volume nodes that can be placed to add fog to specific areas (or remove fog from specific areas).
   Supported shapes include box, ellipse, cone, cylinder, and 3D texture-based density maps.
@@ -346,7 +346,7 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
   - 3D particle collision shapes supported: box, sphere, baked signed distance field
     and real-time heightmap (suited for open world weather effects).
   - 2D particle collision is handled using a signed distance field generated in real-time
-    based on [LightOccluder2D](../classes/class_lightoccluder2d.md#class-lightoccluder2d) nodes in the scene.
+    based on LightOccluder2D nodes in the scene.
   - Trails can use the built-in ribbon trail and tube trail meshes, or custom
     meshes with skeletons.
   - Support for custom particle shaders with manual emission.
@@ -361,7 +361,7 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 - Glow/bloom with optional bicubic upscaling and several blend modes available:
   Screen, Soft Light, Add, Replace, Mix.
 - Glow can have a colored dirt map texture, acting as a lens dirt effect.
-- Glow can be [used as a screen-space blur effect](../tutorials/3d/environment_and_post_processing.md#doc-environment-and-post-processing-using-glow-to-blur-the-screen).
+- Glow can be [used as a screen-space blur effect](../tutorials/3d/environment_and_post_processing.md).
 - Color correction using a one-dimensional ramp or a 3D LUT texture.
 - Roughness limiter to reduce the impact of specular aliasing.
 - Brightness, contrast and saturation adjustments.
@@ -381,17 +381,17 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 **Antialiasing:**
 
-- Temporal [antialiasing](../tutorials/3d/3d_antialiasing.md#doc-3d-antialiasing) (TAA).
-- AMD FidelityFX Super Resolution 2.2 [antialiasing](../tutorials/3d/3d_antialiasing.md#doc-3d-antialiasing) (FSR2),
+- Temporal [antialiasing](../tutorials/3d/3d_antialiasing.md) (TAA).
+- AMD FidelityFX Super Resolution 2.2 [antialiasing](../tutorials/3d/3d_antialiasing.md) (FSR2),
   which can be used at native resolution as a form of high-quality temporal antialiasing.
-- Multi-sample antialiasing (MSAA), for both [2D antialiasing](../tutorials/2d/2d_antialiasing.md#doc-2d-antialiasing) and [3D antialiasing](../tutorials/3d/3d_antialiasing.md#doc-3d-antialiasing).
+- Multi-sample antialiasing (MSAA), for both [2D antialiasing](../tutorials/2d/2d_antialiasing.md) and [3D antialiasing](../tutorials/3d/3d_antialiasing.md).
 - Fast approximate antialiasing (FXAA).
 - Super-sample antialiasing (SSAA) using bilinear 3D scaling and a 3D resolution scale above 1.0.
 - Alpha antialiasing, MSAA alpha to coverage and alpha hashing on a per-material basis.
 
 **Resolution scaling:**
 
-- Support for [rendering 3D at a lower resolution](../tutorials/3d/resolution_scaling.md#doc-resolution-scaling)
+- Support for [rendering 3D at a lower resolution](../tutorials/3d/resolution_scaling.md)
   while keeping 2D rendering at the original scale. This can be used to improve
   performance on low-end systems or improve visuals on high-end systems.
 - Resolution scaling uses nearest-neighbor filtering, bilinear filtering,
@@ -402,18 +402,18 @@ See [Overview of renderers](../tutorials/rendering/renderers.md#doc-renderers) f
 
 Most effects listed above can be adjusted for better performance or to further
 improve quality. This can be helpful when
-[using Godot for offline rendering](../tutorials/animation/creating_movies.md#doc-creating-movies).
+[using Godot for offline rendering](../tutorials/animation/creating_movies.md).
 
 ## 3D tools
 
 - Built-in meshes: cube, cylinder/cone, (hemi)sphere, prism, plane, quad, torus, ribbon, tube.
-- [GridMaps](../tutorials/3d/using_gridmaps.md#doc-using-gridmaps) for 3D tile-based level design.
-- [Constructive solid geometry](../tutorials/3d/csg_tools.md#doc-csg-tools) (intended for prototyping).
-- Tools for [procedural geometry generation](../tutorials/3d/procedural_geometry/index.md#doc-procedural-geometry).
+- [GridMaps](../tutorials/3d/using_gridmaps.md) for 3D tile-based level design.
+- [Constructive solid geometry](../tutorials/3d/csg_tools.md) (intended for prototyping).
+- Tools for [procedural geometry generation](../tutorials/3d/procedural_geometry/index.md).
 - Path3D node to represent a path in 3D space.
   > - Can be drawn in the editor or generated procedurally.
   > - PathFollow3D node to make nodes follow a Path3D.
-- [3D geometry helper class](../classes/class_geometry3d.md#class-geometry3d).
+- 3D geometry helper class.
 - Support for exporting the current scene as a glTF 2.0 file, both from the editor
   and at runtime from an exported project.
 
@@ -427,10 +427,10 @@ improve quality. This can be helpful when
 - Character bodies.
 - Vehicle bodies (intended for arcade physics, not simulation).
 - Joints.
-- [Soft bodies](../tutorials/physics/soft_body.md#doc-soft-body).
-- [Ragdolls](../tutorials/physics/ragdoll_system.md#doc-ragdoll-system).
+- [Soft bodies](../tutorials/physics/soft_body.md).
+- [Ragdolls](../tutorials/physics/ragdoll_system.md).
 - Areas to detect bodies entering or leaving it.
-- [Physics interpolation](../tutorials/physics/interpolation/index.md#doc-physics-interpolation).
+- [Physics interpolation](../tutorials/physics/interpolation/index.md).
 
 **Collision detection:**
 
@@ -443,12 +443,12 @@ improve quality. This can be helpful when
 - *2D:* Custom vertex, fragment, and light shaders.
 - *3D:* Custom vertex, fragment, light, sky, and fog shaders.
 - Custom shaders can procedurally generate and modify textures in real-time using
-  [DrawableTexture2D](../classes/class_drawabletexture2d.md#class-drawabletexture2d).
-- Text-based shaders using a [shader language inspired by GLSL](../tutorials/shaders/shader_reference/shading_language.md#doc-shading-language).
+  DrawableTexture2D.
+- Text-based shaders using a [shader language inspired by GLSL](../tutorials/shaders/shader_reference/shading_language.md).
 - Syntax highlighting is provided on GitHub by using `gdshader`
   as the language name in a Markdown code block.
 - Visual shader editor.
-  > - Support for [visual shader plugins](../tutorials/plugins/editor/visual_shader_plugins.md#doc-visual-shader-plugins).
+  > - Support for [visual shader plugins](../tutorials/plugins/editor/visual_shader_plugins.md).
 
 ## Scripting
 
@@ -456,20 +456,20 @@ improve quality. This can be helpful when
 
 - Object-oriented design pattern with scripts extending nodes.
 - Signals and groups for communicating between scripts.
-- Support for [cross-language scripting](../tutorials/scripting/cross_language_scripting.md#doc-cross-language-scripting).
+- Support for [cross-language scripting](../tutorials/scripting/cross_language_scripting.md).
 - Many 2D, 3D and 4D linear algebra data types such as vectors and transforms.
 
-[GDScript:](../tutorials/scripting/gdscript/index.md#doc-gdscript)
+[GDScript:](../tutorials/scripting/gdscript/index.md)
 
-- [High-level interpreted language](../tutorials/scripting/gdscript/gdscript_basics.md#doc-gdscript-reference) with
-  [optional static typing](../tutorials/scripting/gdscript/static_typing.md#doc-gdscript-static-typing).
+- [High-level interpreted language](../tutorials/scripting/gdscript/gdscript_basics.md) with
+  [optional static typing](../tutorials/scripting/gdscript/static_typing.md).
 - Syntax inspired by Python. However, GDScript is **not** based on Python.
 - Syntax highlighting is provided on GitHub by using `gdscript`
   as the language name in a Markdown code block.
-- [Use threads](../tutorials/performance/using_multiple_threads.md#doc-using-multiple-threads) to perform asynchronous actions
+- [Use threads](../tutorials/performance/using_multiple_threads.md) to perform asynchronous actions
   or make use of multiple processor cores.
 
-[C#:](../tutorials/scripting/c_sharp/index.md#doc-c-sharp)
+[C#:](../tutorials/scripting/c_sharp/index.md)
 
 - Packaged in a separate binary to keep file sizes and dependencies down.
 - Supports .NET 8 and higher.
@@ -501,19 +501,19 @@ improve quality. This can be helpful when
 - Mono, stereo, 5.1 and 7.1 output.
 - Non-positional and positional playback in 2D and 3D.
   > - Optional Doppler effect in 2D and 3D.
-- Support for re-routable [audio buses](../tutorials/audio/audio_buses.md#doc-audio-buses) and effects
+- Support for re-routable [audio buses](../tutorials/audio/audio_buses.md) and effects
   with dozens of effects included.
-- Support for polyphony (playing several sounds from a single [AudioStreamPlayer](../classes/class_audiostreamplayer.md#class-audiostreamplayer)
+- Support for polyphony (playing several sounds from a single AudioStreamPlayer
   node).
 - Support for random volume and pitch.
 - Support for real-time pitch scaling.
 - Support for sequential/random sample selection, including repetition prevention
   when using random sample selection.
-- [AudioListener2D](../classes/class_audiolistener2d.md#class-audiolistener2d) and [AudioListener3D](../classes/class_audiolistener3d.md#class-audiolistener3d) nodes to listen from a position
+- AudioListener2D and AudioListener3D nodes to listen from a position
   different from the camera.
-- Support for [procedural audio generation](../classes/class_audiostreamgenerator.md#class-audiostreamgenerator).
+- Support for procedural audio generation.
 - Audio input to record microphones.
-- [Text to speech](../tutorials/audio/text_to_speech.md#doc-text-to-speech) using platform-provided TTS engines.
+- [Text to speech](../tutorials/audio/text_to_speech.md) using platform-provided TTS engines.
 - MIDI input.
   > - No support for MIDI output yet.
 
@@ -525,16 +525,16 @@ improve quality. This can be helpful when
 
 ## Import
 
-- Support for [custom import plugins](../tutorials/plugins/editor/import_plugins.md#doc-import-plugins).
+- Support for [custom import plugins](../tutorials/plugins/editor/import_plugins.md).
 
 **Formats:**
 
-- *Images:* See [Importing images](../tutorials/assets_pipeline/importing_images.md#doc-importing-images).
+- *Images:* See [Importing images](../tutorials/assets_pipeline/importing_images.md).
 - *Audio:*
-  > - WAV with optional  or IMA-ADPCM compression.
+  > - WAV with optional QOA or IMA-ADPCM compression.
   > - Ogg Vorbis.
   > - MP3.
-- *3D scenes:* See [Importing 3D scenes](../tutorials/assets_pipeline/importing_3d_scenes/index.md#doc-importing-3d-scenes).
+- *3D scenes:* See [Importing 3D scenes](../tutorials/assets_pipeline/importing_3d_scenes/index.md).
   > - glTF 2.0  *(recommended)*.
   > - `.blend` (by calling Blender's glTF export functionality transparently).
   > - FBX (by calling [FBX2glTF](https://github.com/godotengine/FBX2glTF) transparently).
@@ -546,7 +546,7 @@ improve quality. This can be helpful when
 
 ## Input
 
-- [Input mapping system](../tutorials/inputs/input_examples.md#doc-input-examples) using hardcoded input events
+- [Input mapping system](../tutorials/inputs/input_examples.md) using hardcoded input events
   or remappable input actions.
   > - Axis values can be mapped to two different actions with a configurable deadzone.
   > - Use the same code to support both keyboards and gamepads.
@@ -558,34 +558,34 @@ improve quality. This can be helpful when
   >   system cursors.
   > - When captured, raw input is used on Windows and Linux to sidestep the OS'
   >   mouse acceleration settings.
-- [Gamepad input](../tutorials/inputs/controllers_gamepads_joysticks.md#doc-controllers-gamepads-joysticks)
+- [Gamepad input](../tutorials/inputs/controllers_gamepads_joysticks.md)
   (up to 8 simultaneous controllers).
-  - Support for [changing the LED color](../tutorials/inputs/controller_features.md#doc-controller-features-led-color)
+  - Support for [changing the LED color](../tutorials/inputs/controller_features.md)
     on supported controllers.
-  - Support for [reading motion sensors](../tutorials/inputs/controller_features.md#doc-controller-features-motion-sensors)
+  - Support for [reading motion sensors](../tutorials/inputs/controller_features.md)
     on supported controllers (used to implement gyro aiming).
 - Pen/tablet input with pressure and tilt support.
 
 ## Navigation
 
-- A\* algorithm in [2D](../classes/class_astar2d.md#class-astar2d) and [3D](../classes/class_astar3d.md#class-astar3d).
+- A\* algorithm in 2D and 3D.
 - Navigation meshes with dynamic obstacle avoidance in
-  [2D](../tutorials/navigation/navigation_introduction_2d.md#doc-navigation-overview-2d) and [3D](../tutorials/navigation/navigation_introduction_3d.md#doc-navigation-overview-3d).
+  [2D](../tutorials/navigation/navigation_introduction_2d.md) and [3D](../tutorials/navigation/navigation_introduction_3d.md).
 - Generate navigation meshes from the editor or at runtime (including from an exported project).
 
 ## Networking
 
-- Low-level TCP networking using [StreamPeer](../classes/class_streampeer.md#class-streampeer) and [TCPServer](../classes/class_tcpserver.md#class-tcpserver).
-- Low-level UDP networking using [PacketPeer](../classes/class_packetpeer.md#class-packetpeer) and [UDPServer](../classes/class_udpserver.md#class-udpserver).
-- Low-level HTTP requests using [HTTPClient](../classes/class_httpclient.md#class-httpclient).
-- High-level HTTP requests using [HTTPRequest](../classes/class_httprequest.md#class-httprequest).
+- Low-level TCP networking using StreamPeer and TCPServer.
+- Low-level UDP networking using PacketPeer and UDPServer.
+- Low-level HTTP requests using HTTPClient.
+- High-level HTTP requests using HTTPRequest.
   > - Supports HTTPS out of the box using bundled certificates.
-- [High-level multiplayer](../tutorials/networking/high_level_multiplayer.md#doc-high-level-multiplayer) API using UDP and ENet.
+- [High-level multiplayer](../tutorials/networking/high_level_multiplayer.md) API using UDP and ENet.
   > - Automatic replication using remote procedure calls (RPCs).
   > - Supports unreliable, reliable and ordered transfers.
-- [WebSocket](../tutorials/networking/websocket.md#doc-websocket) client and server, available on all platforms.
-- [WebRTC](../tutorials/networking/webrtc.md#doc-webrtc) client and server, available on all platforms.
-- Support for [UPnP](../classes/class_upnp.md#class-upnp) to sidestep the requirement to forward ports
+- [WebSocket](../tutorials/networking/websocket.md) client and server, available on all platforms.
+- [WebRTC](../tutorials/networking/webrtc.md) client and server, available on all platforms.
+- Support for UPnP to sidestep the requirement to forward ports
   when hosting a server behind a NAT.
 
 ## Internationalization
@@ -595,16 +595,16 @@ improve quality. This can be helpful when
   - By default, system fonts are used as a fallback to display unsupported
     characters. This allows proper display of multilingual text without
     having to bundle large font files with a project.
-- Store localization strings using [CSV](../tutorials/i18n/internationalizing_games.md#doc-internationalizing-games)
-  or [gettext](../tutorials/i18n/localization_using_gettext.md#doc-localization-using-gettext).
+- Store localization strings using [CSV](../tutorials/i18n/internationalizing_games.md)
+  or [gettext](../tutorials/i18n/localization_using_gettext.md).
   - Support for generating gettext POT and PO files from the editor.
 - Use localized strings in your project automatically in GUI elements or by
   using the `tr()` function.
 - Support for pluralization and translation contexts.
-- Support for [bidirectional typesetting](../tutorials/i18n/internationalizing_games.md#doc-internationalizing-games-bidi),
+- Support for [bidirectional typesetting](../tutorials/i18n/internationalizing_games.md),
   text shaping and OpenType localized forms.
 - Automatic UI mirroring for right-to-left locales.
-- Support for [pseudolocalization](../tutorials/i18n/pseudolocalization.md#doc-pseudolocalization) to test your project
+- Support for [pseudolocalization](../tutorials/i18n/pseudolocalization.md) to test your project
   for i18n-friendliness.
 
 ## Windowing and OS integration
@@ -633,27 +633,27 @@ improve quality. This can be helpful when
 - Parse custom command line arguments.
 - Support for screen readers on Windows, macOS, and Linux.
 - Any Godot binary (editor or exported project) can be
-  [used as a headless server](../tutorials/export/exporting_for_dedicated_servers.md#doc-exporting-for-dedicated-servers)
+  [used as a headless server](../tutorials/export/exporting_for_dedicated_servers.md)
   by starting it with the `--headless` command line argument.
   This allows running the engine without a GPU or display server.
 
 #### SEE ALSO
-See [Creating applications](../tutorials/ui/creating_applications.md#doc-creating-applications) for details on using these features.
+See [Creating applications](../tutorials/ui/creating_applications.md) for details on using these features.
 
 ## Mobile
 
-- [Virtual joystick](../classes/class_virtualjoystick.md#class-virtualjoystick) and [buttons](../classes/class_touchscreenbutton.md#class-touchscreenbutton)
+- Virtual joystick and buttons
   for touch input.
-- In-app purchases on [Android](../tutorials/platform/android/android_in_app_purchases.md#doc-android-in-app-purchases)
+- In-app purchases on [Android](../tutorials/platform/android/android_in_app_purchases.md)
   and [iOS](https://github.com/godot-sdk-integrations/godot-storekit2).
 - Support for advertisements using third-party modules.
 - Support for picture-in-picture mode on Android.
 
 ## XR support (AR and VR)
 
-- Out of the box [support for OpenXR](../tutorials/xr/setting_up_xr.md#doc-setting-up-xr).
+- Out of the box [support for OpenXR](../tutorials/xr/setting_up_xr.md).
   > - Including support for popular desktop headsets like the Valve Index, WMR headsets, and Quest over Link.
-- Support for [Android-based headsets](../tutorials/xr/deploying_to_android.md#doc-deploying-to-android) using OpenXR through a plugin.
+- Support for [Android-based headsets](../tutorials/xr/deploying_to_android.md) using OpenXR through a plugin.
   - Including support for popular standalone headsets like the Meta Quest 1/2/3 and Pro, Pico 4, Magic Leap 2, and Lynx R1.
 - Out of the box limited support for visionOS Apple headsets.
   - Currently only exporting an application for use on a flat plane within the
@@ -670,14 +670,14 @@ The editor UI can easily be extended in many ways using add-ons.
 
 - Buttons.
 - Checkboxes, check buttons, radio buttons.
-- Text entry using [LineEdit](../classes/class_lineedit.md#class-lineedit) (single line), [TextEdit](../classes/class_textedit.md#class-textedit)
-  (multiple lines), and [CodeEdit](../classes/class_codeedit.md#class-codeedit) (supports syntax highlighting,
+- Text entry using LineEdit (single line), TextEdit
+  (multiple lines), and CodeEdit (supports syntax highlighting,
   line numbers, and more).
-- Dropdown menus using [PopupMenu](../classes/class_popupmenu.md#class-popupmenu) and [OptionButton](../classes/class_optionbutton.md#class-optionbutton)
+- Dropdown menus using PopupMenu and OptionButton
   with support for an optional search bar.
 - Scrollbars.
 - Labels.
-- RichTextLabel for [text formatted using BBCode](../tutorials/ui/bbcode_in_richtextlabel.md#doc-bbcode-in-richtextlabel),
+- RichTextLabel for [text formatted using BBCode](../tutorials/ui/bbcode_in_richtextlabel.md),
   with support for animated custom effects.
 - Trees (can also be used to represent tables).
 - Color picker with RGB, HSV, and OKHSL modes, as well as custom color palettes.
@@ -688,14 +688,14 @@ The editor UI can easily be extended in many ways using add-ons.
 
 - Anchors to keep GUI elements in a specific corner, edge or centered.
 - Containers to place GUI elements automatically following certain rules.
-  > - [Stack](../classes/class_boxcontainer.md#class-boxcontainer) layouts.
-  > - [Grid](../classes/class_gridcontainer.md#class-gridcontainer) layouts.
-  > - [Flow](../classes/class_flowcontainer.md#class-flowcontainer) layouts (similar to autowrapping text).
-  > - [Margin](../classes/class_margincontainer.md#class-margincontainer), [centered](../classes/class_centercontainer.md#class-centercontainer)
-  >   and [aspect ratio](../classes/class_aspectratiocontainer.md#class-aspectratiocontainer) layouts.
-  > - [Draggable splitter](../classes/class_splitcontainer.md#class-splitcontainer) layouts.
-  > - [Foldable section](../classes/class_foldablecontainer.md#class-foldablecontainer) layouts.
-- Scale to [multiple resolutions](../tutorials/rendering/multiple_resolutions.md#doc-multiple-resolutions) using the
+  > - Stack layouts.
+  > - Grid layouts.
+  > - Flow layouts (similar to autowrapping text).
+  > - Margin, centered
+  >   and aspect ratio layouts.
+  > - Draggable splitter layouts.
+  > - Foldable section layouts.
+- Scale to [multiple resolutions](../tutorials/rendering/multiple_resolutions.md) using the
   `canvas_items` or `viewport` stretch modes.
 - Support any aspect ratio using anchors and the `expand` stretch aspect.
 
@@ -703,9 +703,9 @@ The editor UI can easily be extended in many ways using add-ons.
 
 - Built-in theme editor.
   > - Generate a theme based on the current editor theme settings.
-- Procedural vector-based theming using [StyleBoxFlat](../classes/class_styleboxflat.md#class-styleboxflat).
+- Procedural vector-based theming using StyleBoxFlat.
   > - Supports rounded/beveled corners, drop shadows, per-border widths and antialiasing.
-- Texture-based theming using [StyleBoxTexture](../classes/class_styleboxtexture.md#class-styleboxtexture).
+- Texture-based theming using StyleBoxTexture.
 
 Godot's small distribution size can make it a suitable alternative to frameworks
 like Electron or Qt.
@@ -720,45 +720,45 @@ like Electron or Qt.
 
 ## File formats
 
-- Scenes and resources can be saved in [text-based](../engine_details/file_formats/tscn.md#doc-tscn-file-format) or binary formats.
+- Scenes and resources can be saved in [text-based](../engine_details/file_formats/tscn.md) or binary formats.
   > - Text-based formats are human-readable and more friendly to version control.
   > - Binary formats are faster to save/load for large scenes/resources.
-- Read and write text or binary files using [FileAccess](../classes/class_fileaccess.md#class-fileaccess).
+- Read and write text or binary files using FileAccess.
   > - Can optionally be compressed or encrypted.
-- Read and write [JSON](../classes/class_json.md#class-json) files.
-- Read and write INI-style configuration files using [ConfigFile](../classes/class_configfile.md#class-configfile).
+- Read and write JSON files.
+- Read and write INI-style configuration files using ConfigFile.
   > - Can (de)serialize any Godot datatype, including Vector2/3, Color, ...
-- Read XML files using [XMLParser](../classes/class_xmlparser.md#class-xmlparser).
-- [Load and save images, audio/video, fonts and ZIP archives](../tutorials/io/runtime_file_loading_and_saving.md#doc-runtime-loading-and-saving)
+- Read XML files using XMLParser.
+- [Load and save images, audio/video, fonts and ZIP archives](../tutorials/io/runtime_file_loading_and_saving.md)
   in an exported project without having to go through Godot's import system.
 - Pack game data into a PCK file (custom format optimized for fast seeking),
   into a ZIP archive, or directly into the executable for single-file distribution.
-- [Export additional PCK files](../tutorials/export/exporting_pcks.md#doc-exporting-pcks) that can be read
+- [Export additional PCK files](../tutorials/export/exporting_pcks.md) that can be read
   by the engine to support mods and DLCs.
 
 ## Miscellaneous
 
-- [Video playback](../tutorials/animation/playing_videos.md#doc-playing-videos) with built-in support for Ogg Theora.
-- [Movie Maker mode](../tutorials/animation/creating_movies.md#doc-creating-movies) to record videos from a running
+- [Video playback](../tutorials/animation/playing_videos.md) with built-in support for Ogg Theora.
+- [Movie Maker mode](../tutorials/animation/creating_movies.md) to record videos from a running
   project with synchronized audio and perfect frame pacing.
-- [Low-level access to servers](../tutorials/performance/using_servers.md#doc-using-servers) which allows bypassing
+- [Low-level access to servers](../tutorials/performance/using_servers.md) which allows bypassing
   the scene tree's overhead when needed.
-- [Command line interface](../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial) for automation.
+- [Command line interface](../tutorials/editor/command_line_tutorial.md) for automation.
   > - Export and deploy projects using continuous integration platforms.
   > - [Shell completion scripts](https://github.com/godotengine/godot/tree/master/misc/dist/shell)
   >   are available for Bash, zsh and fish.
   > - Print colored text to standard output on all platforms using
-  >   [print_rich](../classes/class_@globalscope.md#class-globalscope-method-print-rich).
+  >   print_rich.
 - The editor can
-  [detect features used in a project and create a compilation profile](../tutorials/editor/using_engine_compilation_configuration_editor.md#doc-engine-compilation-configuration-editor),
+  [detect features used in a project and create a compilation profile](../tutorials/editor/using_engine_compilation_configuration_editor.md),
   which can be used to create smaller export template binaries
   with unneeded features disabled.
-- Support for [C++ modules](../engine_details/engine_api/custom_modules_in_cpp.md#doc-custom-modules-in-cpp) statically linked
+- Support for [C++ modules](../engine_details/engine_api/custom_modules_in_cpp.md) statically linked
   into the engine binary.
   - Most built-in modules can be disabled at compile-time to reduce binary size
-    in custom builds. See [Optimizing a build for size](../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size) for details.
+    in custom builds. See [Optimizing a build for size](../engine_details/development/compiling/optimizing_for_size.md) for details.
 - Engine and editor written in C++17.
-  > - Can be [compiled](../engine_details/development/compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem) using GCC,
+  > - Can be [compiled](../engine_details/development/compiling/introduction_to_the_buildsystem.md) using GCC,
   >   Clang and MSVC. MinGW is also supported.
   > - Friendly towards packagers. In most cases, system libraries can be used
   >   instead of the ones provided by Godot. The build system doesn't download anything.

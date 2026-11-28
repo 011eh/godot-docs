@@ -1,6 +1,6 @@
 # Support different actor types
 
-![image](img/nav_actor_sizes.png)
+![](img/nav_actor_sizes.png)
 
 To support different actor types due to e.g. their sizes each type requires its own
 navigation map and navigation mesh baked with an appropriated agent radius and height.

@@ -1,6 +1,6 @@
 # VisualShaderNodeVectorOp
 
-**Inherits:** [VisualShaderNodeVectorBase](class_visualshadernodevectorbase.md#class-visualshadernodevectorbase) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeVectorBase **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A vector operator to be used within the visual shader graph.
 
@@ -10,8 +10,9 @@ A visual shader node for use of vector operators. Operates on vector `a` and vec
 
 ## Properties
 
-| Operator   | operator   | `0`   |
-|-------------------------------------------------------|-----------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Operator | operator | `0` |
 
 ---
 
@@ -77,7 +78,7 @@ Represents the size of the Operator enum.
 
 Operator **operator** = `0`
 
--  **set_operator**(value: Operator)
+- void **set_operator**(value: Operator)
 - Operator **get_operator**()
 
 The operator to be used.

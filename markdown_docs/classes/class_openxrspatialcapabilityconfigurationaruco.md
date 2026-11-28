@@ -2,23 +2,25 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [OpenXRSpatialCapabilityConfigurationBaseHeader](class_openxrspatialcapabilityconfigurationbaseheader.md#class-openxrspatialcapabilityconfigurationbaseheader) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRSpatialCapabilityConfigurationBaseHeader **<** RefCounted **<** Object
 
 Configuration header for Aruco markers.
 
 ## Description
 
-Configuration header for Aruco markers. Pass this to [OpenXRSpatialEntityExtension.create_spatial_context()](class_openxrspatialentityextension.md#class-openxrspatialentityextension-method-create-spatial-context) to create a spatial context that can detect Aruco markers.
+Configuration header for Aruco markers. Pass this to OpenXRSpatialEntityExtension.create_spatial_context() to create a spatial context that can detect Aruco markers.
 
 ## Properties
 
-| ArucoDict   | aruco_dict   | `16`   |
-|--------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------|
+| | | |
+|---|---|---|
+| ArucoDict | aruco_dict | `16` |
 
 ## Methods
 
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array)   | get_enabled_components()    |
-|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| PackedInt64Array | get_enabled_components() const |
 
 ---
 
@@ -96,7 +98,7 @@ ArucoDict **ARUCO_DICT_7X7_1000** = `16`
 
 ArucoDict **aruco_dict** = `16`
 
--  **set_aruco_dict**(value: ArucoDict)
+- void **set_aruco_dict**(value: ArucoDict)
 - ArucoDict **get_aruco_dict**()
 
 Dictionary to use to decode Aruco markers.
@@ -107,7 +109,7 @@ Dictionary to use to decode Aruco markers.
 
 ## Method Descriptions
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **get_enabled_components**()
+PackedInt64Array **get_enabled_components**() const
 
 Returns the components enabled by this configuration.
 

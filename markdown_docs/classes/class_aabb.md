@@ -4,16 +4,16 @@ A 3D axis-aligned bounding box.
 
 ## Description
 
-The **AABB** built-in [Variant](class_variant.md#class-variant) type represents an axis-aligned bounding box in a 3D space. It is defined by its position and size, which are [Vector3](class_vector3.md#class-vector3). It is frequently used for fast overlap tests (see intersects()). Although **AABB** itself is axis-aligned, it can be combined with [Transform3D](class_transform3d.md#class-transform3d) to represent a rotated or skewed bounding box.
+The **AABB** built-in Variant type represents an axis-aligned bounding box in a 3D space. It is defined by its position and size, which are Vector3. It is frequently used for fast overlap tests (see intersects()). Although **AABB** itself is axis-aligned, it can be combined with Transform3D to represent a rotated or skewed bounding box.
 
-It uses floating-point coordinates. The 2D counterpart to **AABB** is [Rect2](class_rect2.md#class-rect2). There is no version of **AABB** that uses integer coordinates.
+It uses floating-point coordinates. The 2D counterpart to **AABB** is Rect2. There is no version of **AABB** that uses integer coordinates.
 
 **Note:** Negative values for size are not supported. With negative size, most **AABB** methods do not work correctly. Use abs() to get an equivalent **AABB** with a non-negative size.
 
-**Note:** In a boolean context, an **AABB** evaluates to `false` if both position and size are zero (equal to [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero)). Otherwise, it always evaluates to `true`.
+**Note:** In a boolean context, an **AABB** evaluates to `false` if both position and size are zero (equal to Vector3.ZERO). Otherwise, it always evaluates to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -23,71 +23,75 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Properties
 
-| [Vector3](class_vector3.md#class-vector3)   | end           | `Vector3(0, 0, 0)`   |
-|---------------------------------------------|-------------------------------------------|----------------------|
-| [Vector3](class_vector3.md#class-vector3)   | position | `Vector3(0, 0, 0)`   |
-| [Vector3](class_vector3.md#class-vector3)   | size         | `Vector3(0, 0, 0)`   |
+| | | |
+|---|---|---|
+| Vector3 | end | `Vector3(0, 0, 0)` |
+| Vector3 | position | `Vector3(0, 0, 0)` |
+| Vector3 | size | `Vector3(0, 0, 0)` |
 
 ## Constructors
 
-| AABB   | AABB()                                                                                                     |
-|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| AABB   | AABB(from: AABB)                                                                            |
-| AABB   | AABB(position: [Vector3](class_vector3.md#class-vector3), size: [Vector3](class_vector3.md#class-vector3)) |
+| | |
+|---|---|
+| AABB | AABB() |
+| AABB | AABB(from: AABB) |
+| AABB | AABB(position: Vector3, size: Vector3) |
 
 ## Methods
 
-| AABB                       | abs()                                                                                                                             |
-|-------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)          | encloses(with: AABB)                                                                                          |
-| AABB                       | expand(to_point: [Vector3](class_vector3.md#class-vector3))                                                                    |
-| [Vector3](class_vector3.md#class-vector3) | get_center()                                                                                                               |
-| [Vector3](class_vector3.md#class-vector3) | get_endpoint(idx: [int](class_int.md#class-int))                                                                         |
-| [Vector3](class_vector3.md#class-vector3) | get_longest_axis()                                                                                                   |
-| [int](class_int.md#class-int)             | get_longest_axis_index()                                                                                       |
-| [float](class_float.md#class-float)       | get_longest_axis_size()                                                                                         |
-| [Vector3](class_vector3.md#class-vector3) | get_shortest_axis()                                                                                                 |
-| [int](class_int.md#class-int)             | get_shortest_axis_index()                                                                                     |
-| [float](class_float.md#class-float)       | get_shortest_axis_size()                                                                                       |
-| [Vector3](class_vector3.md#class-vector3) | get_support(direction: [Vector3](class_vector3.md#class-vector3))                                                         |
-| [float](class_float.md#class-float)       | get_volume()                                                                                                               |
-| AABB                       | grow(by: [float](class_float.md#class-float))                                                                                    |
-| [bool](class_bool.md#class-bool)          | has_point(point: [Vector3](class_vector3.md#class-vector3))                                                                 |
-| [bool](class_bool.md#class-bool)          | has_surface()                                                                                                             |
-| [bool](class_bool.md#class-bool)          | has_volume()                                                                                                               |
-| AABB                       | intersection(with: AABB)                                                                                  |
-| [bool](class_bool.md#class-bool)          | intersects(with: AABB)                                                                                      |
-| [bool](class_bool.md#class-bool)          | intersects_plane(plane: [Plane](class_plane.md#class-plane))                                                         |
-| [Variant](class_variant.md#class-variant) | intersects_ray(from: [Vector3](class_vector3.md#class-vector3), dir: [Vector3](class_vector3.md#class-vector3))        |
-| [Variant](class_variant.md#class-variant) | intersects_segment(from: [Vector3](class_vector3.md#class-vector3), to: [Vector3](class_vector3.md#class-vector3)) |
-| [bool](class_bool.md#class-bool)          | is_equal_approx(aabb: AABB)                                                                            |
-| [bool](class_bool.md#class-bool)          | is_finite()                                                                                                                 |
-| AABB                       | merge(with: AABB)                                                                                                |
+| | |
+|---|---|
+| AABB | abs() const |
+| bool | encloses(with: AABB) const |
+| AABB | expand(to_point: Vector3) const |
+| Vector3 | get_center() const |
+| Vector3 | get_endpoint(idx: int) const |
+| Vector3 | get_longest_axis() const |
+| int | get_longest_axis_index() const |
+| float | get_longest_axis_size() const |
+| Vector3 | get_shortest_axis() const |
+| int | get_shortest_axis_index() const |
+| float | get_shortest_axis_size() const |
+| Vector3 | get_support(direction: Vector3) const |
+| float | get_volume() const |
+| AABB | grow(by: float) const |
+| bool | has_point(point: Vector3) const |
+| bool | has_surface() const |
+| bool | has_volume() const |
+| AABB | intersection(with: AABB) const |
+| bool | intersects(with: AABB) const |
+| bool | intersects_plane(plane: Plane) const |
+| Variant | intersects_ray(from: Vector3, dir: Vector3) const |
+| Variant | intersects_segment(from: Vector3, to: Vector3) const |
+| bool | is_equal_approx(aabb: AABB) const |
+| bool | is_finite() const |
+| AABB | merge(with: AABB) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)   | operator !=(right: AABB)                                          |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| AABB                | operator \*(right: [Transform3D](class_transform3d.md#class-transform3d)) |
-| [bool](class_bool.md#class-bool)   | operator ==(right: AABB)                                           |
+| | |
+|---|---|
+| bool | operator !=(right: AABB) |
+| AABB | operator \*(right: Transform3D) |
+| bool | operator ==(right: AABB) |
 
 ---
 
 ## Property Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **end** = `Vector3(0, 0, 0)`
+Vector3 **end** = `Vector3(0, 0, 0)`
 
 The ending point. This is usually the corner on the top-right and back of the bounding box, and is equivalent to `position + size`. Setting this point affects the size.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **position** = `Vector3(0, 0, 0)`
+Vector3 **position** = `Vector3(0, 0, 0)`
 
 The origin point. This is usually the corner on the bottom-left and forward of the bounding box.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **size** = `Vector3(0, 0, 0)`
+Vector3 **size** = `Vector3(0, 0, 0)`
 
 The bounding box's width, height, and depth starting from position. Setting this value also affects the end point.
 
@@ -99,7 +103,7 @@ The bounding box's width, height, and depth starting from position. Setting this
 
 AABB **AABB**()
 
-Constructs an **AABB** with its position and size set to [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+Constructs an **AABB** with its position and size set to Vector3.ZERO.
 
 ---
 
@@ -109,7 +113,7 @@ Constructs an **AABB** as a copy of the given **AABB**.
 
 ---
 
-AABB **AABB**(position: [Vector3](class_vector3.md#class-vector3), size: [Vector3](class_vector3.md#class-vector3))
+AABB **AABB**(position: Vector3, size: Vector3)
 
 Constructs an **AABB** by `position` and `size`.
 
@@ -117,7 +121,7 @@ Constructs an **AABB** by `position` and `size`.
 
 ## Method Descriptions
 
-AABB **abs**()
+AABB **abs**() const
 
 Returns an **AABB** equivalent to this bounding box, with its width, height, and depth modified to be non-negative values.
 
@@ -143,7 +147,7 @@ GD.Print(absolute.Size);     // Prints (20, 10, 5)
 
 ---
 
-[bool](class_bool.md#class-bool) **encloses**(with: AABB)
+bool **encloses**(with: AABB) const
 
 Returns `true` if this bounding box *completely* encloses the `with` box. The edges of both boxes are included.
 
@@ -173,7 +177,7 @@ GD.Print(a.Encloses(c)); // Prints False
 
 ---
 
-AABB **expand**(to_point: [Vector3](class_vector3.md#class-vector3))
+AABB **expand**(to_point: Vector3) const
 
 Returns a copy of this bounding box expanded to align the edges with the given `to_point`, if necessary.
 
@@ -207,21 +211,21 @@ GD.Print(box.Size);     // Prints (15, 2, 5)
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_center**()
+Vector3 **get_center**() const
 
 Returns the center point of the bounding box. This is the same as `position + (size / 2.0)`.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_endpoint**(idx: [int](class_int.md#class-int))
+Vector3 **get_endpoint**(idx: int) const
 
 Returns the position of one of the 8 vertices that compose this bounding box. With an `idx` of `0` this is the same as position, and an `idx` of `7` is the same as end.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_longest_axis**()
+Vector3 **get_longest_axis**() const
 
-Returns the longest normalized axis of this bounding box's size, as a [Vector3](class_vector3.md#class-vector3) ([Vector3.RIGHT](class_vector3.md#class-vector3-constant-right), [Vector3.UP](class_vector3.md#class-vector3-constant-up), or [Vector3.BACK](class_vector3.md#class-vector3-constant-back)).
+Returns the longest normalized axis of this bounding box's size, as a Vector3 (Vector3.RIGHT, Vector3.UP, or Vector3.BACK).
 
 GDScript
 
@@ -247,15 +251,15 @@ See also get_longest_axis_index() and get_longest_axis_size().
 
 ---
 
-[int](class_int.md#class-int) **get_longest_axis_index**()
+int **get_longest_axis_index**() const
 
-Returns the index to the longest axis of this bounding box's size (see [Vector3.AXIS_X](class_vector3.md#class-vector3-constant-axis-x), [Vector3.AXIS_Y](class_vector3.md#class-vector3-constant-axis-y), and [Vector3.AXIS_Z](class_vector3.md#class-vector3-constant-axis-z)).
+Returns the index to the longest axis of this bounding box's size (see Vector3.AXIS_X, Vector3.AXIS_Y, and Vector3.AXIS_Z).
 
 For an example, see get_longest_axis().
 
 ---
 
-[float](class_float.md#class-float) **get_longest_axis_size**()
+float **get_longest_axis_size**() const
 
 Returns the longest dimension of this bounding box's size.
 
@@ -263,9 +267,9 @@ For an example, see get_longest_axis().
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_shortest_axis**()
+Vector3 **get_shortest_axis**() const
 
-Returns the shortest normalized axis of this bounding box's size, as a [Vector3](class_vector3.md#class-vector3) ([Vector3.RIGHT](class_vector3.md#class-vector3-constant-right), [Vector3.UP](class_vector3.md#class-vector3-constant-up), or [Vector3.BACK](class_vector3.md#class-vector3-constant-back)).
+Returns the shortest normalized axis of this bounding box's size, as a Vector3 (Vector3.RIGHT, Vector3.UP, or Vector3.BACK).
 
 GDScript
 
@@ -291,15 +295,15 @@ See also get_shortest_axis_index() and get_shortest_axis_size().
 
 ---
 
-[int](class_int.md#class-int) **get_shortest_axis_index**()
+int **get_shortest_axis_index**() const
 
-Returns the index to the shortest axis of this bounding box's size (see [Vector3.AXIS_X](class_vector3.md#class-vector3-constant-axis-x), [Vector3.AXIS_Y](class_vector3.md#class-vector3-constant-axis-y), and [Vector3.AXIS_Z](class_vector3.md#class-vector3-constant-axis-z)).
+Returns the index to the shortest axis of this bounding box's size (see Vector3.AXIS_X, Vector3.AXIS_Y, and Vector3.AXIS_Z).
 
 For an example, see get_shortest_axis().
 
 ---
 
-[float](class_float.md#class-float) **get_shortest_axis_size**()
+float **get_shortest_axis_size**() const
 
 Returns the shortest dimension of this bounding box's size.
 
@@ -307,19 +311,19 @@ For an example, see get_shortest_axis().
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_support**(direction: [Vector3](class_vector3.md#class-vector3))
+Vector3 **get_support**(direction: Vector3) const
 
 Returns the vertex's position of this bounding box that's the farthest in the given direction. This point is commonly known as the support point in collision detection algorithms.
 
 ---
 
-[float](class_float.md#class-float) **get_volume**()
+float **get_volume**() const
 
 Returns the bounding box's volume. This is equivalent to `size.x * size.y * size.z`. See also has_volume().
 
 ---
 
-AABB **grow**(by: [float](class_float.md#class-float))
+AABB **grow**(by: float) const
 
 Returns a copy of this bounding box extended on all sides by the given amount `by`. A negative amount shrinks the box instead.
 
@@ -349,7 +353,7 @@ GD.Print(b.Size);     // Prints (12, 8, 6)
 
 ---
 
-[bool](class_bool.md#class-bool) **has_point**(point: [Vector3](class_vector3.md#class-vector3))
+bool **has_point**(point: Vector3) const
 
 Returns `true` if the bounding box contains the given `point`. By convention, points exactly on the right, top, and front sides are **not** included.
 
@@ -357,19 +361,19 @@ Returns `true` if the bounding box contains the given `point`. By convention, po
 
 ---
 
-[bool](class_bool.md#class-bool) **has_surface**()
+bool **has_surface**() const
 
 Returns `true` if this bounding box has a surface or a length, that is, at least one component of size is greater than `0`. Otherwise, returns `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_volume**()
+bool **has_volume**() const
 
 Returns `true` if this bounding box's width, height, and depth are all positive. See also get_volume().
 
 ---
 
-AABB **intersection**(with: AABB)
+AABB **intersection**(with: AABB) const
 
 Returns the intersection between this bounding box and `with`. If the boxes do not intersect, returns an empty **AABB**. If the boxes intersect at the edge, returns a flat **AABB** with no volume (see has_surface() and has_volume()).
 
@@ -399,47 +403,47 @@ GD.Print(intersection.Size);     // Prints (3, 2, 4)
 
 ---
 
-[bool](class_bool.md#class-bool) **intersects**(with: AABB)
+bool **intersects**(with: AABB) const
 
 Returns `true` if this bounding box overlaps with the box `with`. The edges of both boxes are *always* excluded.
 
 ---
 
-[bool](class_bool.md#class-bool) **intersects_plane**(plane: [Plane](class_plane.md#class-plane))
+bool **intersects_plane**(plane: Plane) const
 
 Returns `true` if this bounding box is on both sides of the given `plane`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **intersects_ray**(from: [Vector3](class_vector3.md#class-vector3), dir: [Vector3](class_vector3.md#class-vector3))
+Variant **intersects_ray**(from: Vector3, dir: Vector3) const
 
-Returns the first point where this bounding box and the given ray intersect, as a [Vector3](class_vector3.md#class-vector3). If no intersection occurs, returns `null`.
+Returns the first point where this bounding box and the given ray intersect, as a Vector3. If no intersection occurs, returns `null`.
 
 The ray begin at `from`, faces `dir` and extends towards infinity.
 
 ---
 
-[Variant](class_variant.md#class-variant) **intersects_segment**(from: [Vector3](class_vector3.md#class-vector3), to: [Vector3](class_vector3.md#class-vector3))
+Variant **intersects_segment**(from: Vector3, to: Vector3) const
 
-Returns the first point where this bounding box and the given segment intersect, as a [Vector3](class_vector3.md#class-vector3). If no intersection occurs, returns `null`.
+Returns the first point where this bounding box and the given segment intersect, as a Vector3. If no intersection occurs, returns `null`.
 
 The segment begins at `from` and ends at `to`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_equal_approx**(aabb: AABB)
+bool **is_equal_approx**(aabb: AABB) const
 
-Returns `true` if this bounding box and `aabb` are approximately equal, by calling [Vector3.is_equal_approx()](class_vector3.md#class-vector3-method-is-equal-approx) on the position and the size.
-
----
-
-[bool](class_bool.md#class-bool) **is_finite**()
-
-Returns `true` if this bounding box's values are finite, by calling [Vector3.is_finite()](class_vector3.md#class-vector3-method-is-finite) on the position and the size.
+Returns `true` if this bounding box and `aabb` are approximately equal, by calling Vector3.is_equal_approx() on the position and the size.
 
 ---
 
-AABB **merge**(with: AABB)
+bool **is_finite**() const
+
+Returns `true` if this bounding box's values are finite, by calling Vector3.is_finite() on the position and the size.
+
+---
+
+AABB **merge**(with: AABB) const
 
 Returns an **AABB** that encloses both this bounding box and `with` around the edges. See also encloses().
 
@@ -447,7 +451,7 @@ Returns an **AABB** that encloses both this bounding box and `with` around the e
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: AABB)
+bool **operator !=**(right: AABB)
 
 Returns `true` if the position or size of both bounding boxes are not equal.
 
@@ -455,17 +459,17 @@ Returns `true` if the position or size of both bounding boxes are not equal.
 
 ---
 
-AABB **operator \***(right: [Transform3D](class_transform3d.md#class-transform3d))
+AABB **operator \***(right: Transform3D)
 
-Inversely transforms (multiplies) the **AABB** by the given [Transform3D](class_transform3d.md#class-transform3d) transformation matrix, under the assumption that the transformation basis is orthonormal (i.e. rotation/reflection is fine, scaling/skew is not).
+Inversely transforms (multiplies) the **AABB** by the given Transform3D transformation matrix, under the assumption that the transformation basis is orthonormal (i.e. rotation/reflection is fine, scaling/skew is not).
 
-`aabb * transform` is equivalent to `transform.inverse() * aabb`. See [Transform3D.inverse()](class_transform3d.md#class-transform3d-method-inverse).
+`aabb * transform` is equivalent to `transform.inverse() * aabb`. See Transform3D.inverse().
 
-For transforming by inverse of an affine transformation (e.g. with scaling) `transform.affine_inverse() * aabb` can be used instead. See [Transform3D.affine_inverse()](class_transform3d.md#class-transform3d-method-affine-inverse).
+For transforming by inverse of an affine transformation (e.g. with scaling) `transform.affine_inverse() * aabb` can be used instead. See Transform3D.affine_inverse().
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: AABB)
+bool **operator ==**(right: AABB)
 
 Returns `true` if both position and size of the bounding boxes are exactly equal, respectively.
 

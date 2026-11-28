@@ -1,6 +1,6 @@
 # GLTFSpecGloss
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 Archived glTF extension for specular/glossy materials.
 
@@ -15,56 +15,57 @@ KHR_materials_pbrSpecularGlossiness is an archived glTF extension. This means th
 
 ## Properties
 
-| [Color](class_color.md#class-color)   | diffuse_factor   | `Color(1, 1, 1, 1)`   |
-|---------------------------------------|------------------------------------------------------------------|-----------------------|
-| [Image](class_image.md#class-image)   | diffuse_img         |                       |
-| [float](class_float.md#class-float)   | gloss_factor       | `1.0`                 |
-| [Image](class_image.md#class-image)   | spec_gloss_img   |                       |
-| [Color](class_color.md#class-color)   | specular_factor | `Color(1, 1, 1, 1)`   |
+| | | |
+|---|---|---|
+| Color | diffuse_factor | `Color(1, 1, 1, 1)` |
+| Image | diffuse_img | |
+| float | gloss_factor | `1.0` |
+| Image | spec_gloss_img | |
+| Color | specular_factor | `Color(1, 1, 1, 1)` |
 
 ---
 
 ## Property Descriptions
 
-[Color](class_color.md#class-color) **diffuse_factor** = `Color(1, 1, 1, 1)`
+Color **diffuse_factor** = `Color(1, 1, 1, 1)`
 
--  **set_diffuse_factor**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_diffuse_factor**()
+- void **set_diffuse_factor**(value: Color)
+- Color **get_diffuse_factor**()
 
 The reflected diffuse factor of the material.
 
 ---
 
-[Image](class_image.md#class-image) **diffuse_img**
+Image **diffuse_img**
 
--  **set_diffuse_img**(value: [Image](class_image.md#class-image))
-- [Image](class_image.md#class-image) **get_diffuse_img**()
+- void **set_diffuse_img**(value: Image)
+- Image **get_diffuse_img**()
 
 The diffuse texture.
 
 ---
 
-[float](class_float.md#class-float) **gloss_factor** = `1.0`
+float **gloss_factor** = `1.0`
 
--  **set_gloss_factor**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_gloss_factor**()
+- void **set_gloss_factor**(value: float)
+- float **get_gloss_factor**()
 
 The glossiness or smoothness of the material.
 
 ---
 
-[Image](class_image.md#class-image) **spec_gloss_img**
+Image **spec_gloss_img**
 
--  **set_spec_gloss_img**(value: [Image](class_image.md#class-image))
-- [Image](class_image.md#class-image) **get_spec_gloss_img**()
+- void **set_spec_gloss_img**(value: Image)
+- Image **get_spec_gloss_img**()
 
 The specular-glossiness texture.
 
 ---
 
-[Color](class_color.md#class-color) **specular_factor** = `Color(1, 1, 1, 1)`
+Color **specular_factor** = `Color(1, 1, 1, 1)`
 
--  **set_specular_factor**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_specular_factor**()
+- void **set_specular_factor**(value: Color)
+- Color **get_specular_factor**()
 
 The specular RGB color of the material. The alpha channel is unused.

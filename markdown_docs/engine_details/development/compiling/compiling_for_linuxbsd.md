@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 This page describes how to compile Linux editor and export template binaries from source.
-If you're looking to export your project to Linux instead, read [Exporting for Linux](../../../tutorials/export/exporting_for_linux.md#doc-exporting-for-linux).
+If you're looking to export your project to Linux instead, read [Exporting for Linux](../../../tutorials/export/exporting_for_linux.md).
 
 ## Requirements
 
@@ -22,9 +22,9 @@ required:
 - *Optional* - libudev (build with `udev=yes`).
 
 #### SEE ALSO
-To get the Godot source code for compiling, see [Getting the source](getting_source.md#doc-getting-source).
+To get the Godot source code for compiling, see [Getting the source](getting_source.md).
 
-For a general overview of SCons usage for Godot, see [Introduction to the buildsystem](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+For a general overview of SCons usage for Godot, see [Introduction to the buildsystem](introduction_to_the_buildsystem.md).
 
 ### Distro-specific one-liners
 
@@ -242,6 +242,12 @@ Prior to Godot 4.0, the Linux/\*BSD target was called `x11` instead of
 `linuxbsd`. If you are looking to compile Godot 3.x, make sure to use the
 [3.x branch of this documentation](https://docs.godotengine.org/en/3.6/development/compiling/compiling_for_x11.html).
 
+#### TIP
+If you are compiling Godot to make changes or contribute to the engine,
+you may want to use the SCons options `dev_build=yes` or `dev_mode=yes`.
+See [Development and production aliases](introduction_to_the_buildsystem.md)
+for more info.
+
 If all goes well, the resulting binary executable will be placed in the
 "bin" subdirectory. This executable file contains the whole engine and
 runs without any dependencies. Executing it will bring up the Project
@@ -264,10 +270,21 @@ available by default.
 To increase the memory limit on OpenBSD within the maximum for the current user,
 run `ulimit -d {new amount in kB}`.
 
+#### TIP
+If you are compiling Godot for production use, you can
+make the final executable smaller and faster by adding the
+SCons option `production=yes`. This enables additional compiler
+optimizations and link-time optimization.
+
+LTO takes some time to run and requires about 7 GB of available RAM
+while compiling. If you're running out of memory with the above option,
+use `production=yes lto=none` or `production=yes lto=thin` for a
+lightweight but less effective form of LTO.
+
 #### NOTE
 If you want to use separate editor settings for your own Godot builds
 and official releases, you can enable
-[Self-contained mode](../../../tutorials/io/data_paths.md#doc-data-paths-self-contained-mode) by creating a file called
+[Self-contained mode](../../../tutorials/io/data_paths.md) by creating a file called
 `._sc_` or `_sc_` in the `bin/` folder.
 
 ## Compiling with AccessKit support
@@ -325,7 +342,7 @@ And then use the `--headless` command line argument:
 ```
 
 To compile a debug *server* build which can be used with
-[remote debugging tools](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial), use:
+[remote debugging tools](../../../tutorials/editor/command_line_tutorial.md), use:
 
 ```shell
 scons platform=linuxbsd target=template_debug
@@ -392,7 +409,7 @@ might instead want to configure your binaries as custom export templates
 in the project export menu. You must have **Advanced Options** enabled
 to set this.
 
-![image](img/lintemplates.webp)
+![](img/lintemplates.webp)
 
 You don't even need to copy them, you can just reference the resulting
 files in the `bin/` directory of your Godot source folder, so the next

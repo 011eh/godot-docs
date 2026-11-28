@@ -1,8 +1,8 @@
 # VisualShaderNodeConstant
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VisualShaderNodeBooleanConstant](class_visualshadernodebooleanconstant.md#class-visualshadernodebooleanconstant), [VisualShaderNodeColorConstant](class_visualshadernodecolorconstant.md#class-visualshadernodecolorconstant), [VisualShaderNodeFloatConstant](class_visualshadernodefloatconstant.md#class-visualshadernodefloatconstant), [VisualShaderNodeIntConstant](class_visualshadernodeintconstant.md#class-visualshadernodeintconstant), [VisualShaderNodeTransformConstant](class_visualshadernodetransformconstant.md#class-visualshadernodetransformconstant), [VisualShaderNodeUIntConstant](class_visualshadernodeuintconstant.md#class-visualshadernodeuintconstant), [VisualShaderNodeVec2Constant](class_visualshadernodevec2constant.md#class-visualshadernodevec2constant), [VisualShaderNodeVec3Constant](class_visualshadernodevec3constant.md#class-visualshadernodevec3constant), [VisualShaderNodeVec4Constant](class_visualshadernodevec4constant.md#class-visualshadernodevec4constant)
+**Inherited By:** VisualShaderNodeBooleanConstant, VisualShaderNodeColorConstant, VisualShaderNodeFloatConstant, VisualShaderNodeIntConstant, VisualShaderNodeTransformConstant, VisualShaderNodeUIntConstant, VisualShaderNodeVec2Constant, VisualShaderNodeVec3Constant, VisualShaderNodeVec4Constant
 
 A base type for the constants within the visual shader graph.
 

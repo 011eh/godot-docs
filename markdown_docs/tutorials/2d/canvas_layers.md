@@ -2,20 +2,20 @@
 
 ## Viewport and Canvas items
 
-[CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) is the base for all 2D nodes, be it regular
-2D nodes, such as [Node2D](../../classes/class_node2d.md#class-node2d), or [Control](../../classes/class_control.md#class-control).
-Both inherit from [CanvasItem](../../classes/class_canvasitem.md#class-canvasitem).
+CanvasItem is the base for all 2D nodes, be it regular
+2D nodes, such as Node2D, or Control.
+Both inherit from CanvasItem.
 You can arrange canvas items in trees. Each item will inherit its parent's
 transform: when the parent moves, its children move too.
 
 CanvasItem nodes, and nodes inheriting from them, are direct or indirect children of a
-[Viewport](../../classes/class_viewport.md#class-viewport), that displays them.
+Viewport, that displays them.
 
 The Viewport's property
-[Viewport.canvas_transform](../../classes/class_viewport.md#class-viewport-property-canvas-transform),
-allows to apply a custom [Transform2D](../../classes/class_transform2d.md#class-transform2d)
+Viewport.canvas_transform,
+allows to apply a custom Transform2D
 transform to the CanvasItem hierarchy it contains. Nodes such as
-[Camera2D](../../classes/class_camera2d.md#class-camera2d) work by changing that transform.
+Camera2D work by changing that transform.
 
 To achieve effects like scrolling, manipulating the canvas transform property is
 more efficient than moving the root canvas item and the entire scene with it.
@@ -32,7 +32,7 @@ How to solve these problems in a single scene tree?
 
 ## CanvasLayers
 
-The answer is [CanvasLayer](../../classes/class_canvaslayer.md#class-canvaslayer),
+The answer is CanvasLayer,
 which is a node that adds a separate 2D rendering layer for all its
 children and grand-children. Viewport children will draw by default at
 layer "0", while a CanvasLayer will draw at any numeric layer. Layers
@@ -47,7 +47,7 @@ counter and pause button can also be created at layer "1".
 
 Here's a diagram of how it looks:
 
-![image](img/canvaslayers.png)
+![](img/canvaslayers.png)
 
 CanvasLayers are independent of tree order, and they only depend on
 their layer number, so they can be instantiated when needed.
@@ -56,5 +56,5 @@ their layer number, so they can be instantiated when needed.
 CanvasLayers aren't necessary to control the drawing order of nodes.
 The standard way to ensuring that a node is correctly drawn 'in front' or 'behind' others is to manipulate the
 order of the nodes in the scene panel. Perhaps counterintuitively, the topmost nodes in the scene panel are drawn
-on *behind* lower ones in the viewport. 2D nodes also have the [CanvasItem.z_index](../../classes/class_canvasitem.md#class-canvasitem-property-z-index)
+on *behind* lower ones in the viewport. 2D nodes also have the CanvasItem.z_index
 property for controlling their drawing order.

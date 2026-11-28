@@ -7,7 +7,7 @@ Godot's 2D engine is a pure two-dimensional engine, so it can't really display 3
 via `Viewport` and `ViewportTexture`).
 
 #### SEE ALSO
-If you are interested in displaying 3D meshes on a 2D viewport, see the [Using a SubViewport as a texture](../shaders/using_viewport_as_texture.md#doc-viewport-as-texture) tutorial.
+If you are interested in displaying 3D meshes on a 2D viewport, see the [Using a SubViewport as a texture](../shaders/using_viewport_as_texture.md) tutorial.
 
 2D meshes are meshes that contain two-dimensional geometry (Z can be omitted or ignored) instead of 3D.
 You can experiment creating them yourself using `SurfaceTool` from code and displaying them in a `MeshInstance2D` node.
@@ -28,20 +28,20 @@ Converting to a mesh will ensure that only the opaque parts will be drawn and th
 You can take advantage of this optimization by converting a `Sprite2D` to a `MeshInstance2D`.
 Start with an image that contains large amounts of transparency on the edges, like this tree:
 
-![image](img/mesh2d1.png)
+![](img/mesh2d1.png)
 
 Put it in a `Sprite2D` and select "Convert to MeshInstance2D" from the menu:
 
-![image](img/mesh2d2.webp)
+![](img/mesh2d2.webp)
 
 A dialog will appear, showing a preview of how the 2D mesh will be created:
 
-![image](img/mesh2d3.webp)
+![](img/mesh2d3.webp)
 
 The default values are good enough for many cases, but you can change growth and simplification according to your needs:
 
-![image](img/mesh2d4.webp)
+![](img/mesh2d4.webp)
 
 Finally, push the Convert 2D Mesh button and your Sprite2D will be replaced:
 
-![image](img/mesh2d5.webp)
+![](img/mesh2d5.webp)

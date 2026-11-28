@@ -1,12 +1,12 @@
 # AnimationNodeOneShot
 
-**Inherits:** [AnimationNodeSync](class_animationnodesync.md#class-animationnodesync) **<** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationNodeSync **<** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-Plays an animation once in an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree).
+Plays an animation once in an AnimationNodeBlendTree.
 
 ## Description
 
-A resource to add to an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree). This animation node will execute a sub-animation and return once it finishes. Blend times for fading in and out can be customized, as well as filters.
+A resource to add to an AnimationNodeBlendTree. This animation node will execute a sub-animation and return once it finishes. Blend times for fading in and out can be customized, as well as filters.
 
 After setting the request and changing the animation playback, the one-shot node automatically clears the request on the next process frame by setting its `request` value to ONE_SHOT_REQUEST_NONE.
 
@@ -65,17 +65,18 @@ animationTree.Get("parameters/OneShot/internal_active");
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)              | abort_on_reset                     | `false`   |
-|-----------------------------------------------|-------------------------------------------------------------------------------------------|-----------|
-| [bool](class_bool.md#class-bool)              | autorestart                           | `false`   |
-| [float](class_float.md#class-float)           | autorestart_delay               | `1.0`     |
-| [float](class_float.md#class-float)           | autorestart_random_delay | `0.0`     |
-| [bool](class_bool.md#class-bool)              | break_loop_at_end               | `false`   |
-| [Curve](class_curve.md#class-curve)           | fadein_curve                         |           |
-| [float](class_float.md#class-float)           | fadein_time                           | `0.0`     |
-| [Curve](class_curve.md#class-curve)           | fadeout_curve                       |           |
-| [float](class_float.md#class-float)           | fadeout_time                         | `0.0`     |
-| MixMode | mix_mode                                 | `0`       |
+| | | |
+|---|---|---|
+| bool | abort_on_reset | `false` |
+| bool | autorestart | `false` |
+| float | autorestart_delay | `1.0` |
+| float | autorestart_random_delay | `0.0` |
+| bool | break_loop_at_end | `false` |
+| Curve | fadein_curve | |
+| float | fadein_time | `0.0` |
+| Curve | fadeout_curve | |
+| float | fadeout_time | `0.0` |
+| MixMode | mix_mode | `0` |
 
 ---
 
@@ -105,29 +106,29 @@ enum **MixMode**:
 
 MixMode **MIX_MODE_BLEND** = `0`
 
-Blends two animations. See also [AnimationNodeBlend2](class_animationnodeblend2.md#class-animationnodeblend2).
+Blends two animations. See also AnimationNodeBlend2.
 
 MixMode **MIX_MODE_ADD** = `1`
 
-Blends two animations additively. See also [AnimationNodeAdd2](class_animationnodeadd2.md#class-animationnodeadd2).
+Blends two animations additively. See also AnimationNodeAdd2.
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **abort_on_reset** = `false`
+bool **abort_on_reset** = `false`
 
--  **set_abort_on_reset**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_aborted_on_reset**()
+- void **set_abort_on_reset**(value: bool)
+- bool **is_aborted_on_reset**()
 
 If `true`, the sub-animation will abort if resumed with a reset after a prior interruption.
 
 ---
 
-[bool](class_bool.md#class-bool) **autorestart** = `false`
+bool **autorestart** = `false`
 
--  **set_autorestart**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **has_autorestart**()
+- void **set_autorestart**(value: bool)
+- bool **has_autorestart**()
 
 If `true`, the sub-animation will restart automatically after finishing.
 
@@ -135,46 +136,46 @@ In other words, to start auto restarting, the animation must be played once with
 
 ---
 
-[float](class_float.md#class-float) **autorestart_delay** = `1.0`
+float **autorestart_delay** = `1.0`
 
--  **set_autorestart_delay**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_autorestart_delay**()
+- void **set_autorestart_delay**(value: float)
+- float **get_autorestart_delay**()
 
 The delay after which the automatic restart is triggered, in seconds.
 
 ---
 
-[float](class_float.md#class-float) **autorestart_random_delay** = `0.0`
+float **autorestart_random_delay** = `0.0`
 
--  **set_autorestart_random_delay**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_autorestart_random_delay**()
+- void **set_autorestart_random_delay**(value: float)
+- float **get_autorestart_random_delay**()
 
 If autorestart is `true`, a random additional delay (in seconds) between 0 and this value will be added to autorestart_delay.
 
 ---
 
-[bool](class_bool.md#class-bool) **break_loop_at_end** = `false`
+bool **break_loop_at_end** = `false`
 
--  **set_break_loop_at_end**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_loop_broken_at_end**()
+- void **set_break_loop_at_end**(value: bool)
+- bool **is_loop_broken_at_end**()
 
 If `true`, breaks the loop at the end of the loop cycle for transition, even if the animation is looping.
 
 ---
 
-[Curve](class_curve.md#class-curve) **fadein_curve**
+Curve **fadein_curve**
 
--  **set_fadein_curve**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_fadein_curve**()
+- void **set_fadein_curve**(value: Curve)
+- Curve **get_fadein_curve**()
 
-Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should be a unit [Curve](class_curve.md#class-curve).
+Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **fadein_time** = `0.0`
+float **fadein_time** = `0.0`
 
--  **set_fadein_time**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fadein_time**()
+- void **set_fadein_time**(value: float)
+- float **get_fadein_time**()
 
 The fade-in duration. For example, setting this to `1.0` for a 5 second length animation will produce a cross-fade that starts at 0 second and ends at 1 second during the animation.
 
@@ -182,19 +183,19 @@ The fade-in duration. For example, setting this to `1.0` for a 5 second length a
 
 ---
 
-[Curve](class_curve.md#class-curve) **fadeout_curve**
+Curve **fadeout_curve**
 
--  **set_fadeout_curve**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_fadeout_curve**()
+- void **set_fadeout_curve**(value: Curve)
+- Curve **get_fadeout_curve**()
 
-Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should be a unit [Curve](class_curve.md#class-curve).
+Determines how cross-fading between animations is eased. If empty, the transition will be linear. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **fadeout_time** = `0.0`
+float **fadeout_time** = `0.0`
 
--  **set_fadeout_time**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fadeout_time**()
+- void **set_fadeout_time**(value: float)
+- float **get_fadeout_time**()
 
 The fade-out duration. For example, setting this to `1.0` for a 5 second length animation will produce a cross-fade that starts at 4 second and ends at 5 second during the animation.
 
@@ -204,7 +205,7 @@ The fade-out duration. For example, setting this to `1.0` for a 5 second length 
 
 MixMode **mix_mode** = `0`
 
--  **set_mix_mode**(value: MixMode)
+- void **set_mix_mode**(value: MixMode)
 - MixMode **get_mix_mode**()
 
 The blend type.

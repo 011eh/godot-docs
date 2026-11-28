@@ -1,9 +1,9 @@
 # Using the MeshDataTool
 
-The [MeshDataTool](../../../classes/class_meshdatatool.md#class-meshdatatool) is not used to generate geometry. But it is helpful for dynamically altering geometry, for example
+The MeshDataTool is not used to generate geometry. But it is helpful for dynamically altering geometry, for example
 if you want to write a script to tessellate, simplify, or deform meshes.
 
-The MeshDataTool is not as fast as altering arrays directly using [ArrayMesh](../../../classes/class_arraymesh.md#class-arraymesh). However, it provides more information
+The MeshDataTool is not as fast as altering arrays directly using ArrayMesh. However, it provides more information
 and tools to work with meshes than the ArrayMesh does. When the MeshDataTool
 is used, it calculates mesh data that is not available in ArrayMeshes such as faces and edges, which are necessary
 for certain mesh algorithms. If you do not need this extra information then it may be better to use an ArrayMesh.
@@ -11,10 +11,10 @@ for certain mesh algorithms. If you do not need this extra information then it m
 #### NOTE
 MeshDataTool can only be used on Meshes that use the PrimitiveType `Mesh.PRIMITIVE_TRIANGLES`.
 
-We initialize the MeshDataTool from an ArrayMesh by calling [create_from_surface()](../../../classes/class_meshdatatool.md#class-meshdatatool-method-create-from-surface). If there is already data initialized in the MeshDataTool,
-calling `create_from_surface()` will clear it for you. Alternatively, you can call [clear()](../../../classes/class_meshdatatool.md#class-meshdatatool-method-clear) yourself before re-using the MeshDataTool.
+We initialize the MeshDataTool from an ArrayMesh by calling create_from_surface(). If there is already data initialized in the MeshDataTool,
+calling `create_from_surface()` will clear it for you. Alternatively, you can call clear() yourself before re-using the MeshDataTool.
 
-In the examples below, assume an ArrayMesh called `mesh` has already been created. See [ArrayMesh tutorial](arraymesh.md#doc-arraymesh) for an example of mesh generation.
+In the examples below, assume an ArrayMesh called `mesh` has already been created. See [ArrayMesh tutorial](arraymesh.md) for an example of mesh generation.
 
 GDScript
 
@@ -86,7 +86,7 @@ for (var i = 0; i < mdt.GetVertexCount(); i++)
 ```
 
 These modifications are not done in place on the ArrayMesh. If you are dynamically updating an existing ArrayMesh,
-first delete the existing surface before adding a new one using [commit_to_surface()](../../../classes/class_meshdatatool.md#class-meshdatatool-method-commit-to-surface):
+first delete the existing surface before adding a new one using commit_to_surface():
 
 GDScript
 
@@ -103,7 +103,7 @@ mdt.CommitToSurface(mesh);
 ```
 
 Below is a complete example that turns a spherical mesh called `mesh` into a randomly deformed blob complete with updated normals and vertex colors.
-See [ArrayMesh tutorial](arraymesh.md#doc-arraymesh) for how to generate the base mesh.
+See [ArrayMesh tutorial](arraymesh.md) for how to generate the base mesh.
 
 GDScript
 

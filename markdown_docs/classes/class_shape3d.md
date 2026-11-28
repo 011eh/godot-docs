@@ -1,8 +1,8 @@
 # Shape3D
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [BoxShape3D](class_boxshape3d.md#class-boxshape3d), [CapsuleShape3D](class_capsuleshape3d.md#class-capsuleshape3d), [ConcavePolygonShape3D](class_concavepolygonshape3d.md#class-concavepolygonshape3d), [ConvexPolygonShape3D](class_convexpolygonshape3d.md#class-convexpolygonshape3d), [CylinderShape3D](class_cylindershape3d.md#class-cylindershape3d), [HeightMapShape3D](class_heightmapshape3d.md#class-heightmapshape3d), [SeparationRayShape3D](class_separationrayshape3d.md#class-separationrayshape3d), [SphereShape3D](class_sphereshape3d.md#class-sphereshape3d), [WorldBoundaryShape3D](class_worldboundaryshape3d.md#class-worldboundaryshape3d)
+**Inherited By:** BoxShape3D, CapsuleShape3D, ConcavePolygonShape3D, ConvexPolygonShape3D, CylinderShape3D, HeightMapShape3D, SeparationRayShape3D, SphereShape3D, WorldBoundaryShape3D
 
 Abstract base class for 3D shapes used for physics collision.
 
@@ -10,7 +10,7 @@ Abstract base class for 3D shapes used for physics collision.
 
 Abstract base class for all 3D shapes, intended for use in physics.
 
-**Performance:** Primitive shapes, especially [SphereShape3D](class_sphereshape3d.md#class-sphereshape3d), are fast to check collisions against. [ConvexPolygonShape3D](class_convexpolygonshape3d.md#class-convexpolygonshape3d) and [HeightMapShape3D](class_heightmapshape3d.md#class-heightmapshape3d) are slower, and [ConcavePolygonShape3D](class_concavepolygonshape3d.md#class-concavepolygonshape3d) is the slowest.
+**Performance:** Primitive shapes, especially SphereShape3D, are fast to check collisions against. ConvexPolygonShape3D and HeightMapShape3D are slower, and ConcavePolygonShape3D is the slowest.
 
 ## Tutorials
 
@@ -18,36 +18,38 @@ Abstract base class for all 3D shapes, intended for use in physics.
 
 ## Properties
 
-| [float](class_float.md#class-float)   | custom_solver_bias   | `0.0`   |
-|---------------------------------------|--------------------------------------------------------------------|---------|
-| [float](class_float.md#class-float)   | margin                           | `0.04`  |
+| | | |
+|---|---|---|
+| float | custom_solver_bias | `0.0` |
+| float | margin | `0.04` |
 
 ## Methods
 
-| [ArrayMesh](class_arraymesh.md#class-arraymesh)   | get_debug_mesh()   |
-|---------------------------------------------------|------------------------------------------------------------|
+| | |
+|---|---|
+| ArrayMesh | get_debug_mesh() |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **custom_solver_bias** = `0.0`
+float **custom_solver_bias** = `0.0`
 
--  **set_custom_solver_bias**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_custom_solver_bias**()
+- void **set_custom_solver_bias**(value: float)
+- float **get_custom_solver_bias**()
 
 The shape's custom solver bias. Defines how much bodies react to enforce contact separation when this shape is involved.
 
-When set to `0`, the default value from [ProjectSettings.physics/3d/solver/default_contact_bias](class_projectsettings.md#class-projectsettings-property-physics-3d-solver-default-contact-bias) is used.
+When set to `0`, the default value from ProjectSettings.physics/3d/solver/default_contact_bias is used.
 
 **Note:** custom_solver_bias is only effective when using GodotPhysics3D. It has no effect when using Jolt Physics.
 
 ---
 
-[float](class_float.md#class-float) **margin** = `0.04`
+float **margin** = `0.04`
 
--  **set_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_margin**()
+- void **set_margin**(value: float)
+- float **get_margin**()
 
 The collision margin for the shape. This is not used in Godot Physics.
 
@@ -57,6 +59,6 @@ Collision margins allow collision detection to be more efficient by adding an ex
 
 ## Method Descriptions
 
-[ArrayMesh](class_arraymesh.md#class-arraymesh) **get_debug_mesh**()
+ArrayMesh **get_debug_mesh**()
 
-Returns the [ArrayMesh](class_arraymesh.md#class-arraymesh) used to draw the debug collision for this **Shape3D**.
+Returns the ArrayMesh used to draw the debug collision for this **Shape3D**.

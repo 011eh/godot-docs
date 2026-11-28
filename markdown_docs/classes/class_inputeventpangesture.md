@@ -1,6 +1,6 @@
 # InputEventPanGesture
 
-**Inherits:** [InputEventGesture](class_inputeventgesture.md#class-inputeventgesture) **<** [InputEventWithModifiers](class_inputeventwithmodifiers.md#class-inputeventwithmodifiers) **<** [InputEventFromWindow](class_inputeventfromwindow.md#class-inputeventfromwindow) **<** [InputEvent](class_inputevent.md#class-inputevent) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** InputEventGesture **<** InputEventWithModifiers **<** InputEventFromWindow **<** InputEvent **<** Resource **<** RefCounted **<** Object
 
 Represents a panning touch gesture.
 
@@ -8,7 +8,7 @@ Represents a panning touch gesture.
 
 Stores information about pan gestures. A pan gesture is performed when the user swipes the touch screen with two fingers. It's typically used for panning/scrolling.
 
-**Note:** On Android, this requires the [ProjectSettings.input_devices/pointing/android/enable_pan_and_scale_gestures](class_projectsettings.md#class-projectsettings-property-input-devices-pointing-android-enable-pan-and-scale-gestures) project setting to be enabled.
+**Note:** On Android, this requires the ProjectSettings.input_devices/pointing/android/enable_pan_and_scale_gestures project setting to be enabled.
 
 ## Tutorials
 
@@ -16,16 +16,17 @@ Stores information about pan gestures. A pan gesture is performed when the user 
 
 ## Properties
 
-| [Vector2](class_vector2.md#class-vector2)   | delta   | `Vector2(0, 0)`   |
-|---------------------------------------------|-------------------------------------------------------|-------------------|
+| | | |
+|---|---|---|
+| Vector2 | delta | `Vector2(0, 0)` |
 
 ---
 
 ## Property Descriptions
 
-[Vector2](class_vector2.md#class-vector2) **delta** = `Vector2(0, 0)`
+Vector2 **delta** = `Vector2(0, 0)`
 
--  **set_delta**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_delta**()
+- void **set_delta**(value: Vector2)
+- Vector2 **get_delta**()
 
 Panning amount since last pan event.

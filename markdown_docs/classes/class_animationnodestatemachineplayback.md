@@ -1,12 +1,12 @@
 # AnimationNodeStateMachinePlayback
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-Provides playback control for an [AnimationNodeStateMachine](class_animationnodestatemachine.md#class-animationnodestatemachine).
+Provides playback control for an AnimationNodeStateMachine.
 
 ## Description
 
-Allows control of [AnimationTree](class_animationtree.md#class-animationtree) state machines created with [AnimationNodeStateMachine](class_animationnodestatemachine.md#class-animationnodestatemachine). Retrieve with `$AnimationTree.get("parameters/playback")`.
+Allows control of AnimationTree state machines created with AnimationNodeStateMachine. Retrieve with `$AnimationTree.get("parameters/playback")`.
 
 GDScript
 
@@ -28,32 +28,34 @@ stateMachine.Travel("some_state");
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | resource_local_to_scene   | `true` (overrides [Resource](class_resource.md#class-resource-property-resource-local-to-scene))   |
-|------------------------------------|---------------------------|----------------------------------------------------------------------------------------------------|
+| | | |
+|---|---|---|
+| bool | resource_local_to_scene | `true` (overrides Resource) |
 
 ## Methods
 
-| [float](class_float.md#class-float)                                                     | get_current_length()                                                                                                |
-|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [StringName](class_stringname.md#class-stringname)                                      | get_current_node()                                                                                                    |
-| [float](class_float.md#class-float)                                                     | get_current_play_position()                                                                                  |
-| [float](class_float.md#class-float)                                                     | get_fading_from_length()                                                                                        |
-| [StringName](class_stringname.md#class-stringname)                                      | get_fading_from_node()                                                                                            |
-| [float](class_float.md#class-float)                                                     | get_fading_from_play_position()                                                                          |
-| [float](class_float.md#class-float)                                                     | get_fading_length()                                                                                                  |
-| [float](class_float.md#class-float)                                                     | get_fading_position()                                                                                              |
-| [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] | get_travel_path()                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                        | is_playing()                                                                                                                |
-|                                                                                         | next()                                                                                                                            |
-|                                                                                         | start(node: [StringName](class_stringname.md#class-stringname), reset: [bool](class_bool.md#class-bool) = true)                  |
-|                                                                                         | stop()                                                                                                                            |
-|                                                                                         | travel(to_node: [StringName](class_stringname.md#class-stringname), reset_on_teleport: [bool](class_bool.md#class-bool) = true) |
+| | |
+|---|---|
+| float | get_current_length() const |
+| StringName | get_current_node() const |
+| float | get_current_play_position() const |
+| float | get_fading_from_length() const |
+| StringName | get_fading_from_node() const |
+| float | get_fading_from_play_position() const |
+| float | get_fading_length() const |
+| float | get_fading_position() const |
+| Array[StringName] | get_travel_path() const |
+| bool | is_playing() const |
+| void | next() |
+| void | start(node: StringName, reset: bool = true) |
+| void | stop() |
+| void | travel(to_node: StringName, reset_on_teleport: bool = true) |
 
 ---
 
 ## Signals
 
-**state_finished**(state: [StringName](class_stringname.md#class-stringname))
+**state_finished**(state: StringName)
 
 Emitted when the `state` finishes playback. If `state` is a state machine set to grouped mode, its signals are passed through with its name prefixed.
 
@@ -61,7 +63,7 @@ If there is a crossfade, this will be fired when the influence of the get_fading
 
 ---
 
-**state_started**(state: [StringName](class_stringname.md#class-stringname))
+**state_started**(state: StringName)
 
 Emitted when the `state` starts playback. If `state` is a state machine set to grouped mode, its signals are passed through with its name prefixed.
 
@@ -69,15 +71,15 @@ Emitted when the `state` starts playback. If `state` is a state machine set to g
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **get_current_length**()
+float **get_current_length**() const
 
 Returns the current state length.
 
-**Note:** It is possible that any [AnimationRootNode](class_animationrootnode.md#class-animationrootnode) can be nodes as well as animations. This means that there can be multiple animations within a single state. Which animation length has priority depends on the nodes connected inside it. Also, if a transition does not reset, the remaining length at that point will be returned.
+**Note:** It is possible that any AnimationRootNode can be nodes as well as animations. This means that there can be multiple animations within a single state. Which animation length has priority depends on the nodes connected inside it. Also, if a transition does not reset, the remaining length at that point will be returned.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_current_node**()
+StringName **get_current_node**() const
 
 Returns the currently playing animation state.
 
@@ -85,61 +87,61 @@ Returns the currently playing animation state.
 
 ---
 
-[float](class_float.md#class-float) **get_current_play_position**()
+float **get_current_play_position**() const
 
 Returns the playback position within the current animation state.
 
 ---
 
-[float](class_float.md#class-float) **get_fading_from_length**()
+float **get_fading_from_length**() const
 
 Returns the playback state length of the node from get_fading_from_node(). Returns `0` if no animation fade is occurring.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_fading_from_node**()
+StringName **get_fading_from_node**() const
 
 Returns the starting state of currently fading animation.
 
 ---
 
-[float](class_float.md#class-float) **get_fading_from_play_position**()
+float **get_fading_from_play_position**() const
 
 Returns the playback position of the node from get_fading_from_node(). Returns `0` if no animation fade is occurring.
 
 ---
 
-[float](class_float.md#class-float) **get_fading_length**()
+float **get_fading_length**() const
 
 Returns the length of the current fade animation. Returns `0` if no animation fade is occurring.
 
 ---
 
-[float](class_float.md#class-float) **get_fading_position**()
+float **get_fading_position**() const
 
 Returns the playback position of the current fade animation. Returns `0` if no animation fade is occurring.
 
 ---
 
-[Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] **get_travel_path**()
+Array[StringName] **get_travel_path**() const
 
 Returns the current travel path as computed internally by the A\* algorithm.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_playing**()
+bool **is_playing**() const
 
 Returns `true` if an animation is playing.
 
 ---
 
- **next**()
+void **next**()
 
 If there is a next path by travel or auto advance, immediately transitions from the current state to the next state.
 
 ---
 
- **start**(node: [StringName](class_stringname.md#class-stringname), reset: [bool](class_bool.md#class-bool) = true)
+void **start**(node: StringName, reset: bool = true)
 
 Starts playing the given animation.
 
@@ -147,13 +149,13 @@ If `reset` is `true`, the animation is played from the beginning.
 
 ---
 
- **stop**()
+void **stop**()
 
 Stops the currently playing animation.
 
 ---
 
- **travel**(to_node: [StringName](class_stringname.md#class-stringname), reset_on_teleport: [bool](class_bool.md#class-bool) = true)
+void **travel**(to_node: StringName, reset_on_teleport: bool = true)
 
 Transitions from the current state to another one, following the shortest path.
 

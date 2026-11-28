@@ -2,22 +2,22 @@
 
 ## Object
 
-![image](img/Object.webp)
+![](img/Object.webp)
 
 ## Reference
 
-![image](img/RefCounted.webp)
+![](img/RefCounted.webp)
 
 ## Control
 
-![image](img/Control.webp)
+![](img/Control.webp)
 
 ## Node2D
 
-![image](img/Node2D.webp)
+![](img/Node2D.webp)
 
 ## Node3D
 
-![image](img/Node3D.webp)
+![](img/Node3D.webp)
 
 Source files: [`class_tree.zip`](files/class_tree.zip).

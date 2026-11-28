@@ -1,12 +1,12 @@
 # RichTextEffect
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-A custom effect for a [RichTextLabel](class_richtextlabel.md#class-richtextlabel).
+A custom effect for a RichTextLabel.
 
 ## Description
 
-A custom effect for a [RichTextLabel](class_richtextlabel.md#class-richtextlabel), which can be loaded in the [RichTextLabel](class_richtextlabel.md#class-richtextlabel) inspector or using [RichTextLabel.install_effect()](class_richtextlabel.md#class-richtextlabel-method-install-effect).
+A custom effect for a RichTextLabel, which can be loaded in the RichTextLabel inspector or using RichTextLabel.install_effect().
 
 **Note:** For a **RichTextEffect** to be usable, a BBCode tag must be defined as a member variable called `bbcode` in the script.
 
@@ -24,7 +24,7 @@ C#
 string bbcode = "example";
 ```
 
-**Note:** As soon as a [RichTextLabel](class_richtextlabel.md#class-richtextlabel) contains at least one **RichTextEffect**, it will continuously process the effect unless the project is paused. This may impact battery life negatively.
+**Note:** As soon as a RichTextLabel contains at least one **RichTextEffect**, it will continuously process the effect unless the project is paused. This may impact battery life negatively.
 
 ## Tutorials
 
@@ -32,13 +32,14 @@ string bbcode = "example";
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)   | \_process_custom_fx(char_fx: [CharFXTransform](class_charfxtransform.md#class-charfxtransform))     |
-|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| bool | \_process_custom_fx(char_fx: CharFXTransform) virtual const |
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **\_process_custom_fx**(char_fx: [CharFXTransform](class_charfxtransform.md#class-charfxtransform))
+bool **\_process_custom_fx**(char_fx: CharFXTransform) virtual const
 
 Override this method to modify properties in `char_fx`. The method must return `true` if the character could be transformed successfully. If the method returns `false`, it will skip transformation to avoid displaying broken text.

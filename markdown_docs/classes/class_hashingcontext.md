@@ -1,6 +1,6 @@
 # HashingContext
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Provides functionality for computing cryptographic hashes chunk by chunk.
 
@@ -66,10 +66,11 @@ public void HashFile(string path)
 
 ## Methods
 
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)   | finish()                                                                         |
-|---------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)               | start(type: HashType)                            |
-| [Error](class_@globalscope.md#enum-globalscope-error)               | update(chunk: [PackedByteArray](class_packedbytearray.md#class-packedbytearray)) |
+| | |
+|---|---|
+| PackedByteArray | finish() |
+| Error | start(type: HashType) |
+| Error | update(chunk: PackedByteArray) |
 
 ---
 
@@ -93,18 +94,18 @@ Hashing algorithm: SHA-256.
 
 ## Method Descriptions
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **finish**()
+PackedByteArray **finish**()
 
 Closes the current context, and return the computed hash.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **start**(type: HashType)
+Error **start**(type: HashType)
 
 Starts a new hash computation of the given `type` (e.g. HASH_SHA256 to start computation of an SHA-256).
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **update**(chunk: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **update**(chunk: PackedByteArray)
 
 Updates the computation with the given `chunk` of data.

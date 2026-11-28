@@ -6,7 +6,7 @@ This tutorial aims to serve as a guide on how you can submit your own assets
 to the [Godot Asset Store](https://store.godotengine.org/)
 and share them with the Godot community.
 
-As mentioned in the [Using the Asset Store Website](using_asset_store_website.md#doc-using-asset-store-website) page, in order to be able to
+As mentioned in the [Using the Asset Store Website](using_asset_store_website.md) page, in order to be able to
 submit assets to the Asset Store, you need to have a registered account, and be
 logged in.
 
@@ -57,7 +57,7 @@ store a better place for all users.
 * Make your code conform to the official **style guides**. Having a
   consistent style helps other people read your code, and it also helps
   if other people wish to contribute to your asset. See the
-  [GDScript style guide](../../tutorials/scripting/gdscript/gdscript_styleguide.md#doc-gdscript-styleguide) or the [C# style guide](../../tutorials/scripting/c_sharp/c_sharp_style_guide.md#doc-c-sharp-styleguide).
+  [GDScript style guide](../../tutorials/scripting/gdscript/gdscript_styleguide.md) or the [C# style guide](../../tutorials/scripting/c_sharp/c_sharp_style_guide.md).
 * If you have screenshots in your repo, place them in their own subfolder
   and add an empty **.gdignore** file in the same folder (note: **gd**, not **git**).
   This prevents Godot from importing your screenshots.
@@ -101,7 +101,7 @@ store a better place for all users.
 Once you are logged in, click on **Upload Asset** on the top right of the website.
 It will take you to the following page:
 
-![image](img/asset_store_submit.webp)
+![](img/asset_store_submit.webp)
 
 Here is a breakdown of each field:
 
@@ -124,7 +124,7 @@ and click "Continue". You will be brought to the asset's management page, where
 you can edit almost everything about how it will appear on the store, as well as
 upload different versions.
 
-![image](img/asset_store_management.webp)
+![](img/asset_store_management.webp)
 
 ## Management pages
 

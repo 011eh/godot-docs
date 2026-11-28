@@ -22,7 +22,7 @@ other solutions you can try:
   speed. The faster the object moves, the larger the collision shape should
   extend outside of the object to ensure it can collide with thin walls more
   reliably.
-- Increase [Physics Ticks per Second](../../classes/class_projectsettings.md#class-projectsettings-property-physics-common-physics-ticks-per-second)
+- Increase Physics Ticks per Second
   in the advanced Project Settings. While
   this has other benefits (such as more stable simulation and reduced input
   lag), this increases CPU utilization and may not be viable for mobile/web
@@ -39,14 +39,14 @@ causes the simulation to become wobbly, making the objects unable to rest on top
 of each other without moving.
 
 Increasing the physics simulation rate can help alleviate this issue. To do so,
-increase [Physics Ticks per Second](../../classes/class_projectsettings.md#class-projectsettings-property-physics-common-physics-ticks-per-second)
+increase Physics Ticks per Second
 in the advanced Project Settings. Note
 that increases CPU utilization and may not be viable for mobile/web platforms.
 Multipliers of the default value of `60` (such as `120`, `180` or `240`)
 should be preferred for a smooth appearance on most displays.
 
 In 3D, switching the physics engine from the default GodotPhysics to Jolt
-can also improve stability. See [Using Jolt Physics](using_jolt_physics.md#doc-using-jolt-physics) for more information.
+can also improve stability. See [Using Jolt Physics](using_jolt_physics.md) for more information.
 
 ## Scaled physics bodies or collision shapes do not collide correctly
 
@@ -84,7 +84,7 @@ the RigidBody's visual representation and its collision).
 
 In both cases, increasing the physics simulation rate can also help alleviate
 this issue. To do so, increase
-[Physics Ticks per Second](../../classes/class_projectsettings.md#class-projectsettings-property-physics-common-physics-ticks-per-second)
+Physics Ticks per Second
 in the advanced
 Project Settings. Note that this increases CPU utilization and may not be viable
 for mobile/web platforms. Multipliers of the default value of `60` (such as
@@ -95,7 +95,7 @@ displays.
 
 Switching the physics engine from the default GodotPhysics to Jolt
 should make cylinder collision shapes more reliable.
-See [Using Jolt Physics](using_jolt_physics.md#doc-using-jolt-physics) for more information.
+See [Using Jolt Physics](using_jolt_physics.md) for more information.
 
 During the transition from Bullet to GodotPhysics in Godot 4, cylinder collision
 shapes had to be reimplemented from scratch. However, cylinder collision shapes
@@ -121,7 +121,7 @@ with in general at such a high speed.
 
 Fast-moving vehicles can benefit a lot from an increased physics simulation
 rate. To do so, increase
-[Physics Ticks per Second](../../classes/class_projectsettings.md#class-projectsettings-property-physics-common-physics-ticks-per-second)
+Physics Ticks per Second
 in the advanced Project
 Settings. Note that this increases CPU utilization and may not be viable for
 mobile/web platforms. Multipliers of the default value of `60` (such as
@@ -144,6 +144,13 @@ Using a composite collider can also improve physics simulation performance in
 certain cases. However, since the composite collision shape is much more
 complex, this may not be a net performance win in all cases.
 
+#### TIP
+In Godot 4.5 and later, creating a composite collider is automatically done
+when using a TileMapLayer node. The chunk size (`16` tiles on each axis
+by default) can be set using the **Physics Quadrant Size** property in the
+TileMapLayer inspector. Larger values provide more reliable collision,
+at the cost of slower updates when the TileMap is changed.
+
 ## Framerate drops when an object touches another object
 
 This is likely due to one of the objects using a collision shape that is too
@@ -162,7 +169,7 @@ performance significantly, but this can also improve stability by letting you
 remove small fixtures and crevices from being considered by collision.
 
 In 3D, switching the physics engine from the default GodotPhysics to Jolt
-can also improve performance. See [Using Jolt Physics](using_jolt_physics.md#doc-using-jolt-physics) for more information.
+can also improve performance. See [Using Jolt Physics](using_jolt_physics.md) for more information.
 
 ## Framerate suddenly drops to a very low value beyond a certain amount of physics simulation
 
@@ -184,5 +191,5 @@ reduce **Physics Ticks per Second** to alleviate this.
 This is caused by floating-point precision errors, which become more pronounced
 as the physics simulation occurs further away from the world origin. This issue
 also affects rendering, which results in wobbly camera movement when far away
-from the world origin. See [Large world coordinates](large_world_coordinates.md#doc-large-world-coordinates) for more
+from the world origin. See [Large world coordinates](large_world_coordinates.md) for more
 information.

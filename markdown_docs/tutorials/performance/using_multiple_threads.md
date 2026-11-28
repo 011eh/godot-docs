@@ -1,7 +1,7 @@
 # Using multiple threads
 
 #### SEE ALSO
-For a list of multithreading primitives in C++, see [Multithreading / Concurrency](../../engine_details/architecture/core_types.md#doc-core-concurrency-types).
+For a list of multithreading primitives in C++, see [Multithreading / Concurrency](../../engine_details/architecture/core_types.md).
 
 ## Threads
 
@@ -15,7 +15,7 @@ If using other languages (C#, C++), it may be easier to use the
 threading classes they support.
 
 #### WARNING
-Before using a built-in class in a thread, read [Thread-safe APIs](thread_safe_apis.md#doc-thread-safe-apis)
+Before using a built-in class in a thread, read [Thread-safe APIs](thread_safe_apis.md)
 first to check whether it can be safely used in a thread.
 
 ## Creating a Thread
@@ -136,7 +136,7 @@ void MultithreadingDemo::demo_threaded_function() {
 
 Your function will, then, run in a separate thread until it returns.
 Even if the function has returned already, the thread must collect it, so call
-[Thread.wait_to_finish()](../../classes/class_thread.md#class-thread-method-wait-to-finish), which will
+Thread.wait_to_finish(), which will
 wait until the thread is done (if not done yet), then properly dispose of it.
 
 #### WARNING
@@ -156,19 +156,19 @@ too long).
 
 Accessing objects or data from multiple threads is not always supported (if you
 do it, it will cause unexpected behaviors or crashes). Read the
-[Thread-safe APIs](thread_safe_apis.md#doc-thread-safe-apis) documentation to understand which engine APIs
+[Thread-safe APIs](thread_safe_apis.md) documentation to understand which engine APIs
 support multiple thread access.
 
 When processing your own data or calling your own functions, as a rule, try to
 avoid accessing the same data directly from different threads. You may run into
 synchronization problems, as the data is not always updated between CPU cores
-when modified. Always use a [Mutex](../../classes/class_mutex.md#class-mutex) when accessing
+when modified. Always use a Mutex when accessing
 a piece of data from different threads.
 
-When calling [Mutex.lock()](../../classes/class_mutex.md#class-mutex-method-lock), a thread ensures that
+When calling Mutex.lock(), a thread ensures that
 all other threads will be blocked (put on suspended state) if they try to *lock*
 the same mutex. When the mutex is unlocked by calling
-[Mutex.unlock()](../../classes/class_mutex.md#class-mutex-method-unlock), the other threads will be
+Mutex.unlock(), the other threads will be
 allowed to proceed with the lock (but only one at a time).
 
 Here is an example of using a Mutex:
@@ -304,12 +304,12 @@ void MutexDemo::thread_function() {
 
 Sometimes you want your thread to work  *"on demand"*. In other words, tell it
 when to work and let it suspend when it isn't doing anything.
-For this, [Semaphores](../../classes/class_semaphore.md#class-semaphore) are used. The function
-[Semaphore.wait()](../../classes/class_semaphore.md#class-semaphore-method-wait) is used in the thread to
+For this, Semaphores are used. The function
+Semaphore.wait() is used in the thread to
 suspend it until some data arrives.
 
 The main thread, instead, uses
-[Semaphore.post()](../../classes/class_semaphore.md#class-semaphore-method-post) to signal that data is
+Semaphore.post() to signal that data is
 ready to be processed:
 
 GDScript

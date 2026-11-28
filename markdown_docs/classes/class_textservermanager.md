@@ -1,38 +1,39 @@
 # TextServerManager
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-A singleton for managing [TextServer](class_textserver.md#class-textserver) implementations.
+A singleton for managing TextServer implementations.
 
 ## Description
 
-**TextServerManager** is the API backend for loading, enumerating, and switching [TextServer](class_textserver.md#class-textserver)s.
+**TextServerManager** is the API backend for loading, enumerating, and switching TextServers.
 
 **Note:** Switching text server at runtime is possible, but will invalidate all fonts and text buffers. Make sure to unload all controls, fonts, and themes before doing so.
 
 ## Methods
 
-|                                                                                         | add_interface(interface: [TextServer](class_textserver.md#class-textserver))             |
-|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| [TextServer](class_textserver.md#class-textserver)                                      | find_interface(name: [String](class_string.md#class-string))                            |
-| [TextServer](class_textserver.md#class-textserver)                                      | get_interface(idx: [int](class_int.md#class-int))                                        |
-| [int](class_int.md#class-int)                                                           | get_interface_count()                                                              |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | get_interfaces()                                                                        |
-| [TextServer](class_textserver.md#class-textserver)                                      | get_primary_interface()                                                          |
-|                                                                                         | remove_interface(interface: [TextServer](class_textserver.md#class-textserver))       |
-|                                                                                         | set_primary_interface(index: [TextServer](class_textserver.md#class-textserver)) |
+| | |
+|---|---|
+| void | add_interface(interface: TextServer) |
+| TextServer | find_interface(name: String) const |
+| TextServer | get_interface(idx: int) const |
+| int | get_interface_count() const |
+| Array[Dictionary] | get_interfaces() const |
+| TextServer | get_primary_interface() const |
+| void | remove_interface(interface: TextServer) |
+| void | set_primary_interface(index: TextServer) |
 
 ---
 
 ## Signals
 
-**interface_added**(interface_name: [StringName](class_stringname.md#class-stringname))
+**interface_added**(interface_name: StringName)
 
 Emitted when a new interface has been added.
 
 ---
 
-**interface_removed**(interface_name: [StringName](class_stringname.md#class-stringname))
+**interface_removed**(interface_name: StringName)
 
 Emitted when an interface is removed.
 
@@ -40,48 +41,48 @@ Emitted when an interface is removed.
 
 ## Method Descriptions
 
- **add_interface**(interface: [TextServer](class_textserver.md#class-textserver))
+void **add_interface**(interface: TextServer)
 
-Registers a [TextServer](class_textserver.md#class-textserver) interface.
+Registers a TextServer interface.
 
 ---
 
-[TextServer](class_textserver.md#class-textserver) **find_interface**(name: [String](class_string.md#class-string))
+TextServer **find_interface**(name: String) const
 
 Finds an interface by its `name`.
 
 ---
 
-[TextServer](class_textserver.md#class-textserver) **get_interface**(idx: [int](class_int.md#class-int))
+TextServer **get_interface**(idx: int) const
 
 Returns the interface registered at a given index.
 
 ---
 
-[int](class_int.md#class-int) **get_interface_count**()
+int **get_interface_count**() const
 
 Returns the number of interfaces currently registered.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **get_interfaces**()
+Array[Dictionary] **get_interfaces**() const
 
 Returns a list of available interfaces, with the index and name of each interface.
 
 ---
 
-[TextServer](class_textserver.md#class-textserver) **get_primary_interface**()
+TextServer **get_primary_interface**() const
 
-Returns the primary [TextServer](class_textserver.md#class-textserver) interface currently in use.
+Returns the primary TextServer interface currently in use.
 
 ---
 
- **remove_interface**(interface: [TextServer](class_textserver.md#class-textserver))
+void **remove_interface**(interface: TextServer)
 
 Removes an interface. All fonts and shaped text caches should be freed before removing an interface.
 
 ---
 
- **set_primary_interface**(index: [TextServer](class_textserver.md#class-textserver))
+void **set_primary_interface**(index: TextServer)
 
-Sets the primary [TextServer](class_textserver.md#class-textserver) interface.
+Sets the primary TextServer interface.

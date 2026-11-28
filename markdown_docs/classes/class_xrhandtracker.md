@@ -1,14 +1,14 @@
 # XRHandTracker
 
-**Inherits:** [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker) **<** [XRTracker](class_xrtracker.md#class-xrtracker) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRPositionalTracker **<** XRTracker **<** RefCounted **<** Object
 
 A tracked hand in XR.
 
 ## Description
 
-A hand tracking system will create an instance of this object and add it to the [XRServer](class_xrserver.md#class-xrserver). This tracking system will then obtain skeleton data, convert it to the Godot Humanoid hand skeleton and store this data on the **XRHandTracker** object.
+A hand tracking system will create an instance of this object and add it to the XRServer. This tracking system will then obtain skeleton data, convert it to the Godot Humanoid hand skeleton and store this data on the **XRHandTracker** object.
 
-Use [XRHandModifier3D](class_xrhandmodifier3d.md#class-xrhandmodifier3d) to animate a hand mesh using hand tracking data.
+Use XRHandModifier3D to animate a hand mesh using hand tracking data.
 
 ## Tutorials
 
@@ -16,25 +16,27 @@ Use [XRHandModifier3D](class_xrhandmodifier3d.md#class-xrhandmodifier3d) to anim
 
 ## Properties
 
-| [TrackerHand](class_xrpositionaltracker.md#enum-xrpositionaltracker-trackerhand)   | hand                                                                       | `1` (overrides [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker-property-hand))   |
-|------------------------------------------------------------------------------------|----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| HandTrackingSource                       | hand_tracking_source | `0`                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                   | has_tracking_data       | `false`                                                                                                       |
-| [TrackerType](class_xrserver.md#enum-xrserver-trackertype)                         | type                                                                       | `16` (overrides [XRTracker](class_xrtracker.md#class-xrtracker-property-type))                                |
+| | | |
+|---|---|---|
+| TrackerHand | hand | `1` (overrides XRPositionalTracker) |
+| HandTrackingSource | hand_tracking_source | `0` |
+| bool | has_tracking_data | `false` |
+| TrackerType | type | `16` (overrides XRTracker) |
 
 ## Methods
 
-| [Vector3](class_vector3.md#class-vector3)              | get_hand_joint_angular_velocity(joint: HandJoint)                                                              |
-|--------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [HandJointFlags] | get_hand_joint_flags(joint: HandJoint)                                                                                    |
-| [Vector3](class_vector3.md#class-vector3)              | get_hand_joint_linear_velocity(joint: HandJoint)                                                                |
-| [float](class_float.md#class-float)                    | get_hand_joint_radius(joint: HandJoint)                                                                                  |
-| [Transform3D](class_transform3d.md#class-transform3d)  | get_hand_joint_transform(joint: HandJoint)                                                                            |
-|                                                        | set_hand_joint_angular_velocity(joint: HandJoint, angular_velocity: [Vector3](class_vector3.md#class-vector3)) |
-|                                                        | set_hand_joint_flags(joint: HandJoint, flags: [HandJointFlags])                     |
-|                                                        | set_hand_joint_linear_velocity(joint: HandJoint, linear_velocity: [Vector3](class_vector3.md#class-vector3))    |
-|                                                        | set_hand_joint_radius(joint: HandJoint, radius: [float](class_float.md#class-float))                                     |
-|                                                        | set_hand_joint_transform(joint: HandJoint, transform: [Transform3D](class_transform3d.md#class-transform3d))          |
+| | |
+|---|---|
+| Vector3 | get_hand_joint_angular_velocity(joint: HandJoint) const |
+| BitField[HandJointFlags] | get_hand_joint_flags(joint: HandJoint) const |
+| Vector3 | get_hand_joint_linear_velocity(joint: HandJoint) const |
+| float | get_hand_joint_radius(joint: HandJoint) const |
+| Transform3D | get_hand_joint_transform(joint: HandJoint) const |
+| void | set_hand_joint_angular_velocity(joint: HandJoint, angular_velocity: Vector3) |
+| void | set_hand_joint_flags(joint: HandJoint, flags: BitField[HandJointFlags]) |
+| void | set_hand_joint_linear_velocity(joint: HandJoint, linear_velocity: Vector3) |
+| void | set_hand_joint_radius(joint: HandJoint, radius: float) |
+| void | set_hand_joint_transform(joint: HandJoint, transform: Transform3D) |
 
 ---
 
@@ -208,17 +210,17 @@ The hand joint's angular velocity data is valid.
 
 HandTrackingSource **hand_tracking_source** = `0`
 
--  **set_hand_tracking_source**(value: HandTrackingSource)
+- void **set_hand_tracking_source**(value: HandTrackingSource)
 - HandTrackingSource **get_hand_tracking_source**()
 
 The source of the hand tracking data.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_tracking_data** = `false`
+bool **has_tracking_data** = `false`
 
--  **set_has_tracking_data**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_has_tracking_data**()
+- void **set_has_tracking_data**(value: bool)
+- bool **get_has_tracking_data**()
 
 If `true`, the hand tracking data is valid.
 
@@ -226,60 +228,60 @@ If `true`, the hand tracking data is valid.
 
 ## Method Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **get_hand_joint_angular_velocity**(joint: HandJoint)
+Vector3 **get_hand_joint_angular_velocity**(joint: HandJoint) const
 
 Returns the angular velocity for the given hand joint.
 
 ---
 
-[HandJointFlags] **get_hand_joint_flags**(joint: HandJoint)
+BitField[HandJointFlags] **get_hand_joint_flags**(joint: HandJoint) const
 
 Returns flags about the validity of the tracking data for the given hand joint.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_hand_joint_linear_velocity**(joint: HandJoint)
+Vector3 **get_hand_joint_linear_velocity**(joint: HandJoint) const
 
 Returns the linear velocity for the given hand joint.
 
 ---
 
-[float](class_float.md#class-float) **get_hand_joint_radius**(joint: HandJoint)
+float **get_hand_joint_radius**(joint: HandJoint) const
 
 Returns the radius of the given hand joint.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **get_hand_joint_transform**(joint: HandJoint)
+Transform3D **get_hand_joint_transform**(joint: HandJoint) const
 
 Returns the transform for the given hand joint.
 
 ---
 
- **set_hand_joint_angular_velocity**(joint: HandJoint, angular_velocity: [Vector3](class_vector3.md#class-vector3))
+void **set_hand_joint_angular_velocity**(joint: HandJoint, angular_velocity: Vector3)
 
 Sets the angular velocity for the given hand joint.
 
 ---
 
- **set_hand_joint_flags**(joint: HandJoint, flags: [HandJointFlags])
+void **set_hand_joint_flags**(joint: HandJoint, flags: BitField[HandJointFlags])
 
 Sets flags about the validity of the tracking data for the given hand joint.
 
 ---
 
- **set_hand_joint_linear_velocity**(joint: HandJoint, linear_velocity: [Vector3](class_vector3.md#class-vector3))
+void **set_hand_joint_linear_velocity**(joint: HandJoint, linear_velocity: Vector3)
 
 Sets the linear velocity for the given hand joint.
 
 ---
 
- **set_hand_joint_radius**(joint: HandJoint, radius: [float](class_float.md#class-float))
+void **set_hand_joint_radius**(joint: HandJoint, radius: float)
 
 Sets the radius of the given hand joint.
 
 ---
 
- **set_hand_joint_transform**(joint: HandJoint, transform: [Transform3D](class_transform3d.md#class-transform3d))
+void **set_hand_joint_transform**(joint: HandJoint, transform: Transform3D)
 
 Sets the transform for the given hand joint.

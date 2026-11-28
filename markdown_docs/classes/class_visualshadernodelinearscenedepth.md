@@ -1,6 +1,6 @@
 # VisualShaderNodeLinearSceneDepth
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader node that returns the depth value of the DEPTH_TEXTURE node in a linear space.
 

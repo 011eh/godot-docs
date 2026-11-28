@@ -7,17 +7,17 @@ GLSL ES 3.0 specification.
 The following type aliases only used in documentation to reduce repetitive function declarations.
 They can each refer to any of several actual types.
 
-| alias           | actual types                                        | glsl documentation alias   |
-|-----------------|-----------------------------------------------------|----------------------------|
-| vec_type        | float, vec2, vec3, or vec4                          | genType                    |
-| vec_int_type    | int, ivec2, ivec3, or ivec4                         | genIType                   |
-| vec_uint_type   | uint, uvec2, uvec3, or uvec4                        | genUType                   |
-| vec_bool_type   | bool, bvec2, bvec3, or bvec4                        | genBType                   |
-| mat_type        | mat2, mat3, or mat4                                 | mat                        |
-| gvec4_type      | vec4, ivec4, or uvec4                               | gvec4                      |
-| gsampler2D      | sampler2D, isampler2D, or uSampler2D                | gsampler2D                 |
-| gsampler2DArray | sampler2DArray, isampler2DArray, or uSampler2DArray | gsampler2DArray            |
-| gsampler3D      | sampler3D, isampler3D, or uSampler3D                | gsampler3D                 |
+| alias | actual types | glsl documentation alias |
+|---|---|---|
+| vec_type | float, vec2, vec3, or vec4 | genType |
+| vec_int_type | int, ivec2, ivec3, or ivec4 | genIType |
+| vec_uint_type | uint, uvec2, uvec3, or uvec4 | genUType |
+| vec_bool_type | bool, bvec2, bvec3, or bvec4 | genBType |
+| mat_type | mat2, mat3, or mat4 | mat |
+| gvec4_type | vec4, ivec4, or uvec4 | gvec4 |
+| gsampler2D | sampler2D, isampler2D, or uSampler2D | gsampler2D |
+| gsampler2DArray | sampler2DArray, isampler2DArray, or uSampler2DArray | gsampler2DArray |
+| gsampler3D | sampler3D, isampler3D, or uSampler3D | gsampler3D |
 
 If any of these are specified for multiple parameters, they must all be the same type unless otherwise noted.
 
@@ -25,12 +25,12 @@ If any of these are specified for multiple parameters, they must all be the same
 Many functions that accept one or more vectors or matrices perform the described function on each component of the vector/matrix.
 Some examples:
 
-| Operation                           | Equivalent Scalar Operation             |
-|-------------------------------------|-----------------------------------------|
-| `sqrt(vec2(4, 64))`                 | `vec2(sqrt(4), sqrt(64))`               |
-| `min(vec2(3, 4), 1)`                | `vec2(min(3, 1), min(4, 1))`            |
-| `min(vec3(1, 2, 3),vec3(5, 1, 3))`  | `vec3(min(1, 5), min(2, 1), min(3, 3))` |
-| `pow(vec3(3, 8, 5 ), 2)`            | `vec3(pow(3, 2), pow(8, 2), pow(5, 2))` |
+| Operation | Equivalent Scalar Operation |
+|---|---|
+| `sqrt(vec2(4, 64))` | `vec2(sqrt(4), sqrt(64))` |
+| `min(vec2(3, 4), 1)` | `vec2(min(3, 1), min(4, 1))` |
+| `min(vec3(1, 2, 3),vec3(5, 1, 3))` | `vec3(min(1, 5), min(2, 1), min(3, 3))` |
+| `pow(vec3(3, 8, 5 ), 2)` | `vec3(pow(3, 2), pow(8, 2), pow(5, 2))` |
 | `pow(vec3(3, 8, 5), vec3(1, 2, 4))` | `vec3(pow(3, 1), pow(8, 2), pow(5, 4))` |
 
 The [GLSL Language Specification](http://www.opengl.org/registry/doc/GLSLangSpec.4.30.6.pdf) says under section 5.10 Vector and Matrix Operations:
@@ -53,26 +53,26 @@ documentation. Modification history for this page can be found on
 
 ## Trigonometric functions
 
-| Return Type     | Function                                                                                        | Description / Return value   |
-|-----------------|-------------------------------------------------------------------------------------------------|------------------------------|
-|                 | radians( degrees)                                                       | Convert degrees to radians.  |
-|                 | degrees( radians)                                                       | Convert radians to degrees.  |
-|                 | sin( x)                                                                     | Sine.                        |
-|                 | cos( x)                                                                     | Cosine.                      |
-|                 | tan( x)                                                                     | Tangent.                     |
-|                 | asin( x)                                                                   | Arc sine.                    |
-|                 | acos( x)                                                                   | Arc cosine.                  |
-| <br/><br/><br/> | atan( y_over_x)<br/><br/><br/>atan( y,  x)<br/><br/> | Arc tangent.                 |
-|                 | sinh( x)                                                                   | Hyperbolic sine.             |
-|                 | cosh( x)                                                                   | Hyperbolic cosine.           |
-|                 | tanh( x)                                                                   | Hyperbolic tangent.          |
-|                 | asinh( x)                                                                 | Arc hyperbolic sine.         |
-|                 | acosh( x)                                                                 | Arc hyperbolic cosine.       |
-|                 | atanh( x)                                                                 | Arc hyperbolic tangent.      |
+| Return Type | Function | Description / Return value |
+|---|---|---|
+| vec_type | radians(vec_type degrees) | Convert degrees to radians. |
+| vec_type | degrees(vec_type radians) | Convert radians to degrees. |
+| vec_type | sin(vec_type x) | Sine. |
+| vec_type | cos(vec_type x) | Cosine. |
+| vec_type | tan(vec_type x) | Tangent. |
+| vec_type | asin(vec_type x) | Arc sine. |
+| vec_type | acos(vec_type x) | Arc cosine. |
+| vec_type<br/><br/><br/>vec_type<br/><br/> | atan(vec_type y_over_x)<br/><br/><br/>atan(vec_type y, vec_type x)<br/><br/> | Arc tangent. |
+| vec_type | sinh(vec_type x) | Hyperbolic sine. |
+| vec_type | cosh(vec_type x) | Hyperbolic cosine. |
+| vec_type | tanh(vec_type x) | Hyperbolic tangent. |
+| vec_type | asinh(vec_type x) | Arc hyperbolic sine. |
+| vec_type | acosh(vec_type x) | Arc hyperbolic cosine. |
+| vec_type | atanh(vec_type x) | Arc hyperbolic tangent. |
 
 ### Trigonometric function descriptions
 
- **radians**( degrees)
+vec_type **radians**(vec_type degrees)
 
 > Component-wise Function.
 
@@ -88,7 +88,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **degrees**( radians)
+vec_type **degrees**(vec_type radians)
 
 > Component-wise Function.
 
@@ -104,7 +104,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **sin**( angle)
+vec_type **sin**(vec_type angle)
 
 > Component-wise Function.
 
@@ -119,7 +119,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **cos**( angle)
+vec_type **cos**(vec_type angle)
 
 > Component-wise Function.
 
@@ -134,7 +134,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **tan**( angle)
+vec_type **tan**(vec_type angle)
 
 > Component-wise Function.
 
@@ -149,7 +149,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **asin**( x)
+vec_type **asin**(vec_type x)
 
 > Component-wise Function.
 
@@ -166,7 +166,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **acos**( x)
+vec_type **acos**(vec_type x)
 
 > Component-wise Function.
 
@@ -184,7 +184,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **atan**( y_over_x)
+vec_type **atan**(vec_type y_over_x)
 
 > Component-wise Function.
 
@@ -205,7 +205,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **atan**( y,  x)
+vec_type **atan**(vec_type y, vec_type x)
 
 > Component-wise Function.
 
@@ -213,7 +213,7 @@ documentation. Modification history for this page can be found on
 > `y` and `x` are used to determine the quadrant that the angle lies in.
 > The result is undefined if `x == 0`.
 
-> Equivalent to [atan2()](../../../classes/class_@globalscope.md#class-globalscope-method-atan2) in GDScript.
+> Equivalent to atan2() in GDScript.
 
 > * **param y:**
 >   The numerator of the fraction whose arc tangent to return.
@@ -227,7 +227,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **sinh**( x)
+vec_type **sinh**(vec_type x)
 
 > Component-wise Function.
 
@@ -242,7 +242,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **cosh**( x)
+vec_type **cosh**(vec_type x)
 
 > Component-wise Function.
 
@@ -257,7 +257,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **tanh**( x)
+vec_type **tanh**(vec_type x)
 
 > Component-wise Function.
 
@@ -272,7 +272,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **asinh**( x)
+vec_type **asinh**(vec_type x)
 
 > Component-wise Function.
 
@@ -287,7 +287,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **acosh**( x)
+vec_type **acosh**(vec_type x)
 
 > Component-wise Function.
 
@@ -303,7 +303,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **atanh**( x)
+vec_type **atanh**(vec_type x)
 
 > Component-wise Function.
 
@@ -321,43 +321,43 @@ documentation. Modification history for this page can be found on
 
 ## Exponential and math functions
 
-| Return Type                                             | Function                                                                                                                                                                                                                                                                                                                                                                        | Description / Return value                                          |
-|---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
-|                                                         | pow( x,  y)                                                                                                                                                                                                                                                                                                                                                 | Power (undefined if `x < 0` or if `x == 0` and `y <= 0`).           |
-|                                                         | exp( x)                                                                                                                                                                                                                                                                                                                                                     | Base-e exponential.                                                 |
-|                                                         | exp2( x)                                                                                                                                                                                                                                                                                                                                                   | Base-2 exponential.                                                 |
-|                                                         | log( x)                                                                                                                                                                                                                                                                                                                                                     | Natural (base-e) logarithm.                                         |
-|                                                         | log2( x)                                                                                                                                                                                                                                                                                                                                                   | Base-2 logarithm.                                                   |
-|                                                         | sqrt( x)                                                                                                                                                                                                                                                                                                                                                   | Square root.                                                        |
-|                                                         | inversesqrt( x)                                                                                                                                                                                                                                                                                                                                     | Inverse square root.                                                |
-| <br/><br/><br/>                                         | abs( x)<br/><br/><br/>abs( x)<br/><br/>                                                                                                                                                                                                                                                                                                 | Absolute value (returns positive value if negative).                |
-|                                                         | sign( x)                                                                                                                                                                                                                                                                                                                                                   | Returns `1.0` if positive, `-1.0` if negative,<br/>`0.0` otherwise. |
-|                                                         | sign( x)                                                                                                                                                                                                                                                                                                                                                   | Returns `1` if positive, `-1` if negative,<br/>`0` otherwise.       |
-|                                                         | floor( x)                                                                                                                                                                                                                                                                                                                                                 | Rounds to the integer below.                                        |
-|                                                         | round( x)                                                                                                                                                                                                                                                                                                                                                 | Rounds to the nearest integer.                                      |
-|                                                         | roundEven( x)                                                                                                                                                                                                                                                                                                                                         | Rounds to the nearest even integer.                                 |
-|                                                         | trunc( x)                                                                                                                                                                                                                                                                                                                                                 | Truncation.                                                         |
-|                                                         | ceil( x)                                                                                                                                                                                                                                                                                                                                                   | Rounds to the integer above.                                        |
-|                                                         | fract( x)                                                                                                                                                                                                                                                                                                                                                 | Fractional (returns `x - floor(x)`).                                |
-| <br/><br/><br/>                                         | mod( x,  y)<br/><br/><br/>mod( x, float y)<br/><br/>                                                                                                                                                                                                                                                                                    | Modulo (division remainder).                                        |
-|                                                         | modf( x, out  i)                                                                                                                                                                                                                                                                                                                                           | Fractional of `x`, with `i` as integer part.                        |
-| <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/> | min( a,  b)<br/><br/><br/>min( a, float b)<br/><br/><br/>min( a,  b)<br/><br/><br/>min( a, int b)<br/><br/><br/>min( a,  b)<br/><br/><br/>min( a, uint b)<br/><br/>                                                                                     | Lowest value between `a` and `b`.                                   |
-| <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/> | max( a,  b)<br/><br/><br/>max( a, float b)<br/><br/><br/>max( a,  b)<br/><br/><br/>max( a, int b)<br/><br/><br/>max( a,  b)<br/><br/><br/>max( a, uint b)<br/><br/>                                                                                     | Highest value between `a` and `b`.                                  |
-| <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/> | clamp( x,  min,  max)<br/><br/><br/>clamp( x, float min, float max)<br/><br/><br/>clamp( x,  min,  max)<br/><br/><br/>clamp( x, int min, int max)<br/><br/><br/>clamp( x,  min,  max)<br/><br/><br/>clamp( x, uint min, uint max)<br/><br/> | Clamps `x` between `min` and `max` (inclusive).                     |
-| <br/><br/><br/><br/><br/>                               | mix( a,  b,  c)<br/><br/><br/>mix( a,  b, float c)<br/><br/><br/>mix( a,  b,  c)<br/><br/>                                                                                                                                                                                                                          | Linear interpolate between `a` and `b` by `c`.                      |
-|                                                         | fma( a,  b,  c)                                                                                                                                                                                                                                                                                                                                             | Fused multiply-add operation: `(a * b + c)`                         |
-| <br/><br/><br/>                                         | step( a,  b)<br/><br/><br/>step(float a,  b)<br/><br/>                                                                                                                                                                                                                                                                                | `b < a ? 0.0 : 1.0`                                                 |
-| <br/><br/><br/>                                         | smoothstep( a,  b,  c)<br/><br/><br/>smoothstep(float a, float b,  c)<br/><br/>                                                                                                                                                                                                                                           | Hermite interpolate between `a` and `b` by `c`.                     |
-|                                                         | isnan( x)                                                                                                                                                                                                                                                                                                                                                 | Returns `true` if scalar or vector component is `NaN`.              |
-|                                                         | isinf( x)                                                                                                                                                                                                                                                                                                                                                 | Returns `true` if scalar or vector component is `INF`.              |
-|                                                         | floatBitsToInt( x)                                                                                                                                                                                                                                                                                                                               | `float` to `int` bit copying, no conversion.                        |
-|                                                         | floatBitsToUint( x)                                                                                                                                                                                                                                                                                                                             | `float` to `uint` bit copying, no conversion.                       |
-|                                                         | intBitsToFloat( x)                                                                                                                                                                                                                                                                                                                               | `int` to `float` bit copying, no conversion.                        |
-|                                                         | uintBitsToFloat( x)                                                                                                                                                                                                                                                                                                                             | `uint` to `float` bit copying, no conversion.                       |
+| Return Type | Function | Description / Return value |
+|---|---|---|
+| vec_type | pow(vec_type x, vec_type y) | Power (undefined if `x < 0` or if `x == 0` and `y <= 0`). |
+| vec_type | exp(vec_type x) | Base-e exponential. |
+| vec_type | exp2(vec_type x) | Base-2 exponential. |
+| vec_type | log(vec_type x) | Natural (base-e) logarithm. |
+| vec_type | log2(vec_type x) | Base-2 logarithm. |
+| vec_type | sqrt(vec_type x) | Square root. |
+| vec_type | inversesqrt(vec_type x) | Inverse square root. |
+| vec_type<br/><br/><br/>vec_int_type<br/><br/> | abs(vec_type x)<br/><br/><br/>abs(vec_int_type x)<br/><br/> | Absolute value (returns positive value if negative). |
+| vec_type | sign(vec_type x) | Returns `1.0` if positive, `-1.0` if negative,<br/>`0.0` otherwise. |
+| vec_int_type | sign(vec_int_type x) | Returns `1` if positive, `-1` if negative,<br/>`0` otherwise. |
+| vec_type | floor(vec_type x) | Rounds to the integer below. |
+| vec_type | round(vec_type x) | Rounds to the nearest integer. |
+| vec_type | roundEven(vec_type x) | Rounds to the nearest even integer. |
+| vec_type | trunc(vec_type x) | Truncation. |
+| vec_type | ceil(vec_type x) | Rounds to the integer above. |
+| vec_type | fract(vec_type x) | Fractional (returns `x - floor(x)`). |
+| vec_type<br/><br/><br/>vec_type<br/><br/> | mod(vec_type x, vec_type y)<br/><br/><br/>mod(vec_type x, float y)<br/><br/> | Modulo (division remainder). |
+| vec_type | modf(vec_type x, out vec_type i) | Fractional of `x`, with `i` as integer part. |
+| vec_type<br/><br/><br/>vec_type<br/><br/><br/>vec_int_type<br/><br/><br/>vec_int_type<br/><br/><br/>vec_uint_type<br/><br/><br/>vec_uint_type<br/><br/> | min(vec_type a, vec_type b)<br/><br/><br/>min(vec_type a, float b)<br/><br/><br/>min(vec_int_type a, vec_int_type b)<br/><br/><br/>min(vec_int_type a, int b)<br/><br/><br/>min(vec_uint_type a, vec_uint_type b)<br/><br/><br/>min(vec_uint_type a, uint b)<br/><br/> | Lowest value between `a` and `b`. |
+| vec_type<br/><br/><br/>vec_type<br/><br/><br/>vec_int_type<br/><br/><br/>vec_int_type<br/><br/><br/>vec_uint_type<br/><br/><br/>vec_uint_type<br/><br/> | max(vec_type a, vec_type b)<br/><br/><br/>max(vec_type a, float b)<br/><br/><br/>max(vec_int_type a, vec_int_type b)<br/><br/><br/>max(vec_int_type a, int b)<br/><br/><br/>max(vec_uint_type a, vec_uint_type b)<br/><br/><br/>max(vec_uint_type a, uint b)<br/><br/> | Highest value between `a` and `b`. |
+| vec_type<br/><br/><br/>vec_type<br/><br/><br/>vec_int_type<br/><br/><br/>vec_int_type<br/><br/><br/>vec_uint_type<br/><br/><br/>vec_uint_type<br/><br/> | clamp(vec_type x, vec_type min, vec_type max)<br/><br/><br/>clamp(vec_type x, float min, float max)<br/><br/><br/>clamp(vec_int_type x, vec_int_type min, vec_int_type max)<br/><br/><br/>clamp(vec_int_type x, int min, int max)<br/><br/><br/>clamp(vec_uint_type x, vec_uint_type min, vec_uint_type max)<br/><br/><br/>clamp(vec_uint_type x, uint min, uint max)<br/><br/> | Clamps `x` between `min` and `max` (inclusive). |
+| vec_type<br/><br/><br/>vec_type<br/><br/><br/>vec_type<br/><br/> | mix(vec_type a, vec_type b, vec_type c)<br/><br/><br/>mix(vec_type a, vec_type b, float c)<br/><br/><br/>mix(vec_type a, vec_type b, vec_bool_type c)<br/><br/> | Linear interpolate between `a` and `b` by `c`. |
+| vec_type | fma(vec_type a, vec_type b, vec_type c) | Fused multiply-add operation: `(a * b + c)` |
+| vec_type<br/><br/><br/>vec_type<br/><br/> | step(vec_type a, vec_type b)<br/><br/><br/>step(float a, vec_type b)<br/><br/> | `b < a ? 0.0 : 1.0` |
+| vec_type<br/><br/><br/>vec_type<br/><br/> | smoothstep(vec_type a, vec_type b, vec_type c)<br/><br/><br/>smoothstep(float a, float b, vec_type c)<br/><br/> | Hermite interpolate between `a` and `b` by `c`. |
+| vec_bool_type | isnan(vec_type x) | Returns `true` if scalar or vector component is `NaN`. |
+| vec_bool_type | isinf(vec_type x) | Returns `true` if scalar or vector component is `INF`. |
+| vec_int_type | floatBitsToInt(vec_type x) | `float` to `int` bit copying, no conversion. |
+| vec_uint_type | floatBitsToUint(vec_type x) | `float` to `uint` bit copying, no conversion. |
+| vec_type | intBitsToFloat(vec_int_type x) | `int` to `float` bit copying, no conversion. |
+| vec_type | uintBitsToFloat(vec_uint_type x) | `uint` to `float` bit copying, no conversion. |
 
 ### Exponential and math function descriptions
 
- **pow**( x,  y)
+vec_type **pow**(vec_type x, vec_type y)
 
 > Component-wise Function.
 
@@ -376,7 +376,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **exp**( x)
+vec_type **exp**(vec_type x)
 
 > Component-wise Function.
 
@@ -393,7 +393,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **exp2**( x)
+vec_type **exp2**(vec_type x)
 
 > Component-wise Function.
 
@@ -410,7 +410,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **log**( x)
+vec_type **log**(vec_type x)
 
 > Component-wise Function.
 
@@ -426,7 +426,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **log2**( x)
+vec_type **log2**(vec_type x)
 
 > Component-wise Function.
 
@@ -442,7 +442,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **sqrt**( x)
+vec_type **sqrt**(vec_type x)
 
 > Component-wise Function.
 
@@ -458,7 +458,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **inversesqrt**( x)
+vec_type **inversesqrt**(vec_type x)
 
 > Component-wise Function.
 
@@ -474,9 +474,9 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **abs**( x)
+vec_type **abs**(vec_type x)
 
- **abs**( x)
+vec_int_type **abs**(vec_int_type x)
 
 > Component-wise Function.
 
@@ -491,9 +491,9 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **sign**( x)
+vec_type **sign**(vec_type x)
 
- **sign**( x)
+vec_int_type **sign**(vec_int_type x)
 
 > Component-wise Function.
 
@@ -508,7 +508,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **floor**( x)
+vec_type **floor**(vec_type x)
 
 > Component-wise Function.
 
@@ -523,7 +523,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **round**( x)
+vec_type **round**(vec_type x)
 
 > Component-wise Function.
 
@@ -543,7 +543,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **roundEven**( x)
+vec_type **roundEven**(vec_type x)
 
 > Component-wise Function.
 
@@ -560,7 +560,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **trunc**( x)
+vec_type **trunc**(vec_type x)
 
 > Component-wise Function.
 
@@ -576,7 +576,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **ceil**( x)
+vec_type **ceil**(vec_type x)
 
 > Component-wise Function.
 
@@ -591,7 +591,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **fract**( x)
+vec_type **fract**(vec_type x)
 
 > Component-wise Function.
 
@@ -608,9 +608,9 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **mod**( x,  y)
+vec_type **mod**(vec_type x, vec_type y)
 
- **mod**( x, float y)
+vec_type **mod**(vec_type x, float y)
 
 > Component-wise Function.
 
@@ -628,7 +628,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **modf**( x, out  i)
+vec_type **modf**(vec_type x, out vec_type i)
 
 > Component-wise Function.
 
@@ -648,17 +648,17 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **min**( a,  b)
+vec_type **min**(vec_type a, vec_type b)
 
- **min**( a, float b)
+vec_type **min**(vec_type a, float b)
 
- **min**( a,  b)
+vec_int_type **min**(vec_int_type a, vec_int_type b)
 
- **min**( a, int b)
+vec_int_type **min**(vec_int_type a, int b)
 
- **min**( a,  b)
+vec_uint_type **min**(vec_uint_type a, vec_uint_type b)
 
- **min**( a, uint b)
+vec_uint_type **min**(vec_uint_type a, uint b)
 
 > Component-wise Function.
 
@@ -677,17 +677,17 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **max**( a,  b)
+vec_type **max**(vec_type a, vec_type b)
 
- **max**( a, float b)
+vec_type **max**(vec_type a, float b)
 
- **max**( a,  b)
+vec_uint_type **max**(vec_uint_type a, vec_uint_type b)
 
- **max**( a, uint b)
+vec_uint_type **max**(vec_uint_type a, uint b)
 
- **max**( a,  b)
+vec_int_type **max**(vec_int_type a, vec_int_type b)
 
- **max**( a, int b)
+vec_int_type **max**(vec_int_type a, int b)
 
 > Component-wise Function.
 
@@ -706,17 +706,17 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **clamp**( x,  minVal,  maxVal)
+vec_type **clamp**(vec_type x, vec_type minVal, vec_type maxVal)
 
- **clamp**( x, float minVal, float maxVal)
+vec_type **clamp**(vec_type x, float minVal, float maxVal)
 
- **clamp**( x,  minVal,  maxVal)
+vec_int_type **clamp**(vec_int_type x, vec_int_type minVal, vec_int_type maxVal)
 
- **clamp**( x, int minVal, int maxVal)
+vec_int_type **clamp**(vec_int_type x, int minVal, int maxVal)
 
- **clamp**( x,  minVal,  maxVal)
+vec_uint_type **clamp**(vec_uint_type x, vec_uint_type minVal, vec_uint_type maxVal)
 
- **clamp**( x, uint minVal, uint maxVal)
+vec_uint_type **clamp**(vec_uint_type x, uint minVal, uint maxVal)
 
 > Component-wise Function.
 
@@ -737,9 +737,9 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **mix**( a,  b,  c)
+vec_type **mix**(vec_type a, vec_type b, vec_type c)
 
- **mix**( a,  b, float c)
+vec_type **mix**(vec_type a, vec_type b, float c)
 
 > Component-wise Function.
 
@@ -747,7 +747,7 @@ documentation. Modification history for this page can be found on
 
 > Computed as `a * (1 - c) + b * c`.
 
-> Equivalent to [lerp()](../../../classes/class_@globalscope.md#class-globalscope-method-lerp) in GDScript.
+> Equivalent to lerp() in GDScript.
 
 > * **param a:**
 >   The start of the range in which to interpolate.
@@ -762,7 +762,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **mix**( a,  b,  c)
+vec_type **mix**(vec_type a, vec_type b, vec_bool_type c)
 
 > Selects either value `a` or value `b` based on the value of `c`.
 > For a component of `c` that is false, the corresponding component of `a` is returned.
@@ -785,7 +785,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **fma**( a,  b,  c)
+vec_type **fma**(vec_type a, vec_type b, vec_type c)
 
 > Component-wise Function.
 
@@ -813,9 +813,9 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **step**( a,  b)
+vec_type **step**(vec_type a, vec_type b)
 
- **step**(float a,  b)
+vec_type **step**(float a, vec_type b)
 
 > Component-wise Function.
 
@@ -835,9 +835,9 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **smoothstep**( a,  b,  c)
+vec_type **smoothstep**(vec_type a, vec_type b, vec_type c)
 
- **smoothstep**(float a, float b,  c)
+vec_type **smoothstep**(float a, float b, vec_type c)
 
 > Component-wise Function.
 
@@ -867,7 +867,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **isnan**( x)
+vec_bool_type **isnan**(vec_type x)
 
 > Component-wise Function.
 
@@ -883,7 +883,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **isinf**( x)
+vec_bool_type **isinf**(vec_type x)
 
 > Component-wise Function.
 
@@ -899,7 +899,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **floatBitsToInt**( x)
+vec_int_type **floatBitsToInt**(vec_type x)
 
 > Component-wise Function.
 
@@ -916,7 +916,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **floatBitsToUint**( x)
+vec_uint_type **floatBitsToUint**(vec_type x)
 
 > Component-wise Function.
 
@@ -933,7 +933,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **intBitsToFloat**( x)
+vec_type **intBitsToFloat**(vec_int_type x)
 
 > Component-wise Function.
 
@@ -953,7 +953,7 @@ documentation. Modification history for this page can be found on
 
 ---
 
- **uintBitsToFloat**( x)
+vec_type **uintBitsToFloat**(vec_uint_type x)
 
 > Component-wise Function.
 
@@ -975,24 +975,25 @@ documentation. Modification history for this page can be found on
 
 ## Geometric functions
 
-| float   | length( x)                          | Vector length.                                     |
-|---------|------------------------------------------------------------|----------------------------------------------------|
-| float   | distance( a,  b)                  | Distance between vectors i.e `length(a - b)`.      |
-| float   | dot( a,  b)                            | Dot product.                                       |
-| vec3    | cross(vec3 a, vec3 b)                | Cross product.                                     |
-|         | normalize( x)                    | Normalize to unit length.                          |
-| vec3    | reflect(vec3 I, vec3 N)            | Reflect.                                           |
-| vec3    | refract(vec3 I, vec3 N, float eta) | Refract.                                           |
-|         | faceforward( N,  I,  Nref)     | If `dot(Nref, I)` < 0, return `N`, otherwise `-N`. |
-|         | matrixCompMult( x,  y)      | Matrix component multiplication.                   |
-|         | outerProduct( column,  row)   | Matrix outer product.                              |
-|         | transpose( m)                    | Transpose matrix.                                  |
-| float   | determinant( m)                | Matrix determinant.                                |
-|         | inverse( m)                        | Inverse matrix.                                    |
+| | | |
+|---|---|---|
+| float | length(vec_type x) | Vector length. |
+| float | distance(vec_type a, vec_type b) | Distance between vectors i.e `length(a - b)`. |
+| float | dot(vec_type a, vec_type b) | Dot product. |
+| vec3 | cross(vec3 a, vec3 b) | Cross product. |
+| vec_type | normalize(vec_type x) | Normalize to unit length. |
+| vec3 | reflect(vec3 I, vec3 N) | Reflect. |
+| vec3 | refract(vec3 I, vec3 N, float eta) | Refract. |
+| vec_type | faceforward(vec_type N, vec_type I, vec_type Nref) | If `dot(Nref, I)` < 0, return `N`, otherwise `-N`. |
+| mat_type | matrixCompMult(mat_type x, mat_type y) | Matrix component multiplication. |
+| mat_type | outerProduct(vec_type column, vec_type row) | Matrix outer product. |
+| mat_type | transpose(mat_type m) | Transpose matrix. |
+| float | determinant(mat_type m) | Matrix determinant. |
+| mat_type | inverse(mat_type m) | Inverse matrix. |
 
 ### Geometric function descriptions
 
-float **length**( x)
+float **length**(vec_type x)
 
 > Returns the length of the vector.
 > ie. `sqrt(x[0] * x[0] + x[1] * x[1] + ... + x[n] * x[n])`
@@ -1006,7 +1007,7 @@ float **length**( x)
 
 ---
 
-float **distance**( a,  b)
+float **distance**(vec_type a, vec_type b)
 
 > Returns the distance between the two points a and b.
 
@@ -1023,7 +1024,7 @@ float **distance**( a,  b)
 
 ---
 
-float **dot**( a,  b)
+float **dot**(vec_type a, vec_type b)
 
 > Returns the dot product of two vectors, `a` and `b`.
 > i.e., `a.x * b.x + a.y * b.y + ...`
@@ -1060,7 +1061,7 @@ vec3 **cross**(vec3 a, vec3 b)
 
 ---
 
- **normalize**( x)
+vec_type **normalize**(vec_type x)
 
 > Returns a vector with the same direction as `x` but with length `1.0`.
 
@@ -1125,7 +1126,7 @@ vec3 **refract**(vec3 I, vec3 N, float eta)
 
 ---
 
- **faceforward**( N,  I,  Nref)
+vec_type **faceforward**(vec_type N, vec_type I, vec_type Nref)
 
 > Returns a vector pointing in the same direction as another.
 
@@ -1145,7 +1146,7 @@ vec3 **refract**(vec3 I, vec3 N, float eta)
 
 ---
 
- **matrixCompMult**( x,  y)
+mat_type **matrixCompMult**(mat_type x, mat_type y)
 
 > Perform a component-wise multiplication of two matrices.
 
@@ -1164,7 +1165,7 @@ vec3 **refract**(vec3 I, vec3 N, float eta)
 
 ---
 
- **outerProduct**( column,  row)
+mat_type **outerProduct**(vec_type column, vec_type row)
 
 > Calculate the outer product of a pair of vectors.
 
@@ -1183,7 +1184,7 @@ vec3 **refract**(vec3 I, vec3 N, float eta)
 
 ---
 
- **transpose**( m)
+mat_type **transpose**(mat_type m)
 
 > Calculate the transpose of a matrix.
 
@@ -1196,7 +1197,7 @@ vec3 **refract**(vec3 I, vec3 N, float eta)
 
 ---
 
-float **determinant**( m)
+float **determinant**(mat_type m)
 
 > Calculate the determinant of a matrix.
 
@@ -1209,7 +1210,7 @@ float **determinant**( m)
 
 ---
 
- **inverse**( m)
+mat_type **inverse**(mat_type m)
 
 > Calculate the inverse of a matrix.
 
@@ -1226,20 +1227,21 @@ float **determinant**( m)
 
 ## Comparison functions
 
-|      | lessThan( x,  y)                  | Bool vector comparison on < int/uint/float vectors.     |
-|------|------------------------------------------------------------|---------------------------------------------------------|
-|      | greaterThan( x,  y)            | Bool vector comparison on > int/uint/float vectors.     |
-|      | lessThanEqual( x,  y)        | Bool vector comparison on <= int/uint/float vectors.    |
-|      | greaterThanEqual(  x,  y) | Bool vector comparison on >= int/uint/float vectors.    |
-|      | equal( x,  y)                        | Bool vector comparison on == int/uint/float vectors.    |
-|      | notEqual( x,  y)                  | Bool vector comparison on != int/uint/float vectors.    |
-| bool | any( x)                                | `true` if any component is `true`, `false` otherwise.   |
-| bool | all( x)                                | `true` if all components are `true`, `false` otherwise. |
-|      | not( x)                                | Invert boolean vector.                                  |
+| | | |
+|---|---|---|
+| vec_bool_type | lessThan(vec_type x, vec_type y) | Bool vector comparison on < int/uint/float vectors. |
+| vec_bool_type | greaterThan(vec_type x, vec_type y) | Bool vector comparison on > int/uint/float vectors. |
+| vec_bool_type | lessThanEqual(vec_type x, vec_type y) | Bool vector comparison on <= int/uint/float vectors. |
+| vec_bool_type | greaterThanEqual( vec_type x, vec_type y) | Bool vector comparison on >= int/uint/float vectors. |
+| vec_bool_type | equal(vec_type x, vec_type y) | Bool vector comparison on == int/uint/float vectors. |
+| vec_bool_type | notEqual(vec_type x, vec_type y) | Bool vector comparison on != int/uint/float vectors. |
+| bool | any(vec_bool_type x) | `true` if any component is `true`, `false` otherwise. |
+| bool | all(vec_bool_type x) | `true` if all components are `true`, `false` otherwise. |
+| vec_bool_type | not(vec_bool_type x) | Invert boolean vector. |
 
 ### Comparison function descriptions
 
- **lessThan**( x,  y)
+vec_bool_type **lessThan**(vec_type x, vec_type y)
 
 > Performs a component-wise less-than comparison of two vectors.
 
@@ -1254,7 +1256,7 @@ float **determinant**( m)
 
 ---
 
- **greaterThan**( x,  y)
+vec_bool_type **greaterThan**(vec_type x, vec_type y)
 
 > Performs a component-wise greater-than comparison of two vectors.
 
@@ -1269,7 +1271,7 @@ float **determinant**( m)
 
 ---
 
- **lessThanEqual**( x,  y)
+vec_bool_type **lessThanEqual**(vec_type x, vec_type y)
 
 > Performs a component-wise less-than-or-equal comparison of two vectors.
 
@@ -1284,7 +1286,7 @@ float **determinant**( m)
 
 ---
 
- **greaterThanEqual**( x,  y)
+vec_bool_type **greaterThanEqual**(vec_type x, vec_type y)
 
 > Performs a component-wise greater-than-or-equal comparison of two vectors.
 
@@ -1299,7 +1301,7 @@ float **determinant**( m)
 
 ---
 
- **equal**( x,  y)
+vec_bool_type **equal**(vec_type x, vec_type y)
 
 > Performs a component-wise equal-to comparison of two vectors.
 
@@ -1314,7 +1316,7 @@ float **determinant**( m)
 
 ---
 
- **notEqual**( x,  y)
+vec_bool_type **notEqual**(vec_type x, vec_type y)
 
 > Performs a component-wise not-equal-to comparison of two vectors.
 
@@ -1329,7 +1331,7 @@ float **determinant**( m)
 
 ---
 
-bool **any**( x)
+bool **any**(vec_bool_type x)
 
 > Returns `true` if any element of a boolean vector is `true`, `false` otherwise.
 
@@ -1355,7 +1357,7 @@ bool **any**( x)
 
 ---
 
-bool **all**( x)
+bool **all**(vec_bool_type x)
 
 > Returns `true` if all elements of a boolean vector are `true`, `false` otherwise.
 
@@ -1383,7 +1385,7 @@ bool **all**( x)
 
 ---
 
- **not**( x)
+vec_bool_type **not**(vec_bool_type x)
 
 > Logically invert a boolean vector.
 
@@ -1398,39 +1400,40 @@ bool **all**( x)
 
 ## Texture functions
 
-| ivec2<br/><br/><br/>ivec2<br/><br/><br/>ivec2<br/><br/><br/>ivec3<br/><br/><br/>ivec3<br/><br/>   | textureSize( s, int lod)<br/><br/><br/>textureSize(samplerCube s, int lod)<br/><br/><br/>textureSize(samplerCubeArray s, int lod)<br/><br/><br/>textureSize( s, int lod)<br/><br/><br/>textureSize( s, int lod)<br/><br/>                                                                                                                                | Get the size of a texture.<br/><br/>For performance reasons, this function should be avoided as it<br/>always performs a full texture read. When possible, you should pass<br/>the texture size as a uniform instead.   |
-|---------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| vec2<br/><br/><br/>vec3<br/><br/><br/>vec2<br/><br/><br/>vec2<br/><br/>                           | textureQueryLod( s, vec2 p)<br/><br/><br/>textureQueryLod( s, vec2 p)<br/><br/><br/>textureQueryLod( s, vec3 p)<br/><br/><br/>textureQueryLod(samplerCube s, vec3 p)<br/><br/>                                                                                                                                                                                       | Compute the level-of-detail that would be used to sample from a<br/>texture.                                                                                                                                            |
-| int<br/><br/><br/>int<br/><br/><br/>int<br/><br/><br/>int<br/><br/>                               | textureQueryLevels( s)<br/><br/><br/>textureQueryLevels( s)<br/><br/><br/>textureQueryLevels( s)<br/><br/><br/>textureQueryLevels(samplerCube s)<br/><br/>                                                                                                                                                                                               | Get the number of accessible mipmap levels of a texture.                                                                                                                                                                |
-| <br/><br/><br/><br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/>                | texture( s, vec2 p [, float bias] )<br/><br/><br/>texture( s, vec3 p [, float bias] )<br/><br/><br/>texture( s, vec3 p [, float bias] )<br/><br/><br/>texture(samplerCube s, vec3 p [, float bias] )<br/><br/><br/>texture(samplerCubeArray s, vec4 p [, float bias] )<br/><br/><br/>texture(samplerExternalOES s, vec2 p [, float bias] )<br/><br/> | Performs a texture read.                                                                                                                                                                                                |
-| <br/><br/><br/><br/><br/>                                                                         | textureProj( s, vec3 p [, float bias] )<br/><br/><br/>textureProj( s, vec4 p [, float bias] )<br/><br/><br/>textureProj( s, vec4 p [, float bias] )<br/><br/>                                                                                                                                                                                                                                                    | Performs a texture read with projection.                                                                                                                                                                                |
-| <br/><br/><br/><br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/>                                   | textureLod( s, vec2 p, float lod)<br/><br/><br/>textureLod( s, vec3 p, float lod)<br/><br/><br/>textureLod( s, vec3 p, float lod)<br/><br/><br/>textureLod(samplerCube s, vec3 p, float lod)<br/><br/><br/>textureLod(samplerCubeArray s, vec4 p, float lod)<br/><br/>                                                                                        | Performs a texture read at custom mipmap.                                                                                                                                                                               |
-| <br/><br/><br/><br/><br/>                                                                         | textureProjLod( s, vec3 p, float lod)<br/><br/><br/>textureProjLod( s, vec4 p, float lod)<br/><br/><br/>textureProjLod( s, vec4 p, float lod)<br/><br/>                                                                                                                                                                                                                                                 | Performs a texture read with projection/LOD.                                                                                                                                                                            |
-| <br/><br/><br/><br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/>                                   | textureGrad( s, vec2 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureGrad( s, vec3 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureGrad( s, vec3 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureGrad(samplerCube s, vec3 p, vec3 dPdx, vec3 dPdy)<br/><br/><br/>textureGrad(samplerCubeArray s, vec3 p, vec3 dPdx, vec3 dPdy)<br/><br/>                       | Performs a texture read with explicit gradients.                                                                                                                                                                        |
-| <br/><br/><br/><br/><br/>                                                                         | textureProjGrad( s, vec3 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureProjGrad( s, vec4 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureProjGrad( s, vec4 p, vec3 dPdx, vec3 dPdy)<br/><br/>                                                                                                                                                                                                          | Performs a texture read with projection/LOD and with explicit                                                                                                                                                           |
-| <br/><br/><br/><br/><br/>                                                                         | texelFetch( s, ivec2 p, int lod)<br/><br/><br/>texelFetch( s, ivec3 p, int lod)<br/><br/><br/>texelFetch( s, ivec3 p, int lod)<br/><br/>                                                                                                                                                                                                                                                                            | Fetches a single texel using integer coordinates.                                                                                                                                                                       |
-| <br/><br/><br/><br/>vec4<br/><br/>                                                                | textureGather( s, vec2 p [, int comps] )<br/><br/><br/>textureGather( s, vec3 p [, int comps] )<br/><br/><br/>textureGather(samplerCube s, vec3 p [, int comps] )<br/><br/>                                                                                                                                                                                                                                | Gathers four texels from a texture.                                                                                                                                                                                     |
-|                                                                                                   | dFdx( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Derivative with respect to `x` window coordinate,<br/>automatic granularity.                                                                                                                                            |
-|                                                                                                   | dFdxCoarse( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Derivative with respect to `x` window coordinate,<br/>course granularity.<br/><br/>Not available when using the Compatibility renderer.                                                                                 |
-|                                                                                                   | dFdxFine( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Derivative with respect to `x` window coordinate,<br/>fine granularity.<br/><br/>Not available when using the Compatibility renderer.                                                                                   |
-|                                                                                                   | dFdy( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Derivative with respect to `y` window coordinate,<br/>automatic granularity.                                                                                                                                            |
-|                                                                                                   | dFdyCoarse( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Derivative with respect to `y` window coordinate,<br/>course granularity.<br/><br/>Not available when using the Compatibility renderer.                                                                                 |
-|                                                                                                   | dFdyFine( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Derivative with respect to `y` window coordinate,<br/>fine granularity.<br/><br/>Not available when using the Compatibility renderer.                                                                                   |
-|                                                                                                   | fwidth( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Sum of absolute derivative in `x` and `y`.                                                                                                                                                                              |
-|                                                                                                   | fwidthCoarse( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Sum of absolute derivative in `x` and `y`.<br/><br/>Not available when using the Compatibility renderer.                                                                                                                |
-|                                                                                                   | fwidthFine( p)                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Sum of absolute derivative in `x` and `y`.<br/><br/>Not available when using the Compatibility renderer.                                                                                                                |
+| | | |
+|---|---|---|
+| ivec2<br/><br/><br/>ivec2<br/><br/><br/>ivec2<br/><br/><br/>ivec3<br/><br/><br/>ivec3<br/><br/> | textureSize(gsampler2D s, int lod)<br/><br/><br/>textureSize(samplerCube s, int lod)<br/><br/><br/>textureSize(samplerCubeArray s, int lod)<br/><br/><br/>textureSize(gsampler2DArray s, int lod)<br/><br/><br/>textureSize(gsampler3D s, int lod)<br/><br/> | Get the size of a texture.<br/><br/>For performance reasons, this function should be avoided as it<br/>always performs a full texture read. When possible, you should pass<br/>the texture size as a uniform instead. |
+| vec2<br/><br/><br/>vec3<br/><br/><br/>vec2<br/><br/><br/>vec2<br/><br/> | textureQueryLod(gsampler2D s, vec2 p)<br/><br/><br/>textureQueryLod(gsampler2DArray s, vec2 p)<br/><br/><br/>textureQueryLod(gsampler3D s, vec3 p)<br/><br/><br/>textureQueryLod(samplerCube s, vec3 p)<br/><br/> | Compute the level-of-detail that would be used to sample from a<br/>texture. |
+| int<br/><br/><br/>int<br/><br/><br/>int<br/><br/><br/>int<br/><br/> | textureQueryLevels(gsampler2D s)<br/><br/><br/>textureQueryLevels(gsampler2DArray s)<br/><br/><br/>textureQueryLevels(gsampler3D s)<br/><br/><br/>textureQueryLevels(samplerCube s)<br/><br/> | Get the number of accessible mipmap levels of a texture. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/> | texture(gsampler2D s, vec2 p [, float bias] )<br/><br/><br/>texture(gsampler2DArray s, vec3 p [, float bias] )<br/><br/><br/>texture(gsampler3D s, vec3 p [, float bias] )<br/><br/><br/>texture(samplerCube s, vec3 p [, float bias] )<br/><br/><br/>texture(samplerCubeArray s, vec4 p [, float bias] )<br/><br/><br/>texture(samplerExternalOES s, vec2 p [, float bias] )<br/><br/> | Performs a texture read. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/> | textureProj(gsampler2D s, vec3 p [, float bias] )<br/><br/><br/>textureProj(gsampler2D s, vec4 p [, float bias] )<br/><br/><br/>textureProj(gsampler3D s, vec4 p [, float bias] )<br/><br/> | Performs a texture read with projection. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/> | textureLod(gsampler2D s, vec2 p, float lod)<br/><br/><br/>textureLod(gsampler2DArray s, vec3 p, float lod)<br/><br/><br/>textureLod(gsampler3D s, vec3 p, float lod)<br/><br/><br/>textureLod(samplerCube s, vec3 p, float lod)<br/><br/><br/>textureLod(samplerCubeArray s, vec4 p, float lod)<br/><br/> | Performs a texture read at custom mipmap. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/> | textureProjLod(gsampler2D s, vec3 p, float lod)<br/><br/><br/>textureProjLod(gsampler2D s, vec4 p, float lod)<br/><br/><br/>textureProjLod(gsampler3D s, vec4 p, float lod)<br/><br/> | Performs a texture read with projection/LOD. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>vec4<br/><br/><br/>vec4<br/><br/> | textureGrad(gsampler2D s, vec2 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureGrad(gsampler2DArray s, vec3 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureGrad(gsampler3D s, vec3 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureGrad(samplerCube s, vec3 p, vec3 dPdx, vec3 dPdy)<br/><br/><br/>textureGrad(samplerCubeArray s, vec3 p, vec3 dPdx, vec3 dPdy)<br/><br/> | Performs a texture read with explicit gradients. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/> | textureProjGrad(gsampler2D s, vec3 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureProjGrad(gsampler2D s, vec4 p, vec2 dPdx, vec2 dPdy)<br/><br/><br/>textureProjGrad(gsampler3D s, vec4 p, vec3 dPdx, vec3 dPdy)<br/><br/> | Performs a texture read with projection/LOD and with explicit |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>gvec4_type<br/><br/> | texelFetch(gsampler2D s, ivec2 p, int lod)<br/><br/><br/>texelFetch(gsampler2DArray s, ivec3 p, int lod)<br/><br/><br/>texelFetch(gsampler3D s, ivec3 p, int lod)<br/><br/> | Fetches a single texel using integer coordinates. |
+| gvec4_type<br/><br/><br/>gvec4_type<br/><br/><br/>vec4<br/><br/> | textureGather(gsampler2D s, vec2 p [, int comps] )<br/><br/><br/>textureGather(gsampler2DArray s, vec3 p [, int comps] )<br/><br/><br/>textureGather(samplerCube s, vec3 p [, int comps] )<br/><br/> | Gathers four texels from a texture. |
+| vec_type | dFdx(vec_type p) | Derivative with respect to `x` window coordinate,<br/>automatic granularity. |
+| vec_type | dFdxCoarse(vec_type p) | Derivative with respect to `x` window coordinate,<br/>course granularity.<br/><br/>Not available when using the Compatibility renderer. |
+| vec_type | dFdxFine(vec_type p) | Derivative with respect to `x` window coordinate,<br/>fine granularity.<br/><br/>Not available when using the Compatibility renderer. |
+| vec_type | dFdy(vec_type p) | Derivative with respect to `y` window coordinate,<br/>automatic granularity. |
+| vec_type | dFdyCoarse(vec_type p) | Derivative with respect to `y` window coordinate,<br/>course granularity.<br/><br/>Not available when using the Compatibility renderer. |
+| vec_type | dFdyFine(vec_type p) | Derivative with respect to `y` window coordinate,<br/>fine granularity.<br/><br/>Not available when using the Compatibility renderer. |
+| vec_type | fwidth(vec_type p) | Sum of absolute derivative in `x` and `y`. |
+| vec_type | fwidthCoarse(vec_type p) | Sum of absolute derivative in `x` and `y`.<br/><br/>Not available when using the Compatibility renderer. |
+| vec_type | fwidthFine(vec_type p) | Sum of absolute derivative in `x` and `y`.<br/><br/>Not available when using the Compatibility renderer. |
 
 ### Texture function descriptions
 
-ivec2 **textureSize**( s, int lod)
+ivec2 **textureSize**(gsampler2D s, int lod)
 
 ivec2 **textureSize**(samplerCube s, int lod)
 
 ivec2 **textureSize**(samplerCubeArray s, int lod)
 
-ivec3 **textureSize**( s, int lod)
+ivec3 **textureSize**(gsampler2DArray s, int lod)
 
-ivec3 **textureSize**( s, int lod)
+ivec3 **textureSize**(gsampler3D s, int lod)
 
 > Retrieves the dimensions of a level of a texture.
 
@@ -1451,11 +1454,11 @@ ivec3 **textureSize**( s, int lod)
 
 ---
 
-vec2 **textureQueryLod**( s, vec2 p)
+vec2 **textureQueryLod**(gsampler2D s, vec2 p)
 
-vec2 **textureQueryLod**( s, vec2 p)
+vec2 **textureQueryLod**(gsampler2DArray s, vec2 p)
 
-vec2 **textureQueryLod**( s, vec3 p)
+vec2 **textureQueryLod**(gsampler3D s, vec3 p)
 
 vec2 **textureQueryLod**(samplerCube s, vec3 p)
 
@@ -1481,11 +1484,11 @@ vec2 **textureQueryLod**(samplerCube s, vec3 p)
 
 ---
 
-int **textureQueryLevels**( s)
+int **textureQueryLevels**(gsampler2D s)
 
-int **textureQueryLevels**( s)
+int **textureQueryLevels**(gsampler2DArray s)
 
-int **textureQueryLevels**( s)
+int **textureQueryLevels**(gsampler3D s)
 
 int **textureQueryLevels**(samplerCube s)
 
@@ -1502,11 +1505,11 @@ int **textureQueryLevels**(samplerCube s)
 
 ---
 
- **texture**( s, vec2 p [, float bias] )
+gvec4_type **texture**(gsampler2D s, vec2 p [, float bias] )
 
- **texture**( s, vec3 p [, float bias] )
+gvec4_type **texture**(gsampler2DArray s, vec3 p [, float bias] )
 
- **texture**( s, vec3 p [, float bias] )
+gvec4_type **texture**(gsampler3D s, vec3 p [, float bias] )
 
 vec4 **texture**(samplerCube s, vec3 p [, float bias] )
 
@@ -1537,11 +1540,11 @@ vec4 **texture**(samplerExternalOES s, vec2 p [, float bias] )
 
 ---
 
- **textureProj**( s, vec3 p [, float bias] )
+gvec4_type **textureProj**(gsampler2D s, vec3 p [, float bias] )
 
- **textureProj**( s, vec4 p [, float bias] )
+gvec4_type **textureProj**(gsampler2D s, vec4 p [, float bias] )
 
- **textureProj**( s, vec4 p [, float bias] )
+gvec4_type **textureProj**(gsampler3D s, vec4 p [, float bias] )
 
 > Perform a texture lookup with projection.
 
@@ -1562,11 +1565,11 @@ vec4 **texture**(samplerExternalOES s, vec2 p [, float bias] )
 
 ---
 
- **textureLod**( s, vec2 p, float lod)
+gvec4_type **textureLod**(gsampler2D s, vec2 p, float lod)
 
- **textureLod**( s, vec3 p, float lod)
+gvec4_type **textureLod**(gsampler2DArray s, vec3 p, float lod)
 
- **textureLod**( s, vec3 p, float lod)
+gvec4_type **textureLod**(gsampler3D s, vec3 p, float lod)
 
 vec4 **textureLod**(samplerCube s, vec3 p, float lod)
 
@@ -1594,11 +1597,11 @@ vec4 **textureLod**(samplerCubeArray s, vec4 p, float lod)
 
 ---
 
- **textureProjLod**( s, vec3 p, float lod)
+gvec4_type **textureProjLod**(gsampler2D s, vec3 p, float lod)
 
- **textureProjLod**( s, vec4 p, float lod)
+gvec4_type **textureProjLod**(gsampler2D s, vec4 p, float lod)
 
- **textureProjLod**( s, vec4 p, float lod)
+gvec4_type **textureProjLod**(gsampler3D s, vec4 p, float lod)
 
 > Performs a texture lookup with projection from an explicitly specified level-of-detail.
 
@@ -1621,11 +1624,11 @@ vec4 **textureLod**(samplerCubeArray s, vec4 p, float lod)
 
 ---
 
- **textureGrad**( s, vec2 p, vec2 dPdx, vec2 dPdy)
+gvec4_type **textureGrad**(gsampler2D s, vec2 p, vec2 dPdx, vec2 dPdy)
 
- **textureGrad**( s, vec3 p, vec2 dPdx, vec2 dPdy)
+gvec4_type **textureGrad**(gsampler2DArray s, vec3 p, vec2 dPdx, vec2 dPdy)
 
- **textureGrad**( s, vec3 p, vec2 dPdx, vec2 dPdy)
+gvec4_type **textureGrad**(gsampler3D s, vec3 p, vec2 dPdx, vec2 dPdy)
 
 vec4 **textureGrad**(samplerCube s, vec3 p, vec3 dPdx, vec3 dPdy)
 
@@ -1656,11 +1659,11 @@ vec4 **textureGrad**(samplerCubeArray s, vec3 p, vec3 dPdx, vec3 dPdy)
 
 ---
 
- **textureProjGrad**( s, vec3 p, vec2 dPdx, vec2 dPdy)
+gvec4_type **textureProjGrad**(gsampler2D s, vec3 p, vec2 dPdx, vec2 dPdy)
 
- **textureProjGrad**( s, vec4 p, vec2 dPdx, vec2 dPdy)
+gvec4_type **textureProjGrad**(gsampler2D s, vec4 p, vec2 dPdx, vec2 dPdy)
 
- **textureProjGrad**( s, vec4 p, vec3 dPdx, vec3 dPdy)
+gvec4_type **textureProjGrad**(gsampler3D s, vec4 p, vec3 dPdx, vec3 dPdy)
 
 > Perform a texture lookup with projection and explicit gradients.
 
@@ -1682,11 +1685,11 @@ vec4 **textureGrad**(samplerCubeArray s, vec3 p, vec3 dPdx, vec3 dPdy)
 
 ---
 
- **texelFetch**( s, ivec2 p, int lod)
+gvec4_type **texelFetch**(gsampler2D s, ivec2 p, int lod)
 
- **texelFetch**( s, ivec3 p, int lod)
+gvec4_type **texelFetch**(gsampler2DArray s, ivec3 p, int lod)
 
- **texelFetch**( s, ivec3 p, int lod)
+gvec4_type **texelFetch**(gsampler3D s, ivec3 p, int lod)
 
 > Performs a lookup of a single texel from texture coordinate `p` in the texture bound to sampler.
 
@@ -1703,9 +1706,9 @@ vec4 **textureGrad**(samplerCubeArray s, vec3 p, vec3 dPdx, vec3 dPdy)
 
 ---
 
- **textureGather**( s, vec2 p [, int comps] )
+gvec4_type **textureGather**(gsampler2D s, vec2 p [, int comps] )
 
- **textureGather**( s, vec3 p [, int comps] )
+gvec4_type **textureGather**(gsampler2DArray s, vec3 p [, int comps] )
 
 vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
@@ -1733,7 +1736,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **dFdx**( p)
+vec_type **dFdx**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1760,7 +1763,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **dFdxCoarse**( p)
+vec_type **dFdxCoarse**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1791,7 +1794,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **dFdxFine**( p)
+vec_type **dFdxFine**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1817,7 +1820,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **dFdy**( p)
+vec_type **dFdy**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1844,7 +1847,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **dFdyCoarse**( p)
+vec_type **dFdyCoarse**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1871,7 +1874,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **dFdyFine**( p)
+vec_type **dFdyFine**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1896,7 +1899,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **fwidth**( p)
+vec_type **fwidth**(vec_type p)
 
 > Returns the sum of the absolute value of derivatives in x and y.
 
@@ -1913,7 +1916,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **fwidthCoarse**( p)
+vec_type **fwidthCoarse**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1934,7 +1937,7 @@ vec4 **textureGather**(samplerCube s, vec3 p [, int comps] )
 
 ---
 
- **fwidthFine**( p)
+vec_type **fwidthFine**(vec_type p)
 
 > #### NOTE
 > Available only in the fragment shader.
@@ -1962,12 +1965,13 @@ then pack those integers into a single 32bit unsigned integer. The 'unpack'
 functions perform the opposite operation, returning the original
 floating-point numbers.
 
-| uint<br/><br/><br/>vec2<br/><br/>   | packHalf2x16(vec2 v)<br/><br/><br/>unpackHalf2x16(uint v)<br/><br/>     | Convert two 32-bit floats to 16 bit floats and pack them.                                            |
-|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| uint<br/><br/><br/>vec2<br/><br/>   | packUnorm2x16(vec2 v)<br/><br/><br/>unpackUnorm2x16(uint v)<br/><br/> | Convert two normalized (range 0..1) 32-bit floats<br/>to 16-bit unsigned ints and pack them.         |
-| uint<br/><br/><br/>vec2<br/><br/>   | packSnorm2x16(vec2 v)<br/><br/><br/>unpackSnorm2x16(uint v)<br/><br/> | Convert two signed normalized (range -1..1) 32-bit floats<br/>to 16-bit signed ints and pack them.   |
-| uint<br/><br/><br/>vec4<br/><br/>   | packUnorm4x8(vec4 v)<br/><br/><br/>unpackUnorm4x8(uint v)<br/><br/>     | Convert four normalized (range 0..1) 32-bit floats<br/>into 8-bit unsigned ints and pack them.       |
-| uint<br/><br/><br/>vec4<br/><br/>   | packSnorm4x8(vec4 v)<br/><br/><br/>unpackSnorm4x8(uint v)<br/><br/>     | Convert four signed normalized (range -1..1) 32-bit floats<br/>into 8-bit signed ints and pack them. |
+| | | |
+|---|---|---|
+| uint<br/><br/><br/>vec2<br/><br/> | packHalf2x16(vec2 v)<br/><br/><br/>unpackHalf2x16(uint v)<br/><br/> | Convert two 32-bit floats to 16 bit floats and pack them. |
+| uint<br/><br/><br/>vec2<br/><br/> | packUnorm2x16(vec2 v)<br/><br/><br/>unpackUnorm2x16(uint v)<br/><br/> | Convert two normalized (range 0..1) 32-bit floats<br/>to 16-bit unsigned ints and pack them. |
+| uint<br/><br/><br/>vec2<br/><br/> | packSnorm2x16(vec2 v)<br/><br/><br/>unpackSnorm2x16(uint v)<br/><br/> | Convert two signed normalized (range -1..1) 32-bit floats<br/>to 16-bit signed ints and pack them. |
+| uint<br/><br/><br/>vec4<br/><br/> | packUnorm4x8(vec4 v)<br/><br/><br/>unpackUnorm4x8(uint v)<br/><br/> | Convert four normalized (range 0..1) 32-bit floats<br/>into 8-bit unsigned ints and pack them. |
+| uint<br/><br/><br/>vec4<br/><br/> | packSnorm4x8(vec4 v)<br/><br/><br/>unpackSnorm4x8(uint v)<br/><br/> | Convert four signed normalized (range -1..1) 32-bit floats<br/>into 8-bit signed ints and pack them. |
 
 ### Packing and unpacking function descriptions
 
@@ -2181,22 +2185,23 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ## Bitwise functions
 
-| <br/><br/><br/>   | bitfieldExtract( value, int offset, int bits)<br/><br/><br/>bitfieldExtract( value, int offset, int bits)<br/><br/>             | Extracts a range of bits from an integer.                                     |
-|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| <br/><br/><br/>   | bitfieldInsert( base,  insert, int offset, int bits)<br/><br/><br/>bitfieldInsert( base,  insert, int offset, int bits)<br/><br/> | Insert a range of bits into an integer.                                       |
-| <br/><br/><br/>   | bitfieldReverse( value)<br/><br/><br/>bitfieldReverse( value)<br/><br/>                                                         | Reverse the order of bits in an integer.                                      |
-| <br/><br/><br/>   | bitCount( value)<br/><br/><br/>bitCount( value)<br/><br/>                                                                                     | Counts the number of 1 bits in an integer.                                    |
-| <br/><br/><br/>   | findLSB( value)<br/><br/><br/>findLSB( value)<br/><br/>                                                                                         | Find the index of the least significant bit set to 1 in an integer.           |
-| <br/><br/><br/>   | findMSB( value)<br/><br/><br/>findMSB( value)<br/><br/>                                                                                         | Find the index of the most significant bit set to 1 in an integer.            |
-| <br/><br/><br/>   | imulExtended( x,  y, out  msb, out  lsb)<br/><br/><br/>umulExtended( x,  y, out  msb, out  lsb)<br/><br/>                             | Multiplies two 32-bit numbers and produce a 64-bit result.                    |
-|                   | uaddCarry( x,  y, out  carry)                                                                                                                                         | Adds two unsigned integers and generates carry.                               |
-|                   | usubBorrow( x,  y, out  borrow)                                                                                                                                      | Subtracts two unsigned integers and generates borrow.                         |
-|                   | ldexp( x, out  exp)                                                                                                                                                       | Assemble a floating-point number from a value and exponent.                   |
-|                   | frexp( x, out  exp)                                                                                                                                                       | Splits a floating-point number (`x`) into significand integral<br/>components |
+| | | |
+|---|---|---|
+| vec_int_type<br/><br/><br/>vec_uint_type<br/><br/> | bitfieldExtract(vec_int_type value, int offset, int bits)<br/><br/><br/>bitfieldExtract(vec_uint_type value, int offset, int bits)<br/><br/> | Extracts a range of bits from an integer. |
+| vec_int_type<br/><br/><br/>vec_uint_type<br/><br/> | bitfieldInsert(vec_int_type base, vec_int_type insert, int offset, int bits)<br/><br/><br/>bitfieldInsert(vec_uint_type base, vec_uint_type insert, int offset, int bits)<br/><br/> | Insert a range of bits into an integer. |
+| vec_int_type<br/><br/><br/>vec_uint_type<br/><br/> | bitfieldReverse(vec_int_type value)<br/><br/><br/>bitfieldReverse(vec_uint_type value)<br/><br/> | Reverse the order of bits in an integer. |
+| vec_int_type<br/><br/><br/>vec_uint_type<br/><br/> | bitCount(vec_int_type value)<br/><br/><br/>bitCount(vec_uint_type value)<br/><br/> | Counts the number of 1 bits in an integer. |
+| vec_int_type<br/><br/><br/>vec_uint_type<br/><br/> | findLSB(vec_int_type value)<br/><br/><br/>findLSB(vec_uint_type value)<br/><br/> | Find the index of the least significant bit set to 1 in an integer. |
+| vec_int_type<br/><br/><br/>vec_uint_type<br/><br/> | findMSB(vec_int_type value)<br/><br/><br/>findMSB(vec_uint_type value)<br/><br/> | Find the index of the most significant bit set to 1 in an integer. |
+| void<br/><br/><br/>void<br/><br/> | imulExtended(vec_int_type x, vec_int_type y, out vec_int_type msb, out vec_int_type lsb)<br/><br/><br/>umulExtended(vec_uint_type x, vec_uint_type y, out vec_uint_type msb, out vec_uint_type lsb)<br/><br/> | Multiplies two 32-bit numbers and produce a 64-bit result. |
+| vec_uint_type | uaddCarry(vec_uint_type x, vec_uint_type y, out vec_uint_type carry) | Adds two unsigned integers and generates carry. |
+| vec_uint_type | usubBorrow(vec_uint_type x, vec_uint_type y, out vec_uint_type borrow) | Subtracts two unsigned integers and generates borrow. |
+| vec_type | ldexp(vec_type x, out vec_int_type exp) | Assemble a floating-point number from a value and exponent. |
+| vec_type | frexp(vec_type x, out vec_int_type exp) | Splits a floating-point number (`x`) into significand integral<br/>components |
 
 ### Bitwise function descriptions
 
- **bitfieldExtract**( value, int offset, int bits)
+vec_int_type **bitfieldExtract**(vec_int_type value, int offset, int bits)
 
 > Extracts a subset of the bits of `value` and returns it in the least significant bits of the result.
 > The range of bits extracted is `[offset, offset + bits - 1]`.
@@ -2225,7 +2230,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **bitfieldExtract**( value, int offset, int bits)
+vec_uint_type **bitfieldExtract**(vec_uint_type value, int offset, int bits)
 
 > Component-wise Function.
 
@@ -2256,9 +2261,9 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **bitfieldExtract**( value, int offset, int bits)
+vec_uint_type **bitfieldExtract**(vec_uint_type value, int offset, int bits)
 
- **bitfieldInsert**( base,  insert, int offset, int bits)
+vec_uint_type **bitfieldInsert**(vec_uint_type base, vec_uint_type insert, int offset, int bits)
 
 > Component-wise Function.
 
@@ -2291,9 +2296,9 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **bitfieldReverse**( value)
+vec_int_type **bitfieldReverse**(vec_int_type value)
 
- **bitfieldReverse**( value)
+vec_uint_type **bitfieldReverse**(vec_uint_type value)
 
 > Component-wise Function.
 
@@ -2310,9 +2315,9 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **bitCount**( value)
+vec_int_type **bitCount**(vec_int_type value)
 
- **bitCount**( value)
+vec_uint_type **bitCount**(vec_uint_type value)
 
 > Component-wise Function.
 
@@ -2327,9 +2332,9 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **findLSB**( value)
+vec_int_type **findLSB**(vec_int_type value)
 
- **findLSB**( value)
+vec_uint_type **findLSB**(vec_uint_type value)
 
 > Component-wise Function.
 
@@ -2347,9 +2352,9 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **findMSB**( value)
+vec_int_type **findMSB**(vec_int_type value)
 
- **findMSB**( value)
+vec_uint_type **findMSB**(vec_uint_type value)
 
 > Component-wise Function.
 
@@ -2372,7 +2377,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **imulExtended**( x,  y, out  msb, out  lsb)
+void **imulExtended**(vec_int_type x, vec_int_type y, out vec_int_type msb, out vec_int_type lsb)
 
 > Component-wise Function.
 
@@ -2393,7 +2398,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **umulExtended**( x,  y, out  msb, out  lsb)
+void **umulExtended**(vec_uint_type x, vec_uint_type y, out vec_uint_type msb, out vec_uint_type lsb)
 
 > Component-wise Function.
 
@@ -2414,7 +2419,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **uaddCarry**( x,  y, out  carry)
+vec_uint_type **uaddCarry**(vec_uint_type x, vec_uint_type y, out vec_uint_type carry)
 
 > Component-wise Function.
 
@@ -2436,7 +2441,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **usubBorrow**( x,  y, out  borrow)
+vec_uint_type **usubBorrow**(vec_uint_type x, vec_uint_type y, out vec_uint_type borrow)
 
 > Component-wise Function.
 
@@ -2455,7 +2460,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **ldexp**( x, out  exp)
+vec_type **ldexp**(vec_type x, out vec_int_type exp)
 
 > Component-wise Function.
 
@@ -2476,7 +2481,7 @@ vec4 **unpackSnorm4x8**(uint v)
 
 ---
 
- **frexp**( x, out  exp)
+vec_type **frexp**(vec_type x, out vec_int_type exp)
 
 > Component-wise Function.
 

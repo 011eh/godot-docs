@@ -1,6 +1,6 @@
 # Marshalls
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Data transformation (marshaling) and encoding helpers.
 
@@ -10,54 +10,55 @@ Provides data transformation and encoding utility functions.
 
 ## Methods
 
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)   | base64_to_raw(base64_str: [String](class_string.md#class-string))                                                                  |
-|---------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)                              | base64_to_utf8(base64_str: [String](class_string.md#class-string))                                                                |
-| [Variant](class_variant.md#class-variant)                           | base64_to_variant(base64_str: [String](class_string.md#class-string), allow_objects: [bool](class_bool.md#class-bool) = false) |
-| [String](class_string.md#class-string)                              | raw_to_base64(array: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                            |
-| [String](class_string.md#class-string)                              | utf8_to_base64(utf8_str: [String](class_string.md#class-string))                                                                  |
-| [String](class_string.md#class-string)                              | variant_to_base64(variant: [Variant](class_variant.md#class-variant), full_objects: [bool](class_bool.md#class-bool) = false)  |
+| | |
+|---|---|
+| PackedByteArray | base64_to_raw(base64_str: String) |
+| String | base64_to_utf8(base64_str: String) |
+| Variant | base64_to_variant(base64_str: String, allow_objects: bool = false) |
+| String | raw_to_base64(array: PackedByteArray) |
+| String | utf8_to_base64(utf8_str: String) |
+| String | variant_to_base64(variant: Variant, full_objects: bool = false) |
 
 ---
 
 ## Method Descriptions
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **base64_to_raw**(base64_str: [String](class_string.md#class-string))
+PackedByteArray **base64_to_raw**(base64_str: String)
 
-Returns a decoded [PackedByteArray](class_packedbytearray.md#class-packedbytearray) corresponding to the Base64-encoded string `base64_str`.
+Returns a decoded PackedByteArray corresponding to the Base64-encoded string `base64_str`.
 
 ---
 
-[String](class_string.md#class-string) **base64_to_utf8**(base64_str: [String](class_string.md#class-string))
+String **base64_to_utf8**(base64_str: String)
 
 Returns a decoded string corresponding to the Base64-encoded string `base64_str`.
 
 ---
 
-[Variant](class_variant.md#class-variant) **base64_to_variant**(base64_str: [String](class_string.md#class-string), allow_objects: [bool](class_bool.md#class-bool) = false)
+Variant **base64_to_variant**(base64_str: String, allow_objects: bool = false)
 
-Returns a decoded [Variant](class_variant.md#class-variant) corresponding to the Base64-encoded string `base64_str`. If `allow_objects` is `true`, decoding objects is allowed.
+Returns a decoded Variant corresponding to the Base64-encoded string `base64_str`. If `allow_objects` is `true`, decoding objects is allowed.
 
-Internally, this uses the same decoding mechanism as the [@GlobalScope.bytes_to_var()](class_@globalscope.md#class-globalscope-method-bytes-to-var) method.
+Internally, this uses the same decoding mechanism as the @GlobalScope.bytes_to_var() method.
 
 **Warning:** Deserialized objects can contain code which gets executed. Do not use this option if the serialized object comes from untrusted sources to avoid potential security threats such as remote code execution.
 
 ---
 
-[String](class_string.md#class-string) **raw_to_base64**(array: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+String **raw_to_base64**(array: PackedByteArray)
 
-Returns a Base64-encoded string of a given [PackedByteArray](class_packedbytearray.md#class-packedbytearray).
+Returns a Base64-encoded string of a given PackedByteArray.
 
 ---
 
-[String](class_string.md#class-string) **utf8_to_base64**(utf8_str: [String](class_string.md#class-string))
+String **utf8_to_base64**(utf8_str: String)
 
 Returns a Base64-encoded string of the UTF-8 string `utf8_str`.
 
 ---
 
-[String](class_string.md#class-string) **variant_to_base64**(variant: [Variant](class_variant.md#class-variant), full_objects: [bool](class_bool.md#class-bool) = false)
+String **variant_to_base64**(variant: Variant, full_objects: bool = false)
 
-Returns a Base64-encoded string of the [Variant](class_variant.md#class-variant) `variant`. If `full_objects` is `true`, encoding objects is allowed (and can potentially include code).
+Returns a Base64-encoded string of the Variant `variant`. If `full_objects` is `true`, encoding objects is allowed (and can potentially include code).
 
-Internally, this uses the same encoding mechanism as the [@GlobalScope.var_to_bytes()](class_@globalscope.md#class-globalscope-method-var-to-bytes) method.
+Internally, this uses the same encoding mechanism as the @GlobalScope.var_to_bytes() method.

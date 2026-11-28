@@ -1,8 +1,8 @@
 # OpenXRStructureBase
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [OpenXRSpatialContextPersistenceConfig](class_openxrspatialcontextpersistenceconfig.md#class-openxrspatialcontextpersistenceconfig)
+**Inherited By:** OpenXRSpatialContextPersistenceConfig
 
 Object for storing OpenXR structure data.
 
@@ -12,14 +12,16 @@ Object for storing OpenXR structure data that is passed when calling into OpenXR
 
 ## Properties
 
-| OpenXRStructureBase   | next   |
-|-----------------------------------------------------|----------------------------------------------------|
+| | |
+|---|---|
+| OpenXRStructureBase | next |
 
 ## Methods
 
-| [int](class_int.md#class-int)   | \_get_header(next: [int](class_int.md#class-int))    |
-|---------------------------------|--------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)   | get_structure_type()                                 |
+| | |
+|---|---|
+| int | \_get_header(next: int) virtual |
+| int | get_structure_type() |
 
 ---
 
@@ -27,7 +29,7 @@ Object for storing OpenXR structure data that is passed when calling into OpenXR
 
 OpenXRStructureBase **next**
 
--  **set_next**(value: OpenXRStructureBase)
+- void **set_next**(value: OpenXRStructureBase)
 - OpenXRStructureBase **get_next**()
 
 Setting another structure object here chains these structures together to extend the API functionality. Consult the OpenXR documentation for which structures can be used with a given API call.
@@ -36,12 +38,12 @@ Setting another structure object here chains these structures together to extend
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **\_get_header**(next: [int](class_int.md#class-int))
+int **\_get_header**(next: int) virtual
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[int](class_int.md#class-int) **get_structure_type**()
+int **get_structure_type**()
 
 Returns the structure type (OpenXR `XrStructureType`) used for this structure.

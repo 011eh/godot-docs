@@ -1,8 +1,8 @@
 # OpenXRInteractionProfileEditorBase
 
-**Inherits:** [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer) **<** [BoxContainer](class_boxcontainer.md#class-boxcontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** HBoxContainer **<** BoxContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [OpenXRInteractionProfileEditor](class_openxrinteractionprofileeditor.md#class-openxrinteractionprofileeditor)
+**Inherited By:** OpenXRInteractionProfileEditor
 
 Base class for editing interaction profiles.
 
@@ -12,13 +12,14 @@ This is a base class for interaction profile editors used by the OpenXR action m
 
 ## Methods
 
-|    | setup(action_map: [OpenXRActionMap](class_openxractionmap.md#class-openxractionmap), interaction_profile: [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile))   |
-|----|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| void | setup(action_map: OpenXRActionMap, interaction_profile: OpenXRInteractionProfile) |
 
 ---
 
 ## Method Descriptions
 
- **setup**(action_map: [OpenXRActionMap](class_openxractionmap.md#class-openxractionmap), interaction_profile: [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile))
+void **setup**(action_map: OpenXRActionMap, interaction_profile: OpenXRInteractionProfile)
 
 Setup this editor for the provided `action_map` and `interaction_profile`.

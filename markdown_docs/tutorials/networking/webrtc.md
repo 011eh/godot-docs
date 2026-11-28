@@ -20,13 +20,13 @@ The idea is to find the fastest route between the two peers and establish whenev
 
 However, this comes at a price, which is that some media information must be exchanged between the two peers before the communication can start (in the form of Session Description Protocol - SDP strings). This usually takes the form of a so-called WebRTC Signaling Server.
 
-![image](img/webrtc_signaling.png)
+![](img/webrtc_signaling.png)
 
 Peers connect to a signaling server (for example a WebSocket server) and send their media information. The server then relays this information to other peers, allowing them to establish the desired direct communication. Once this step is done, peers can disconnect from the signaling server and keep the direct Peer-to-Peer (P2P) connection open.
 
 ## Using WebRTC in Godot
 
-WebRTC is implemented in Godot via two main classes [WebRTCPeerConnection](../../classes/class_webrtcpeerconnection.md#class-webrtcpeerconnection) and [WebRTCDataChannel](../../classes/class_webrtcdatachannel.md#class-webrtcdatachannel), plus the multiplayer API implementation [WebRTCMultiplayerPeer](../../classes/class_webrtcmultiplayerpeer.md#class-webrtcmultiplayerpeer). See section on [high-level multiplayer](high_level_multiplayer.md#doc-high-level-multiplayer) for more details.
+WebRTC is implemented in Godot via two main classes WebRTCPeerConnection and WebRTCDataChannel, plus the multiplayer API implementation WebRTCMultiplayerPeer. See section on [high-level multiplayer](high_level_multiplayer.md) for more details.
 
 #### NOTE
 These classes are available automatically in HTML5, but **require an external GDExtension plugin on native (non-HTML5) platforms**. Check out the [webrtc-native plugin repository](https://github.com/godotengine/webrtc-native) for instructions and to get the latest [release](https://github.com/godotengine/webrtc-native/releases).
@@ -96,7 +96,7 @@ P2 received: Hi from P2
 
 ### Local signaling example
 
-This example expands on the previous one, separating the peers in two different scenes, and using a [singleton](../scripting/singletons_autoload.md#doc-singletons-autoload) as a signaling server.
+This example expands on the previous one, separating the peers in two different scenes, and using a [singleton](../scripting/singletons_autoload.md) as a signaling server.
 
 ```gdscript
 extends Node
@@ -143,7 +143,7 @@ func send_message(message):
 And now for the local signaling server:
 
 #### NOTE
-This local signaling server is supposed to be used as a [singleton](../scripting/singletons_autoload.md#doc-singletons-autoload) to connect two peers in the same scene.
+This local signaling server is supposed to be used as a [singleton](../scripting/singletons_autoload.md) to connect two peers in the same scene.
 
 ```gdscript
 # A local signaling server. Add this to autoloads with name "Signaling" (/root/Signaling)
@@ -211,4 +211,4 @@ This will print something similar to this:
 
 ### Remote signaling with WebSocket
 
-A more advanced demo using WebSocket for signaling peers and [WebRTCMultiplayerPeer](../../classes/class_webrtcmultiplayerpeer.md#class-webrtcmultiplayerpeer) is available in the [godot demo projects](https://github.com/godotengine/godot-demo-projects) under networking/webrtc_signaling.
+A more advanced demo using WebSocket for signaling peers and WebRTCMultiplayerPeer is available in the [godot demo projects](https://github.com/godotengine/godot-demo-projects) under networking/webrtc_signaling.

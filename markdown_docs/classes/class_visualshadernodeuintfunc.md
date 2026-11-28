@@ -1,6 +1,6 @@
 # VisualShaderNodeUIntFunc
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 An unsigned scalar integer function to be used within the visual shader graph.
 
@@ -10,8 +10,9 @@ Accept an unsigned integer scalar (`x`) to the input port and transform it accor
 
 ## Properties
 
-| Function   | function   | `0`   |
-|-------------------------------------------------------|-----------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Function | function | `0` |
 
 ---
 
@@ -37,7 +38,7 @@ Represents the size of the Function enum.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 A function to be applied to the scalar.

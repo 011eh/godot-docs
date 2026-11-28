@@ -1,6 +1,6 @@
 # RenderSceneDataExtension
 
-**Inherits:** [RenderSceneData](class_renderscenedata.md#class-renderscenedata) **<** [Object](class_object.md#class-object)
+**Inherits:** RenderSceneData **<** Object
 
 This class allows for a RenderSceneData implementation to be made in GDExtension.
 
@@ -10,48 +10,49 @@ This class allows for a RenderSceneData implementation to be made in GDExtension
 
 ## Methods
 
-| [Projection](class_projection.md#class-projection)    | \_get_cam_projection()                                      |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| [Transform3D](class_transform3d.md#class-transform3d) | \_get_cam_transform()                                        |
-| [RID](class_rid.md#class-rid)                         | \_get_uniform_buffer()                                      |
-| [int](class_int.md#class-int)                         | \_get_view_count()                                              |
-| [Vector3](class_vector3.md#class-vector3)             | \_get_view_eye_offset(view: [int](class_int.md#class-int)) |
-| [Projection](class_projection.md#class-projection)    | \_get_view_projection(view: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| Projection | \_get_cam_projection() virtual const |
+| Transform3D | \_get_cam_transform() virtual const |
+| RID | \_get_uniform_buffer() virtual const |
+| int | \_get_view_count() virtual const |
+| Vector3 | \_get_view_eye_offset(view: int) virtual const |
+| Projection | \_get_view_projection(view: int) virtual const |
 
 ---
 
 ## Method Descriptions
 
-[Projection](class_projection.md#class-projection) **\_get_cam_projection**()
+Projection **\_get_cam_projection**() virtual const
 
-Implement this in GDExtension to return the camera [Projection](class_projection.md#class-projection).
-
----
-
-[Transform3D](class_transform3d.md#class-transform3d) **\_get_cam_transform**()
-
-Implement this in GDExtension to return the camera [Transform3D](class_transform3d.md#class-transform3d).
+Implement this in GDExtension to return the camera Projection.
 
 ---
 
-[RID](class_rid.md#class-rid) **\_get_uniform_buffer**()
+Transform3D **\_get_cam_transform**() virtual const
 
-Implement this in GDExtension to return the [RID](class_rid.md#class-rid) of the uniform buffer containing the scene data as a UBO.
+Implement this in GDExtension to return the camera Transform3D.
 
 ---
 
-[int](class_int.md#class-int) **\_get_view_count**()
+RID **\_get_uniform_buffer**() virtual const
+
+Implement this in GDExtension to return the RID of the uniform buffer containing the scene data as a UBO.
+
+---
+
+int **\_get_view_count**() virtual const
 
 Implement this in GDExtension to return the view count.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **\_get_view_eye_offset**(view: [int](class_int.md#class-int))
+Vector3 **\_get_view_eye_offset**(view: int) virtual const
 
 Implement this in GDExtension to return the eye offset for the given `view`.
 
 ---
 
-[Projection](class_projection.md#class-projection) **\_get_view_projection**(view: [int](class_int.md#class-int))
+Projection **\_get_view_projection**(view: int) virtual const
 
-Implement this in GDExtension to return the view [Projection](class_projection.md#class-projection) for the given `view`.
+Implement this in GDExtension to return the view Projection for the given `view`.

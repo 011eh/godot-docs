@@ -2,7 +2,7 @@
 
 This page explains what shaders are and will give you an overview of how they
 work in Godot. For a detailed reference of the engine's shading language, see
-[Shading language](shader_reference/shading_language.md#doc-shading-language).
+[Shading language](shader_reference/shading_language.md).
 
 Shaders are a special kind of program that runs on Graphics Processing Units
 (GPUs). They were initially used to shade 3D scenes but can nowadays do much
@@ -53,27 +53,27 @@ are seven different processor functions.
 
 1. The `vertex()` function runs over all the vertices in the mesh and sets
    their positions and some other per-vertex variables. Used in
-   [canvas_item shaders](shader_reference/canvas_item_shader.md#doc-canvas-item-shader) and
-   [spatial shaders](shader_reference/spatial_shader.md#doc-spatial-shader).
+   [canvas_item shaders](shader_reference/canvas_item_shader.md) and
+   [spatial shaders](shader_reference/spatial_shader.md).
 2. The `fragment()` function runs for every pixel covered by the mesh. It uses
    values output by the `vertex()` function, interpolated between the
-   vertices. Used in [canvas_item shaders](shader_reference/canvas_item_shader.md#doc-canvas-item-shader) and
-   [spatial shaders](shader_reference/spatial_shader.md#doc-spatial-shader).
+   vertices. Used in [canvas_item shaders](shader_reference/canvas_item_shader.md) and
+   [spatial shaders](shader_reference/spatial_shader.md).
 3. The `light()` function runs for every pixel and for every light. It takes
    variables from the `fragment()` function and from its previous runs. Used
-   in [canvas_item shaders](shader_reference/canvas_item_shader.md#doc-canvas-item-shader) and
-   [spatial shaders](shader_reference/spatial_shader.md#doc-spatial-shader).
+   in [canvas_item shaders](shader_reference/canvas_item_shader.md) and
+   [spatial shaders](shader_reference/spatial_shader.md).
 4. The `start()` function runs for every particle in a particle system once
    when the particle is first spawned. Used in
-   [particles shaders](shader_reference/particle_shader.md#doc-particle-shader).
+   [particles shaders](shader_reference/particle_shader.md).
 5. The `process()` function runs for every particle in a particle system for
-   each frame. Used in [particles shaders](shader_reference/particle_shader.md#doc-particle-shader).
+   each frame. Used in [particles shaders](shader_reference/particle_shader.md).
 6. The `sky()` function runs for every pixel in the radiance cubemap when the
    radiance cubemap needs to be updated, and for every pixel on the current
-   screen. Used in [sky shaders](shader_reference/sky_shader.md#doc-sky-shader).
+   screen. Used in [sky shaders](shader_reference/sky_shader.md).
 7. The `fog()` function runs for every froxel in the volumetric fog froxel
-   buffer that intersects with the [FogVolume](../../classes/class_fogvolume.md#class-fogvolume). Used by
-   [fog shaders](shader_reference/fog_shader.md#doc-fog-shader).
+   buffer that intersects with the FogVolume. Used by
+   [fog shaders](shader_reference/fog_shader.md).
 
 #### WARNING
 The `light()` function won't run if the `vertex_lighting` render mode is
@@ -83,7 +83,7 @@ platforms.
 
 #### NOTE
 Godot also exposes an API for users to write totally custom GLSL shaders. For
-more information see [Using compute shaders](compute_shaders.md#doc-compute-shaders).
+more information see [Using compute shaders](compute_shaders.md).
 
 ## Shader types
 
@@ -100,12 +100,12 @@ shader_type spatial;
 
 Here are the available types:
 
-* [spatial](shader_reference/spatial_shader.md#doc-spatial-shader) for 3D rendering.
-* [canvas_item](shader_reference/canvas_item_shader.md#doc-canvas-item-shader) for 2D rendering.
-* [particles](shader_reference/particle_shader.md#doc-particle-shader) for particle systems.
-* [sky](shader_reference/sky_shader.md#doc-sky-shader) to render [Skies](../../classes/class_sky.md#class-sky).
-* [fog](shader_reference/fog_shader.md#doc-fog-shader) to render [FogVolumes](../../classes/class_fogvolume.md#class-fogvolume).
-* [texture_blit](shader_reference/texture_blit_shader.md#doc-texture-blit-shader) to render [DrawableTexture2Ds](../../classes/class_drawabletexture2d.md#class-drawabletexture2d).
+* [spatial](shader_reference/spatial_shader.md) for 3D rendering.
+* [canvas_item](shader_reference/canvas_item_shader.md) for 2D rendering.
+* [particles](shader_reference/particle_shader.md) for particle systems.
+* [sky](shader_reference/sky_shader.md) to render Skies.
+* [fog](shader_reference/fog_shader.md) to render FogVolumes.
+* [texture_blit](shader_reference/texture_blit_shader.md) to render DrawableTexture2Ds.
 
 ## Render modes
 
@@ -134,7 +134,7 @@ can also use it to send extra data to the fragment function using varyings.
 
 By default, Godot transforms your vertex information for you, which is necessary
 to project geometry onto the screen. You can use render modes to transform the
-data yourself; see the [Spatial shader doc](shader_reference/spatial_shader.md#doc-spatial-shader) for an
+data yourself; see the [Spatial shader doc](shader_reference/spatial_shader.md) for an
 example.
 
 ### Fragment processor
@@ -164,4 +164,4 @@ operates on the material properties setup inside the `fragment()` function.
 
 The `light()` processor works differently in 2D than it does in 3D; for a
 description of how it works in each, see their documentation, [CanvasItem
-shaders](shader_reference/canvas_item_shader.md#doc-canvas-item-shader) and [Spatial shaders](shader_reference/spatial_shader.md#doc-spatial-shader), respectively.
+shaders](shader_reference/canvas_item_shader.md) and [Spatial shaders](shader_reference/spatial_shader.md), respectively.

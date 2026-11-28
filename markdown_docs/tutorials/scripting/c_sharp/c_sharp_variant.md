@@ -1,8 +1,8 @@
 # C# Variant
 
-For a detailed explanation of Variant in general, see the [Variant](../../../classes/class_variant.md#class-variant) documentation page.
+For a detailed explanation of Variant in general, see the Variant documentation page.
 
-`Godot.Variant` is used to represent Godot's native [Variant](../../../classes/class_variant.md#class-variant) type. Any
+`Godot.Variant` is used to represent Godot's native Variant type. Any
 Variant-compatible type can be converted from/to it.
 We recommend avoiding `Godot.Variant` unless it is necessary to interact with untyped engine APIs.
 Take advantage of C#'s type safety when possible.
@@ -21,7 +21,7 @@ Variant numberVariant3 = Variant.From(x);
 ```
 
 Implicit conversions to `Godot.Variant` make passing variants as method arguments very convenient.
-For example, the third argument of [tween_property](../../../classes/class_tween.md#class-tween-method-tween-property)
+For example, the third argument of tween_property
 specifying the final color of the tween is a `Godot.Variant`.
 
 ```csharp
@@ -76,52 +76,52 @@ These C# types are Variant-compatible:
 * All the [built-in value types](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/built-in-types-table),
   except `decimal`, `nint` and `nuint`.
 * `string`.
-* Classes derived from [GodotObject](../../../classes/class_object.md#class-object).
+* Classes derived from GodotObject.
 * Collections types defined in the `Godot.Collections` namespace.
 
 Full list of Variant types and their equivalent C# type:
 
-| Variant.Type         | C# Type                                          |
-|----------------------|--------------------------------------------------|
-| `Nil`                | `null` (Not a type)                              |
-| `Bool`               | `bool`                                           |
-| `Int`                | `long` (Godot stores 64-bit integers in Variant) |
-| `Float`              | `double` (Godot stores 64-bit floats in Variant) |
-| `String`             | `string`                                         |
-| `Vector2`            | `Godot.Vector2`                                  |
-| `Vector2I`           | `Godot.Vector2I`                                 |
-| `Rect2`              | `Godot.Rect2`                                    |
-| `Rect2I`             | `Godot.Rect2I`                                   |
-| `Vector3`            | `Godot.Vector3`                                  |
-| `Vector3I`           | `Godot.Vector3I`                                 |
-| `Transform2D`        | `Godot.Transform2D`                              |
-| `Vector4`            | `Godot.Vector4`                                  |
-| `Vector4I`           | `Godot.Vector4I`                                 |
-| `Plane`              | `Godot.Plane`                                    |
-| `Quaternion`         | `Godot.Quaternion`                               |
-| `Aabb`               | `Godot.Aabb`                                     |
-| `Basis`              | `Godot.Basis`                                    |
-| `Transform3D`        | `Godot.Transform3D`                              |
-| `Projection`         | `Godot.Projection`                               |
-| `Color`              | `Godot.Color`                                    |
-| `StringName`         | `Godot.StringName`                               |
-| `NodePath`           | `Godot.NodePath`                                 |
-| `Rid`                | `Godot.Rid`                                      |
-| `Object`             | `Godot.GodotObject` or any derived type.         |
-| `Callable`           | `Godot.Callable`                                 |
-| `Signal`             | `Godot.Signal`                                   |
-| `Dictionary`         | `Godot.Collections.Dictionary`                   |
-| `Array`              | `Godot.Collections.Array`                        |
-| `PackedByteArray`    | `byte[]`                                         |
-| `PackedInt32Array`   | `int[]`                                          |
-| `PackedInt64Array`   | `long[]`                                         |
-| `PackedFloat32Array` | `float[]`                                        |
-| `PackedFloat64Array` | `double[]`                                       |
-| `PackedStringArray`  | `string[]`                                       |
-| `PackedVector2Array` | `Godot.Vector2[]`                                |
-| `PackedVector3Array` | `Godot.Vector3[]`                                |
-| `PackedVector4Array` | `Godot.Vector4[]`                                |
-| `PackedColorArray`   | `Godot.Color[]`                                  |
+| Variant.Type | C# Type |
+|---|---|
+| `Nil` | `null` (Not a type) |
+| `Bool` | `bool` |
+| `Int` | `long` (Godot stores 64-bit integers in Variant) |
+| `Float` | `double` (Godot stores 64-bit floats in Variant) |
+| `String` | `string` |
+| `Vector2` | `Godot.Vector2` |
+| `Vector2I` | `Godot.Vector2I` |
+| `Rect2` | `Godot.Rect2` |
+| `Rect2I` | `Godot.Rect2I` |
+| `Vector3` | `Godot.Vector3` |
+| `Vector3I` | `Godot.Vector3I` |
+| `Transform2D` | `Godot.Transform2D` |
+| `Vector4` | `Godot.Vector4` |
+| `Vector4I` | `Godot.Vector4I` |
+| `Plane` | `Godot.Plane` |
+| `Quaternion` | `Godot.Quaternion` |
+| `Aabb` | `Godot.Aabb` |
+| `Basis` | `Godot.Basis` |
+| `Transform3D` | `Godot.Transform3D` |
+| `Projection` | `Godot.Projection` |
+| `Color` | `Godot.Color` |
+| `StringName` | `Godot.StringName` |
+| `NodePath` | `Godot.NodePath` |
+| `Rid` | `Godot.Rid` |
+| `Object` | `Godot.GodotObject` or any derived type. |
+| `Callable` | `Godot.Callable` |
+| `Signal` | `Godot.Signal` |
+| `Dictionary` | `Godot.Collections.Dictionary` |
+| `Array` | `Godot.Collections.Array` |
+| `PackedByteArray` | `byte[]` |
+| `PackedInt32Array` | `int[]` |
+| `PackedInt64Array` | `long[]` |
+| `PackedFloat32Array` | `float[]` |
+| `PackedFloat64Array` | `double[]` |
+| `PackedStringArray` | `string[]` |
+| `PackedVector2Array` | `Godot.Vector2[]` |
+| `PackedVector3Array` | `Godot.Vector3[]` |
+| `PackedVector4Array` | `Godot.Vector4[]` |
+| `PackedColorArray` | `Godot.Color[]` |
 
 #### WARNING
 Godot uses 64-bit integers and floats in Variant. Smaller integer and float types

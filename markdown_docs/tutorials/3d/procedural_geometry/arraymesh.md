@@ -1,32 +1,32 @@
 # Using the ArrayMesh
 
-This tutorial will present the basics of using an [ArrayMesh](../../../classes/class_arraymesh.md#class-arraymesh).
+This tutorial will present the basics of using an ArrayMesh.
 
-To do so, we will use the function [add_surface_from_arrays()](../../../classes/class_arraymesh.md#class-arraymesh-method-add-surface-from-arrays),
+To do so, we will use the function add_surface_from_arrays(),
 which takes up to five parameters. The first two are required, while the last three are optional.
 
 The first parameter is the `PrimitiveType`, an OpenGL concept that instructs the GPU
 how to arrange the primitive based on the vertices given, i.e. whether they represent triangles,
-lines, points, etc. See [Mesh.PrimitiveType](../../../classes/class_mesh.md#enum-mesh-primitivetype) for the options available.
+lines, points, etc. See Mesh.PrimitiveType for the options available.
 
 The second parameter, `arrays`, is the actual Array that stores the mesh information. The array is a normal Godot array that
 is constructed with empty brackets `[]`. It stores a `Packed**Array` (e.g. PackedVector3Array,
 PackedInt32Array, etc.) for each type of information that will be used to build the surface.
 
 Common elements of `arrays` are listed below, together with the position they must have within `arrays`.
-See [Mesh.ArrayType](../../../classes/class_mesh.md#enum-mesh-arraytype) for a full list.
+See Mesh.ArrayType for a full list.
 
-|   Index | Mesh.ArrayType Enum   | Array type                                                                                                                                                                                                                                                                                                             |
-|---------|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|       0 | `ARRAY_VERTEX`        | [PackedVector3Array](../../../classes/class_packedvector3array.md#class-packedvector3array) or [PackedVector2Array](../../../classes/class_packedvector2array.md#class-packedvector2array)                                                                                                                             |
-|       1 | `ARRAY_NORMAL`        | [PackedVector3Array](../../../classes/class_packedvector3array.md#class-packedvector3array)                                                                                                                                                                                                                            |
-|       2 | `ARRAY_TANGENT`       | [PackedFloat32Array](../../../classes/class_packedfloat32array.md#class-packedfloat32array) or [PackedFloat64Array](../../../classes/class_packedfloat64array.md#class-packedfloat64array) of groups of 4 floats. The first 3 floats determine the tangent, and the last float the binormal<br/>direction as -1 or 1.  |
-|       3 | `ARRAY_COLOR`         | [PackedColorArray](../../../classes/class_packedcolorarray.md#class-packedcolorarray)                                                                                                                                                                                                                                  |
-|       4 | `ARRAY_TEX_UV`        | [PackedVector2Array](../../../classes/class_packedvector2array.md#class-packedvector2array) or [PackedVector3Array](../../../classes/class_packedvector3array.md#class-packedvector3array)                                                                                                                             |
-|       5 | `ARRAY_TEX_UV2`       | [PackedVector2Array](../../../classes/class_packedvector2array.md#class-packedvector2array) or [PackedVector3Array](../../../classes/class_packedvector3array.md#class-packedvector3array)                                                                                                                             |
-|      10 | `ARRAY_BONES`         | [PackedFloat32Array](../../../classes/class_packedfloat32array.md#class-packedfloat32array) of groups of 4 floats or [PackedInt32Array](../../../classes/class_packedint32array.md#class-packedint32array) of groups of 4 ints. Each group lists indexes of 4 bones that affects a given vertex.                       |
-|      11 | `ARRAY_WEIGHTS`       | [PackedFloat32Array](../../../classes/class_packedfloat32array.md#class-packedfloat32array) or [PackedFloat64Array](../../../classes/class_packedfloat64array.md#class-packedfloat64array) of groups of 4 floats. Each float lists the amount of weight the corresponding bone in `ARRAY_BONES` has on a given vertex. |
-|      12 | `ARRAY_INDEX`         | [PackedInt32Array](../../../classes/class_packedint32array.md#class-packedint32array)                                                                                                                                                                                                                                  |
+| Index | Mesh.ArrayType Enum | Array type |
+|---|---|---|
+| 0 | `ARRAY_VERTEX` | PackedVector3Array or PackedVector2Array |
+| 1 | `ARRAY_NORMAL` | PackedVector3Array |
+| 2 | `ARRAY_TANGENT` | PackedFloat32Array or PackedFloat64Array of groups of 4 floats. The first 3 floats determine the tangent, and the last float the binormal<br/>direction as -1 or 1. |
+| 3 | `ARRAY_COLOR` | PackedColorArray |
+| 4 | `ARRAY_TEX_UV` | PackedVector2Array or PackedVector3Array |
+| 5 | `ARRAY_TEX_UV2` | PackedVector2Array or PackedVector3Array |
+| 10 | `ARRAY_BONES` | PackedFloat32Array of groups of 4 floats or PackedInt32Array of groups of 4 ints. Each group lists indexes of 4 bones that affects a given vertex. |
+| 11 | `ARRAY_WEIGHTS` | PackedFloat32Array or PackedFloat64Array of groups of 4 floats. Each float lists the amount of weight the corresponding bone in `ARRAY_BONES` has on a given vertex. |
+| 12 | `ARRAY_INDEX` | PackedInt32Array |
 
 In most cases when creating a mesh, we define it by its vertex positions. So usually, the array of vertices (at index 0) is required, while the index array (at index 12) is optional and
 will only be used if included. It is also possible to create a mesh with only the index array and no vertex array, but that's beyond the scope of this tutorial.
@@ -35,11 +35,11 @@ All the other arrays carry information about the vertices. They are optional and
 use one entry per vertex to provide extra information about vertices. They must have the same size as the vertex array. Other arrays (e.g. `ARRAY_TANGENT`) use
 four entries to describe a single vertex. These must be exactly four times larger than the vertex array.
 
-For normal usage, the last three parameters in [add_surface_from_arrays()](../../../classes/class_arraymesh.md#class-arraymesh-method-add-surface-from-arrays) are typically left empty.
+For normal usage, the last three parameters in add_surface_from_arrays() are typically left empty.
 
 ## Setting up the ArrayMesh
 
-In the editor, create a [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d) and add an [ArrayMesh](../../../classes/class_arraymesh.md#class-arraymesh) to it in the Inspector.
+In the editor, create a MeshInstance3D and add an ArrayMesh to it in the Inspector.
 Normally, adding an ArrayMesh in the editor is not useful, but in this case it allows us to access the ArrayMesh
 from code without creating one.
 
@@ -301,12 +301,12 @@ For example, to draw the first triangle, we will want to draw the vertices `(0, 
 `vert[1]`, i.e., indices 0, 2, and 1, in the `verts` array. These index values are what the
 `indices` array defines.
 
-|   Index | `verts[Index]`   | `uvs[Index]`   | `normals[Index]`   |
-|---------|------------------|----------------|--------------------|
-|       0 | (0, 0, 0)        | (0, 0)         | Vector3.UP         |
-|       1 | (0, 0, 1)        | (1, 0)         | Vector3.UP         |
-|       2 | (1, 0, 0)        | (0, 1)         | Vector3.UP         |
-|       3 | (1, 0, 1)        | (1, 1)         | Vector3.UP         |
+| Index | `verts[Index]` | `uvs[Index]` | `normals[Index]` |
+|---|---|---|---|
+| 0 | (0, 0, 0) | (0, 0) | Vector3.UP |
+| 1 | (0, 0, 1) | (1, 0) | Vector3.UP |
+| 2 | (1, 0, 0) | (0, 1) | Vector3.UP |
+| 3 | (1, 0, 1) | (1, 1) | Vector3.UP |
 
 GDScript
 
@@ -536,7 +536,7 @@ public partial class MyMeshInstance3D : MeshInstance3D
 
 ## Saving
 
-Finally, we can use the [ResourceSaver](../../../classes/class_resourcesaver.md#class-resourcesaver) class to save the ArrayMesh.
+Finally, we can use the ResourceSaver class to save the ArrayMesh.
 This is useful when you want to generate a mesh and then use it later without having to re-generate it.
 
 GDScript

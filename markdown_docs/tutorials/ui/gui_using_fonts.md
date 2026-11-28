@@ -28,6 +28,12 @@ glyphs while keeping a reasonable file size compared to bitmap fonts. Dynamic
 fonts also support some advanced features that bitmap fonts cannot support, such
 as *ligatures* (several characters transforming into a single different design).
 
+#### TIP
+You can find freely licensed font files on websites such as [Google Fonts](https://fonts.google.com/) and [Font Library](https://fontlibrary.org/).
+
+Fonts are covered by copyright. Double-check the license of a font before
+using it, as not all fonts allow commercial use without purchasing a license.
+
 #### SEE ALSO
 You can see how fonts work in action using the
 [BiDI and Font Features demo project](https://github.com/godotengine/godot-demo-projects/tree/master/gui/bidi_and_font_features).
@@ -59,6 +65,8 @@ click **Reimport**:
 
 ![Changing import type to Font Data (Image Font)](img/using_fonts_bitmap_font_from_image_import_options.webp)
 
+*Changing import type to **Font Data (Image Font)***
+
 The font's character set layout can be in any order, but orders that match
 standard Unicode are recommended as they'll require far less configuration to
 import. For example, the bitmap font below contains
@@ -66,10 +74,15 @@ import. For example, the bitmap font below contains
 
 ![Bitmap font example](img/using_fonts_monospace_bitmap_font_example.webp)
 
+*Credit: [LibreQuake](https://github.com/MissLav/LibreQuake/blob/master/lq1/gfx-wad/CONCHARS.png)
+(scaled and cropped to exclude extended range)*
+
 The following import options can be used to import the above font image
 successfully:
 
 ![Import options to use for the above example font](img/using_fonts_bitmap_font_from_image_example_configuration.webp)
+
+*Import options to use for the above example font*
 
 The **Character Ranges** option is an array that maps each position on the image
 (in tile coordinates, not pixels). The font atlas is traversed from left to
@@ -105,12 +118,14 @@ your lowercase letters are thinner than your uppercase letters.
 
 ![Diagram showing the advance and offset values being used in character ranges.](img/using_fonts_bitmap_font_advance_offsets_diagram.webp)
 
+*Do note that the offsets can cause your text to be cropped off the edge of your label boundaries.*
+
 Secondly, you can also set up **Kerning Pairs** for individual characters.
 Specify your kerning pair by typing two sets of characters separated by a space,
 then followed by another space, a number to specify how many extra/less pixels to
 space those two sets of characters when placed next to each other.
 
-![image](img/using_fonts_bitmap_kerning_pairs_example.webp)
+![](img/using_fonts_bitmap_kerning_pairs_example.webp)
 
 If needed, your kerning pair characters can be specified by Unicode character code
 by entering `\uXXXX` where XXXX is the hexadecimal value of the Unicode character.
@@ -121,7 +136,9 @@ To load a font file (dynamic or bitmap), use the resource dropdown's
 **Quick Load** or **Load** option next to a font property, then navigate to the
 font file in question:
 
-![image](img/using_fonts_load_font.webp)
+![](img/using_fonts_load_font.webp)
+
+*Loading a font file*
 
 You can also drag-and-drop a font file from the FileSystem dock to the inspector
 property that accepts a Font resource.
@@ -142,7 +159,7 @@ Font sizes in Godot are specified in pixels (px), not points (pt). Keep this
 in mind when comparing font sizes across different software.
 
 The texture filter mode can also be set on individual nodes that inherit from CanvasItem
-by setting [CanvasItem.texture_filter](../../classes/class_canvasitem.md#class-canvasitem-property-texture-filter).
+by setting CanvasItem.texture_filter.
 
 ## Font outlines and shadows
 
@@ -151,13 +168,15 @@ color isn't known in advance. For instance, this is the case for HUD elements
 that are drawn over a 2D/3D scene.
 
 Font outlines are available in most nodes that derive from Control, in addition
-to [Label3D](../../classes/class_label3d.md#class-label3d).
+to Label3D.
 
 To enable outline for a font on a given node, configure the theme overrides
 **Font Outline Color** and **Outline Size** in the inspector. The result should
 look like this:
 
 ![Font outline example](img/using_fonts_outline_example.webp)
+
+*Font outline example*
 
 #### NOTE
 If using a font with MSDF rendering, its **MSDF Pixel Range** import option
@@ -166,7 +185,7 @@ rendering to look correct. Otherwise, the outline may appear to be cut off
 earlier than intended.
 
 Support for font shadows is more limited: they are only available in
-[Label](../../classes/class_label.md#class-label) and [RichTextLabel](../../classes/class_richtextlabel.md#class-richtextlabel). Additionally, font shadows
+Label and RichTextLabel. Additionally, font shadows
 always have a hard edge (but you can reduce their opacity to make them look more
 subtle). To enable font shadows on a given node, configure the **Font Shadow
 Color**, **Shadow Offset X**, and **Shadow Offset Y** theme overrides in a Label
@@ -174,9 +193,18 @@ or RichTextLabel node accordingly:
 
 ![Configuring font shadow in a Label node](img/using_fonts_shadow.webp)
 
+*Configuring font shadow in a Label node*
+
 The result should look like this:
 
 ![Font shadow example](img/using_fonts_shadow_example.webp)
+
+*Font shadow example*
+
+#### TIP
+You can create local overrides to font display in Label nodes by creating a
+LabelSettings resource that you reuse across Label nodes. This
+resource takes priority over [theme properties](gui_skinning.md).
 
 ## Advanced font features
 
@@ -203,6 +231,8 @@ exploring.
 
 ![Font antialiasing comparison](img/using_fonts_antialiasing_comparison.webp)
 
+*From top to bottom: Disabled, Grayscale, LCD Subpixel (RGB)*
+
 #### NOTE
 Antialiasing cannot be changed on MSDF-rendered fonts
 – these are always rendered with grayscale antialiasing.
@@ -217,6 +247,8 @@ by snapping glyph edges to pixels on both X and Y axes. Depending on personal
 preference, you may prefer using one hinting mode over the other.
 
 ![Font hinting comparison](img/using_fonts_hinting_comparison.webp)
+
+*From top to bottom: None, Light, Full hinting*
 
 #### NOTE
 If changing the hinting mode has no visible effect after clicking
@@ -253,7 +285,7 @@ relevant for dynamic fonts (which are usually made of vector elements).
 
 By default, fonts do not have mipmaps generated to reduce memory usage and speed
 up rasterization. However, this can cause downscaled fonts to become grainy. This
-can be especially noticeable with [3D text](../3d/3d_text.md#doc-3d-text) that doesn't have **Fixed
+can be especially noticeable with [3D text](../3d/3d_text.md) that doesn't have **Fixed
 Size** enabled. This can also occur when displaying text with a traditional rasterized
 (non-MSDF) font in a Control node that has its scale
 lower than `(1, 1)`.
@@ -294,11 +326,16 @@ The downsides of MSDF font rendering are:
 
 ![Comparison of font rasterization methods](img/using_fonts_rasterized_vs_msdf_comparison.webp)
 
+*Comparison of font rasterization methods.
+From top to bottom: rasterized without oversampling, rasterized with oversampling, MSDF*
+
 To enable MSDF rendering for a given font, select it in the FileSystem dock, go
 to the Import dock, enable **Multichannel Signed Distance Field**, then click
 **Reimport**:
 
 ![Enabling MSDF in the font's import options](img/using_fonts_msdf_import_options.webp)
+
+*Enabling MSDF in the font's import options*
 
 ### Using emoji
 
@@ -317,11 +354,15 @@ appear instead:
 
 ![Default appearance when trying to use emoji in a label](img/using_fonts_emoji_placeholder_characters.webp)
 
+*Default appearance when trying to use emoji in a label*
+
 After adding a font to display emoji such as
 [Noto Color Emoji](https://fonts.google.com/noto/specimen/Noto+Color+Emoji),
 you get the expected result:
 
 ![Correct appearance after adding an emoji font to the label](img/using_fonts_emoji_correct_characters.webp)
+
+*Correct appearance after adding an emoji font to the label*
 
 To use a regular font alongside emoji, it's recommended to specify a
 fallback font that points to the
@@ -330,12 +371,22 @@ the default project font while displaying emoji, leave the **Base Font**
 property in FontVariation empty while adding a font fallback pointing to the
 emoji font:
 
+#### TIP
+Emoji fonts are quite large in size, so you may want to load a system
+font to provide emoji glyphs rather than
+bundling it with your project. This allows providing full emoji support in
+your project without increasing the size of its exported PCK. The downside
+is that emoji will look different depending on the platform, and loading
+system fonts is not supported on all platforms.
+
+It's possible to use a system font as a fallback font too.
+
 ### Using icon fonts
 
 Tools like [Fontello](https://fontello.com/) can be used to generate font
 files containing vectors imported from SVG files. This can be used to render
 custom vector elements as part of your text, or to create extruded 3D icons
-with [3D text](../3d/3d_text.md#doc-3d-text) and TextMesh.
+with [3D text](../3d/3d_text.md) and TextMesh.
 
 #### NOTE
 Fontello currently does not support creating multicolored fonts (which Godot
@@ -343,7 +394,7 @@ can render). As of November 2022, support for multicolored fonts in icon
 font generation tools remains scarce.
 
 Depending on your use cases, this may lead to better results compared to using
-the `img` tag in [RichTextLabel](bbcode_in_richtextlabel.md#doc-bbcode-in-richtextlabel). Unlike
+the `img` tag in [RichTextLabel](bbcode_in_richtextlabel.md). Unlike
 bitmap images (including SVGs which are rasterized on import by Godot),
 true vector data can be resized to any size without losing quality.
 
@@ -382,18 +433,24 @@ Open the Advanced Import Settings dialog by double-clicking the font file in the
 FileSystem dock. You can also select the font in the FileSystem dock, go to the
 Import dock then choose **Advanced…** at the bottom:
 
-![image](img/using_fonts_advanced_import_settings.webp)
+![](img/using_fonts_advanced_import_settings.webp)
+
+*Import dock*
 
 In the dialog that appears, look for **Fallbacks** section
 on the sidebar on the right, click the **Array[Font] (size 0)** text to expand
 the property, then click **Add Element**:
 
-![image](img/using_fonts_font_fallbacks_add.webp)
+![](img/using_fonts_font_fallbacks_add.webp)
+
+*Adding font fallback*
 
 Click the dropdown arrow on the new element, then choose a font file using the
 **Quick Load** or **Load** options:
 
-![image](img/using_fonts_font_fallbacks_load.webp)
+![](img/using_fonts_font_fallbacks_load.webp)
+
+*Loading font fallback*
 
 It is possible to add fallback fonts while using the default project font. To do
 so, leave the **Base Font** property empty while adding one or more font
@@ -410,16 +467,24 @@ Godot has full support for [variable fonts](https://variablefonts.io/), which
 allow you to use a single font file to represent various font weights and styles
 (regular, bold, italic, …). This must be supported by the font file you're using.
 
-To use a variable font, create a [FontVariation](../../classes/class_fontvariation.md#class-fontvariation) resource in the
+To use a variable font, create a FontVariation resource in the
 location where you intend to use the font, then load a font file within the
 FontVariation resource:
 
-![image](img/using_fonts_font_variation_create.webp)![image](img/using_fonts_font_variation_load.webp)
+![](img/using_fonts_font_variation_create.webp)
+
+*Creating a FontVariation resource*
+
+![](img/using_fonts_font_variation_load.webp)
+
+*Loading a font file into the FontVariation resource*
 
 Scroll down to the FontVariation's **Variation** section, then click the
 **Variation Coordinates** text to expand the list of axes that can be adjusted:
 
-![image](img/using_fonts_font_variation_variable_font.webp)
+![](img/using_fonts_font_variation_variable_font.webp)
+
+*List of variation axes*
 
 The set of axes you can adjust depends on the font loaded. Some variable fonts
 only support one axis of adjustment (typically *weight* or *slant*), while
@@ -428,12 +493,34 @@ others may support multiple axes of adjustment.
 For example, here's the [Inter V](https://rsms.me/inter/) font with a
 *weight* of `900` and a *slant* of `-10`:
 
-![image](img/using_fonts_font_variation_variable_font_example.webp)
+![](img/using_fonts_font_variation_variable_font_example.webp)
+
+*Variable font example (Inter V)*
+
+#### TIP
+While variable font axis names and scales aren't standardized,
+some common conventions are usually followed by font designers.
+The *weight* axis is standardized in OpenType to work as follows:
+
+| Axis value | Effective font weight |
+|---|---|
+| `100` | Thin (Hairline) |
+| `200` | Extra Light (Ultra Light) |
+| `300` | Light |
+| `400` | **Regular (Normal)** |
+| `500` | Medium |
+| `600` | Semi-Bold (Demi-Bold) |
+| `700` | **Bold** |
+| `800` | Extra Bold (Ultra Bold) |
+| `900` | Black (Heavy) |
+| `950` | Extra Black (Ultra Black) |
 
 You can save the FontVariation to a `.tres` resource file to reuse it in other
 places:
 
-![image](img/using_fonts_font_variation_save_to_file.webp)
+![](img/using_fonts_font_variation_save_to_file.webp)
+
+*Saving FontVariation to an external resource file*
 
 ### Faux bold and italic
 
@@ -454,7 +541,9 @@ bold and italic.
 
 ![Faux bold/italic (top), real bold/italic (bottom). Normal font used: Open Sans SemiBold](img/using_fonts_faux_bold_italic_vs_real_bold_italic.webp)
 
-Faux bold and italic is automatically used in [RichTextLabel](../../classes/class_richtextlabel.md#class-richtextlabel)'s bold
+*Faux bold/italic (top), real bold/italic (bottom). Normal font used: Open Sans SemiBold*
+
+Faux bold and italic is automatically used in RichTextLabel's bold
 and italic tags if no custom fonts are provided for bold and/or italic.
 
 To use faux bold, create a FontVariation resource in a property where a Font
@@ -480,11 +569,11 @@ which accept positive and negative values:
 - **Glyph:** Additional spacing between every glyph.
 - **Space:** Additional spacing between words.
 - **Top:** Additional spacing above glyphs. This is used for multiline text,
-  but also to calculate the minimum size of controls such as [Label](../../classes/class_label.md#class-label)
-  and [Button](../../classes/class_button.md#class-button).
+  but also to calculate the minimum size of controls such as Label
+  and Button.
 - **Bottom:** Additional spacing below glyphs. This is used for multiline text,
-  but also to calculate the minimum size of controls such as [Label](../../classes/class_label.md#class-label)
-  and [Button](../../classes/class_button.md#class-button).
+  but also to calculate the minimum size of controls such as Label
+  and Button.
 
 The **Variation > Transform** property can also be adjusted to stretch
 characters horizontally or vertically. This is specifically done by adjusting
@@ -513,14 +602,18 @@ Open the Advanced Import Settings dialog by double-clicking the font file in the
 FileSystem dock. You can also select the font in the FileSystem dock, go to the
 Import dock then choose **Advanced…** at the bottom:
 
-![image](img/using_fonts_advanced_import_settings.webp)
+![](img/using_fonts_advanced_import_settings.webp)
+
+*Import dock*
 
 In the dialog that appears, look for the **Metadata Overrides > OpenType
 Features** section on the sidebar on the right, click the
 **Features (0 of N set)** text to expand the property, then click
 **Add Feature**:
 
-![image](img/using_fonts_advanced_import_settings_opentype_features.webp)
+![](img/using_fonts_advanced_import_settings_opentype_features.webp)
+
+*OpenType feature overrides in Advanced Import Settings*
 
 **In a specific font usage (FontVariation)**
 
@@ -528,24 +621,36 @@ To use a font feature, create a FontVariation resource like you would do for a
 variable font, then load a font file
 within the FontVariation resource:
 
-![image](img/using_fonts_font_variation_create.webp)![image](img/using_fonts_font_variation_load.webp)
+![](img/using_fonts_font_variation_create.webp)
+
+*Creating a FontVariation resource*
+
+![](img/using_fonts_font_variation_load.webp)
+
+*Loading a font file into a FontVariation resource*
 
 Scroll down to the FontVariation's **OpenType Features** section, click the
 **Features (0 of N set)** text to expand the property, then click **Add Feature**
 and select the desired feature in the dropdown:
 
-![image](img/using_fonts_font_variation_opentype_features.webp)
+![](img/using_fonts_font_variation_opentype_features.webp)
+
+*Specifying OpenType features in a FontVariation resource*
 
 For example, here's the [Inter](https://rsms.me/inter/) font without the
 *Slashed Zero* feature (top), then with the *Slashed Zero* OpenType feature enabled
 (bottom):
 
-![image](img/using_fonts_font_variation_slashed_zero.webp)
+![](img/using_fonts_font_variation_slashed_zero.webp)
+
+*OpenType feature comparison (Inter)*
 
 You can disable ligatures and/or kerning for a specific font by adding OpenType
 features, then unchecking them in the inspector:
 
-![image](img/using_fonts_font_variation_disable_ligatures.webp)
+![](img/using_fonts_font_variation_disable_ligatures.webp)
+
+*Disabling ligatures and kerning for a font*
 
 ### System fonts
 
@@ -572,22 +677,28 @@ possible to display CJK characters and emoji without having to load a custom
 font. There are some restrictions that apply though, as mentioned in the
 Using emoji section.
 
-Create a [SystemFont](../../classes/class_systemfont.md#class-systemfont) resource in the location where you desire to
+Create a SystemFont resource in the location where you desire to
 use the system font:
 
-![image](img/using_fonts_system_font_create.webp)![image](img/using_fonts_system_font_specify.webp)
+![](img/using_fonts_system_font_create.webp)
+
+*Creating a SystemFont resource*
+
+![](img/using_fonts_system_font_specify.webp)
+
+*Specifying a font name to use in a SystemFont resource*
 
 You can either specify one or more font names explicitly (such as `Arial`), or
 specify the name of a font *alias* that maps to a "standard" default font for
 the system:
 
-| Font alias   | Windows         | macOS/iOS      | Linux                   | Android            |
-|--------------|-----------------|----------------|-------------------------|--------------------|
-| `sans-serif` | Arial           | Helvetica      | *Handled by fontconfig* | Roboto / Noto Sans |
-| `serif`      | Times New Roman | Times          | *Handled by fontconfig* | Noto Serif         |
-| `monospace`  | Courier New     | Courier        | *Handled by fontconfig* | Droid Sans Mono    |
-| `cursive`    | Comic Sans MS   | Apple Chancery | *Handled by fontconfig* | Dancing Script     |
-| `fantasy`    | Gabriola        | Papyrus        | *Handled by fontconfig* | Droid Sans Mono    |
+| Font alias | Windows | macOS/iOS | Linux | Android |
+|---|---|---|---|---|
+| `sans-serif` | Arial | Helvetica | *Handled by fontconfig* | Roboto / Noto Sans |
+| `serif` | Times New Roman | Times | *Handled by fontconfig* | Noto Serif |
+| `monospace` | Courier New | Courier | *Handled by fontconfig* | Droid Sans Mono |
+| `cursive` | Comic Sans MS | Apple Chancery | *Handled by fontconfig* | Dancing Script |
+| `fantasy` | Gabriola | Papyrus | *Handled by fontconfig* | Droid Sans Mono |
 
 On Android, Roboto is used for Latin/Cyrillic text and Noto Sans is used for
 other languages' glyphs such as CJK. On third-party Android distributions, the
@@ -612,7 +723,7 @@ distributions, different fonts may be displayed for a given system font name
 or alias.
 
 It is also possible to load fonts at runtime even if they aren't installed on the system.
-See [Runtime loading and saving](../io/runtime_file_loading_and_saving.md#doc-runtime-file-loading-and-saving-fonts)
+See [Runtime loading and saving](../io/runtime_file_loading_and_saving.md)
 for details.
 
 ### Font prerendering
@@ -643,12 +754,16 @@ Open the Advanced Import Settings dialog by double-clicking the font file in the
 FileSystem dock. You can also select the font in the FileSystem dock, go to the
 Import dock then choose **Advanced…** at the bottom:
 
-![image](img/using_fonts_advanced_import_settings.webp)
+![](img/using_fonts_advanced_import_settings.webp)
+
+*Import dock*
 
 Move to the **Pre-render Configurations** tab of the Advanced Import Settings dialog,
 then add a configuration by clicking the "plus" symbol:
 
 ![Adding a new prerendering configuration in the Advanced Import Settings dialog](img/using_fonts_advanced_import_settings_prerender_new_configuration.webp)
+
+*Adding a new prerendering configuration in the Advanced Import Settings dialog*
 
 After adding a configuration, make sure it is selected by clicking its name
 once. You can also rename the configuration by double-clicking it.
@@ -661,7 +776,7 @@ possible to use both approaches in a cumulative manner:
 For most projects, this approach is the most convenient to use, as it
 automatically sources text from your language translations. The downside is that
 it can only be used if your project supports
-[internationalization](../i18n/internationalizing_games.md#doc-internationalizing-games). Otherwise, stick to
+[internationalization](../i18n/internationalizing_games.md). Otherwise, stick to
 the "Using custom text" approach described below.
 
 After adding translations to the Project Settings, use the
@@ -669,6 +784,8 @@ After adding translations to the Project Settings, use the
 then click **Shape All Strings in the Translations and Add Glyphs** at the bottom:
 
 ![Enabling prerendering in the Advanced Import Settings dialog with the Glyphs from the Translations tab](img/using_fonts_advanced_import_settings_prerender_translation.webp)
+
+*Enabling prerendering in the Advanced Import Settings dialog with the **Glyphs from the Translations** tab*
 
 #### NOTE
 The list of prerendered glyphs is not automatically updated when
@@ -689,6 +806,14 @@ dialog:
 
 ![Enabling prerendering in the Advanced Import Settings dialog, Glyphs from the Text tab](img/using_fonts_advanced_import_settings_prerender_text.webp)
 
+*Enabling prerendering in the Advanced Import Settings dialog with the **Glyphs from the Text** tab*
+
+#### TIP
+If your project supports [internationalization](../i18n/internationalizing_games.md),
+you can paste the contents of your CSV or PO files in the above box to quickly
+prerender all possible characters that may be rendered during gameplay
+(excluding user-provided or non-translatable strings).
+
 **By enabling character sets**
 
 The second method requires less configuration and fewer updates if your game's
@@ -701,6 +826,8 @@ Character Map** sub-tab of the Advanced Import Settings dialog, then
 *double-click* character sets to be enabled on the right:
 
 ![Enabling prerendering in the Advanced Import Settings dialog, Glyphs from the Character Map tab](img/using_fonts_advanced_import_settings_prerender_character_map.webp)
+
+*Enabling prerendering in the Advanced Import Settings dialog with the **Glyphs from the Character Map** tab*
 
 To ensure full prerendering, the character sets you need to enable depend on
 which languages are supported in your game. For English, only **Basic Latin**

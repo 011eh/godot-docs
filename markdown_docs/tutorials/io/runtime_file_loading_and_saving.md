@@ -1,9 +1,9 @@
 # Runtime file loading and saving
 
 #### SEE ALSO
-See [Saving games](saving_games.md#doc-saving-games) for information on saving and loading game progression.
+See [Saving games](saving_games.md) for information on saving and loading game progression.
 
-Sometimes, [exporting packs, patches, and mods](../export/exporting_pcks.md#doc-exporting-pcks) is not
+Sometimes, [exporting packs, patches, and mods](../export/exporting_pcks.md) is not
 ideal when you want players to be able to load user-generated content in your
 project. It requires users to generate a PCK or ZIP file through the Godot
 editor, which contains resources imported by Godot.
@@ -20,14 +20,14 @@ Example use cases for runtime file loading and saving include:
 - Loading files created by another game or program, or even game data files from
   another game not made with Godot.
 
-Runtime file loading can be combined with [HTTP requests](../networking/http_request_class.md#doc-http-request-class)
+Runtime file loading can be combined with [HTTP requests](../networking/http_request_class.md)
 to load resources from the Internet directly.
 
 #### WARNING
 Do **not** use this runtime loading approach to load resources that are part
 of the project, as it's less efficient and doesn't allow benefiting from
 Godot's resource handling functionality (such as translation remaps). See
-[Import process](../assets_pipeline/import_process.md#doc-import-process) for details.
+[Import process](../assets_pipeline/import_process.md) for details.
 
 #### SEE ALSO
 You can see how saving and loading works in action using the
@@ -35,7 +35,7 @@ You can see how saving and loading works in action using the
 
 ## Plain text and binary files
 
-Godot's [FileAccess](../../classes/class_fileaccess.md#class-fileaccess) class provides methods to access files on the
+Godot's FileAccess class provides methods to access files on the
 filesystem for reading and writing:
 
 GDScript
@@ -69,45 +69,45 @@ private string LoadFile()
 ```
 
 To handle custom binary formats (such as loading file formats not supported by
-Godot), [FileAccess](../../classes/class_fileaccess.md#class-fileaccess) provides several methods to read/write integers,
+Godot), FileAccess provides several methods to read/write integers,
 floats, strings and more. These FileAccess methods have names that start with
 `get_` and `store_`.
 
 If you need more control over reading binary files or need to read binary
-streams that are not part of a file, [PackedByteArray](../../classes/class_packedbytearray.md#class-packedbytearray) provides
+streams that are not part of a file, PackedByteArray provides
 several helper methods to decode/encode series of bytes to integers, floats,
 strings and more. These PackedByteArray methods have names that start with
-`decode_` and `encode_`. See also [Binary serialization API](binary_serialization_api.md#doc-binary-serialization-api).
+`decode_` and `encode_`. See also [Binary serialization API](binary_serialization_api.md).
 
 ## Images
 
-Image's [Image.load_from_file](../../classes/class_image.md#class-image-method-load-from-file) static method
+Image's Image.load_from_file static method
 handles everything, from format detection based on file extension to reading the
 file from disk.
 
 If you need error handling or more control (such as changing the scale an SVG is
 loaded at), use one of the following methods depending on the file format:
 
-- [Image.load_jpg_from_buffer](../../classes/class_image.md#class-image-method-load-jpg-from-buffer)
-- [Image.load_ktx_from_buffer](../../classes/class_image.md#class-image-method-load-ktx-from-buffer)
-- [Image.load_png_from_buffer](../../classes/class_image.md#class-image-method-load-png-from-buffer)
-- [Image.load_svg_from_buffer](../../classes/class_image.md#class-image-method-load-svg-from-buffer)
-  or [Image.load_svg_from_string](../../classes/class_image.md#class-image-method-load-svg-from-string)
-- [Image.load_tga_from_buffer](../../classes/class_image.md#class-image-method-load-tga-from-buffer)
-- [Image.load_webp_from_buffer](../../classes/class_image.md#class-image-method-load-webp-from-buffer)
-- [Image.load_exr_from_buffer](../../classes/class_image.md#class-image-method-load-exr-from-buffer)
+- Image.load_jpg_from_buffer
+- Image.load_ktx_from_buffer
+- Image.load_png_from_buffer
+- Image.load_svg_from_buffer
+  or Image.load_svg_from_string
+- Image.load_tga_from_buffer
+- Image.load_webp_from_buffer
+- Image.load_exr_from_buffer
 
 Several image formats can also be saved by Godot at runtime using the following
 methods:
 
-- [Image.save_png](../../classes/class_image.md#class-image-method-save-png)
-  or [Image.save_png_to_buffer](../../classes/class_image.md#class-image-method-save-png-to-buffer)
-- [Image.save_webp](../../classes/class_image.md#class-image-method-save-webp)
-  or [Image.save_webp_to_buffer](../../classes/class_image.md#class-image-method-save-webp-to-buffer)
-- [Image.save_jpg](../../classes/class_image.md#class-image-method-save-jpg)
-  or [Image.save_jpg_to_buffer](../../classes/class_image.md#class-image-method-save-jpg-to-buffer)
-- [Image.save_exr](../../classes/class_image.md#class-image-method-save-exr)
-  or [Image.save_exr_to_buffer](../../classes/class_image.md#class-image-method-save-exr-to-buffer)
+- Image.save_png
+  or Image.save_png_to_buffer
+- Image.save_webp
+  or Image.save_webp_to_buffer
+- Image.save_jpg
+  or Image.save_jpg_to_buffer
+- Image.save_exr
+  or Image.save_exr_to_buffer
 
 The methods with the `to_buffer` suffix save the image to a PackedByteArray
 instead of the filesystem. This is useful to send the image over the network or
@@ -116,13 +116,13 @@ increase performance by reducing I/O utilization.
 
 #### NOTE
 If displaying the loaded image on a 3D surface, make sure to call
-[Image.generate_mipmaps](../../classes/class_image.md#class-image-method-generate-mipmaps)
+Image.generate_mipmaps
 so that the texture doesn't look grainy when viewed at a distance.
 This is also useful in 2D when following instructions on
-[reducing aliasing when downsampling](../rendering/multiple_resolutions.md#doc-multiple-resolutions-reducing-aliasing-on-downsampling).
+[reducing aliasing when downsampling](../rendering/multiple_resolutions.md).
 
-Example of loading an image and displaying it in a [TextureRect](../../classes/class_texturerect.md#class-texturerect) node
-(which requires conversion to [ImageTexture](../../classes/class_imagetexture.md#class-imagetexture)):
+Example of loading an image and displaying it in a TextureRect node
+(which requires conversion to ImageTexture):
 
 GDScript
 
@@ -165,7 +165,7 @@ files with a `.ogg` extension are Ogg Vorbis files. Some may be Ogg Theora
 videos, or contain Opus audio within an Ogg container. These files will **not**
 load correctly as audio files in Godot.
 
-Example of loading an Ogg Vorbis audio file in an [AudioStreamPlayer](../../classes/class_audiostreamplayer.md#class-audiostreamplayer) node:
+Example of loading an Ogg Vorbis audio file in an AudioStreamPlayer node:
 
 GDScript
 
@@ -179,7 +179,7 @@ C#
 GetNode<AudioStreamPlayer>("AudioStreamPlayer").Stream = AudioStreamOggVorbis.LoadFromFile(path);
 ```
 
-Example of loading an Ogg Theora video file in a [VideoStreamPlayer](../../classes/class_videostreamplayer.md#class-videostreamplayer) node:
+Example of loading an Ogg Theora video file in a VideoStreamPlayer node:
 
 GDScript
 
@@ -212,13 +212,13 @@ GetNode<VideoStreamPlayer>("VideoStreamPlayer").Play();
 ## 3D scenes
 
 Godot has first-class support for glTF 2.0, both in the editor and exported
-projects. Using [GLTFDocument](../../classes/class_gltfdocument.md#class-gltfdocument) and [GLTFState](../../classes/class_gltfstate.md#class-gltfstate) together,
+projects. Using GLTFDocument and GLTFState together,
 Godot can load and save glTF files in exported projects, in both text
 (`.gltf`) and binary (`.glb`) formats. The binary format should be preferred
 as it's faster to write and smaller, but the text format is easier to debug.
 
 Since Godot 4.3, FBX scenes can also be loaded (but not saved) at runtime using the
-[FBXDocument](../../classes/class_fbxdocument.md#class-fbxdocument) and [FBXState](../../classes/class_fbxstate.md#class-fbxstate) classes. The code to do so
+FBXDocument and FBXState classes. The code to do so
 is the same as glTF, but you will need to replace all instances of
 `GLTFDocument` and `GLTFState` with `FBXDocument` and `FBXState` in the
 code samples below.
@@ -289,24 +289,24 @@ loading from a buffer, this base path must be manually set as there is no
 way for Godot to infer this path.
 
 To set the base path, set
-[GLTFState.base_path](../../classes/class_gltfstate.md#class-gltfstate-property-base-path) on your
+GLTFState.base_path on your
 GLTFState instance *before* calling
-[GLTFDocument.append_from_buffer](../../classes/class_gltfdocument.md#class-gltfdocument-method-append-from-buffer)
-or [GLTFDocument.append_from_file](../../classes/class_gltfdocument.md#class-gltfdocument-method-append-from-file).
+GLTFDocument.append_from_buffer
+or GLTFDocument.append_from_file.
 
 ## Fonts
 
-[FontFile.load_dynamic_font](../../classes/class_fontfile.md#class-fontfile-method-load-bitmap-font) supports the following
+FontFile.load_dynamic_font supports the following
 font file formats: TTF, OTF, WOFF, WOFF2, PFB, PFM
 
-On the other hand, [FontFile.load_bitmap_font](../../classes/class_fontfile.md#class-fontfile-method-load-bitmap-font) supports
+On the other hand, FontFile.load_bitmap_font supports
 the [BMFont](https://www.angelcode.com/products/bmfont/) format (`.fnt` or `.font`).
 
 Additionally, it is possible to load any font that is installed on the system using
-Godot's support for [System fonts](../ui/gui_using_fonts.md#doc-using-fonts-system-fonts).
+Godot's support for [System fonts](../ui/gui_using_fonts.md).
 
 Example of loading a font file automatically according to its file extension,
-then adding it as a theme override to a [Label](../../classes/class_label.md#class-label) node:
+then adding it as a theme override to a Label node:
 
 GDScript
 
@@ -368,22 +368,22 @@ if (!fontFile.Data.IsEmpty())
 
 ## ZIP archives
 
-Godot supports reading and writing ZIP archives using the [ZIPReader](../../classes/class_zipreader.md#class-zipreader)
-and [ZIPPacker](../../classes/class_zippacker.md#class-zippacker) classes. This supports any ZIP file, including files
+Godot supports reading and writing ZIP archives using the ZIPReader
+and ZIPPacker classes. This supports any ZIP file, including files
 generated by Godot's "Export PCK/ZIP" functionality (although these will contain
 imported Godot resources rather than the original project files).
 
 #### NOTE
-Use [ProjectSettings.load_resource_pack](../../classes/class_projectsettings.md#class-projectsettings-method-load-resource-pack)
+Use ProjectSettings.load_resource_pack
 to load PCK or ZIP files exported by Godot as
-[additional data packs](../export/exporting_pcks.md#doc-exporting-pcks). That approach is preferred
+[additional data packs](../export/exporting_pcks.md). That approach is preferred
 for DLCs, as it makes interacting with additional data packs seamless (virtual filesystem).
 
 This ZIP archive support can be combined with runtime image, 3D scene and audio
 loading to provide a seamless modding experience without requiring users to go
 through the Godot editor to generate PCK/ZIP files.
 
-Example that lists files in a ZIP archive in an [ItemList](../../classes/class_itemlist.md#class-itemlist) node,
+Example that lists files in a ZIP archive in an ItemList node,
 then writes contents read from it to a new ZIP archive (essentially duplicating the archive):
 
 GDScript

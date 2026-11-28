@@ -1,17 +1,22 @@
 # Using NavigationObstacles
 
 2D and 3D versions of NavigationObstacles nodes are available as
-[NavigationObstacle2D](../../classes/class_navigationobstacle2d.md#class-navigationobstacle2d) and
-[NavigationObstacle3D](../../classes/class_navigationobstacle3d.md#class-navigationobstacle3d)  respectively.
+NavigationObstacle2D and
+NavigationObstacle3D  respectively.
 
 Navigation obstacles are dual purpose in that they can affect both the navigation mesh baking, and the agent avoidance.
 
 - With `affect_navigation_mesh` enabled the obstacle will affect navigation mesh when baked.
 - With `avoidance_enabled` the obstacle will affect avoidance agents.
 
+#### TIP
+Avoidance is enabled by default. If the obstacle is not used for avoidance disable `enabled_avoidance` to save performance.
+
 ## Obstacles and navigation mesh
 
 ![Navigation obstacles affecting navigation mesh baking](img/nav_mesh_obstacles.webp)
+
+*Navigation obstacles affecting navigation mesh baking.*
 
 For navigation mesh baking, obstacles can be used to discard parts of all other source geometry inside the obstacle shape.
 
@@ -20,13 +25,15 @@ e.g. inside "solid" geometry like thick walls or on top of other geometry that s
 
 ![Navigation obstacles discard of unwanted navigation mesh](img/nav_mesh_obstacles_discard.webp)
 
+*Navigation obstacles discard of unwanted navigation mesh.*
+
 An obstacle does not add geometry in the baking process, it only removes geometry.
 It does so by nullifying all the (voxel) cells with rasterized source geometry that are within the obstacle shape.
 As such its effect and shape detail is limited to the cell resolution used by the baking process.
 
-For more details on the navigation mesh baking see [Using navigation meshes](navigation_using_navigationmeshes.md#doc-navigation-using-navigationmeshes).
+For more details on the navigation mesh baking see [Using navigation meshes](navigation_using_navigationmeshes.md).
 
-![image](img/nav_mesh_obstacles_properties.webp)
+![](img/nav_mesh_obstacles_properties.webp)
 
 The property `affect_navigation_mesh` makes the obstacle contribute to the navigation mesh baking.
 It will be parsed or unparsed like all other node objects in a navigation mesh baking process.
@@ -146,6 +153,9 @@ For avoidance navigation obstacles can be used either as static or dynamic obsta
 An avoidance obstacle is considered static when its `vertices` property is populated with an outline array of positions to form a polygon.
 
 ![Static obstacle drawn in the editor to block or contain navigation agents](img/nav_static_obstacle_build.gif)
+
+*Static obstacle drawn in the editor to block or contain navigation agents.*
+
 - Static obstacles act as hard do-not-cross boundaries for avoidance using agents, e.g. similar to physics collision but for avoidance.
 - Static obstacles define their boundaries with an array of outline `vertices` (positions), and in case of 3D with an additional `height` property.
 - Static obstacles only work for agents that use the 2D avoidance mode.

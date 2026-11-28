@@ -1,6 +1,6 @@
 # AudioEffectPitchShift
 
-**Inherits:** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffect **<** Resource **<** RefCounted **<** Object
 
 Adds a pitch-shifting audio effect to an audio bus.
 
@@ -17,10 +17,11 @@ Allows modulation of pitch without modifying speed. All frequencies can be raise
 
 ## Properties
 
-| FFTSize   | fft_size         | `3`   |
-|--------------------------------------------------|--------------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)                    | oversampling | `4`   |
-| [float](class_float.md#class-float)              | pitch_scale   | `1.0` |
+| | | |
+|---|---|---|
+| FFTSize | fft_size | `3` |
+| int | oversampling | `4` |
+| float | pitch_scale | `1.0` |
 
 ---
 
@@ -58,25 +59,25 @@ Represents the size of the FFTSize enum.
 
 FFTSize **fft_size** = `3`
 
--  **set_fft_size**(value: FFTSize)
+- void **set_fft_size**(value: FFTSize)
 - FFTSize **get_fft_size**()
 
 The size of the [Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) buffer. Higher values smooth out the effect over time, but have greater latency. The effects of this higher latency are especially noticeable on audio signals that have sudden amplitude changes.
 
 ---
 
-[int](class_int.md#class-int) **oversampling** = `4`
+int **oversampling** = `4`
 
--  **set_oversampling**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_oversampling**()
+- void **set_oversampling**(value: int)
+- int **get_oversampling**()
 
 The oversampling factor to use. Higher values result in better quality, but are more demanding on the CPU and may cause audio cracking if the CPU can't keep up.
 
 ---
 
-[float](class_float.md#class-float) **pitch_scale** = `1.0`
+float **pitch_scale** = `1.0`
 
--  **set_pitch_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_pitch_scale**()
+- void **set_pitch_scale**(value: float)
+- float **get_pitch_scale**()
 
 The pitch scale to use. `1.0` is the default pitch and plays sounds unaffected. pitch_scale can range from 0 (infinitely low pitch, inaudible) to 16 (16 times higher than the initial pitch).

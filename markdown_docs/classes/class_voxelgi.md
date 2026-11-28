@@ -1,6 +1,6 @@
 # VoxelGI
 
-**Inherits:** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 Real-time global illumination (GI) probe.
 
@@ -10,11 +10,11 @@ Real-time global illumination (GI) probe.
 
 **Note:** **VoxelGI** is only supported in the Forward+ rendering method, not Mobile or Compatibility.
 
-**Procedural generation:** **VoxelGI** can be baked in an exported project, which makes it suitable for procedurally generated or user-built levels as long as all the geometry is generated in advance. For games where geometry is generated at any time during gameplay, SDFGI is more suitable (see [Environment.sdfgi_enabled](class_environment.md#class-environment-property-sdfgi-enabled)).
+**Procedural generation:** **VoxelGI** can be baked in an exported project, which makes it suitable for procedurally generated or user-built levels as long as all the geometry is generated in advance. For games where geometry is generated at any time during gameplay, SDFGI is more suitable (see Environment.sdfgi_enabled).
 
-**Performance:** **VoxelGI** is relatively demanding on the GPU and is not suited to low-end hardware such as integrated graphics (consider [LightmapGI](class_lightmapgi.md#class-lightmapgi) instead). To improve performance, adjust [ProjectSettings.rendering/global_illumination/voxel_gi/quality](class_projectsettings.md#class-projectsettings-property-rendering-global-illumination-voxel-gi-quality) and enable [ProjectSettings.rendering/global_illumination/gi/use_half_resolution](class_projectsettings.md#class-projectsettings-property-rendering-global-illumination-gi-use-half-resolution) in the Project Settings. To provide a fallback for low-end hardware, consider adding an option to disable **VoxelGI** in your project's options menus. A **VoxelGI** node can be disabled by hiding it.
+**Performance:** **VoxelGI** is relatively demanding on the GPU and is not suited to low-end hardware such as integrated graphics (consider LightmapGI instead). To improve performance, adjust ProjectSettings.rendering/global_illumination/voxel_gi/quality and enable ProjectSettings.rendering/global_illumination/gi/use_half_resolution in the Project Settings. To provide a fallback for low-end hardware, consider adding an option to disable **VoxelGI** in your project's options menus. A **VoxelGI** node can be disabled by hiding it.
 
-**Note:** Meshes should have sufficiently thick walls to avoid light leaks (avoid one-sided walls). For interior levels, enclose your level geometry in a sufficiently large box and bridge the loops to close the mesh. To further prevent light leaks, you can also strategically place temporary [MeshInstance3D](class_meshinstance3d.md#class-meshinstance3d) nodes with their [GeometryInstance3D.gi_mode](class_geometryinstance3d.md#class-geometryinstance3d-property-gi-mode) set to [GeometryInstance3D.GI_MODE_STATIC](class_geometryinstance3d.md#class-geometryinstance3d-constant-gi-mode-static). These temporary nodes can then be hidden after baking the **VoxelGI** node.
+**Note:** Meshes should have sufficiently thick walls to avoid light leaks (avoid one-sided walls). For interior levels, enclose your level geometry in a sufficiently large box and bridge the loops to close the mesh. To further prevent light leaks, you can also strategically place temporary MeshInstance3D nodes with their GeometryInstance3D.gi_mode set to GeometryInstance3D.GI_MODE_STATIC. These temporary nodes can then be hidden after baking the **VoxelGI** node.
 
 ## Tutorials
 
@@ -23,17 +23,19 @@ Real-time global illumination (GI) probe.
 
 ## Properties
 
-| [CameraAttributes](class_cameraattributes.md#class-cameraattributes)   | camera_attributes   |                       |
-|------------------------------------------------------------------------|------------------------------------------------------------------|-----------------------|
-| [VoxelGIData](class_voxelgidata.md#class-voxelgidata)                  | data                             |                       |
-| [Vector3](class_vector3.md#class-vector3)                              | size                             | `Vector3(20, 20, 20)` |
-| Subdiv                                         | subdiv                         | `1`                   |
+| | | |
+|---|---|---|
+| CameraAttributes | camera_attributes | |
+| VoxelGIData | data | |
+| Vector3 | size | `Vector3(20, 20, 20)` |
+| Subdiv | subdiv | `1` |
 
 ## Methods
 
-|    | bake(from_node: [Node](class_node.md#class-node) = null, create_visual_debug: [bool](class_bool.md#class-bool) = false)   |
-|----|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    | debug_bake()                                                                                                        |
+| | |
+|---|---|
+| void | bake(from_node: Node = null, create_visual_debug: bool = false) |
+| void | debug_bake() |
 
 ---
 
@@ -65,28 +67,28 @@ Represents the size of the Subdiv enum.
 
 ## Property Descriptions
 
-[CameraAttributes](class_cameraattributes.md#class-cameraattributes) **camera_attributes**
+CameraAttributes **camera_attributes**
 
--  **set_camera_attributes**(value: [CameraAttributes](class_cameraattributes.md#class-cameraattributes))
-- [CameraAttributes](class_cameraattributes.md#class-cameraattributes) **get_camera_attributes**()
+- void **set_camera_attributes**(value: CameraAttributes)
+- CameraAttributes **get_camera_attributes**()
 
-The [CameraAttributes](class_cameraattributes.md#class-cameraattributes) resource that specifies exposure levels to bake at. Auto-exposure and non exposure properties will be ignored. Exposure settings should be used to reduce the dynamic range present when baking. If exposure is too high, the **VoxelGI** will have banding artifacts or may have over-exposure artifacts.
-
----
-
-[VoxelGIData](class_voxelgidata.md#class-voxelgidata) **data**
-
--  **set_probe_data**(value: [VoxelGIData](class_voxelgidata.md#class-voxelgidata))
-- [VoxelGIData](class_voxelgidata.md#class-voxelgidata) **get_probe_data**()
-
-The [VoxelGIData](class_voxelgidata.md#class-voxelgidata) resource that holds the data for this **VoxelGI**.
+The CameraAttributes resource that specifies exposure levels to bake at. Auto-exposure and non exposure properties will be ignored. Exposure settings should be used to reduce the dynamic range present when baking. If exposure is too high, the **VoxelGI** will have banding artifacts or may have over-exposure artifacts.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **size** = `Vector3(20, 20, 20)`
+VoxelGIData **data**
 
--  **set_size**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_size**()
+- void **set_probe_data**(value: VoxelGIData)
+- VoxelGIData **get_probe_data**()
+
+The VoxelGIData resource that holds the data for this **VoxelGI**.
+
+---
+
+Vector3 **size** = `Vector3(20, 20, 20)`
+
+- void **set_size**(value: Vector3)
+- Vector3 **get_size**()
 
 The size of the area covered by the **VoxelGI**. This must be `1.0` or greater on each axis.
 
@@ -96,7 +98,7 @@ The size of the area covered by the **VoxelGI**. This must be `1.0` or greater o
 
 Subdiv **subdiv** = `1`
 
--  **set_subdiv**(value: Subdiv)
+- void **set_subdiv**(value: Subdiv)
 - Subdiv **get_subdiv**()
 
 Number of times to subdivide the grid that the **VoxelGI** operates on. A higher number results in finer detail and thus higher visual quality, while lower numbers result in better performance.
@@ -105,16 +107,16 @@ Number of times to subdivide the grid that the **VoxelGI** operates on. A higher
 
 ## Method Descriptions
 
- **bake**(from_node: [Node](class_node.md#class-node) = null, create_visual_debug: [bool](class_bool.md#class-bool) = false)
+void **bake**(from_node: Node = null, create_visual_debug: bool = false)
 
-Bakes the effect from all [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d)s marked with [GeometryInstance3D.GI_MODE_STATIC](class_geometryinstance3d.md#class-geometryinstance3d-constant-gi-mode-static) and [Light3D](class_light3d.md#class-light3d)s marked with either [Light3D.BAKE_STATIC](class_light3d.md#class-light3d-constant-bake-static) or [Light3D.BAKE_DYNAMIC](class_light3d.md#class-light3d-constant-bake-dynamic). If `create_visual_debug` is `true`, after baking the light, this will generate a [MultiMesh](class_multimesh.md#class-multimesh) that has a cube representing each solid cell with each cube colored to the cell's albedo color. This can be used to visualize the **VoxelGI**'s data and debug any issues that may be occurring.
+Bakes the effect from all GeometryInstance3Ds marked with GeometryInstance3D.GI_MODE_STATIC and Light3Ds marked with either Light3D.BAKE_STATIC or Light3D.BAKE_DYNAMIC. If `create_visual_debug` is `true`, after baking the light, this will generate a MultiMesh that has a cube representing each solid cell with each cube colored to the cell's albedo color. This can be used to visualize the **VoxelGI**'s data and debug any issues that may be occurring.
 
 **Note:** bake() works from the editor and in exported projects. This makes it suitable for procedurally generated or user-built levels. Baking a **VoxelGI** node generally takes from 5 to 20 seconds in most scenes. Reducing subdiv can speed up baking.
 
-**Note:** [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d)s and [Light3D](class_light3d.md#class-light3d)s must be fully ready before bake() is called. If you are procedurally creating those and some meshes or lights are missing from your baked **VoxelGI**, use `call_deferred("bake")` instead of calling bake() directly.
+**Note:** GeometryInstance3Ds and Light3Ds must be fully ready before bake() is called. If you are procedurally creating those and some meshes or lights are missing from your baked **VoxelGI**, use `call_deferred("bake")` instead of calling bake() directly.
 
 ---
 
- **debug_bake**()
+void **debug_bake**()
 
 Calls bake() with `create_visual_debug` enabled.

@@ -1,14 +1,14 @@
 # OpenXRHand
 
-**Deprecated:** Use [XRHandModifier3D](class_xrhandmodifier3d.md#class-xrhandmodifier3d) instead.
+**Deprecated:** Use XRHandModifier3D instead.
 
-**Inherits:** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node3D **<** Node **<** Object
 
 Node supporting hand and finger tracking in OpenXR.
 
 ## Description
 
-This node enables OpenXR's hand tracking functionality. The node should be a child node of an [XROrigin3D](class_xrorigin3d.md#class-xrorigin3d) node, tracking will update its position to the player's tracked hand Palm joint location (the center of the middle finger's metacarpal bone). This node also updates the skeleton of a properly skinned hand or avatar model.
+This node enables OpenXR's hand tracking functionality. The node should be a child node of an XROrigin3D node, tracking will update its position to the player's tracked hand Palm joint location (the center of the middle finger's metacarpal bone). This node also updates the skeleton of a properly skinned hand or avatar model.
 
 If the skeleton is a hand (one of the hand bones is the root node of the skeleton), then the skeleton will be placed relative to the hand palm location and the hand mesh and skeleton should be children of the OpenXRHand node.
 
@@ -18,12 +18,13 @@ By default the skeleton hand bones are repositioned to match the size of the tra
 
 ## Properties
 
-| BoneUpdate    | bone_update     | `0`            |
-|----------------------------------------------|-----------------------------------------------------------|----------------|
-| Hands              | hand                   | `0`            |
-| [NodePath](class_nodepath.md#class-nodepath) | hand_skeleton | `NodePath("")` |
-| MotionRange  | motion_range   | `0`            |
-| SkeletonRig  | skeleton_rig   | `0`            |
+| | | |
+|---|---|---|
+| BoneUpdate | bone_update | `0` |
+| Hands | hand | `0` |
+| NodePath | hand_skeleton | `NodePath("")` |
+| MotionRange | motion_range | `0` |
+| SkeletonRig | skeleton_rig | `0` |
 
 ---
 
@@ -69,7 +70,7 @@ An OpenXR compliant skeleton.
 
 SkeletonRig **SKELETON_RIG_HUMANOID** = `1`
 
-A [SkeletonProfileHumanoid](class_skeletonprofilehumanoid.md#class-skeletonprofilehumanoid) compliant skeleton.
+A SkeletonProfileHumanoid compliant skeleton.
 
 SkeletonRig **SKELETON_RIG_MAX** = `2`
 
@@ -97,7 +98,7 @@ Maximum supported bone update mode.
 
 BoneUpdate **bone_update** = `0`
 
--  **set_bone_update**(value: BoneUpdate)
+- void **set_bone_update**(value: BoneUpdate)
 - BoneUpdate **get_bone_update**()
 
 Specify the type of updates to perform on the bone.
@@ -106,25 +107,25 @@ Specify the type of updates to perform on the bone.
 
 Hands **hand** = `0`
 
--  **set_hand**(value: Hands)
+- void **set_hand**(value: Hands)
 - Hands **get_hand**()
 
 Specifies whether this node tracks the left or right hand of the player.
 
 ---
 
-[NodePath](class_nodepath.md#class-nodepath) **hand_skeleton** = `NodePath("")`
+NodePath **hand_skeleton** = `NodePath("")`
 
--  **set_hand_skeleton**(value: [NodePath](class_nodepath.md#class-nodepath))
-- [NodePath](class_nodepath.md#class-nodepath) **get_hand_skeleton**()
+- void **set_hand_skeleton**(value: NodePath)
+- NodePath **get_hand_skeleton**()
 
-Set a [Skeleton3D](class_skeleton3d.md#class-skeleton3d) node for which the pose positions will be updated.
+Set a Skeleton3D node for which the pose positions will be updated.
 
 ---
 
 MotionRange **motion_range** = `0`
 
--  **set_motion_range**(value: MotionRange)
+- void **set_motion_range**(value: MotionRange)
 - MotionRange **get_motion_range**()
 
 Set the motion range (if supported) limiting the hand motion.
@@ -133,7 +134,7 @@ Set the motion range (if supported) limiting the hand motion.
 
 SkeletonRig **skeleton_rig** = `0`
 
--  **set_skeleton_rig**(value: SkeletonRig)
+- void **set_skeleton_rig**(value: SkeletonRig)
 - SkeletonRig **get_skeleton_rig**()
 
 Set the type of skeleton rig the hand_skeleton is compliant with.

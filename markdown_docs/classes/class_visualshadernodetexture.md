@@ -1,6 +1,6 @@
 # VisualShaderNodeTexture
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Performs a 2D texture lookup within the visual shader graph.
 
@@ -10,10 +10,11 @@ Performs a lookup operation on the provided texture, with support for multiple t
 
 ## Properties
 
-| Source           | source             | `0`   |
-|----------------------------------------------------------|----------------------------------------------------------------------|-------|
-| [Texture2D](class_texture2d.md#class-texture2d)          | texture           |       |
-| TextureType | texture_type | `0`   |
+| | | |
+|---|---|---|
+| Source | source | `0` |
+| Texture2D | texture | |
+| TextureType | texture_type | `0` |
 
 ---
 
@@ -31,7 +32,7 @@ Use the current viewport's texture as the source.
 
 Source **SOURCE_2D_TEXTURE** = `2`
 
-Use the texture from this shader's texture built-in (e.g. a texture of a [Sprite2D](class_sprite2d.md#class-sprite2d)).
+Use the texture from this shader's texture built-in (e.g. a texture of a Sprite2D).
 
 Source **SOURCE_2D_NORMAL** = `3`
 
@@ -83,17 +84,17 @@ Represents the size of the TextureType enum.
 
 Source **source** = `0`
 
--  **set_source**(value: Source)
+- void **set_source**(value: Source)
 - Source **get_source**()
 
 Determines the source for the lookup.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
 The source texture, if needed for the selected source.
 
@@ -101,7 +102,7 @@ The source texture, if needed for the selected source.
 
 TextureType **texture_type** = `0`
 
--  **set_texture_type**(value: TextureType)
+- void **set_texture_type**(value: TextureType)
 - TextureType **get_texture_type**()
 
 Specifies the type of the texture if source is set to SOURCE_TEXTURE.

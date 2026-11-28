@@ -1,8 +1,8 @@
 # EditorExportPlatformPC
 
-**Inherits:** [EditorExportPlatform](class_editorexportplatform.md#class-editorexportplatform) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** EditorExportPlatform **<** RefCounted **<** Object
 
-**Inherited By:** [EditorExportPlatformLinuxBSD](class_editorexportplatformlinuxbsd.md#class-editorexportplatformlinuxbsd), [EditorExportPlatformWindows](class_editorexportplatformwindows.md#class-editorexportplatformwindows)
+**Inherited By:** EditorExportPlatformLinuxBSD, EditorExportPlatformWindows
 
 Base class for the desktop platform exporter (Windows and Linux/BSD).
 

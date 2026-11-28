@@ -9,7 +9,7 @@ Below is a list of ways multithreading can be used in different areas of Godot.
 
 ## Global scope
 
-Most [Global Scope](../../classes/class_@globalscope.md#class-globalscope) singletons are thread-safe by default.
+Most Global Scope singletons are thread-safe by default.
 Accessing servers from threads is supported. However, for the
 rendering and
 physics servers,
@@ -24,7 +24,7 @@ code, as this is used directly and not within the scene tree.
 Interacting with the active scene tree is **not** thread-safe. Make sure
 to use mutexes when sending data between threads. If you want to call
 functions or set properties from a thread, you may use
-[call_deferred](../../classes/class_object.md#class-object-method-call-deferred) or [set_deferred](../../classes/class_object.md#class-object-method-set-deferred):
+call_deferred or set_deferred:
 
 GDScript
 
@@ -78,10 +78,10 @@ set in multiple ones. Otherwise, you are safer just using the servers API
 
 ## Rendering
 
-Instancing nodes that render anything in 2D or 3D (such as [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d)
-or [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d)) is *not* thread-safe by default. To run the
+Instancing nodes that render anything in 2D or 3D (such as Sprite2D
+or MeshInstance3D) is *not* thread-safe by default. To run the
 rendering driver on a separate thread, set the
-[Rendering > Driver > Thread Model](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-driver-threads-thread-model)
+Rendering > Driver > Thread Model
 project setting to **Separate**.
 
 Note that the **Separate** thread model has several known bugs, so it may not be usable
@@ -91,7 +91,7 @@ in all scenarios.
 You should avoid calling functions involving direct interaction with the GPU
 on other threads, such as creating new textures or modifying and retrieving
 image data. These operations can lead to performance stalls because they require
-synchronization with the [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver),
+synchronization with the RenderingServer,
 as data needs to be transmitted to or updated on the GPU.
 
 ## Physics
@@ -99,24 +99,24 @@ as data needs to be transmitted to or updated on the GPU.
 Physics simulation is *not* thread-safe by default. To run the physics servers
 on separate threads (making them thread-safe), enable the following project settings:
 
-- **PhysicsServer2D:** [Physics > 2D > Run on Separate Thread](../../classes/class_projectsettings.md#class-projectsettings-property-physics-2d-run-on-separate-thread).
-- **PhysicsServer3D:** [Physics > 3D > Run on Separate Thread](../../classes/class_projectsettings.md#class-projectsettings-property-physics-3d-run-on-separate-thread).
+- **PhysicsServer2D:** Physics > 2D > Run on Separate Thread.
+- **PhysicsServer3D:** Physics > 3D > Run on Separate Thread.
 
 ## Navigation
 
-[NavigationServer2D](../../classes/class_navigationserver2d.md#class-navigationserver2d) and [NavigationServer3D](../../classes/class_navigationserver3d.md#class-navigationserver3d) are both thread-safe and thread-friendly.
+NavigationServer2D and NavigationServer3D are both thread-safe and thread-friendly.
 
 The navigation-related query functions can be called by threads and run in true parallel.
 
 By default, a conservative number of threads is supported running in true parallel on navigation maps before
 additional threads have to wait for map data access at a semaphore.
 To increase the number of threads that can run simultaneously on map data,
-set [Navigation > Pathfinding > Max Threads](../../classes/class_projectsettings.md#class-projectsettings-property-navigation-pathfinding-max-threads).
+set Navigation > Pathfinding > Max Threads.
 
 The navigation server-related resources like NavigationSourceGeometryData, NavigationMesh, and NavigationPolygon are all thread-safe but not necessarily thread-friendly.
 They use internal read-write locks for thread-safety so editing the same resource (e.g. a single big navmesh) on multiple threads at the same time can cause thread congestion.
 
-The navigation-related helper classes like [AStar2D](../../classes/class_astar2d.md#class-astar2d), [AStar3D](../../classes/class_astar3d.md#class-astar3d), and [AStarGrid2D](../../classes/class_astargrid2d.md#class-astargrid2d) are **not** thread-safe.
+The navigation-related helper classes like AStar2D, AStar3D, and AStarGrid2D are **not** thread-safe.
 They can be used with threads to some limited capacity, but using two or more threads on the same AStar object causes corruption.
 For example, using a dedicated background thread per AStar object to populate points or do queries works,
 but two threads using the same AStar object would corrupt each other's data.
@@ -125,7 +125,7 @@ but two threads using the same AStar object would corrupt each other's data.
 
 In GDScript, reading and writing elements from multiple threads is OK, but anything
 that changes the container size (resizing, adding, or removing elements) requires
-locking a [mutex](using_multiple_threads.md#doc-using-multiple-threads-mutexes).
+locking a [mutex](using_multiple_threads.md).
 
 ## Resources
 

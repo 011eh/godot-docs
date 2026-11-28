@@ -2,8 +2,8 @@
 
 Godot offers a feature to automatically load nodes at the root of your project,
 allowing you to access them globally, that can fulfill the role of a Singleton:
-[Singletons (Autoload)](../scripting/singletons_autoload.md#doc-singletons-autoload). These autoloaded nodes are not freed when you
-change the scene from code with [SceneTree.change_scene_to_file](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-file).
+[Singletons (Autoload)](../scripting/singletons_autoload.md). These autoloaded nodes are not freed when you
+change the scene from code with SceneTree.change_scene_to_file.
 
 In this guide, you will learn when to use the Autoload feature, and techniques
 you can use to avoid it.
@@ -15,7 +15,7 @@ organize a lot of functionality into a globally accessible object. Godot offers
 many ways to avoid global state thanks to the node tree and signals.
 
 For example, let's say we are building a platformer and want to collect coins
-that play a sound effect. There's a node for that: the [AudioStreamPlayer](../../classes/class_audiostreamplayer.md#class-audiostreamplayer). But if we call the `AudioStreamPlayer` while it is
+that play a sound effect. There's a node for that: the AudioStreamPlayer. But if we call the `AudioStreamPlayer` while it is
 already playing a sound, the new sound interrupts the first.
 
 A solution is to code a global, autoloaded sound manager class. It generates a
@@ -56,11 +56,11 @@ Another reason to use an Autoload can be that you want to reuse the same method
 or data across many scenes.
 
 In the case of functions, you can create a new type of `Node` that provides
-that feature for an individual scene using the [class_name](../scripting/gdscript/gdscript_basics.md#doc-gdscript-basics-class-name) keyword in GDScript.
+that feature for an individual scene using the [class_name](../scripting/gdscript/gdscript_basics.md) keyword in GDScript.
 
 When it comes to data, you can either:
 
-1. Create a new type of [Resource](../../classes/class_resource.md#class-resource) to share the data.
+1. Create a new type of Resource to share the data.
 2. Store the data in an object to which each node has access, for example using
    the `owner` property to access the scene's root node.
 

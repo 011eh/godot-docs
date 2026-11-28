@@ -1,6 +1,6 @@
 # OpenXRInterface
 
-**Inherits:** [XRInterface](class_xrinterface.md#class-xrinterface) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRInterface **<** RefCounted **<** Object
 
 Our OpenXR interface.
 
@@ -16,52 +16,54 @@ Due to the needs of OpenXR this interface works slightly different than other pl
 
 ## Properties
 
-| [float](class_float.md#class-float)   | display_refresh_rate                         | `0.0`   |
-|---------------------------------------|------------------------------------------------------------------------------------------------------|---------|
-| [bool](class_bool.md#class-bool)      | foveation_dynamic                               | `false` |
-| [int](class_int.md#class-int)         | foveation_level                                   | `0`     |
-| [bool](class_bool.md#class-bool)      | foveation_with_subsampled_images | `false` |
-| [float](class_float.md#class-float)   | render_target_size_multiplier       | `1.0`   |
-| [float](class_float.md#class-float)   | vrs_min_radius                                     | `20.0`  |
-| [float](class_float.md#class-float)   | vrs_strength                                         | `1.0`   |
+| | | |
+|---|---|---|
+| float | display_refresh_rate | `0.0` |
+| bool | foveation_dynamic | `false` |
+| int | foveation_level | `0` |
+| bool | foveation_with_subsampled_images | `false` |
+| float | render_target_size_multiplier | `1.0` |
+| float | vrs_min_radius | `20.0` |
+| float | vrs_strength | `1.0` |
 
 ## Methods
 
-| [Array](class_array.md#class-array)                          | get_action_sets()                                                                                                                                |
-|--------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Array](class_array.md#class-array)                          | get_available_display_refresh_rates()                                                                                        |
-| [Vector3](class_vector3.md#class-vector3)                    | get_hand_joint_angular_velocity(hand: Hand, joint: HandJoints) |
-| [HandJointFlags]     | get_hand_joint_flags(hand: Hand, joint: HandJoints)                       |
-| [Vector3](class_vector3.md#class-vector3)                    | get_hand_joint_linear_velocity(hand: Hand, joint: HandJoints)   |
-| [Vector3](class_vector3.md#class-vector3)                    | get_hand_joint_position(hand: Hand, joint: HandJoints)                 |
-| [float](class_float.md#class-float)                          | get_hand_joint_radius(hand: Hand, joint: HandJoints)                     |
-| [Quaternion](class_quaternion.md#class-quaternion)           | get_hand_joint_rotation(hand: Hand, joint: HandJoints)                 |
-| HandTrackedSource | get_hand_tracking_source(hand: Hand)                                                                      |
-| HandMotionRange     | get_motion_range(hand: Hand)                                                                                      |
-| SessionState           | get_session_state()                                                                                                                            |
-| [bool](class_bool.md#class-bool)                             | is_action_set_active(name: [String](class_string.md#class-string))                                                                          |
-| [bool](class_bool.md#class-bool)                             | is_eye_gaze_interaction_supported()                                                                                            |
-| [bool](class_bool.md#class-bool)                             | is_foveation_supported()                                                                                                                  |
-| [bool](class_bool.md#class-bool)                             | is_hand_interaction_supported()                                                                                                    |
-| [bool](class_bool.md#class-bool)                             | is_hand_tracking_supported()                                                                                                          |
-| [bool](class_bool.md#class-bool)                             | is_user_presence_supported()                                                                                                          |
-| [bool](class_bool.md#class-bool)                             | is_user_present()                                                                                                                                |
-|                                                              | set_action_set_active(name: [String](class_string.md#class-string), active: [bool](class_bool.md#class-bool))                              |
-|                                                              | set_cpu_level(level: PerfSettingsLevel)                                                                 |
-|                                                              | set_gpu_level(level: PerfSettingsLevel)                                                                 |
-|                                                              | set_motion_range(hand: Hand, motion_range: HandMotionRange)              |
+| | |
+|---|---|
+| Array | get_action_sets() const |
+| Array | get_available_display_refresh_rates() const |
+| Vector3 | get_hand_joint_angular_velocity(hand: Hand, joint: HandJoints) const |
+| BitField[HandJointFlags] | get_hand_joint_flags(hand: Hand, joint: HandJoints) const |
+| Vector3 | get_hand_joint_linear_velocity(hand: Hand, joint: HandJoints) const |
+| Vector3 | get_hand_joint_position(hand: Hand, joint: HandJoints) const |
+| float | get_hand_joint_radius(hand: Hand, joint: HandJoints) const |
+| Quaternion | get_hand_joint_rotation(hand: Hand, joint: HandJoints) const |
+| HandTrackedSource | get_hand_tracking_source(hand: Hand) const |
+| HandMotionRange | get_motion_range(hand: Hand) const |
+| SessionState | get_session_state() |
+| bool | is_action_set_active(name: String) const |
+| bool | is_eye_gaze_interaction_supported() |
+| bool | is_foveation_supported() const |
+| bool | is_hand_interaction_supported() const |
+| bool | is_hand_tracking_supported() |
+| bool | is_user_presence_supported() const |
+| bool | is_user_present() const |
+| void | set_action_set_active(name: String, active: bool) |
+| void | set_cpu_level(level: PerfSettingsLevel) |
+| void | set_gpu_level(level: PerfSettingsLevel) |
+| void | set_motion_range(hand: Hand, motion_range: HandMotionRange) |
 
 ---
 
 ## Signals
 
-**cpu_level_changed**(sub_domain: [int](class_int.md#class-int), from_level: [int](class_int.md#class-int), to_level: [int](class_int.md#class-int))
+**cpu_level_changed**(sub_domain: int, from_level: int, to_level: int)
 
 Informs the device CPU performance level has changed in the specified subdomain.
 
 ---
 
-**gpu_level_changed**(sub_domain: [int](class_int.md#class-int), from_level: [int](class_int.md#class-int), to_level: [int](class_int.md#class-int))
+**gpu_level_changed**(sub_domain: int, from_level: int, to_level: int)
 
 Informs the device GPU performance level has changed in the specified subdomain.
 
@@ -79,7 +81,7 @@ Informs the user queued a recenter of the player position.
 
 ---
 
-**refresh_rate_changed**(refresh_rate: [float](class_float.md#class-float))
+**refresh_rate_changed**(refresh_rate: float)
 
 Informs the user the HMD refresh rate has changed.
 
@@ -123,7 +125,7 @@ Informs our OpenXR session is now visible, for example output is sent to the HMD
 
 ---
 
-**user_presence_changed**(is_user_present: [bool](class_bool.md#class-bool))
+**user_presence_changed**(is_user_present: bool)
 
 Signal emitted when the user presence value changes.
 
@@ -427,144 +429,144 @@ If set, our angular velocity data is valid, otherwise, the angular velocity data
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **display_refresh_rate** = `0.0`
+float **display_refresh_rate** = `0.0`
 
--  **set_display_refresh_rate**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_display_refresh_rate**()
+- void **set_display_refresh_rate**(value: float)
+- float **get_display_refresh_rate**()
 
 The display refresh rate for the current HMD. Only functional if this feature is supported by the OpenXR runtime and after the interface has been initialized.
 
 ---
 
-[bool](class_bool.md#class-bool) **foveation_dynamic** = `false`
+bool **foveation_dynamic** = `false`
 
--  **set_foveation_dynamic**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_foveation_dynamic**()
+- void **set_foveation_dynamic**(value: bool)
+- bool **get_foveation_dynamic**()
 
 If `true`, enables dynamic foveation adjustment. The interface must be initialized before this is accessible. If enabled, foveation will automatically be adjusted between low and foveation_level.
 
 ---
 
-[int](class_int.md#class-int) **foveation_level** = `0`
+int **foveation_level** = `0`
 
--  **set_foveation_level**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_foveation_level**()
+- void **set_foveation_level**(value: int)
+- int **get_foveation_level**()
 
 The foveation level, from `0` (off) to `3` (high). The interface must be initialized before this is accessible.
 
 ---
 
-[bool](class_bool.md#class-bool) **foveation_with_subsampled_images** = `false`
+bool **foveation_with_subsampled_images** = `false`
 
--  **set_foveation_with_subsampled_images**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_foveation_with_subsampled_images**()
+- void **set_foveation_with_subsampled_images**(value: bool)
+- bool **get_foveation_with_subsampled_images**()
 
 If `true`, enables subsampled images with foveation, which can provide a performance boost on Vulkan.
 
 ---
 
-[float](class_float.md#class-float) **render_target_size_multiplier** = `1.0`
+float **render_target_size_multiplier** = `1.0`
 
--  **set_render_target_size_multiplier**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_render_target_size_multiplier**()
+- void **set_render_target_size_multiplier**(value: float)
+- float **get_render_target_size_multiplier**()
 
 The render size multiplier for the current HMD. Must be set before the interface has been initialized.
 
 ---
 
-[float](class_float.md#class-float) **vrs_min_radius** = `20.0`
+float **vrs_min_radius** = `20.0`
 
--  **set_vrs_min_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_vrs_min_radius**()
+- void **set_vrs_min_radius**(value: float)
+- float **get_vrs_min_radius**()
 
 The minimum radius around the focal point where full quality is guaranteed if VRS is used as a percentage of screen size.
 
-**Note:** Mobile and Forward+ renderers only. Requires [Viewport.vrs_mode](class_viewport.md#class-viewport-property-vrs-mode) to be set to [Viewport.VRS_XR](class_viewport.md#class-viewport-constant-vrs-xr).
+**Note:** Mobile and Forward+ renderers only. Requires Viewport.vrs_mode to be set to Viewport.VRS_XR.
 
 ---
 
-[float](class_float.md#class-float) **vrs_strength** = `1.0`
+float **vrs_strength** = `1.0`
 
--  **set_vrs_strength**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_vrs_strength**()
+- void **set_vrs_strength**(value: float)
+- float **get_vrs_strength**()
 
 The strength used to calculate the VRS density map. The greater this value, the more noticeable VRS is. This improves performance at the cost of quality.
 
-**Note:** Mobile and Forward+ renderers only. Requires [Viewport.vrs_mode](class_viewport.md#class-viewport-property-vrs-mode) to be set to [Viewport.VRS_XR](class_viewport.md#class-viewport-constant-vrs-xr).
+**Note:** Mobile and Forward+ renderers only. Requires Viewport.vrs_mode to be set to Viewport.VRS_XR.
 
 ---
 
 ## Method Descriptions
 
-[Array](class_array.md#class-array) **get_action_sets**()
+Array **get_action_sets**() const
 
 Returns a list of action sets registered with Godot (loaded from the action map at runtime).
 
 ---
 
-[Array](class_array.md#class-array) **get_available_display_refresh_rates**()
+Array **get_available_display_refresh_rates**() const
 
 Returns a list of display refresh rates supported by the current HMD. Only returned if this feature is supported by the OpenXR runtime and after the interface has been initialized.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_hand_joint_angular_velocity**(hand: Hand, joint: HandJoints)
+Vector3 **get_hand_joint_angular_velocity**(hand: Hand, joint: HandJoints) const
 
-**Deprecated:** Use [XRHandTracker.get_hand_joint_angular_velocity()](class_xrhandtracker.md#class-xrhandtracker-method-get-hand-joint-angular-velocity) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
+**Deprecated:** Use XRHandTracker.get_hand_joint_angular_velocity() obtained from XRServer.get_tracker() instead.
 
-If handtracking is enabled, returns the angular velocity of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to [XROrigin3D](class_xrorigin3d.md#class-xrorigin3d)!
+If handtracking is enabled, returns the angular velocity of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to XROrigin3D!
 
 ---
 
-[HandJointFlags] **get_hand_joint_flags**(hand: Hand, joint: HandJoints)
+BitField[HandJointFlags] **get_hand_joint_flags**(hand: Hand, joint: HandJoints) const
 
-**Deprecated:** Use [XRHandTracker.get_hand_joint_flags()](class_xrhandtracker.md#class-xrhandtracker-method-get-hand-joint-flags) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
+**Deprecated:** Use XRHandTracker.get_hand_joint_flags() obtained from XRServer.get_tracker() instead.
 
 If handtracking is enabled, returns flags that inform us of the validity of the tracking data.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_hand_joint_linear_velocity**(hand: Hand, joint: HandJoints)
+Vector3 **get_hand_joint_linear_velocity**(hand: Hand, joint: HandJoints) const
 
-**Deprecated:** Use [XRHandTracker.get_hand_joint_linear_velocity()](class_xrhandtracker.md#class-xrhandtracker-method-get-hand-joint-linear-velocity) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
+**Deprecated:** Use XRHandTracker.get_hand_joint_linear_velocity() obtained from XRServer.get_tracker() instead.
 
-If handtracking is enabled, returns the linear velocity of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to [XROrigin3D](class_xrorigin3d.md#class-xrorigin3d) without worldscale applied!
-
----
-
-[Vector3](class_vector3.md#class-vector3) **get_hand_joint_position**(hand: Hand, joint: HandJoints)
-
-**Deprecated:** Use [XRHandTracker.get_hand_joint_transform()](class_xrhandtracker.md#class-xrhandtracker-method-get-hand-joint-transform) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
-
-If handtracking is enabled, returns the position of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to [XROrigin3D](class_xrorigin3d.md#class-xrorigin3d) without worldscale applied!
+If handtracking is enabled, returns the linear velocity of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to XROrigin3D without worldscale applied!
 
 ---
 
-[float](class_float.md#class-float) **get_hand_joint_radius**(hand: Hand, joint: HandJoints)
+Vector3 **get_hand_joint_position**(hand: Hand, joint: HandJoints) const
 
-**Deprecated:** Use [XRHandTracker.get_hand_joint_radius()](class_xrhandtracker.md#class-xrhandtracker-method-get-hand-joint-radius) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
+**Deprecated:** Use XRHandTracker.get_hand_joint_transform() obtained from XRServer.get_tracker() instead.
+
+If handtracking is enabled, returns the position of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is relative to XROrigin3D without worldscale applied!
+
+---
+
+float **get_hand_joint_radius**(hand: Hand, joint: HandJoints) const
+
+**Deprecated:** Use XRHandTracker.get_hand_joint_radius() obtained from XRServer.get_tracker() instead.
 
 If handtracking is enabled, returns the radius of a joint (`joint`) of a hand (`hand`) as provided by OpenXR. This is without worldscale applied!
 
 ---
 
-[Quaternion](class_quaternion.md#class-quaternion) **get_hand_joint_rotation**(hand: Hand, joint: HandJoints)
+Quaternion **get_hand_joint_rotation**(hand: Hand, joint: HandJoints) const
 
-**Deprecated:** Use [XRHandTracker.get_hand_joint_transform()](class_xrhandtracker.md#class-xrhandtracker-method-get-hand-joint-transform) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
+**Deprecated:** Use XRHandTracker.get_hand_joint_transform() obtained from XRServer.get_tracker() instead.
 
 If handtracking is enabled, returns the rotation of a joint (`joint`) of a hand (`hand`) as provided by OpenXR.
 
 ---
 
-HandTrackedSource **get_hand_tracking_source**(hand: Hand)
+HandTrackedSource **get_hand_tracking_source**(hand: Hand) const
 
-**Deprecated:** Use [XRHandTracker.hand_tracking_source](class_xrhandtracker.md#class-xrhandtracker-property-hand-tracking-source) obtained from [XRServer.get_tracker()](class_xrserver.md#class-xrserver-method-get-tracker) instead.
+**Deprecated:** Use XRHandTracker.hand_tracking_source obtained from XRServer.get_tracker() instead.
 
 If handtracking is enabled and hand tracking source is supported, gets the source of the hand tracking data for `hand`.
 
 ---
 
-HandMotionRange **get_motion_range**(hand: Hand)
+HandMotionRange **get_motion_range**(hand: Hand) const
 
 If handtracking is enabled and motion range is supported, gets the currently configured motion range for `hand`.
 
@@ -576,13 +578,13 @@ Returns the current state of our OpenXR session.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_action_set_active**(name: [String](class_string.md#class-string))
+bool **is_action_set_active**(name: String) const
 
 Returns `true` if the given action set is active.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_eye_gaze_interaction_supported**()
+bool **is_eye_gaze_interaction_supported**()
 
 Returns the capabilities of the eye gaze interaction extension.
 
@@ -590,15 +592,15 @@ Returns the capabilities of the eye gaze interaction extension.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_foveation_supported**()
+bool **is_foveation_supported**() const
 
 Returns `true` if OpenXR's foveation extension is supported. The interface must be initialized before this returns a valid value.
 
-**Note:** When using the Vulkan rendering driver, [Viewport.vrs_mode](class_viewport.md#class-viewport-property-vrs-mode) must be set to [Viewport.VRS_XR](class_viewport.md#class-viewport-constant-vrs-xr) to support foveation.
+**Note:** When using the Vulkan rendering driver, Viewport.vrs_mode must be set to Viewport.VRS_XR to support foveation.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_hand_interaction_supported**()
+bool **is_hand_interaction_supported**() const
 
 Returns `true` if OpenXR's hand interaction profile is supported and enabled.
 
@@ -606,7 +608,7 @@ Returns `true` if OpenXR's hand interaction profile is supported and enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_hand_tracking_supported**()
+bool **is_hand_tracking_supported**()
 
 Returns `true` if OpenXR's hand tracking is supported and enabled.
 
@@ -614,7 +616,7 @@ Returns `true` if OpenXR's hand tracking is supported and enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_user_presence_supported**()
+bool **is_user_presence_supported**() const
 
 Returns `true` if OpenXR's user presence extension is supported and enabled.
 
@@ -622,30 +624,30 @@ Returns `true` if OpenXR's user presence extension is supported and enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_user_present**()
+bool **is_user_present**() const
 
 Returns `true` if system has detected the presence of a user in the XR experience.
 
 ---
 
- **set_action_set_active**(name: [String](class_string.md#class-string), active: [bool](class_bool.md#class-bool))
+void **set_action_set_active**(name: String, active: bool)
 
 Sets the given action set as active or inactive.
 
 ---
 
- **set_cpu_level**(level: PerfSettingsLevel)
+void **set_cpu_level**(level: PerfSettingsLevel)
 
 Sets the CPU performance level of the OpenXR device.
 
 ---
 
- **set_gpu_level**(level: PerfSettingsLevel)
+void **set_gpu_level**(level: PerfSettingsLevel)
 
 Sets the GPU performance level of the OpenXR device.
 
 ---
 
- **set_motion_range**(hand: Hand, motion_range: HandMotionRange)
+void **set_motion_range**(hand: Hand, motion_range: HandMotionRange)
 
 If handtracking is enabled and motion range is supported, sets the currently configured motion range for `hand` to `motion_range`.

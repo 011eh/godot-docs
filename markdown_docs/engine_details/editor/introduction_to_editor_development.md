@@ -6,18 +6,18 @@ On this page, you will learn:
 - How to work efficiently on the Godot editor's C++ code.
 
 This guide is aimed at current or future engine contributors.
-To create editor plugins in GDScript, see [Making plugins](../../tutorials/plugins/editor/making_plugins.md#doc-making-plugins) instead.
+To create editor plugins in GDScript, see [Making plugins](../../tutorials/plugins/editor/making_plugins.md) instead.
 
 #### SEE ALSO
 If you are new to Godot, we recommended you to read
-[Godot's design philosophy](../../getting_started/introduction/godot_design_philosophy.md#doc-godot-design-philosophy) before continuing. Since the Godot editor
+[Godot's design philosophy](../../getting_started/introduction/godot_design_philosophy.md) before continuing. Since the Godot editor
 is a Godot project written in C++, much of the engine's philosophy applies
 to the editor.
 
 ## Technical choices
 
 The Godot editor is drawn using Godot's renderer and
-[UI system](../../tutorials/ui/index.md#doc-user-interface). It does *not* rely on a toolkit
+[UI system](../../tutorials/ui/index.md). It does *not* rely on a toolkit
 such as GTK or Qt. This is similar in spirit to software like Blender.
 While using toolkits makes it easier to achieve a "native" appearance, they are
 also quite heavy and their licensing is not compatible with Godot's.
@@ -31,7 +31,7 @@ The editor's code is fully self-contained in the
 of the Godot source repository.
 
 Some editor functionality is also implemented via
-[modules](../engine_api/custom_modules_in_cpp.md#doc-custom-modules-in-cpp). Some of these are only enabled in
+[modules](../engine_api/custom_modules_in_cpp.md). Some of these are only enabled in
 editor builds to decrease the binary size of export templates. See the
 [modules/](https://github.com/godotengine/godot/tree/master/modules) folder
 in the Godot source repository.
@@ -75,6 +75,6 @@ files, but
 ## Development tips
 
 To iterate quickly on the editor, we recommend to set up a test project and
-[open it from the command line](../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial) after compiling
+[open it from the command line](../../tutorials/editor/command_line_tutorial.md) after compiling
 the editor. This way, you don't have to go through the Project Manager every
 time you start Godot.

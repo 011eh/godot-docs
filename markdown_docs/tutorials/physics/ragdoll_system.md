@@ -22,10 +22,10 @@ You can also check out an example of a complete ragdoll setup in the
 Like many other features in the engine, there are two nodes which are used
 to set up a ragdoll:
 
-- A [PhysicalBoneSimulator3D](../../classes/class_physicalbonesimulator3d.md#class-physicalbonesimulator3d) node.
+- A PhysicalBoneSimulator3D node.
   This node is the parent of all physical bones and is responsible
   for controlling the simulation.
-- One or more [PhysicalBone3D](../../classes/class_physicalbone3d.md#class-physicalbone3d) children.
+- One or more PhysicalBone3D children.
   Each node represents a single bone in the ragdoll.
 
 Open the platformer demo in Godot, and then the `player/player.tscn` scene.
@@ -34,11 +34,15 @@ Select the `Skeleton3D` node. A skeleton button appears at the top of the
 
 ![Creating a physical skeleton in the editor](img/ragdoll_system_create_physical_skeleton.webp)
 
+*Creating a physical skeleton in the editor*
+
 Click it and select the Create Physical Skeleton option. Godot will generate
 PhysicalBone3D nodes and collision shapes for each bone in the skeleton and
 pin joints to connect them together:
 
 ![Scene tree of the player scene after creating a physical skeleton](img/ragdoll_system_skeleton_scene_tree.webp)
+
+*Scene tree of the player scene after creating a physical skeleton*
 
 Some of the generated bones aren't necessary, such as the `MASTER` bone in this scene.
 We're going to clean up the skeleton by removing them.
@@ -68,6 +72,30 @@ Joints have a gizmo visible in the 3D editor as well, so you can see their const
 in action.
 
 ![Adjusting joints in the inspector after selecting a PhysicalBone3D node](img/ragdoll_system_adjust_joints_inspector.webp)
+
+*Adjusting joints in the inspector after selecting a PhysicalBone3D node*
+
+#### TIP
+To get a better view when editing joints and collision shapes, you can do the following:
+
+- Hide PhysicalBone3D nodes you aren't currently working on, so you can focus
+  on the ones you're adjusting.
+- Hide the MeshInstance3D of the character by clicking the eye icon next to it
+  in the scene tree dock.
+- Hide the Skeleton3D gizmos, so that the orange triangles that represent the skeleton
+  don't clutter the viewport while leaving the rest visible.
+  To do so, click View > Gizmos > Skeleton3D at the top of the 3D editor
+  viewport until the eye icon appears closed.
+- Disable the preview environment by clicking the globe icon at the top of
+  the 3D editor viewport.
+- Set the **Default Clear Color** project setting to pure black in the Project Settings.
+  This is only effective if the preview environment is disabled.
+- Change the debug draw mode using the Perspective button
+  in the top-left corner of the 3D editor viewport. The Display Wireframe
+  and Display Overdraw options are particularly useful when adjusting
+  collision shapes, as they allow you to see through the original mesh.
+- Use the orthographic camera by clicking the X/Y/Z
+  buttons in the top-right corner of the 3D editor viewport.
 
 Here is the list of joints available:
 
@@ -105,18 +133,28 @@ Note that it's possible to have multiple collision shapes as a child of a
 PhysicalBone3D node. This can be useful to represent particularly complex
 shapes of limbs that are otherwise rigid.
 
+#### TIP
+To pause animation playback while adjusting the ragdoll, select the
+`AnimationTree` node and disable the **Active** property in the Inspector.
+Remember to enable it again when you're done, as it controls animation playback
+during gameplay.
+
 ![Adjusting collision shapes in the 3D editor](img/ragdoll_system_adjust_collision_shapes.webp)
+
+*Adjusting collision shapes in the 3D editor*
 
 This is the final result:
 
 ![Result after adjusting joints and collision shapes (player mesh is hidden for visibility)](img/ragdoll_system_result.webp)
 
+*Result after adjusting joints and collision shapes (player mesh is hidden for visibility)*
+
 ## Simulate the ragdoll
 
 The ragdoll is now ready to use. To start the simulation and play the ragdoll animation,
 you need to call the
-[PhysicalBoneSimulator3D.physical_bones_start_simulation()](../../classes/class_physicalbonesimulator3d.md#class-physicalbonesimulator3d-method-physical-bones-start-simulation)
-method. Attach a script to the [PhysicalBoneSimulator3D](../../classes/class_physicalbonesimulator3d.md#class-physicalbonesimulator3d) node
+PhysicalBoneSimulator3D.physical_bones_start_simulation()
+method. Attach a script to the PhysicalBoneSimulator3D node
 that is the parent of all the PhysicalBone3D nodes in our scene, then call it in the script's
 `_ready` method:
 
@@ -137,14 +175,21 @@ public override void _Ready()
 ```
 
 To stop the simulation, call the
-[PhysicalBoneSimulator3D.physical_bones_stop_simulation()](../../classes/class_physicalbonesimulator3d.md#class-physicalbonesimulator3d-method-physical-bones-stop-simulation)
+PhysicalBoneSimulator3D.physical_bones_stop_simulation()
 method.
+
+[Video: Full simulation of ragdoll system, with the player falling to the ground](img/ragdoll_system_full_simulation.webm)
 
 You can also limit the simulation to only a few bones. This can be useful
 to create effects such as ragdoll limbs or attachments that can interact
 with the world. To do so, pass the bone names (*not* the PhysicalBone3D
 node names) as a parameter. To see the bone name, look at the
 **Bone Name** property in the inspector after selecting a PhysicalBone3D node.
+
+#### TIP
+When using an automatically generated physical skeleton as shown in this tutorial,
+the bone name is also contained in the node name. For example, in
+`Physical Bone l-arm`, `l-arm` is the bone name.
 
 GDScript
 
@@ -168,6 +213,15 @@ instead of only specific bones), double-check the list of provided bones.
 
 Here's an example of partial ragdoll simulation:
 
+[Video: Partial simulation of ragdoll system, with arms flailing while the player is walking](img/ragdoll_system_partial_simulation.webm)
+
+#### TIP
+To control how strongly the partial ragdoll simulation affects the overall animation,
+you can adjust the **Influence** property in the
+PhysicalBoneSimulator3D node that is the
+parent of all PhysicalBone3D nodes. By default, it's set to `1.0`, which means
+the ragdoll simulation fully overrides the rest of the animation.
+
 ### Collision layer and mask
 
 Make sure to set up your collision layers and masks properly so the
@@ -177,19 +231,27 @@ as well, so that the player can still collect coins:
 
 ![Layers and masks must be adjusted to these values in the inspector for each node](img/ragdoll_system_collision_layers_masks.webp)
 
+*Layers and masks must be adjusted to these values in the inspector for each node*
+
 You can find the GridMap in the 3D platformer demo in `stage/grid_map.scn`.
 The coin's Area3D node (on which the layers and masks must be adjusted)
 can be found at `coin/coin.tscn`.
+
+#### TIP
+To select all PhysicalBone3D nodes quickly, enter `t:PhysicalBone3D` in the
+search bar at the top of the scene tree dock. This filters the scene tree
+to only show PhysicalBone3D nodes, which allows you to select them all at once
+using `Shift + Left mouse button` on the first and last entries.
 
 If this is not done, collision will behave incorrectly as the player will collide
 with its own (inactive) ragdoll. This can cause the player to wildly
 bounce around or get stuck.
 
 Like RigidBody3D, PhysicalBone3D supports collision exceptions through code
-using the [physical_bones_add_collision_exception()](../../classes/class_physicalbonesimulator3d.md#class-physicalbonesimulator3d-method-physical-bones-add-collision-exception)
-and [physical_bones_remove_collision_exception()](../../classes/class_physicalbonesimulator3d.md#class-physicalbonesimulator3d-method-physical-bones-remove-collision-exception)
+using the physical_bones_add_collision_exception()
+and physical_bones_remove_collision_exception()
 methods. This can be used to prevent collisions with a specific object
 without relying on layers and masks.
 
 #### SEE ALSO
-For more information, see [Collision layers and masks](physics_introduction.md#doc-physics-introduction-collision-layers-and-masks).
+For more information, see [Collision layers and masks](physics_introduction.md).

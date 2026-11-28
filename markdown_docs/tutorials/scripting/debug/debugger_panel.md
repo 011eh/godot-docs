@@ -3,7 +3,7 @@
 Many of Godot's debugging tools, including the debugger, can be found in the
 debugger panel at the bottom of the screen. Click on **Debugger** to open it.
 
-![image](img/overview_debugger.webp)
+![](img/overview_debugger.webp)
 
 The debugger panel is split into several tabs, each focusing on a specific task.
 
@@ -18,6 +18,19 @@ execution. When the debugger breaks on a breakpoint, a green triangle arrow is
 visible in the script editor's gutter. This arrow indicates the line of code the
 debugger broke on.
 
+#### TIP
+You can create a breakpoint by clicking the gutter in the left of the script
+editor (on the left of the line numbers). When hovering this gutter, you
+will see a transparent red dot appearing, which turns into an opaque red dot
+after the breakpoint is placed by clicking. Click the red dot again to
+remove the breakpoint. Breakpoints created this way persist across editor
+restarts, even if the script wasn't saved when exiting the editor.
+
+You can also use the `breakpoint` keyword in GDScript to create a
+breakpoint that is stored in the script itself. Unlike breakpoints created by
+clicking in the gutter, this keyword-based breakpoint is persistent across
+different machines when using version control.
+
 You can use the buttons in the top-right corner to:
 
 - Skip all breakpoints. That way, you can save breakpoints for future
@@ -31,7 +44,7 @@ You can use the buttons in the top-right corner to:
 - **Continue**. This button resumes the game after a breakpoint or pause.
 
 #### NOTE
-Using the debugger and breakpoints on [tool scripts](../../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor)
+Using the debugger and breakpoints on [tool scripts](../../plugins/running_code_in_the_editor.md)
 is not currently supported. Breakpoints placed in the script editor or using
 the `breakpoint` keyword are ignored. You can use print statements to
 display the contents of variables instead.
@@ -44,7 +57,7 @@ You can disable specific warnings in **Project Settings > Debug > GDScript**.
 
 ## Evaluator
 
-This tab contains an expression evaluator, also known as a .
+This tab contains an expression evaluator, also known as a REPL.
 This is a more powerful complement to the Stack Variables tree available in the Stack Trace tab.
 
 When the project is interrupted in the debugger (due to a breakpoint or script
@@ -53,7 +66,7 @@ is running, the expression field won't be editable, so you will need to set a
 breakpoint first. Expressions can be persisted across runs by unchecking **Clear on Run**,
 although they will be lost when the editor quits.
 
-Expressions are evaluated using [Godot's expression language](../evaluating_expressions.md#doc-evaluating-expressions), which allows you to perform arithmetic and call
+Expressions are evaluated using [Godot's expression language](../evaluating_expressions.md), which allows you to perform arithmetic and call
 some functions within the expression. Expressions can refer to member variables,
 or local variables within the same scope as the line the breakpoint is on. You
 can also enter constant values, which makes it usable as a built-in calculator.
@@ -94,7 +107,7 @@ and how that effects performance.
 
 #### SEE ALSO
 A detailed explanation of how to use the profiler can be found in the
-dedicated [The Profiler](the_profiler.md#doc-the-profiler) page.
+dedicated [The Profiler](the_profiler.md) page.
 
 ## Visual Profiler
 
@@ -113,6 +126,13 @@ tab within the Debugger bottom panel, then click **Start**:
 
 ![Visual Profiler tab after clicking Start, waiting for a few seconds, then clicking Stop](img/debugger_visual_profiler_results.webp)
 
+*Visual Profiler tab after clicking **Start**, waiting for a few seconds, then clicking **Stop***
+
+#### TIP
+You can also check **Autostart**, which will make the visual profiler automatically
+start when the project is run the next time. Note that the **Autostart**
+checkbox's state is not preserved across editor sessions.
+
 You will see categories and results appearing as the profiler is running. Graph
 lines also appear, with the left side being a CPU framegraph and the right side
 being a GPU framegraph.
@@ -128,7 +148,7 @@ categories on the left.
 
 You can switch the result display between a time value (in milliseconds per
 frame) or a percentage of the target frametime. The
-[debugger/profiler_target_fps](../../../classes/class_editorsettings.md#class-editorsettings-property-debugger-profiler-target-fps)
+debugger/profiler_target_fps
 editor setting controls the target frametime value according to the specified FPS.
 
 If framerate spikes occur during profiling, this can cause the graph to be
@@ -138,7 +158,7 @@ FPS+ portion.
 #### NOTE
 Remember that Visual Profiler results can vary **heavily** based on
 viewport resolution, which is determined by the window size if using the
-`disabled` or `canvas_items` [stretch modes](../../rendering/multiple_resolutions.md#doc-multiple-resolutions).
+`disabled` or `canvas_items` [stretch modes](../../rendering/multiple_resolutions.md).
 
 When comparing results across different runs, make sure to use the same
 viewport size for all runs.
@@ -151,10 +171,14 @@ the following categories appearing:
 
 ![Example results from a 2D scene in the Visual Profiler](img/debugger_visual_profiler_2d_example.webp)
 
+*Example results from a 2D scene in the Visual Profiler*
+
 To give another example with Forward+, a 3D scene with shadow-casting lights and
 various effects enabled will result in the following categories enabled:
 
 ![Example results from a 3D scene in the Visual Profiler](img/debugger_visual_profiler_3d_example.webp)
+
+*Example results from a 3D scene in the Visual Profiler*
 
 Notice how in the 3D example, several of the categories have **(Parallel)**
 appended to their name. This hints that multiple tasks are being performed in
@@ -174,7 +198,7 @@ outgoing network interactions. It also features a bandwidth meter that displays
 the total bandwidth usage at any given moment.
 
 #### NOTE
-The bandwidth meter does **not** take the [High-level multiplayer](../../networking/high_level_multiplayer.md#doc-high-level-multiplayer)
+The bandwidth meter does **not** take the [High-level multiplayer](../../networking/high_level_multiplayer.md)
 API's own compression system into account. This means that changing the
 compression algorithm used will not change the metrics reported by the
 bandwidth meter.
@@ -188,7 +212,7 @@ is running, you can open it later and see how the values changed.
 
 #### SEE ALSO
 In addition to the default performance monitors, you can also create
-[custom performance monitors](custom_performance_monitors.md#doc-custom-performance-monitors)
+[custom performance monitors](custom_performance_monitors.md)
 to track arbitrary values in your project.
 
 ## Video RAM
@@ -198,7 +222,7 @@ It provides a list of every resource using video RAM by resource path, the type
 of resource it is, what format it is in, and how much Video RAM that resource is
 using. There is also a total video RAM usage number at the top right of the panel.
 
-![image](img/video_ram.png)
+![](img/video_ram.png)
 
 ## Misc
 

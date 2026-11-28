@@ -1,6 +1,6 @@
 # GLTFDocumentExtensionConvertImporterMesh
 
-**Inherits:** [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** GLTFDocumentExtension **<** Resource **<** RefCounted **<** Object
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 

@@ -1,43 +1,45 @@
 # RDUniform
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Shader uniform (used by [RenderingDevice](class_renderingdevice.md#class-renderingdevice)).
+Shader uniform (used by RenderingDevice).
 
 ## Description
 
-This object is used by [RenderingDevice](class_renderingdevice.md#class-renderingdevice).
+This object is used by RenderingDevice.
 
 ## Properties
 
-| [int](class_int.md#class-int)                                            | binding           | `0`   |
-|--------------------------------------------------------------------------|--------------------------------------------------------|-------|
-| [UniformType](class_renderingdevice.md#enum-renderingdevice-uniformtype) | uniform_type | `3`   |
+| | | |
+|---|---|---|
+| int | binding | `0` |
+| UniformType | uniform_type | `3` |
 
 ## Methods
 
-|                                                                    | add_id(id: [RID](class_rid.md#class-rid))   |
-|--------------------------------------------------------------------|-------------------------------------------------------------------------------|
-|                                                                    | clear_ids()                              |
-| [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] | get_ids()                                  |
+| | |
+|---|---|
+| void | add_id(id: RID) |
+| void | clear_ids() |
+| Array[RID] | get_ids() const |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **binding** = `0`
+int **binding** = `0`
 
--  **set_binding**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_binding**()
+- void **set_binding**(value: int)
+- int **get_binding**()
 
 The uniform's binding.
 
 ---
 
-[UniformType](class_renderingdevice.md#enum-renderingdevice-uniformtype) **uniform_type** = `3`
+UniformType **uniform_type** = `3`
 
--  **set_uniform_type**(value: [UniformType](class_renderingdevice.md#enum-renderingdevice-uniformtype))
-- [UniformType](class_renderingdevice.md#enum-renderingdevice-uniformtype) **get_uniform_type**()
+- void **set_uniform_type**(value: UniformType)
+- UniformType **get_uniform_type**()
 
 The uniform's data type.
 
@@ -45,18 +47,18 @@ The uniform's data type.
 
 ## Method Descriptions
 
- **add_id**(id: [RID](class_rid.md#class-rid))
+void **add_id**(id: RID)
 
 Binds the given id to the uniform. The data associated with the id is then used when the uniform is passed to a shader.
 
 ---
 
- **clear_ids**()
+void **clear_ids**()
 
 Unbinds all ids currently bound to the uniform.
 
 ---
 
-[Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] **get_ids**()
+Array[RID] **get_ids**() const
 
 Returns an array of all ids currently bound to the uniform.

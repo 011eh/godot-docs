@@ -1,6 +1,6 @@
 # Evaluating expressions
 
-Godot provides an [Expression](../../classes/class_expression.md#class-expression) class you can use to evaluate expressions.
+Godot provides an Expression class you can use to evaluate expressions.
 
 An expression can be:
 
@@ -9,7 +9,7 @@ An expression can be:
 - A built-in method call like `deg_to_rad(90)`.
 - A method call on a user-provided script like `update_health()`,
   if `base_instance` is set to a value other than `null` when calling
-  [Expression.execute()](../../classes/class_expression.md#class-expression-method-execute).
+  Expression.execute().
 
 #### NOTE
 The Expression class is independent from GDScript.
@@ -28,16 +28,16 @@ print(result)  # 37.5
 
 The following operators are available:
 
-| Operator             | Notes                                                                                                                                                |
-|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Addition `+`         | Can also be used to concatenate strings and arrays:<br/>- `"hello" + " world"` = `hello world`<br/>- `[1, 2] + [3, 4]` = `[1, 2, 3, 4]`              |
-| Subtraction (`-`)    |                                                                                                                                                      |
-| Multiplication (`*`) |                                                                                                                                                      |
-| Division (`/`)       | Performs and integer division if both operands are integers.<br/>If at least one of them is a floating-point number, returns a floating-point value. |
-| Remainder (`%`)      | Returns the remainder of an integer division (modulo).<br/>The result will always have the sign of the dividend.                                     |
-| Conjunction (`&&`)   | Returns the result of a boolean AND.                                                                                                                 |
-| Disjunction (`||`)   | Returns the result of a boolean OR.                                                                                                                  |
-| Negation (`!`)       | Returns the result of a boolean NOT.                                                                                                                 |
+| Operator | Notes |
+|---|---|
+| Addition `+` | Can also be used to concatenate strings and arrays:<br/>- `"hello" + " world"` = `hello world`<br/>- `[1, 2] + [3, 4]` = `[1, 2, 3, 4]` |
+| Subtraction (`-`) | |
+| Multiplication (`*`) | |
+| Division (`/`) | Performs and integer division if both operands are integers.<br/>If at least one of them is a floating-point number, returns a floating-point value. |
+| Remainder (`%`) | Returns the remainder of an integer division (modulo).<br/>The result will always have the sign of the dividend. |
+| Conjunction (`&&`) | Returns the result of a boolean AND. |
+| Disjunction (`||`) | Returns the result of a boolean OR. |
+| Negation (`!`) | Returns the result of a boolean NOT. |
 
 Spaces around operators are optional. Also, keep in mind the usual
 [order of operations](https://en.wikipedia.org/wiki/Order_of_operations)
@@ -89,7 +89,7 @@ even if you only define one variable. Also, variable names are **case-sensitive*
 By default, an expression has a base instance of `null`. This means the
 expression has no base instance associated to it.
 
-When calling [Expression.execute()](../../classes/class_expression.md#class-expression-method-execute),
+When calling Expression.execute(),
 you can set the value of the `base_instance` parameter to a specific object
 instance such as `self`, another script instance or even a singleton:
 
@@ -202,7 +202,7 @@ Argument passed: some string
 
 ## Built-in functions
 
-All methods in the [Global Scope](../../classes/class_@globalscope.md#class-globalscope) are available in the
+All methods in the Global Scope are available in the
 Expression class, even if no base instance is bound to the expression.
 The same parameters and return types are available.
 

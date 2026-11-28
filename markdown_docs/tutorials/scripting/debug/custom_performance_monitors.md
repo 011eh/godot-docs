@@ -2,10 +2,10 @@
 
 ## Introduction
 
-As explained in the [Debugger panel](debugger_panel.md#doc-debugger-panel) documentation, Godot features a
+As explained in the [Debugger panel](debugger_panel.md) documentation, Godot features a
 **Debugger > Monitors** bottom panel that allows tracking various values with
 graphs showing their evolution over time. The data for those graphs is sourced
-from the engine's [Performance](../../../classes/class_performance.md#class-performance) singleton.
+from the engine's Performance singleton.
 
 Godot lets you declare custom values to be displayed in the Monitors tab.
 Example use cases for custom performance monitors include:
@@ -23,7 +23,7 @@ Example use cases for custom performance monitors include:
 In this example, we'll create a custom performance monitor to track how many
 enemies are present in the currently running project.
 
-The main scene features a [Timer](../../../classes/class_timer.md#class-timer) node with the following script attached:
+The main scene features a Timer node with the following script attached:
 
 ```gdscript
 extends Timer
@@ -53,8 +53,8 @@ func get_enemy_count():
 ```
 
 The second parameter of
-[Performance.add_custom_monitor](../../../classes/class_performance.md#class-performance-method-add-custom-monitor)
-is a [Callable](../../../classes/class_callable.md#class-callable).
+Performance.add_custom_monitor
+is a Callable.
 
 `enemy.tscn` is a scene with a Node2D root node and Timer child node. The
 Node2D has the following script attached:
@@ -87,18 +87,20 @@ appearing as follows:
 
 ![Example editor graph from a custom performance monitor](img/custom_performance_monitors_graph_example.webp)
 
+*Example editor graph from a custom performance monitor*
+
 #### NOTE
 The performance monitor handling code doesn't have to live in the same
 script as the nodes themselves. You may choose to move the performance
-monitor registration and getter function to an [autoload](../singletons_autoload.md#doc-singletons-autoload) instead.
+monitor registration and getter function to an [autoload](../singletons_autoload.md) instead.
 
 ## Querying a performance monitor in a project
 
 If you wish to display the value of the performance monitor in the running
 project's window (rather than the editor), use
 `Performance.get_custom_monitor("category/name")` to fetch the value of the
-custom monitor. You can display the value using a [Label](../../../classes/class_label.md#class-label),
-[RichTextLabel](../../../classes/class_richtextlabel.md#class-richtextlabel), [Custom drawing in 2D](../../2d/custom_drawing_in_2d.md#doc-custom-drawing-in-2d), [3D text](../../3d/3d_text.md#doc-3d-text),
+custom monitor. You can display the value using a Label,
+RichTextLabel, [Custom drawing in 2D](../../2d/custom_drawing_in_2d.md), [3D text](../../3d/3d_text.md),
 etc.
 
 This method can be used in exported projects as well (debug and release mode),

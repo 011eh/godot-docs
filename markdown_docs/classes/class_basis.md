@@ -4,9 +4,9 @@ A 3×3 matrix for representing 3D rotation and scale.
 
 ## Description
 
-The **Basis** built-in [Variant](class_variant.md#class-variant) type is a 3×3 [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) used to represent 3D rotation, scale, and shear. It is frequently used within a [Transform3D](class_transform3d.md#class-transform3d).
+The **Basis** built-in Variant type is a 3×3 [matrix](https://en.wikipedia.org/wiki/Matrix_(mathematics)) used to represent 3D rotation, scale, and shear. It is frequently used within a Transform3D.
 
-A **Basis** is composed by 3 axis vectors, each representing a column of the matrix: x, y, and z. The length of each axis ([Vector3.length()](class_vector3.md#class-vector3-method-length)) influences the basis's scale, while the direction of all axes influence the rotation. Usually, these axes are perpendicular to one another. However, when you rotate any axis individually, the basis becomes sheared. Applying a sheared basis to a 3D model will make the model appear distorted.
+A **Basis** is composed by 3 axis vectors, each representing a column of the matrix: x, y, and z. The length of each axis (Vector3.length()) influences the basis's scale, while the direction of all axes influence the rotation. Usually, these axes are perpendicular to one another. However, when you rotate any axis individually, the basis becomes sheared. Applying a sheared basis to a 3D model will make the model appear distorted.
 
 A **Basis** is:
 
@@ -18,14 +18,14 @@ A **Basis** is:
 
 For a general introduction, see the [Matrices and transforms](../tutorials/math/matrices_and_transforms.md) tutorial.
 
-**Note:** Godot uses a [right-handed coordinate system](https://en.wikipedia.org/wiki/Right-hand_rule), which is a common standard. For directions, the convention for built-in types like [Camera3D](class_camera3d.md#class-camera3d) is for -Z to point forward (+X is right, +Y is up, and +Z is back). Other objects may use different direction conventions. For more information, see the [3D asset direction conventions](../tutorials/assets_pipeline/importing_3d_scenes/model_export_considerations.html#d-asset-direction-conventions) tutorial.
+**Note:** Godot uses a [right-handed coordinate system](https://en.wikipedia.org/wiki/Right-hand_rule), which is a common standard. For directions, the convention for built-in types like Camera3D is for -Z to point forward (+X is right, +Y is up, and +Z is back). Other objects may use different direction conventions. For more information, see the [3D asset direction conventions](../tutorials/assets_pipeline/importing_3d_scenes/model_export_considerations.html#d-asset-direction-conventions) tutorial.
 
 **Note:** The basis matrices are exposed as [column-major](https://www.mindcontrol.org/~hplus/graphics/matrix-layout.html) order, which is the same as OpenGL. However, they are stored internally in row-major order, which is the same as DirectX.
 
 **Note:** In a boolean context, a basis will evaluate to `false` if it's equal to IDENTITY. Otherwise, a basis will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -39,57 +39,61 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Properties
 
-| [Vector3](class_vector3.md#class-vector3)   | x   | `Vector3(1, 0, 0)`   |
-|---------------------------------------------|--------------------------------|----------------------|
-| [Vector3](class_vector3.md#class-vector3)   | y   | `Vector3(0, 1, 0)`   |
-| [Vector3](class_vector3.md#class-vector3)   | z   | `Vector3(0, 0, 1)`   |
+| | | |
+|---|---|---|
+| Vector3 | x | `Vector3(1, 0, 0)` |
+| Vector3 | y | `Vector3(0, 1, 0)` |
+| Vector3 | z | `Vector3(0, 0, 1)` |
 
 ## Constructors
 
-| Basis   | Basis()                                                                                                                                                        |
-|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Basis   | Basis(from: Basis)                                                                                                                             |
-| Basis   | Basis(axis: [Vector3](class_vector3.md#class-vector3), angle: [float](class_float.md#class-float))                                                             |
-| Basis   | Basis(from: [Quaternion](class_quaternion.md#class-quaternion))                                                                                                |
-| Basis   | Basis(x_axis: [Vector3](class_vector3.md#class-vector3), y_axis: [Vector3](class_vector3.md#class-vector3), z_axis: [Vector3](class_vector3.md#class-vector3)) |
+| | |
+|---|---|
+| Basis | Basis() |
+| Basis | Basis(from: Basis) |
+| Basis | Basis(axis: Vector3, angle: float) |
+| Basis | Basis(from: Quaternion) |
+| Basis | Basis(x_axis: Vector3, y_axis: Vector3, z_axis: Vector3) |
 
 ## Methods
 
-| [float](class_float.md#class-float)                | determinant()                                                                                                                                                                             |
-|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Basis                              | from_euler(euler: [Vector3](class_vector3.md#class-vector3), order: [int](class_int.md#class-int) = 2)                                                                                     |
-| Basis                              | from_scale(scale: [Vector3](class_vector3.md#class-vector3))                                                                                                                               |
-| [Vector3](class_vector3.md#class-vector3)          | get_euler(order: [int](class_int.md#class-int) = 2)                                                                                                                                         |
-| [Quaternion](class_quaternion.md#class-quaternion) | get_rotation_quaternion()                                                                                                                                                     |
-| [Vector3](class_vector3.md#class-vector3)          | get_scale()                                                                                                                                                                                 |
-| Basis                              | inverse()                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                   | is_conformal()                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                   | is_equal_approx(b: Basis)                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                   | is_finite()                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                   | is_orthonormal()                                                                                                                                                                       |
-| Basis                              | looking_at(target: [Vector3](class_vector3.md#class-vector3), up: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 1, 0), use_model_front: [bool](class_bool.md#class-bool) = false) |
-| Basis                              | orthonormalized()                                                                                                                                                                     |
-| Basis                              | rotated(axis: [Vector3](class_vector3.md#class-vector3), angle: [float](class_float.md#class-float))                                                                                          |
-| Basis                              | scaled(scale: [Vector3](class_vector3.md#class-vector3))                                                                                                                                       |
-| Basis                              | scaled_local(scale: [Vector3](class_vector3.md#class-vector3))                                                                                                                           |
-| Basis                              | slerp(to: Basis, weight: [float](class_float.md#class-float))                                                                                                                   |
-| [float](class_float.md#class-float)                | tdotx(with: [Vector3](class_vector3.md#class-vector3))                                                                                                                                          |
-| [float](class_float.md#class-float)                | tdoty(with: [Vector3](class_vector3.md#class-vector3))                                                                                                                                          |
-| [float](class_float.md#class-float)                | tdotz(with: [Vector3](class_vector3.md#class-vector3))                                                                                                                                          |
-| Basis                              | transposed()                                                                                                                                                                               |
+| | |
+|---|---|
+| float | determinant() const |
+| Basis | from_euler(euler: Vector3, order: int = 2) static |
+| Basis | from_scale(scale: Vector3) static |
+| Vector3 | get_euler(order: int = 2) const |
+| Quaternion | get_rotation_quaternion() const |
+| Vector3 | get_scale() const |
+| Basis | inverse() const |
+| bool | is_conformal() const |
+| bool | is_equal_approx(b: Basis) const |
+| bool | is_finite() const |
+| bool | is_orthonormal() const |
+| Basis | looking_at(target: Vector3, up: Vector3 = Vector3(0, 1, 0), use_model_front: bool = false) static |
+| Basis | orthonormalized() const |
+| Basis | rotated(axis: Vector3, angle: float) const |
+| Basis | scaled(scale: Vector3) const |
+| Basis | scaled_local(scale: Vector3) const |
+| Basis | slerp(to: Basis, weight: float) const |
+| float | tdotx(with: Vector3) const |
+| float | tdoty(with: Vector3) const |
+| float | tdotz(with: Vector3) const |
+| Basis | transposed() const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)          | operator !=(right: Basis)                       |
-|-------------------------------------------|----------------------------------------------------------------------------------------------------|
-| Basis                     | operator \*(right: Basis)                       |
-| [Vector3](class_vector3.md#class-vector3) | operator \*(right: [Vector3](class_vector3.md#class-vector3)) |
-| Basis                     | operator \*(right: [float](class_float.md#class-float))         |
-| Basis                     | operator \*(right: [int](class_int.md#class-int))                 |
-| Basis                     | operator /(right: [float](class_float.md#class-float))          |
-| Basis                     | operator /(right: [int](class_int.md#class-int))                  |
-| [bool](class_bool.md#class-bool)          | operator ==(right: Basis)                        |
-| [Vector3](class_vector3.md#class-vector3) | operator [](index: [int](class_int.md#class-int))                 |
+| | |
+|---|---|
+| bool | operator !=(right: Basis) |
+| Basis | operator \*(right: Basis) |
+| Vector3 | operator \*(right: Vector3) |
+| Basis | operator \*(right: float) |
+| Basis | operator \*(right: int) |
+| Basis | operator /(right: float) |
+| Basis | operator /(right: int) |
+| bool | operator ==(right: Basis) |
+| Vector3 | operator [](index: int) |
 
 ---
 
@@ -97,11 +101,11 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 **IDENTITY** = `Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)`
 
-The identity **Basis**. This is an orthonormal basis with no rotation, no shear, and a scale of [Vector3.ONE](class_vector3.md#class-vector3-constant-one). This also means that:
+The identity **Basis**. This is an orthonormal basis with no rotation, no shear, and a scale of Vector3.ONE. This also means that:
 
-- The x points right ([Vector3.RIGHT](class_vector3.md#class-vector3-constant-right));
-- The y points up ([Vector3.UP](class_vector3.md#class-vector3-constant-up));
-- The z points back ([Vector3.BACK](class_vector3.md#class-vector3-constant-back)).
+- The x points right (Vector3.RIGHT);
+- The y points up (Vector3.UP);
+- The z points back (Vector3.BACK).
 
 ```gdscript
 var basis = Basis.IDENTITY
@@ -116,7 +120,7 @@ print("| %.f | %.f | %.f" % [basis.x.z, basis.y.z, basis.z.z])
 # | 0 | 0 | 1
 ```
 
-If a [Vector3](class_vector3.md#class-vector3) or another **Basis** is transformed (multiplied) by this constant, no transformation occurs.
+If a Vector3 or another **Basis** is transformed (multiplied) by this constant, no transformation occurs.
 
 **Note:** In GDScript, this constant is equivalent to creating a Basis without any arguments. It can be used to make your code clearer, and for consistency with C#.
 
@@ -124,45 +128,45 @@ If a [Vector3](class_vector3.md#class-vector3) or another **Basis** is transform
 
 When any basis is multiplied by FLIP_X, it negates all components of the x axis (the X column).
 
-When FLIP_X is multiplied by any basis, it negates the [Vector3.x](class_vector3.md#class-vector3-property-x) component of all axes (the X row).
+When FLIP_X is multiplied by any basis, it negates the Vector3.x component of all axes (the X row).
 
 **FLIP_Y** = `Basis(1, 0, 0, 0, -1, 0, 0, 0, 1)`
 
 When any basis is multiplied by FLIP_Y, it negates all components of the y axis (the Y column).
 
-When FLIP_Y is multiplied by any basis, it negates the [Vector3.y](class_vector3.md#class-vector3-property-y) component of all axes (the Y row).
+When FLIP_Y is multiplied by any basis, it negates the Vector3.y component of all axes (the Y row).
 
 **FLIP_Z** = `Basis(1, 0, 0, 0, 1, 0, 0, 0, -1)`
 
 When any basis is multiplied by FLIP_Z, it negates all components of the z axis (the Z column).
 
-When FLIP_Z is multiplied by any basis, it negates the [Vector3.z](class_vector3.md#class-vector3-property-z) component of all axes (the Z row).
+When FLIP_Z is multiplied by any basis, it negates the Vector3.z component of all axes (the Z row).
 
 ---
 
 ## Property Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **x** = `Vector3(1, 0, 0)`
+Vector3 **x** = `Vector3(1, 0, 0)`
 
 The basis's X axis, and the column `0` of the matrix.
 
-On the identity basis, this vector points right ([Vector3.RIGHT](class_vector3.md#class-vector3-constant-right)).
+On the identity basis, this vector points right (Vector3.RIGHT).
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **y** = `Vector3(0, 1, 0)`
+Vector3 **y** = `Vector3(0, 1, 0)`
 
 The basis's Y axis, and the column `1` of the matrix.
 
-On the identity basis, this vector points up ([Vector3.UP](class_vector3.md#class-vector3-constant-up)).
+On the identity basis, this vector points up (Vector3.UP).
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **z** = `Vector3(0, 0, 1)`
+Vector3 **z** = `Vector3(0, 0, 1)`
 
 The basis's Z axis, and the column `2` of the matrix.
 
-On the identity basis, this vector points back ([Vector3.BACK](class_vector3.md#class-vector3-constant-back)).
+On the identity basis, this vector points back (Vector3.BACK).
 
 ---
 
@@ -172,7 +176,7 @@ Basis **Basis**()
 
 Constructs a **Basis** identical to IDENTITY.
 
-**Note:** In C#, this constructs a **Basis** with all of its components set to [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero).
+**Note:** In C#, this constructs a **Basis** with all of its components set to Vector3.ZERO.
 
 ---
 
@@ -182,7 +186,7 @@ Constructs a **Basis** as a copy of the given **Basis**.
 
 ---
 
-Basis **Basis**(axis: [Vector3](class_vector3.md#class-vector3), angle: [float](class_float.md#class-float))
+Basis **Basis**(axis: Vector3, angle: float)
 
 Constructs a **Basis** that only represents rotation, rotated around the `axis` by the given `angle`, in radians. The axis must be a normalized vector.
 
@@ -190,15 +194,15 @@ Constructs a **Basis** that only represents rotation, rotated around the `axis` 
 
 ---
 
-Basis **Basis**(from: [Quaternion](class_quaternion.md#class-quaternion))
+Basis **Basis**(from: Quaternion)
 
-Constructs a **Basis** that only represents rotation from the given [Quaternion](class_quaternion.md#class-quaternion).
+Constructs a **Basis** that only represents rotation from the given Quaternion.
 
-**Note:** Quaternions *only* store rotation, not scale. Because of this, conversions from **Basis** to [Quaternion](class_quaternion.md#class-quaternion) cannot always be reversed.
+**Note:** Quaternions *only* store rotation, not scale. Because of this, conversions from **Basis** to Quaternion cannot always be reversed.
 
 ---
 
-Basis **Basis**(x_axis: [Vector3](class_vector3.md#class-vector3), y_axis: [Vector3](class_vector3.md#class-vector3), z_axis: [Vector3](class_vector3.md#class-vector3))
+Basis **Basis**(x_axis: Vector3, y_axis: Vector3, z_axis: Vector3)
 
 Constructs a **Basis** from 3 axis vectors. These are the columns of the basis matrix.
 
@@ -206,7 +210,7 @@ Constructs a **Basis** from 3 axis vectors. These are the columns of the basis m
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **determinant**()
+float **determinant**() const
 
 Returns the [determinant](https://en.wikipedia.org/wiki/Determinant) of this basis's matrix. For advanced math, this number can be used to determine a few attributes:
 
@@ -217,13 +221,13 @@ Returns the [determinant](https://en.wikipedia.org/wiki/Determinant) of this bas
 
 ---
 
-Basis **from_euler**(euler: [Vector3](class_vector3.md#class-vector3), order: [int](class_int.md#class-int) = 2)
+Basis **from_euler**(euler: Vector3, order: int = 2) static
 
-Constructs a new **Basis** that only represents rotation from the given [Vector3](class_vector3.md#class-vector3) of [Euler angles](https://en.wikipedia.org/wiki/Euler_angles), in radians.
+Constructs a new **Basis** that only represents rotation from the given Vector3 of [Euler angles](https://en.wikipedia.org/wiki/Euler_angles), in radians.
 
-- The [Vector3.x](class_vector3.md#class-vector3-property-x) should contain the angle around the x axis (pitch);
-- The [Vector3.y](class_vector3.md#class-vector3-property-y) should contain the angle around the y axis (yaw);
-- The [Vector3.z](class_vector3.md#class-vector3-property-z) should contain the angle around the z axis (roll).
+- The Vector3.x should contain the angle around the x axis (pitch);
+- The Vector3.y should contain the angle around the y axis (yaw);
+- The Vector3.z should contain the angle around the z axis (roll).
 
 GDScript
 
@@ -243,11 +247,11 @@ var myBasis = Basis.FromEuler(new Vector3(Mathf.Tau / 4.0f, 0.0f, 0.0f));
 GD.Print(myBasis.Z); // Prints (0, -1, 0)
 ```
 
-The order of each consecutive rotation can be changed with `order` (see [EulerOrder](class_@globalscope.md#enum-globalscope-eulerorder) constants). In Godot, Euler angles always use intrinsic order. By default, the intrinsic YXZ convention is used ([@GlobalScope.EULER_ORDER_YXZ](class_@globalscope.md#class-globalscope-constant-euler-order-yxz)): the basis rotates first around the local Y axis (yaw), then local X (pitch), and lastly local Z (roll). When using the opposite method get_euler() to decompose a rotation, this order is reversed.
+The order of each consecutive rotation can be changed with `order` (see EulerOrder constants). In Godot, Euler angles always use intrinsic order. By default, the intrinsic YXZ convention is used (@GlobalScope.EULER_ORDER_YXZ): the basis rotates first around the local Y axis (yaw), then local X (pitch), and lastly local Z (roll). When using the opposite method get_euler() to decompose a rotation, this order is reversed.
 
 ---
 
-Basis **from_scale**(scale: [Vector3](class_vector3.md#class-vector3))
+Basis **from_scale**(scale: Vector3) static
 
 Constructs a new **Basis** that only represents scale, with no rotation or shear, from the given `scale` vector.
 
@@ -275,35 +279,35 @@ GD.Print(myBasis.Z); // Prints (0, 0, 8)
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_euler**(order: [int](class_int.md#class-int) = 2)
+Vector3 **get_euler**(order: int = 2) const
 
-Returns this basis's rotation as a [Vector3](class_vector3.md#class-vector3) of [Euler angles](https://en.wikipedia.org/wiki/Euler_angles), in radians. For the returned value:
+Returns this basis's rotation as a Vector3 of [Euler angles](https://en.wikipedia.org/wiki/Euler_angles), in radians. For the returned value:
 
-- The [Vector3.x](class_vector3.md#class-vector3-property-x) contains the angle around the x axis (pitch);
-- The [Vector3.y](class_vector3.md#class-vector3-property-y) contains the angle around the y axis (yaw);
-- The [Vector3.z](class_vector3.md#class-vector3-property-z) contains the angle around the z axis (roll).
+- The Vector3.x contains the angle around the x axis (pitch);
+- The Vector3.y contains the angle around the y axis (yaw);
+- The Vector3.z contains the angle around the z axis (roll).
 
-The order of each consecutive rotation can be changed with `order` (see [EulerOrder](class_@globalscope.md#enum-globalscope-eulerorder) constants). In Godot, Euler angles always use intrinsic order. By default, the intrinsic YXZ convention is used ([@GlobalScope.EULER_ORDER_YXZ](class_@globalscope.md#class-globalscope-constant-euler-order-yxz)): since we are decomposing, local Z (roll) is calculated first, then local X (pitch), and lastly local Y (yaw). When using the opposite method from_euler() to compose a rotation, this order is reversed.
+The order of each consecutive rotation can be changed with `order` (see EulerOrder constants). In Godot, Euler angles always use intrinsic order. By default, the intrinsic YXZ convention is used (@GlobalScope.EULER_ORDER_YXZ): since we are decomposing, local Z (roll) is calculated first, then local X (pitch), and lastly local Y (yaw). When using the opposite method from_euler() to compose a rotation, this order is reversed.
 
 **Note:** For this method to return correctly, the basis needs to be *orthonormal* (see orthonormalized()).
 
-**Note:** Euler angles are much more intuitive but are not suitable for 3D math. Because of this, consider using the get_rotation_quaternion() method instead, which returns a [Quaternion](class_quaternion.md#class-quaternion).
+**Note:** Euler angles are much more intuitive but are not suitable for 3D math. Because of this, consider using the get_rotation_quaternion() method instead, which returns a Quaternion.
 
-**Note:** In the Inspector dock, a basis's rotation is often displayed in Euler angles (in degrees), as is the case with the [Node3D.rotation](class_node3d.md#class-node3d-property-rotation) property.
+**Note:** In the Inspector dock, a basis's rotation is often displayed in Euler angles (in degrees), as is the case with the Node3D.rotation property.
 
 ---
 
-[Quaternion](class_quaternion.md#class-quaternion) **get_rotation_quaternion**()
+Quaternion **get_rotation_quaternion**() const
 
-Returns this basis's rotation as a [Quaternion](class_quaternion.md#class-quaternion).
+Returns this basis's rotation as a Quaternion.
 
 **Note:** Quaternions are much more suitable for 3D math but are less intuitive. For user interfaces, consider using the get_euler() method, which returns Euler angles.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_scale**()
+Vector3 **get_scale**() const
 
-Returns the length of each axis of this basis, as a [Vector3](class_vector3.md#class-vector3). If the basis is not sheared, this value is the scaling factor. It is not affected by rotation.
+Returns the length of each axis of this basis, as a Vector3. If the basis is not sheared, this value is the scaling factor. It is not affected by rotation.
 
 GDScript
 
@@ -339,37 +343,37 @@ GD.Print(myBasis.Scale); // Prints (2, 4, 8)
 
 ---
 
-Basis **inverse**()
+Basis **inverse**() const
 
 Returns the [inverse of this basis's matrix](https://en.wikipedia.org/wiki/Invertible_matrix).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_conformal**()
+bool **is_conformal**() const
 
 Returns `true` if this basis is conformal. A conformal basis is both *orthogonal* (the axes are perpendicular to each other) and *uniform* (the axes share the same length). This method can be especially useful during physics calculations.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_equal_approx**(b: Basis)
+bool **is_equal_approx**(b: Basis) const
 
-Returns `true` if this basis and `b` are approximately equal, by calling [@GlobalScope.is_equal_approx()](class_@globalscope.md#class-globalscope-method-is-equal-approx) on all vector components.
-
----
-
-[bool](class_bool.md#class-bool) **is_finite**()
-
-Returns `true` if this basis is finite, by calling [@GlobalScope.is_finite()](class_@globalscope.md#class-globalscope-method-is-finite) on all vector components.
+Returns `true` if this basis and `b` are approximately equal, by calling @GlobalScope.is_equal_approx() on all vector components.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_orthonormal**()
+bool **is_finite**() const
+
+Returns `true` if this basis is finite, by calling @GlobalScope.is_finite() on all vector components.
+
+---
+
+bool **is_orthonormal**() const
 
 Returns `true` if this basis is orthonormal. An orthonormal basis is both *orthogonal* (the axes are perpendicular to each other) and *normalized* (the length of every axis is `1.0`). This method can be especially useful during physics calculations.
 
 ---
 
-Basis **looking_at**(target: [Vector3](class_vector3.md#class-vector3), up: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 1, 0), use_model_front: [bool](class_bool.md#class-bool) = false)
+Basis **looking_at**(target: Vector3, up: Vector3 = Vector3(0, 1, 0), use_model_front: bool = false) static
 
 Creates a new **Basis** with a rotation such that the forward axis (-Z) points towards the `target` position.
 
@@ -377,11 +381,11 @@ By default, the -Z axis (camera forward) is treated as forward (implies +X is ri
 
 The up axis (+Y) points as close to the `up` vector as possible while staying perpendicular to the forward axis. The returned basis is orthonormalized (see orthonormalized()).
 
-The `target` and the `up` cannot be [Vector3.ZERO](class_vector3.md#class-vector3-constant-zero), and shouldn't be colinear to avoid unintended rotation around local Z axis.
+The `target` and the `up` cannot be Vector3.ZERO, and shouldn't be colinear to avoid unintended rotation around local Z axis.
 
 ---
 
-Basis **orthonormalized**()
+Basis **orthonormalized**() const
 
 Returns the orthonormalized version of this basis. An orthonormal basis is both *orthogonal* (the axes are perpendicular to each other) and *normalized* (the axes have a length of `1.0`), which also means it can only represent a rotation.
 
@@ -411,11 +415,11 @@ public override void _Process(double delta)
 
 ---
 
-Basis **rotated**(axis: [Vector3](class_vector3.md#class-vector3), angle: [float](class_float.md#class-float))
+Basis **rotated**(axis: Vector3, angle: float) const
 
 Returns a copy of this basis rotated around the given `axis` by the given `angle` (in radians).
 
-The `axis` must be a normalized vector (see [Vector3.normalized()](class_vector3.md#class-vector3-method-normalized)). If `angle` is positive, the basis is rotated counter-clockwise around the axis.
+The `axis` must be a normalized vector (see Vector3.normalized()). If `angle` is positive, the basis is rotated counter-clockwise around the axis.
 
 GDScript
 
@@ -441,7 +445,7 @@ myBasis = myBasis.Rotated(Vector3.Back, angle);  // Rotate around the back axis 
 
 ---
 
-Basis **scaled**(scale: [Vector3](class_vector3.md#class-vector3))
+Basis **scaled**(scale: Vector3) const
 
 Returns this basis with each axis's components scaled by the given `scale`'s components.
 
@@ -479,7 +483,7 @@ GD.Print(myBasis.Z); // Prints (0, 6, -6)
 
 ---
 
-Basis **scaled_local**(scale: [Vector3](class_vector3.md#class-vector3))
+Basis **scaled_local**(scale: Vector3) const
 
 Returns this basis with each axis scaled by the corresponding component in the given `scale`.
 
@@ -517,11 +521,11 @@ GD.Print(myBasis.Z); // Prints (-6, -6, -6)
 
 ---
 
-Basis **slerp**(to: Basis, weight: [float](class_float.md#class-float))
+Basis **slerp**(to: Basis, weight: float) const
 
 Performs a spherical-linear interpolation with the `to` basis, given a `weight`. Both this basis and `to` should represent a rotation.
 
-**Example:** Smoothly rotate a [Node3D](class_node3d.md#class-node3d) to the target basis over time, with a [Tween](class_tween.md#class-tween):
+**Example:** Smoothly rotate a Node3D to the target basis over time, with a Tween:
 
 ```gdscript
 var start_basis = Basis.IDENTITY
@@ -536,7 +540,7 @@ func interpolate(weight):
 
 ---
 
-[float](class_float.md#class-float) **tdotx**(with: [Vector3](class_vector3.md#class-vector3))
+float **tdotx**(with: Vector3) const
 
 Returns the transposed dot product between `with` and the x axis (see transposed()).
 
@@ -544,7 +548,7 @@ This is equivalent to `basis.x.dot(vector)`.
 
 ---
 
-[float](class_float.md#class-float) **tdoty**(with: [Vector3](class_vector3.md#class-vector3))
+float **tdoty**(with: Vector3) const
 
 Returns the transposed dot product between `with` and the y axis (see transposed()).
 
@@ -552,7 +556,7 @@ This is equivalent to `basis.y.dot(vector)`.
 
 ---
 
-[float](class_float.md#class-float) **tdotz**(with: [Vector3](class_vector3.md#class-vector3))
+float **tdotz**(with: Vector3) const
 
 Returns the transposed dot product between `with` and the z axis (see transposed()).
 
@@ -560,7 +564,7 @@ This is equivalent to `basis.z.dot(vector)`.
 
 ---
 
-Basis **transposed**()
+Basis **transposed**() const
 
 Returns the transposed version of this basis. This turns the basis matrix's columns into rows, and its rows into columns.
 
@@ -598,7 +602,7 @@ GD.Print(myBasis.Z); // Prints (3, 6, 9)
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Basis)
+bool **operator !=**(right: Basis)
 
 Returns `true` if the components of both **Basis** matrices are not equal.
 
@@ -610,13 +614,13 @@ Basis **operator \***(right: Basis)
 
 Transforms (multiplies) the `right` basis by this basis.
 
-This is the operation performed between parent and child [Node3D](class_node3d.md#class-node3d)s.
+This is the operation performed between parent and child Node3Ds.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **operator \***(right: [Vector3](class_vector3.md#class-vector3))
+Vector3 **operator \***(right: Vector3)
 
-Transforms (multiplies) the `right` vector by this basis, returning a [Vector3](class_vector3.md#class-vector3).
+Transforms (multiplies) the `right` vector by this basis, returning a Vector3.
 
 GDScript
 
@@ -636,31 +640,31 @@ GD.Print(myBasis * new Vector3(1, 2, 3)); // Prints (4, 2, 6)
 
 ---
 
-Basis **operator \***(right: [float](class_float.md#class-float))
+Basis **operator \***(right: float)
 
-Multiplies all components of the **Basis** by the given [float](class_float.md#class-float). This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
-
----
-
-Basis **operator \***(right: [int](class_int.md#class-int))
-
-Multiplies all components of the **Basis** by the given [int](class_int.md#class-int). This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
+Multiplies all components of the **Basis** by the given float. This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
 
 ---
 
-Basis **operator /**(right: [float](class_float.md#class-float))
+Basis **operator \***(right: int)
 
-Divides all components of the **Basis** by the given [float](class_float.md#class-float). This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
-
----
-
-Basis **operator /**(right: [int](class_int.md#class-int))
-
-Divides all components of the **Basis** by the given [int](class_int.md#class-int). This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
+Multiplies all components of the **Basis** by the given int. This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Basis)
+Basis **operator /**(right: float)
+
+Divides all components of the **Basis** by the given float. This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
+
+---
+
+Basis **operator /**(right: int)
+
+Divides all components of the **Basis** by the given int. This affects the basis's scale uniformly, resizing all 3 axes by the `right` value.
+
+---
+
+bool **operator ==**(right: Basis)
 
 Returns `true` if the components of both **Basis** matrices are exactly equal.
 
@@ -668,7 +672,7 @@ Returns `true` if the components of both **Basis** matrices are exactly equal.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **operator []**(index: [int](class_int.md#class-int))
+Vector3 **operator []**(index: int)
 
 Accesses each axis (column) of this basis by their index. Index `0` is the same as x, index `1` is the same as y, and index `2` is the same as z.
 

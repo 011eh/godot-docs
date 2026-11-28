@@ -1,12 +1,12 @@
 # TLSOptions
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 TLS configuration for clients and servers.
 
 ## Description
 
-TLSOptions abstracts the configuration options for the [StreamPeerTLS](class_streampeertls.md#class-streampeertls) and [PacketPeerDTLS](class_packetpeerdtls.md#class-packetpeerdtls) classes.
+TLSOptions abstracts the configuration options for the StreamPeerTLS and PacketPeerDTLS classes.
 
 Objects of this class cannot be instantiated directly, and one of the static methods client(), client_unsafe(), or server() should be used instead.
 
@@ -25,22 +25,23 @@ var server_tls_options = TLSOptions.server(server_key, server_certs)
 
 ## Methods
 
-| TLSOptions                                   | client(trusted_chain: [X509Certificate](class_x509certificate.md#class-x509certificate) = null, common_name_override: [String](class_string.md#class-string) = "")    |
-|-------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| TLSOptions                                   | client_unsafe(trusted_chain: [X509Certificate](class_x509certificate.md#class-x509certificate) = null)                                                         |
-| [String](class_string.md#class-string)                            | get_common_name_override()                                                                                                                          |
-| [X509Certificate](class_x509certificate.md#class-x509certificate) | get_own_certificate()                                                                                                                                    |
-| [CryptoKey](class_cryptokey.md#class-cryptokey)                   | get_private_key()                                                                                                                                            |
-| [X509Certificate](class_x509certificate.md#class-x509certificate) | get_trusted_ca_chain()                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                  | is_server()                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                  | is_unsafe_client()                                                                                                                                          |
-| TLSOptions                                   | server(key: [CryptoKey](class_cryptokey.md#class-cryptokey), certificate: [X509Certificate](class_x509certificate.md#class-x509certificate))                          |
+| | |
+|---|---|
+| TLSOptions | client(trusted_chain: X509Certificate = null, common_name_override: String = "") static |
+| TLSOptions | client_unsafe(trusted_chain: X509Certificate = null) static |
+| String | get_common_name_override() const |
+| X509Certificate | get_own_certificate() const |
+| CryptoKey | get_private_key() const |
+| X509Certificate | get_trusted_ca_chain() const |
+| bool | is_server() const |
+| bool | is_unsafe_client() const |
+| TLSOptions | server(key: CryptoKey, certificate: X509Certificate) static |
 
 ---
 
 ## Method Descriptions
 
-TLSOptions **client**(trusted_chain: [X509Certificate](class_x509certificate.md#class-x509certificate) = null, common_name_override: [String](class_string.md#class-string) = "")
+TLSOptions **client**(trusted_chain: X509Certificate = null, common_name_override: String = "") static
 
 Creates a TLS client configuration which validates certificates and their common names (fully qualified domain names).
 
@@ -50,7 +51,7 @@ You can specify a custom `trusted_chain` of certification authorities (the defau
 
 ---
 
-TLSOptions **client_unsafe**(trusted_chain: [X509Certificate](class_x509certificate.md#class-x509certificate) = null)
+TLSOptions **client_unsafe**(trusted_chain: X509Certificate = null) static
 
 Creates an **unsafe** TLS client configuration where certificate validation is optional. You can optionally provide a valid `trusted_chain`, but the common name of the certificates will never be checked. Using this configuration for purposes other than testing **is not recommended**.
 
@@ -58,43 +59,43 @@ Creates an **unsafe** TLS client configuration where certificate validation is o
 
 ---
 
-[String](class_string.md#class-string) **get_common_name_override**()
+String **get_common_name_override**() const
 
 Returns the common name (domain name) override specified when creating with client().
 
 ---
 
-[X509Certificate](class_x509certificate.md#class-x509certificate) **get_own_certificate**()
+X509Certificate **get_own_certificate**() const
 
-Returns the [X509Certificate](class_x509certificate.md#class-x509certificate) specified when creating with server().
-
----
-
-[CryptoKey](class_cryptokey.md#class-cryptokey) **get_private_key**()
-
-Returns the [CryptoKey](class_cryptokey.md#class-cryptokey) specified when creating with server().
+Returns the X509Certificate specified when creating with server().
 
 ---
 
-[X509Certificate](class_x509certificate.md#class-x509certificate) **get_trusted_ca_chain**()
+CryptoKey **get_private_key**() const
 
-Returns the CA [X509Certificate](class_x509certificate.md#class-x509certificate) chain specified when creating with client() or client_unsafe().
+Returns the CryptoKey specified when creating with server().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_server**()
+X509Certificate **get_trusted_ca_chain**() const
+
+Returns the CA X509Certificate chain specified when creating with client() or client_unsafe().
+
+---
+
+bool **is_server**() const
 
 Returns `true` if created with server(), `false` otherwise.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_unsafe_client**()
+bool **is_unsafe_client**() const
 
 Returns `true` if created with client_unsafe(), `false` otherwise.
 
 ---
 
-TLSOptions **server**(key: [CryptoKey](class_cryptokey.md#class-cryptokey), certificate: [X509Certificate](class_x509certificate.md#class-x509certificate))
+TLSOptions **server**(key: CryptoKey, certificate: X509Certificate) static
 
 Creates a TLS server configuration using the provided `key` and `certificate`.
 

@@ -1,14 +1,14 @@
 # BoxOccluder3D
 
-**Inherits:** [Occluder3D](class_occluder3d.md#class-occluder3d) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Occluder3D **<** Resource **<** RefCounted **<** Object
 
-Cuboid shape for use with occlusion culling in [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d).
+Cuboid shape for use with occlusion culling in OccluderInstance3D.
 
 ## Description
 
 **BoxOccluder3D** stores a cuboid shape that can be used by the engine's occlusion culling system.
 
-See [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d)'s documentation for instructions on setting up occlusion culling.
+See OccluderInstance3D's documentation for instructions on setting up occlusion culling.
 
 ## Tutorials
 
@@ -16,16 +16,17 @@ See [OccluderInstance3D](class_occluderinstance3d.md#class-occluderinstance3d)'s
 
 ## Properties
 
-| [Vector3](class_vector3.md#class-vector3)   | size   | `Vector3(1, 1, 1)`   |
-|---------------------------------------------|----------------------------------------------|----------------------|
+| | | |
+|---|---|---|
+| Vector3 | size | `Vector3(1, 1, 1)` |
 
 ---
 
 ## Property Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **size** = `Vector3(1, 1, 1)`
+Vector3 **size** = `Vector3(1, 1, 1)`
 
--  **set_size**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_size**()
+- void **set_size**(value: Vector3)
+- Vector3 **get_size**()
 
 The box's size in 3D units.

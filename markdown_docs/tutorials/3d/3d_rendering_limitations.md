@@ -39,7 +39,7 @@ rendering, where banding may be visible when using smooth gradient textures.
 There are two main ways to alleviate banding:
 
 - If using the Forward+ or Forward Mobile rendering methods, enable
-  [Use Debanding](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-anti-aliasing-quality-use-debanding)
+  Use Debanding
   in **Project Settings > Rendering > Anti Aliasing**. This applies a fullscreen debanding
   shader as a post-processing effect and is very cheap.
 - Alternatively, bake some noise into your textures. This is mainly effective in
@@ -50,6 +50,8 @@ There are two main ways to alleviate banding:
   Mobile and Compatibility rendering methods.
 
 ![Color banding comparison (contrast increased for more visibility)](img/3d_rendering_limitations_banding.webp)
+
+*Color banding comparison (contrast increased for more visibility)*
 
 #### SEE ALSO
 See [Banding in Games: A Noisy Rant (PDF)](https://loopit.dk/banding_in_games.pdf)
@@ -83,6 +85,8 @@ player.
 
 ![Z-fighting comparison (before and after tweaking the scene by offsetting the Label3D away from the floor)](img/3d_rendering_limitations_z_fighting.webp)
 
+*Z-fighting comparison (before and after tweaking the scene by offsetting the Label3D away from the floor)*
+
 ## Transparency sorting
 
 In Godot, transparent materials are drawn after opaque materials. Transparent
@@ -90,9 +94,9 @@ objects are sorted back to front before being drawn based on the Node3D's
 position, not the vertex position in world space. Due to this, overlapping
 objects may often be sorted out of order. To fix improperly sorted objects,
 tweak the material's
-[Render Priority](../../classes/class_material.md#class-material-property-render-priority)
+Render Priority
 property or the node's
-[Sorting Offset](../../classes/class_visualinstance3d.md#class-visualinstance3d-property-sorting-offset).
+Sorting Offset.
 Render Priority will force specific materials to appear in front of or behind
 other transparent materials, while Sorting Offset will move the object
 forward or backward for the purpose of sorting. Even then, these may not
@@ -127,3 +131,5 @@ this feature. There are still several ways to avoid this problem:
   **Pixel Alpha**. This will make the material opaque, which also speeds up rendering.
 
 ![Transparency sorting comparison (alpha-blended materials on the left, alpha scissor materials on the right)](img/3d_rendering_limitations_transparency_sorting.webp)
+
+*Transparency sorting comparison (alpha-blended materials on the left, alpha scissor materials on the right)*

@@ -6,7 +6,7 @@ Every beginner has been there: "How do I move my character?" Depending on the
 style of game you're making, you may have special requirements, but in general
 the movement in most 2D games is based on a small number of designs.
 
-We'll use [CharacterBody2D](../../classes/class_characterbody2d.md#class-characterbody2d) for these examples,
+We'll use CharacterBody2D for these examples,
 but the principles will apply to other node types (Area2D, RigidBody2D) as well.
 
 ## Setup
@@ -16,15 +16,17 @@ children: `Sprite2D` and `CollisionShape2D`. You can use the Godot icon (`icon.s
 for the Sprite2D's texture or use any other 2D image you have.
 
 Open `Project -> Project Settings` and select the "Input Map" tab. Add the following
-input actions (see [InputEvent](../inputs/inputevent.md#doc-inputevent) for details):
+input actions (see [InputEvent](../inputs/inputevent.md) for details):
 
-![image](img/movement_inputs.webp)
+![](img/movement_inputs.webp)
 
 ## 8-way movement
 
 In this scenario, you want the user to press the four directional keys (up/left/down/right
 or W/A/S/D) and move in the selected direction. The name "8-way movement" comes from the
 fact that the player can move diagonally by pressing two keys at the same time.
+
+[Video: 8-way movement](img/movement_8way.webm)
 
 Add a script to the character body and add the following code:
 
@@ -69,11 +71,15 @@ public partial class Movement : CharacterBody2D
 }
 ```
 
-In the `get_input()` function, we use [Input](../../classes/class_input.md#class-input) `get_vector()` to check for the
+In the `get_input()` function, we use Input `get_vector()` to check for the
 four key events and sum return a direction vector.
 
 We can then set our velocity by multiplying this direction vector, which has a
 length of `1`, by our desired speed.
+
+#### TIP
+If you've never used vector math before, or need a refresher,
+you can see an explanation of vector usage in Godot at [Vector math](../math/vector_math.md).
 
 #### NOTE
 If the code above does nothing when you press the keys, double-check that
@@ -85,6 +91,8 @@ Setup part of this tutorial.
 This type of movement is sometimes called "Asteroids-style" because it resembles
 how that classic arcade game worked. Pressing left/right rotates the character,
 while up/down moves it forward or backward in whatever direction it's facing.
+
+[Video: Rotation + movement](img/movement_rotate_keyboard.webm)
 
 GDScript
 
@@ -148,6 +156,8 @@ This style of movement is a variation of the previous one. This time, the direct
 is set by the mouse position instead of the keyboard. The character will always
 "look at" the mouse pointer. The forward/back inputs remain the same, however.
 
+[Video: Rotation + movement (mouse)](img/movement_rotate_mouse.webm)
+
 GDScript
 
 ```gdscript
@@ -188,7 +198,7 @@ public partial class Movement : CharacterBody2D
 }
 ```
 
-Here we're using the [Node2D](../../classes/class_node2d.md#class-node2d) `look_at()` method to
+Here we're using the Node2D `look_at()` method to
 point the player towards the mouse's position. Without this function, you
 could get the same effect by setting the angle like this:
 
@@ -208,6 +218,8 @@ var rotation = GetGlobalMousePosition().AngleToPoint(Position);
 
 This last example uses only the mouse to control the character. Clicking
 on the screen will cause the player to move to the target location.
+
+[Video: Click-and-move](img/movement_click.webm)
 
 GDScript
 
@@ -270,6 +282,10 @@ repeat.
 
 Uncommenting the `look_at()` line will also turn the body to point in its
 direction of motion if you prefer.
+
+#### TIP
+This technique can also be used as the basis of a "following" character.
+The `target` position can be that of any object you want to move to.
 
 ## Summary
 

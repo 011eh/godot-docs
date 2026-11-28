@@ -1,6 +1,6 @@
 # HMACContext
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Used to create an HMAC for a message using a key.
 
@@ -57,27 +57,28 @@ public partial class MyNode : Node
 
 ## Methods
 
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)   | finish()                                                                                                                                                  |
-|---------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)               | start(hash_type: [HashType](class_hashingcontext.md#enum-hashingcontext-hashtype), key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray)) |
-| [Error](class_@globalscope.md#enum-globalscope-error)               | update(data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                           |
+| | |
+|---|---|
+| PackedByteArray | finish() |
+| Error | start(hash_type: HashType, key: PackedByteArray) |
+| Error | update(data: PackedByteArray) |
 
 ---
 
 ## Method Descriptions
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **finish**()
+PackedByteArray **finish**()
 
-Returns the resulting HMAC. If the HMAC failed, an empty [PackedByteArray](class_packedbytearray.md#class-packedbytearray) is returned.
+Returns the resulting HMAC. If the HMAC failed, an empty PackedByteArray is returned.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **start**(hash_type: [HashType](class_hashingcontext.md#enum-hashingcontext-hashtype), key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **start**(hash_type: HashType, key: PackedByteArray)
 
 Initializes the HMACContext. This method cannot be called again on the same HMACContext until finish() has been called.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **update**(data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **update**(data: PackedByteArray)
 
 Updates the message to be HMACed. This can be called multiple times before finish() is called to append `data` to the message, but cannot be called until start() has been called.

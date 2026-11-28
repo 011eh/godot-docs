@@ -2,108 +2,109 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Acceleration structure geometry (used by [RenderingDevice](class_renderingdevice.md#class-renderingdevice)).
+Acceleration structure geometry (used by RenderingDevice).
 
 ## Description
 
-**RDAccelerationStructureGeometry** describes a set of triangles used as raytracing geometry in the [RenderingDevice.blas_create()](class_renderingdevice.md#class-renderingdevice-method-blas-create) method.
+**RDAccelerationStructureGeometry** describes a set of triangles used as raytracing geometry in the RenderingDevice.blas_create() method.
 
 The geometry is always in triangle list form, either indexed or non-indexed. Triangle strips are not supported.
 
 ## Properties
 
-| [[AccelerationStructureGeometryFlagBits](class_renderingdevice.md#enum-renderingdevice-accelerationstructuregeometryflagbits)]   | flags                 | `0`     |
-|----------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|---------|
-| [RID](class_rid.md#class-rid)                                                                                                    | index_buffer   | `RID()` |
-| [int](class_int.md#class-int)                                                                                                    | index_count     | `0`     |
-| [int](class_int.md#class-int)                                                                                                    | index_offset   | `0`     |
-| [RID](class_rid.md#class-rid)                                                                                                    | vertex_buffer | `RID()` |
-| [int](class_int.md#class-int)                                                                                                    | vertex_count   | `0`     |
-| [DataFormat](class_renderingdevice.md#enum-renderingdevice-dataformat)                                                           | vertex_format | `232`   |
-| [int](class_int.md#class-int)                                                                                                    | vertex_offset | `0`     |
-| [int](class_int.md#class-int)                                                                                                    | vertex_stride | `0`     |
+| | | |
+|---|---|---|
+| BitField[AccelerationStructureGeometryFlagBits] | flags | `0` |
+| RID | index_buffer | `RID()` |
+| int | index_count | `0` |
+| int | index_offset | `0` |
+| RID | vertex_buffer | `RID()` |
+| int | vertex_count | `0` |
+| DataFormat | vertex_format | `232` |
+| int | vertex_offset | `0` |
+| int | vertex_stride | `0` |
 
 ---
 
 ## Property Descriptions
 
-[[AccelerationStructureGeometryFlagBits](class_renderingdevice.md#enum-renderingdevice-accelerationstructuregeometryflagbits)] **flags** = `0`
+BitField[AccelerationStructureGeometryFlagBits] **flags** = `0`
 
--  **set_flags**(value: [[AccelerationStructureGeometryFlagBits](class_renderingdevice.md#enum-renderingdevice-accelerationstructuregeometryflagbits)])
-- [[AccelerationStructureGeometryFlagBits](class_renderingdevice.md#enum-renderingdevice-accelerationstructuregeometryflagbits)] **get_flags**()
+- void **set_flags**(value: BitField[AccelerationStructureGeometryFlagBits])
+- BitField[AccelerationStructureGeometryFlagBits] **get_flags**()
 
 Flags for the geometry.
 
 ---
 
-[RID](class_rid.md#class-rid) **index_buffer** = `RID()`
+RID **index_buffer** = `RID()`
 
--  **set_index_buffer**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_index_buffer**()
+- void **set_index_buffer**(value: RID)
+- RID **get_index_buffer**()
 
 Buffer containing vertex indices. If `null`, triangles are non-indexed.
 
 ---
 
-[int](class_int.md#class-int) **index_count** = `0`
+int **index_count** = `0`
 
--  **set_index_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_index_count**()
+- void **set_index_count**(value: int)
+- int **get_index_count**()
 
 Number of indices used by this geometry in index_buffer.
 
 ---
 
-[int](class_int.md#class-int) **index_offset** = `0`
+int **index_offset** = `0`
 
--  **set_index_offset**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_index_offset**()
+- void **set_index_offset**(value: int)
+- int **get_index_offset**()
 
 Byte offset of the first index in index_buffer.
 
 ---
 
-[RID](class_rid.md#class-rid) **vertex_buffer** = `RID()`
+RID **vertex_buffer** = `RID()`
 
--  **set_vertex_buffer**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_vertex_buffer**()
+- void **set_vertex_buffer**(value: RID)
+- RID **get_vertex_buffer**()
 
 Buffer containing vertices.
 
 ---
 
-[int](class_int.md#class-int) **vertex_count** = `0`
+int **vertex_count** = `0`
 
--  **set_vertex_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_vertex_count**()
+- void **set_vertex_count**(value: int)
+- int **get_vertex_count**()
 
 Number of vertices used by this geometry in vertex_buffer.
 
 ---
 
-[DataFormat](class_renderingdevice.md#enum-renderingdevice-dataformat) **vertex_format** = `232`
+DataFormat **vertex_format** = `232`
 
--  **set_vertex_format**(value: [DataFormat](class_renderingdevice.md#enum-renderingdevice-dataformat))
-- [DataFormat](class_renderingdevice.md#enum-renderingdevice-dataformat) **get_vertex_format**()
+- void **set_vertex_format**(value: DataFormat)
+- DataFormat **get_vertex_format**()
 
 Format of the vertices in vertex_buffer.
 
 ---
 
-[int](class_int.md#class-int) **vertex_offset** = `0`
+int **vertex_offset** = `0`
 
--  **set_vertex_offset**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_vertex_offset**()
+- void **set_vertex_offset**(value: int)
+- int **get_vertex_offset**()
 
 Byte offset of the first vertex in vertex_buffer.
 
 ---
 
-[int](class_int.md#class-int) **vertex_stride** = `0`
+int **vertex_stride** = `0`
 
--  **set_vertex_stride**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_vertex_stride**()
+- void **set_vertex_stride**(value: int)
+- int **get_vertex_stride**()
 
 Number of bytes between each vertex in vertex_buffer.

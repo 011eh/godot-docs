@@ -1,6 +1,6 @@
 # FileAccess
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Provides methods for file reading and writing operations.
 
@@ -42,9 +42,9 @@ public string LoadFromFile()
 
 A **FileAccess** instance has its own file cursor, which is the position in bytes in the file where the next read/write operation will occur. Functions such as get_8(), get_16(), store_8(), and store_16() will move the file cursor forward by the number of bytes read/written. The file cursor can be moved to a specific position using seek() or seek_end(), and its position can be retrieved using get_position().
 
-A **FileAccess** instance will close its file when the instance is freed. Since it inherits [RefCounted](class_refcounted.md#class-refcounted), this happens automatically when it is no longer in use. close() can be called to close it earlier. In C#, the reference must be disposed manually, which can be done with the `using` statement or by calling the `Dispose` method directly.
+A **FileAccess** instance will close its file when the instance is freed. Since it inherits RefCounted, this happens automatically when it is no longer in use. close() can be called to close it earlier. In C#, the reference must be disposed manually, which can be done with the `using` statement or by calling the `Dispose` method directly.
 
-**Note:** To access project resources once exported, it is recommended to use [ResourceLoader](class_resourceloader.md#class-resourceloader) instead of **FileAccess**, as some files are converted to engine-specific formats and their original source files might not be present in the exported PCK package. If using **FileAccess**, make sure the file is included in the export by changing its import mode to **Keep File (exported as is)** in the Import dock, or, for files where this option is not available, change the non-resource export filter in the Export dialog to include the file's extension (e.g. `*.txt`).
+**Note:** To access project resources once exported, it is recommended to use ResourceLoader instead of **FileAccess**, as some files are converted to engine-specific formats and their original source files might not be present in the exported PCK package. If using **FileAccess**, make sure the file is included in the export by changing its import mode to **Keep File (exported as is)** in the Import dock, or, for files where this option is not available, change the non-resource export filter in the Export dialog to include the file's extension (e.g. `*.txt`).
 
 **Note:** Files are automatically closed only if the process exits "normally" (such as by clicking the window manager's close button or pressing `Alt + F4`). If you stop the project execution by pressing `F8` while the project is running, the file won't be closed as the game process will be killed. You can work around this by calling flush() at regular intervals.
 
@@ -57,78 +57,80 @@ A **FileAccess** instance will close its file when the instance is freed. Since 
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | big_endian   |
-|------------------------------------|-------------------------------------------------------|
+| | |
+|---|---|
+| bool | big_endian |
 
 ## Methods
 
-|                                                                         | close()                                                                                                                                                                                                                                                                                       |
-|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| FileAccess                                         | create_temp(mode_flags: ModeFlags, prefix: [String](class_string.md#class-string) = "", extension: [String](class_string.md#class-string) = "", keep: [bool](class_bool.md#class-bool) = false)                                                           |
-| [bool](class_bool.md#class-bool)                                        | eof_reached()                                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                        | file_exists(path: [String](class_string.md#class-string))                                                                                                                                                                                                                               |
-|                                                                         | flush()                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                           | get_8()                                                                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                           | get_16()                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                           | get_32()                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                           | get_64()                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                                           | get_access_time(file: [String](class_string.md#class-string))                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                                  | get_as_text()                                                                                                                                                                                                                                                                           |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | get_buffer(length: [int](class_int.md#class-int))                                                                                                                                                                                                                                        |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_csv_line(delim: [String](class_string.md#class-string) = ",")                                                                                                                                                                                                                      |
-| [float](class_float.md#class-float)                                     | get_double()                                                                                                                                                                                                                                                                             |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | get_error()                                                                                                                                                                                                                                                                               |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | get_extended_attribute(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string))                                                                                                                                                 |
-| [String](class_string.md#class-string)                                  | get_extended_attribute_string(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string))                                                                                                                                   |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_extended_attributes_list(file: [String](class_string.md#class-string))                                                                                                                                                                                             |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray)       | get_file_as_bytes(path: [String](class_string.md#class-string))                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                  | get_file_as_string(path: [String](class_string.md#class-string))                                                                                                                                                                                                                 |
-| [float](class_float.md#class-float)                                     | get_float()                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                     | get_half()                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                        | get_hidden_attribute(file: [String](class_string.md#class-string))                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                                           | get_length()                                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                                  | get_line()                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                                  | get_md5(path: [String](class_string.md#class-string))                                                                                                                                                                                                                                       |
-| [int](class_int.md#class-int)                                           | get_modified_time(file: [String](class_string.md#class-string))                                                                                                                                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | get_open_error()                                                                                                                                                                                                                                                                     |
-| [String](class_string.md#class-string)                                  | get_pascal_string()                                                                                                                                                                                                                                                               |
-| [String](class_string.md#class-string)                                  | get_path()                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                                  | get_path_absolute()                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                           | get_position()                                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                        | get_read_only_attribute(file: [String](class_string.md#class-string))                                                                                                                                                                                                       |
-| [float](class_float.md#class-float)                                     | get_real()                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                                  | get_sha256(path: [String](class_string.md#class-string))                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                           | get_size(file: [String](class_string.md#class-string))                                                                                                                                                                                                                                     |
-| [UnixPermissionFlags]           | get_unix_permissions(file: [String](class_string.md#class-string))                                                                                                                                                                                                             |
-| [Variant](class_variant.md#class-variant)                               | get_var(allow_objects: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                                                                            |
-| [bool](class_bool.md#class-bool)                                        | is_open()                                                                                                                                                                                                                                                                                   |
-| FileAccess                                         | open(path: [String](class_string.md#class-string), flags: ModeFlags)                                                                                                                                                                                             |
-| FileAccess                                         | open_compressed(path: [String](class_string.md#class-string), mode_flags: ModeFlags, compression_mode: CompressionMode = 0)                                                                                       |
-| FileAccess                                         | open_encrypted(path: [String](class_string.md#class-string), mode_flags: ModeFlags, key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), iv: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray()) |
-| FileAccess                                         | open_encrypted_with_pass(path: [String](class_string.md#class-string), mode_flags: ModeFlags, pass: [String](class_string.md#class-string))                                                                                                  |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | remove_extended_attribute(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string))                                                                                                                                           |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | resize(length: [int](class_int.md#class-int))                                                                                                                                                                                                                                                |
-|                                                                         | seek(position: [int](class_int.md#class-int))                                                                                                                                                                                                                                                  |
-|                                                                         | seek_end(position: [int](class_int.md#class-int) = 0)                                                                                                                                                                                                                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_extended_attribute(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_extended_attribute_string(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string), data: [String](class_string.md#class-string))                                                                                     |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_hidden_attribute(file: [String](class_string.md#class-string), hidden: [bool](class_bool.md#class-bool))                                                                                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_read_only_attribute(file: [String](class_string.md#class-string), ro: [bool](class_bool.md#class-bool))                                                                                                                                                                 |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_unix_permissions(file: [String](class_string.md#class-string), permissions: [UnixPermissionFlags])                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                        | store_8(value: [int](class_int.md#class-int))                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                        | store_16(value: [int](class_int.md#class-int))                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                        | store_32(value: [int](class_int.md#class-int))                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                        | store_64(value: [int](class_int.md#class-int))                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                        | store_buffer(buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                        | store_csv_line(values: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), delim: [String](class_string.md#class-string) = ",")                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                        | store_double(value: [float](class_float.md#class-float))                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)                                        | store_float(value: [float](class_float.md#class-float))                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                        | store_half(value: [float](class_float.md#class-float))                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                        | store_line(line: [String](class_string.md#class-string))                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                        | store_pascal_string(string: [String](class_string.md#class-string))                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                        | store_real(value: [float](class_float.md#class-float))                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                        | store_string(string: [String](class_string.md#class-string))                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                        | store_var(value: [Variant](class_variant.md#class-variant), full_objects: [bool](class_bool.md#class-bool) = false)                                                                                                                                                                       |
+| | |
+|---|---|
+| void | close() |
+| FileAccess | create_temp(mode_flags: ModeFlags, prefix: String = "", extension: String = "", keep: bool = false) static |
+| bool | eof_reached() const |
+| bool | file_exists(path: String) static |
+| void | flush() |
+| int | get_8() const |
+| int | get_16() const |
+| int | get_32() const |
+| int | get_64() const |
+| int | get_access_time(file: String) static |
+| String | get_as_text() const |
+| PackedByteArray | get_buffer(length: int) const |
+| PackedStringArray | get_csv_line(delim: String = ",") const |
+| float | get_double() const |
+| Error | get_error() const |
+| PackedByteArray | get_extended_attribute(file: String, attribute_name: String) static |
+| String | get_extended_attribute_string(file: String, attribute_name: String) static |
+| PackedStringArray | get_extended_attributes_list(file: String) static |
+| PackedByteArray | get_file_as_bytes(path: String) static |
+| String | get_file_as_string(path: String) static |
+| float | get_float() const |
+| float | get_half() const |
+| bool | get_hidden_attribute(file: String) static |
+| int | get_length() const |
+| String | get_line() const |
+| String | get_md5(path: String) static |
+| int | get_modified_time(file: String) static |
+| Error | get_open_error() static |
+| String | get_pascal_string() |
+| String | get_path() const |
+| String | get_path_absolute() const |
+| int | get_position() const |
+| bool | get_read_only_attribute(file: String) static |
+| float | get_real() const |
+| String | get_sha256(path: String) static |
+| int | get_size(file: String) static |
+| BitField[UnixPermissionFlags] | get_unix_permissions(file: String) static |
+| Variant | get_var(allow_objects: bool = false) const |
+| bool | is_open() const |
+| FileAccess | open(path: String, flags: ModeFlags) static |
+| FileAccess | open_compressed(path: String, mode_flags: ModeFlags, compression_mode: CompressionMode = 0) static |
+| FileAccess | open_encrypted(path: String, mode_flags: ModeFlags, key: PackedByteArray, iv: PackedByteArray = PackedByteArray()) static |
+| FileAccess | open_encrypted_with_pass(path: String, mode_flags: ModeFlags, pass: String) static |
+| Error | remove_extended_attribute(file: String, attribute_name: String) static |
+| Error | resize(length: int) |
+| void | seek(position: int) |
+| void | seek_end(position: int = 0) |
+| Error | set_extended_attribute(file: String, attribute_name: String, data: PackedByteArray) static |
+| Error | set_extended_attribute_string(file: String, attribute_name: String, data: String) static |
+| Error | set_hidden_attribute(file: String, hidden: bool) static |
+| Error | set_read_only_attribute(file: String, ro: bool) static |
+| Error | set_unix_permissions(file: String, permissions: BitField[UnixPermissionFlags]) static |
+| bool | store_8(value: int) |
+| bool | store_16(value: int) |
+| bool | store_32(value: int) |
+| bool | store_64(value: int) |
+| bool | store_buffer(buffer: PackedByteArray) |
+| bool | store_csv_line(values: PackedStringArray, delim: String = ",") |
+| bool | store_double(value: float) |
+| bool | store_float(value: float) |
+| bool | store_half(value: float) |
+| bool | store_line(line: String) |
+| bool | store_pascal_string(string: String) |
+| bool | store_real(value: float) |
+| bool | store_string(string: String) |
+| bool | store_var(value: Variant, full_objects: bool = false) |
 
 ---
 
@@ -144,7 +146,7 @@ ModeFlags **WRITE** = `2`
 
 Opens the file for write operations. If the file exists, it is truncated to zero length and its contents are cleared. Otherwise, it is created.
 
-**Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see [DirAccess.make_dir_recursive()](class_diraccess.md#class-diraccess-method-make-dir-recursive).
+**Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see DirAccess.make_dir_recursive().
 
 ModeFlags **READ_WRITE** = `3`
 
@@ -154,7 +156,7 @@ ModeFlags **WRITE_READ** = `7`
 
 Opens the file for read and write operations. If the file exists, it is truncated to zero length and its contents are cleared. Otherwise, it is created. The file cursor is positioned at the beginning of the file.
 
-**Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see [DirAccess.make_dir_recursive()](class_diraccess.md#class-diraccess-method-make-dir-recursive).
+**Note:** When creating a file it must be in an already existing directory. To recursively create directories for a file path, see DirAccess.make_dir_recursive().
 
 ---
 
@@ -236,10 +238,10 @@ Restricted deletion (sticky) bit.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **big_endian**
+bool **big_endian**
 
--  **set_big_endian**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_big_endian**()
+- void **set_big_endian**(value: bool)
+- bool **is_big_endian**()
 
 If `true`, the file is read with big-endian [endianness](https://en.wikipedia.org/wiki/Endianness). If `false`, the file is read with little-endian endianness. If in doubt, leave this to `false` as most files are written with little-endian endianness.
 
@@ -249,7 +251,7 @@ If `true`, the file is read with big-endian [endianness](https://en.wikipedia.or
 
 ## Method Descriptions
 
- **close**()
+void **close**()
 
 Closes the currently opened file and prevents subsequent read/write operations. Use flush() to persist the data to disk without closing the file.
 
@@ -257,7 +259,7 @@ Closes the currently opened file and prevents subsequent read/write operations. 
 
 ---
 
-FileAccess **create_temp**(mode_flags: ModeFlags, prefix: [String](class_string.md#class-string) = "", extension: [String](class_string.md#class-string) = "", keep: [bool](class_bool.md#class-bool) = false)
+FileAccess **create_temp**(mode_flags: ModeFlags, prefix: String = "", extension: String = "", keep: bool = false) static
 
 Creates a temporary file. This file will be freed when the returned **FileAccess** is freed.
 
@@ -271,7 +273,7 @@ Returns `null` if opening the file failed. You can use get_open_error() to check
 
 ---
 
-[bool](class_bool.md#class-bool) **eof_reached**()
+bool **eof_reached**() const
 
 Returns `true` if the file cursor has already read past the end of the file.
 
@@ -295,17 +297,17 @@ while (file.GetPosition() < file.GetLength())
 
 ---
 
-[bool](class_bool.md#class-bool) **file_exists**(path: [String](class_string.md#class-string))
+bool **file_exists**(path: String) static
 
 Returns `true` if the file exists in the given path.
 
-**Note:** Many resources types are imported (e.g. textures or sound files), and their source asset will not be included in the exported game, as only the imported version is used. See [ResourceLoader.exists()](class_resourceloader.md#class-resourceloader-method-exists) for an alternative approach that takes resource remapping into account.
+**Note:** Many resources types are imported (e.g. textures or sound files), and their source asset will not be included in the exported game, as only the imported version is used. See ResourceLoader.exists() for an alternative approach that takes resource remapping into account.
 
-For a non-static, relative equivalent, use [DirAccess.file_exists()](class_diraccess.md#class-diraccess-method-file-exists).
+For a non-static, relative equivalent, use DirAccess.file_exists().
 
 ---
 
- **flush**()
+void **flush**()
 
 Writes the file's buffer to disk. Flushing is automatically performed when the file is closed. This means you don't need to call flush() manually before closing a file. Still, calling flush() can be used to ensure the data is safe even if the project crashes instead of being closed gracefully.
 
@@ -313,49 +315,49 @@ Writes the file's buffer to disk. Flushing is automatically performed when the f
 
 ---
 
-[int](class_int.md#class-int) **get_8**()
+int **get_8**() const
 
 Returns the next 8 bits from the file as an integer. This advances the file cursor by 1 byte. See store_8() for details on what values can be stored and retrieved this way.
 
 ---
 
-[int](class_int.md#class-int) **get_16**()
+int **get_16**() const
 
 Returns the next 16 bits from the file as an integer. This advances the file cursor by 2 bytes. See store_16() for details on what values can be stored and retrieved this way.
 
 ---
 
-[int](class_int.md#class-int) **get_32**()
+int **get_32**() const
 
 Returns the next 32 bits from the file as an integer. This advances the file cursor by 4 bytes. See store_32() for details on what values can be stored and retrieved this way.
 
 ---
 
-[int](class_int.md#class-int) **get_64**()
+int **get_64**() const
 
 Returns the next 64 bits from the file as an integer. This advances the file cursor by 8 bytes. See store_64() for details on what values can be stored and retrieved this way.
 
 ---
 
-[int](class_int.md#class-int) **get_access_time**(file: [String](class_string.md#class-string))
+int **get_access_time**(file: String) static
 
-Returns the last time the `file` was accessed in Unix timestamp format, or `0` on error. This Unix timestamp can be converted to another format using the [Time](class_time.md#class-time) singleton.
-
----
-
-[String](class_string.md#class-string) **get_as_text**()
-
-Returns the whole file as a [String](class_string.md#class-string). Text is interpreted as being UTF-8 encoded. This ignores the file cursor and does not affect it.
+Returns the last time the `file` was accessed in Unix timestamp format, or `0` on error. This Unix timestamp can be converted to another format using the Time singleton.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_buffer**(length: [int](class_int.md#class-int))
+String **get_as_text**() const
 
-Returns next `length` bytes of the file as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray). This advances the file cursor by `length` bytes.
+Returns the whole file as a String. Text is interpreted as being UTF-8 encoded. This ignores the file cursor and does not affect it.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_csv_line**(delim: [String](class_string.md#class-string) = ",")
+PackedByteArray **get_buffer**(length: int) const
+
+Returns next `length` bytes of the file as a PackedByteArray. This advances the file cursor by `length` bytes.
+
+---
+
+PackedStringArray **get_csv_line**(delim: String = ",") const
 
 Returns the next value of the file in CSV (Comma-Separated Values) format. You can pass a different delimiter `delim` to use other than the default `","` (comma). This delimiter must be one-character long, and cannot be a double quotation mark.
 
@@ -373,19 +375,19 @@ Note how the second line can omit the enclosing quotes as it does not include th
 
 ---
 
-[float](class_float.md#class-float) **get_double**()
+float **get_double**() const
 
 Returns the next 64 bits from the file as a floating-point number. This advances the file cursor by 8 bytes.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **get_error**()
+Error **get_error**() const
 
-Returns the last error that happened when trying to perform operations. Compare with the `ERR_FILE_*` constants from [Error](class_@globalscope.md#enum-globalscope-error).
+Returns the last error that happened when trying to perform operations. Compare with the `ERR_FILE_*` constants from Error.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_extended_attribute**(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string))
+PackedByteArray **get_extended_attribute**(file: String, attribute_name: String) static
 
 Reads the file extended attribute with name `attribute_name` as a byte array.
 
@@ -399,7 +401,7 @@ Reads the file extended attribute with name `attribute_name` as a byte array.
 
 ---
 
-[String](class_string.md#class-string) **get_extended_attribute_string**(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string))
+String **get_extended_attribute_string**(file: String, attribute_name: String) static
 
 Reads the file extended attribute with name `attribute_name` as a UTF-8 encoded string.
 
@@ -413,7 +415,7 @@ Reads the file extended attribute with name `attribute_name` as a UTF-8 encoded 
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_extended_attributes_list**(file: [String](class_string.md#class-string))
+PackedStringArray **get_extended_attributes_list**(file: String) static
 
 Returns a list of file extended attributes.
 
@@ -427,35 +429,35 @@ Returns a list of file extended attributes.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **get_file_as_bytes**(path: [String](class_string.md#class-string))
+PackedByteArray **get_file_as_bytes**(path: String) static
 
-Returns the whole `path` file contents as a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) without any decoding.
+Returns the whole `path` file contents as a PackedByteArray without any decoding.
 
-Returns an empty [PackedByteArray](class_packedbytearray.md#class-packedbytearray) if an error occurred while opening the file. You can use get_open_error() to check the error that occurred.
-
----
-
-[String](class_string.md#class-string) **get_file_as_string**(path: [String](class_string.md#class-string))
-
-Returns the whole `path` file contents as a [String](class_string.md#class-string). Text is interpreted as being UTF-8 encoded.
-
-Returns an empty [String](class_string.md#class-string) if an error occurred while opening the file. You can use get_open_error() to check the error that occurred.
+Returns an empty PackedByteArray if an error occurred while opening the file. You can use get_open_error() to check the error that occurred.
 
 ---
 
-[float](class_float.md#class-float) **get_float**()
+String **get_file_as_string**(path: String) static
+
+Returns the whole `path` file contents as a String. Text is interpreted as being UTF-8 encoded.
+
+Returns an empty String if an error occurred while opening the file. You can use get_open_error() to check the error that occurred.
+
+---
+
+float **get_float**() const
 
 Returns the next 32 bits from the file as a floating-point number. This advances the file cursor by 4 bytes.
 
 ---
 
-[float](class_float.md#class-float) **get_half**()
+float **get_half**() const
 
 Returns the next 16 bits from the file as a half-precision floating-point number. This advances the file cursor by 2 bytes.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_hidden_attribute**(file: [String](class_string.md#class-string))
+bool **get_hidden_attribute**(file: String) static
 
 Returns `true` if the **hidden** attribute is set on the file at the given path.
 
@@ -463,65 +465,65 @@ Returns `true` if the **hidden** attribute is set on the file at the given path.
 
 ---
 
-[int](class_int.md#class-int) **get_length**()
+int **get_length**() const
 
 Returns the size of the file in bytes. For a pipe, returns the number of bytes available for reading from the pipe.
 
 ---
 
-[String](class_string.md#class-string) **get_line**()
+String **get_line**() const
 
-Returns the next line of the file as a [String](class_string.md#class-string). The returned string doesn't include newline (`\n`) or carriage return (`\r`) characters, but does include any other leading or trailing whitespace. This advances the file cursor to after the newline character at the end of the line.
+Returns the next line of the file as a String. The returned string doesn't include newline (`\n`) or carriage return (`\r`) characters, but does include any other leading or trailing whitespace. This advances the file cursor to after the newline character at the end of the line.
 
 Text is interpreted as being UTF-8 encoded.
 
 ---
 
-[String](class_string.md#class-string) **get_md5**(path: [String](class_string.md#class-string))
+String **get_md5**(path: String) static
 
-Returns an MD5 String representing the file at the given path or an empty [String](class_string.md#class-string) on failure.
-
----
-
-[int](class_int.md#class-int) **get_modified_time**(file: [String](class_string.md#class-string))
-
-Returns the last time the `file` was modified in Unix timestamp format, or `0` on error. This Unix timestamp can be converted to another format using the [Time](class_time.md#class-time) singleton.
+Returns an MD5 String representing the file at the given path or an empty String on failure.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **get_open_error**()
+int **get_modified_time**(file: String) static
+
+Returns the last time the `file` was modified in Unix timestamp format, or `0` on error. This Unix timestamp can be converted to another format using the Time singleton.
+
+---
+
+Error **get_open_error**() static
 
 Returns the result of the last open() call in the current thread.
 
 ---
 
-[String](class_string.md#class-string) **get_pascal_string**()
+String **get_pascal_string**()
 
-Returns a [String](class_string.md#class-string) saved in Pascal format from the file, meaning that the length of the string is explicitly stored at the start. See store_pascal_string(). This may include newline characters. The file cursor is advanced after the bytes read.
+Returns a String saved in Pascal format from the file, meaning that the length of the string is explicitly stored at the start. See store_pascal_string(). This may include newline characters. The file cursor is advanced after the bytes read.
 
 Text is interpreted as being UTF-8 encoded.
 
 ---
 
-[String](class_string.md#class-string) **get_path**()
+String **get_path**() const
 
-Returns the path as a [String](class_string.md#class-string) for the current open file.
-
----
-
-[String](class_string.md#class-string) **get_path_absolute**()
-
-Returns the absolute path as a [String](class_string.md#class-string) for the current open file.
+Returns the path as a String for the current open file.
 
 ---
 
-[int](class_int.md#class-int) **get_position**()
+String **get_path_absolute**() const
+
+Returns the absolute path as a String for the current open file.
+
+---
+
+int **get_position**() const
 
 Returns the file cursor's position in bytes from the beginning of the file. This is the file reading/writing cursor set by seek() or seek_end() and advanced by read/write operations.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_read_only_attribute**(file: [String](class_string.md#class-string))
+bool **get_read_only_attribute**(file: String) static
 
 Returns `true` if the **read only** attribute is set on the file at the given path.
 
@@ -529,7 +531,7 @@ Returns `true` if the **read only** attribute is set on the file at the given pa
 
 ---
 
-[float](class_float.md#class-float) **get_real**()
+float **get_real**() const
 
 Returns the next bits from the file as a floating-point number. This advances the file cursor by either 4 or 8 bytes, depending on the precision used by the Godot build that saved the file.
 
@@ -537,19 +539,19 @@ If the file was saved by a Godot build compiled with the `precision=single` opti
 
 ---
 
-[String](class_string.md#class-string) **get_sha256**(path: [String](class_string.md#class-string))
+String **get_sha256**(path: String) static
 
-Returns an SHA-256 [String](class_string.md#class-string) representing the file at the given path or an empty [String](class_string.md#class-string) on failure.
+Returns an SHA-256 String representing the file at the given path or an empty String on failure.
 
 ---
 
-[int](class_int.md#class-int) **get_size**(file: [String](class_string.md#class-string))
+int **get_size**(file: String) static
 
 Returns the size of the file at the given path, in bytes, or `-1` on error.
 
 ---
 
-[UnixPermissionFlags] **get_unix_permissions**(file: [String](class_string.md#class-string))
+BitField[UnixPermissionFlags] **get_unix_permissions**(file: String) static
 
 Returns the UNIX permissions of the file at the given path.
 
@@ -557,23 +559,23 @@ Returns the UNIX permissions of the file at the given path.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_var**(allow_objects: [bool](class_bool.md#class-bool) = false)
+Variant **get_var**(allow_objects: bool = false) const
 
-Returns the next [Variant](class_variant.md#class-variant) value from the file. If `allow_objects` is `true`, decoding objects is allowed. This advances the file cursor by the number of bytes read.
+Returns the next Variant value from the file. If `allow_objects` is `true`, decoding objects is allowed. This advances the file cursor by the number of bytes read.
 
-Internally, this uses the same decoding mechanism as the [@GlobalScope.bytes_to_var()](class_@globalscope.md#class-globalscope-method-bytes-to-var) method, as described in the [Binary serialization API](../tutorials/io/binary_serialization_api.md) documentation.
+Internally, this uses the same decoding mechanism as the @GlobalScope.bytes_to_var() method, as described in the [Binary serialization API](../tutorials/io/binary_serialization_api.md) documentation.
 
 **Warning:** Deserialized objects can contain code which gets executed. Do not use this option if the serialized object comes from untrusted sources to avoid potential security threats such as remote code execution.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_open**()
+bool **is_open**() const
 
 Returns `true` if the file is currently opened.
 
 ---
 
-FileAccess **open**(path: [String](class_string.md#class-string), flags: ModeFlags)
+FileAccess **open**(path: String, flags: ModeFlags) static
 
 Creates a new **FileAccess** object and opens the file for writing or reading, depending on the flags.
 
@@ -581,7 +583,7 @@ Returns `null` if opening the file failed. You can use get_open_error() to check
 
 ---
 
-FileAccess **open_compressed**(path: [String](class_string.md#class-string), mode_flags: ModeFlags, compression_mode: CompressionMode = 0)
+FileAccess **open_compressed**(path: String, mode_flags: ModeFlags, compression_mode: CompressionMode = 0) static
 
 Creates a new **FileAccess** object and opens a compressed file for reading or writing.
 
@@ -591,7 +593,7 @@ Returns `null` if opening the file failed. You can use get_open_error() to check
 
 ---
 
-FileAccess **open_encrypted**(path: [String](class_string.md#class-string), mode_flags: ModeFlags, key: [PackedByteArray](class_packedbytearray.md#class-packedbytearray), iv: [PackedByteArray](class_packedbytearray.md#class-packedbytearray) = PackedByteArray())
+FileAccess **open_encrypted**(path: String, mode_flags: ModeFlags, key: PackedByteArray, iv: PackedByteArray = PackedByteArray()) static
 
 Creates a new **FileAccess** object and opens an encrypted file in write or read mode. You need to pass a binary key to encrypt/decrypt it.
 
@@ -601,7 +603,7 @@ Returns `null` if opening the file failed. You can use get_open_error() to check
 
 ---
 
-FileAccess **open_encrypted_with_pass**(path: [String](class_string.md#class-string), mode_flags: ModeFlags, pass: [String](class_string.md#class-string))
+FileAccess **open_encrypted_with_pass**(path: String, mode_flags: ModeFlags, pass: String) static
 
 Creates a new **FileAccess** object and opens an encrypted file in write or read mode. You need to pass a password to encrypt/decrypt it.
 
@@ -609,7 +611,7 @@ Returns `null` if opening the file failed. You can use get_open_error() to check
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **remove_extended_attribute**(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string))
+Error **remove_extended_attribute**(file: String, attribute_name: String) static
 
 Removes file extended attribute with name `attribute_name`.
 
@@ -623,19 +625,19 @@ Removes file extended attribute with name `attribute_name`.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **resize**(length: [int](class_int.md#class-int))
+Error **resize**(length: int)
 
 Resizes the file to a specified length. The file must be open in a mode that permits writing. If the file is extended, NUL characters are appended. If the file is truncated, all data from the end file to the original length of the file is lost.
 
 ---
 
- **seek**(position: [int](class_int.md#class-int))
+void **seek**(position: int)
 
 Sets the file cursor to the specified position in bytes, from the beginning of the file. This changes the value returned by get_position().
 
 ---
 
- **seek_end**(position: [int](class_int.md#class-int) = 0)
+void **seek_end**(position: int = 0)
 
 Sets the file cursor to the specified position in bytes, from the end of the file. This changes the value returned by get_position().
 
@@ -643,7 +645,7 @@ Sets the file cursor to the specified position in bytes, from the end of the fil
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_extended_attribute**(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string), data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **set_extended_attribute**(file: String, attribute_name: String, data: PackedByteArray) static
 
 Writes file extended attribute with name `attribute_name` as a byte array.
 
@@ -657,7 +659,7 @@ Writes file extended attribute with name `attribute_name` as a byte array.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_extended_attribute_string**(file: [String](class_string.md#class-string), attribute_name: [String](class_string.md#class-string), data: [String](class_string.md#class-string))
+Error **set_extended_attribute_string**(file: String, attribute_name: String, data: String) static
 
 Writes file extended attribute with name `attribute_name` as a UTF-8 encoded string.
 
@@ -671,7 +673,7 @@ Writes file extended attribute with name `attribute_name` as a UTF-8 encoded str
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_hidden_attribute**(file: [String](class_string.md#class-string), hidden: [bool](class_bool.md#class-bool))
+Error **set_hidden_attribute**(file: String, hidden: bool) static
 
 Sets file **hidden** attribute.
 
@@ -679,7 +681,7 @@ Sets file **hidden** attribute.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_read_only_attribute**(file: [String](class_string.md#class-string), ro: [bool](class_bool.md#class-bool))
+Error **set_read_only_attribute**(file: String, ro: bool) static
 
 Sets file **read only** attribute.
 
@@ -687,7 +689,7 @@ Sets file **read only** attribute.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_unix_permissions**(file: [String](class_string.md#class-string), permissions: [UnixPermissionFlags])
+Error **set_unix_permissions**(file: String, permissions: BitField[UnixPermissionFlags]) static
 
 Sets file UNIX permissions.
 
@@ -695,7 +697,7 @@ Sets file UNIX permissions.
 
 ---
 
-[bool](class_bool.md#class-bool) **store_8**(value: [int](class_int.md#class-int))
+bool **store_8**(value: int)
 
 Stores an integer as 8 bits in the file. This advances the file cursor by 1 byte. Returns `true` if the operation is successful.
 
@@ -707,7 +709,7 @@ To store a signed integer, use store_64(), or convert it manually (see store_16(
 
 ---
 
-[bool](class_bool.md#class-bool) **store_16**(value: [int](class_int.md#class-int))
+bool **store_16**(value: int)
 
 Stores an integer as 16 bits in the file. This advances the file cursor by 2 bytes. Returns `true` if the operation is successful.
 
@@ -755,7 +757,7 @@ public override void _Ready()
 
 ---
 
-[bool](class_bool.md#class-bool) **store_32**(value: [int](class_int.md#class-int))
+bool **store_32**(value: int)
 
 Stores an integer as 32 bits in the file. This advances the file cursor by 4 bytes. Returns `true` if the operation is successful.
 
@@ -767,17 +769,17 @@ To store a signed integer, use store_64(), or convert it manually (see store_16(
 
 ---
 
-[bool](class_bool.md#class-bool) **store_64**(value: [int](class_int.md#class-int))
+bool **store_64**(value: int)
 
 Stores an integer as 64 bits in the file. This advances the file cursor by 8 bytes. Returns `true` if the operation is successful.
 
-**Note:** The `value` must lie in the interval `[-2^63, 2^63 - 1]` (i.e. be a valid [int](class_int.md#class-int) value).
+**Note:** The `value` must lie in the interval `[-2^63, 2^63 - 1]` (i.e. be a valid int value).
 
 **Note:** If an error occurs, the resulting value of the file position indicator is indeterminate.
 
 ---
 
-[bool](class_bool.md#class-bool) **store_buffer**(buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+bool **store_buffer**(buffer: PackedByteArray)
 
 Stores the given array of bytes in the file. This advances the file cursor by the number of bytes written. Returns `true` if the operation is successful.
 
@@ -785,9 +787,9 @@ Stores the given array of bytes in the file. This advances the file cursor by th
 
 ---
 
-[bool](class_bool.md#class-bool) **store_csv_line**(values: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), delim: [String](class_string.md#class-string) = ",")
+bool **store_csv_line**(values: PackedStringArray, delim: String = ",")
 
-Stores the given [PackedStringArray](class_packedstringarray.md#class-packedstringarray) in the file as a line formatted in the CSV (Comma-Separated Values) format. You can pass a different delimiter `delim` to use other than the default `","` (comma). This delimiter must be one-character long.
+Stores the given PackedStringArray in the file as a line formatted in the CSV (Comma-Separated Values) format. You can pass a different delimiter `delim` to use other than the default `","` (comma). This delimiter must be one-character long.
 
 Text will be encoded as UTF-8. Returns `true` if the operation is successful.
 
@@ -795,7 +797,7 @@ Text will be encoded as UTF-8. Returns `true` if the operation is successful.
 
 ---
 
-[bool](class_bool.md#class-bool) **store_double**(value: [float](class_float.md#class-float))
+bool **store_double**(value: float)
 
 Stores a floating-point number as 64 bits in the file. This advances the file cursor by 8 bytes. Returns `true` if the operation is successful.
 
@@ -803,7 +805,7 @@ Stores a floating-point number as 64 bits in the file. This advances the file cu
 
 ---
 
-[bool](class_bool.md#class-bool) **store_float**(value: [float](class_float.md#class-float))
+bool **store_float**(value: float)
 
 Stores a floating-point number as 32 bits in the file. This advances the file cursor by 4 bytes. Returns `true` if the operation is successful.
 
@@ -811,7 +813,7 @@ Stores a floating-point number as 32 bits in the file. This advances the file cu
 
 ---
 
-[bool](class_bool.md#class-bool) **store_half**(value: [float](class_float.md#class-float))
+bool **store_half**(value: float)
 
 Stores a half-precision floating-point number as 16 bits in the file. This advances the file cursor by 2 bytes. Returns `true` if the operation is successful.
 
@@ -819,23 +821,23 @@ Stores a half-precision floating-point number as 16 bits in the file. This advan
 
 ---
 
-[bool](class_bool.md#class-bool) **store_line**(line: [String](class_string.md#class-string))
+bool **store_line**(line: String)
 
-Stores `line` in the file followed by a newline character (`\n`), encoding the text as UTF-8. This advances the file cursor by the length of the line, after the newline character. The amount of bytes written depends on the UTF-8 encoded bytes, which may be different from [String.length()](class_string.md#class-string-method-length) which counts the number of UTF-32 codepoints. Returns `true` if the operation is successful.
-
-**Note:** If an error occurs, the resulting value of the file position indicator is indeterminate.
-
----
-
-[bool](class_bool.md#class-bool) **store_pascal_string**(string: [String](class_string.md#class-string))
-
-Stores the given [String](class_string.md#class-string) as a line in the file in Pascal format (i.e. also store the length of the string). Text will be encoded as UTF-8. This advances the file cursor by the number of bytes written depending on the UTF-8 encoded bytes, which may be different from [String.length()](class_string.md#class-string-method-length) which counts the number of UTF-32 codepoints. Returns `true` if the operation is successful.
+Stores `line` in the file followed by a newline character (`\n`), encoding the text as UTF-8. This advances the file cursor by the length of the line, after the newline character. The amount of bytes written depends on the UTF-8 encoded bytes, which may be different from String.length() which counts the number of UTF-32 codepoints. Returns `true` if the operation is successful.
 
 **Note:** If an error occurs, the resulting value of the file position indicator is indeterminate.
 
 ---
 
-[bool](class_bool.md#class-bool) **store_real**(value: [float](class_float.md#class-float))
+bool **store_pascal_string**(string: String)
+
+Stores the given String as a line in the file in Pascal format (i.e. also store the length of the string). Text will be encoded as UTF-8. This advances the file cursor by the number of bytes written depending on the UTF-8 encoded bytes, which may be different from String.length() which counts the number of UTF-32 codepoints. Returns `true` if the operation is successful.
+
+**Note:** If an error occurs, the resulting value of the file position indicator is indeterminate.
+
+---
+
+bool **store_real**(value: float)
 
 Stores a floating-point number in the file. This advances the file cursor by either 4 or 8 bytes, depending on the precision used by the current Godot build.
 
@@ -845,9 +847,9 @@ If using a Godot build compiled with the `precision=single` option (the default)
 
 ---
 
-[bool](class_bool.md#class-bool) **store_string**(string: [String](class_string.md#class-string))
+bool **store_string**(string: String)
 
-Stores `string` in the file without a newline character (`\n`), encoding the text as UTF-8. This advances the file cursor by the length of the string in UTF-8 encoded bytes, which may be different from [String.length()](class_string.md#class-string-method-length) which counts the number of UTF-32 codepoints. Returns `true` if the operation is successful.
+Stores `string` in the file without a newline character (`\n`), encoding the text as UTF-8. This advances the file cursor by the length of the string in UTF-8 encoded bytes, which may be different from String.length() which counts the number of UTF-32 codepoints. Returns `true` if the operation is successful.
 
 **Note:** This method is intended to be used to write text files. The string is stored as a UTF-8 encoded buffer without string length or terminating zero, which means that it can't be loaded back easily. If you want to store a retrievable string in a binary file, consider using store_pascal_string() instead. For retrieving strings from a text file, you can use `get_buffer(length).get_string_from_utf8()` (if you know the length) or get_as_text().
 
@@ -855,12 +857,12 @@ Stores `string` in the file without a newline character (`\n`), encoding the tex
 
 ---
 
-[bool](class_bool.md#class-bool) **store_var**(value: [Variant](class_variant.md#class-variant), full_objects: [bool](class_bool.md#class-bool) = false)
+bool **store_var**(value: Variant, full_objects: bool = false)
 
 Stores any Variant value in the file. If `full_objects` is `true`, encoding objects is allowed (and can potentially include code). This advances the file cursor by the number of bytes written. Returns `true` if the operation is successful.
 
-Internally, this uses the same encoding mechanism as the [@GlobalScope.var_to_bytes()](class_@globalscope.md#class-globalscope-method-var-to-bytes) method, as described in the [Binary serialization API](../tutorials/io/binary_serialization_api.md) documentation.
+Internally, this uses the same encoding mechanism as the @GlobalScope.var_to_bytes() method, as described in the [Binary serialization API](../tutorials/io/binary_serialization_api.md) documentation.
 
-**Note:** Not all properties are included. Only properties that are configured with the [@GlobalScope.PROPERTY_USAGE_STORAGE](class_@globalscope.md#class-globalscope-constant-property-usage-storage) flag set will be serialized. You can add a new usage flag to a property by overriding the [Object._get_property_list()](class_object.md#class-object-private-method-get-property-list) method in your class. You can also check how property usage is configured by calling [Object._get_property_list()](class_object.md#class-object-private-method-get-property-list). See [PropertyUsageFlags](class_@globalscope.md#enum-globalscope-propertyusageflags) for the possible usage flags.
+**Note:** Not all properties are included. Only properties that are configured with the @GlobalScope.PROPERTY_USAGE_STORAGE flag set will be serialized. You can add a new usage flag to a property by overriding the Object._get_property_list() method in your class. You can also check how property usage is configured by calling Object._get_property_list(). See PropertyUsageFlags for the possible usage flags.
 
 **Note:** If an error occurs, the resulting value of the file position indicator is indeterminate.

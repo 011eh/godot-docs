@@ -1,17 +1,18 @@
 # VisualShaderNodeUVFunc
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Contains functions to modify texture coordinates (`uv`) to be used within the visual shader graph.
 
 ## Description
 
-UV functions are similar to [Vector2](class_vector2.md#class-vector2) functions, but the input port of this node uses the shader's UV value by default.
+UV functions are similar to Vector2 functions, but the input port of this node uses the shader's UV value by default.
 
 ## Properties
 
-| Function   | function   | `0`   |
-|-----------------------------------------------------|---------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Function | function | `0` |
 
 ---
 
@@ -37,7 +38,7 @@ Represents the size of the Function enum.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 A function to be applied to the texture coordinates.

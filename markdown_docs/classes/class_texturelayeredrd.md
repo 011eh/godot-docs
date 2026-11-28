@@ -1,16 +1,16 @@
 # TextureLayeredRD
 
-**Inherits:** [TextureLayered](class_texturelayered.md#class-texturelayered) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** TextureLayered **<** Texture **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [Texture2DArrayRD](class_texture2darrayrd.md#class-texture2darrayrd), [TextureCubemapArrayRD](class_texturecubemaparrayrd.md#class-texturecubemaparrayrd), [TextureCubemapRD](class_texturecubemaprd.md#class-texturecubemaprd)
+**Inherited By:** Texture2DArrayRD, TextureCubemapArrayRD, TextureCubemapRD
 
 Abstract base class for layered texture RD types.
 
 ## Description
 
-Base class for [Texture2DArrayRD](class_texture2darrayrd.md#class-texture2darrayrd), [TextureCubemapRD](class_texturecubemaprd.md#class-texturecubemaprd) and [TextureCubemapArrayRD](class_texturecubemaparrayrd.md#class-texturecubemaparrayrd). Cannot be used directly, but contains all the functions necessary for accessing the derived resource types.
+Base class for Texture2DArrayRD, TextureCubemapRD and TextureCubemapArrayRD. Cannot be used directly, but contains all the functions necessary for accessing the derived resource types.
 
-**Note:** **TextureLayeredRD** is intended for low-level usage with [RenderingDevice](class_renderingdevice.md#class-renderingdevice). For most use cases, use [TextureLayered](class_texturelayered.md#class-texturelayered) instead.
+**Note:** **TextureLayeredRD** is intended for low-level usage with RenderingDevice. For most use cases, use TextureLayered instead.
 
 ## Tutorials
 
@@ -18,16 +18,17 @@ Base class for [Texture2DArrayRD](class_texture2darrayrd.md#class-texture2darray
 
 ## Properties
 
-| [RID](class_rid.md#class-rid)   | texture_rd_rid   |
-|---------------------------------|---------------------------------------------------------------------|
+| | |
+|---|---|
+| RID | texture_rd_rid |
 
 ---
 
 ## Property Descriptions
 
-[RID](class_rid.md#class-rid) **texture_rd_rid**
+RID **texture_rd_rid**
 
--  **set_texture_rd_rid**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_texture_rd_rid**()
+- void **set_texture_rd_rid**(value: RID)
+- RID **get_texture_rd_rid**()
 
-The RID of the texture object created on the [RenderingDevice](class_renderingdevice.md#class-renderingdevice).
+The RID of the texture object created on the RenderingDevice.

@@ -1,12 +1,12 @@
 # AudioStreamInteractive
 
-**Inherits:** [AudioStream](class_audiostream.md#class-audiostream) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStream **<** Resource **<** RefCounted **<** Object
 
 Audio stream that can playback music interactively, combining clips and a transition table.
 
 ## Description
 
-This is an audio stream that can playback music interactively, combining clips and a transition table. Clips must be added first, and then the transition rules via the add_transition(). Additionally, this stream exports a property parameter to control the playback via [AudioStreamPlayer](class_audiostreamplayer.md#class-audiostreamplayer), [AudioStreamPlayer2D](class_audiostreamplayer2d.md#class-audiostreamplayer2d), or [AudioStreamPlayer3D](class_audiostreamplayer3d.md#class-audiostreamplayer3d).
+This is an audio stream that can playback music interactively, combining clips and a transition table. Clips must be added first, and then the transition rules via the add_transition(). Additionally, this stream exports a property parameter to control the playback via AudioStreamPlayer, AudioStreamPlayer2D, or AudioStreamPlayer3D.
 
 The way this is used is by filling a number of clips, then configuring the transition table. From there, clips are selected for playback and the music will smoothly go from the current to the new one while using the corresponding transition rule defined in the transition table.
 
@@ -16,32 +16,34 @@ The way this is used is by filling a number of clips, then configuring the trans
 
 ## Properties
 
-| [int](class_int.md#class-int)   | clip_count     | `0`   |
-|---------------------------------|---------------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)   | initial_clip | `0`   |
+| | | |
+|---|---|---|
+| int | clip_count | `0` |
+| int | initial_clip | `0` |
 
 ## Methods
 
-|                                                                       | add_transition(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int), from_time: TransitionFromTime, to_time: TransitionToTime, fade_mode: FadeMode, fade_beats: [float](class_float.md#class-float), use_filler_clip: [bool](class_bool.md#class-bool) = false, filler_clip: [int](class_int.md#class-int) = -1, hold_previous: [bool](class_bool.md#class-bool) = false)   |
-|-----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                       | erase_transition(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| AutoAdvanceMode       | get_clip_auto_advance(clip_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [int](class_int.md#class-int)                                         | get_clip_auto_advance_next_clip(clip_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [StringName](class_stringname.md#class-stringname)                    | get_clip_name(clip_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [AudioStream](class_audiostream.md#class-audiostream)                 | get_clip_stream(clip_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [float](class_float.md#class-float)                                   | get_transition_fade_beats(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| FadeMode                     | get_transition_fade_mode(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                         | get_transition_filler_clip(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| TransitionFromTime | get_transition_from_time(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| [PackedInt32Array](class_packedint32array.md#class-packedint32array)  | get_transition_list()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| TransitionToTime     | get_transition_to_time(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                      | has_transition(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                      | is_transition_holding_previous(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                      | is_transition_using_filler_clip(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                                       | set_clip_auto_advance(clip_index: [int](class_int.md#class-int), mode: AutoAdvanceMode)                                                                                                                                                                                                                                                                                                                                                                                                       |
-|                                                                       | set_clip_auto_advance_next_clip(clip_index: [int](class_int.md#class-int), auto_advance_next_clip: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                                                                                   |
-|                                                                       | set_clip_name(clip_index: [int](class_int.md#class-int), name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                                       | set_clip_stream(clip_index: [int](class_int.md#class-int), stream: [AudioStream](class_audiostream.md#class-audiostream))                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| | |
+|---|---|
+| void | add_transition(from_clip: int, to_clip: int, from_time: TransitionFromTime, to_time: TransitionToTime, fade_mode: FadeMode, fade_beats: float, use_filler_clip: bool = false, filler_clip: int = -1, hold_previous: bool = false) |
+| void | erase_transition(from_clip: int, to_clip: int) |
+| AutoAdvanceMode | get_clip_auto_advance(clip_index: int) const |
+| int | get_clip_auto_advance_next_clip(clip_index: int) const |
+| StringName | get_clip_name(clip_index: int) const |
+| AudioStream | get_clip_stream(clip_index: int) const |
+| float | get_transition_fade_beats(from_clip: int, to_clip: int) const |
+| FadeMode | get_transition_fade_mode(from_clip: int, to_clip: int) const |
+| int | get_transition_filler_clip(from_clip: int, to_clip: int) const |
+| TransitionFromTime | get_transition_from_time(from_clip: int, to_clip: int) const |
+| PackedInt32Array | get_transition_list() const |
+| TransitionToTime | get_transition_to_time(from_clip: int, to_clip: int) const |
+| bool | has_transition(from_clip: int, to_clip: int) const |
+| bool | is_transition_holding_previous(from_clip: int, to_clip: int) const |
+| bool | is_transition_using_filler_clip(from_clip: int, to_clip: int) const |
+| void | set_clip_auto_advance(clip_index: int, mode: AutoAdvanceMode) |
+| void | set_clip_auto_advance_next_clip(clip_index: int, auto_advance_next_clip: int) |
+| void | set_clip_name(clip_index: int, name: StringName) |
+| void | set_clip_stream(clip_index: int, stream: AudioStream) |
 
 ---
 
@@ -133,19 +135,19 @@ This constant describes that any clip is valid for a specific transition as eith
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **clip_count** = `0`
+int **clip_count** = `0`
 
--  **set_clip_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_clip_count**()
+- void **set_clip_count**(value: int)
+- int **get_clip_count**()
 
 Amount of clips contained in this interactive player.
 
 ---
 
-[int](class_int.md#class-int) **initial_clip** = `0`
+int **initial_clip** = `0`
 
--  **set_initial_clip**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_initial_clip**()
+- void **set_initial_clip**(value: int)
+- int **get_initial_clip**()
 
 Index of the initial clip, which will be played first when this stream is played.
 
@@ -153,7 +155,7 @@ Index of the initial clip, which will be played first when this stream is played
 
 ## Method Descriptions
 
- **add_transition**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int), from_time: TransitionFromTime, to_time: TransitionToTime, fade_mode: FadeMode, fade_beats: [float](class_float.md#class-float), use_filler_clip: [bool](class_bool.md#class-bool) = false, filler_clip: [int](class_int.md#class-int) = -1, hold_previous: [bool](class_bool.md#class-bool) = false)
+void **add_transition**(from_clip: int, to_clip: int, from_time: TransitionFromTime, to_time: TransitionToTime, fade_mode: FadeMode, fade_beats: float, use_filler_clip: bool = false, filler_clip: int = -1, hold_previous: bool = false)
 
 Add a transition between two clips. Provide the indices of the source and destination clips, or use the CLIP_ANY constant to indicate that transition happens to/from any clip to this one.
 
@@ -173,108 +175,108 @@ Add a transition between two clips. Provide the indices of the source and destin
 
 ---
 
- **erase_transition**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+void **erase_transition**(from_clip: int, to_clip: int)
 
 Erase a transition by providing `from_clip` and `to_clip` clip indices. CLIP_ANY can be used for either argument or both.
 
 ---
 
-AutoAdvanceMode **get_clip_auto_advance**(clip_index: [int](class_int.md#class-int))
+AutoAdvanceMode **get_clip_auto_advance**(clip_index: int) const
 
 Return whether a clip has auto-advance enabled. See set_clip_auto_advance().
 
 ---
 
-[int](class_int.md#class-int) **get_clip_auto_advance_next_clip**(clip_index: [int](class_int.md#class-int))
+int **get_clip_auto_advance_next_clip**(clip_index: int) const
 
 Return the clip towards which the clip referenced by `clip_index` will auto-advance to.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_clip_name**(clip_index: [int](class_int.md#class-int))
+StringName **get_clip_name**(clip_index: int) const
 
 Return the name of a clip.
 
 ---
 
-[AudioStream](class_audiostream.md#class-audiostream) **get_clip_stream**(clip_index: [int](class_int.md#class-int))
+AudioStream **get_clip_stream**(clip_index: int) const
 
-Return the [AudioStream](class_audiostream.md#class-audiostream) associated with a clip.
+Return the AudioStream associated with a clip.
 
 ---
 
-[float](class_float.md#class-float) **get_transition_fade_beats**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+float **get_transition_fade_beats**(from_clip: int, to_clip: int) const
 
 Return the time (in beats) for a transition (see add_transition()).
 
 ---
 
-FadeMode **get_transition_fade_mode**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+FadeMode **get_transition_fade_mode**(from_clip: int, to_clip: int) const
 
 Return the mode for a transition (see add_transition()).
 
 ---
 
-[int](class_int.md#class-int) **get_transition_filler_clip**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+int **get_transition_filler_clip**(from_clip: int, to_clip: int) const
 
 Return the filler clip for a transition (see add_transition()).
 
 ---
 
-TransitionFromTime **get_transition_from_time**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+TransitionFromTime **get_transition_from_time**(from_clip: int, to_clip: int) const
 
 Return the source time position for a transition (see add_transition()).
 
 ---
 
-[PackedInt32Array](class_packedint32array.md#class-packedint32array) **get_transition_list**()
+PackedInt32Array **get_transition_list**() const
 
 Return the list of transitions (from, to interleaved).
 
 ---
 
-TransitionToTime **get_transition_to_time**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+TransitionToTime **get_transition_to_time**(from_clip: int, to_clip: int) const
 
 Return the destination time position for a transition (see add_transition()).
 
 ---
 
-[bool](class_bool.md#class-bool) **has_transition**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+bool **has_transition**(from_clip: int, to_clip: int) const
 
 Returns `true` if a given transition exists (was added via add_transition()).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_transition_holding_previous**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+bool **is_transition_holding_previous**(from_clip: int, to_clip: int) const
 
 Return whether a transition uses the *hold previous* functionality (see add_transition()).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_transition_using_filler_clip**(from_clip: [int](class_int.md#class-int), to_clip: [int](class_int.md#class-int))
+bool **is_transition_using_filler_clip**(from_clip: int, to_clip: int) const
 
 Return whether a transition uses the *filler clip* functionality (see add_transition()).
 
 ---
 
- **set_clip_auto_advance**(clip_index: [int](class_int.md#class-int), mode: AutoAdvanceMode)
+void **set_clip_auto_advance**(clip_index: int, mode: AutoAdvanceMode)
 
 Set whether a clip will auto-advance by changing the auto-advance mode.
 
 ---
 
- **set_clip_auto_advance_next_clip**(clip_index: [int](class_int.md#class-int), auto_advance_next_clip: [int](class_int.md#class-int))
+void **set_clip_auto_advance_next_clip**(clip_index: int, auto_advance_next_clip: int)
 
 Set the index of the next clip towards which this clip will auto advance to when finished. If the clip being played loops, then auto-advance will be ignored.
 
 ---
 
- **set_clip_name**(clip_index: [int](class_int.md#class-int), name: [StringName](class_stringname.md#class-stringname))
+void **set_clip_name**(clip_index: int, name: StringName)
 
 Set the name of the current clip (for easier identification).
 
 ---
 
- **set_clip_stream**(clip_index: [int](class_int.md#class-int), stream: [AudioStream](class_audiostream.md#class-audiostream))
+void **set_clip_stream**(clip_index: int, stream: AudioStream)
 
-Set the [AudioStream](class_audiostream.md#class-audiostream) associated with the current clip.
+Set the AudioStream associated with the current clip.

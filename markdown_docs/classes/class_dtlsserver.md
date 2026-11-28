@@ -1,12 +1,12 @@
 # DTLSServer
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Helper class to implement a DTLS server.
 
 ## Description
 
-This class is used to store the state of a DTLS server. Upon setup() it converts connected [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp) to [PacketPeerDTLS](class_packetpeerdtls.md#class-packetpeerdtls) accepting them via take_connection() as DTLS clients. Under the hood, this class is used to store the DTLS state and cookies of the server. The reason of why the state and cookies are needed is outside of the scope of this documentation.
+This class is used to store the state of a DTLS server. Upon setup() it converts connected PacketPeerUDP to PacketPeerDTLS accepting them via take_connection() as DTLS clients. Under the hood, this class is used to store the DTLS state and cookies of the server. The reason of why the state and cookies are needed is outside of the scope of this documentation.
 
 Below a small example of how to use it:
 
@@ -159,22 +159,23 @@ public partial class ClientNode : Node
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)          | setup(server_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))                        |
-|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| [PacketPeerDTLS](class_packetpeerdtls.md#class-packetpeerdtls) | take_connection(udp_peer: [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp)) |
+| | |
+|---|---|
+| Error | setup(server_options: TLSOptions) |
+| PacketPeerDTLS | take_connection(udp_peer: PacketPeerUDP) |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **setup**(server_options: [TLSOptions](class_tlsoptions.md#class-tlsoptions))
+Error **setup**(server_options: TLSOptions)
 
-Setup the DTLS server to use the given `server_options`. See [TLSOptions.server()](class_tlsoptions.md#class-tlsoptions-method-server).
+Setup the DTLS server to use the given `server_options`. See TLSOptions.server().
 
 ---
 
-[PacketPeerDTLS](class_packetpeerdtls.md#class-packetpeerdtls) **take_connection**(udp_peer: [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp))
+PacketPeerDTLS **take_connection**(udp_peer: PacketPeerUDP)
 
-Try to initiate the DTLS handshake with the given `udp_peer` which must be already connected (see [PacketPeerUDP.connect_to_host()](class_packetpeerudp.md#class-packetpeerudp-method-connect-to-host)).
+Try to initiate the DTLS handshake with the given `udp_peer` which must be already connected (see PacketPeerUDP.connect_to_host()).
 
-**Note:** You must check that the state of the return PacketPeerUDP is [PacketPeerDTLS.STATUS_HANDSHAKING](class_packetpeerdtls.md#class-packetpeerdtls-constant-status-handshaking), as it is normal that 50% of the new connections will be invalid due to cookie exchange.
+**Note:** You must check that the state of the return PacketPeerUDP is PacketPeerDTLS.STATUS_HANDSHAKING, as it is normal that 50% of the new connections will be invalid due to cookie exchange.

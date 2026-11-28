@@ -36,7 +36,7 @@ Godot tracks all scripting API variables within Variants. Without even realizing
 - GDScript automatically wrap values in them. It keeps all data in plain Variants by default and then optionally enforces custom static typing rules on variable types.
 - C# is statically typed, but uses its own implementation of the Variant type in place of Godot's **Variant** class when it needs to represent a dynamic value. C# Variant can be assigned any compatible type implicitly but converting requires an explicit cast.
 
-The global [@GlobalScope.typeof()](class_@globalscope.md#class-globalscope-method-typeof) function returns the enumerated value of the Variant type stored in the current variable (see [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type)).
+The global @GlobalScope.typeof() function returns the enumerated value of the Variant type stored in the current variable (see Variant.Type).
 
 GDScript
 
@@ -92,12 +92,12 @@ A Variant:
 - Can work as an exported property, so the editor can edit it universally.
 - Can be used for dictionaries, arrays, parsers, etc.
 
-**Containers (Array and Dictionary):** Both are implemented using variants. A [Dictionary](class_dictionary.md#class-dictionary) can match any datatype used as key to any other datatype. An [Array](class_array.md#class-array) just holds an array of Variants. Of course, a Variant can also hold a [Dictionary](class_dictionary.md#class-dictionary) and an [Array](class_array.md#class-array) inside, making it even more flexible.
+**Containers (Array and Dictionary):** Both are implemented using variants. A Dictionary can match any datatype used as key to any other datatype. An Array just holds an array of Variants. Of course, a Variant can also hold a Dictionary and an Array inside, making it even more flexible.
 
-Modifications to a container will modify all references to it. A [Mutex](class_mutex.md#class-mutex) should be created to lock it if multi-threaded access is desired.
+Modifications to a container will modify all references to it. A Mutex should be created to lock it if multi-threaded access is desired.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 

@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 This page describes how to compile Android export template binaries from source.
-If you're looking to export your project to Android instead, read [Exporting for Android](../../../tutorials/export/exporting_for_android.md#doc-exporting-for-android).
+If you're looking to export your project to Android instead, read [Exporting for Android](../../../tutorials/export/exporting_for_android.md).
 
 ## Note
 
@@ -11,7 +11,7 @@ enough. Compiling the Android APK manually is mostly useful for custom
 builds or custom packages for the deployer.
 
 Also, you still need to follow the steps mentioned in the
-[Exporting for Android](../../../tutorials/export/exporting_for_android.md#doc-exporting-for-android) tutorial before attempting to build
+[Exporting for Android](../../../tutorials/export/exporting_for_android.md) tutorial before attempting to build
 a custom export template.
 
 ## Requirements
@@ -30,10 +30,10 @@ For compiling under Windows, Linux or macOS, the following is required:
 
 #### SEE ALSO
 To get the Godot source code for compiling, see
-[Getting the source](getting_source.md#doc-getting-source).
+[Getting the source](getting_source.md).
 
 For a general overview of SCons usage for Godot, see
-[Introduction to the buildsystem](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+[Introduction to the buildsystem](introduction_to_the_buildsystem.md).
 
 ## Setting up the buildsystem
 
@@ -93,7 +93,7 @@ The resulting templates will be located under the `bin` directory:
 
 #### SEE ALSO
 If you want to enable Vulkan validation layers, see
-[Vulkan validation layers on Android](../debugging/vulkan/vulkan_validation_layers.md#doc-vulkan-validation-layers-android).
+[Vulkan validation layers on Android](../debugging/vulkan/vulkan_validation_layers.md).
 
 ### Adding support for x86 devices
 
@@ -154,7 +154,7 @@ However, if you are writing your custom modules or custom C++ code, you
 might instead want to configure your template binaries as custom export templates
 in the project export menu. You must have **Advanced Options** enabled to set this.
 
-![image](img/andtemplates.webp)
+![](img/andtemplates.webp)
 
 You don't even need to copy them, you can just reference the resulting
 file in the `bin\` directory of your Godot source folder, so that the

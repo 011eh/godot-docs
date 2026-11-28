@@ -1,6 +1,6 @@
 # OpenXRFutureResult
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Result object tracking the asynchronous result of an OpenXR Future object.
 
@@ -10,12 +10,13 @@ Result object tracking the asynchronous result of an OpenXR Future object, you c
 
 ## Methods
 
-|                                                       | cancel_future()                                                              |
-|-------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                         | get_future()                                                                    |
-| [Variant](class_variant.md#class-variant)             | get_result_value()                                                        |
-| ResultStatus | get_status()                                                                    |
-|                                                       | set_result_value(result_value: [Variant](class_variant.md#class-variant)) |
+| | |
+|---|---|
+| void | cancel_future() |
+| int | get_future() const |
+| Variant | get_result_value() const |
+| ResultStatus | get_status() const |
+| void | set_result_value(result_value: Variant) |
 
 ---
 
@@ -47,31 +48,31 @@ The asynchronous function has been cancelled.
 
 ## Method Descriptions
 
- **cancel_future**()
+void **cancel_future**()
 
 Cancel this future, this will interrupt and stop the asynchronous function.
 
 ---
 
-[int](class_int.md#class-int) **get_future**()
+int **get_future**() const
 
 Return the `XrFutureEXT` value this result relates to.
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_result_value**()
+Variant **get_result_value**() const
 
 Returns the result value of our asynchronous function (if set by the extension). The type of this result value depends on the function being called. Consult the documentation of the relevant function.
 
 ---
 
-ResultStatus **get_status**()
+ResultStatus **get_status**() const
 
 Returns the status of this result.
 
 ---
 
- **set_result_value**(result_value: [Variant](class_variant.md#class-variant))
+void **set_result_value**(result_value: Variant)
 
 Stores the result value we expose to the user.
 

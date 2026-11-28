@@ -6,7 +6,7 @@ Godot can import the following image formats:
 
 **Raster:**
 
-- BMP (`.bmp`) - All pixel formats are supported, but 
+- BMP (`.bmp`) - All pixel formats are supported, but RLE
   compression is not supported.
 - DirectDraw Surface (`.dds`) - If mipmaps are present in the texture, they will be
   loaded directly. This can be used to achieve effects using custom mipmaps.
@@ -46,7 +46,7 @@ some formats may not be available.
 
 The default action in Godot is to import images as textures. Textures are stored
 in video memory. Their pixel data can't be accessed directly from the CPU
-without converting them back to an [Image](../../classes/class_image.md#class-image) in a script. This is what
+without converting them back to an Image in a script. This is what
 makes drawing them efficient.
 
 There are over a dozen import options that can be adjusted after selecting an
@@ -54,14 +54,17 @@ image in the FileSystem dock:
 
 ![Import options in the Import dock after selecting an image in the FileSystem dock](img/importing_images_import_dock.webp)
 
+*Import options in the Import dock after selecting an image in the FileSystem dock.
+Some of these options are only visible with certain compression modes.*
+
 ### Changing import type
 
 It is possible to choose other types of imported resources in the Import dock:
 
 - **BitMap:** 1-bit monochrome texture (intended to be used as a click mask in
-  [TextureButton](../../classes/class_texturebutton.md#class-texturebutton) and [TouchScreenButton](../../classes/class_touchscreenbutton.md#class-touchscreenbutton)). This resource
+  TextureButton and TouchScreenButton). This resource
   type cannot be displayed directly onto 2D or 3D nodes, but the pixel values
-  can be queried from a script using [get_bit](../../classes/class_bitmap.md#class-bitmap-method-get-bit).
+  can be queried from a script using get_bit.
 - **Cubemap:** Import the texture as a 6-sided cubemap, with interpolation
   between the cubemap's sides (seamless cubemaps), which can be sampled in
   custom shaders.
@@ -72,24 +75,24 @@ It is possible to choose other types of imported resources in the Import dock:
 - **DPITexture:** Only available for SVG images. Similar to Texture2D, but can be
   re-rasterized at different scales in the editor and at runtime without needing
   to be reimported.
-  See [Font and image oversampling](../rendering/multiple_resolutions.md#doc-multiple-resolutions-font-and-image-oversampling) for details.
+  See [Font and image oversampling](../rendering/multiple_resolutions.md) for details.
 - **Font Data (Monospace Image Font):** Import the image as a bitmap font where
-  all characters have the same width. See [Using Fonts](../ui/gui_using_fonts.md#doc-gui-using-fonts).
+  all characters have the same width. See [Using Fonts](../ui/gui_using_fonts.md).
 - **Image:** Import the image as-is. This resource type cannot be displayed
   directly onto 2D or 3D nodes, but the pixel values can be queried from a
-  script using [get_pixel](../../classes/class_image.md#class-image-method-get-pixel).
+  script using get_pixel.
 - **Texture2D:** Import the image as a 2-dimensional texture, suited for display
   on 2D and 3D surfaces. This is the default import mode.
 - **Texture2DArray:** Import the image as a collection of 2-dimensional textures.
   Texture2DArray is similar to a 3-dimensional texture, but without
   interpolation between layers. Built-in 2D and 3D shaders cannot display
-  texture arrays, so you must create a custom shader in [2D](../shaders/shader_reference/canvas_item_shader.md#doc-canvas-item-shader)
-  or [3D](../shaders/shader_reference/spatial_shader.md#doc-spatial-shader) to display a texture from a texture array.
+  texture arrays, so you must create a custom shader in [2D](../shaders/shader_reference/canvas_item_shader.md)
+  or [3D](../shaders/shader_reference/spatial_shader.md) to display a texture from a texture array.
 - **Texture3D:** Import the image as a 3-dimensional texture. This is *not* a 2D
   texture applied onto a 3D surface. Texture3D is similar to a texture array, but
   with interpolation between layers. Texture3D is typically used for
-  [FogMaterial](../../classes/class_fogmaterial.md#class-fogmaterial) density maps in [volumetric fog](../3d/volumetric_fog.md#doc-volumetric-fog), [particle attractor](../3d/particles/attractors.md#doc-3d-particles-attractors)
-  vector fields, [Environment](../../classes/class_environment.md#class-environment) 3D LUT color correction, and custom shaders.
+  FogMaterial density maps in [volumetric fog](../3d/volumetric_fog.md), [particle attractor](../3d/particles/attractors.md)
+  vector fields, Environment 3D LUT color correction, and custom shaders.
 - **TextureAtlas:** Import the image as an *atlas* of different textures. Can be
   used to reduce memory usage for animated 2D sprites. Only supported in 2D due
   to missing support in built-in 3D shaders.
@@ -108,7 +111,7 @@ Here are templates you can use for cubemap images (right-click > **Save Link As�
 The default import options (no mipmaps and **Lossless** compression) are suited
 for 2D, but are not ideal for most 3D projects. **Detect 3D** makes Godot aware
 of when a texture is used in a 3D scene (such as a texture in a
-[BaseMaterial3D](../../classes/class_basematerial3d.md#class-basematerial3d)). If this happens, several import options are
+BaseMaterial3D). If this happens, several import options are
 changed so the texture flags are friendlier to 3D. Mipmaps are enabled and the
 compression mode is changed to **VRAM Compressed** unless
 Detect 3D > Compress To is changed. The texture is
@@ -129,9 +132,9 @@ looking grainy at a distance.
 #### SEE ALSO
 Since Godot 4.0, texture filter and repeat modes are set in the CanvasItem
 properties in 2D (with a project setting acting as a default), and in a
-[per-material configuration in 3D](../3d/standard_material_3d.md#doc-standard-material-3d-sampling).
+[per-material configuration in 3D](../3d/standard_material_3d.md).
 In custom shaders, filter and repeat mode is changed on the `sampler2D`
-uniform using hints described in the [Shading language](../shaders/shader_reference/shading_language.md#doc-shading-language)
+uniform using hints described in the [Shading language](../shaders/shader_reference/shading_language.md)
 documentation.
 
 ### Compress > Mode
@@ -171,25 +174,25 @@ significantly due to their low resolution.
 In this table, each of the 5 options are described together with their
 advantages and disadvantages (![good](img/good.png) = best, ![bad](img/bad.png) = worst):
 
-| Compress mode    | Lossless                                                     | Lossy                                                        | VRAM Compressed                                             | VRAM Uncompressed                                            | Basis Universal                                              |
-|------------------|--------------------------------------------------------------|--------------------------------------------------------------|-------------------------------------------------------------|--------------------------------------------------------------|--------------------------------------------------------------|
-| **Description**  | Stored as Lossless WebP / PNG                                | Stored as Lossy WebP                                         | Stored as S3TC, BPTC or ETC2 depending on platform          | Stored as raw pixels                                         | Transcoded to VRAM Compressed format                         |
-| **Size on disk** | ![regular](img/regular.png) Small  | ![good](img/good.png) Very small   | ![regular](img/regular.png) Small | ![bad](img/bad.png) Large          | ![good](img/good.png) Very small   |
-| **Memory usage** | ![bad](img/bad.png) Large          | ![bad](img/bad.png) Large          | ![good](img/good.png) Small       | ![bad](img/bad.png) Large          | ![good](img/good.png) Small        |
-| **Performance**  | ![regular](img/regular.png) Normal | ![regular](img/regular.png) Normal | ![good](img/good.png) Fast        | ![regular](img/regular.png) Normal | ![good](img/good.png) Fast         |
-| **Quality loss** | ![good](img/good.png) None         | ![regular](img/regular.png) Slight | ![bad](img/bad.png) Moderate      | ![good](img/good.png) None         | ![bad](img/bad.png) Moderate       |
-| **Load time**    | ![bad](img/bad.png) Slow           | ![bad](img/bad.png) Slow           | ![good](img/good.png) Fast        | ![regular](img/regular.png) Normal | ![regular](img/regular.png) Normal |
+| Compress mode | Lossless | Lossy | VRAM Compressed | VRAM Uncompressed | Basis Universal |
+|---|---|---|---|---|---|
+| **Description** | Stored as Lossless WebP / PNG | Stored as Lossy WebP | Stored as S3TC, BPTC or ETC2 depending on platform | Stored as raw pixels | Transcoded to VRAM Compressed format |
+| **Size on disk** | ![regular](img/regular.png) Small | ![good](img/good.png) Very small | ![regular](img/regular.png) Small | ![bad](img/bad.png) Large | ![good](img/good.png) Very small |
+| **Memory usage** | ![bad](img/bad.png) Large | ![bad](img/bad.png) Large | ![good](img/good.png) Small | ![bad](img/bad.png) Large | ![good](img/good.png) Small |
+| **Performance** | ![regular](img/regular.png) Normal | ![regular](img/regular.png) Normal | ![good](img/good.png) Fast | ![regular](img/regular.png) Normal | ![good](img/good.png) Fast |
+| **Quality loss** | ![good](img/good.png) None | ![regular](img/regular.png) Slight | ![bad](img/bad.png) Moderate | ![good](img/good.png) None | ![bad](img/bad.png) Moderate |
+| **Load time** | ![bad](img/bad.png) Slow | ![bad](img/bad.png) Slow | ![good](img/good.png) Fast | ![regular](img/regular.png) Normal | ![regular](img/regular.png) Normal |
 
 Estimated memory usage for a single RGBA8 texture with mipmaps enabled:
 
-| Texture size   | Lossless                                                       | Lossy                                                          | VRAM Compressed                                                | VRAM Uncompressed                                              | Basis Universal                                                |
-|----------------|----------------------------------------------------------------|----------------------------------------------------------------|----------------------------------------------------------------|----------------------------------------------------------------|----------------------------------------------------------------|
-| **128×128**    | ![good](img/good.png) 85 KiB         | ![good](img/good.png) 85 KiB         | ![good](img/good.png) 21 KiB         | ![good](img/good.png) 85 KiB         | ![good](img/good.png) 21 KiB         |
-| **256×256**    | ![good](img/good.png) 341 KiB        | ![good](img/good.png) 341 KiB        | ![good](img/good.png) 85 KiB         | ![good](img/good.png) 341 KiB        | ![good](img/good.png) 85 KiB         |
-| **512×512**    | ![good](img/good.png) 1.33 MiB       | ![good](img/good.png) 1.33 MiB       | ![good](img/good.png) 341 KiB        | ![good](img/good.png) 1.33 MiB       | ![good](img/good.png) 341 KiB        |
-| **1024×1024**  | ![regular](img/regular.png) 5.33 MiB | ![regular](img/regular.png) 5.33 MiB | ![good](img/good.png) 1.33 MiB       | ![regular](img/regular.png) 5.33 MiB | ![good](img/good.png) 1.33 MiB       |
-| **2048×2048**  | ![bad](img/bad.png) 21.33 MiB        | ![bad](img/bad.png) 21.33 MiB        | ![regular](img/regular.png) 5.33 MiB | ![bad](img/bad.png) 21.33 MiB        | ![regular](img/regular.png) 5.33 MiB |
-| **4096×4096**  | ![bad](img/bad.png) 85.33 MiB        | ![bad](img/bad.png) 85.33 MiB        | ![bad](img/bad.png) 21.33 MiB        | ![bad](img/bad.png) 85.33 MiB        | ![bad](img/bad.png) 21.33 MiB        |
+| Texture size | Lossless | Lossy | VRAM Compressed | VRAM Uncompressed | Basis Universal |
+|---|---|---|---|---|---|
+| **128×128** | ![good](img/good.png) 85 KiB | ![good](img/good.png) 85 KiB | ![good](img/good.png) 21 KiB | ![good](img/good.png) 85 KiB | ![good](img/good.png) 21 KiB |
+| **256×256** | ![good](img/good.png) 341 KiB | ![good](img/good.png) 341 KiB | ![good](img/good.png) 85 KiB | ![good](img/good.png) 341 KiB | ![good](img/good.png) 85 KiB |
+| **512×512** | ![good](img/good.png) 1.33 MiB | ![good](img/good.png) 1.33 MiB | ![good](img/good.png) 341 KiB | ![good](img/good.png) 1.33 MiB | ![good](img/good.png) 341 KiB |
+| **1024×1024** | ![regular](img/regular.png) 5.33 MiB | ![regular](img/regular.png) 5.33 MiB | ![good](img/good.png) 1.33 MiB | ![regular](img/regular.png) 5.33 MiB | ![good](img/good.png) 1.33 MiB |
+| **2048×2048** | ![bad](img/bad.png) 21.33 MiB | ![bad](img/bad.png) 21.33 MiB | ![regular](img/regular.png) 5.33 MiB | ![bad](img/bad.png) 21.33 MiB | ![regular](img/regular.png) 5.33 MiB |
+| **4096×4096** | ![bad](img/bad.png) 85.33 MiB | ![bad](img/bad.png) 85.33 MiB | ![bad](img/bad.png) 21.33 MiB | ![bad](img/bad.png) 85.33 MiB | ![bad](img/bad.png) 21.33 MiB |
 
 #### NOTE
 In the above table, memory usage will be reduced by 25% for images that do
@@ -211,6 +214,8 @@ FileSystem dock, then looking at the Inspector:
 
 ![Previewing a texture in the Inspector](img/importing_images_inspector_preview.webp)
 
+*Previewing a texture in the Inspector. Credit: [Red Brick 03 - Poly Haven](https://polyhaven.com/a/red_brick_03)*
+
 ### Compress > High Quality
 
 #### NOTE
@@ -220,13 +225,13 @@ Mobile renderers.
 When using the Compatibility renderer, this option is always considered
 disabled.
 
-If enabled, uses BPTC compression on desktop platforms and  compression on mobile platforms. When using BPTC,
+If enabled, uses BPTC compression on desktop platforms and ASTC compression on mobile platforms. When using BPTC,
 BC7 is used for SDR textures and BC6H is used for HDR textures.
 
 If disabled (default), uses the faster but lower-quality S3TC compression on
 desktop platforms and ETC2 on mobile/web platforms. When using S3TC, DXT1 (BC1)
 is used for opaque textures and DXT5 (BC3) is used for transparent or normal map
-() textures.
+(RGTC) textures.
 
 BPTC and ASTC support VRAM compression for HDR textures, but S3TC and ETC2 do
 not (see **HDR Compression** below).
@@ -253,23 +258,25 @@ alpha channel. To perform this, the alpha channel is discarded on import.
 
 When using a texture as normal map, only the red and green channels are
 required. Given regular texture compression algorithms produce artifacts that
-don't look that nice in normal maps, the 
+don't look that nice in normal maps, the RGTC
 compression format is the best fit for this data. Forcing this option to **Enable**
-will make Godot import the image as  compressed.
+will make Godot import the image as RGTC compressed.
 By default, it's set to **Detect**. This means that if the texture is ever detected to
 be used as a normal map, it will be changed to **Enable** and reimported automatically.
 
-Note that  compression affects the
+Note that RGTC compression affects the
 resulting normal map image. You will have to adjust custom shaders that use the
 normal map's blue channel to take this into account. Built-in material shaders
 already ignore the blue channel in a normal map (regardless of the actual normal
 map's contents).
 
-In the example below, the normal map with 
+In the example below, the normal map with RGTC
 compression is able to preserve its detail much better, while
 using the same amount of memory as a standard RGBA VRAM-compressed texture:
 
 ![Normal map with standard VRAM compression (left) and with RGTC VRAM compression (right)](img/importing_images_normal_map_rgtc.webp)
+
+*Normal map with standard VRAM compression (left) and with RGTC VRAM compression (right)*
 
 #### NOTE
 Godot requires the normal map to use the X+, Y+ and Z+ coordinates, which is
@@ -290,10 +297,10 @@ If set to **Optimized**, allows the RG color format to be used if the texture
 does not use the blue channel.
 
 A third option **Normal Map (RG Channels)** is *only* available in layered
-textures ([Cubemap](../../classes/class_cubemap.md#class-cubemap), [CubemapArray](../../classes/class_cubemaparray.md#class-cubemaparray), [Texture2DArray](../../classes/class_texture2darray.md#class-texture2darray)
-and [Texture3D](../../classes/class_texture3d.md#class-texture3d)). This forces all layers from the texture to be imported
+textures (Cubemap, CubemapArray, Texture2DArray
+and Texture3D). This forces all layers from the texture to be imported
 with the RG color format, with only the red and green
-channels preserved.  compression is able to
+channels preserved. RGTC compression is able to
 preserve its detail much better, while using the same amount of memory as a standard
 RGBA VRAM-compressed texture. This only has an effect on textures with the **VRAM Compressed**
 or **Basis Universal** compression modes.
@@ -344,7 +351,7 @@ This puts pixels of the same surrounding color in transition from transparent to
 opaque areas. For textures displayed with bilinear filtering, this helps
 mitigate the outline effect when exporting images from an image editor.
 
-![image](img/fixedborder.png)
+![](img/fixedborder.png)
 
 It's recommended to leave this enabled (as it is by default), unless this causes
 issues for a particular image.
@@ -356,13 +363,13 @@ premultiplied alpha. By enabling this option, the texture will be converted to
 this format. A premultiplied alpha texture requires specific materials to be
 displayed correctly:
 
-- In 2D, a [CanvasItemMaterial](../../classes/class_canvasitemmaterial.md#class-canvasitemmaterial) will need to be created and
+- In 2D, a CanvasItemMaterial will need to be created and
   configured to use the **Premul Alpha** blend mode on CanvasItems that use this
-  texture. In [custom canvas item shaders](../shaders/shader_reference/canvas_item_shader.md#doc-canvas-item-shader),
+  texture. In [custom canvas item shaders](../shaders/shader_reference/canvas_item_shader.md),
   `render_mode blend_premul_alpha;` should be used.
-- In 3D, a [BaseMaterial3D](../../classes/class_basematerial3d.md#class-basematerial3d) will need to be created and configured
+- In 3D, a BaseMaterial3D will need to be created and configured
   to use the **Premul Alpha** blend mode on materials that use this texture.
-  In [custom spatial shaders](../shaders/shader_reference/spatial_shader.md#doc-spatial-shader),
+  In [custom spatial shaders](../shaders/shader_reference/spatial_shader.md),
   `render_mode blend_premul_alpha;` should be used.
 
 ### Process > Normal Map Invert Y
@@ -443,7 +450,7 @@ should be left disabled otherwise.
 
 If checked, converts the imported image's colors to match the editor's icon and
 font color palette. This assumes the image uses the exact same colors as
-[Godot's own color palette for editor icons](../../engine_details/editor/creating_icons.md#doc-editor-icons), with the
+[Godot's own color palette for editor icons](../../engine_details/editor/creating_icons.md), with the
 source file designed for a dark editor theme. This should be enabled for editor
 plugin icons and custom class icons, but should be left disabled otherwise.
 
@@ -470,7 +477,7 @@ inkscape --export-text-to-path --export-filename svg_with_text_converted_to_path
 
 ### Supporting high-resolution texture sizes in 2D without artifacts
 
-To support [multiple resolutions](../rendering/multiple_resolutions.md#doc-multiple-resolutions) with crisp
+To support [multiple resolutions](../rendering/multiple_resolutions.md) with crisp
 visuals at high resolutions, you will need to use high-resolution source images
 (suited for the highest resolution you wish to support without blurriness, which
 is typically 4K in modern desktop games).
@@ -529,5 +536,5 @@ worth exploring:
 
 #### SEE ALSO
 Images can be loaded and saved at runtime using
-[runtime file loading and saving](../io/runtime_file_loading_and_saving.md#doc-runtime-file-loading-and-saving-images),
+[runtime file loading and saving](../io/runtime_file_loading_and_saving.md),
 including from an exported project.

@@ -1,115 +1,116 @@
 # KinematicCollision3D
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Holds collision data from the movement of a [PhysicsBody3D](class_physicsbody3d.md#class-physicsbody3d).
+Holds collision data from the movement of a PhysicsBody3D.
 
 ## Description
 
-Holds collision data from the movement of a [PhysicsBody3D](class_physicsbody3d.md#class-physicsbody3d), usually from [PhysicsBody3D.move_and_collide()](class_physicsbody3d.md#class-physicsbody3d-method-move-and-collide). When a [PhysicsBody3D](class_physicsbody3d.md#class-physicsbody3d) is moved, it stops if it detects a collision with another body. If a collision is detected, a **KinematicCollision3D** object is returned.
+Holds collision data from the movement of a PhysicsBody3D, usually from PhysicsBody3D.move_and_collide(). When a PhysicsBody3D is moved, it stops if it detects a collision with another body. If a collision is detected, a **KinematicCollision3D** object is returned.
 
 The collision data includes the colliding object, the remaining motion, and the collision position. This data can be used to determine a custom response to the collision.
 
 ## Methods
 
-| [float](class_float.md#class-float)       | get_angle(collision_index: [int](class_int.md#class-int) = 0, up_direction: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 1, 0))    |
-|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Object](class_object.md#class-object)    | get_collider(collision_index: [int](class_int.md#class-int) = 0)                                                                          |
-| [int](class_int.md#class-int)             | get_collider_id(collision_index: [int](class_int.md#class-int) = 0)                                                                    |
-| [RID](class_rid.md#class-rid)             | get_collider_rid(collision_index: [int](class_int.md#class-int) = 0)                                                                  |
-| [Object](class_object.md#class-object)    | get_collider_shape(collision_index: [int](class_int.md#class-int) = 0)                                                              |
-| [int](class_int.md#class-int)             | get_collider_shape_index(collision_index: [int](class_int.md#class-int) = 0)                                                  |
-| [Vector3](class_vector3.md#class-vector3) | get_collider_velocity(collision_index: [int](class_int.md#class-int) = 0)                                                        |
-| [int](class_int.md#class-int)             | get_collision_count()                                                                                                              |
-| [float](class_float.md#class-float)       | get_depth()                                                                                                                                  |
-| [Object](class_object.md#class-object)    | get_local_shape(collision_index: [int](class_int.md#class-int) = 0)                                                                    |
-| [Vector3](class_vector3.md#class-vector3) | get_normal(collision_index: [int](class_int.md#class-int) = 0)                                                                              |
-| [Vector3](class_vector3.md#class-vector3) | get_position(collision_index: [int](class_int.md#class-int) = 0)                                                                          |
-| [Vector3](class_vector3.md#class-vector3) | get_remainder()                                                                                                                          |
-| [Vector3](class_vector3.md#class-vector3) | get_travel()                                                                                                                                |
+| | |
+|---|---|
+| float | get_angle(collision_index: int = 0, up_direction: Vector3 = Vector3(0, 1, 0)) const |
+| Object | get_collider(collision_index: int = 0) const |
+| int | get_collider_id(collision_index: int = 0) const |
+| RID | get_collider_rid(collision_index: int = 0) const |
+| Object | get_collider_shape(collision_index: int = 0) const |
+| int | get_collider_shape_index(collision_index: int = 0) const |
+| Vector3 | get_collider_velocity(collision_index: int = 0) const |
+| int | get_collision_count() const |
+| float | get_depth() const |
+| Object | get_local_shape(collision_index: int = 0) const |
+| Vector3 | get_normal(collision_index: int = 0) const |
+| Vector3 | get_position(collision_index: int = 0) const |
+| Vector3 | get_remainder() const |
+| Vector3 | get_travel() const |
 
 ---
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **get_angle**(collision_index: [int](class_int.md#class-int) = 0, up_direction: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 1, 0))
+float **get_angle**(collision_index: int = 0, up_direction: Vector3 = Vector3(0, 1, 0)) const
 
-Returns the collision angle according to `up_direction`, which is [Vector3.UP](class_vector3.md#class-vector3-constant-up) by default. This value is always positive.
-
----
-
-[Object](class_object.md#class-object) **get_collider**(collision_index: [int](class_int.md#class-int) = 0)
-
-Returns the colliding body's attached [Object](class_object.md#class-object) given a collision index (the deepest collision by default).
+Returns the collision angle according to `up_direction`, which is Vector3.UP by default. This value is always positive.
 
 ---
 
-[int](class_int.md#class-int) **get_collider_id**(collision_index: [int](class_int.md#class-int) = 0)
+Object **get_collider**(collision_index: int = 0) const
 
-Returns the unique instance ID of the colliding body's attached [Object](class_object.md#class-object) given a collision index (the deepest collision by default). See [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id).
-
----
-
-[RID](class_rid.md#class-rid) **get_collider_rid**(collision_index: [int](class_int.md#class-int) = 0)
-
-Returns the colliding body's [RID](class_rid.md#class-rid) used by the [PhysicsServer3D](class_physicsserver3d.md#class-physicsserver3d) given a collision index (the deepest collision by default).
+Returns the colliding body's attached Object given a collision index (the deepest collision by default).
 
 ---
 
-[Object](class_object.md#class-object) **get_collider_shape**(collision_index: [int](class_int.md#class-int) = 0)
+int **get_collider_id**(collision_index: int = 0) const
+
+Returns the unique instance ID of the colliding body's attached Object given a collision index (the deepest collision by default). See Object.get_instance_id().
+
+---
+
+RID **get_collider_rid**(collision_index: int = 0) const
+
+Returns the colliding body's RID used by the PhysicsServer3D given a collision index (the deepest collision by default).
+
+---
+
+Object **get_collider_shape**(collision_index: int = 0) const
 
 Returns the colliding body's shape given a collision index (the deepest collision by default).
 
 ---
 
-[int](class_int.md#class-int) **get_collider_shape_index**(collision_index: [int](class_int.md#class-int) = 0)
+int **get_collider_shape_index**(collision_index: int = 0) const
 
-Returns the colliding body's shape index given a collision index (the deepest collision by default). See [CollisionObject3D](class_collisionobject3d.md#class-collisionobject3d).
+Returns the colliding body's shape index given a collision index (the deepest collision by default). See CollisionObject3D.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_collider_velocity**(collision_index: [int](class_int.md#class-int) = 0)
+Vector3 **get_collider_velocity**(collision_index: int = 0) const
 
 Returns the colliding body's velocity given a collision index (the deepest collision by default).
 
 ---
 
-[int](class_int.md#class-int) **get_collision_count**()
+int **get_collision_count**() const
 
 Returns the number of detected collisions.
 
 ---
 
-[float](class_float.md#class-float) **get_depth**()
+float **get_depth**() const
 
 Returns the colliding body's length of overlap along the collision normal.
 
 ---
 
-[Object](class_object.md#class-object) **get_local_shape**(collision_index: [int](class_int.md#class-int) = 0)
+Object **get_local_shape**(collision_index: int = 0) const
 
 Returns the moving object's colliding shape given a collision index (the deepest collision by default).
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_normal**(collision_index: [int](class_int.md#class-int) = 0)
+Vector3 **get_normal**(collision_index: int = 0) const
 
 Returns the colliding body's shape's normal at the point of collision given a collision index (the deepest collision by default).
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_position**(collision_index: [int](class_int.md#class-int) = 0)
+Vector3 **get_position**(collision_index: int = 0) const
 
 Returns the point of collision in global coordinates given a collision index (the deepest collision by default).
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_remainder**()
+Vector3 **get_remainder**() const
 
 Returns the moving object's remaining movement vector.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_travel**()
+Vector3 **get_travel**() const
 
 Returns the moving object's travel before collision.

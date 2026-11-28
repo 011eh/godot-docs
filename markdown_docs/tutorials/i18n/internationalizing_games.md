@@ -11,7 +11,7 @@ Localization is usually done by specific studios hired for the job. Despite the
 huge amount of software and file formats available for this, the most common way
 to do localization to this day is still with spreadsheets. The process of
 creating the spreadsheets and importing them is already covered in the
-[Importing translations](../assets_pipeline/importing_translations.md#doc-importing-translations) tutorial. If you haven't read the Importing
+[Importing translations](../assets_pipeline/importing_translations.md) tutorial. If you haven't read the Importing
 translations page before, we recommend you give it a read before reading this
 page.
 
@@ -25,7 +25,7 @@ Translations can get updated and re-imported when they change, but
 they still have to be added to the project. This is done in
 Project > Project Settings > Localization > Translations:
 
-![image](img/localization_dialog.webp)
+![](img/localization_dialog.webp)
 
 The above dialog is used to add or remove translations project-wide.
 
@@ -37,7 +37,7 @@ localized images such as in-game billboards or localized voices.
 
 The Remaps tab can be used for this:
 
-![image](img/localization_remaps.webp)
+![](img/localization_remaps.webp)
 
 Select the resource to be remapped then add some alternatives for each locale.
 
@@ -54,9 +54,9 @@ the text language may not match the client's language.
 ## Automatically setting a language
 
 It is recommended to default to the user's preferred language which can be
-obtained via [OS.get_locale_language()](../../classes/class_os.md#class-os-method-get-locale-language).
+obtained via OS.get_locale_language().
 If your game is not available in that language, it will fall back to the
-[Fallback](../../classes/class_projectsettings.md#class-projectsettings-property-internationalization-locale-fallback)
+Fallback
 in Project > Project Settings > General > Internationalization > Locale, or to `en` if empty.
 Nevertheless, letting players change the language in game is recommended for
 various reasons (e.g. translation quality or player preference).
@@ -75,7 +75,7 @@ else:
 
 ## Locale vs. language
 
-A [locale](locales.md#doc-locales) is commonly a combination of a language with a
+A [locale](locales.md) is commonly a combination of a language with a
 region or country, but can also contain information like a script or a variant.
 
 Examples:
@@ -101,7 +101,7 @@ variations into many languages and store and load them accordingly.
 
 ## Converting keys to text
 
-Some controls, such as [Button](../../classes/class_button.md#class-button) and [Label](../../classes/class_label.md#class-label),
+Some controls, such as Button and Label,
 will automatically fetch a translation if their text matches a translation key.
 For example, if a label's text is `MAIN_SCREEN_GREETING1` and that key exists
 in the current translation, then the text will automatically be translated.
@@ -112,7 +112,7 @@ want the player's name to be translated if it matches a translation key. To
 disable automatic translation on a specific node, set the Auto Translate > Mode
 to `Disabled` in the inspector.
 
-In code, the [Object.tr()](../../classes/class_object.md#class-object-method-tr) function can be used.
+In code, the Object.tr() function can be used.
 This will just look up the text in the translations and convert it if found:
 
 GDScript
@@ -146,7 +146,7 @@ define the DynamicFont as the Default Font in the theme.
 ### Placeholders
 
 To feature placeholders in your translated strings, use
-[GDScript format strings](../scripting/gdscript/gdscript_format_string.md#doc-gdscript-printf) or the equivalent feature in C#. This lets
+[GDScript format strings](../scripting/gdscript/gdscript_format_string.md) or the equivalent feature in C#. This lets
 translators move the location of the placeholder in the string freely, which
 allows translations to sound more natural. Named placeholders with the
 `String.format()` function should be used whenever possible, as they also
@@ -240,13 +240,13 @@ GetNode<Label>("Label").Text = string.Format(TrN("{0} job", "{0} jobs", numJobs,
 ## Making controls resizable
 
 The same text in different languages can vary greatly in length. For
-this, make sure to read the tutorial on [Size and anchors](../ui/size_and_anchors.md#doc-size-and-anchors), as
+this, make sure to read the tutorial on [Size and anchors](../ui/size_and_anchors.md), as
 dynamically adjusting control sizes may help.
-[Container](../../classes/class_container.md#class-container) can be useful, as well as the text wrapping
-options available in [Label](../../classes/class_label.md#class-label).
+Container can be useful, as well as the text wrapping
+options available in Label.
 
 To check whether your UI can accommodate translations with longer strings than
-the original, you can enable [pseudolocalization](pseudolocalization.md#doc-pseudolocalization)
+the original, you can enable [pseudolocalization](pseudolocalization.md)
 in the advanced Project Settings. This will replace all your localizable strings
 with longer versions of themselves, while also replacing some characters in the
 original strings with accented versions (while still being readable).
@@ -266,7 +266,7 @@ While looking strange at first, pseudolocalization has several benefits:
 - It lets you check whether your font contains all the characters required to
   support various languages. However, since the goal of pseudolocalization is to
   keep the original strings readable, it's not an effective test for checking
-  whether a font can support  or
+  whether a font can support CJK or
   right-to-left languages.
 
 The project settings allow you to tune pseudolocalization behavior, so that you
@@ -275,7 +275,7 @@ can disable parts of it if desired.
 ## TranslationServer
 
 Godot has a server handling low-level translation management
-called the [TranslationServer](../../classes/class_translationserver.md#class-translationserver).
+called the TranslationServer.
 Translations can be added or removed during runtime;
 the current language can also be changed at runtime.
 
@@ -312,7 +312,7 @@ the following control properties:
   callback, enable special handling for structured text.
 - `layout_direction`, overrides control mirroring.
 
-![image](img/ui_mirror.png)
+![](img/ui_mirror.png)
 
 #### SEE ALSO
 You can see how right-to-left typesetting works in action using the
@@ -335,7 +335,7 @@ Unicode BiDi algorithm is designed to work with natural text and it's incapable 
 handling text with the higher level order, like file names, URIs, email addresses,
 regular expressions or source code.
 
-![image](img/bidi_override.png)
+![](img/bidi_override.png)
 
 For example, the path for this shown directory structure will be displayed incorrectly
 (top "LineEdit" control). "File" type structured text override splits text into segments,
@@ -348,9 +348,9 @@ Custom callbacks provide a way to override BiDi for the other types of structure
 
 Controls specifically designed for number input or output (e.g. ProgressBar, SpinBox)
 will use localized numbering system automatically, for the other control
-[TextServer.format_number(string, language)](../../classes/class_textserver.md#class-textserver-method-format-number)
+TextServer.format_number(string, language)
 can be used to convert Western Arabic numbers (0..9) to the localized numbering system
-and [TextServer.parse_number(string, language)](../../classes/class_textserver.md#class-textserver-method-parse-number)
+and TextServer.parse_number(string, language)
 to convert it back.
 
 ## Localizing icons and images
@@ -369,7 +369,7 @@ Under Project > Project Settings > General > Internationalization > Locale
 to the locale code of the language you want to test. Godot will run the project
 with that locale when the project is run (either from the editor or when exported).
 
-![image](img/locale_test.webp)
+![](img/locale_test.webp)
 
 Keep in mind that since this is a project setting, it will show up in version control when
 it is set to a non-empty value. Therefore, it should be set back to an empty value before
@@ -378,11 +378,11 @@ committing changes to version control.
 Second, from within the editor go to the top bar and click on View on the top bar,
 then go down to Preview Translation and select the language you want to preview.
 
-![image](img/locale_editor_preview.webp)
+![](img/locale_editor_preview.webp)
 
 All text in scenes in the editor should now be displayed using the selected language.
 
-Translations can also be tested when [running Godot from the command line](../editor/command_line_tutorial.md#doc-command-line-tutorial).
+Translations can also be tested when [running Godot from the command line](../editor/command_line_tutorial.md).
 For example, to test a game in French, the following argument can be
 supplied:
 
@@ -401,7 +401,7 @@ It will take you to a page where you can choose the language
 (and country if needed) for your project name translation.
 After doing that you can now type in the localized name.
 
-![image](img/localized_name.webp)
+![](img/localized_name.webp)
 
 If you are unsure about the language code to use, refer to the
-[list of locale codes](locales.md#doc-locales).
+[list of locale codes](locales.md).

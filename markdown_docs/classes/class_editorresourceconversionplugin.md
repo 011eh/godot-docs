@@ -1,14 +1,14 @@
 # EditorResourceConversionPlugin
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Plugin for adding custom converters from one resource format to another in the editor resource picker context menu; for example, converting a [StandardMaterial3D](class_standardmaterial3d.md#class-standardmaterial3d) to a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial).
+Plugin for adding custom converters from one resource format to another in the editor resource picker context menu; for example, converting a StandardMaterial3D to a ShaderMaterial.
 
 ## Description
 
 **EditorResourceConversionPlugin** is invoked when the context menu is brought up for a resource in the editor inspector. Relevant conversion plugins will appear as menu options to convert the given resource to a target type.
 
-Below shows an example of a basic plugin that will convert an [ImageTexture](class_imagetexture.md#class-imagetexture) to a [PortableCompressedTexture2D](class_portablecompressedtexture2d.md#class-portablecompressedtexture2d).
+Below shows an example of a basic plugin that will convert an ImageTexture to a PortableCompressedTexture2D.
 
 GDScript
 
@@ -27,31 +27,32 @@ func _convert(itex: Resource):
     return ptex
 ```
 
-To use an **EditorResourceConversionPlugin**, register it using the [EditorPlugin.add_resource_conversion_plugin()](class_editorplugin.md#class-editorplugin-method-add-resource-conversion-plugin) method first.
+To use an **EditorResourceConversionPlugin**, register it using the EditorPlugin.add_resource_conversion_plugin() method first.
 
 ## Methods
 
-| [Resource](class_resource.md#class-resource)   | \_convert(resource: [Resource](class_resource.md#class-resource))     |
-|------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)         | \_converts_to()                                                   |
-| [bool](class_bool.md#class-bool)               | \_handles(resource: [Resource](class_resource.md#class-resource))     |
+| | |
+|---|---|
+| Resource | \_convert(resource: Resource) virtual const |
+| String | \_converts_to() virtual const |
+| bool | \_handles(resource: Resource) virtual const |
 
 ---
 
 ## Method Descriptions
 
-[Resource](class_resource.md#class-resource) **\_convert**(resource: [Resource](class_resource.md#class-resource))
+Resource **\_convert**(resource: Resource) virtual const
 
-Takes an input [Resource](class_resource.md#class-resource) and converts it to the type given in \_converts_to(). The returned [Resource](class_resource.md#class-resource) is the result of the conversion, and the input [Resource](class_resource.md#class-resource) remains unchanged.
-
----
-
-[String](class_string.md#class-string) **\_converts_to**()
-
-Returns the class name of the target type of [Resource](class_resource.md#class-resource) that this plugin converts source resources to.
+Takes an input Resource and converts it to the type given in \_converts_to(). The returned Resource is the result of the conversion, and the input Resource remains unchanged.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_handles**(resource: [Resource](class_resource.md#class-resource))
+String **\_converts_to**() virtual const
 
-Called to determine whether a particular [Resource](class_resource.md#class-resource) can be converted to the target resource type by this plugin.
+Returns the class name of the target type of Resource that this plugin converts source resources to.
+
+---
+
+bool **\_handles**(resource: Resource) virtual const
+
+Called to determine whether a particular Resource can be converted to the target resource type by this plugin.

@@ -49,29 +49,29 @@ Follow these steps to upload the native debug symbols:
 2. Select any app.
 3. In the left menu, navigate to `Test and release > Latest releases and bundles`.
 
-![image](img/play_console_latest_release_bundles.webp)
+![](img/play_console_latest_release_bundles.webp)
 1. Now choose the relevant bundle and open it.
 
-![image](img/play_console_latest_release_bundles2.webp)
+![](img/play_console_latest_release_bundles2.webp)
 1. Select the `Downloads` tab, and scroll down to the `Assets` section.
 
-![image](img/play_console_app_bundle_explorer.webp)
+![](img/play_console_app_bundle_explorer.webp)
 1. Next to `Native debug symbols`, click the upload arrow icon.
 
-![image](img/play_console_app_bundle_explorer2.webp)
+![](img/play_console_app_bundle_explorer2.webp)
 1. Select and upload the corresponding native debug symbols file for that build version.
 
-![image](img/play_console_upload_native_debug_symbols.webp)
+![](img/play_console_upload_native_debug_symbols.webp)
 
 Alternatively, you can upload the symbols when creating a new release:
 
 1. On the Create release page, locate your new release bundle.
 
-![image](img/play_console_create_new_release.webp)
+![](img/play_console_create_new_release.webp)
 1. Click the three-dot menu beside it.
 2. Choose `Upload native debug symbols (.zip)` from the menu.
 
-![image](img/play_console_create_new_release2.webp)
+![](img/play_console_create_new_release2.webp)
 1. Select and upload the corresponding native debug symbols file for that build version.
 
 ## Manually Symbolicating Crash Logs

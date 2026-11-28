@@ -9,12 +9,12 @@ the extra feature. This makes it easy for users to have complex PBR-correct
 shading, without writing complex shaders. Of course, Godot also allows you to
 ignore all these parameters and write a fully customized shader.
 
-For a full list of these parameters see the [spatial shader](../shader_reference/spatial_shader.md#doc-spatial-shader) reference doc.
+For a full list of these parameters see the [spatial shader](../shader_reference/spatial_shader.md) reference doc.
 
 A difference between the vertex function and a fragment function is that the
 vertex function runs per vertex and sets properties such as `VERTEX`
 (position) and `NORMAL`, while the fragment shader runs per pixel and, most
-importantly, sets the `ALBEDO` color of the [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d).
+importantly, sets the `ALBEDO` color of the MeshInstance3D.
 
 ## Your first spatial fragment function
 
@@ -43,7 +43,7 @@ render_mode diffuse_toon, specular_toon;
 This model of built-in functionality allows you to write complex custom shaders
 by changing only a few parameters.
 
-For a full list of render modes see the [Spatial shader reference](../shader_reference/spatial_shader.md#doc-spatial-shader).
+For a full list of render modes see the [Spatial shader reference](../shader_reference/spatial_shader.md).
 
 In this part of the tutorial, we will walk through how to take the bumpy terrain
 from the previous part and turn it into an ocean.
@@ -60,7 +60,7 @@ void fragment() {
 }
 ```
 
-![image](img/albedo.png)
+![](img/albedo.png)
 
 We set it to a very dark shade of blue because most of the blueness of the water
 will come from reflections from the sky.
@@ -81,7 +81,7 @@ the reflection and the `ALBEDO` color. A high `METALLIC` almost ignores
 `ROUGHNESS` increases from `0` to `1` from left to right while
 `METALLIC` increase from `0` to `1` from top to bottom.
 
-![image](img/PBR.png)
+![](img/PBR.png)
 
 #### NOTE
 `METALLIC` should be close to `0` or `1` for proper PBR shading.
@@ -99,7 +99,7 @@ void fragment() {
 }
 ```
 
-![image](img/plastic.png)
+![](img/plastic.png)
 
 Now we have a smooth plastic looking surface. It is time to think about some
 particular properties of water that we want to emulate. There are two main ones
@@ -118,7 +118,7 @@ has larger specular highlights.
 render_mode specular_toon;
 ```
 
-![image](img/specular-toon.png)
+![](img/specular-toon.png)
 
 Second we will add rim lighting. Rim lighting increases the effect of light at
 glancing angles. Usually it is used to emulate the way light passes through
@@ -134,7 +134,7 @@ void fragment() {
 }
 ```
 
-![image](img/rim.png)
+![](img/rim.png)
 
 In order to add fresnel reflectance, we will compute a fresnel term in our
 fragment shader. Here, we aren't going to use a real fresnel term for
@@ -163,14 +163,14 @@ void fragment() {
 }
 ```
 
-![image](img/fresnel.png)
+![](img/fresnel.png)
 
 And now, with only 5 lines of code, you can have complex looking water. Now that
 we have lighting, this water is looking too bright. Let's darken it. This is
 done easily by decreasing the values of the `vec3` we pass into `ALBEDO`.
 Let's set them to `vec3(0.01, 0.03, 0.05)`.
 
-![image](img/dark-water.png)
+![](img/dark-water.png)
 
 ## Animating with `TIME`
 
@@ -289,7 +289,7 @@ float height(vec2 position, float time) {
 
 Using this, you get:
 
-![image](img/wave1.png)
+![](img/wave1.png)
 
 The shape of the sin wave is too obvious. So let's spread the waves out a bit.
 We do this by scaling `position`.
@@ -303,7 +303,7 @@ float height(vec2 position, float time) {
 
 Now it looks much better.
 
-![image](img/wave2.png)
+![](img/wave2.png)
 
 We can do even better if we layer multiple waves on top of each other at varying
 frequencies and amplitudes. What this means is that we are going to scale
@@ -332,8 +332,8 @@ keeps the wave in the 0-1 range.
 With this code you should end up with more complex looking waves and all you had
 to do was add a bit of math!
 
-![image](img/wave3.png)
+![](img/wave3.png)
 
-For more information about Spatial shaders read the [Shading Language](../shader_reference/shading_language.md#doc-shading-language) doc and the [Spatial Shaders](../shader_reference/spatial_shader.md#doc-spatial-shader)
-doc. Also look at more advanced tutorials in the [Shading section](../index.md#toc-learn-features-shading) and the [3D](../../3d/index.md#toc-learn-features-3d)
+For more information about Spatial shaders read the [Shading Language](../shader_reference/shading_language.md) doc and the [Spatial Shaders](../shader_reference/spatial_shader.md)
+doc. Also look at more advanced tutorials in the [Shading section](../index.md) and the [3D](../../3d/index.md)
 sections.

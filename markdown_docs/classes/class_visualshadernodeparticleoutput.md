@@ -1,6 +1,6 @@
 # VisualShaderNodeParticleOutput
 
-**Inherits:** [VisualShaderNodeOutput](class_visualshadernodeoutput.md#class-visualshadernodeoutput) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeOutput **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Visual shader node that defines output values for particle emitting.
 

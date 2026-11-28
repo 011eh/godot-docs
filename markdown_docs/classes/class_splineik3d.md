@@ -1,48 +1,50 @@
 # SplineIK3D
 
-**Inherits:** [ChainIK3D](class_chainik3d.md#class-chainik3d) **<** [IKModifier3D](class_ikmodifier3d.md#class-ikmodifier3d) **<** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** ChainIK3D **<** IKModifier3D **<** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
-A [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) for aligning bones along a [Path3D](class_path3d.md#class-path3d).
+A SkeletonModifier3D for aligning bones along a Path3D.
 
 ## Description
 
-A [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) for aligning bones along a [Path3D](class_path3d.md#class-path3d). The smoothness of the fitting depends on the [Curve3D.bake_interval](class_curve3d.md#class-curve3d-property-bake-interval).
+A SkeletonModifier3D for aligning bones along a Path3D. The smoothness of the fitting depends on the Curve3D.bake_interval.
 
-If you want the [Path3D](class_path3d.md#class-path3d) to attach to a specific bone, it is recommended to place a [ModifierBoneTarget3D](class_modifierbonetarget3d.md#class-modifierbonetarget3d) before the **SplineIK3D** in the [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) list (children of the [Skeleton3D](class_skeleton3d.md#class-skeleton3d)), and then place a [Path3D](class_path3d.md#class-path3d) as the [ModifierBoneTarget3D](class_modifierbonetarget3d.md#class-modifierbonetarget3d)'s child.
+If you want the Path3D to attach to a specific bone, it is recommended to place a ModifierBoneTarget3D before the **SplineIK3D** in the SkeletonModifier3D list (children of the Skeleton3D), and then place a Path3D as the ModifierBoneTarget3D's child.
 
-Bone twist is determined based on the [Curve3D.get_point_tilt()](class_curve3d.md#class-curve3d-method-get-point-tilt).
+Bone twist is determined based on the Curve3D.get_point_tilt().
 
-If the root bone joint and the start point of the [Curve3D](class_curve3d.md#class-curve3d) are separated, it assumes that there is a linear line segment between them. This means that the vector pointing toward the start point of the [Curve3D](class_curve3d.md#class-curve3d) takes precedence over the shortest intersection point along the [Curve3D](class_curve3d.md#class-curve3d).
+If the root bone joint and the start point of the Curve3D are separated, it assumes that there is a linear line segment between them. This means that the vector pointing toward the start point of the Curve3D takes precedence over the shortest intersection point along the Curve3D.
 
-If the end bone joint exceeds the path length, it is bent as close as possible to the end point of the [Curve3D](class_curve3d.md#class-curve3d).
+If the end bone joint exceeds the path length, it is bent as close as possible to the end point of the Curve3D.
 
 **Note:** All the methods in this class take an `index` parameter. This parameter specifies which setting list entry to return if the IK has multiple entries (e.g. `settings/<index>/root_bone_name`).
 
 ## Properties
 
-| [int](class_int.md#class-int)   | setting_count   | `0`   |
-|---------------------------------|-------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | setting_count | `0` |
 
 ## Methods
 
-| [NodePath](class_nodepath.md#class-nodepath)   | get_path_3d(index: [int](class_int.md#class-int))                                                        |
-|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                  | get_tilt_fade_in(index: [int](class_int.md#class-int))                                              |
-| [int](class_int.md#class-int)                  | get_tilt_fade_out(index: [int](class_int.md#class-int))                                            |
-| [bool](class_bool.md#class-bool)               | is_tilt_enabled(index: [int](class_int.md#class-int))                                                |
-|                                                | set_path_3d(index: [int](class_int.md#class-int), path_3d: [NodePath](class_nodepath.md#class-nodepath)) |
-|                                                | set_tilt_enabled(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))   |
-|                                                | set_tilt_fade_in(index: [int](class_int.md#class-int), size: [int](class_int.md#class-int))         |
-|                                                | set_tilt_fade_out(index: [int](class_int.md#class-int), size: [int](class_int.md#class-int))       |
+| | |
+|---|---|
+| NodePath | get_path_3d(index: int) const |
+| int | get_tilt_fade_in(index: int) const |
+| int | get_tilt_fade_out(index: int) const |
+| bool | is_tilt_enabled(index: int) const |
+| void | set_path_3d(index: int, path_3d: NodePath) |
+| void | set_tilt_enabled(index: int, enabled: bool) |
+| void | set_tilt_fade_in(index: int, size: int) |
+| void | set_tilt_fade_out(index: int, size: int) |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **setting_count** = `0`
+int **setting_count** = `0`
 
--  **set_setting_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_setting_count**()
+- void **set_setting_count**(value: int)
+- int **get_setting_count**()
 
 The number of settings.
 
@@ -50,56 +52,56 @@ The number of settings.
 
 ## Method Descriptions
 
-[NodePath](class_nodepath.md#class-nodepath) **get_path_3d**(index: [int](class_int.md#class-int))
+NodePath **get_path_3d**(index: int) const
 
-Returns the node path of the [Path3D](class_path3d.md#class-path3d) which is describing the path.
-
----
-
-[int](class_int.md#class-int) **get_tilt_fade_in**(index: [int](class_int.md#class-int))
-
-Returns the tilt interpolation method used between the root bone and the start point of the [Curve3D](class_curve3d.md#class-curve3d) when they are apart. See also set_tilt_fade_in().
+Returns the node path of the Path3D which is describing the path.
 
 ---
 
-[int](class_int.md#class-int) **get_tilt_fade_out**(index: [int](class_int.md#class-int))
+int **get_tilt_fade_in**(index: int) const
 
-Returns the tilt interpolation method used between the end bone and the end point of the [Curve3D](class_curve3d.md#class-curve3d) when they are apart. See also set_tilt_fade_out().
-
----
-
-[bool](class_bool.md#class-bool) **is_tilt_enabled**(index: [int](class_int.md#class-int))
-
-Returns if the tilt property of the [Curve3D](class_curve3d.md#class-curve3d) affects the bone twist.
+Returns the tilt interpolation method used between the root bone and the start point of the Curve3D when they are apart. See also set_tilt_fade_in().
 
 ---
 
- **set_path_3d**(index: [int](class_int.md#class-int), path_3d: [NodePath](class_nodepath.md#class-nodepath))
+int **get_tilt_fade_out**(index: int) const
 
-Sets the node path of the [Path3D](class_path3d.md#class-path3d) which is describing the path.
-
----
-
- **set_tilt_enabled**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
-
-Sets if the tilt property of the [Curve3D](class_curve3d.md#class-curve3d) should affect the bone twist.
+Returns the tilt interpolation method used between the end bone and the end point of the Curve3D when they are apart. See also set_tilt_fade_out().
 
 ---
 
- **set_tilt_fade_in**(index: [int](class_int.md#class-int), size: [int](class_int.md#class-int))
+bool **is_tilt_enabled**(index: int) const
 
-If `size` is greater than `0`, the tilt is interpolated between `size` start bones from the start point of the [Curve3D](class_curve3d.md#class-curve3d) when they are apart.
-
-If `size` is equal `0`, the tilts between the root bone head and the start point of the [Curve3D](class_curve3d.md#class-curve3d) are unified with a tilt of the start point of the [Curve3D](class_curve3d.md#class-curve3d).
-
-If `size` is less than `0`, the tilts between the root bone and the start point of the [Curve3D](class_curve3d.md#class-curve3d) are `0.0`.
+Returns if the tilt property of the Curve3D affects the bone twist.
 
 ---
 
- **set_tilt_fade_out**(index: [int](class_int.md#class-int), size: [int](class_int.md#class-int))
+void **set_path_3d**(index: int, path_3d: NodePath)
 
-If `size` is greater than `0`, the tilt is interpolated between `size` end bones from the end point of the [Curve3D](class_curve3d.md#class-curve3d) when they are apart.
+Sets the node path of the Path3D which is describing the path.
 
-If `size` is equal `0`, the tilts between the end bone tail and the end point of the [Curve3D](class_curve3d.md#class-curve3d) are unified with a tilt of the end point of the [Curve3D](class_curve3d.md#class-curve3d).
+---
 
-If `size` is less than `0`, the tilts between the end bone and the end point of the [Curve3D](class_curve3d.md#class-curve3d) are `0.0`.
+void **set_tilt_enabled**(index: int, enabled: bool)
+
+Sets if the tilt property of the Curve3D should affect the bone twist.
+
+---
+
+void **set_tilt_fade_in**(index: int, size: int)
+
+If `size` is greater than `0`, the tilt is interpolated between `size` start bones from the start point of the Curve3D when they are apart.
+
+If `size` is equal `0`, the tilts between the root bone head and the start point of the Curve3D are unified with a tilt of the start point of the Curve3D.
+
+If `size` is less than `0`, the tilts between the root bone and the start point of the Curve3D are `0.0`.
+
+---
+
+void **set_tilt_fade_out**(index: int, size: int)
+
+If `size` is greater than `0`, the tilt is interpolated between `size` end bones from the end point of the Curve3D when they are apart.
+
+If `size` is equal `0`, the tilts between the end bone tail and the end point of the Curve3D are unified with a tilt of the end point of the Curve3D.
+
+If `size` is less than `0`, the tilts between the end bone and the end point of the Curve3D are `0.0`.

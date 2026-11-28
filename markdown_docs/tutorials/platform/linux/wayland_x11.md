@@ -45,7 +45,7 @@ from here, go to Display Server and change the driver.linuxbsd
 option to `wayland`.
 
 It's also possible to temporarily override the display server using the
-`--display-server <x11|wayland>` [command line argument](../../editor/command_line_tutorial.md#doc-command-line-tutorial)
+`--display-server <x11|wayland>` [command line argument](../../editor/command_line_tutorial.md)
 when launching the project.
 
 #### NOTE
@@ -72,7 +72,7 @@ OS.set_environment("GODOT_WAYLAND_DISABLE_LIBDECOR", "1")
 
 ## High dynamic range support
 
-Godot supports [HDR output](../../rendering/hdr_output.md#doc-hdr-output) on Linux since 4.7. However,
+Godot supports [HDR output](../../rendering/hdr_output.md) on Linux since 4.7. However,
 due to display server limitations, HDR output is only supported on Wayland, not
 on X11 (even through Xwayland).
 

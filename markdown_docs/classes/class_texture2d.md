@@ -1,16 +1,16 @@
 # Texture2D
 
-**Inherits:** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Texture **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [AnimatedTexture](class_animatedtexture.md#class-animatedtexture), [AtlasTexture](class_atlastexture.md#class-atlastexture), [CameraTexture](class_cameratexture.md#class-cameratexture), [CanvasTexture](class_canvastexture.md#class-canvastexture), [CompressedTexture2D](class_compressedtexture2d.md#class-compressedtexture2d), [CurveTexture](class_curvetexture.md#class-curvetexture), [CurveXYZTexture](class_curvexyztexture.md#class-curvexyztexture), [DPITexture](class_dpitexture.md#class-dpitexture), [DrawableTexture2D](class_drawabletexture2d.md#class-drawabletexture2d), [ExternalTexture](class_externaltexture.md#class-externaltexture), [GradientTexture1D](class_gradienttexture1d.md#class-gradienttexture1d), [GradientTexture2D](class_gradienttexture2d.md#class-gradienttexture2d), [ImageTexture](class_imagetexture.md#class-imagetexture), [MeshTexture](class_meshtexture.md#class-meshtexture), [NoiseTexture2D](class_noisetexture2d.md#class-noisetexture2d), [PlaceholderTexture2D](class_placeholdertexture2d.md#class-placeholdertexture2d), [PortableCompressedTexture2D](class_portablecompressedtexture2d.md#class-portablecompressedtexture2d), [Texture2DRD](class_texture2drd.md#class-texture2drd), [ViewportTexture](class_viewporttexture.md#class-viewporttexture)
+**Inherited By:** AnimatedTexture, AtlasTexture, CameraTexture, CanvasTexture, CompressedTexture2D, CurveTexture, CurveXYZTexture, DPITexture, DrawableTexture2D, ExternalTexture, GradientTexture1D, GradientTexture2D, ImageTexture, MeshTexture, NoiseTexture2D, PlaceholderTexture2D, PortableCompressedTexture2D, Texture2DRD, ViewportTexture
 
 Texture for 2D and 3D.
 
 ## Description
 
-A texture works by registering an image in the video hardware, which then can be used in 3D models or 2D [Sprite2D](class_sprite2d.md#class-sprite2d) or GUI [Control](class_control.md#class-control).
+A texture works by registering an image in the video hardware, which then can be used in 3D models or 2D Sprite2D or GUI Control.
 
-Textures are often created by loading them from a file. See [@GDScript.load()](class_@gdscript.md#class-gdscript-method-load).
+Textures are often created by loading them from a file. See @GDScript.load().
 
 **Texture2D** is a base for other resources. It cannot be used directly.
 
@@ -18,146 +18,147 @@ Textures are often created by loading them from a file. See [@GDScript.load()](c
 
 ## Methods
 
-|                                              | \_draw(to_canvas_item: [RID](class_rid.md#class-rid), pos: [Vector2](class_vector2.md#class-vector2), modulate: [Color](class_color.md#class-color), transpose: [bool](class_bool.md#class-bool))                                                                                                                                    |
-|----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                              | \_draw_rect(to_canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), tile: [bool](class_bool.md#class-bool), modulate: [Color](class_color.md#class-color), transpose: [bool](class_bool.md#class-bool))                                                                                       |
-|                                              | \_draw_rect_region(to_canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), src_rect: [Rect2](class_rect2.md#class-rect2), modulate: [Color](class_color.md#class-color), transpose: [bool](class_bool.md#class-bool), clip_uv: [bool](class_bool.md#class-bool))                       |
-| [Format](class_image.md#enum-image-format)   | \_get_format()                                                                                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                | \_get_height()                                                                                                                                                                                                                                                                                                                 |
-| [Image](class_image.md#class-image)          | \_get_image()                                                                                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                | \_get_mipmap_count()                                                                                                                                                                                                                                                                                                     |
-| [int](class_int.md#class-int)                | \_get_width()                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)             | \_has_alpha()                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)             | \_has_mipmaps()                                                                                                                                                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)             | \_is_pixel_opaque(x: [int](class_int.md#class-int), y: [int](class_int.md#class-int))                                                                                                                                                                                                                                     |
-| [Resource](class_resource.md#class-resource) | create_placeholder()                                                                                                                                                                                                                                                                                                           |
-|                                              | draw(canvas_item: [RID](class_rid.md#class-rid), position: [Vector2](class_vector2.md#class-vector2), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), transpose: [bool](class_bool.md#class-bool) = false)                                                                                                                |
-|                                              | draw_rect(canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), tile: [bool](class_bool.md#class-bool), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), transpose: [bool](class_bool.md#class-bool) = false)                                                                        |
-|                                              | draw_rect_region(canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), src_rect: [Rect2](class_rect2.md#class-rect2), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), transpose: [bool](class_bool.md#class-bool) = false, clip_uv: [bool](class_bool.md#class-bool) = true) |
-| [Format](class_image.md#enum-image-format)   | get_format()                                                                                                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                | get_height()                                                                                                                                                                                                                                                                                                                           |
-| [Image](class_image.md#class-image)          | get_image()                                                                                                                                                                                                                                                                                                                             |
-| [int](class_int.md#class-int)                | get_mipmap_count()                                                                                                                                                                                                                                                                                                               |
-| [Vector2](class_vector2.md#class-vector2)    | get_size()                                                                                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                | get_width()                                                                                                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)             | has_alpha()                                                                                                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)             | has_mipmaps()                                                                                                                                                                                                                                                                                                                         |
+| | |
+|---|---|
+| void | \_draw(to_canvas_item: RID, pos: Vector2, modulate: Color, transpose: bool) virtual const |
+| void | \_draw_rect(to_canvas_item: RID, rect: Rect2, tile: bool, modulate: Color, transpose: bool) virtual const |
+| void | \_draw_rect_region(to_canvas_item: RID, rect: Rect2, src_rect: Rect2, modulate: Color, transpose: bool, clip_uv: bool) virtual const |
+| Format | \_get_format() virtual const |
+| int | \_get_height() virtual required const |
+| Image | \_get_image() virtual const |
+| int | \_get_mipmap_count() virtual const |
+| int | \_get_width() virtual required const |
+| bool | \_has_alpha() virtual const |
+| bool | \_has_mipmaps() virtual const |
+| bool | \_is_pixel_opaque(x: int, y: int) virtual const |
+| Resource | create_placeholder() const |
+| void | draw(canvas_item: RID, position: Vector2, modulate: Color = Color(1, 1, 1, 1), transpose: bool = false) const |
+| void | draw_rect(canvas_item: RID, rect: Rect2, tile: bool, modulate: Color = Color(1, 1, 1, 1), transpose: bool = false) const |
+| void | draw_rect_region(canvas_item: RID, rect: Rect2, src_rect: Rect2, modulate: Color = Color(1, 1, 1, 1), transpose: bool = false, clip_uv: bool = true) const |
+| Format | get_format() const |
+| int | get_height() const |
+| Image | get_image() const |
+| int | get_mipmap_count() const |
+| Vector2 | get_size() const |
+| int | get_width() const |
+| bool | has_alpha() const |
+| bool | has_mipmaps() const |
 
 ---
 
 ## Method Descriptions
 
- **\_draw**(to_canvas_item: [RID](class_rid.md#class-rid), pos: [Vector2](class_vector2.md#class-vector2), modulate: [Color](class_color.md#class-color), transpose: [bool](class_bool.md#class-bool))
+void **\_draw**(to_canvas_item: RID, pos: Vector2, modulate: Color, transpose: bool) virtual const
 
-Called when the entire **Texture2D** is requested to be drawn over a [CanvasItem](class_canvasitem.md#class-canvasitem), with the top-left offset specified in `pos`. `modulate` specifies a multiplier for the colors being drawn, while `transpose` specifies whether drawing should be performed in column-major order instead of row-major order (resulting in 90-degree clockwise rotation).
-
-**Note:** This is only used in 2D rendering, not 3D.
-
----
-
- **\_draw_rect**(to_canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), tile: [bool](class_bool.md#class-bool), modulate: [Color](class_color.md#class-color), transpose: [bool](class_bool.md#class-bool))
-
-Called when the **Texture2D** is requested to be drawn onto [CanvasItem](class_canvasitem.md#class-canvasitem)'s specified `rect`. `modulate` specifies a multiplier for the colors being drawn, while `transpose` specifies whether drawing should be performed in column-major order instead of row-major order (resulting in 90-degree clockwise rotation).
+Called when the entire **Texture2D** is requested to be drawn over a CanvasItem, with the top-left offset specified in `pos`. `modulate` specifies a multiplier for the colors being drawn, while `transpose` specifies whether drawing should be performed in column-major order instead of row-major order (resulting in 90-degree clockwise rotation).
 
 **Note:** This is only used in 2D rendering, not 3D.
 
 ---
 
- **\_draw_rect_region**(to_canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), src_rect: [Rect2](class_rect2.md#class-rect2), modulate: [Color](class_color.md#class-color), transpose: [bool](class_bool.md#class-bool), clip_uv: [bool](class_bool.md#class-bool))
+void **\_draw_rect**(to_canvas_item: RID, rect: Rect2, tile: bool, modulate: Color, transpose: bool) virtual const
 
-Called when a part of the **Texture2D** specified by `src_rect`'s coordinates is requested to be drawn onto [CanvasItem](class_canvasitem.md#class-canvasitem)'s specified `rect`. `modulate` specifies a multiplier for the colors being drawn, while `transpose` specifies whether drawing should be performed in column-major order instead of row-major order (resulting in 90-degree clockwise rotation).
+Called when the **Texture2D** is requested to be drawn onto CanvasItem's specified `rect`. `modulate` specifies a multiplier for the colors being drawn, while `transpose` specifies whether drawing should be performed in column-major order instead of row-major order (resulting in 90-degree clockwise rotation).
 
 **Note:** This is only used in 2D rendering, not 3D.
 
 ---
 
-[Format](class_image.md#enum-image-format) **\_get_format**()
+void **\_draw_rect_region**(to_canvas_item: RID, rect: Rect2, src_rect: Rect2, modulate: Color, transpose: bool, clip_uv: bool) virtual const
+
+Called when a part of the **Texture2D** specified by `src_rect`'s coordinates is requested to be drawn onto CanvasItem's specified `rect`. `modulate` specifies a multiplier for the colors being drawn, while `transpose` specifies whether drawing should be performed in column-major order instead of row-major order (resulting in 90-degree clockwise rotation).
+
+**Note:** This is only used in 2D rendering, not 3D.
+
+---
+
+Format **\_get_format**() virtual const
 
 Called when get_format() is called.
 
 ---
 
-[int](class_int.md#class-int) **\_get_height**()
+int **\_get_height**() virtual required const
 
 Called when the **Texture2D**'s height is queried.
 
 ---
 
-[Image](class_image.md#class-image) **\_get_image**()
+Image **\_get_image**() virtual const
 
 Called when get_image() is called.
 
 ---
 
-[int](class_int.md#class-int) **\_get_mipmap_count**()
+int **\_get_mipmap_count**() virtual const
 
 Called when get_mipmap_count() is called.
 
 ---
 
-[int](class_int.md#class-int) **\_get_width**()
+int **\_get_width**() virtual required const
 
 Called when the **Texture2D**'s width is queried.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_alpha**()
+bool **\_has_alpha**() virtual const
 
 Called when the presence of an alpha channel in the **Texture2D** is queried.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_mipmaps**()
+bool **\_has_mipmaps**() virtual const
 
 Called when has_mipmaps() is called.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_pixel_opaque**(x: [int](class_int.md#class-int), y: [int](class_int.md#class-int))
+bool **\_is_pixel_opaque**(x: int, y: int) virtual const
 
 Called when a pixel's opaque state in the **Texture2D** is queried at the specified `(x, y)` position.
 
 ---
 
-[Resource](class_resource.md#class-resource) **create_placeholder**()
+Resource **create_placeholder**() const
 
-Creates a placeholder version of this resource ([PlaceholderTexture2D](class_placeholdertexture2d.md#class-placeholdertexture2d)).
-
----
-
- **draw**(canvas_item: [RID](class_rid.md#class-rid), position: [Vector2](class_vector2.md#class-vector2), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), transpose: [bool](class_bool.md#class-bool) = false)
-
-Draws the texture using a [CanvasItem](class_canvasitem.md#class-canvasitem) with the [RenderingServer](class_renderingserver.md#class-renderingserver) API at the specified `position`.
+Creates a placeholder version of this resource (PlaceholderTexture2D).
 
 ---
 
- **draw_rect**(canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), tile: [bool](class_bool.md#class-bool), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), transpose: [bool](class_bool.md#class-bool) = false)
+void **draw**(canvas_item: RID, position: Vector2, modulate: Color = Color(1, 1, 1, 1), transpose: bool = false) const
 
-Draws the texture using a [CanvasItem](class_canvasitem.md#class-canvasitem) with the [RenderingServer](class_renderingserver.md#class-renderingserver) API.
-
----
-
- **draw_rect_region**(canvas_item: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2), src_rect: [Rect2](class_rect2.md#class-rect2), modulate: [Color](class_color.md#class-color) = Color(1, 1, 1, 1), transpose: [bool](class_bool.md#class-bool) = false, clip_uv: [bool](class_bool.md#class-bool) = true)
-
-Draws a part of the texture using a [CanvasItem](class_canvasitem.md#class-canvasitem) with the [RenderingServer](class_renderingserver.md#class-renderingserver) API.
+Draws the texture using a CanvasItem with the RenderingServer API at the specified `position`.
 
 ---
 
-[Format](class_image.md#enum-image-format) **get_format**()
+void **draw_rect**(canvas_item: RID, rect: Rect2, tile: bool, modulate: Color = Color(1, 1, 1, 1), transpose: bool = false) const
+
+Draws the texture using a CanvasItem with the RenderingServer API.
+
+---
+
+void **draw_rect_region**(canvas_item: RID, rect: Rect2, src_rect: Rect2, modulate: Color = Color(1, 1, 1, 1), transpose: bool = false, clip_uv: bool = true) const
+
+Draws a part of the texture using a CanvasItem with the RenderingServer API.
+
+---
+
+Format **get_format**() const
 
 Returns the image format of the texture.
 
 ---
 
-[int](class_int.md#class-int) **get_height**()
+int **get_height**() const
 
 Returns the texture height in pixels.
 
 ---
 
-[Image](class_image.md#class-image) **get_image**()
+Image **get_image**() const
 
-Returns an [Image](class_image.md#class-image) that is a copy of data from this **Texture2D** (a new [Image](class_image.md#class-image) is created each time). [Image](class_image.md#class-image)s can be accessed and manipulated directly.
+Returns an Image that is a copy of data from this **Texture2D** (a new Image is created each time). Images can be accessed and manipulated directly.
 
 **Note:** This will return `null` if this **Texture2D** is invalid.
 
@@ -165,30 +166,30 @@ Returns an [Image](class_image.md#class-image) that is a copy of data from this 
 
 ---
 
-[int](class_int.md#class-int) **get_mipmap_count**()
+int **get_mipmap_count**() const
 
 Returns the number of mipmaps of the texture.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_size**()
+Vector2 **get_size**() const
 
 Returns the texture size in pixels.
 
 ---
 
-[int](class_int.md#class-int) **get_width**()
+int **get_width**() const
 
 Returns the texture width in pixels.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_alpha**()
+bool **has_alpha**() const
 
 Returns `true` if this **Texture2D** has an alpha channel.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_mipmaps**()
+bool **has_mipmaps**() const
 
 Returns `true` if the texture has mipmaps.

@@ -1,6 +1,6 @@
 # RandomNumberGenerator
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Provides methods for generating pseudo-random numbers.
 
@@ -24,29 +24,31 @@ func _ready():
 
 ## Properties
 
-| [int](class_int.md#class-int)   | seed   | `0`   |
-|---------------------------------|------------------------------------------------------|-------|
-| [int](class_int.md#class-int)   | state | `0`   |
+| | | |
+|---|---|---|
+| int | seed | `0` |
+| int | state | `0` |
 
 ## Methods
 
-| [int](class_int.md#class-int)       | rand_weighted(weights: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))     |
-|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float) | randf()                                                                                                        |
-| [float](class_float.md#class-float) | randf_range(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float))          |
-| [float](class_float.md#class-float) | randfn(mean: [float](class_float.md#class-float) = 0.0, deviation: [float](class_float.md#class-float) = 1.0) |
-| [int](class_int.md#class-int)       | randi()                                                                                                        |
-| [int](class_int.md#class-int)       | randi_range(from: [int](class_int.md#class-int), to: [int](class_int.md#class-int))                      |
-|                                     | randomize()                                                                                                |
+| | |
+|---|---|
+| int | rand_weighted(weights: PackedFloat32Array) |
+| float | randf() |
+| float | randf_range(from: float, to: float) |
+| float | randfn(mean: float = 0.0, deviation: float = 1.0) |
+| int | randi() |
+| int | randi_range(from: int, to: int) |
+| void | randomize() |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **seed** = `0`
+int **seed** = `0`
 
--  **set_seed**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_seed**()
+- void **set_seed**(value: int)
+- int **get_seed**()
 
 Initializes the random number generator state based on the given seed value. A given seed will give a reproducible sequence of pseudo-random numbers.
 
@@ -64,10 +66,10 @@ rng.state = 100 # Restore to some previously saved state.
 
 ---
 
-[int](class_int.md#class-int) **state** = `0`
+int **state** = `0`
 
--  **set_state**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_state**()
+- void **set_state**(value: int)
+- int **get_state**()
 
 The current state of the random number generator. Save and restore this property to restore the generator to a previous state:
 
@@ -88,7 +90,7 @@ print(rng.randf()) # Prints the same value as previously.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **rand_weighted**(weights: [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array))
+int **rand_weighted**(weights: PackedFloat32Array)
 
 Returns a random integer between `0` and the size of the array that is passed as a parameter. Each value in the array should be a floating-point number that represents the relative likelihood that it will be returned as an index. A higher value means the value is more likely to be returned as an index, while a value of `0` means it will never be returned as an index.
 
@@ -111,19 +113,19 @@ print(my_array[rng.rand_weighted(weights)])
 
 ---
 
-[float](class_float.md#class-float) **randf**()
+float **randf**()
 
 Returns a pseudo-random float between `0.0` and `1.0` (inclusive).
 
 ---
 
-[float](class_float.md#class-float) **randf_range**(from: [float](class_float.md#class-float), to: [float](class_float.md#class-float))
+float **randf_range**(from: float, to: float)
 
 Returns a pseudo-random float between `from` and `to` (inclusive).
 
 ---
 
-[float](class_float.md#class-float) **randfn**(mean: [float](class_float.md#class-float) = 0.0, deviation: [float](class_float.md#class-float) = 1.0)
+float **randfn**(mean: float = 0.0, deviation: float = 1.0)
 
 Returns a [normally-distributed](https://en.wikipedia.org/wiki/Normal_distribution), pseudo-random floating-point number from the specified `mean` and a standard `deviation`. This is also known as a Gaussian distribution.
 
@@ -131,18 +133,18 @@ Returns a [normally-distributed](https://en.wikipedia.org/wiki/Normal_distributi
 
 ---
 
-[int](class_int.md#class-int) **randi**()
+int **randi**()
 
 Returns a pseudo-random 32-bit unsigned integer between `0` and `4294967295` (inclusive).
 
 ---
 
-[int](class_int.md#class-int) **randi_range**(from: [int](class_int.md#class-int), to: [int](class_int.md#class-int))
+int **randi_range**(from: int, to: int)
 
 Returns a pseudo-random 32-bit signed integer between `from` and `to` (inclusive).
 
 ---
 
- **randomize**()
+void **randomize**()
 
-Sets up a time-based seed for this **RandomNumberGenerator** instance. Unlike the [@GlobalScope](class_@globalscope.md#class-globalscope) random number generation functions, different **RandomNumberGenerator** instances can use different seeds.
+Sets up a time-based seed for this **RandomNumberGenerator** instance. Unlike the @GlobalScope random number generation functions, different **RandomNumberGenerator** instances can use different seeds.

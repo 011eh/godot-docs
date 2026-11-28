@@ -3,7 +3,7 @@
 Godot includes several audio effects that can be added to an audio bus to alter
 every sound that goes through that bus.
 
-![image](img/audio_buses4.webp)
+![](img/audio_buses4.webp)
 
 Understanding how each effect works can be difficult, so don't feel discouraged
 if you have to look things up! If you are new to audio, an understanding of the
@@ -16,7 +16,7 @@ essential effects can help you in most cases! Those are:
 Try every effect out to get a sense of how they alter sound.
 
 #### NOTE
-[AudioSample](../../classes/class_audiosample.md#class-audiosample) does not support these effects.
+AudioSample does not support these effects.
 
 Here follows short descriptions of the available effects:
 
@@ -224,8 +224,8 @@ configuring this effect.
 
 #### NOTE
 This effect may not be necessary with
-[AudioStreamPlayer2D](../../classes/class_audiostreamplayer2d.md#class-audiostreamplayer2d) and
-[AudioStreamPlayer3D](../../classes/class_audiostreamplayer3d.md#class-audiostreamplayer3d), since they handle
+AudioStreamPlayer2D and
+AudioStreamPlayer3D, since they handle
 panning automatically.
 
 ## Phaser
@@ -246,7 +246,7 @@ altering pitch can sound unnatural when pushed outside of a narrow window.
 
 ## Record
 
-Stores audio data into an [AudioStreamWAV](../../classes/class_audiostreamwav.md#class-audiostreamwav).
+Stores audio data into an AudioStreamWAV.
 One usage example of this effect is to record microphone input and save as a
 WAV file.
 
@@ -259,8 +259,8 @@ kinds of spaces, which can range from small rooms to big caverns. This is
 similar to delay, which has a less blurry sound to it. Using
 reverb in conjunction with delay can create very natural sounding environments.
 
-Reverb is commonly outputted from [Area3Ds](../../classes/class_area3d.md#class-area3d)
-(see [Reverb buses](audio_streams.md#doc-audio-streams-reverb-buses)).
+Reverb is commonly outputted from Area3Ds
+(see [Reverb buses](audio_streams.md)).
 
 ## SpectrumAnalyzer
 
@@ -271,7 +271,7 @@ increasing their volume. This effect does not alter audio.
 
 #### NOTE
 Accessing
-[AudioEffectSpectrumAnalyzerInstance](../../classes/class_audioeffectspectrumanalyzerinstance.md#class-audioeffectspectrumanalyzerinstance)
+AudioEffectSpectrumAnalyzerInstance
 is necessary to make use of this effect. A demo project using this can be found
 [here](https://github.com/godotengine/godot-demo-projects/tree/master/audio/spectrum).
 

@@ -1,12 +1,12 @@
 # ShaderGlobalsOverride
 
-**Inherits:** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node **<** Object
 
 A node used to override global shader parameters' values in a scene.
 
 ## Description
 
-Similar to how a [WorldEnvironment](class_worldenvironment.md#class-worldenvironment) node can be used to override the environment while a specific scene is loaded, **ShaderGlobalsOverride** can be used to override global shader parameters temporarily. Once the node is removed, the project-wide values for the global shader parameters are restored. See the [RenderingServer](class_renderingserver.md#class-renderingserver) `global_shader_parameter_*` methods for more information.
+Similar to how a WorldEnvironment node can be used to override the environment while a specific scene is loaded, **ShaderGlobalsOverride** can be used to override global shader parameters temporarily. Once the node is removed, the project-wide values for the global shader parameters are restored. See the RenderingServer `global_shader_parameter_*` methods for more information.
 
 **Note:** Only one **ShaderGlobalsOverride** can be used per scene. If there is more than one **ShaderGlobalsOverride** node in the scene tree, only the first node (in tree order) will be taken into account.
 

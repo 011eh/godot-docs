@@ -1,14 +1,14 @@
 # UDPServer
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Helper class to implement a UDP server.
 
 ## Description
 
-A simple server that opens a UDP socket and returns connected [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp) upon receiving new packets. See also [PacketPeerUDP.connect_to_host()](class_packetpeerudp.md#class-packetpeerudp-method-connect-to-host).
+A simple server that opens a UDP socket and returns connected PacketPeerUDP upon receiving new packets. See also PacketPeerUDP.connect_to_host().
 
-After starting the server (listen()), you will need to poll() it at regular intervals (e.g. inside [Node._process()](class_node.md#class-node-private-method-process)) for it to process new packets, delivering them to the appropriate [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp), and taking new connections.
+After starting the server (listen()), you will need to poll() it at regular intervals (e.g. inside Node._process()) for it to process new packets, delivering them to the appropriate PacketPeerUDP, and taking new connections.
 
 Below a small example of how it can be used:
 
@@ -136,28 +136,30 @@ public partial class ClientNode : Node
 
 ## Properties
 
-| [int](class_int.md#class-int)   | max_pending_connections   | `16`   |
-|---------------------------------|--------------------------------------------------------------------------------|--------|
+| | | |
+|---|---|---|
+| int | max_pending_connections | `16` |
 
 ## Methods
 
-| [int](class_int.md#class-int)                               | get_local_port()                                                                                 |
-|-------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                            | is_connection_available()                                                               |
-| [bool](class_bool.md#class-bool)                            | is_listening()                                                                                     |
-| [Error](class_@globalscope.md#enum-globalscope-error)       | listen(port: [int](class_int.md#class-int), bind_address: [String](class_string.md#class-string) = "\*") |
-| [Error](class_@globalscope.md#enum-globalscope-error)       | poll()                                                                                                     |
-|                                                             | stop()                                                                                                     |
-| [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp) | take_connection()                                                                               |
+| | |
+|---|---|
+| int | get_local_port() const |
+| bool | is_connection_available() const |
+| bool | is_listening() const |
+| Error | listen(port: int, bind_address: String = "\*") |
+| Error | poll() |
+| void | stop() |
+| PacketPeerUDP | take_connection() |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **max_pending_connections** = `16`
+int **max_pending_connections** = `16`
 
--  **set_max_pending_connections**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_pending_connections**()
+- void **set_max_pending_connections**(value: int)
+- int **get_max_pending_connections**()
 
 Define the maximum number of pending connections, during poll(), any new pending connection exceeding that value will be automatically dropped. Setting this value to `0` effectively prevents any new pending connection to be accepted (e.g. when all your players have connected).
 
@@ -165,42 +167,42 @@ Define the maximum number of pending connections, during poll(), any new pending
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_local_port**()
+int **get_local_port**() const
 
 Returns the local port this server is listening to.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_connection_available**()
+bool **is_connection_available**() const
 
 Returns `true` if a packet with a new address/port combination was received on the socket.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_listening**()
+bool **is_listening**() const
 
 Returns `true` if the socket is open and listening on a port.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **listen**(port: [int](class_int.md#class-int), bind_address: [String](class_string.md#class-string) = "\*")
+Error **listen**(port: int, bind_address: String = "\*")
 
-Starts the server by opening a UDP socket listening on the given `port`. You can optionally specify a `bind_address` to only listen for packets sent to that address. See also [PacketPeerUDP.bind()](class_packetpeerudp.md#class-packetpeerudp-method-bind).
-
----
-
-[Error](class_@globalscope.md#enum-globalscope-error) **poll**()
-
-Call this method at regular intervals (e.g. inside [Node._process()](class_node.md#class-node-private-method-process)) to process new packets. Any packet from a known address/port pair will be delivered to the appropriate [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp), while any packet received from an unknown address/port pair will be added as a pending connection (see is_connection_available() and take_connection()). The maximum number of pending connections is defined via max_pending_connections.
+Starts the server by opening a UDP socket listening on the given `port`. You can optionally specify a `bind_address` to only listen for packets sent to that address. See also PacketPeerUDP.bind().
 
 ---
 
- **stop**()
+Error **poll**()
 
-Stops the server, closing the UDP socket if open. Will close all connected [PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp) accepted via take_connection() (remote peers will not be notified).
+Call this method at regular intervals (e.g. inside Node._process()) to process new packets. Any packet from a known address/port pair will be delivered to the appropriate PacketPeerUDP, while any packet received from an unknown address/port pair will be added as a pending connection (see is_connection_available() and take_connection()). The maximum number of pending connections is defined via max_pending_connections.
 
 ---
 
-[PacketPeerUDP](class_packetpeerudp.md#class-packetpeerudp) **take_connection**()
+void **stop**()
 
-Returns the first pending connection (connected to the appropriate address/port). Will return `null` if no new connection is available. See also is_connection_available(), [PacketPeerUDP.connect_to_host()](class_packetpeerudp.md#class-packetpeerudp-method-connect-to-host).
+Stops the server, closing the UDP socket if open. Will close all connected PacketPeerUDP accepted via take_connection() (remote peers will not be notified).
+
+---
+
+PacketPeerUDP **take_connection**()
+
+Returns the first pending connection (connected to the appropriate address/port). Will return `null` if no new connection is available. See also is_connection_available(), PacketPeerUDP.connect_to_host().

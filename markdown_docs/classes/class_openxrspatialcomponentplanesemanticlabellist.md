@@ -2,18 +2,19 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [OpenXRSpatialComponentData](class_openxrspatialcomponentdata.md#class-openxrspatialcomponentdata) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRSpatialComponentData **<** RefCounted **<** Object
 
 Object for storing the queries plane semantic label result data.
 
 ## Description
 
-Object for storing the queries plane semantic label result data when calling [OpenXRSpatialEntityExtension.query_snapshot()](class_openxrspatialentityextension.md#class-openxrspatialentityextension-method-query-snapshot).
+Object for storing the queries plane semantic label result data when calling OpenXRSpatialEntityExtension.query_snapshot().
 
 ## Methods
 
-| PlaneSemanticLabel   | get_plane_semantic_label(index: [int](class_int.md#class-int))    |
-|-----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| PlaneSemanticLabel | get_plane_semantic_label(index: int) const |
 
 ---
 
@@ -45,6 +46,6 @@ Plane represents the surface of a table.
 
 ## Method Descriptions
 
-PlaneSemanticLabel **get_plane_semantic_label**(index: [int](class_int.md#class-int))
+PlaneSemanticLabel **get_plane_semantic_label**(index: int) const
 
 Returns the plane semantic label for the parent entity at this `index`.

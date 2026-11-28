@@ -2,23 +2,25 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [OpenXRSpatialCapabilityConfigurationBaseHeader](class_openxrspatialcapabilityconfigurationbaseheader.md#class-openxrspatialcapabilityconfigurationbaseheader) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRSpatialCapabilityConfigurationBaseHeader **<** RefCounted **<** Object
 
 Configuration header for April tag markers.
 
 ## Description
 
-Configuration header for April tag markers. Pass this to [OpenXRSpatialEntityExtension.create_spatial_context()](class_openxrspatialentityextension.md#class-openxrspatialentityextension-method-create-spatial-context) to create a spatial context that can detect April tags.
+Configuration header for April tag markers. Pass this to OpenXRSpatialEntityExtension.create_spatial_context() to create a spatial context that can detect April tags.
 
 ## Properties
 
-| AprilTagDict   | april_dict   | `4`   |
-|-----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| AprilTagDict | april_dict | `4` |
 
 ## Methods
 
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array)   | get_enabled_components()    |
-|------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| PackedInt64Array | get_enabled_components() const |
 
 ---
 
@@ -48,7 +50,7 @@ AprilTagDict **APRIL_TAG_DICT_36H11** = `4`
 
 AprilTagDict **april_dict** = `4`
 
--  **set_april_dict**(value: AprilTagDict)
+- void **set_april_dict**(value: AprilTagDict)
 - AprilTagDict **get_april_dict**()
 
 Dictionary to use to decode April tags.
@@ -59,7 +61,7 @@ Dictionary to use to decode April tags.
 
 ## Method Descriptions
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **get_enabled_components**()
+PackedInt64Array **get_enabled_components**() const
 
 Returns the components enabled by this configuration.
 

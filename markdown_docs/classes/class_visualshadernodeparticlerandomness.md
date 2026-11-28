@@ -1,6 +1,6 @@
 # VisualShaderNodeParticleRandomness
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Visual shader node for randomizing particle values.
 
@@ -10,8 +10,9 @@ Randomness node will output pseudo-random values of the given type based on the 
 
 ## Properties
 
-| OpType   | op_type   | `0`   |
-|-------------------------------------------------------------|-------------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| OpType | op_type | `0` |
 
 ---
 
@@ -45,7 +46,7 @@ Represents the size of the OpType enum.
 
 OpType **op_type** = `0`
 
--  **set_op_type**(value: OpType)
+- void **set_op_type**(value: OpType)
 - OpType **get_op_type**()
 
 A type of operands and returned value.

@@ -6,13 +6,16 @@ They facilitate common calls to the NavigationServer API on
 behalf of the parent actor node in a more convenient manner for beginners.
 
 2D and 3D version of NavigationAgents are available as
-[NavigationAgent2D](../../classes/class_navigationagent2d.md#class-navigationagent2d) and
-[NavigationAgent3D](../../classes/class_navigationagent3d.md#class-navigationagent3d) respectively.
+NavigationAgent2D and
+NavigationAgent3D respectively.
 
-New NavigationAgent nodes will automatically join the default navigation map on the [World2D](../../classes/class_world2d.md#class-world2d)/[World3D](../../classes/class_world3d.md#class-world3d).
+New NavigationAgent nodes will automatically join the default navigation map on the World2D/World3D.
 
 NavigationsAgent nodes are optional and not a hard requirement to use the navigation system.
 Their entire functionality can be replaced with scripts and direct calls to the NavigationServer API.
+
+#### TIP
+For more advanced uses consider [Using NavigationPathQueryObjects](navigation_using_navigationpathqueryobjects.md) over NavigationAgent nodes.
 
 ## NavigationAgent Pathfinding
 
@@ -81,11 +84,11 @@ This section explains how to use the navigation avoidance specific to Navigation
 
 In order for NavigationAgents to use the avoidance feature the `avoidance_enabled` property must be set to `true`.
 
-![image](img/agent_avoidance_enabled.png)
+![](img/agent_avoidance_enabled.png)
 
 The `velocity_computed` signal of the NavigationAgent node must be connected to receive the safe velocity calculation result.
 
-![image](img/agent_safevelocity_signal.png)
+![](img/agent_safevelocity_signal.png)
 
 Set the `velocity` of the NavigationAgent node in `_physics_process()` to update the agent with the current velocity of the agent's parent node.
 
@@ -117,7 +120,7 @@ The following NavigationAgent properties are relevant for avoidance:
 
 Avoidance exists in its own space and has no information from navigation meshes or physics collision.
 Behind the scene avoidance agents are just circles with different radius on a flat 2D plane or spheres in an otherwise empty 3D space.
-NavigationObstacles can be used to add some environment constrains to the avoidance simulation, see [Using NavigationObstacles](navigation_using_navigationobstacles.md#doc-navigation-using-navigationobstacles).
+NavigationObstacles can be used to add some environment constrains to the avoidance simulation, see [Using NavigationObstacles](navigation_using_navigationobstacles.md).
 
 #### NOTE
 Avoidance does not affect the pathfinding. It should be seen as an additional option for constantly moving objects that cannot be (re)baked to a navigation mesh efficiently in order to move around them.

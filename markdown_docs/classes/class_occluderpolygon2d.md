@@ -1,19 +1,20 @@
 # OccluderPolygon2D
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 Defines a 2D polygon for LightOccluder2D.
 
 ## Description
 
-Editor facility that helps you draw a 2D polygon used as resource for [LightOccluder2D](class_lightoccluder2d.md#class-lightoccluder2d).
+Editor facility that helps you draw a 2D polygon used as resource for LightOccluder2D.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                                           | closed       | `true`                 |
-|----------------------------------------------------------------------------|----------------------------------------------------------|------------------------|
-| CullMode                               | cull_mode | `0`                    |
-| [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) | polygon     | `PackedVector2Array()` |
+| | | |
+|---|---|---|
+| bool | closed | `true` |
+| CullMode | cull_mode | `0` |
+| PackedVector2Array | polygon | `PackedVector2Array()` |
 
 ---
 
@@ -37,10 +38,10 @@ Culling is performed in the counterclockwise direction. See cull_mode.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **closed** = `true`
+bool **closed** = `true`
 
--  **set_closed**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_closed**()
+- void **set_closed**(value: bool)
+- bool **is_closed**()
 
 If `true`, closes the polygon. A closed OccluderPolygon2D occludes the light coming from any direction. An opened OccluderPolygon2D occludes the light only at its outline's direction.
 
@@ -48,18 +49,18 @@ If `true`, closes the polygon. A closed OccluderPolygon2D occludes the light com
 
 CullMode **cull_mode** = `0`
 
--  **set_cull_mode**(value: CullMode)
+- void **set_cull_mode**(value: CullMode)
 - CullMode **get_cull_mode**()
 
 The culling mode to use.
 
 ---
 
-[PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **polygon** = `PackedVector2Array()`
+PackedVector2Array **polygon** = `PackedVector2Array()`
 
--  **set_polygon**(value: [PackedVector2Array](class_packedvector2array.md#class-packedvector2array))
-- [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) **get_polygon**()
+- void **set_polygon**(value: PackedVector2Array)
+- PackedVector2Array **get_polygon**()
 
-A [Vector2](class_vector2.md#class-vector2) array with the index for polygon's vertices positions.
+A Vector2 array with the index for polygon's vertices positions.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedVector2Array](class_packedvector2array.md#class-packedvector2array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedVector2Array for more details.

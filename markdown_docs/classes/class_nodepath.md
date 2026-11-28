@@ -4,9 +4,9 @@ A pre-parsed scene tree path.
 
 ## Description
 
-The **NodePath** built-in [Variant](class_variant.md#class-variant) type represents a path to a node or property in a hierarchy of nodes. It is designed to be efficiently passed into many built-in methods (such as [Node.get_node()](class_node.md#class-node-method-get-node), [Object.set_indexed()](class_object.md#class-object-method-set-indexed), [Tween.tween_property()](class_tween.md#class-tween-method-tween-property), etc.) without a hard dependence on the node or property they point to.
+The **NodePath** built-in Variant type represents a path to a node or property in a hierarchy of nodes. It is designed to be efficiently passed into many built-in methods (such as Node.get_node(), Object.set_indexed(), Tween.tween_property(), etc.) without a hard dependence on the node or property they point to.
 
-A node path is represented as a [String](class_string.md#class-string) composed of slash-separated (`/`) node names and colon-separated (`:`) property names (also called "subnames"). Similar to a filesystem path, `".."` and `"."` are special node names. They refer to the parent node and the current node, respectively.
+A node path is represented as a String composed of slash-separated (`/`) node names and colon-separated (`:`) property names (also called "subnames"). Similar to a filesystem path, `".."` and `"."` are special node names. They refer to the parent node and the current node, respectively.
 
 The following examples are paths relative to the current node:
 
@@ -19,7 +19,7 @@ The following examples are paths relative to the current node:
 ^"../.." # Points to the grandparent node.
 ```
 
-A leading slash means the path is absolute, and begins from the [SceneTree](class_scenetree.md#class-scenetree):
+A leading slash means the path is absolute, and begins from the SceneTree:
 
 ```gdscript
 ^"/root"            # Points to the SceneTree's root Window.
@@ -36,18 +36,18 @@ Despite their name, node paths may also point to a property:
 ^"/root:size:x"        # Points to the root Window and its width.
 ```
 
-In some situations, it's possible to omit the leading `:` when pointing to an object's property. As an example, this is the case with [Object.set_indexed()](class_object.md#class-object-method-set-indexed) and [Tween.tween_property()](class_tween.md#class-tween-method-tween-property), as those methods call get_as_property_path() under the hood. However, it's generally recommended to keep the `:` prefix.
+In some situations, it's possible to omit the leading `:` when pointing to an object's property. As an example, this is the case with Object.set_indexed() and Tween.tween_property(), as those methods call get_as_property_path() under the hood. However, it's generally recommended to keep the `:` prefix.
 
 Node paths cannot check whether they are valid and may point to nodes or properties that do not exist. Their meaning depends entirely on the context in which they're used.
 
-You usually do not have to worry about the **NodePath** type, as strings are automatically converted to the type when necessary. There are still times when defining node paths is useful. For example, exported **NodePath** properties allow you to easily select any node within the currently edited scene. They are also automatically updated when moving, renaming or deleting nodes in the scene tree editor. See also [@GDScript.@export_node_path](class_@gdscript.md#class-gdscript-annotation-export-node-path).
+You usually do not have to worry about the **NodePath** type, as strings are automatically converted to the type when necessary. There are still times when defining node paths is useful. For example, exported **NodePath** properties allow you to easily select any node within the currently edited scene. They are also automatically updated when moving, renaming or deleting nodes in the scene tree editor. See also @GDScript.@export_node_path.
 
-See also [StringName](class_stringname.md#class-stringname), which is a similar type designed for optimized strings.
+See also StringName, which is a similar type designed for optimized strings.
 
 **Note:** In a boolean context, a **NodePath** will evaluate to `false` if it is empty (`NodePath("")`). Otherwise, a **NodePath** will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -55,31 +55,34 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Constructors
 
-| NodePath   | NodePath()                                             |
-|-------------------------------|------------------------------------------------------------------------------------------------|
-| NodePath   | NodePath(from: NodePath)            |
-| NodePath   | NodePath(from: [String](class_string.md#class-string)) |
+| | |
+|---|---|
+| NodePath | NodePath() |
+| NodePath | NodePath(from: NodePath) |
+| NodePath | NodePath(from: String) |
 
 ## Methods
 
-| NodePath                        | get_as_property_path()                                                        |
-|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
-| [StringName](class_stringname.md#class-stringname) | get_concatenated_names()                                                    |
-| [StringName](class_stringname.md#class-stringname) | get_concatenated_subnames()                                              |
-| [StringName](class_stringname.md#class-stringname) | get_name(idx: [int](class_int.md#class-int))                                              |
-| [int](class_int.md#class-int)                      | get_name_count()                                                                    |
-| [StringName](class_stringname.md#class-stringname) | get_subname(idx: [int](class_int.md#class-int))                                        |
-| [int](class_int.md#class-int)                      | get_subname_count()                                                              |
-| [int](class_int.md#class-int)                      | hash()                                                                                        |
-| [bool](class_bool.md#class-bool)                   | is_absolute()                                                                          |
-| [bool](class_bool.md#class-bool)                   | is_empty()                                                                                |
-| NodePath                        | slice(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647) |
+| | |
+|---|---|
+| NodePath | get_as_property_path() const |
+| StringName | get_concatenated_names() const |
+| StringName | get_concatenated_subnames() const |
+| StringName | get_name(idx: int) const |
+| int | get_name_count() const |
+| StringName | get_subname(idx: int) const |
+| int | get_subname_count() const |
+| int | hash() const |
+| bool | is_absolute() const |
+| bool | is_empty() const |
+| NodePath | slice(begin: int, end: int = 2147483647) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)   | operator !=(right: NodePath)   |
-|------------------------------------|--------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)   | operator ==(right: NodePath)    |
+| | |
+|---|---|
+| bool | operator !=(right: NodePath) |
+| bool | operator ==(right: NodePath) |
 
 ---
 
@@ -97,9 +100,9 @@ Constructs a **NodePath** as a copy of the given **NodePath**.
 
 ---
 
-NodePath **NodePath**(from: [String](class_string.md#class-string))
+NodePath **NodePath**(from: String)
 
-Constructs a **NodePath** from a [String](class_string.md#class-string). The created path is absolute if prefixed with a slash (see is_absolute()).
+Constructs a **NodePath** from a String. The created path is absolute if prefixed with a slash (see is_absolute()).
 
 The "subnames" optionally included after the path to the target node can point to properties, and can also be nested.
 
@@ -130,7 +133,7 @@ The following strings can be valid node paths:
 
 ## Method Descriptions
 
-NodePath **get_as_property_path**()
+NodePath **get_as_property_path**() const
 
 Returns a copy of this node path with a colon character (`:`) prefixed, transforming it to a pure property path with no node names (relative to the current node).
 
@@ -158,15 +161,15 @@ GD.Print(propertyPath); // Prints ":position:x"
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_concatenated_names**()
+StringName **get_concatenated_names**() const
 
-Returns all node names concatenated with a slash character (`/`) as a single [StringName](class_stringname.md#class-stringname).
+Returns all node names concatenated with a slash character (`/`) as a single StringName.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_concatenated_subnames**()
+StringName **get_concatenated_subnames**() const
 
-Returns all property subnames concatenated with a colon character (`:`) as a single [StringName](class_stringname.md#class-stringname).
+Returns all property subnames concatenated with a colon character (`:`) as a single StringName.
 
 GDScript
 
@@ -184,7 +187,7 @@ GD.Print(nodePath.GetConcatenatedSubnames()); // Prints "texture:resource_name"
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_name**(idx: [int](class_int.md#class-int))
+StringName **get_name**(idx: int) const
 
 Returns the node name indicated by `idx`, starting from 0. If `idx` is out of bounds, an error is generated. See also get_subname_count() and get_name_count().
 
@@ -208,7 +211,7 @@ GD.Print(spritePath.GetName(2)); // Prints "Sprite"
 
 ---
 
-[int](class_int.md#class-int) **get_name_count**()
+int **get_name_count**() const
 
 Returns the number of node names in the path. Property subnames are not included.
 
@@ -216,7 +219,7 @@ For example, `"../RigidBody2D/Sprite2D:texture"` contains 3 node names.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_subname**(idx: [int](class_int.md#class-int))
+StringName **get_subname**(idx: int) const
 
 Returns the property name indicated by `idx`, starting from 0. If `idx` is out of bounds, an error is generated. See also get_subname_count().
 
@@ -238,7 +241,7 @@ GD.Print(pathToName.GetSubname(1)); // Prints "resource_name"
 
 ---
 
-[int](class_int.md#class-int) **get_subname_count**()
+int **get_subname_count**() const
 
 Returns the number of property names ("subnames") in the path. Each subname in the node path is listed after a colon character (`:`).
 
@@ -246,7 +249,7 @@ For example, `"Level/RigidBody2D/Sprite2D:texture:resource_name"` contains 2 sub
 
 ---
 
-[int](class_int.md#class-int) **hash**()
+int **hash**() const
 
 Returns the 32-bit hash value representing the node path's contents.
 
@@ -254,19 +257,19 @@ Returns the 32-bit hash value representing the node path's contents.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_absolute**()
+bool **is_absolute**() const
 
-Returns `true` if the node path is absolute. Unlike a relative path, an absolute path is represented by a leading slash character (`/`) and always begins from the [SceneTree](class_scenetree.md#class-scenetree). It can be used to reliably access nodes from the root node (e.g. `"/root/Global"` if an autoload named "Global" exists).
-
----
-
-[bool](class_bool.md#class-bool) **is_empty**()
-
-Returns `true` if the node path has been constructed from an empty [String](class_string.md#class-string) (`""`).
+Returns `true` if the node path is absolute. Unlike a relative path, an absolute path is represented by a leading slash character (`/`) and always begins from the SceneTree. It can be used to reliably access nodes from the root node (e.g. `"/root/Global"` if an autoload named "Global" exists).
 
 ---
 
-NodePath **slice**(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647)
+bool **is_empty**() const
+
+Returns `true` if the node path has been constructed from an empty String (`""`).
+
+---
+
+NodePath **slice**(begin: int, end: int = 2147483647) const
 
 Returns the slice of the **NodePath**, from `begin` (inclusive) to `end` (exclusive), as a new **NodePath**.
 
@@ -278,12 +281,12 @@ If either `begin` or `end` are negative, they will be relative to the end of the
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: NodePath)
+bool **operator !=**(right: NodePath)
 
 Returns `true` if two node paths are not equal.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: NodePath)
+bool **operator ==**(right: NodePath)
 
 Returns `true` if two node paths are equal, that is, they are composed of the same node names and subnames in the same order.

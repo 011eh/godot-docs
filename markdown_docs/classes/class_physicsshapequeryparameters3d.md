@@ -1,101 +1,102 @@
 # PhysicsShapeQueryParameters3D
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Provides parameters for [PhysicsDirectSpaceState3D](class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d)'s methods.
+Provides parameters for PhysicsDirectSpaceState3D's methods.
 
 ## Description
 
-By changing various properties of this object, such as the shape, you can configure the parameters for [PhysicsDirectSpaceState3D](class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d)'s methods.
+By changing various properties of this object, such as the shape, you can configure the parameters for PhysicsDirectSpaceState3D's methods.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                                   | collide_with_areas   | `false`                                           |
-|--------------------------------------------------------------------|------------------------------------------------------------------------------------------|---------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                   | collide_with_bodies | `true`                                            |
-| [int](class_int.md#class-int)                                      | collision_mask           | `4294967295`                                      |
-| [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] | exclude                         | `[]`                                              |
-| [float](class_float.md#class-float)                                | margin                           | `0.0`                                             |
-| [Vector3](class_vector3.md#class-vector3)                          | motion                           | `Vector3(0, 0, 0)`                                |
-| [Resource](class_resource.md#class-resource)                       | shape                             |                                                   |
-| [RID](class_rid.md#class-rid)                                      | shape_rid                     | `RID()`                                           |
-| [Transform3D](class_transform3d.md#class-transform3d)              | transform                     | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
+| | | |
+|---|---|---|
+| bool | collide_with_areas | `false` |
+| bool | collide_with_bodies | `true` |
+| int | collision_mask | `4294967295` |
+| Array[RID] | exclude | `[]` |
+| float | margin | `0.0` |
+| Vector3 | motion | `Vector3(0, 0, 0)` |
+| Resource | shape | |
+| RID | shape_rid | `RID()` |
+| Transform3D | transform | `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **collide_with_areas** = `false`
+bool **collide_with_areas** = `false`
 
--  **set_collide_with_areas**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_collide_with_areas_enabled**()
+- void **set_collide_with_areas**(value: bool)
+- bool **is_collide_with_areas_enabled**()
 
-If `true`, the query will take [Area3D](class_area3d.md#class-area3d)s into account.
-
----
-
-[bool](class_bool.md#class-bool) **collide_with_bodies** = `true`
-
--  **set_collide_with_bodies**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_collide_with_bodies_enabled**()
-
-If `true`, the query will take [PhysicsBody3D](class_physicsbody3d.md#class-physicsbody3d)s into account.
+If `true`, the query will take Area3Ds into account.
 
 ---
 
-[int](class_int.md#class-int) **collision_mask** = `4294967295`
+bool **collide_with_bodies** = `true`
 
--  **set_collision_mask**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_collision_mask**()
+- void **set_collide_with_bodies**(value: bool)
+- bool **is_collide_with_bodies_enabled**()
+
+If `true`, the query will take PhysicsBody3Ds into account.
+
+---
+
+int **collision_mask** = `4294967295`
+
+- void **set_collision_mask**(value: int)
+- int **get_collision_mask**()
 
 The physics layers the query will detect (as a bitmask). By default, all collision layers are detected. See [Collision layers and masks](../tutorials/physics/physics_introduction.html#collision-layers-and-masks) in the documentation for more information.
 
 ---
 
-[Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] **exclude** = `[]`
+Array[RID] **exclude** = `[]`
 
--  **set_exclude**(value: [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)])
-- [Array](class_array.md#class-array)[[RID](class_rid.md#class-rid)] **get_exclude**()
+- void **set_exclude**(value: Array[RID])
+- Array[RID] **get_exclude**()
 
-The list of object [RID](class_rid.md#class-rid)s that will be excluded from collisions. Use [CollisionObject3D.get_rid()](class_collisionobject3d.md#class-collisionobject3d-method-get-rid) to get the [RID](class_rid.md#class-rid) associated with a [CollisionObject3D](class_collisionobject3d.md#class-collisionobject3d)-derived node.
+The list of object RIDs that will be excluded from collisions. Use CollisionObject3D.get_rid() to get the RID associated with a CollisionObject3D-derived node.
 
 **Note:** The returned array is copied and any changes to it will not update the original property value. To update the value you need to modify the returned array, and then assign it to the property again.
 
 ---
 
-[float](class_float.md#class-float) **margin** = `0.0`
+float **margin** = `0.0`
 
--  **set_margin**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_margin**()
+- void **set_margin**(value: float)
+- float **get_margin**()
 
 The collision margin for the shape.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **motion** = `Vector3(0, 0, 0)`
+Vector3 **motion** = `Vector3(0, 0, 0)`
 
--  **set_motion**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_motion**()
+- void **set_motion**(value: Vector3)
+- Vector3 **get_motion**()
 
 The motion of the shape being queried for.
 
 ---
 
-[Resource](class_resource.md#class-resource) **shape**
+Resource **shape**
 
--  **set_shape**(value: [Resource](class_resource.md#class-resource))
-- [Resource](class_resource.md#class-resource) **get_shape**()
+- void **set_shape**(value: Resource)
+- Resource **get_shape**()
 
-The [Shape3D](class_shape3d.md#class-shape3d) that will be used for collision/intersection queries. This stores the actual reference which avoids the shape to be released while being used for queries, so always prefer using this over shape_rid.
+The Shape3D that will be used for collision/intersection queries. This stores the actual reference which avoids the shape to be released while being used for queries, so always prefer using this over shape_rid.
 
 ---
 
-[RID](class_rid.md#class-rid) **shape_rid** = `RID()`
+RID **shape_rid** = `RID()`
 
--  **set_shape_rid**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_shape_rid**()
+- void **set_shape_rid**(value: RID)
+- RID **get_shape_rid**()
 
-The queried shape's [RID](class_rid.md#class-rid) that will be used for collision/intersection queries. Use this over shape if you want to optimize for performance using the Servers API:
+The queried shape's RID that will be used for collision/intersection queries. Use this over shape if you want to optimize for performance using the Servers API:
 
 GDScript
 
@@ -131,9 +132,9 @@ PhysicsServer3D.FreeRid(shapeRid);
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **transform** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
+Transform3D **transform** = `Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)`
 
--  **set_transform**(value: [Transform3D](class_transform3d.md#class-transform3d))
-- [Transform3D](class_transform3d.md#class-transform3d) **get_transform**()
+- void **set_transform**(value: Transform3D)
+- Transform3D **get_transform**()
 
 The queried shape's transform matrix.

@@ -2,11 +2,11 @@
 
 #### NOTE
 This tutorial refers to instancing scenes in the editor. To learn how
-to instance scenes from code, see [Nodes and scene instances](../../tutorials/scripting/nodes_and_scene_instances.md#doc-nodes-and-scene-instances).
+to instance scenes from code, see [Nodes and scene instances](../../tutorials/scripting/nodes_and_scene_instances.md).
 
 Godot's approach to *instancing* described below should not be confused with
 hardware instancing that can be used to render large amounts of similar
-objects quickly. See [Optimization using MultiMeshes](../../tutorials/performance/using_multimesh.md#doc-using-multimesh) instead.
+objects quickly. See [Optimization using MultiMeshes](../../tutorials/performance/using_multimesh.md) instead.
 
 In the previous part, we saw that a scene is a collection of nodes organized in
 a tree structure, with a single node as its root. You can split your project
@@ -18,17 +18,17 @@ You can create as many scenes as you'd like and save them as files with the
 the previous lesson was an example. We call those files "Packed Scenes" as they
 pack information about your scene's content.
 
-Here's an example of a ball. It's composed of a [RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d) node as its root named Ball, which allows the ball to fall
-and bounce on walls, a [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d) node, and a
-[CollisionShape2D](../../classes/class_collisionshape2d.md#class-collisionshape2d).
+Here's an example of a ball. It's composed of a RigidBody2D node as its root named Ball, which allows the ball to fall
+and bounce on walls, a Sprite2D node, and a
+CollisionShape2D.
 
-![image](img/instancing_ball_scene.webp)
+![](img/instancing_ball_scene.webp)
 
 Once you have saved a scene, it works as a blueprint: you can reproduce it in other
 scenes as many times as you'd like. Replicating an object from a template like
 this is called **instancing**.
 
-![image](img/instancing_ball_instances_example.webp)
+![](img/instancing_ball_instances_example.webp)
 
 As we mentioned in the previous part, instanced scenes behave like a node: the
 editor hides their content by default. When you instance the Ball, you only see
@@ -51,16 +51,16 @@ opened, click on Project > Quit to Project List (`Ctrl + Shift + Q`, `Ctrl + Opt
 
 In the Project Manager, click the Import button to import the project.
 
-![image](img/instancing_import_button.webp)
+![](img/instancing_import_button.webp)
 
 In the pop-up that appears navigate to the folder you extracted.
 Double-click the `project.godot` file to open it.
 
-![image](img/instancing_import_project_file.webp)
+![](img/instancing_import_project_file.webp)
 
 Finally, click the Import button.
 
-![image](img/instancing_import_and_edit_button.webp)
+![](img/instancing_import_and_edit_button.webp)
 
 A window notifying you that the project was last opened in an older Godot version
 may appear. That's not an issue. Click OK to open the project.
@@ -69,25 +69,25 @@ The project contains two packed scenes: `main.tscn`, containing walls against
 which the ball collides, and `ball.tscn`. The Main scene should open
 automatically. If you're seeing an empty 3D scene instead of the main scene, click the 2D button at the top of the screen.
 
-![image](img/instancing_2d_scene_select.webp)![image](img/instancing_main_scene.webp)
+![](img/instancing_2d_scene_select.webp)![](img/instancing_main_scene.webp)
 
 Let's add a ball as a child of the Main node. In the Scene dock, select the Main
 node. Then, click the link icon at the top of the scene dock. This button allows
 you to add an instance of a scene as a child of the currently selected node.
 
-![image](img/instancing_scene_link_button.webp)
+![](img/instancing_scene_link_button.webp)
 
 Double-click the ball scene to instance it.
 
-![image](img/instancing_instance_child_window.webp)
+![](img/instancing_instance_child_window.webp)
 
 The ball appears in the top-left corner of the viewport.
 
-![image](img/instancing_ball_instanced.webp)
+![](img/instancing_ball_instanced.webp)
 
 Click on it and drag it towards the center of the view.
 
-![image](img/instancing_ball_moved.webp)
+![](img/instancing_ball_moved.webp)
 
 Play the game by pressing `F5` (`Cmd + B` on macOS). You should see it fall.
 
@@ -95,11 +95,11 @@ Now, we want to create more instances of the Ball node. With the ball still
 selected, press `Ctrl + D` (`Cmd + D` on macOS) to call the duplicate
 command. Click and drag to move the new ball to a different location.
 
-![image](img/instancing_ball_duplicated.webp)
+![](img/instancing_ball_duplicated.webp)
 
 You can repeat this process until you have several in the scene.
 
-![image](img/instancing_main_scene_with_balls.webp)
+![](img/instancing_main_scene_with_balls.webp)
 
 Play the game again. You should now see every ball fall independently from one
 another. This is what instances do. Each is an independent reproduction of a
@@ -121,17 +121,17 @@ corresponding packed scene.
 
 Let's try this. Double-click `ball.tscn` in the FileSystem to open it.
 
-![image](img/instancing_ball_scene_open.webp)
+![](img/instancing_ball_scene_open.webp)
 
 In the Scene dock on the left, select the Ball node. Then, in the Inspector on the
 right, click on the PhysicsMaterial property to expand it.
 
-![image](img/instancing_physics_material_expand.webp)
+![](img/instancing_physics_material_expand.webp)
 
 Set its Bounce property to `0.5` by clicking on the number field, typing `0.5`,
 and pressing `Enter`.
 
-![image](img/instancing_property_bounce_updated.webp)
+![](img/instancing_property_bounce_updated.webp)
 
 Play the game by pressing `F5` (`Cmd + B` on macOS) and notice how all balls now bounce a lot
 more. As the Ball scene is a template for all instances, modifying it and saving
@@ -140,16 +140,16 @@ causes all instances to update accordingly.
 Let's now adjust an individual instance. Head back to the Main scene by clicking
 on the corresponding tab above the viewport.
 
-![image](img/instancing_scene_tabs.webp)
+![](img/instancing_scene_tabs.webp)
 
 Select one of the instanced Ball nodes and, in the Inspector, set its
 Gravity Scale value to `10`.
 
-![image](img/instancing_property_gravity_scale.webp)
+![](img/instancing_property_gravity_scale.webp)
 
 A grey "revert" button appears next to the adjusted property.
 
-![image](img/instancing_property_revert_icon.webp)
+![](img/instancing_property_revert_icon.webp)
 
 This icon indicates you are overriding a value from the source packed scene.
 Even if you modify the property in the original scene, the value override will
@@ -182,7 +182,7 @@ and structure your code around them.
 
 For example, you could break down a shooter game like so:
 
-![image](img/instancing_diagram_shooter.png)
+![](img/instancing_diagram_shooter.png)
 
 You can come up with a diagram like this for almost any type of game. Each
 rectangle represents an entity that's visible in the game from the player's
@@ -201,7 +201,7 @@ scene instantiation means you need little other architectural code.
 Here's the example of a scene diagram for an open-world game with tons of assets
 and nested elements:
 
-![image](img/instancing_diagram_open_world.png)
+![](img/instancing_diagram_open_world.png)
 
 Imagine we started by creating the room. We could make a couple of different
 room scenes, with unique arrangements of furniture in them. Later, we could make

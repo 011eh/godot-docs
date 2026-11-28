@@ -14,12 +14,12 @@ and to reload changes to your scenes or your code while the game is running.
 ## Output Panel
 
 The output panel allows you to see text printed by the project, but also by the editor (e.g. from `@tool` scripts).
-You can find information about in [Output panel](output_panel.md#doc-output-panel).
+You can find information about in [Output panel](output_panel.md).
 
 ## Debugger Panel
 
 Many of Godot's debugging tools are part of the Debugger panel, which you can
-find information about in [Debugger panel](debugger_panel.md#doc-debugger-panel).
+find information about in [Debugger panel](debugger_panel.md).
 
 ## Debug menu options
 
@@ -28,7 +28,7 @@ your game in the editor, which can help you in debugging your game.
 
 You can find these options in the **Debug** editor menu.
 
-![image](img/overview_debug.webp)
+![](img/overview_debug.webp)
 
 Here are the descriptions of the options:
 
@@ -101,7 +101,7 @@ This opens a dialog allowing you to tell Godot to run multiple instances of the
 game at once, and to specify the command line arguments for each instance. This
 is especially useful when building and debugging multiplayer games.
 
-![image](img/customize_run_instances.webp)
+![](img/customize_run_instances.webp)
 
 #### Enable Multiple Instances
 
@@ -120,6 +120,10 @@ when you Run Project, unless you select "Enabled" under "Override Main Run Args"
 for a specific instance.
 
 Note that these arguments are space-separated.
+
+#### TIP
+These arguments can be accessed in your script by using
+get_cmdline_args.
 
 #### WARNING
 Even if you uncheck "Enable Multiple Instances" these arguments will be
@@ -155,7 +159,7 @@ Tags" unless you select "Enabled" under "Override Main Tags".
 
 #### WARNING
 If you want to pass "User" arguments, that can be accessed with
-[get_cmdline_user_args](../../../classes/class_os.md#class-os-method-get-cmdline-user-args) then you
+get_cmdline_user_args then you
 must prefix them with two dashes **and a space** like -- one two three.
 
 Be aware that these dashes will apply to arguments added later in the
@@ -173,7 +177,20 @@ The script editor has its own set of debug tools for use with breakpoints and
 two options. The breakpoint tools can also be found in the **Debugger** tab
 of the debugger.
 
-![image](img/overview_script_editor.webp)
+#### TIP
+You can create a breakpoint by clicking the gutter in the left of the script
+editor (on the left of the line numbers). When hovering this gutter, you
+will see a transparent red dot appearing, which turns into an opaque red dot
+after the breakpoint is placed by clicking. Click the red dot again to
+remove the breakpoint. Breakpoints created this way persist across editor
+restarts, even if the script wasn't saved when exiting the editor.
+
+You can also use the `breakpoint` keyword in GDScript to create a
+breakpoint that is stored in the script itself. Unlike breakpoints created by
+clicking in the gutter, this keyword-based breakpoint is persistent across
+different machines when using version control.
+
+![](img/overview_script_editor.webp)
 
 The **Break** button causes a break in the script like a breakpoint would.
 **Continue** makes the game continue after pausing at a breakpoint.
@@ -206,7 +223,7 @@ These settings allow you to log console output and error messages to files.
 
 These settings allow you to toggle specific GDScript warnings, such as for
 unused variables. You can also turn off warnings completely. See
-[GDScript warning system](../gdscript/warning_system.md#doc-gdscript-warning-system) for more information.
+[GDScript warning system](../gdscript/warning_system.md) for more information.
 
 ### Shader Language
 
@@ -228,7 +245,7 @@ When running a game in the editor two options appear at the top of the **Scene**
 dock, **Remote** and **Local**. While using **Remote** you can inspect or change
 the nodes' parameters in the running project.
 
-![image](img/overview_remote.webp)
+![](img/overview_remote.webp)
 
 #### NOTE
 Some editor settings related to debugging can be found inside

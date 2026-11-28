@@ -1,14 +1,14 @@
 # PanelContainer
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [OpenXRBindingModifierEditor](class_openxrbindingmodifiereditor.md#class-openxrbindingmodifiereditor), [ScriptEditor](class_scripteditor.md#class-scripteditor)
+**Inherited By:** OpenXRBindingModifierEditor, ScriptEditor
 
-A container that keeps its child controls within the area of a [StyleBox](class_stylebox.md#class-stylebox).
+A container that keeps its child controls within the area of a StyleBox.
 
 ## Description
 
-A container that keeps its child controls within the area of a [StyleBox](class_stylebox.md#class-stylebox). Useful for giving controls an outline.
+A container that keeps its child controls within the area of a StyleBox. Useful for giving controls an outline.
 
 ## Tutorials
 
@@ -17,18 +17,20 @@ A container that keeps its child controls within the area of a [StyleBox](class_
 
 ## Properties
 
-| [MouseFilter](class_control.md#enum-control-mousefilter)   | mouse_filter   | `0` (overrides [Control](class_control.md#class-control-property-mouse-filter))   |
-|------------------------------------------------------------|----------------|-----------------------------------------------------------------------------------|
+| | | |
+|---|---|---|
+| MouseFilter | mouse_filter | `0` (overrides Control) |
 
 ## Theme Properties
 
-| [StyleBox](class_stylebox.md#class-stylebox)   | panel   |
-|------------------------------------------------|----------------------------------------------------|
+| | |
+|---|---|
+| StyleBox | panel |
 
 ---
 
 ## Theme Property Descriptions
 
-[StyleBox](class_stylebox.md#class-stylebox) **panel**
+StyleBox **panel**
 
 The style of **PanelContainer**'s background.

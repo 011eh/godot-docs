@@ -9,7 +9,7 @@ To obtain a 2D path, use `NavigationServer2D.map_get_path(map, from, to, optimiz
 
 To obtain a 3D path, use `NavigationServer3D.map_get_path(map, from, to, optimize, navigation_layers)`.
 
-For more customizable navigation path queries that require additional setup see [Using NavigationPathQueryObjects](navigation_using_navigationpathqueryobjects.md#doc-navigation-using-navigationpathqueryobjects).
+For more customizable navigation path queries that require additional setup see [Using NavigationPathQueryObjects](navigation_using_navigationpathqueryobjects.md).
 
 One of the required parameters for the query is the RID of the navigation map.
 Each game world has a default navigation map automatically created.

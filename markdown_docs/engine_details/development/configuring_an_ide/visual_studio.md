@@ -8,7 +8,7 @@ control and more.
 #### NOTE
 This documentation is for contributions to the game engine, and not using
 Visual Studio as a C# editor. To code C# in an external editor, see
-[the C# guide to configure an external editor](../../../tutorials/scripting/c_sharp/c_sharp_basics.md#doc-c-sharp-setup-external-editor).
+[the C# guide to configure an external editor](../../../tutorials/scripting/c_sharp/c_sharp_basics.md).
 
 ## Importing the project
 
@@ -30,7 +30,7 @@ with the solution file, it can be generated using SCons.
 Visual Studio must be configured with the C++ package. It can be selected
 in the installer:
 
-![image](img/vs_1_install_cpp_package.png)
+![](img/vs_1_install_cpp_package.png)
 
 ## Debugging the project
 
@@ -46,16 +46,16 @@ Project Manager opens a project, the initial process is terminated and the debug
 - To configure the launch options to use with the debugger use **Project > Properties**
   from the top menu:
 
-![image](img/vs_2_project_properties.png)
+![](img/vs_2_project_properties.png)
 - Open the **Debugging** section and under **Command Arguments** add two new arguments:
   the `-e` flag opens the editor instead of the Project Manager, and the `--path` argument
   tells the executable to open the specified project (must be provided as an *absolute* path
   to the project root, not the `project.godot` file; if the path contains spaces be sure to pass it inside double quotation marks).
 
-![image](img/vs_3_debug_command_line.webp)
+![](img/vs_3_debug_command_line.webp)
 
 To learn more about command line arguments, refer to the
-[command line tutorial](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial).
+[command line tutorial](../../../tutorials/editor/command_line_tutorial.md).
 
 Even if you start the project without a debugger attached it can still be connected to the running
 process using **Debug > Attach to Process...** menu.
@@ -63,7 +63,7 @@ process using **Debug > Attach to Process...** menu.
 To check that everything is working, put a breakpoint in `main.cpp` and press `F5` to
 start debugging.
 
-![image](img/vs_4_debugging_main.png)
+![](img/vs_4_debugging_main.png)
 
 If you run into any issues, ask for help in one of
 [Godot's community channels](https://godotengine.org/community).

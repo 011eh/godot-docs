@@ -1,87 +1,88 @@
 # AccessibilityServer
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 A server interface for screen reader support.
 
 ## Methods
 
-| [RID](class_rid.md#class-rid)             | create_element(window_id: [int](class_int.md#class-int), role: AccessibilityRole)                                                                                                                                                             |
-|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [RID](class_rid.md#class-rid)             | create_sub_element(parent_rid: [RID](class_rid.md#class-rid), role: AccessibilityRole, insert_pos: [int](class_int.md#class-int) = -1)                                                                                                    |
-| [RID](class_rid.md#class-rid)             | create_sub_text_edit_elements(parent_rid: [RID](class_rid.md#class-rid), shaped_text: [RID](class_rid.md#class-rid), min_height: [float](class_float.md#class-float), insert_pos: [int](class_int.md#class-int) = -1, is_last_line: [bool](class_bool.md#class-bool) = false) |
-| [Variant](class_variant.md#class-variant) | element_get_meta(id: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                        |
-|                                           | element_set_meta(id: [RID](class_rid.md#class-rid), meta: [Variant](class_variant.md#class-variant))                                                                                                                                                                                       |
-|                                           | free_element(id: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                |
-| [RID](class_rid.md#class-rid)             | get_window_root(window_id: [int](class_int.md#class-int))                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)          | has_element(id: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)          | is_supported()                                                                                                                                                                                                                                                                                 |
-|                                           | set_window_focused(window_id: [int](class_int.md#class-int), focused: [bool](class_bool.md#class-bool))                                                                                                                                                                                  |
-|                                           | set_window_rect(window_id: [int](class_int.md#class-int), rect_out: [Rect2](class_rect2.md#class-rect2), rect_in: [Rect2](class_rect2.md#class-rect2))                                                                                                                                      |
-|                                           | update_add_action(id: [RID](class_rid.md#class-rid), action: AccessibilityAction, callable: [Callable](class_callable.md#class-callable))                                                                                                |
-|                                           | update_add_child(id: [RID](class_rid.md#class-rid), child_id: [RID](class_rid.md#class-rid))                                                                                                                                                                                               |
-|                                           | update_add_custom_action(id: [RID](class_rid.md#class-rid), action_id: [int](class_int.md#class-int), action_description: [String](class_string.md#class-string))                                                                                                                  |
-|                                           | update_add_related_controls(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))                                                                                                                                                                       |
-|                                           | update_add_related_described_by(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))                                                                                                                                                               |
-|                                           | update_add_related_details(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))                                                                                                                                                                         |
-|                                           | update_add_related_flow_to(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))                                                                                                                                                                         |
-|                                           | update_add_related_labeled_by(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))                                                                                                                                                                   |
-|                                           | update_add_related_radio_group(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))                                                                                                                                                                 |
-|                                           | update_set_active_descendant(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))                                                                                                                                                                       |
-|                                           | update_set_background_color(id: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color))                                                                                                                                                                      |
-|                                           | update_set_bounds(id: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2))                                                                                                                                                                                           |
-|                                           | update_set_braille_label(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))                                                                                                                                                                          |
-|                                           | update_set_braille_role_description(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))                                                                                                                                             |
-|                                           | update_set_checked(id: [RID](class_rid.md#class-rid), checekd: [bool](class_bool.md#class-bool))                                                                                                                                                                                         |
-|                                           | update_set_classname(id: [RID](class_rid.md#class-rid), classname: [String](class_string.md#class-string))                                                                                                                                                                             |
-|                                           | update_set_color_value(id: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color))                                                                                                                                                                                |
-|                                           | update_set_description(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))                                                                                                                                                                       |
-|                                           | update_set_error_message(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))                                                                                                                                                                               |
-|                                           | update_set_extra_info(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))                                                                                                                                                                                |
-|                                           | update_set_flag(id: [RID](class_rid.md#class-rid), flag: AccessibilityFlags, value: [bool](class_bool.md#class-bool))                                                                                                                       |
-|                                           | update_set_focus(id: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                        |
-|                                           | update_set_foreground_color(id: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color))                                                                                                                                                                      |
-|                                           | update_set_in_page_link_target(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))                                                                                                                                                                   |
-|                                           | update_set_language(id: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))                                                                                                                                                                                |
-|                                           | update_set_list_item_count(id: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))                                                                                                                                                                               |
-|                                           | update_set_list_item_expanded(id: [RID](class_rid.md#class-rid), expanded: [bool](class_bool.md#class-bool))                                                                                                                                                                  |
-|                                           | update_set_list_item_index(id: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                              |
-|                                           | update_set_list_item_level(id: [RID](class_rid.md#class-rid), level: [int](class_int.md#class-int))                                                                                                                                                                              |
-|                                           | update_set_list_item_selected(id: [RID](class_rid.md#class-rid), selected: [bool](class_bool.md#class-bool))                                                                                                                                                                  |
-|                                           | update_set_list_orientation(id: [RID](class_rid.md#class-rid), vertical: [bool](class_bool.md#class-bool))                                                                                                                                                                      |
-|                                           | update_set_live(id: [RID](class_rid.md#class-rid), live: AccessibilityLiveMode)                                                                                                                                                          |
-|                                           | update_set_member_of(id: [RID](class_rid.md#class-rid), group_id: [RID](class_rid.md#class-rid))                                                                                                                                                                                       |
-|                                           | update_set_name(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))                                                                                                                                                                                            |
-|                                           | update_set_next_on_line(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))                                                                                                                                                                                 |
-|                                           | update_set_num_jump(id: [RID](class_rid.md#class-rid), jump: [float](class_float.md#class-float))                                                                                                                                                                                       |
-|                                           | update_set_num_range(id: [RID](class_rid.md#class-rid), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))                                                                                                                                            |
-|                                           | update_set_num_step(id: [RID](class_rid.md#class-rid), step: [float](class_float.md#class-float))                                                                                                                                                                                       |
-|                                           | update_set_num_value(id: [RID](class_rid.md#class-rid), position: [float](class_float.md#class-float))                                                                                                                                                                                 |
-|                                           | update_set_placeholder(id: [RID](class_rid.md#class-rid), placeholder: [String](class_string.md#class-string))                                                                                                                                                                       |
-|                                           | update_set_popup_type(id: [RID](class_rid.md#class-rid), popup: AccessibilityPopupType)                                                                                                                                           |
-|                                           | update_set_previous_on_line(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))                                                                                                                                                                         |
-|                                           | update_set_role(id: [RID](class_rid.md#class-rid), role: AccessibilityRole)                                                                                                                                                                  |
-|                                           | update_set_role_description(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))                                                                                                                                                             |
-|                                           | update_set_scroll_x(id: [RID](class_rid.md#class-rid), position: [float](class_float.md#class-float))                                                                                                                                                                                   |
-|                                           | update_set_scroll_x_range(id: [RID](class_rid.md#class-rid), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))                                                                                                                                  |
-|                                           | update_set_scroll_y(id: [RID](class_rid.md#class-rid), position: [float](class_float.md#class-float))                                                                                                                                                                                   |
-|                                           | update_set_scroll_y_range(id: [RID](class_rid.md#class-rid), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))                                                                                                                                  |
-|                                           | update_set_shortcut(id: [RID](class_rid.md#class-rid), shortcut: [String](class_string.md#class-string))                                                                                                                                                                                |
-|                                           | update_set_state_description(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))                                                                                                                                                           |
-|                                           | update_set_table_cell_position(id: [RID](class_rid.md#class-rid), row_index: [int](class_int.md#class-int), column_index: [int](class_int.md#class-int))                                                                                                                     |
-|                                           | update_set_table_cell_span(id: [RID](class_rid.md#class-rid), row_span: [int](class_int.md#class-int), column_span: [int](class_int.md#class-int))                                                                                                                               |
-|                                           | update_set_table_column_count(id: [RID](class_rid.md#class-rid), count: [int](class_int.md#class-int))                                                                                                                                                                        |
-|                                           | update_set_table_column_index(id: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                        |
-|                                           | update_set_table_row_count(id: [RID](class_rid.md#class-rid), count: [int](class_int.md#class-int))                                                                                                                                                                              |
-|                                           | update_set_table_row_index(id: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))                                                                                                                                                                              |
-|                                           | update_set_text_align(id: [RID](class_rid.md#class-rid), align: [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment))                                                                                                                                    |
-|                                           | update_set_text_decorations(id: [RID](class_rid.md#class-rid), underline: [bool](class_bool.md#class-bool), strikethrough: [bool](class_bool.md#class-bool), overline: [bool](class_bool.md#class-bool), color: [Color](class_color.md#class-color) = Color(0, 0, 0, 1))        |
-|                                           | update_set_text_orientation(id: [RID](class_rid.md#class-rid), vertical: [bool](class_bool.md#class-bool))                                                                                                                                                                      |
-|                                           | update_set_text_selection(id: [RID](class_rid.md#class-rid), text_start_id: [RID](class_rid.md#class-rid), start_char: [int](class_int.md#class-int), text_end_id: [RID](class_rid.md#class-rid), end_char: [int](class_int.md#class-int))                                        |
-|                                           | update_set_tooltip(id: [RID](class_rid.md#class-rid), tooltip: [String](class_string.md#class-string))                                                                                                                                                                                   |
-|                                           | update_set_transform(id: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d))                                                                                                                                                              |
-|                                           | update_set_url(id: [RID](class_rid.md#class-rid), url: [String](class_string.md#class-string))                                                                                                                                                                                               |
-|                                           | update_set_value(id: [RID](class_rid.md#class-rid), value: [String](class_string.md#class-string))                                                                                                                                                                                         |
+| | |
+|---|---|
+| RID | create_element(window_id: int, role: AccessibilityRole) |
+| RID | create_sub_element(parent_rid: RID, role: AccessibilityRole, insert_pos: int = -1) |
+| RID | create_sub_text_edit_elements(parent_rid: RID, shaped_text: RID, min_height: float, insert_pos: int = -1, is_last_line: bool = false) |
+| Variant | element_get_meta(id: RID) const |
+| void | element_set_meta(id: RID, meta: Variant) |
+| void | free_element(id: RID) |
+| RID | get_window_root(window_id: int) const |
+| bool | has_element(id: RID) const |
+| bool | is_supported() const |
+| void | set_window_focused(window_id: int, focused: bool) |
+| void | set_window_rect(window_id: int, rect_out: Rect2, rect_in: Rect2) |
+| void | update_add_action(id: RID, action: AccessibilityAction, callable: Callable) |
+| void | update_add_child(id: RID, child_id: RID) |
+| void | update_add_custom_action(id: RID, action_id: int, action_description: String) |
+| void | update_add_related_controls(id: RID, related_id: RID) |
+| void | update_add_related_described_by(id: RID, related_id: RID) |
+| void | update_add_related_details(id: RID, related_id: RID) |
+| void | update_add_related_flow_to(id: RID, related_id: RID) |
+| void | update_add_related_labeled_by(id: RID, related_id: RID) |
+| void | update_add_related_radio_group(id: RID, related_id: RID) |
+| void | update_set_active_descendant(id: RID, other_id: RID) |
+| void | update_set_background_color(id: RID, color: Color) |
+| void | update_set_bounds(id: RID, rect: Rect2) |
+| void | update_set_braille_label(id: RID, name: String) |
+| void | update_set_braille_role_description(id: RID, description: String) |
+| void | update_set_checked(id: RID, checekd: bool) |
+| void | update_set_classname(id: RID, classname: String) |
+| void | update_set_color_value(id: RID, color: Color) |
+| void | update_set_description(id: RID, description: String) |
+| void | update_set_error_message(id: RID, other_id: RID) |
+| void | update_set_extra_info(id: RID, name: String) |
+| void | update_set_flag(id: RID, flag: AccessibilityFlags, value: bool) |
+| void | update_set_focus(id: RID) |
+| void | update_set_foreground_color(id: RID, color: Color) |
+| void | update_set_in_page_link_target(id: RID, other_id: RID) |
+| void | update_set_language(id: RID, language: String) |
+| void | update_set_list_item_count(id: RID, size: int) |
+| void | update_set_list_item_expanded(id: RID, expanded: bool) |
+| void | update_set_list_item_index(id: RID, index: int) |
+| void | update_set_list_item_level(id: RID, level: int) |
+| void | update_set_list_item_selected(id: RID, selected: bool) |
+| void | update_set_list_orientation(id: RID, vertical: bool) |
+| void | update_set_live(id: RID, live: AccessibilityLiveMode) |
+| void | update_set_member_of(id: RID, group_id: RID) |
+| void | update_set_name(id: RID, name: String) |
+| void | update_set_next_on_line(id: RID, other_id: RID) |
+| void | update_set_num_jump(id: RID, jump: float) |
+| void | update_set_num_range(id: RID, min: float, max: float) |
+| void | update_set_num_step(id: RID, step: float) |
+| void | update_set_num_value(id: RID, position: float) |
+| void | update_set_placeholder(id: RID, placeholder: String) |
+| void | update_set_popup_type(id: RID, popup: AccessibilityPopupType) |
+| void | update_set_previous_on_line(id: RID, other_id: RID) |
+| void | update_set_role(id: RID, role: AccessibilityRole) |
+| void | update_set_role_description(id: RID, description: String) |
+| void | update_set_scroll_x(id: RID, position: float) |
+| void | update_set_scroll_x_range(id: RID, min: float, max: float) |
+| void | update_set_scroll_y(id: RID, position: float) |
+| void | update_set_scroll_y_range(id: RID, min: float, max: float) |
+| void | update_set_shortcut(id: RID, shortcut: String) |
+| void | update_set_state_description(id: RID, description: String) |
+| void | update_set_table_cell_position(id: RID, row_index: int, column_index: int) |
+| void | update_set_table_cell_span(id: RID, row_span: int, column_span: int) |
+| void | update_set_table_column_count(id: RID, count: int) |
+| void | update_set_table_column_index(id: RID, index: int) |
+| void | update_set_table_row_count(id: RID, count: int) |
+| void | update_set_table_row_index(id: RID, index: int) |
+| void | update_set_text_align(id: RID, align: HorizontalAlignment) |
+| void | update_set_text_decorations(id: RID, underline: bool, strikethrough: bool, overline: bool, color: Color = Color(0, 0, 0, 1)) |
+| void | update_set_text_orientation(id: RID, vertical: bool) |
+| void | update_set_text_selection(id: RID, text_start_id: RID, start_char: int, text_end_id: RID, end_char: int) |
+| void | update_set_tooltip(id: RID, tooltip: String) |
+| void | update_set_transform(id: RID, transform: Transform2D) |
+| void | update_set_url(id: RID, url: String) |
+| void | update_set_value(id: RID, value: String) |
 
 ---
 
@@ -389,7 +390,7 @@ Show tooltip action, callback argument is not set.
 
 AccessibilityAction **ACTION_SET_TEXT_SELECTION** = `9`
 
-Set text selection action, callback argument is set to [Dictionary](class_dictionary.md#class-dictionary) with the following keys:
+Set text selection action, callback argument is set to Dictionary with the following keys:
 
 - `"start_element"` accessibility element of the selection start.
 - `"start_char"` character offset relative to the accessibility element of the selection start.
@@ -398,7 +399,7 @@ Set text selection action, callback argument is set to [Dictionary](class_dictio
 
 AccessibilityAction **ACTION_REPLACE_SELECTED_TEXT** = `10`
 
-Replace text action, callback argument is set to [String](class_string.md#class-string) with the replacement text.
+Replace text action, callback argument is set to String with the replacement text.
 
 AccessibilityAction **ACTION_SCROLL_BACKWARD** = `11`
 
@@ -430,15 +431,15 @@ Scroll into view action, callback argument is set to AccessibilityScrollHint.
 
 AccessibilityAction **ACTION_SCROLL_TO_POINT** = `18`
 
-Scroll to point action, callback argument is set to [Vector2](class_vector2.md#class-vector2) with the relative point coordinates.
+Scroll to point action, callback argument is set to Vector2 with the relative point coordinates.
 
 AccessibilityAction **ACTION_SET_SCROLL_OFFSET** = `19`
 
-Set scroll offset action, callback argument is set to [Vector2](class_vector2.md#class-vector2) with the scroll offset.
+Set scroll offset action, callback argument is set to Vector2 with the scroll offset.
 
 AccessibilityAction **ACTION_SET_VALUE** = `20`
 
-Set value action, callback argument is set to [String](class_string.md#class-string) or number with the new value.
+Set value action, callback argument is set to String or number with the new value.
 
 AccessibilityAction **ACTION_SHOW_CONTEXT_MENU** = `21`
 
@@ -508,21 +509,21 @@ A preferred position for the node scrolled into view. Right edge of the scroll c
 
 ## Method Descriptions
 
-[RID](class_rid.md#class-rid) **create_element**(window_id: [int](class_int.md#class-int), role: AccessibilityRole)
+RID **create_element**(window_id: int, role: AccessibilityRole)
 
 Creates a new, empty accessibility element resource.
 
-**Note:** An accessibility element is created and freed automatically for each [Node](class_node.md#class-node). In general, this function should not be called manually.
+**Note:** An accessibility element is created and freed automatically for each Node. In general, this function should not be called manually.
 
 ---
 
-[RID](class_rid.md#class-rid) **create_sub_element**(parent_rid: [RID](class_rid.md#class-rid), role: AccessibilityRole, insert_pos: [int](class_int.md#class-int) = -1)
+RID **create_sub_element**(parent_rid: RID, role: AccessibilityRole, insert_pos: int = -1)
 
-Creates a new, empty accessibility sub-element resource. Sub-elements can be used to provide accessibility information for objects which are not [Node](class_node.md#class-node)s, such as list items, table cells, or menu items. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the free_element() method.
+Creates a new, empty accessibility sub-element resource. Sub-elements can be used to provide accessibility information for objects which are not Nodes, such as list items, table cells, or menu items. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the free_element() method.
 
 ---
 
-[RID](class_rid.md#class-rid) **create_sub_text_edit_elements**(parent_rid: [RID](class_rid.md#class-rid), shaped_text: [RID](class_rid.md#class-rid), min_height: [float](class_float.md#class-float), insert_pos: [int](class_int.md#class-int) = -1, is_last_line: [bool](class_bool.md#class-bool) = false)
+RID **create_sub_text_edit_elements**(parent_rid: RID, shaped_text: RID, min_height: float, insert_pos: int = -1, is_last_line: bool = false)
 
 Creates a new, empty accessibility sub-element from the shaped text buffer. Sub-elements are freed automatically when the parent element is freed, or can be freed early using the free_element() method.
 
@@ -530,113 +531,113 @@ If `is_last_line` is `true`, no trailing newline is appended to the text content
 
 ---
 
-[Variant](class_variant.md#class-variant) **element_get_meta**(id: [RID](class_rid.md#class-rid))
+Variant **element_get_meta**(id: RID) const
 
 Returns the metadata of the accessibility element `id`.
 
 ---
 
- **element_set_meta**(id: [RID](class_rid.md#class-rid), meta: [Variant](class_variant.md#class-variant))
+void **element_set_meta**(id: RID, meta: Variant)
 
 Sets the metadata of the accessibility element `id` to `meta`.
 
 ---
 
- **free_element**(id: [RID](class_rid.md#class-rid))
+void **free_element**(id: RID)
 
 Frees the accessibility element `id` created by create_element(), create_sub_element(), or create_sub_text_edit_elements().
 
 ---
 
-[RID](class_rid.md#class-rid) **get_window_root**(window_id: [int](class_int.md#class-int))
+RID **get_window_root**(window_id: int) const
 
 Returns the main accessibility element of the OS native window.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_element**(id: [RID](class_rid.md#class-rid))
+bool **has_element**(id: RID) const
 
 Returns `true` if `id` is a valid accessibility element.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_supported**()
+bool **is_supported**() const
 
 Returns `true` if screen reader is support by this implementation.
 
 ---
 
- **set_window_focused**(window_id: [int](class_int.md#class-int), focused: [bool](class_bool.md#class-bool))
+void **set_window_focused**(window_id: int, focused: bool)
 
 Sets the window focused state for assistive apps.
 
 **Note:** This method is implemented on Linux, macOS, and Windows.
 
-**Note:** Advanced users only! [Window](class_window.md#class-window) objects call this method automatically.
+**Note:** Advanced users only! Window objects call this method automatically.
 
 ---
 
- **set_window_rect**(window_id: [int](class_int.md#class-int), rect_out: [Rect2](class_rect2.md#class-rect2), rect_in: [Rect2](class_rect2.md#class-rect2))
+void **set_window_rect**(window_id: int, rect_out: Rect2, rect_in: Rect2)
 
 Sets window outer (with decorations) and inner (without decorations) bounds for assistive apps.
 
 **Note:** This method is implemented on Linux, macOS, and Windows.
 
-**Note:** Advanced users only! [Window](class_window.md#class-window) objects call this method automatically.
+**Note:** Advanced users only! Window objects call this method automatically.
 
 ---
 
- **update_add_action**(id: [RID](class_rid.md#class-rid), action: AccessibilityAction, callable: [Callable](class_callable.md#class-callable))
+void **update_add_action**(id: RID, action: AccessibilityAction, callable: Callable)
 
-Adds a callback for the accessibility action (action which can be performed by using a special screen reader command or buttons on the Braille display), and marks this action as supported. The action callback receives one [Variant](class_variant.md#class-variant) argument, which value depends on action type.
+Adds a callback for the accessibility action (action which can be performed by using a special screen reader command or buttons on the Braille display), and marks this action as supported. The action callback receives one Variant argument, which value depends on action type.
 
 ---
 
- **update_add_child**(id: [RID](class_rid.md#class-rid), child_id: [RID](class_rid.md#class-rid))
+void **update_add_child**(id: RID, child_id: RID)
 
 Adds a child accessibility element.
 
-**Note:** [Node](class_node.md#class-node) children and sub-elements are added to the child list automatically.
+**Note:** Node children and sub-elements are added to the child list automatically.
 
 ---
 
- **update_add_custom_action**(id: [RID](class_rid.md#class-rid), action_id: [int](class_int.md#class-int), action_description: [String](class_string.md#class-string))
+void **update_add_custom_action**(id: RID, action_id: int, action_description: String)
 
 Adds support for a custom accessibility action. `action_id` is passed as an argument to the callback of ACTION_CUSTOM action.
 
 ---
 
- **update_add_related_controls**(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))
+void **update_add_related_controls**(id: RID, related_id: RID)
 
 Adds an element that is controlled by this element.
 
 ---
 
- **update_add_related_described_by**(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))
+void **update_add_related_described_by**(id: RID, related_id: RID)
 
 Adds an element that describes this element.
 
 ---
 
- **update_add_related_details**(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))
+void **update_add_related_details**(id: RID, related_id: RID)
 
 Adds an element that details this element.
 
 ---
 
- **update_add_related_flow_to**(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))
+void **update_add_related_flow_to**(id: RID, related_id: RID)
 
 Adds an element that this element flow into.
 
 ---
 
- **update_add_related_labeled_by**(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))
+void **update_add_related_labeled_by**(id: RID, related_id: RID)
 
 Adds an element that labels this element.
 
 ---
 
- **update_add_related_radio_group**(id: [RID](class_rid.md#class-rid), related_id: [RID](class_rid.md#class-rid))
+void **update_add_related_radio_group**(id: RID, related_id: RID)
 
 Adds an element that is part of the same radio group.
 
@@ -644,330 +645,330 @@ Adds an element that is part of the same radio group.
 
 ---
 
- **update_set_active_descendant**(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))
+void **update_set_active_descendant**(id: RID, other_id: RID)
 
 Adds an element that is an active descendant of this element.
 
 ---
 
- **update_set_background_color**(id: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color))
+void **update_set_background_color**(id: RID, color: Color)
 
 Sets element background color.
 
 ---
 
- **update_set_bounds**(id: [RID](class_rid.md#class-rid), rect: [Rect2](class_rect2.md#class-rect2))
+void **update_set_bounds**(id: RID, rect: Rect2)
 
 Sets element bounding box, relative to the node position.
 
 ---
 
- **update_set_braille_label**(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))
+void **update_set_braille_label**(id: RID, name: String)
 
 Sets element accessibility label for Braille display.
 
 ---
 
- **update_set_braille_role_description**(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))
+void **update_set_braille_role_description**(id: RID, description: String)
 
 Sets element accessibility role description for Braille display.
 
 ---
 
- **update_set_checked**(id: [RID](class_rid.md#class-rid), checekd: [bool](class_bool.md#class-bool))
+void **update_set_checked**(id: RID, checekd: bool)
 
 Sets element checked state.
 
 ---
 
- **update_set_classname**(id: [RID](class_rid.md#class-rid), classname: [String](class_string.md#class-string))
+void **update_set_classname**(id: RID, classname: String)
 
 Sets element class name.
 
 ---
 
- **update_set_color_value**(id: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color))
+void **update_set_color_value**(id: RID, color: Color)
 
 Sets element color value.
 
 ---
 
- **update_set_description**(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))
+void **update_set_description**(id: RID, description: String)
 
 Sets element accessibility description.
 
 ---
 
- **update_set_error_message**(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))
+void **update_set_error_message**(id: RID, other_id: RID)
 
 Sets an element which contains an error message for this element.
 
 ---
 
- **update_set_extra_info**(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))
+void **update_set_extra_info**(id: RID, name: String)
 
 Sets element accessibility extra information added to the element name.
 
 ---
 
- **update_set_flag**(id: [RID](class_rid.md#class-rid), flag: AccessibilityFlags, value: [bool](class_bool.md#class-bool))
+void **update_set_flag**(id: RID, flag: AccessibilityFlags, value: bool)
 
 Sets element flag.
 
 ---
 
- **update_set_focus**(id: [RID](class_rid.md#class-rid))
+void **update_set_focus**(id: RID)
 
 Sets currently focused element.
 
 ---
 
- **update_set_foreground_color**(id: [RID](class_rid.md#class-rid), color: [Color](class_color.md#class-color))
+void **update_set_foreground_color**(id: RID, color: Color)
 
 Sets element foreground color.
 
 ---
 
- **update_set_in_page_link_target**(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))
+void **update_set_in_page_link_target**(id: RID, other_id: RID)
 
 Sets target element for the link.
 
 ---
 
- **update_set_language**(id: [RID](class_rid.md#class-rid), language: [String](class_string.md#class-string))
+void **update_set_language**(id: RID, language: String)
 
 Sets element text language.
 
 ---
 
- **update_set_list_item_count**(id: [RID](class_rid.md#class-rid), size: [int](class_int.md#class-int))
+void **update_set_list_item_count**(id: RID, size: int)
 
 Sets number of items in the list.
 
 ---
 
- **update_set_list_item_expanded**(id: [RID](class_rid.md#class-rid), expanded: [bool](class_bool.md#class-bool))
+void **update_set_list_item_expanded**(id: RID, expanded: bool)
 
 Sets list/tree item expanded status.
 
 ---
 
- **update_set_list_item_index**(id: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+void **update_set_list_item_index**(id: RID, index: int)
 
 Sets the position of the element in the list.
 
 ---
 
- **update_set_list_item_level**(id: [RID](class_rid.md#class-rid), level: [int](class_int.md#class-int))
+void **update_set_list_item_level**(id: RID, level: int)
 
 Sets the hierarchical level of the element in the list.
 
 ---
 
- **update_set_list_item_selected**(id: [RID](class_rid.md#class-rid), selected: [bool](class_bool.md#class-bool))
+void **update_set_list_item_selected**(id: RID, selected: bool)
 
 Sets list/tree item selected status.
 
 ---
 
- **update_set_list_orientation**(id: [RID](class_rid.md#class-rid), vertical: [bool](class_bool.md#class-bool))
+void **update_set_list_orientation**(id: RID, vertical: bool)
 
 Sets the orientation of the list elements.
 
 ---
 
- **update_set_live**(id: [RID](class_rid.md#class-rid), live: AccessibilityLiveMode)
+void **update_set_live**(id: RID, live: AccessibilityLiveMode)
 
 Sets the priority of the live region updates.
 
 ---
 
- **update_set_member_of**(id: [RID](class_rid.md#class-rid), group_id: [RID](class_rid.md#class-rid))
+void **update_set_member_of**(id: RID, group_id: RID)
 
 Sets the element to be a member of the group.
 
 ---
 
- **update_set_name**(id: [RID](class_rid.md#class-rid), name: [String](class_string.md#class-string))
+void **update_set_name**(id: RID, name: String)
 
 Sets element accessibility name.
 
 ---
 
- **update_set_next_on_line**(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))
+void **update_set_next_on_line**(id: RID, other_id: RID)
 
 Sets next element on the line.
 
 ---
 
- **update_set_num_jump**(id: [RID](class_rid.md#class-rid), jump: [float](class_float.md#class-float))
+void **update_set_num_jump**(id: RID, jump: float)
 
 Sets numeric value jump.
 
 ---
 
- **update_set_num_range**(id: [RID](class_rid.md#class-rid), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))
+void **update_set_num_range**(id: RID, min: float, max: float)
 
 Sets numeric value range.
 
 ---
 
- **update_set_num_step**(id: [RID](class_rid.md#class-rid), step: [float](class_float.md#class-float))
+void **update_set_num_step**(id: RID, step: float)
 
 Sets numeric value step.
 
 ---
 
- **update_set_num_value**(id: [RID](class_rid.md#class-rid), position: [float](class_float.md#class-float))
+void **update_set_num_value**(id: RID, position: float)
 
 Sets numeric value.
 
 ---
 
- **update_set_placeholder**(id: [RID](class_rid.md#class-rid), placeholder: [String](class_string.md#class-string))
+void **update_set_placeholder**(id: RID, placeholder: String)
 
 Sets placeholder text.
 
 ---
 
- **update_set_popup_type**(id: [RID](class_rid.md#class-rid), popup: AccessibilityPopupType)
+void **update_set_popup_type**(id: RID, popup: AccessibilityPopupType)
 
 Sets popup type for popup buttons.
 
 ---
 
- **update_set_previous_on_line**(id: [RID](class_rid.md#class-rid), other_id: [RID](class_rid.md#class-rid))
+void **update_set_previous_on_line**(id: RID, other_id: RID)
 
 Sets previous element on the line.
 
 ---
 
- **update_set_role**(id: [RID](class_rid.md#class-rid), role: AccessibilityRole)
+void **update_set_role**(id: RID, role: AccessibilityRole)
 
 Sets element accessibility role.
 
 ---
 
- **update_set_role_description**(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))
+void **update_set_role_description**(id: RID, description: String)
 
 Sets element accessibility role description text.
 
 ---
 
- **update_set_scroll_x**(id: [RID](class_rid.md#class-rid), position: [float](class_float.md#class-float))
+void **update_set_scroll_x**(id: RID, position: float)
 
 Sets scroll bar x position.
 
 ---
 
- **update_set_scroll_x_range**(id: [RID](class_rid.md#class-rid), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))
+void **update_set_scroll_x_range**(id: RID, min: float, max: float)
 
 Sets scroll bar x range.
 
 ---
 
- **update_set_scroll_y**(id: [RID](class_rid.md#class-rid), position: [float](class_float.md#class-float))
+void **update_set_scroll_y**(id: RID, position: float)
 
 Sets scroll bar y position.
 
 ---
 
- **update_set_scroll_y_range**(id: [RID](class_rid.md#class-rid), min: [float](class_float.md#class-float), max: [float](class_float.md#class-float))
+void **update_set_scroll_y_range**(id: RID, min: float, max: float)
 
 Sets scroll bar y range.
 
 ---
 
- **update_set_shortcut**(id: [RID](class_rid.md#class-rid), shortcut: [String](class_string.md#class-string))
+void **update_set_shortcut**(id: RID, shortcut: String)
 
 Sets the list of keyboard shortcuts used by element.
 
 ---
 
- **update_set_state_description**(id: [RID](class_rid.md#class-rid), description: [String](class_string.md#class-string))
+void **update_set_state_description**(id: RID, description: String)
 
 Sets human-readable description of the current checked state.
 
 ---
 
- **update_set_table_cell_position**(id: [RID](class_rid.md#class-rid), row_index: [int](class_int.md#class-int), column_index: [int](class_int.md#class-int))
+void **update_set_table_cell_position**(id: RID, row_index: int, column_index: int)
 
 Sets cell position in the table.
 
 ---
 
- **update_set_table_cell_span**(id: [RID](class_rid.md#class-rid), row_span: [int](class_int.md#class-int), column_span: [int](class_int.md#class-int))
+void **update_set_table_cell_span**(id: RID, row_span: int, column_span: int)
 
 Sets cell row/column span.
 
 ---
 
- **update_set_table_column_count**(id: [RID](class_rid.md#class-rid), count: [int](class_int.md#class-int))
+void **update_set_table_column_count**(id: RID, count: int)
 
 Sets number of columns in the table.
 
 ---
 
- **update_set_table_column_index**(id: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+void **update_set_table_column_index**(id: RID, index: int)
 
 Sets position of the column.
 
 ---
 
- **update_set_table_row_count**(id: [RID](class_rid.md#class-rid), count: [int](class_int.md#class-int))
+void **update_set_table_row_count**(id: RID, count: int)
 
 Sets number of rows in the table.
 
 ---
 
- **update_set_table_row_index**(id: [RID](class_rid.md#class-rid), index: [int](class_int.md#class-int))
+void **update_set_table_row_index**(id: RID, index: int)
 
 Sets position of the row in the table.
 
 ---
 
- **update_set_text_align**(id: [RID](class_rid.md#class-rid), align: [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment))
+void **update_set_text_align**(id: RID, align: HorizontalAlignment)
 
 Sets element text alignment.
 
 ---
 
- **update_set_text_decorations**(id: [RID](class_rid.md#class-rid), underline: [bool](class_bool.md#class-bool), strikethrough: [bool](class_bool.md#class-bool), overline: [bool](class_bool.md#class-bool), color: [Color](class_color.md#class-color) = Color(0, 0, 0, 1))
+void **update_set_text_decorations**(id: RID, underline: bool, strikethrough: bool, overline: bool, color: Color = Color(0, 0, 0, 1))
 
 Sets text underline/overline/strikethrough.
 
 ---
 
- **update_set_text_orientation**(id: [RID](class_rid.md#class-rid), vertical: [bool](class_bool.md#class-bool))
+void **update_set_text_orientation**(id: RID, vertical: bool)
 
 Sets text orientation.
 
 ---
 
- **update_set_text_selection**(id: [RID](class_rid.md#class-rid), text_start_id: [RID](class_rid.md#class-rid), start_char: [int](class_int.md#class-int), text_end_id: [RID](class_rid.md#class-rid), end_char: [int](class_int.md#class-int))
+void **update_set_text_selection**(id: RID, text_start_id: RID, start_char: int, text_end_id: RID, end_char: int)
 
 Sets text selection to the text field. `text_start_id` and `text_end_id` should be elements created by create_sub_text_edit_elements(). Character offsets are relative to the corresponding element.
 
 ---
 
- **update_set_tooltip**(id: [RID](class_rid.md#class-rid), tooltip: [String](class_string.md#class-string))
+void **update_set_tooltip**(id: RID, tooltip: String)
 
 Sets tooltip text.
 
 ---
 
- **update_set_transform**(id: [RID](class_rid.md#class-rid), transform: [Transform2D](class_transform2d.md#class-transform2d))
+void **update_set_transform**(id: RID, transform: Transform2D)
 
 Sets element 2D transform.
 
 ---
 
- **update_set_url**(id: [RID](class_rid.md#class-rid), url: [String](class_string.md#class-string))
+void **update_set_url**(id: RID, url: String)
 
 Sets link URL.
 
 ---
 
- **update_set_value**(id: [RID](class_rid.md#class-rid), value: [String](class_string.md#class-string))
+void **update_set_value**(id: RID, value: String)
 
 Sets element text value.

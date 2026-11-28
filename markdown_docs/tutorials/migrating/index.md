@@ -1,6 +1,6 @@
 # Migrating to a new version
 
-Godot [loosely follows](../../about/release_policy.md#doc-release-policy) a semantic versioning system,
+Godot [loosely follows](../../about/release_policy.md) a semantic versioning system,
 where compatibility is assumed between minor and patch releases, while major
 releases can break it. As such, it is generally not recommended to move projects
 between major versions during their development, especially if you've been

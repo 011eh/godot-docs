@@ -1,6 +1,6 @@
 # GodotInstance
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Provides access to an embedded Godot instance.
 
@@ -10,55 +10,56 @@ GodotInstance represents a running Godot instance that is controlled from an out
 
 ## Methods
 
-|                                  | focus_in()     |
-|----------------------------------|--------------------------------------------------------|
-|                                  | focus_out()   |
-| [bool](class_bool.md#class-bool) | is_started() |
-| [bool](class_bool.md#class-bool) | iteration()   |
-|                                  | pause()           |
-|                                  | resume()         |
-| [bool](class_bool.md#class-bool) | start()           |
+| | |
+|---|---|
+| void | focus_in() |
+| void | focus_out() |
+| bool | is_started() |
+| bool | iteration() |
+| void | pause() |
+| void | resume() |
+| bool | start() |
 
 ---
 
 ## Method Descriptions
 
- **focus_in**()
+void **focus_in**()
 
 Notifies the instance that it is now in focus.
 
 ---
 
- **focus_out**()
+void **focus_out**()
 
 Notifies the instance that it is now not in focus.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_started**()
+bool **is_started**()
 
 Returns `true` if this instance has been fully started.
 
 ---
 
-[bool](class_bool.md#class-bool) **iteration**()
+bool **iteration**()
 
 Runs a single iteration of the main loop. Returns `true` if the engine is attempting to quit.
 
 ---
 
- **pause**()
+void **pause**()
 
 Notifies the instance that it is going to be paused.
 
 ---
 
- **resume**()
+void **resume**()
 
 Notifies the instance that it is being resumed.
 
 ---
 
-[bool](class_bool.md#class-bool) **start**()
+bool **start**()
 
 Finishes this instance's startup sequence. Returns `true` on success.

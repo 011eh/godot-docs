@@ -2,15 +2,15 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker) **<** [XRTracker](class_xrtracker.md#class-xrtracker) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRPositionalTracker **<** XRTracker **<** RefCounted **<** Object
 
 A tracked body in XR.
 
 ## Description
 
-A body tracking system will create an instance of this object and add it to the [XRServer](class_xrserver.md#class-xrserver). This tracking system will then obtain skeleton data, convert it to the Godot Humanoid skeleton and store this data on the **XRBodyTracker** object.
+A body tracking system will create an instance of this object and add it to the XRServer. This tracking system will then obtain skeleton data, convert it to the Godot Humanoid skeleton and store this data on the **XRBodyTracker** object.
 
-Use [XRBodyModifier3D](class_xrbodymodifier3d.md#class-xrbodymodifier3d) to animate a body mesh using body tracking data.
+Use XRBodyModifier3D to animate a body mesh using body tracking data.
 
 ## Tutorials
 
@@ -18,18 +18,20 @@ Use [XRBodyModifier3D](class_xrbodymodifier3d.md#class-xrbodymodifier3d) to anim
 
 ## Properties
 
-| [BodyFlags]               | body_flags               | `0`                                                                            |
-|------------------------------------------------------------|----------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                           | has_tracking_data | `false`                                                                        |
-| [TrackerType](class_xrserver.md#enum-xrserver-trackertype) | type                                                                 | `32` (overrides [XRTracker](class_xrtracker.md#class-xrtracker-property-type)) |
+| | | |
+|---|---|---|
+| BitField[BodyFlags] | body_flags | `0` |
+| bool | has_tracking_data | `false` |
+| TrackerType | type | `32` (overrides XRTracker) |
 
 ## Methods
 
-| [JointFlags]        | get_joint_flags(joint: Joint)                                                                           |
-|-------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Transform3D](class_transform3d.md#class-transform3d) | get_joint_transform(joint: Joint)                                                                   |
-|                                                       | set_joint_flags(joint: Joint, flags: [JointFlags])                    |
-|                                                       | set_joint_transform(joint: Joint, transform: [Transform3D](class_transform3d.md#class-transform3d)) |
+| | |
+|---|---|
+| BitField[JointFlags] | get_joint_flags(joint: Joint) const |
+| Transform3D | get_joint_transform(joint: Joint) const |
+| void | set_joint_flags(joint: Joint, flags: BitField[JointFlags]) |
+| void | set_joint_transform(joint: Joint, transform: Transform3D) |
 
 ---
 
@@ -429,19 +431,19 @@ The joint's position is actively tracked. May not be set if tracking has been te
 
 ## Property Descriptions
 
-[BodyFlags] **body_flags** = `0`
+BitField[BodyFlags] **body_flags** = `0`
 
--  **set_body_flags**(value: [BodyFlags])
-- [BodyFlags] **get_body_flags**()
+- void **set_body_flags**(value: BitField[BodyFlags])
+- BitField[BodyFlags] **get_body_flags**()
 
 The type of body tracking data captured.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_tracking_data** = `false`
+bool **has_tracking_data** = `false`
 
--  **set_has_tracking_data**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_has_tracking_data**()
+- void **set_has_tracking_data**(value: bool)
+- bool **get_has_tracking_data**()
 
 If `true`, the body tracking data is valid.
 
@@ -449,24 +451,24 @@ If `true`, the body tracking data is valid.
 
 ## Method Descriptions
 
-[JointFlags] **get_joint_flags**(joint: Joint)
+BitField[JointFlags] **get_joint_flags**(joint: Joint) const
 
 Returns flags about the validity of the tracking data for the given body joint.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **get_joint_transform**(joint: Joint)
+Transform3D **get_joint_transform**(joint: Joint) const
 
 Returns the transform for the given body joint.
 
 ---
 
- **set_joint_flags**(joint: Joint, flags: [JointFlags])
+void **set_joint_flags**(joint: Joint, flags: BitField[JointFlags])
 
 Sets flags about the validity of the tracking data for the given body joint.
 
 ---
 
- **set_joint_transform**(joint: Joint, transform: [Transform3D](class_transform3d.md#class-transform3d))
+void **set_joint_transform**(joint: Joint, transform: Transform3D)
 
 Sets the transform for the given body joint.

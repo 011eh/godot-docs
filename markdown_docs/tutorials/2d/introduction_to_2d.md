@@ -8,9 +8,14 @@ allows you to create complex visual effects, and Godot also supports custom shad
 enhance your graphics. These features, combined with Godot's accessibility and
 flexibility, provide a solid foundation for creating engaging 2D games.
 
-![image](img/2d_platformer_demo.webp)
+![](img/2d_platformer_demo.webp)
+
+*2D Platformer Demo available on the Asset Library.*
 
 This page will show you the 2D workspace and how you can get to know it.
+
+#### TIP
+If you would like to get an introduction to 3D, see [Introduction to 3D](../3d/introduction_to_3d.md).
 
 ## 2D workspace
 
@@ -19,11 +24,11 @@ interfaces.
 To switch to the 2D workspace, you can either select a 2D node from the scene tree,
 or use the workspace selector located at the top edge of the editor:
 
-![image](img/2d_editor_viewport.webp)
+![](img/2d_editor_viewport.webp)
 
 Similar to 3D, you can use the tabs below the workspace selector to change between currently
 opened scenes or create a new one using the plus (+) button. The left and right docks should
-be familiar from [editor introduction](../editor/index.md#toc-editor-interface).
+be familiar from [editor introduction](../editor/index.md).
 
 Below the scene selector is the main toolbar, and beneath the main toolbar
 is the 2D viewport.
@@ -45,7 +50,7 @@ Some buttons may have additional functionality if another keypress is performed.
 A recap of main functionality of each button with its default shortcut is provided below
 from left to right:
 
-![image](img/2d_toolbar.webp)
+![](img/2d_toolbar.webp)
 - **Select Mode** (`Q`): Allows selection of nodes in the viewport. Left clicking on a node
   in the viewport selects it.
   Left clicking and dragging a rectangle selects all nodes within the rectangle's boundaries,
@@ -67,7 +72,7 @@ from left to right:
   there is more than one node in the clicked area.
 - **Rotation pivot**: Sets the rotation pivot to rotate node(s) around.
   An added node has its rotation pivot at `x: 0`, `y: 0`, by default, with
-  exceptions. For example, the default pivot for a [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d) is its
+  exceptions. For example, the default pivot for a Sprite2D is its
   center if the `centered` property is set to `true`. If you would like to change the
   rotation pivot of a node, click this button and choose a new location by left clicking.
   The node rotates considering this point. If you have multiple nodes selected, this icon
@@ -83,7 +88,10 @@ from left to right:
   The `R` key activates the ruler. If snapping is enabled, it also displays the
   measurements in terms of grid count:
 
-![image](img/2d_ruler_with_snap.webp)
+![](img/2d_ruler_with_snap.webp)
+
+*Using ruler with snapping enabled.*
+
 - **Use Smart Snap**: Toggles smart snapping for move, rotate, and scale modes; and
   the rotation pivot. Customize it using the three-dot menu next to the snap tools.
 - **Use Grid Snap**: Toggles snapping to grid for move and scale mode, rotation pivot,
@@ -93,7 +101,7 @@ You can customize the grid settings so that move mode, rotate mode, scale mode, 
 and rotation pivot uses snapping.
 Use the three-dot menu for this:
 
-![image](img/2d_snapping_options_menu.webp)
+![](img/2d_snapping_options_menu.webp)
 - **Use Rotation Snap**: Toggles snapping using the configured rotation setting.
 - **Use Scale Snap**: Toggles snapping using the configured scaling step setting.
 - **Snap Relative**: Toggles the usage of snapping based on the selected node's current
@@ -120,7 +128,7 @@ Use the three-dot menu for this:
   - Snap to Guides: Snaps to custom guides drawn using the horizontal or vertical ruler. More
     on the ruler and guides below.
 
-![image](img/2d_snapping_options.webp)
+![](img/2d_snapping_options.webp)
 - **Configure Snap**: Opens the window shown above, offering a set of snapping parameters.
   - Grid Offset: Allows you to shift grids with respect to the origin. `x` and `y` can
     be adjusted separately.
@@ -145,7 +153,7 @@ Use the three-dot menu for this:
   - Make Bone2D Node(s) from Node(s): Converts selected node(s) into Bone2D.
 
 #### SEE ALSO
-To learn more about Skeletons, see [Cutout animation](../animation/cutout_animation.md#doc-cutout-animation).
+To learn more about Skeletons, see [Cutout animation](../animation/cutout_animation.md).
 
 - **View** menu: Provides options to control the viewport view. Since its options
   depend heavily on the viewport, it is covered in the 2D Viewport
@@ -183,7 +191,7 @@ Dragging in a negative direction flips the node horizontally or vertically.
 The viewport will be the area you spend the most time if you plan to design levels or user
 interfaces visually:
 
-![image](img/2d_editor_viewport_with_viewmenu.webp)
+![](img/2d_editor_viewport_with_viewmenu.webp)
 
 Middle-clicking and dragging the mouse will pan the view.
 The scrollbars on the right or bottom of the viewport also move the view.
@@ -208,7 +216,7 @@ the shown values.
 You can also create multiple custom guides to help you make measurements or align
 nodes with them:
 
-![image](img/2d_editor_guidelines.webp)
+![](img/2d_editor_guidelines.webp)
 
 If you have at least one node in the scene, you can create guides by dragging from the horizontal
 or vertical ruler towards the viewport. A purple guide will appear, showing its position, and will
@@ -270,12 +278,12 @@ Viewport has a **View** menu which provides several options to change the look o
 
 ## Node2D and Control node
 
-[CanvasItem](../../classes/class_canvasitem.md#class-canvasitem) is the base node for 2D. [Node2D](../../classes/class_node2d.md#class-node2d) is the base node
-for 2D game objects, and [Control](../../classes/class_control.md#class-control) is the base node
-for everything GUI. For 3D, Godot uses the [Node3D](../../classes/class_node3d.md#class-node3d) node.
+CanvasItem is the base node for 2D. Node2D is the base node
+for 2D game objects, and Control is the base node
+for everything GUI. For 3D, Godot uses the Node3D node.
 
 ## Displaying 3D nodes in 2D
 
-It is possible to display 3D nodes in a 2D scene by using a [SubViewport](../../classes/class_subviewport.md#class-subviewport). You can see this in the demo [3D in 2D Viewport](https://godotengine.org/asset-library/asset/2804).
+It is possible to display 3D nodes in a 2D scene by using a SubViewport. You can see this in the demo [3D in 2D Viewport](https://godotengine.org/asset-library/asset/2804).
 
-![image](img/3d_in_2d_demo_editor.webp)
+![](img/3d_in_2d_demo_editor.webp)

@@ -1,8 +1,8 @@
 # TubeTrailMesh
 
-**Inherits:** [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh) **<** [Mesh](class_mesh.md#class-mesh) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PrimitiveMesh **<** Mesh **<** Resource **<** RefCounted **<** Object
 
-Represents a straight tube-shaped [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh) with variable width.
+Represents a straight tube-shaped PrimitiveMesh with variable width.
 
 ## Description
 
@@ -17,86 +17,87 @@ This primitive mesh is usually used for particle trails.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)    | cap_bottom         | `true`   |
-|-------------------------------------|----------------------------------------------------------------|----------|
-| [bool](class_bool.md#class-bool)    | cap_top               | `true`   |
-| [Curve](class_curve.md#class-curve) | curve                   |          |
-| [int](class_int.md#class-int)       | radial_steps     | `8`      |
-| [float](class_float.md#class-float) | radius                 | `0.5`    |
-| [float](class_float.md#class-float) | section_length | `0.2`    |
-| [int](class_int.md#class-int)       | section_rings   | `3`      |
-| [int](class_int.md#class-int)       | sections             | `5`      |
+| | | |
+|---|---|---|
+| bool | cap_bottom | `true` |
+| bool | cap_top | `true` |
+| Curve | curve | |
+| int | radial_steps | `8` |
+| float | radius | `0.5` |
+| float | section_length | `0.2` |
+| int | section_rings | `3` |
+| int | sections | `5` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **cap_bottom** = `true`
+bool **cap_bottom** = `true`
 
--  **set_cap_bottom**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_cap_bottom**()
+- void **set_cap_bottom**(value: bool)
+- bool **is_cap_bottom**()
 
 If `true`, generates a cap at the bottom of the tube. This can be set to `false` to speed up generation and rendering when the cap is never seen by the camera.
 
 ---
 
-[bool](class_bool.md#class-bool) **cap_top** = `true`
+bool **cap_top** = `true`
 
--  **set_cap_top**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_cap_top**()
+- void **set_cap_top**(value: bool)
+- bool **is_cap_top**()
 
 If `true`, generates a cap at the top of the tube. This can be set to `false` to speed up generation and rendering when the cap is never seen by the camera.
 
 ---
 
-[Curve](class_curve.md#class-curve) **curve**
+Curve **curve**
 
--  **set_curve**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_curve**()
+- void **set_curve**(value: Curve)
+- Curve **get_curve**()
 
-Determines the radius of the tube along its length. The radius of a particular section ring is obtained by multiplying the baseline radius by the value of this curve at the given distance. For values smaller than `0`, the faces will be inverted. Should be a unit [Curve](class_curve.md#class-curve).
+Determines the radius of the tube along its length. The radius of a particular section ring is obtained by multiplying the baseline radius by the value of this curve at the given distance. For values smaller than `0`, the faces will be inverted. Should be a unit Curve.
 
 ---
 
-[int](class_int.md#class-int) **radial_steps** = `8`
+int **radial_steps** = `8`
 
--  **set_radial_steps**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_radial_steps**()
+- void **set_radial_steps**(value: int)
+- int **get_radial_steps**()
 
 The number of sides on the tube. For example, a value of `5` means the tube will be pentagonal. Higher values result in a more detailed tube at the cost of performance.
 
 ---
 
-[float](class_float.md#class-float) **radius** = `0.5`
+float **radius** = `0.5`
 
--  **set_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radius**()
+- void **set_radius**(value: float)
+- float **get_radius**()
 
 The baseline radius of the tube. The radius of a particular section ring is obtained by multiplying this radius by the value of the curve at the given distance.
 
 ---
 
-[float](class_float.md#class-float) **section_length** = `0.2`
+float **section_length** = `0.2`
 
--  **set_section_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_section_length**()
+- void **set_section_length**(value: float)
+- float **get_section_length**()
 
 The length of a section of the tube.
 
 ---
 
-[int](class_int.md#class-int) **section_rings** = `3`
+int **section_rings** = `3`
 
--  **set_section_rings**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_section_rings**()
+- void **set_section_rings**(value: int)
+- int **get_section_rings**()
 
 The number of rings in a section. The curve is sampled on each ring to determine its radius. Higher values result in a more detailed tube at the cost of performance.
 
 ---
 
-[int](class_int.md#class-int) **sections** = `5`
+int **sections** = `5`
 
--  **set_sections**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_sections**()
+- void **set_sections**(value: int)
+- int **get_sections**()
 
 The total number of sections on the tube.

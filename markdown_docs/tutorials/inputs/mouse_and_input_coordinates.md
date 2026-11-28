@@ -15,7 +15,7 @@ not make as much sense outside of that scope.
 ## Viewport display coordinates
 
 Godot uses viewports to display content, and viewports can be scaled by
-several options (see [Multiple resolutions](../rendering/multiple_resolutions.md#doc-multiple-resolutions) tutorial). Use, then, the
+several options (see [Multiple resolutions](../rendering/multiple_resolutions.md) tutorial). Use, then, the
 functions in nodes to obtain the mouse coordinates and viewport size,
 for example:
 
@@ -76,4 +76,4 @@ to process mouse movement and position changes.
 When implementing features such as mouselook, it's recommended to use
 `event.screen_relative` and `event.screen_velocity` instead of `event.relative`
 and `event.velocity` so that mouse movement behaves the same across
-[multiple resolutions](../rendering/multiple_resolutions.md#doc-multiple-resolutions).
+[multiple resolutions](../rendering/multiple_resolutions.md).

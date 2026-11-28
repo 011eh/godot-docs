@@ -1,8 +1,8 @@
 # XRInterface
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [MobileVRInterface](class_mobilevrinterface.md#class-mobilevrinterface), [OpenXRInterface](class_openxrinterface.md#class-openxrinterface), [WebXRInterface](class_webxrinterface.md#class-webxrinterface), [XRInterfaceExtension](class_xrinterfaceextension.md#class-xrinterfaceextension)
+**Inherited By:** MobileVRInterface, OpenXRInterface, WebXRInterface, XRInterfaceExtension
 
 Base class for an XR interface implementation.
 
@@ -10,7 +10,7 @@ Base class for an XR interface implementation.
 
 This class needs to be implemented to make an AR or VR platform available to Godot and these should be implemented as C++ modules or GDExtension modules. Part of the interface is exposed to GDScript so you can detect, enable and configure an AR or VR platform.
 
-Interfaces should be written in such a way that simply enabling them will give us a working setup. You can query the available interfaces through [XRServer](class_xrserver.md#class-xrserver).
+Interfaces should be written in such a way that simply enabling them will give us a working setup. You can query the available interfaces through XRServer.
 
 ## Tutorials
 
@@ -18,43 +18,45 @@ Interfaces should be written in such a way that simply enabling them will give u
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                               | ar_is_anchor_detection_enabled   | `false`   |
-|----------------------------------------------------------------|------------------------------------------------------------------------------------------------|-----------|
-| EnvironmentBlendMode | environment_blend_mode                   | `0`       |
-| [bool](class_bool.md#class-bool)                               | interface_is_primary                       | `false`   |
-| PlayAreaMode                 | xr_play_area_mode                             | `0`       |
+| | | |
+|---|---|---|
+| bool | ar_is_anchor_detection_enabled | `false` |
+| EnvironmentBlendMode | environment_blend_mode | `0` |
+| bool | interface_is_primary | `false` |
+| PlayAreaMode | xr_play_area_mode | `0` |
 
 ## Methods
 
-| [int](class_int.md#class-int)                                              | get_camera_feed_id()                                                                                                                                                                                                                                                                                                                             |
-|----------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                                              | get_capabilities()                                                                                                                                                                                                                                                                                                                                 |
-| [StringName](class_stringname.md#class-stringname)                         | get_name()                                                                                                                                                                                                                                                                                                                                                 |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | get_play_area()                                                                                                                                                                                                                                                                                                                                       |
-| [Projection](class_projection.md#class-projection)                         | get_projection_for_view(view: [int](class_int.md#class-int), aspect: [float](class_float.md#class-float), near: [float](class_float.md#class-float), far: [float](class_float.md#class-float))                                                                                                                                              |
-| [Vector2](class_vector2.md#class-vector2)                                  | get_render_target_size()                                                                                                                                                                                                                                                                                                                     |
-| [Array](class_array.md#class-array)                                        | get_supported_environment_blend_modes()                                                                                                                                                                                                                                                                                       |
-| [Dictionary](class_dictionary.md#class-dictionary)                         | get_system_info()                                                                                                                                                                                                                                                                                                                                   |
-| TrackingStatus                         | get_tracking_status()                                                                                                                                                                                                                                                                                                                           |
-| [Transform3D](class_transform3d.md#class-transform3d)                      | get_transform_for_view(view: [int](class_int.md#class-int), cam_transform: [Transform3D](class_transform3d.md#class-transform3d))                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                              | get_view_count()                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                           | initialize()                                                                                                                                                                                                                                                                                                                                             |
-| [bool](class_bool.md#class-bool)                                           | is_initialized()                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                           | is_passthrough_enabled()                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                           | is_passthrough_supported()                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                           | set_environment_blend_mode(mode: EnvironmentBlendMode)                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                           | set_play_area_mode(mode: PlayAreaMode)                                                                                                                                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                           | start_passthrough()                                                                                                                                                                                                                                                                                                                               |
-|                                                                            | stop_passthrough()                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                           | supports_play_area_mode(mode: PlayAreaMode)                                                                                                                                                                                                                                                               |
-|                                                                            | trigger_haptic_pulse(action_name: [String](class_string.md#class-string), tracker_name: [StringName](class_stringname.md#class-stringname), frequency: [float](class_float.md#class-float), amplitude: [float](class_float.md#class-float), duration_sec: [float](class_float.md#class-float), delay_sec: [float](class_float.md#class-float)) |
-|                                                                            | uninitialize()                                                                                                                                                                                                                                                                                                                                         |
+| | |
+|---|---|
+| int | get_camera_feed_id() |
+| int | get_capabilities() const |
+| StringName | get_name() const |
+| PackedVector3Array | get_play_area() const |
+| Projection | get_projection_for_view(view: int, aspect: float, near: float, far: float) |
+| Vector2 | get_render_target_size() |
+| Array | get_supported_environment_blend_modes() |
+| Dictionary | get_system_info() |
+| TrackingStatus | get_tracking_status() const |
+| Transform3D | get_transform_for_view(view: int, cam_transform: Transform3D) |
+| int | get_view_count() |
+| bool | initialize() |
+| bool | is_initialized() const |
+| bool | is_passthrough_enabled() |
+| bool | is_passthrough_supported() |
+| bool | set_environment_blend_mode(mode: EnvironmentBlendMode) |
+| bool | set_play_area_mode(mode: PlayAreaMode) |
+| bool | start_passthrough() |
+| void | stop_passthrough() |
+| bool | supports_play_area_mode(mode: PlayAreaMode) |
+| void | trigger_haptic_pulse(action_name: String, tracker_name: StringName, frequency: float, amplitude: float, duration_sec: float, delay_sec: float) |
+| void | uninitialize() |
 
 ---
 
 ## Signals
 
-**play_area_changed**(mode: [int](class_int.md#class-int))
+**play_area_changed**(mode: int)
 
 Emitted when the play area is changed. This can be a result of the player resetting the boundary or entering a new play area, the player changing the play area mode, the world scale changing or the player resetting their headset orientation.
 
@@ -138,7 +140,7 @@ Player is free to move around, full positional tracking.
 
 PlayAreaMode **XR_PLAY_AREA_STAGE** = `4`
 
-Same as XR_PLAY_AREA_ROOMSCALE but origin point is fixed to the center of the physical space. In this mode, system-level recentering may be disabled, requiring the use of [XRServer.center_on_hmd()](class_xrserver.md#class-xrserver-method-center-on-hmd).
+Same as XR_PLAY_AREA_ROOMSCALE but origin point is fixed to the center of the physical space. In this mode, system-level recentering may be disabled, requiring the use of XRServer.center_on_hmd().
 
 PlayAreaMode **XR_PLAY_AREA_CUSTOM** = `2147483647`
 
@@ -166,7 +168,7 @@ enum **VRSTextureFormat**:
 
 VRSTextureFormat **XR_VRS_TEXTURE_FORMAT_UNIFIED** = `0`
 
-The texture format is the same as returned by [XRVRS.make_vrs_texture()](class_xrvrs.md#class-xrvrs-method-make-vrs-texture).
+The texture format is the same as returned by XRVRS.make_vrs_texture().
 
 VRSTextureFormat **XR_VRS_TEXTURE_FORMAT_FRAGMENT_SHADING_RATE** = `1`
 
@@ -180,10 +182,10 @@ The texture format is the same as expected by the Vulkan `VK_EXT_fragment_densit
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **ar_is_anchor_detection_enabled** = `false`
+bool **ar_is_anchor_detection_enabled** = `false`
 
--  **set_anchor_detection_is_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_anchor_detection_is_enabled**()
+- void **set_anchor_detection_is_enabled**(value: bool)
+- bool **get_anchor_detection_is_enabled**()
 
 On an AR interface, `true` if anchor detection is enabled.
 
@@ -191,17 +193,17 @@ On an AR interface, `true` if anchor detection is enabled.
 
 EnvironmentBlendMode **environment_blend_mode** = `0`
 
-- [bool](class_bool.md#class-bool) **set_environment_blend_mode**(mode: EnvironmentBlendMode)
+- bool **set_environment_blend_mode**(mode: EnvironmentBlendMode)
 - EnvironmentBlendMode **get_environment_blend_mode**()
 
 Specify how XR should blend in the environment. This is specific to certain AR and passthrough devices where camera images are blended in by the XR compositor.
 
 ---
 
-[bool](class_bool.md#class-bool) **interface_is_primary** = `false`
+bool **interface_is_primary** = `false`
 
--  **set_primary**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_primary**()
+- void **set_primary**(value: bool)
+- bool **is_primary**()
 
 `true` if this is the primary interface.
 
@@ -209,7 +211,7 @@ Specify how XR should blend in the environment. This is specific to certain AR a
 
 PlayAreaMode **xr_play_area_mode** = `0`
 
-- [bool](class_bool.md#class-bool) **set_play_area_mode**(mode: PlayAreaMode)
+- bool **set_play_area_mode**(mode: PlayAreaMode)
 - PlayAreaMode **get_play_area_mode**()
 
 The play area mode for this interface.
@@ -218,79 +220,79 @@ The play area mode for this interface.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_camera_feed_id**()
+int **get_camera_feed_id**()
 
-If this is an AR interface that requires displaying a camera feed as the background, this method returns the feed ID in the [CameraServer](class_cameraserver.md#class-cameraserver) for this interface.
+If this is an AR interface that requires displaying a camera feed as the background, this method returns the feed ID in the CameraServer for this interface.
 
 ---
 
-[int](class_int.md#class-int) **get_capabilities**()
+int **get_capabilities**() const
 
 Returns a combination of Capabilities flags providing information about the capabilities of this interface.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_name**()
+StringName **get_name**() const
 
 Returns the name of this interface (`"OpenXR"`, `"OpenVR"`, `"OpenHMD"`, `"ARKit"`, etc.).
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_play_area**()
+PackedVector3Array **get_play_area**() const
 
-Returns an array of vectors that represent the physical play area mapped to the virtual space around the [XROrigin3D](class_xrorigin3d.md#class-xrorigin3d) point. The points form a convex polygon that can be used to react to or visualize the play area. This returns an empty array if this feature is not supported or if the information is not yet available.
+Returns an array of vectors that represent the physical play area mapped to the virtual space around the XROrigin3D point. The points form a convex polygon that can be used to react to or visualize the play area. This returns an empty array if this feature is not supported or if the information is not yet available.
 
 ---
 
-[Projection](class_projection.md#class-projection) **get_projection_for_view**(view: [int](class_int.md#class-int), aspect: [float](class_float.md#class-float), near: [float](class_float.md#class-float), far: [float](class_float.md#class-float))
+Projection **get_projection_for_view**(view: int, aspect: float, near: float, far: float)
 
 Returns the projection matrix for a view/eye.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_render_target_size**()
+Vector2 **get_render_target_size**()
 
 Returns the resolution at which we should render our intermediate results before things like lens distortion are applied by the VR platform.
 
 ---
 
-[Array](class_array.md#class-array) **get_supported_environment_blend_modes**()
+Array **get_supported_environment_blend_modes**()
 
 Returns the an array of supported environment blend modes, see EnvironmentBlendMode.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **get_system_info**()
+Dictionary **get_system_info**()
 
-Returns a [Dictionary](class_dictionary.md#class-dictionary) with extra system info. Interfaces are expected to return `XRRuntimeName` and `XRRuntimeVersion` providing info about the used XR runtime. Additional entries may be provided specific to an interface.
+Returns a Dictionary with extra system info. Interfaces are expected to return `XRRuntimeName` and `XRRuntimeVersion` providing info about the used XR runtime. Additional entries may be provided specific to an interface.
 
 **Note:**This information may only be available after initialize() was successfully called.
 
 ---
 
-TrackingStatus **get_tracking_status**()
+TrackingStatus **get_tracking_status**() const
 
 If supported, returns the status of our tracking. This will allow you to provide feedback to the user whether there are issues with positional tracking.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **get_transform_for_view**(view: [int](class_int.md#class-int), cam_transform: [Transform3D](class_transform3d.md#class-transform3d))
+Transform3D **get_transform_for_view**(view: int, cam_transform: Transform3D)
 
 Returns the transform for a view/eye.
 
 `view` is the view/eye index.
 
-`cam_transform` is the transform that maps device coordinates to scene coordinates, typically the [Node3D.global_transform](class_node3d.md#class-node3d-property-global-transform) of the current XROrigin3D.
+`cam_transform` is the transform that maps device coordinates to scene coordinates, typically the Node3D.global_transform of the current XROrigin3D.
 
 ---
 
-[int](class_int.md#class-int) **get_view_count**()
+int **get_view_count**()
 
 Returns the number of views that need to be rendered for this device. 1 for Monoscopic, 2 for Stereoscopic.
 
 ---
 
-[bool](class_bool.md#class-bool) **initialize**()
+bool **initialize**()
 
 Call this to initialize this interface. The first interface that is initialized is identified as the primary interface and it will be used for rendering output.
 
@@ -304,13 +306,13 @@ While currently not used, you can activate additional interfaces. You may wish t
 
 ---
 
-[bool](class_bool.md#class-bool) **is_initialized**()
+bool **is_initialized**() const
 
 Returns `true` if this interface has been initialized.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_passthrough_enabled**()
+bool **is_passthrough_enabled**()
 
 **Deprecated:** Check if environment_blend_mode is XR_ENV_BLEND_MODE_ALPHA_BLEND, instead.
 
@@ -318,7 +320,7 @@ Returns `true` if passthrough is enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_passthrough_supported**()
+bool **is_passthrough_supported**()
 
 **Deprecated:** Check that XR_ENV_BLEND_MODE_ALPHA_BLEND is supported using get_supported_environment_blend_modes(), instead.
 
@@ -326,7 +328,7 @@ Returns `true` if this interface supports passthrough.
 
 ---
 
-[bool](class_bool.md#class-bool) **set_environment_blend_mode**(mode: EnvironmentBlendMode)
+bool **set_environment_blend_mode**(mode: EnvironmentBlendMode)
 
 Sets the active environment blend mode.
 
@@ -350,15 +352,15 @@ func _ready():
 
 ---
 
-[bool](class_bool.md#class-bool) **set_play_area_mode**(mode: PlayAreaMode)
+bool **set_play_area_mode**(mode: PlayAreaMode)
 
 Sets the active play area mode, will return `false` if the mode can't be used with this interface.
 
-**Note:** Changing this after the interface has already been initialized can be jarring for the player, so it's recommended to recenter on the HMD with [XRServer.center_on_hmd()](class_xrserver.md#class-xrserver-method-center-on-hmd) (if switching to XR_PLAY_AREA_STAGE) or make the switch during a scene change.
+**Note:** Changing this after the interface has already been initialized can be jarring for the player, so it's recommended to recenter on the HMD with XRServer.center_on_hmd() (if switching to XR_PLAY_AREA_STAGE) or make the switch during a scene change.
 
 ---
 
-[bool](class_bool.md#class-bool) **start_passthrough**()
+bool **start_passthrough**()
 
 **Deprecated:** Set the environment_blend_mode to XR_ENV_BLEND_MODE_ALPHA_BLEND, instead.
 
@@ -368,7 +370,7 @@ Starts passthrough, will return `false` if passthrough couldn't be started.
 
 ---
 
- **stop_passthrough**()
+void **stop_passthrough**()
 
 **Deprecated:** Set the environment_blend_mode to XR_ENV_BLEND_MODE_OPAQUE, instead.
 
@@ -376,13 +378,13 @@ Stops passthrough.
 
 ---
 
-[bool](class_bool.md#class-bool) **supports_play_area_mode**(mode: PlayAreaMode)
+bool **supports_play_area_mode**(mode: PlayAreaMode)
 
 Call this to find out if a given play area mode is supported by this interface.
 
 ---
 
- **trigger_haptic_pulse**(action_name: [String](class_string.md#class-string), tracker_name: [StringName](class_stringname.md#class-stringname), frequency: [float](class_float.md#class-float), amplitude: [float](class_float.md#class-float), duration_sec: [float](class_float.md#class-float), delay_sec: [float](class_float.md#class-float))
+void **trigger_haptic_pulse**(action_name: String, tracker_name: StringName, frequency: float, amplitude: float, duration_sec: float, delay_sec: float)
 
 Triggers a haptic pulse on a device associated with this interface.
 
@@ -400,6 +402,6 @@ Triggers a haptic pulse on a device associated with this interface.
 
 ---
 
- **uninitialize**()
+void **uninitialize**()
 
 Turns the interface off.

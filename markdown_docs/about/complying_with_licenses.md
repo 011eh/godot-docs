@@ -21,6 +21,12 @@ This section covers compliance with licenses from a user perspective.
 If you are interested in licence compliance as a contributor, you can find
 guidelines [here](https://contributing.godotengine.org/en/latest/engine/guidelines/best_practices.html#don-t-use-complex-canned-solutions-for-simple-problems).
 
+#### TIP
+Alongside the Godot license text, remember to also list third-party notices
+for assets you're using, such as textures, models, sounds, music and fonts.
+This includes free assets, which often come with licenses that require
+attribution.
+
 ## Requirements
 
 In the case of the MIT license, the only requirement is to include the license
@@ -81,7 +87,7 @@ or **Open Source Licenses**.
 
 ### Output log
 
-Printing the license text using the [print()](../classes/class_@globalscope.md#class-globalscope-method-print)
+Printing the license text using the print()
 function may be enough on platforms where a global output log is readable.
 This is the case on desktop platforms, Android and HTML5 (but not iOS).
 
@@ -99,6 +105,21 @@ If the game includes a printed manual, the license text can be included there.
 The Godot Engine developers consider that a link to `godotengine.org/license`
 in your game documentation or credits would be an acceptable way to satisfy
 the license terms.
+
+#### TIP
+Godot provides several methods to get license information in the
+Engine singleton. This allows you to source the
+license information directly from the engine binary, which prevents the
+information from becoming outdated if you update engine versions.
+
+For the engine itself:
+
+- Engine.get_license_text
+
+For third-party components used by the engine:
+
+- Engine.get_license_info
+- Engine.get_copyright_info
 
 ## Third-party licenses
 

@@ -6,8 +6,8 @@ world size and works with procedurally generated levels.
 
 SDFGI supports dynamic lights, but *not* dynamic occluders or dynamic emissive surfaces.
 Therefore, SDFGI provides better real-time ability than
-[baked lightmaps](using_lightmap_gi.md#doc-using-lightmap-gi), but worse real-time ability than
-[VoxelGI](using_voxel_gi.md#doc-using-voxel-gi).
+[baked lightmaps](using_lightmap_gi.md), but worse real-time ability than
+[VoxelGI](using_voxel_gi.md).
 
 From a performance standpoint, SDFGI is one of the most demanding global illumination
 techniques in Godot. Like with VoxelGI, there are still many settings available to tweak
@@ -19,12 +19,18 @@ Compatibility renderers.
 
 #### SEE ALSO
 Not sure if SDFGI is suited to your needs?
-See [Which global illumination technique should I use?](introduction_to_global_illumination.md#doc-introduction-to-global-illumination-comparison)
+See [Which global illumination technique should I use?](introduction_to_global_illumination.md)
 for a comparison of GI techniques available in Godot 4.
 
 ## Visual comparison
 
-![SDFGI disabled.](img/gi_none.webp)![SDFGI enabled.](img/gi_sdfgi.webp)
+![SDFGI disabled.](img/gi_none.webp)
+
+*SDFGI disabled.*
+
+![SDFGI enabled.](img/gi_sdfgi.webp)
+
+*SDFGI enabled.*
 
 ## Setting up SDFGI
 
@@ -143,7 +149,7 @@ or less indirect energy without affecting the amount of direct light emitted
 by the light, adjust the **Indirect Energy** property in the Light3D inspector.
 
 #### SEE ALSO
-See [Which global illumination mode should I use on meshes and lights?](introduction_to_global_illumination.md#doc-introduction-to-global-illumination-gi-mode-recommendations)
+See [Which global illumination mode should I use on meshes and lights?](introduction_to_global_illumination.md)
 for general usage recommendations.
 
 ## Adjusting SDFGI performance and quality

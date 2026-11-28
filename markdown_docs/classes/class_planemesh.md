@@ -1,25 +1,26 @@
 # PlaneMesh
 
-**Inherits:** [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh) **<** [Mesh](class_mesh.md#class-mesh) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** PrimitiveMesh **<** Mesh **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [QuadMesh](class_quadmesh.md#class-quadmesh)
+**Inherited By:** QuadMesh
 
-Class representing a planar [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh).
+Class representing a planar PrimitiveMesh.
 
 ## Description
 
-Class representing a planar [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh). This flat mesh does not have a thickness. By default, this mesh is aligned on the X and Z axes; this default rotation isn't suited for use with billboarded materials. For billboarded materials, change orientation to FACE_Z.
+Class representing a planar PrimitiveMesh. This flat mesh does not have a thickness. By default, this mesh is aligned on the X and Z axes; this default rotation isn't suited for use with billboarded materials. For billboarded materials, change orientation to FACE_Z.
 
 **Note:** When using a large textured **PlaneMesh** (e.g. as a floor), you may stumble upon UV jittering issues depending on the camera angle. To solve this, increase subdivide_depth and subdivide_width until you no longer notice UV jittering.
 
 ## Properties
 
-| [Vector3](class_vector3.md#class-vector3)   | center_offset     | `Vector3(0, 0, 0)`   |
-|---------------------------------------------|--------------------------------------------------------------|----------------------|
-| Orientation  | orientation         | `1`                  |
-| [Vector2](class_vector2.md#class-vector2)   | size                       | `Vector2(2, 2)`      |
-| [int](class_int.md#class-int)               | subdivide_depth | `0`                  |
-| [int](class_int.md#class-int)               | subdivide_width | `0`                  |
+| | | |
+|---|---|---|
+| Vector3 | center_offset | `Vector3(0, 0, 0)` |
+| Orientation | orientation | `1` |
+| Vector2 | size | `Vector2(2, 2)` |
+| int | subdivide_depth | `0` |
+| int | subdivide_width | `0` |
 
 ---
 
@@ -43,10 +44,10 @@ Orientation **FACE_Z** = `2`
 
 ## Property Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **center_offset** = `Vector3(0, 0, 0)`
+Vector3 **center_offset** = `Vector3(0, 0, 0)`
 
--  **set_center_offset**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_center_offset**()
+- void **set_center_offset**(value: Vector3)
+- Vector3 **get_center_offset**()
 
 Offset of the generated plane. Useful for particles.
 
@@ -54,34 +55,34 @@ Offset of the generated plane. Useful for particles.
 
 Orientation **orientation** = `1`
 
--  **set_orientation**(value: Orientation)
+- void **set_orientation**(value: Orientation)
 - Orientation **get_orientation**()
 
 Direction that the **PlaneMesh** is facing.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **size** = `Vector2(2, 2)`
+Vector2 **size** = `Vector2(2, 2)`
 
--  **set_size**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_size**()
+- void **set_size**(value: Vector2)
+- Vector2 **get_size**()
 
 Size of the generated plane.
 
 ---
 
-[int](class_int.md#class-int) **subdivide_depth** = `0`
+int **subdivide_depth** = `0`
 
--  **set_subdivide_depth**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_subdivide_depth**()
+- void **set_subdivide_depth**(value: int)
+- int **get_subdivide_depth**()
 
 Number of subdivision along the Z axis.
 
 ---
 
-[int](class_int.md#class-int) **subdivide_width** = `0`
+int **subdivide_width** = `0`
 
--  **set_subdivide_width**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_subdivide_width**()
+- void **set_subdivide_width**(value: int)
+- int **get_subdivide_width**()
 
 Number of subdivision along the X axis.

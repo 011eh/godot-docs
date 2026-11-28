@@ -43,7 +43,7 @@ and will allow you to communicate better with audio professionals.
 
 Audio buses can be found in the bottom panel of the Godot editor:
 
-![image](img/audio_buses1.webp)
+![](img/audio_buses1.webp)
 
 An *audio bus* (also called an *audio channel*) can be considered a place that
 audio is channeled through on the way to playback through a device's speakers.
@@ -59,7 +59,7 @@ the left. The destination bus can be specified for each of the non-master audio
 buses. Routing always passes audio from buses on the right to buses further
 to the left. This avoids infinite routing loops.
 
-![image](img/audio_buses2.webp)
+![](img/audio_buses2.webp)
 
 In the above image, the output of *Bus 2* has been routed to the *Master* bus.
 
@@ -68,12 +68,12 @@ In the above image, the output of *Bus 2* has been routed to the *Master* bus.
 To test passing audio to a bus, create an AudioStreamPlayer node, load an
 AudioStream and select a target bus for playback:
 
-![image](img/audio_buses3.webp)
+![](img/audio_buses3.webp)
 
 Finally, toggle the **Playing** property to **On** and sound will flow.
 
 #### SEE ALSO
-You may also be interested in reading about [Audio streams](audio_streams.md#doc-audio-streams) now.
+You may also be interested in reading about [Audio streams](audio_streams.md) now.
 
 ## Adding effects
 
@@ -83,15 +83,15 @@ playback mode is set to **Sample**, which is the default. It will only work if t
 playback mode is set to **Stream**, at the cost of increased latency if threads
 are not enabled.
 
-See [Audio playback in the Exporting for the Web documentation](../export/exporting_for_web.md#doc-exporting-for-web-audio-playback)
+See [Audio playback in the Exporting for the Web documentation](../export/exporting_for_web.md)
 for details.
 
 Audio buses can contain all sorts of effects. These effects modify the sound in
 one way or another and are applied in order.
 
-![image](img/audio_buses4.webp)
+![](img/audio_buses4.webp)
 
-For information on what each effect does, see [Audio effects](audio_effects.md#doc-audio-effects).
+For information on what each effect does, see [Audio effects](audio_effects.md).
 
 ## Automatic bus disabling
 
@@ -99,7 +99,9 @@ There is no need to disable buses manually when not in use. Godot detects
 that the bus has been silent for a few seconds and disables it (including
 all effects).
 
-![image](img/audio_buses5.webp)
+![](img/audio_buses5.webp)
+
+*Disabled buses have a dark blue VU meter instead of a red-green one.*
 
 ## Bus rearrangement
 

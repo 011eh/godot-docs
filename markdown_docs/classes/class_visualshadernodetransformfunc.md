@@ -1,17 +1,18 @@
 # VisualShaderNodeTransformFunc
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-Computes a [Transform3D](class_transform3d.md#class-transform3d) function within the visual shader graph.
+Computes a Transform3D function within the visual shader graph.
 
 ## Description
 
-Computes an inverse or transpose function on the provided [Transform3D](class_transform3d.md#class-transform3d).
+Computes an inverse or transpose function on the provided Transform3D.
 
 ## Properties
 
-| Function   | function   | `0`   |
-|------------------------------------------------------------|----------------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| Function | function | `0` |
 
 ---
 
@@ -21,11 +22,11 @@ enum **Function**:
 
 Function **FUNC_INVERSE** = `0`
 
-Perform the inverse operation on the [Transform3D](class_transform3d.md#class-transform3d) matrix.
+Perform the inverse operation on the Transform3D matrix.
 
 Function **FUNC_TRANSPOSE** = `1`
 
-Perform the transpose operation on the [Transform3D](class_transform3d.md#class-transform3d) matrix.
+Perform the transpose operation on the Transform3D matrix.
 
 Function **FUNC_MAX** = `2`
 
@@ -37,7 +38,7 @@ Represents the size of the Function enum.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 The function to be computed.

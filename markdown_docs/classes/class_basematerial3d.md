@@ -1,8 +1,8 @@
 # BaseMaterial3D
 
-**Inherits:** [Material](class_material.md#class-material) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Material **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [ORMMaterial3D](class_ormmaterial3d.md#class-ormmaterial3d), [StandardMaterial3D](class_standardmaterial3d.md#class-standardmaterial3d)
+**Inherited By:** ORMMaterial3D, StandardMaterial3D
 
 Abstract base class for defining the 3D rendering properties of meshes.
 
@@ -16,148 +16,150 @@ This class serves as a default material with a wide variety of rendering feature
 
 ## Properties
 
-| [Color](class_color.md#class-color)                         | albedo_color                                                   | `Color(1, 1, 1, 1)`   |
-|-------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|-----------------------|
-| [Texture2D](class_texture2d.md#class-texture2d)             | albedo_texture                                               |                       |
-| [bool](class_bool.md#class-bool)                            | albedo_texture_force_srgb                         | `false`               |
-| [bool](class_bool.md#class-bool)                            | albedo_texture_msdf                                     | `false`               |
-| [float](class_float.md#class-float)                         | alpha_antialiasing_edge                             |                       |
-| AlphaAntiAliasing | alpha_antialiasing_mode                             |                       |
-| [float](class_float.md#class-float)                         | alpha_hash_scale                                           |                       |
-| [float](class_float.md#class-float)                         | alpha_scissor_threshold                             |                       |
-| [float](class_float.md#class-float)                         | anisotropy                                                       | `0.0`                 |
-| [bool](class_bool.md#class-bool)                            | anisotropy_enabled                                       | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | anisotropy_flowmap                                       |                       |
-| [bool](class_bool.md#class-bool)                            | ao_enabled                                                       | `false`               |
-| [float](class_float.md#class-float)                         | ao_light_affect                                             | `0.0`                 |
-| [bool](class_bool.md#class-bool)                            | ao_on_uv2                                                         | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | ao_texture                                                       |                       |
-| TextureChannel       | ao_texture_channel                                       | `0`                   |
-| [Color](class_color.md#class-color)                         | backlight                                                         | `Color(0, 0, 0, 1)`   |
-| [bool](class_bool.md#class-bool)                            | backlight_enabled                                         | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | backlight_texture                                         |                       |
-| [bool](class_bool.md#class-bool)                            | bent_normal_enabled                                     | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | bent_normal_texture                                     |                       |
-| [bool](class_bool.md#class-bool)                            | billboard_keep_scale                                   | `false`               |
-| BillboardMode         | billboard_mode                                               | `0`                   |
-| BlendMode                 | blend_mode                                                       | `0`                   |
-| [float](class_float.md#class-float)                         | clearcoat                                                         | `1.0`                 |
-| [bool](class_bool.md#class-bool)                            | clearcoat_enabled                                         | `false`               |
-| [float](class_float.md#class-float)                         | clearcoat_roughness                                     | `0.5`                 |
-| [Texture2D](class_texture2d.md#class-texture2d)             | clearcoat_texture                                         |                       |
-| CullMode                   | cull_mode                                                         | `0`                   |
-| DepthDrawMode         | depth_draw_mode                                             | `0`                   |
-| DepthTest                 | depth_test                                                       | `0`                   |
-| [Texture2D](class_texture2d.md#class-texture2d)             | detail_albedo                                                 |                       |
-| BlendMode                 | detail_blend_mode                                         | `0`                   |
-| [bool](class_bool.md#class-bool)                            | detail_enabled                                               | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | detail_mask                                                     |                       |
-| [Texture2D](class_texture2d.md#class-texture2d)             | detail_normal                                                 |                       |
-| DetailUV                   | detail_uv_layer                                             | `0`                   |
-| DiffuseMode             | diffuse_mode                                                   | `0`                   |
-| [bool](class_bool.md#class-bool)                            | disable_ambient_light                                 | `false`               |
-| [bool](class_bool.md#class-bool)                            | disable_fog                                                     | `false`               |
-| [bool](class_bool.md#class-bool)                            | disable_receive_shadows                             | `false`               |
-| [bool](class_bool.md#class-bool)                            | disable_specular_occlusion                       | `false`               |
-| [float](class_float.md#class-float)                         | distance_fade_max_distance                       | `10.0`                |
-| [float](class_float.md#class-float)                         | distance_fade_min_distance                       | `0.0`                 |
-| DistanceFadeMode   | distance_fade_mode                                       | `0`                   |
-| [Color](class_color.md#class-color)                         | emission                                                           | `Color(0, 0, 0, 1)`   |
-| [bool](class_bool.md#class-bool)                            | emission_enabled                                           | `false`               |
-| [float](class_float.md#class-float)                         | emission_energy_multiplier                       | `1.0`                 |
-| [float](class_float.md#class-float)                         | emission_intensity                                       |                       |
-| [bool](class_bool.md#class-bool)                            | emission_on_uv2                                             | `false`               |
-| EmissionOperator   | emission_operator                                         | `0`                   |
-| [Texture2D](class_texture2d.md#class-texture2d)             | emission_texture                                           |                       |
-| [bool](class_bool.md#class-bool)                            | fixed_size                                                       | `false`               |
-| [float](class_float.md#class-float)                         | fov_override                                                   | `75.0`                |
-| [bool](class_bool.md#class-bool)                            | grow                                                                   | `false`               |
-| [float](class_float.md#class-float)                         | grow_amount                                                     | `0.0`                 |
-| [bool](class_bool.md#class-bool)                            | heightmap_deep_parallax                             | `false`               |
-| [bool](class_bool.md#class-bool)                            | heightmap_enabled                                         | `false`               |
-| [bool](class_bool.md#class-bool)                            | heightmap_flip_binormal                             | `false`               |
-| [bool](class_bool.md#class-bool)                            | heightmap_flip_tangent                               | `false`               |
-| [bool](class_bool.md#class-bool)                            | heightmap_flip_texture                               | `false`               |
-| [int](class_int.md#class-int)                               | heightmap_max_layers                                   |                       |
-| [int](class_int.md#class-int)                               | heightmap_min_layers                                   |                       |
-| [float](class_float.md#class-float)                         | heightmap_scale                                             | `5.0`                 |
-| [Texture2D](class_texture2d.md#class-texture2d)             | heightmap_texture                                         |                       |
-| [float](class_float.md#class-float)                         | metallic                                                           | `0.0`                 |
-| [float](class_float.md#class-float)                         | metallic_specular                                         | `0.5`                 |
-| [Texture2D](class_texture2d.md#class-texture2d)             | metallic_texture                                           |                       |
-| TextureChannel       | metallic_texture_channel                           | `0`                   |
-| [float](class_float.md#class-float)                         | msdf_outline_size                                         | `0.0`                 |
-| [float](class_float.md#class-float)                         | msdf_pixel_range                                           | `4.0`                 |
-| [bool](class_bool.md#class-bool)                            | no_depth_test                                                 | `false`               |
-| [bool](class_bool.md#class-bool)                            | normal_enabled                                               | `false`               |
-| [float](class_float.md#class-float)                         | normal_scale                                                   | `1.0`                 |
-| [Texture2D](class_texture2d.md#class-texture2d)             | normal_texture                                               |                       |
-| [Texture2D](class_texture2d.md#class-texture2d)             | orm_texture                                                     |                       |
-| [int](class_int.md#class-int)                               | particles_anim_h_frames                             |                       |
-| [bool](class_bool.md#class-bool)                            | particles_anim_loop                                     |                       |
-| [int](class_int.md#class-int)                               | particles_anim_v_frames                             |                       |
-| [float](class_float.md#class-float)                         | point_size                                                       | `1.0`                 |
-| [float](class_float.md#class-float)                         | proximity_fade_distance                             | `1.0`                 |
-| [bool](class_bool.md#class-bool)                            | proximity_fade_enabled                               | `false`               |
-| [bool](class_bool.md#class-bool)                            | refraction_enabled                                       | `false`               |
-| [float](class_float.md#class-float)                         | refraction_scale                                           | `0.05`                |
-| [Texture2D](class_texture2d.md#class-texture2d)             | refraction_texture                                       |                       |
-| TextureChannel       | refraction_texture_channel                       | `0`                   |
-| [float](class_float.md#class-float)                         | rim                                                                     | `1.0`                 |
-| [bool](class_bool.md#class-bool)                            | rim_enabled                                                     | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | rim_texture                                                     |                       |
-| [float](class_float.md#class-float)                         | rim_tint                                                           | `0.5`                 |
-| [float](class_float.md#class-float)                         | roughness                                                         | `1.0`                 |
-| [Texture2D](class_texture2d.md#class-texture2d)             | roughness_texture                                         |                       |
-| TextureChannel       | roughness_texture_channel                         | `0`                   |
-| ShadingMode             | shading_mode                                                   | `1`                   |
-| [bool](class_bool.md#class-bool)                            | shadow_to_opacity                                         | `false`               |
-| SpecularMode           | specular_mode                                                 | `0`                   |
-| [Color](class_color.md#class-color)                         | stencil_color                                                 | `Color(0, 0, 0, 1)`   |
-| StencilCompare       | stencil_compare                                             | `0`                   |
-| [int](class_int.md#class-int)                               | stencil_flags                                                 | `0`                   |
-| StencilMode             | stencil_mode                                                   | `0`                   |
-| [float](class_float.md#class-float)                         | stencil_outline_thickness                         | `0.01`                |
-| [int](class_int.md#class-int)                               | stencil_reference                                         | `1`                   |
-| [bool](class_bool.md#class-bool)                            | subsurf_scatter_enabled                             | `false`               |
-| [bool](class_bool.md#class-bool)                            | subsurf_scatter_skin_mode                         | `false`               |
-| [float](class_float.md#class-float)                         | subsurf_scatter_strength                           | `0.0`                 |
-| [Texture2D](class_texture2d.md#class-texture2d)             | subsurf_scatter_texture                             |                       |
-| [float](class_float.md#class-float)                         | subsurf_scatter_transmittance_boost     | `0.0`                 |
-| [Color](class_color.md#class-color)                         | subsurf_scatter_transmittance_color     | `Color(1, 1, 1, 1)`   |
-| [float](class_float.md#class-float)                         | subsurf_scatter_transmittance_depth     | `0.1`                 |
-| [bool](class_bool.md#class-bool)                            | subsurf_scatter_transmittance_enabled | `false`               |
-| [Texture2D](class_texture2d.md#class-texture2d)             | subsurf_scatter_transmittance_texture |                       |
-| TextureFilter         | texture_filter                                               | `3`                   |
-| [bool](class_bool.md#class-bool)                            | texture_repeat                                               | `true`                |
-| Transparency           | transparency                                                   | `0`                   |
-| [bool](class_bool.md#class-bool)                            | use_fov_override                                           | `false`               |
-| [bool](class_bool.md#class-bool)                            | use_particle_trails                                     | `false`               |
-| [bool](class_bool.md#class-bool)                            | use_point_size                                               | `false`               |
-| [bool](class_bool.md#class-bool)                            | use_z_clip_scale                                           | `false`               |
-| [Vector3](class_vector3.md#class-vector3)                   | uv1_offset                                                       | `Vector3(0, 0, 0)`    |
-| [Vector3](class_vector3.md#class-vector3)                   | uv1_scale                                                         | `Vector3(1, 1, 1)`    |
-| [bool](class_bool.md#class-bool)                            | uv1_triplanar                                                 | `false`               |
-| [float](class_float.md#class-float)                         | uv1_triplanar_sharpness                             | `1.0`                 |
-| [bool](class_bool.md#class-bool)                            | uv1_world_triplanar                                     | `false`               |
-| [Vector3](class_vector3.md#class-vector3)                   | uv2_offset                                                       | `Vector3(0, 0, 0)`    |
-| [Vector3](class_vector3.md#class-vector3)                   | uv2_scale                                                         | `Vector3(1, 1, 1)`    |
-| [bool](class_bool.md#class-bool)                            | uv2_triplanar                                                 | `false`               |
-| [float](class_float.md#class-float)                         | uv2_triplanar_sharpness                             | `1.0`                 |
-| [bool](class_bool.md#class-bool)                            | uv2_world_triplanar                                     | `false`               |
-| [bool](class_bool.md#class-bool)                            | vertex_color_is_srgb                                   | `false`               |
-| [bool](class_bool.md#class-bool)                            | vertex_color_use_as_albedo                       | `false`               |
-| [float](class_float.md#class-float)                         | z_clip_scale                                                   | `1.0`                 |
+| | | |
+|---|---|---|
+| Color | albedo_color | `Color(1, 1, 1, 1)` |
+| Texture2D | albedo_texture | |
+| bool | albedo_texture_force_srgb | `false` |
+| bool | albedo_texture_msdf | `false` |
+| float | alpha_antialiasing_edge | |
+| AlphaAntiAliasing | alpha_antialiasing_mode | |
+| float | alpha_hash_scale | |
+| float | alpha_scissor_threshold | |
+| float | anisotropy | `0.0` |
+| bool | anisotropy_enabled | `false` |
+| Texture2D | anisotropy_flowmap | |
+| bool | ao_enabled | `false` |
+| float | ao_light_affect | `0.0` |
+| bool | ao_on_uv2 | `false` |
+| Texture2D | ao_texture | |
+| TextureChannel | ao_texture_channel | `0` |
+| Color | backlight | `Color(0, 0, 0, 1)` |
+| bool | backlight_enabled | `false` |
+| Texture2D | backlight_texture | |
+| bool | bent_normal_enabled | `false` |
+| Texture2D | bent_normal_texture | |
+| bool | billboard_keep_scale | `false` |
+| BillboardMode | billboard_mode | `0` |
+| BlendMode | blend_mode | `0` |
+| float | clearcoat | `1.0` |
+| bool | clearcoat_enabled | `false` |
+| float | clearcoat_roughness | `0.5` |
+| Texture2D | clearcoat_texture | |
+| CullMode | cull_mode | `0` |
+| DepthDrawMode | depth_draw_mode | `0` |
+| DepthTest | depth_test | `0` |
+| Texture2D | detail_albedo | |
+| BlendMode | detail_blend_mode | `0` |
+| bool | detail_enabled | `false` |
+| Texture2D | detail_mask | |
+| Texture2D | detail_normal | |
+| DetailUV | detail_uv_layer | `0` |
+| DiffuseMode | diffuse_mode | `0` |
+| bool | disable_ambient_light | `false` |
+| bool | disable_fog | `false` |
+| bool | disable_receive_shadows | `false` |
+| bool | disable_specular_occlusion | `false` |
+| float | distance_fade_max_distance | `10.0` |
+| float | distance_fade_min_distance | `0.0` |
+| DistanceFadeMode | distance_fade_mode | `0` |
+| Color | emission | `Color(0, 0, 0, 1)` |
+| bool | emission_enabled | `false` |
+| float | emission_energy_multiplier | `1.0` |
+| float | emission_intensity | |
+| bool | emission_on_uv2 | `false` |
+| EmissionOperator | emission_operator | `0` |
+| Texture2D | emission_texture | |
+| bool | fixed_size | `false` |
+| float | fov_override | `75.0` |
+| bool | grow | `false` |
+| float | grow_amount | `0.0` |
+| bool | heightmap_deep_parallax | `false` |
+| bool | heightmap_enabled | `false` |
+| bool | heightmap_flip_binormal | `false` |
+| bool | heightmap_flip_tangent | `false` |
+| bool | heightmap_flip_texture | `false` |
+| int | heightmap_max_layers | |
+| int | heightmap_min_layers | |
+| float | heightmap_scale | `5.0` |
+| Texture2D | heightmap_texture | |
+| float | metallic | `0.0` |
+| float | metallic_specular | `0.5` |
+| Texture2D | metallic_texture | |
+| TextureChannel | metallic_texture_channel | `0` |
+| float | msdf_outline_size | `0.0` |
+| float | msdf_pixel_range | `4.0` |
+| bool | no_depth_test | `false` |
+| bool | normal_enabled | `false` |
+| float | normal_scale | `1.0` |
+| Texture2D | normal_texture | |
+| Texture2D | orm_texture | |
+| int | particles_anim_h_frames | |
+| bool | particles_anim_loop | |
+| int | particles_anim_v_frames | |
+| float | point_size | `1.0` |
+| float | proximity_fade_distance | `1.0` |
+| bool | proximity_fade_enabled | `false` |
+| bool | refraction_enabled | `false` |
+| float | refraction_scale | `0.05` |
+| Texture2D | refraction_texture | |
+| TextureChannel | refraction_texture_channel | `0` |
+| float | rim | `1.0` |
+| bool | rim_enabled | `false` |
+| Texture2D | rim_texture | |
+| float | rim_tint | `0.5` |
+| float | roughness | `1.0` |
+| Texture2D | roughness_texture | |
+| TextureChannel | roughness_texture_channel | `0` |
+| ShadingMode | shading_mode | `1` |
+| bool | shadow_to_opacity | `false` |
+| SpecularMode | specular_mode | `0` |
+| Color | stencil_color | `Color(0, 0, 0, 1)` |
+| StencilCompare | stencil_compare | `0` |
+| int | stencil_flags | `0` |
+| StencilMode | stencil_mode | `0` |
+| float | stencil_outline_thickness | `0.01` |
+| int | stencil_reference | `1` |
+| bool | subsurf_scatter_enabled | `false` |
+| bool | subsurf_scatter_skin_mode | `false` |
+| float | subsurf_scatter_strength | `0.0` |
+| Texture2D | subsurf_scatter_texture | |
+| float | subsurf_scatter_transmittance_boost | `0.0` |
+| Color | subsurf_scatter_transmittance_color | `Color(1, 1, 1, 1)` |
+| float | subsurf_scatter_transmittance_depth | `0.1` |
+| bool | subsurf_scatter_transmittance_enabled | `false` |
+| Texture2D | subsurf_scatter_transmittance_texture | |
+| TextureFilter | texture_filter | `3` |
+| bool | texture_repeat | `true` |
+| Transparency | transparency | `0` |
+| bool | use_fov_override | `false` |
+| bool | use_particle_trails | `false` |
+| bool | use_point_size | `false` |
+| bool | use_z_clip_scale | `false` |
+| Vector3 | uv1_offset | `Vector3(0, 0, 0)` |
+| Vector3 | uv1_scale | `Vector3(1, 1, 1)` |
+| bool | uv1_triplanar | `false` |
+| float | uv1_triplanar_sharpness | `1.0` |
+| bool | uv1_world_triplanar | `false` |
+| Vector3 | uv2_offset | `Vector3(0, 0, 0)` |
+| Vector3 | uv2_scale | `Vector3(1, 1, 1)` |
+| bool | uv2_triplanar | `false` |
+| float | uv2_triplanar_sharpness | `1.0` |
+| bool | uv2_world_triplanar | `false` |
+| bool | vertex_color_is_srgb | `false` |
+| bool | vertex_color_use_as_albedo | `false` |
+| float | z_clip_scale | `1.0` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                | get_feature(feature: Feature)                                                                   |
-|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                | get_flag(flag: Flags)                                                                                |
-| [Texture2D](class_texture2d.md#class-texture2d) | get_texture(param: TextureParam)                                                           |
-|                                                 | set_feature(feature: Feature, enable: [bool](class_bool.md#class-bool))                         |
-|                                                 | set_flag(flag: Flags, enable: [bool](class_bool.md#class-bool))                                      |
-|                                                 | set_texture(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d)) |
+| | |
+|---|---|
+| bool | get_feature(feature: Feature) const |
+| bool | get_flag(flag: Flags) const |
+| Texture2D | get_texture(param: TextureParam) const |
+| void | set_feature(feature: Feature, enable: bool) |
+| void | set_flag(flag: Flags, enable: bool) |
+| void | set_texture(param: TextureParam, texture: Texture2D) |
 
 ---
 
@@ -259,19 +261,19 @@ The texture filter blends between the nearest 4 pixels. This makes the texture l
 
 TextureFilter **TEXTURE_FILTER_NEAREST_WITH_MIPMAPS** = `2`
 
-The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
+The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
 
 TextureFilter **TEXTURE_FILTER_LINEAR_WITH_MIPMAPS** = `3`
 
-The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`). This makes the texture look smooth from up close, and smooth from a distance.
+The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`). This makes the texture look smooth from up close, and smooth from a distance.
 
 TextureFilter **TEXTURE_FILTER_NEAREST_WITH_MIPMAPS_ANISOTROPIC** = `4`
 
-The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting [ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-anisotropic-filtering-level).
+The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level.
 
 TextureFilter **TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC** = `5`
 
-The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting [ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-anisotropic-filtering-level).
+The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level.
 
 TextureFilter **TEXTURE_FILTER_MAX** = `6`
 
@@ -567,7 +569,7 @@ Enables the skin mode for subsurface scattering which is used to improve the loo
 
 Flags **FLAG_PARTICLE_TRAILS_MODE** = `19`
 
-Enables parts of the shader required for [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) trails to function. This also requires using a mesh with appropriate skinning, such as [RibbonTrailMesh](class_ribbontrailmesh.md#class-ribbontrailmesh) or [TubeTrailMesh](class_tubetrailmesh.md#class-tubetrailmesh). Enabling this feature outside of materials used in [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) meshes will break material rendering.
+Enables parts of the shader required for GPUParticles3D trails to function. This also requires using a mesh with appropriate skinning, such as RibbonTrailMesh or TubeTrailMesh. Enabling this feature outside of materials used in GPUParticles3D meshes will break material rendering.
 
 Flags **FLAG_ALBEDO_TEXTURE_MSDF** = `20`
 
@@ -651,9 +653,9 @@ The object's X axis will always face the camera.
 
 BillboardMode **BILLBOARD_PARTICLES** = `3`
 
-Used for particle systems when assigned to [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) and [CPUParticles3D](class_cpuparticles3d.md#class-cpuparticles3d) nodes (flipbook animation). Enables `particles_anim_*` properties.
+Used for particle systems when assigned to GPUParticles3D and CPUParticles3D nodes (flipbook animation). Enables `particles_anim_*` properties.
 
-The [ParticleProcessMaterial.anim_speed_min](class_particleprocessmaterial.md#class-particleprocessmaterial-property-anim-speed-min) or [CPUParticles3D.anim_speed_min](class_cpuparticles3d.md#class-cpuparticles3d-property-anim-speed-min) should also be set to a value bigger than zero for the animation to play.
+The ParticleProcessMaterial.anim_speed_min or CPUParticles3D.anim_speed_min should also be set to a value bigger than zero for the animation to play.
 
 ---
 
@@ -723,13 +725,13 @@ StencilMode **STENCIL_MODE_OUTLINE** = `1`
 
 Stencil preset which applies an outline to the object.
 
-**Note:** Requires a [Material.next_pass](class_material.md#class-material-property-next-pass) material which will be automatically applied. Any manual changes made to [Material.next_pass](class_material.md#class-material-property-next-pass) will be lost when the stencil properties are modified or the scene is reloaded. To safely apply a [Material.next_pass](class_material.md#class-material-property-next-pass) material on a material that uses stencil presets, use [GeometryInstance3D.material_overlay](class_geometryinstance3d.md#class-geometryinstance3d-property-material-overlay) instead.
+**Note:** Requires a Material.next_pass material which will be automatically applied. Any manual changes made to Material.next_pass will be lost when the stencil properties are modified or the scene is reloaded. To safely apply a Material.next_pass material on a material that uses stencil presets, use GeometryInstance3D.material_overlay instead.
 
 StencilMode **STENCIL_MODE_XRAY** = `2`
 
 Stencil preset which shows a silhouette of the object behind walls.
 
-**Note:** Requires a [Material.next_pass](class_material.md#class-material-property-next-pass) material which will be automatically applied. Any manual changes made to [Material.next_pass](class_material.md#class-material-property-next-pass) will be lost when the stencil properties are modified or the scene is reloaded. To safely apply a [Material.next_pass](class_material.md#class-material-property-next-pass) material on a material that uses stencil presets, use [GeometryInstance3D.material_overlay](class_geometryinstance3d.md#class-geometryinstance3d-property-material-overlay) instead.
+**Note:** Requires a Material.next_pass material which will be automatically applied. Any manual changes made to Material.next_pass will be lost when the stencil properties are modified or the scene is reloaded. To safely apply a Material.next_pass material on a material that uses stencil presets, use GeometryInstance3D.material_overlay instead.
 
 StencilMode **STENCIL_MODE_CUSTOM** = `3`
 
@@ -787,10 +789,10 @@ Passes the stencil test when the reference value is greater than or equal to the
 
 ## Property Descriptions
 
-[Color](class_color.md#class-color) **albedo_color** = `Color(1, 1, 1, 1)`
+Color **albedo_color** = `Color(1, 1, 1, 1)`
 
--  **set_albedo**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_albedo**()
+- void **set_albedo**(value: Color)
+- Color **get_albedo**()
 
 The material's base color.
 
@@ -798,10 +800,10 @@ The material's base color.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **albedo_texture**
+Texture2D **albedo_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture to multiply by albedo_color. Used for basic texturing of objects.
 
@@ -809,30 +811,30 @@ If the texture appears unexpectedly too dark or too bright, check albedo_texture
 
 ---
 
-[bool](class_bool.md#class-bool) **albedo_texture_force_srgb** = `false`
+bool **albedo_texture_force_srgb** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, forces a conversion of the albedo_texture from nonlinear sRGB encoding to linear encoding. See also vertex_color_is_srgb.
 
-This should only be enabled when needed (typically when using a [ViewportTexture](class_viewporttexture.md#class-viewporttexture) as albedo_texture). If albedo_texture_force_srgb is `true` when it shouldn't be, the texture will appear to be too dark. If albedo_texture_force_srgb is `false` when it shouldn't be, the texture will appear to be too bright.
+This should only be enabled when needed (typically when using a ViewportTexture as albedo_texture). If albedo_texture_force_srgb is `true` when it shouldn't be, the texture will appear to be too dark. If albedo_texture_force_srgb is `false` when it shouldn't be, the texture will appear to be too bright.
 
 ---
 
-[bool](class_bool.md#class-bool) **albedo_texture_msdf** = `false`
+bool **albedo_texture_msdf** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 Enables multichannel signed distance field rendering shader. Use msdf_pixel_range and msdf_outline_size to configure MSDF parameters.
 
 ---
 
-[float](class_float.md#class-float) **alpha_antialiasing_edge**
+float **alpha_antialiasing_edge**
 
--  **set_alpha_antialiasing_edge**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_alpha_antialiasing_edge**()
+- void **set_alpha_antialiasing_edge**(value: float)
+- float **get_alpha_antialiasing_edge**()
 
 Threshold at which antialiasing will be applied on the alpha channel.
 
@@ -840,44 +842,44 @@ Threshold at which antialiasing will be applied on the alpha channel.
 
 AlphaAntiAliasing **alpha_antialiasing_mode**
 
--  **set_alpha_antialiasing**(value: AlphaAntiAliasing)
+- void **set_alpha_antialiasing**(value: AlphaAntiAliasing)
 - AlphaAntiAliasing **get_alpha_antialiasing**()
 
 The type of alpha antialiasing to apply.
 
 ---
 
-[float](class_float.md#class-float) **alpha_hash_scale**
+float **alpha_hash_scale**
 
--  **set_alpha_hash_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_alpha_hash_scale**()
+- void **set_alpha_hash_scale**(value: float)
+- float **get_alpha_hash_scale**()
 
 The hashing scale for Alpha Hash. Recommended values between `0` and `2`.
 
 ---
 
-[float](class_float.md#class-float) **alpha_scissor_threshold**
+float **alpha_scissor_threshold**
 
--  **set_alpha_scissor_threshold**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_alpha_scissor_threshold**()
+- void **set_alpha_scissor_threshold**(value: float)
+- float **get_alpha_scissor_threshold**()
 
 Threshold at which the alpha scissor will discard values. Higher values will result in more pixels being discarded. If the material becomes too opaque at a distance, try increasing alpha_scissor_threshold. If the material disappears at a distance, try decreasing alpha_scissor_threshold.
 
 ---
 
-[float](class_float.md#class-float) **anisotropy** = `0.0`
+float **anisotropy** = `0.0`
 
--  **set_anisotropy**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_anisotropy**()
+- void **set_anisotropy**(value: float)
+- float **get_anisotropy**()
 
 The strength of the anisotropy effect. This is multiplied by anisotropy_flowmap's alpha channel if a texture is defined there and the texture contains an alpha channel.
 
 ---
 
-[bool](class_bool.md#class-bool) **anisotropy_enabled** = `false`
+bool **anisotropy_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, anisotropy is enabled. Anisotropy changes the shape of the specular blob and aligns it to tangent space. This is useful for brushed aluminum and hair reflections.
 
@@ -887,10 +889,10 @@ If `true`, anisotropy is enabled. Anisotropy changes the shape of the specular b
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **anisotropy_flowmap**
+Texture2D **anisotropy_flowmap**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture that offsets the tangent map for anisotropy calculations and optionally controls the anisotropy effect (if an alpha channel is present). The flowmap texture is expected to be a derivative map, with the red channel representing distortion on the X axis and green channel representing distortion on the Y axis. Values below 0.5 will result in negative distortion, whereas values above 0.5 will result in positive distortion.
 
@@ -898,37 +900,37 @@ If present, the texture's alpha channel will be used to multiply the strength of
 
 ---
 
-[bool](class_bool.md#class-bool) **ao_enabled** = `false`
+bool **ao_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, ambient occlusion is enabled. Ambient occlusion darkens areas based on the ao_texture.
 
 ---
 
-[float](class_float.md#class-float) **ao_light_affect** = `0.0`
+float **ao_light_affect** = `0.0`
 
--  **set_ao_light_affect**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_ao_light_affect**()
+- void **set_ao_light_affect**(value: float)
+- float **get_ao_light_affect**()
 
 Amount that ambient occlusion affects lighting from lights. If `0`, ambient occlusion only affects ambient light. If `1`, ambient occlusion affects lights just as much as it affects ambient light. This can be used to impact the strength of the ambient occlusion effect, but typically looks unrealistic.
 
 ---
 
-[bool](class_bool.md#class-bool) **ao_on_uv2** = `false`
+bool **ao_on_uv2** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, use `UV2` coordinates to look up from the ao_texture.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **ao_texture**
+Texture2D **ao_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture that defines the amount of ambient occlusion for a given point on the object.
 
@@ -936,68 +938,68 @@ Texture that defines the amount of ambient occlusion for a given point on the ob
 
 TextureChannel **ao_texture_channel** = `0`
 
--  **set_ao_texture_channel**(value: TextureChannel)
+- void **set_ao_texture_channel**(value: TextureChannel)
 - TextureChannel **get_ao_texture_channel**()
 
 Specifies the channel of the ao_texture in which the ambient occlusion information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored metallic in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
 
 ---
 
-[Color](class_color.md#class-color) **backlight** = `Color(0, 0, 0, 1)`
+Color **backlight** = `Color(0, 0, 0, 1)`
 
--  **set_backlight**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_backlight**()
+- void **set_backlight**(value: Color)
+- Color **get_backlight**()
 
 The color used by the backlight effect. Represents the light passing through an object.
 
 ---
 
-[bool](class_bool.md#class-bool) **backlight_enabled** = `false`
+bool **backlight_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, the backlight effect is enabled. See also subsurf_scatter_transmittance_enabled.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **backlight_texture**
+Texture2D **backlight_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture used to control the backlight effect per-pixel. Added to backlight.
 
 ---
 
-[bool](class_bool.md#class-bool) **bent_normal_enabled** = `false`
+bool **bent_normal_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, the bent normal map is enabled. This allows for more accurate indirect lighting and specular occlusion.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **bent_normal_texture**
+Texture2D **bent_normal_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
-Texture that specifies the average direction of incoming ambient light at a given pixel. The bent_normal_texture only uses the red and green channels; the blue and alpha channels are ignored. The normal read from bent_normal_texture is oriented around the surface normal provided by the [Mesh](class_mesh.md#class-mesh).
+Texture that specifies the average direction of incoming ambient light at a given pixel. The bent_normal_texture only uses the red and green channels; the blue and alpha channels are ignored. The normal read from bent_normal_texture is oriented around the surface normal provided by the Mesh.
 
 **Note:** A bent normal map is different from a regular normal map. When baking a bent normal map make sure to use **a cosine distribution** for the bent normal map to work correctly.
 
-**Note:** The mesh must have both normals and tangents defined in its vertex data. Otherwise, the shading produced by the bent normal map will not look correct. If creating geometry with [SurfaceTool](class_surfacetool.md#class-surfacetool), you can use [SurfaceTool.generate_normals()](class_surfacetool.md#class-surfacetool-method-generate-normals) and [SurfaceTool.generate_tangents()](class_surfacetool.md#class-surfacetool-method-generate-tangents) to automatically generate normals and tangents respectively.
+**Note:** The mesh must have both normals and tangents defined in its vertex data. Otherwise, the shading produced by the bent normal map will not look correct. If creating geometry with SurfaceTool, you can use SurfaceTool.generate_normals() and SurfaceTool.generate_tangents() to automatically generate normals and tangents respectively.
 
 **Note:** Godot expects the bent normal map to use X+, Y+, and Z+ coordinates. See [this page](http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates) for a comparison of normal map coordinates expected by popular engines.
 
 ---
 
-[bool](class_bool.md#class-bool) **billboard_keep_scale** = `false`
+bool **billboard_keep_scale** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, the shader will keep the scale set for the mesh. Otherwise, the scale is lost when billboarding. Only applies when billboard_mode is not BILLBOARD_DISABLED.
 
@@ -1005,7 +1007,7 @@ If `true`, the shader will keep the scale set for the mesh. Otherwise, the scale
 
 BillboardMode **billboard_mode** = `0`
 
--  **set_billboard_mode**(value: BillboardMode)
+- void **set_billboard_mode**(value: BillboardMode)
 - BillboardMode **get_billboard_mode**()
 
 Controls how the object faces the camera.
@@ -1016,7 +1018,7 @@ Controls how the object faces the camera.
 
 BlendMode **blend_mode** = `0`
 
--  **set_blend_mode**(value: BlendMode)
+- void **set_blend_mode**(value: BlendMode)
 - BlendMode **get_blend_mode**()
 
 The material's blend mode.
@@ -1025,19 +1027,19 @@ The material's blend mode.
 
 ---
 
-[float](class_float.md#class-float) **clearcoat** = `1.0`
+float **clearcoat** = `1.0`
 
--  **set_clearcoat**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_clearcoat**()
+- void **set_clearcoat**(value: float)
+- float **get_clearcoat**()
 
 Sets the strength of the clearcoat effect. Setting to `0` looks the same as disabling the clearcoat effect.
 
 ---
 
-[bool](class_bool.md#class-bool) **clearcoat_enabled** = `false`
+bool **clearcoat_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, clearcoat rendering is enabled. Adds a secondary transparent pass to the lighting calculation resulting in an added specular blob. This makes materials appear as if they have a clear layer on them that can be either glossy or rough.
 
@@ -1045,19 +1047,19 @@ If `true`, clearcoat rendering is enabled. Adds a secondary transparent pass to 
 
 ---
 
-[float](class_float.md#class-float) **clearcoat_roughness** = `0.5`
+float **clearcoat_roughness** = `0.5`
 
--  **set_clearcoat_roughness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_clearcoat_roughness**()
+- void **set_clearcoat_roughness**(value: float)
+- float **get_clearcoat_roughness**()
 
 Sets the roughness of the clearcoat pass. A higher value results in a rougher clearcoat while a lower value results in a smoother clearcoat.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **clearcoat_texture**
+Texture2D **clearcoat_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture that defines the strength of the clearcoat effect and the glossiness of the clearcoat. Strength is specified in the red channel while glossiness is specified in the green channel.
 
@@ -1065,7 +1067,7 @@ Texture that defines the strength of the clearcoat effect and the glossiness of 
 
 CullMode **cull_mode** = `0`
 
--  **set_cull_mode**(value: CullMode)
+- void **set_cull_mode**(value: CullMode)
 - CullMode **get_cull_mode**()
 
 Determines which side of the triangle to cull depending on whether the triangle faces towards or away from the camera.
@@ -1074,7 +1076,7 @@ Determines which side of the triangle to cull depending on whether the triangle 
 
 DepthDrawMode **depth_draw_mode** = `0`
 
--  **set_depth_draw_mode**(value: DepthDrawMode)
+- void **set_depth_draw_mode**(value: DepthDrawMode)
 - DepthDrawMode **get_depth_draw_mode**()
 
 Determines when depth rendering takes place. See also transparency.
@@ -1083,7 +1085,7 @@ Determines when depth rendering takes place. See also transparency.
 
 DepthTest **depth_test** = `0`
 
--  **set_depth_test**(value: DepthTest)
+- void **set_depth_test**(value: DepthTest)
 - DepthTest **get_depth_test**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
@@ -1094,10 +1096,10 @@ Determines which comparison operator is used when testing depth.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **detail_albedo**
+Texture2D **detail_albedo**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture that specifies the color of the detail overlay. detail_albedo's alpha channel is used as a mask, even when the material is opaque. To use a dedicated texture as a mask, see detail_mask.
 
@@ -1107,37 +1109,37 @@ Texture that specifies the color of the detail overlay. detail_albedo's alpha ch
 
 BlendMode **detail_blend_mode** = `0`
 
--  **set_detail_blend_mode**(value: BlendMode)
+- void **set_detail_blend_mode**(value: BlendMode)
 - BlendMode **get_detail_blend_mode**()
 
 Specifies how the detail_albedo should blend with the current `ALBEDO`.
 
 ---
 
-[bool](class_bool.md#class-bool) **detail_enabled** = `false`
+bool **detail_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, enables the detail overlay. Detail is a second texture that gets mixed over the surface of the object based on detail_mask and detail_albedo's alpha channel. This can be used to add variation to objects, or to blend between two different albedo/normal textures.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **detail_mask**
+Texture2D **detail_mask**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture used to specify how the detail textures get blended with the base textures. detail_mask can be used together with detail_albedo's alpha channel (if any).
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **detail_normal**
+Texture2D **detail_normal**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
-Texture that specifies the per-pixel normal of the detail overlay. The detail_normal texture only uses the red and green channels; the blue and alpha channels are ignored. The normal read from detail_normal is oriented around the surface normal provided by the [Mesh](class_mesh.md#class-mesh).
+Texture that specifies the per-pixel normal of the detail overlay. The detail_normal texture only uses the red and green channels; the blue and alpha channels are ignored. The normal read from detail_normal is oriented around the surface normal provided by the Mesh.
 
 **Note:** Godot expects the normal map to use X+, Y+, and Z+ coordinates. See [this page](http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates) for a comparison of normal map coordinates expected by popular engines.
 
@@ -1145,7 +1147,7 @@ Texture that specifies the per-pixel normal of the detail overlay. The detail_no
 
 DetailUV **detail_uv_layer** = `0`
 
--  **set_detail_uv**(value: DetailUV)
+- void **set_detail_uv**(value: DetailUV)
 - DetailUV **get_detail_uv**()
 
 Specifies whether to use `UV` or `UV2` for the detail layer.
@@ -1154,53 +1156,53 @@ Specifies whether to use `UV` or `UV2` for the detail layer.
 
 DiffuseMode **diffuse_mode** = `0`
 
--  **set_diffuse_mode**(value: DiffuseMode)
+- void **set_diffuse_mode**(value: DiffuseMode)
 - DiffuseMode **get_diffuse_mode**()
 
 The algorithm used for diffuse light scattering.
 
 ---
 
-[bool](class_bool.md#class-bool) **disable_ambient_light** = `false`
+bool **disable_ambient_light** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, the object receives no ambient light.
 
 ---
 
-[bool](class_bool.md#class-bool) **disable_fog** = `false`
+bool **disable_fog** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, the object will not be affected by fog (neither volumetric nor depth fog). This is useful for unshaded or transparent materials (e.g. particles), which without this setting will be affected even if fully transparent.
 
 ---
 
-[bool](class_bool.md#class-bool) **disable_receive_shadows** = `false`
+bool **disable_receive_shadows** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, the object receives no shadow that would otherwise be cast onto it.
 
 ---
 
-[bool](class_bool.md#class-bool) **disable_specular_occlusion** = `false`
+bool **disable_specular_occlusion** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
-If `true`, disables specular occlusion even if [ProjectSettings.rendering/reflections/specular_occlusion/enabled](class_projectsettings.md#class-projectsettings-property-rendering-reflections-specular-occlusion-enabled) is `false`.
+If `true`, disables specular occlusion even if ProjectSettings.rendering/reflections/specular_occlusion/enabled is `false`.
 
 ---
 
-[float](class_float.md#class-float) **distance_fade_max_distance** = `10.0`
+float **distance_fade_max_distance** = `10.0`
 
--  **set_distance_fade_max_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_distance_fade_max_distance**()
+- void **set_distance_fade_max_distance**(value: float)
+- float **get_distance_fade_max_distance**()
 
 Distance at which the object appears fully opaque.
 
@@ -1208,10 +1210,10 @@ Distance at which the object appears fully opaque.
 
 ---
 
-[float](class_float.md#class-float) **distance_fade_min_distance** = `0.0`
+float **distance_fade_min_distance** = `0.0`
 
--  **set_distance_fade_min_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_distance_fade_min_distance**()
+- void **set_distance_fade_min_distance**(value: float)
+- float **get_distance_fade_min_distance**()
 
 Distance at which the object starts to become visible. If the object is less than this distance away, it will be invisible.
 
@@ -1221,53 +1223,53 @@ Distance at which the object starts to become visible. If the object is less tha
 
 DistanceFadeMode **distance_fade_mode** = `0`
 
--  **set_distance_fade**(value: DistanceFadeMode)
+- void **set_distance_fade**(value: DistanceFadeMode)
 - DistanceFadeMode **get_distance_fade**()
 
 Specifies which type of fade to use. Can be any of the DistanceFadeModes.
 
 ---
 
-[Color](class_color.md#class-color) **emission** = `Color(0, 0, 0, 1)`
+Color **emission** = `Color(0, 0, 0, 1)`
 
--  **set_emission**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_emission**()
+- void **set_emission**(value: Color)
+- Color **get_emission**()
 
 The emitted light's color. See emission_enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **emission_enabled** = `false`
+bool **emission_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
-If `true`, the body emits light. Emitting light makes the object appear brighter. The object can also cast light on other objects if a [VoxelGI](class_voxelgi.md#class-voxelgi), SDFGI, or [LightmapGI](class_lightmapgi.md#class-lightmapgi) is used and this object is used in baked lighting.
+If `true`, the body emits light. Emitting light makes the object appear brighter. The object can also cast light on other objects if a VoxelGI, SDFGI, or LightmapGI is used and this object is used in baked lighting.
 
 ---
 
-[float](class_float.md#class-float) **emission_energy_multiplier** = `1.0`
+float **emission_energy_multiplier** = `1.0`
 
--  **set_emission_energy_multiplier**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_energy_multiplier**()
+- void **set_emission_energy_multiplier**(value: float)
+- float **get_emission_energy_multiplier**()
 
 Multiplier for emitted light. See emission_enabled.
 
 ---
 
-[float](class_float.md#class-float) **emission_intensity**
+float **emission_intensity**
 
--  **set_emission_intensity**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_intensity**()
+- void **set_emission_intensity**(value: float)
+- float **get_emission_intensity**()
 
-Luminance of emitted light, measured in nits (candela per square meter). Only available when [ProjectSettings.rendering/lights_and_shadows/use_physical_light_units](class_projectsettings.md#class-projectsettings-property-rendering-lights-and-shadows-use-physical-light-units) is enabled. The default is roughly equivalent to an indoor lightbulb.
+Luminance of emitted light, measured in nits (candela per square meter). Only available when ProjectSettings.rendering/lights_and_shadows/use_physical_light_units is enabled. The default is roughly equivalent to an indoor lightbulb.
 
 ---
 
-[bool](class_bool.md#class-bool) **emission_on_uv2** = `false`
+bool **emission_on_uv2** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 Use `UV2` to read from the emission_texture.
 
@@ -1275,46 +1277,46 @@ Use `UV2` to read from the emission_texture.
 
 EmissionOperator **emission_operator** = `0`
 
--  **set_emission_operator**(value: EmissionOperator)
+- void **set_emission_operator**(value: EmissionOperator)
 - EmissionOperator **get_emission_operator**()
 
 Sets how emission interacts with emission_texture. Can either add or multiply.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **emission_texture**
+Texture2D **emission_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture that specifies how much surface emits light at a given point.
 
 ---
 
-[bool](class_bool.md#class-bool) **fixed_size** = `false`
+bool **fixed_size** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
-If `true`, the object is rendered at the same size regardless of distance. The object's size on screen is the same as if the camera was `1.0` units away from the object's origin, regardless of the actual distance from the camera. The [Camera3D](class_camera3d.md#class-camera3d)'s field of view (or [Camera3D.size](class_camera3d.md#class-camera3d-property-size) when in orthogonal/frustum mode) still affects the size the object is drawn at.
-
----
-
-[float](class_float.md#class-float) **fov_override** = `75.0`
-
--  **set_fov_override**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_fov_override**()
-
-Overrides the [Camera3D](class_camera3d.md#class-camera3d)'s field of view angle (in degrees).
-
-**Note:** This behaves as if the field of view is set on a [Camera3D](class_camera3d.md#class-camera3d) with [Camera3D.keep_aspect](class_camera3d.md#class-camera3d-property-keep-aspect) set to [Camera3D.KEEP_HEIGHT](class_camera3d.md#class-camera3d-constant-keep-height). Additionally, it may not look correct on a non-perspective camera where the field of view setting is ignored.
+If `true`, the object is rendered at the same size regardless of distance. The object's size on screen is the same as if the camera was `1.0` units away from the object's origin, regardless of the actual distance from the camera. The Camera3D's field of view (or Camera3D.size when in orthogonal/frustum mode) still affects the size the object is drawn at.
 
 ---
 
-[bool](class_bool.md#class-bool) **grow** = `false`
+float **fov_override** = `75.0`
 
--  **set_grow_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_grow_enabled**()
+- void **set_fov_override**(value: float)
+- float **get_fov_override**()
+
+Overrides the Camera3D's field of view angle (in degrees).
+
+**Note:** This behaves as if the field of view is set on a Camera3D with Camera3D.keep_aspect set to Camera3D.KEEP_HEIGHT. Additionally, it may not look correct on a non-perspective camera where the field of view setting is ignored.
+
+---
+
+bool **grow** = `false`
+
+- void **set_grow_enabled**(value: bool)
+- bool **is_grow_enabled**()
 
 If `true`, enables the vertex grow setting. This can be used to create mesh-based outlines using a second material pass and its cull_mode set to CULL_FRONT. See also grow_amount.
 
@@ -1322,28 +1324,28 @@ If `true`, enables the vertex grow setting. This can be used to create mesh-base
 
 ---
 
-[float](class_float.md#class-float) **grow_amount** = `0.0`
+float **grow_amount** = `0.0`
 
--  **set_grow**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_grow**()
+- void **set_grow**(value: float)
+- float **get_grow**()
 
 Grows object vertices in the direction of their normals. Only effective if grow is `true`.
 
 ---
 
-[bool](class_bool.md#class-bool) **heightmap_deep_parallax** = `false`
+bool **heightmap_deep_parallax** = `false`
 
--  **set_heightmap_deep_parallax**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_heightmap_deep_parallax_enabled**()
+- void **set_heightmap_deep_parallax**(value: bool)
+- bool **is_heightmap_deep_parallax_enabled**()
 
 If `true`, uses parallax occlusion mapping to represent depth in the material instead of simple offset mapping (see heightmap_enabled). This results in a more convincing depth effect, but is much more expensive on the GPU. Only enable this on materials where it makes a significant visual difference.
 
 ---
 
-[bool](class_bool.md#class-bool) **heightmap_enabled** = `false`
+bool **heightmap_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, height mapping is enabled (also called "parallax mapping" or "depth mapping"). See also normal_enabled. Height mapping is a demanding feature on the GPU, so it should only be used on materials where it makes a significant visual difference.
 
@@ -1351,28 +1353,28 @@ If `true`, height mapping is enabled (also called "parallax mapping" or "depth m
 
 ---
 
-[bool](class_bool.md#class-bool) **heightmap_flip_binormal** = `false`
+bool **heightmap_flip_binormal** = `false`
 
--  **set_heightmap_deep_parallax_flip_binormal**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_heightmap_deep_parallax_flip_binormal**()
+- void **set_heightmap_deep_parallax_flip_binormal**(value: bool)
+- bool **get_heightmap_deep_parallax_flip_binormal**()
 
 If `true`, flips the mesh's binormal vectors when interpreting the height map. If the heightmap effect looks strange when the camera moves (even with a reasonable heightmap_scale), try setting this to `true`.
 
 ---
 
-[bool](class_bool.md#class-bool) **heightmap_flip_tangent** = `false`
+bool **heightmap_flip_tangent** = `false`
 
--  **set_heightmap_deep_parallax_flip_tangent**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_heightmap_deep_parallax_flip_tangent**()
+- void **set_heightmap_deep_parallax_flip_tangent**(value: bool)
+- bool **get_heightmap_deep_parallax_flip_tangent**()
 
 If `true`, flips the mesh's tangent vectors when interpreting the height map. If the heightmap effect looks strange when the camera moves (even with a reasonable heightmap_scale), try setting this to `true`.
 
 ---
 
-[bool](class_bool.md#class-bool) **heightmap_flip_texture** = `false`
+bool **heightmap_flip_texture** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, interprets the height map texture as a depth map, with brighter values appearing to be "lower" in altitude compared to darker values.
 
@@ -1380,10 +1382,10 @@ This can be enabled for compatibility with some materials authored for Godot 3.x
 
 ---
 
-[int](class_int.md#class-int) **heightmap_max_layers**
+int **heightmap_max_layers**
 
--  **set_heightmap_deep_parallax_max_layers**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_heightmap_deep_parallax_max_layers**()
+- void **set_heightmap_deep_parallax_max_layers**(value: int)
+- int **get_heightmap_deep_parallax_max_layers**()
 
 The number of layers to use for parallax occlusion mapping when the camera is up close to the material. Higher values result in a more convincing depth effect, especially in materials that have steep height changes. Higher values have a significant cost on the GPU, so it should only be increased on materials where it makes a significant visual difference.
 
@@ -1391,10 +1393,10 @@ The number of layers to use for parallax occlusion mapping when the camera is up
 
 ---
 
-[int](class_int.md#class-int) **heightmap_min_layers**
+int **heightmap_min_layers**
 
--  **set_heightmap_deep_parallax_min_layers**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_heightmap_deep_parallax_min_layers**()
+- void **set_heightmap_deep_parallax_min_layers**(value: int)
+- int **get_heightmap_deep_parallax_min_layers**()
 
 The number of layers to use for parallax occlusion mapping when the camera is far away from the material. Higher values result in a more convincing depth effect, especially in materials that have steep height changes. Higher values have a significant cost on the GPU, so it should only be increased on materials where it makes a significant visual difference.
 
@@ -1402,10 +1404,10 @@ The number of layers to use for parallax occlusion mapping when the camera is fa
 
 ---
 
-[float](class_float.md#class-float) **heightmap_scale** = `5.0`
+float **heightmap_scale** = `5.0`
 
--  **set_heightmap_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_heightmap_scale**()
+- void **set_heightmap_scale**(value: float)
+- float **get_heightmap_scale**()
 
 The heightmap scale to use for the parallax effect (see heightmap_enabled). The default value is tuned so that the highest point (value = 255) appears to be 5 cm higher than the lowest point (value = 0). Higher values result in a deeper appearance, but may result in artifacts appearing when looking at the material from oblique angles, especially when the camera moves. Negative values can be used to invert the parallax effect, but this is different from inverting the texture using heightmap_flip_texture as the material will also appear to be "closer" to the camera. In most cases, heightmap_scale should be kept to a positive value.
 
@@ -1413,10 +1415,10 @@ The heightmap scale to use for the parallax effect (see heightmap_enabled). The 
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **heightmap_texture**
+Texture2D **heightmap_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 The texture to use as a height map. See also heightmap_enabled.
 
@@ -1426,19 +1428,19 @@ For best results, the texture should be normalized (with heightmap_scale reduced
 
 ---
 
-[float](class_float.md#class-float) **metallic** = `0.0`
+float **metallic** = `0.0`
 
--  **set_metallic**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_metallic**()
+- void **set_metallic**(value: float)
+- float **get_metallic**()
 
 A high value makes the material appear more like a metal. Non-metals use their albedo as the diffuse color and add diffuse to the specular reflection. With non-metals, the reflection appears on top of the albedo color. Metals use their albedo as a multiplier to the specular reflection and set the diffuse color to black resulting in a tinted reflection. Materials work better when fully metal or fully non-metal, values between `0` and `1` should only be used for blending between metal and non-metal sections. To alter the amount of reflection use roughness.
 
 ---
 
-[float](class_float.md#class-float) **metallic_specular** = `0.5`
+float **metallic_specular** = `0.5`
 
--  **set_specular**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_specular**()
+- void **set_specular**(value: float)
+- float **get_specular**()
 
 Adjusts the strength of specular reflections. Specular reflections are composed of scene reflections and the specular lobe which is the bright spot that is reflected from light sources. When set to `0.0`, no specular reflections will be visible. This differs from the SPECULAR_DISABLED SpecularMode as SPECULAR_DISABLED only applies to the specular lobe from the light source.
 
@@ -1446,10 +1448,10 @@ Adjusts the strength of specular reflections. Specular reflections are composed 
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **metallic_texture**
+Texture2D **metallic_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture used to specify metallic for an object. This is multiplied by metallic.
 
@@ -1457,66 +1459,66 @@ Texture used to specify metallic for an object. This is multiplied by metallic.
 
 TextureChannel **metallic_texture_channel** = `0`
 
--  **set_metallic_texture_channel**(value: TextureChannel)
+- void **set_metallic_texture_channel**(value: TextureChannel)
 - TextureChannel **get_metallic_texture_channel**()
 
 Specifies the channel of the metallic_texture in which the metallic information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored metallic in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
 
 ---
 
-[float](class_float.md#class-float) **msdf_outline_size** = `0.0`
+float **msdf_outline_size** = `0.0`
 
--  **set_msdf_outline_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_msdf_outline_size**()
+- void **set_msdf_outline_size**(value: float)
+- float **get_msdf_outline_size**()
 
 The width of the shape outline.
 
 ---
 
-[float](class_float.md#class-float) **msdf_pixel_range** = `4.0`
+float **msdf_pixel_range** = `4.0`
 
--  **set_msdf_pixel_range**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_msdf_pixel_range**()
+- void **set_msdf_pixel_range**(value: float)
+- float **get_msdf_pixel_range**()
 
 The width of the range around the shape between the minimum and maximum representable signed distance.
 
 ---
 
-[bool](class_bool.md#class-bool) **no_depth_test** = `false`
+bool **no_depth_test** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, depth testing is disabled and the object will be drawn in render order.
 
 ---
 
-[bool](class_bool.md#class-bool) **normal_enabled** = `false`
+bool **normal_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, normal mapping is enabled. This has a slight performance cost, especially on mobile GPUs.
 
 ---
 
-[float](class_float.md#class-float) **normal_scale** = `1.0`
+float **normal_scale** = `1.0`
 
--  **set_normal_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_normal_scale**()
+- void **set_normal_scale**(value: float)
+- float **get_normal_scale**()
 
 The strength of the normal map's effect.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **normal_texture**
+Texture2D **normal_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
-Texture used to specify the normal at a given pixel. The normal_texture only uses the red and green channels; the blue and alpha channels are ignored. The normal read from normal_texture is oriented around the surface normal provided by the [Mesh](class_mesh.md#class-mesh).
+Texture used to specify the normal at a given pixel. The normal_texture only uses the red and green channels; the blue and alpha channels are ignored. The normal read from normal_texture is oriented around the surface normal provided by the Mesh.
 
-**Note:** The mesh must have both normals and tangents defined in its vertex data. Otherwise, the normal map won't render correctly and will only appear to darken the whole surface. If creating geometry with [SurfaceTool](class_surfacetool.md#class-surfacetool), you can use [SurfaceTool.generate_normals()](class_surfacetool.md#class-surfacetool-method-generate-normals) and [SurfaceTool.generate_tangents()](class_surfacetool.md#class-surfacetool-method-generate-tangents) to automatically generate normals and tangents respectively.
+**Note:** The mesh must have both normals and tangents defined in its vertex data. Otherwise, the normal map won't render correctly and will only appear to darken the whole surface. If creating geometry with SurfaceTool, you can use SurfaceTool.generate_normals() and SurfaceTool.generate_tangents() to automatically generate normals and tangents respectively.
 
 **Note:** Godot expects the normal map to use X+, Y+, and Z+ coordinates. See [this page](http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates) for a comparison of normal map coordinates expected by popular engines.
 
@@ -1524,73 +1526,73 @@ Texture used to specify the normal at a given pixel. The normal_texture only use
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **orm_texture**
+Texture2D **orm_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
-The Occlusion/Roughness/Metallic texture to use. This is a more efficient replacement of ao_texture, roughness_texture and metallic_texture in [ORMMaterial3D](class_ormmaterial3d.md#class-ormmaterial3d). Ambient occlusion is stored in the red channel. Roughness map is stored in the green channel. Metallic map is stored in the blue channel. The alpha channel is ignored.
+The Occlusion/Roughness/Metallic texture to use. This is a more efficient replacement of ao_texture, roughness_texture and metallic_texture in ORMMaterial3D. Ambient occlusion is stored in the red channel. Roughness map is stored in the green channel. Metallic map is stored in the blue channel. The alpha channel is ignored.
 
 ---
 
-[int](class_int.md#class-int) **particles_anim_h_frames**
+int **particles_anim_h_frames**
 
--  **set_particles_anim_h_frames**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_particles_anim_h_frames**()
+- void **set_particles_anim_h_frames**(value: int)
+- int **get_particles_anim_h_frames**()
 
 The number of horizontal frames in the particle sprite sheet. Only enabled when using BILLBOARD_PARTICLES. See billboard_mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **particles_anim_loop**
+bool **particles_anim_loop**
 
--  **set_particles_anim_loop**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_particles_anim_loop**()
+- void **set_particles_anim_loop**(value: bool)
+- bool **get_particles_anim_loop**()
 
 If `true`, particle animations are looped. Only enabled when using BILLBOARD_PARTICLES. See billboard_mode.
 
 ---
 
-[int](class_int.md#class-int) **particles_anim_v_frames**
+int **particles_anim_v_frames**
 
--  **set_particles_anim_v_frames**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_particles_anim_v_frames**()
+- void **set_particles_anim_v_frames**(value: int)
+- int **get_particles_anim_v_frames**()
 
 The number of vertical frames in the particle sprite sheet. Only enabled when using BILLBOARD_PARTICLES. See billboard_mode.
 
 ---
 
-[float](class_float.md#class-float) **point_size** = `1.0`
+float **point_size** = `1.0`
 
--  **set_point_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_point_size**()
+- void **set_point_size**(value: float)
+- float **get_point_size**()
 
 The point size in pixels. See use_point_size.
 
 ---
 
-[float](class_float.md#class-float) **proximity_fade_distance** = `1.0`
+float **proximity_fade_distance** = `1.0`
 
--  **set_proximity_fade_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_proximity_fade_distance**()
+- void **set_proximity_fade_distance**(value: float)
+- float **get_proximity_fade_distance**()
 
 Distance over which the fade effect takes place. The larger the distance the longer it takes for an object to fade.
 
 ---
 
-[bool](class_bool.md#class-bool) **proximity_fade_enabled** = `false`
+bool **proximity_fade_enabled** = `false`
 
--  **set_proximity_fade_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_proximity_fade_enabled**()
+- void **set_proximity_fade_enabled**(value: bool)
+- bool **is_proximity_fade_enabled**()
 
 If `true`, the proximity fade effect is enabled. The proximity fade effect fades out each pixel based on its distance to another object.
 
 ---
 
-[bool](class_bool.md#class-bool) **refraction_enabled** = `false`
+bool **refraction_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, the refraction effect is enabled. Distorts transparency based on light from behind the object.
 
@@ -1598,19 +1600,19 @@ If `true`, the refraction effect is enabled. Distorts transparency based on ligh
 
 ---
 
-[float](class_float.md#class-float) **refraction_scale** = `0.05`
+float **refraction_scale** = `0.05`
 
--  **set_refraction**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_refraction**()
+- void **set_refraction**(value: float)
+- float **get_refraction**()
 
 The strength of the refraction effect.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **refraction_texture**
+Texture2D **refraction_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture that controls the strength of the refraction per-pixel. Multiplied by refraction_scale.
 
@@ -1618,26 +1620,26 @@ Texture that controls the strength of the refraction per-pixel. Multiplied by re
 
 TextureChannel **refraction_texture_channel** = `0`
 
--  **set_refraction_texture_channel**(value: TextureChannel)
+- void **set_refraction_texture_channel**(value: TextureChannel)
 - TextureChannel **get_refraction_texture_channel**()
 
 Specifies the channel of the refraction_texture in which the refraction information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored refraction in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
 
 ---
 
-[float](class_float.md#class-float) **rim** = `1.0`
+float **rim** = `1.0`
 
--  **set_rim**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_rim**()
+- void **set_rim**(value: float)
+- float **get_rim**()
 
 Sets the strength of the rim lighting effect.
 
 ---
 
-[bool](class_bool.md#class-bool) **rim_enabled** = `false`
+bool **rim_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, rim effect is enabled. Rim lighting increases the brightness at glancing angles on an object.
 
@@ -1645,37 +1647,37 @@ If `true`, rim effect is enabled. Rim lighting increases the brightness at glanc
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **rim_texture**
+Texture2D **rim_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture used to set the strength of the rim lighting effect per-pixel. Multiplied by rim.
 
 ---
 
-[float](class_float.md#class-float) **rim_tint** = `0.5`
+float **rim_tint** = `0.5`
 
--  **set_rim_tint**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_rim_tint**()
+- void **set_rim_tint**(value: float)
+- float **get_rim_tint**()
 
 The amount of to blend light and albedo color when rendering rim effect. If `0` the light color is used, while `1` means albedo color is used. An intermediate value generally works best.
 
 ---
 
-[float](class_float.md#class-float) **roughness** = `1.0`
+float **roughness** = `1.0`
 
--  **set_roughness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_roughness**()
+- void **set_roughness**(value: float)
+- float **get_roughness**()
 
 Surface reflection. A value of `0` represents a perfect mirror while a value of `1` completely blurs the reflection. See also metallic.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **roughness_texture**
+Texture2D **roughness_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture used to control the roughness per-pixel. Multiplied by roughness.
 
@@ -1683,7 +1685,7 @@ Texture used to control the roughness per-pixel. Multiplied by roughness.
 
 TextureChannel **roughness_texture_channel** = `0`
 
--  **set_roughness_texture_channel**(value: TextureChannel)
+- void **set_roughness_texture_channel**(value: TextureChannel)
 - TextureChannel **get_roughness_texture_channel**()
 
 Specifies the channel of the roughness_texture in which the roughness information is stored. This is useful when you store the information for multiple effects in a single texture. For example if you stored metallic in the red channel, roughness in the blue, and ambient occlusion in the green you could reduce the number of textures you use.
@@ -1692,17 +1694,17 @@ Specifies the channel of the roughness_texture in which the roughness informatio
 
 ShadingMode **shading_mode** = `1`
 
--  **set_shading_mode**(value: ShadingMode)
+- void **set_shading_mode**(value: ShadingMode)
 - ShadingMode **get_shading_mode**()
 
 Sets whether the shading takes place, per-pixel, per-vertex or unshaded. Per-vertex lighting is faster, making it the best choice for mobile applications, however it looks considerably worse than per-pixel. Unshaded rendering is the fastest, but disables all interactions with lights.
 
 ---
 
-[bool](class_bool.md#class-bool) **shadow_to_opacity** = `false`
+bool **shadow_to_opacity** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, enables the "shadow to opacity" render mode where lighting modifies the alpha so shadowed areas are opaque and non-shadowed areas are transparent. Useful for overlaying shadows onto a camera feed in AR.
 
@@ -1710,19 +1712,19 @@ If `true`, enables the "shadow to opacity" render mode where lighting modifies t
 
 SpecularMode **specular_mode** = `0`
 
--  **set_specular_mode**(value: SpecularMode)
+- void **set_specular_mode**(value: SpecularMode)
 - SpecularMode **get_specular_mode**()
 
 The method for rendering the specular blob.
 
-**Note:** specular_mode only applies to the specular blob. It does not affect specular reflections from the sky, screen-space reflections, [VoxelGI](class_voxelgi.md#class-voxelgi), SDFGI or [ReflectionProbe](class_reflectionprobe.md#class-reflectionprobe)s. To disable reflections from these sources as well, set metallic_specular to `0.0` instead.
+**Note:** specular_mode only applies to the specular blob. It does not affect specular reflections from the sky, screen-space reflections, VoxelGI, SDFGI or ReflectionProbes. To disable reflections from these sources as well, set metallic_specular to `0.0` instead.
 
 ---
 
-[Color](class_color.md#class-color) **stencil_color** = `Color(0, 0, 0, 1)`
+Color **stencil_color** = `Color(0, 0, 0, 1)`
 
--  **set_stencil_effect_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_stencil_effect_color**()
+- void **set_stencil_effect_color**(value: Color)
+- Color **get_stencil_effect_color**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
 
@@ -1732,7 +1734,7 @@ The primary color of the stencil effect.
 
 StencilCompare **stencil_compare** = `0`
 
--  **set_stencil_compare**(value: StencilCompare)
+- void **set_stencil_compare**(value: StencilCompare)
 - StencilCompare **get_stencil_compare**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
@@ -1741,10 +1743,10 @@ The comparison operator to use for stencil masking operations.
 
 ---
 
-[int](class_int.md#class-int) **stencil_flags** = `0`
+int **stencil_flags** = `0`
 
--  **set_stencil_flags**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stencil_flags**()
+- void **set_stencil_flags**(value: int)
+- int **get_stencil_flags**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
 
@@ -1754,7 +1756,7 @@ The flags dictating how the stencil operation behaves.
 
 StencilMode **stencil_mode** = `0`
 
--  **set_stencil_mode**(value: StencilMode)
+- void **set_stencil_mode**(value: StencilMode)
 - StencilMode **get_stencil_mode**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
@@ -1763,10 +1765,10 @@ The stencil effect mode.
 
 ---
 
-[float](class_float.md#class-float) **stencil_outline_thickness** = `0.01`
+float **stencil_outline_thickness** = `0.01`
 
--  **set_stencil_effect_outline_thickness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_stencil_effect_outline_thickness**()
+- void **set_stencil_effect_outline_thickness**(value: float)
+- float **get_stencil_effect_outline_thickness**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
 
@@ -1774,10 +1776,10 @@ The outline thickness for STENCIL_MODE_OUTLINE.
 
 ---
 
-[int](class_int.md#class-int) **stencil_reference** = `1`
+int **stencil_reference** = `1`
 
--  **set_stencil_reference**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_stencil_reference**()
+- void **set_stencil_reference**(value: int)
+- int **get_stencil_reference**()
 
 **Experimental:** May be affected by future rendering pipeline changes.
 
@@ -1785,84 +1787,84 @@ The stencil reference value (0-255). Typically a power of 2.
 
 ---
 
-[bool](class_bool.md#class-bool) **subsurf_scatter_enabled** = `false`
+bool **subsurf_scatter_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
-If `true`, subsurface scattering is enabled. Emulates light that penetrates an object's surface, is scattered, and then emerges. Subsurface scattering quality is controlled by [ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_quality](class_projectsettings.md#class-projectsettings-property-rendering-environment-subsurface-scattering-subsurface-scattering-quality).
+If `true`, subsurface scattering is enabled. Emulates light that penetrates an object's surface, is scattered, and then emerges. Subsurface scattering quality is controlled by ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_quality.
 
-**Note:** Subsurface scattering is not supported on viewports that have a transparent background (where [Viewport.transparent_bg](class_viewport.md#class-viewport-property-transparent-bg) is `true`).
+**Note:** Subsurface scattering is not supported on viewports that have a transparent background (where Viewport.transparent_bg is `true`).
 
 ---
 
-[bool](class_bool.md#class-bool) **subsurf_scatter_skin_mode** = `false`
+bool **subsurf_scatter_skin_mode** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, subsurface scattering will use a special mode optimized for the color and density of human skin, such as boosting the intensity of the red channel in subsurface scattering.
 
 ---
 
-[float](class_float.md#class-float) **subsurf_scatter_strength** = `0.0`
+float **subsurf_scatter_strength** = `0.0`
 
--  **set_subsurface_scattering_strength**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_subsurface_scattering_strength**()
+- void **set_subsurface_scattering_strength**(value: float)
+- float **get_subsurface_scattering_strength**()
 
-The strength of the subsurface scattering effect. The depth of the effect is also controlled by [ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_scale](class_projectsettings.md#class-projectsettings-property-rendering-environment-subsurface-scattering-subsurface-scattering-scale), which is set globally.
+The strength of the subsurface scattering effect. The depth of the effect is also controlled by ProjectSettings.rendering/environment/subsurface_scattering/subsurface_scattering_scale, which is set globally.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **subsurf_scatter_texture**
+Texture2D **subsurf_scatter_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 Texture used to control the subsurface scattering strength. Stored in the red texture channel. Multiplied by subsurf_scatter_strength.
 
 ---
 
-[float](class_float.md#class-float) **subsurf_scatter_transmittance_boost** = `0.0`
+float **subsurf_scatter_transmittance_boost** = `0.0`
 
--  **set_transmittance_boost**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_transmittance_boost**()
+- void **set_transmittance_boost**(value: float)
+- float **get_transmittance_boost**()
 
 The intensity of the subsurface scattering transmittance effect.
 
 ---
 
-[Color](class_color.md#class-color) **subsurf_scatter_transmittance_color** = `Color(1, 1, 1, 1)`
+Color **subsurf_scatter_transmittance_color** = `Color(1, 1, 1, 1)`
 
--  **set_transmittance_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_transmittance_color**()
+- void **set_transmittance_color**(value: Color)
+- Color **get_transmittance_color**()
 
 The color to multiply the subsurface scattering transmittance effect with. Ignored if subsurf_scatter_skin_mode is `true`.
 
 ---
 
-[float](class_float.md#class-float) **subsurf_scatter_transmittance_depth** = `0.1`
+float **subsurf_scatter_transmittance_depth** = `0.1`
 
--  **set_transmittance_depth**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_transmittance_depth**()
+- void **set_transmittance_depth**(value: float)
+- float **get_transmittance_depth**()
 
 The depth of the subsurface scattering transmittance effect.
 
 ---
 
-[bool](class_bool.md#class-bool) **subsurf_scatter_transmittance_enabled** = `false`
+bool **subsurf_scatter_transmittance_enabled** = `false`
 
--  **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_feature**(feature: Feature) 
+- void **set_feature**(feature: Feature, enable: bool)
+- bool **get_feature**(feature: Feature) const
 
 If `true`, enables subsurface scattering transmittance. Only effective if subsurf_scatter_enabled is `true`. See also backlight_enabled.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **subsurf_scatter_transmittance_texture**
+Texture2D **subsurf_scatter_transmittance_texture**
 
--  **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam) 
+- void **set_texture**(param: TextureParam, texture: Texture2D)
+- Texture2D **get_texture**(param: TextureParam) const
 
 The texture to use for multiplying the intensity of the subsurface scattering transmittance intensity. See also subsurf_scatter_texture. Ignored if subsurf_scatter_skin_mode is `true`.
 
@@ -1870,7 +1872,7 @@ The texture to use for multiplying the intensity of the subsurface scattering tr
 
 TextureFilter **texture_filter** = `3`
 
--  **set_texture_filter**(value: TextureFilter)
+- void **set_texture_filter**(value: TextureFilter)
 - TextureFilter **get_texture_filter**()
 
 Filter flags for the texture.
@@ -1879,10 +1881,10 @@ Filter flags for the texture.
 
 ---
 
-[bool](class_bool.md#class-bool) **texture_repeat** = `true`
+bool **texture_repeat** = `true`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, the texture repeats when exceeding the texture's size. See FLAG_USE_TEXTURE_REPEAT.
 
@@ -1890,35 +1892,35 @@ If `true`, the texture repeats when exceeding the texture's size. See FLAG_USE_T
 
 Transparency **transparency** = `0`
 
--  **set_transparency**(value: Transparency)
+- void **set_transparency**(value: Transparency)
 - Transparency **get_transparency**()
 
 The material's transparency mode. Some transparency modes will disable shadow casting. Any transparency mode other than TRANSPARENCY_DISABLED has a greater performance impact compared to opaque rendering. See also blend_mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_fov_override** = `false`
+bool **use_fov_override** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
-If `true` use fov_override to override the [Camera3D](class_camera3d.md#class-camera3d)'s field of view angle.
-
----
-
-[bool](class_bool.md#class-bool) **use_particle_trails** = `false`
-
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
-
-If `true`, enables parts of the shader required for [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) trails to function. This also requires using a mesh with appropriate skinning, such as [RibbonTrailMesh](class_ribbontrailmesh.md#class-ribbontrailmesh) or [TubeTrailMesh](class_tubetrailmesh.md#class-tubetrailmesh). Enabling this feature outside of materials used in [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) meshes will break material rendering.
+If `true` use fov_override to override the Camera3D's field of view angle.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_point_size** = `false`
+bool **use_particle_trails** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
+
+If `true`, enables parts of the shader required for GPUParticles3D trails to function. This also requires using a mesh with appropriate skinning, such as RibbonTrailMesh or TubeTrailMesh. Enabling this feature outside of materials used in GPUParticles3D meshes will break material rendering.
+
+---
+
+bool **use_point_size** = `false`
+
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, render point size can be changed.
 
@@ -1926,46 +1928,46 @@ If `true`, render point size can be changed.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_z_clip_scale** = `false`
+bool **use_z_clip_scale** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true` use z_clip_scale to scale the object being rendered towards the camera to avoid clipping into things like walls.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **uv1_offset** = `Vector3(0, 0, 0)`
+Vector3 **uv1_offset** = `Vector3(0, 0, 0)`
 
--  **set_uv1_offset**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_uv1_offset**()
+- void **set_uv1_offset**(value: Vector3)
+- Vector3 **get_uv1_offset**()
 
 How much to offset the `UV` coordinates. This amount will be added to `UV` in the vertex function. This can be used to offset a texture. The Z component is used when uv1_triplanar is enabled, but it is not used anywhere else.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **uv1_scale** = `Vector3(1, 1, 1)`
+Vector3 **uv1_scale** = `Vector3(1, 1, 1)`
 
--  **set_uv1_scale**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_uv1_scale**()
+- void **set_uv1_scale**(value: Vector3)
+- Vector3 **get_uv1_scale**()
 
 How much to scale the `UV` coordinates. This is multiplied by `UV` in the vertex function. The Z component is used when uv1_triplanar is enabled, but it is not used anywhere else.
 
 ---
 
-[bool](class_bool.md#class-bool) **uv1_triplanar** = `false`
+bool **uv1_triplanar** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, instead of using `UV` textures will use a triplanar texture lookup to determine how to apply textures. Triplanar uses the orientation of the object's surface to blend between texture coordinates. It reads from the source texture 3 times, once for each axis and then blends between the results based on how closely the pixel aligns with each axis. This is often used for natural features to get a realistic blend of materials. Because triplanar texturing requires many more texture reads per-pixel it is much slower than normal UV texturing. Additionally, because it is blending the texture between the three axes, it is unsuitable when you are trying to achieve crisp texturing.
 
 ---
 
-[float](class_float.md#class-float) **uv1_triplanar_sharpness** = `1.0`
+float **uv1_triplanar_sharpness** = `1.0`
 
--  **set_uv1_triplanar_blend_sharpness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_uv1_triplanar_blend_sharpness**()
+- void **set_uv1_triplanar_blend_sharpness**(value: float)
+- float **get_uv1_triplanar_blend_sharpness**()
 
 A lower number blends the texture more softly while a higher number blends the texture more sharply.
 
@@ -1973,46 +1975,46 @@ A lower number blends the texture more softly while a higher number blends the t
 
 ---
 
-[bool](class_bool.md#class-bool) **uv1_world_triplanar** = `false`
+bool **uv1_world_triplanar** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, triplanar mapping for `UV` is calculated in world space rather than object local space. See also uv1_triplanar.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **uv2_offset** = `Vector3(0, 0, 0)`
+Vector3 **uv2_offset** = `Vector3(0, 0, 0)`
 
--  **set_uv2_offset**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_uv2_offset**()
+- void **set_uv2_offset**(value: Vector3)
+- Vector3 **get_uv2_offset**()
 
 How much to offset the `UV2` coordinates. This amount will be added to `UV2` in the vertex function. This can be used to offset a texture. The Z component is used when uv2_triplanar is enabled, but it is not used anywhere else.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **uv2_scale** = `Vector3(1, 1, 1)`
+Vector3 **uv2_scale** = `Vector3(1, 1, 1)`
 
--  **set_uv2_scale**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_uv2_scale**()
+- void **set_uv2_scale**(value: Vector3)
+- Vector3 **get_uv2_scale**()
 
 How much to scale the `UV2` coordinates. This is multiplied by `UV2` in the vertex function. The Z component is used when uv2_triplanar is enabled, but it is not used anywhere else.
 
 ---
 
-[bool](class_bool.md#class-bool) **uv2_triplanar** = `false`
+bool **uv2_triplanar** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, instead of using `UV2` textures will use a triplanar texture lookup to determine how to apply textures. Triplanar uses the orientation of the object's surface to blend between texture coordinates. It reads from the source texture 3 times, once for each axis and then blends between the results based on how closely the pixel aligns with each axis. This is often used for natural features to get a realistic blend of materials. Because triplanar texturing requires many more texture reads per-pixel it is much slower than normal UV texturing. Additionally, because it is blending the texture between the three axes, it is unsuitable when you are trying to achieve crisp texturing.
 
 ---
 
-[float](class_float.md#class-float) **uv2_triplanar_sharpness** = `1.0`
+float **uv2_triplanar_sharpness** = `1.0`
 
--  **set_uv2_triplanar_blend_sharpness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_uv2_triplanar_blend_sharpness**()
+- void **set_uv2_triplanar_blend_sharpness**(value: float)
+- float **get_uv2_triplanar_blend_sharpness**()
 
 A lower number blends the texture more softly while a higher number blends the texture more sharply.
 
@@ -2020,19 +2022,19 @@ A lower number blends the texture more softly while a higher number blends the t
 
 ---
 
-[bool](class_bool.md#class-bool) **uv2_world_triplanar** = `false`
+bool **uv2_world_triplanar** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, triplanar mapping for `UV2` is calculated in world space rather than object local space. See also uv2_triplanar.
 
 ---
 
-[bool](class_bool.md#class-bool) **vertex_color_is_srgb** = `false`
+bool **vertex_color_is_srgb** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, vertex colors are considered to be stored in nonlinear sRGB encoding and are converted to linear encoding during rendering. If `false`, vertex colors are considered to be stored in linear encoding and are rendered as-is. See also albedo_texture_force_srgb.
 
@@ -2040,19 +2042,19 @@ If `true`, vertex colors are considered to be stored in nonlinear sRGB encoding 
 
 ---
 
-[bool](class_bool.md#class-bool) **vertex_color_use_as_albedo** = `false`
+bool **vertex_color_use_as_albedo** = `false`
 
--  **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_flag**(flag: Flags) 
+- void **set_flag**(flag: Flags, enable: bool)
+- bool **get_flag**(flag: Flags) const
 
 If `true`, the vertex color is used as albedo color.
 
 ---
 
-[float](class_float.md#class-float) **z_clip_scale** = `1.0`
+float **z_clip_scale** = `1.0`
 
--  **set_z_clip_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_z_clip_scale**()
+- void **set_z_clip_scale**(value: float)
+- float **get_z_clip_scale**()
 
 Scales the object being rendered towards the camera to avoid clipping into things like walls. This is intended to be used for objects that are fixed with respect to the camera like player arms, tools, etc. Lighting and shadows will continue to work correctly when this setting is adjusted, but screen-space effects like SSAO and SSR may break with lower scales. Therefore, try to keep this setting as close to `1.0` as possible.
 
@@ -2060,36 +2062,36 @@ Scales the object being rendered towards the camera to avoid clipping into thing
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **get_feature**(feature: Feature)
+bool **get_feature**(feature: Feature) const
 
 Returns `true` if the specified `feature` is enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_flag**(flag: Flags)
+bool **get_flag**(flag: Flags) const
 
 Returns `true` if the specified `flag` is enabled.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **get_texture**(param: TextureParam)
+Texture2D **get_texture**(param: TextureParam) const
 
-Returns the [Texture2D](class_texture2d.md#class-texture2d) associated with the specified texture `param`.
+Returns the Texture2D associated with the specified texture `param`.
 
 ---
 
- **set_feature**(feature: Feature, enable: [bool](class_bool.md#class-bool))
+void **set_feature**(feature: Feature, enable: bool)
 
 If `enable` is `true`, enables the specified `feature`. Many features that are available in **BaseMaterial3D** need to be enabled before use. This way, the cost for using the feature is only incurred when specified. Features can also be enabled by setting their corresponding property to `true`.
 
 ---
 
- **set_flag**(flag: Flags, enable: [bool](class_bool.md#class-bool))
+void **set_flag**(flag: Flags, enable: bool)
 
 If `enable` is `true`, enables the specified `flag`. Flags are optional behavior that can be turned on and off. Only one flag can be enabled at a time with this function, the flag enumerators cannot be bit-masked together to enable or disable multiple flags at once. Flags can also be enabled by setting their corresponding property to `true`.
 
 ---
 
- **set_texture**(param: TextureParam, texture: [Texture2D](class_texture2d.md#class-texture2d))
+void **set_texture**(param: TextureParam, texture: Texture2D)
 
 Sets the texture for the slot specified by `param`.

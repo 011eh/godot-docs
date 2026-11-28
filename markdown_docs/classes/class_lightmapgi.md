@@ -1,20 +1,20 @@
 # LightmapGI
 
-**Inherits:** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 Computes and stores baked lightmaps for fast global illumination.
 
 ## Description
 
-The **LightmapGI** node is used to compute and store baked lightmaps. Lightmaps are used to provide high-quality indirect lighting with very little light leaking. **LightmapGI** can also provide rough reflections using spherical harmonics if directional is enabled. Dynamic objects can receive indirect lighting thanks to *light probes*, which can be automatically placed by setting generate_probes_subdiv to a value other than GENERATE_PROBES_DISABLED. Additional lightmap probes can also be added by creating [LightmapProbe](class_lightmapprobe.md#class-lightmapprobe) nodes. The downside is that lightmaps are fully static and cannot be baked in an exported project. Baking a **LightmapGI** node is also slower compared to [VoxelGI](class_voxelgi.md#class-voxelgi).
+The **LightmapGI** node is used to compute and store baked lightmaps. Lightmaps are used to provide high-quality indirect lighting with very little light leaking. **LightmapGI** can also provide rough reflections using spherical harmonics if directional is enabled. Dynamic objects can receive indirect lighting thanks to *light probes*, which can be automatically placed by setting generate_probes_subdiv to a value other than GENERATE_PROBES_DISABLED. Additional lightmap probes can also be added by creating LightmapProbe nodes. The downside is that lightmaps are fully static and cannot be baked in an exported project. Baking a **LightmapGI** node is also slower compared to VoxelGI.
 
-**Procedural generation:** Lightmap baking functionality is only available in the editor. This means **LightmapGI** is not suited to procedurally generated or user-built levels. For procedurally generated or user-built levels, use [VoxelGI](class_voxelgi.md#class-voxelgi) or SDFGI instead (see [Environment.sdfgi_enabled](class_environment.md#class-environment-property-sdfgi-enabled)).
+**Procedural generation:** Lightmap baking functionality is only available in the editor. This means **LightmapGI** is not suited to procedurally generated or user-built levels. For procedurally generated or user-built levels, use VoxelGI or SDFGI instead (see Environment.sdfgi_enabled).
 
 **Performance:** **LightmapGI** provides the best possible run-time performance for global illumination. It is suitable for low-end hardware including integrated graphics and mobile devices.
 
 **Note:** Due to how lightmaps work, most properties only have a visible effect once lightmaps are baked again.
 
-**Note:** Lightmap baking on [CSGShape3D](class_csgshape3d.md#class-csgshape3d)s and [PrimitiveMesh](class_primitivemesh.md#class-primitivemesh)es is not supported, as these cannot store UV2 data required for baking.
+**Note:** Lightmap baking on CSGShape3Ds and PrimitiveMeshes is not supported, as these cannot store UV2 data required for baking.
 
 **Note:** If no custom lightmappers are installed, **LightmapGI** can only be baked from devices that support the Forward+ or Mobile renderers.
 
@@ -26,29 +26,30 @@ The **LightmapGI** node is used to compute and store baked lightmaps. Lightmaps 
 
 ## Properties
 
-| [float](class_float.md#class-float)                                          | bias                                           | `0.0005`            |
-|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|---------------------|
-| [float](class_float.md#class-float)                                          | bounce_indirect_energy       | `1.0`               |
-| [int](class_int.md#class-int)                                                | bounces                                     | `3`                 |
-| [CameraAttributes](class_cameraattributes.md#class-cameraattributes)         | camera_attributes                 |                     |
-| [int](class_int.md#class-int)                                                | denoiser_range                       | `10`                |
-| [float](class_float.md#class-float)                                          | denoiser_strength                 | `0.1`               |
-| [bool](class_bool.md#class-bool)                                             | directional                             | `false`             |
-| [Color](class_color.md#class-color)                                          | environment_custom_color   | `Color(1, 1, 1, 1)` |
-| [float](class_float.md#class-float)                                          | environment_custom_energy | `1.0`               |
-| [Sky](class_sky.md#class-sky)                                                | environment_custom_sky       |                     |
-| EnvironmentMode                          | environment_mode                   | `1`                 |
-| GenerateProbes                            | generate_probes_subdiv       | `2`                 |
-| [bool](class_bool.md#class-bool)                                             | interior                                   | `false`             |
-| [LightmapGIData](class_lightmapgidata.md#class-lightmapgidata)               | light_data                               |                     |
-| [int](class_int.md#class-int)                                                | max_texture_size                   | `16384`             |
-| BakeQuality                                  | quality                                     | `1`                 |
-| [ShadowmaskMode](class_lightmapgidata.md#enum-lightmapgidata-shadowmaskmode) | shadowmask_mode                     | `0`                 |
-| [bool](class_bool.md#class-bool)                                             | supersampling                         | `false`             |
-| [float](class_float.md#class-float)                                          | supersampling_factor           | `2.0`               |
-| [float](class_float.md#class-float)                                          | texel_scale                             | `1.0`               |
-| [bool](class_bool.md#class-bool)                                             | use_denoiser                           | `true`              |
-| [bool](class_bool.md#class-bool)                                             | use_texture_for_bounces     | `true`              |
+| | | |
+|---|---|---|
+| float | bias | `0.0005` |
+| float | bounce_indirect_energy | `1.0` |
+| int | bounces | `3` |
+| CameraAttributes | camera_attributes | |
+| int | denoiser_range | `10` |
+| float | denoiser_strength | `0.1` |
+| bool | directional | `false` |
+| Color | environment_custom_color | `Color(1, 1, 1, 1)` |
+| float | environment_custom_energy | `1.0` |
+| Sky | environment_custom_sky | |
+| EnvironmentMode | environment_mode | `1` |
+| GenerateProbes | generate_probes_subdiv | `2` |
+| bool | interior | `false` |
+| LightmapGIData | light_data | |
+| int | max_texture_size | `16384` |
+| BakeQuality | quality | `1` |
+| ShadowmaskMode | shadowmask_mode | `0` |
+| bool | supersampling | `false` |
+| float | supersampling_factor | `2.0` |
+| float | texel_scale | `1.0` |
+| bool | use_denoiser | `true` |
+| bool | use_texture_for_bounces | `true` |
 
 ---
 
@@ -58,19 +59,19 @@ enum **BakeQuality**:
 
 BakeQuality **BAKE_QUALITY_LOW** = `0`
 
-Low bake quality (fastest bake times). The quality of this preset can be adjusted by changing [ProjectSettings.rendering/lightmapping/bake_quality/low_quality_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-low-quality-ray-count) and [ProjectSettings.rendering/lightmapping/bake_quality/low_quality_probe_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-low-quality-probe-ray-count).
+Low bake quality (fastest bake times). The quality of this preset can be adjusted by changing ProjectSettings.rendering/lightmapping/bake_quality/low_quality_ray_count and ProjectSettings.rendering/lightmapping/bake_quality/low_quality_probe_ray_count.
 
 BakeQuality **BAKE_QUALITY_MEDIUM** = `1`
 
-Medium bake quality (fast bake times). The quality of this preset can be adjusted by changing [ProjectSettings.rendering/lightmapping/bake_quality/medium_quality_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-medium-quality-ray-count) and [ProjectSettings.rendering/lightmapping/bake_quality/medium_quality_probe_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-medium-quality-probe-ray-count).
+Medium bake quality (fast bake times). The quality of this preset can be adjusted by changing ProjectSettings.rendering/lightmapping/bake_quality/medium_quality_ray_count and ProjectSettings.rendering/lightmapping/bake_quality/medium_quality_probe_ray_count.
 
 BakeQuality **BAKE_QUALITY_HIGH** = `2`
 
-High bake quality (slow bake times). The quality of this preset can be adjusted by changing [ProjectSettings.rendering/lightmapping/bake_quality/high_quality_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-high-quality-ray-count) and [ProjectSettings.rendering/lightmapping/bake_quality/high_quality_probe_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-high-quality-probe-ray-count).
+High bake quality (slow bake times). The quality of this preset can be adjusted by changing ProjectSettings.rendering/lightmapping/bake_quality/high_quality_ray_count and ProjectSettings.rendering/lightmapping/bake_quality/high_quality_probe_ray_count.
 
 BakeQuality **BAKE_QUALITY_ULTRA** = `3`
 
-Highest bake quality (slowest bake times). The quality of this preset can be adjusted by changing [ProjectSettings.rendering/lightmapping/bake_quality/ultra_quality_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-ultra-quality-ray-count) and [ProjectSettings.rendering/lightmapping/bake_quality/ultra_quality_probe_ray_count](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-bake-quality-ultra-quality-probe-ray-count).
+Highest bake quality (slowest bake times). The quality of this preset can be adjusted by changing ProjectSettings.rendering/lightmapping/bake_quality/ultra_quality_ray_count and ProjectSettings.rendering/lightmapping/bake_quality/ultra_quality_probe_ray_count.
 
 ---
 
@@ -118,11 +119,11 @@ Lightmap baking failed as there is no lightmapper available in this Godot build.
 
 BakeError **BAKE_ERROR_NO_SAVE_PATH** = `4`
 
-Lightmap baking failed as the [LightmapGIData](class_lightmapgidata.md#class-lightmapgidata) save path isn't configured in the resource.
+Lightmap baking failed as the LightmapGIData save path isn't configured in the resource.
 
 BakeError **BAKE_ERROR_NO_MESHES** = `5`
 
-Lightmap baking failed as there are no meshes whose [GeometryInstance3D.gi_mode](class_geometryinstance3d.md#class-geometryinstance3d-property-gi-mode) is [GeometryInstance3D.GI_MODE_STATIC](class_geometryinstance3d.md#class-geometryinstance3d-constant-gi-mode-static) and with valid UV2 mapping in the current scene. You may need to select 3D scenes in the Import dock and change their global illumination mode accordingly.
+Lightmap baking failed as there are no meshes whose GeometryInstance3D.gi_mode is GeometryInstance3D.GI_MODE_STATIC and with valid UV2 mapping in the current scene. You may need to select 3D scenes in the Import dock and change their global illumination mode accordingly.
 
 BakeError **BAKE_ERROR_MESHES_INVALID** = `6`
 
@@ -160,7 +161,7 @@ EnvironmentMode **ENVIRONMENT_MODE_SCENE** = `1`
 
 Use the scene's environment lighting when baking lightmaps.
 
-**Note:** If baking lightmaps in a scene with no [WorldEnvironment](class_worldenvironment.md#class-worldenvironment) node, this will act like ENVIRONMENT_MODE_DISABLED. The editor's preview sky and sun is *not* taken into account by **LightmapGI** when baking lightmaps.
+**Note:** If baking lightmaps in a scene with no WorldEnvironment node, this will act like ENVIRONMENT_MODE_DISABLED. The editor's preview sky and sun is *not* taken into account by **LightmapGI** when baking lightmaps.
 
 EnvironmentMode **ENVIRONMENT_MODE_CUSTOM_SKY** = `2`
 
@@ -174,19 +175,19 @@ Use environment_custom_color multiplied by environment_custom_energy as a consta
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **bias** = `0.0005`
+float **bias** = `0.0005`
 
--  **set_bias**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_bias**()
+- void **set_bias**(value: float)
+- float **get_bias**()
 
-The bias to use when computing shadows. Increasing bias can fix shadow acne on the resulting baked lightmap, but can introduce peter-panning (shadows not connecting to their casters). Real-time [Light3D](class_light3d.md#class-light3d) shadows are not affected by this bias property.
+The bias to use when computing shadows. Increasing bias can fix shadow acne on the resulting baked lightmap, but can introduce peter-panning (shadows not connecting to their casters). Real-time Light3D shadows are not affected by this bias property.
 
 ---
 
-[float](class_float.md#class-float) **bounce_indirect_energy** = `1.0`
+float **bounce_indirect_energy** = `1.0`
 
--  **set_bounce_indirect_energy**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_bounce_indirect_energy**()
+- void **set_bounce_indirect_energy**(value: float)
+- float **get_bounce_indirect_energy**()
 
 The energy multiplier for each bounce. Higher values will make indirect lighting brighter. A value of `1.0` represents physically accurate behavior, but higher values can be used to make indirect lighting propagate more visibly when using a low number of bounces. This can be used to speed up bake times by lowering the number of bounces then increasing bounce_indirect_energy.
 
@@ -194,75 +195,75 @@ The energy multiplier for each bounce. Higher values will make indirect lighting
 
 ---
 
-[int](class_int.md#class-int) **bounces** = `3`
+int **bounces** = `3`
 
--  **set_bounces**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_bounces**()
+- void **set_bounces**(value: int)
+- int **get_bounces**()
 
 Number of light bounces that are taken into account during baking. Higher values result in brighter, more realistic lighting, at the cost of longer bake times. If set to `0`, only environment lighting, direct light and emissive lighting is baked.
 
 ---
 
-[CameraAttributes](class_cameraattributes.md#class-cameraattributes) **camera_attributes**
+CameraAttributes **camera_attributes**
 
--  **set_camera_attributes**(value: [CameraAttributes](class_cameraattributes.md#class-cameraattributes))
-- [CameraAttributes](class_cameraattributes.md#class-cameraattributes) **get_camera_attributes**()
+- void **set_camera_attributes**(value: CameraAttributes)
+- CameraAttributes **get_camera_attributes**()
 
-The [CameraAttributes](class_cameraattributes.md#class-cameraattributes) resource that specifies exposure levels to bake at. Auto-exposure and non exposure properties will be ignored. Exposure settings should be used to reduce the dynamic range present when baking. If exposure is too high, the **LightmapGI** will have banding artifacts or may have over-exposure artifacts.
-
----
-
-[int](class_int.md#class-int) **denoiser_range** = `10`
-
--  **set_denoiser_range**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_denoiser_range**()
-
-The distance in pixels from which the denoiser samples. Lower values preserve more details, but may give blotchy results if the lightmap quality is not high enough. Only effective if use_denoiser is `true` and [ProjectSettings.rendering/lightmapping/denoising/denoiser](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-denoising-denoiser) is set to JNLM.
+The CameraAttributes resource that specifies exposure levels to bake at. Auto-exposure and non exposure properties will be ignored. Exposure settings should be used to reduce the dynamic range present when baking. If exposure is too high, the **LightmapGI** will have banding artifacts or may have over-exposure artifacts.
 
 ---
 
-[float](class_float.md#class-float) **denoiser_strength** = `0.1`
+int **denoiser_range** = `10`
 
--  **set_denoiser_strength**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_denoiser_strength**()
+- void **set_denoiser_range**(value: int)
+- int **get_denoiser_range**()
 
-The strength of denoising step applied to the generated lightmaps. Only effective if use_denoiser is `true` and [ProjectSettings.rendering/lightmapping/denoising/denoiser](class_projectsettings.md#class-projectsettings-property-rendering-lightmapping-denoising-denoiser) is set to JNLM.
-
----
-
-[bool](class_bool.md#class-bool) **directional** = `false`
-
--  **set_directional**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_directional**()
-
-If `true`, bakes lightmaps to contain directional information as spherical harmonics. This results in more realistic lighting appearance, especially with normal mapped materials and for lights that have their direct light baked ([Light3D.light_bake_mode](class_light3d.md#class-light3d-property-light-bake-mode) set to [Light3D.BAKE_STATIC](class_light3d.md#class-light3d-constant-bake-static) and with [Light3D.editor_only](class_light3d.md#class-light3d-property-editor-only) set to `false`). The directional information is also used to provide rough reflections for static and dynamic objects. This has a small run-time performance cost as the shader has to perform more work to interpret the direction information from the lightmap. Directional lightmaps also take longer to bake and result in larger file sizes.
-
-**Note:** The property's name has no relationship with [DirectionalLight3D](class_directionallight3d.md#class-directionallight3d). directional works with all light types.
+The distance in pixels from which the denoiser samples. Lower values preserve more details, but may give blotchy results if the lightmap quality is not high enough. Only effective if use_denoiser is `true` and ProjectSettings.rendering/lightmapping/denoising/denoiser is set to JNLM.
 
 ---
 
-[Color](class_color.md#class-color) **environment_custom_color** = `Color(1, 1, 1, 1)`
+float **denoiser_strength** = `0.1`
 
--  **set_environment_custom_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_environment_custom_color**()
+- void **set_denoiser_strength**(value: float)
+- float **get_denoiser_strength**()
+
+The strength of denoising step applied to the generated lightmaps. Only effective if use_denoiser is `true` and ProjectSettings.rendering/lightmapping/denoising/denoiser is set to JNLM.
+
+---
+
+bool **directional** = `false`
+
+- void **set_directional**(value: bool)
+- bool **is_directional**()
+
+If `true`, bakes lightmaps to contain directional information as spherical harmonics. This results in more realistic lighting appearance, especially with normal mapped materials and for lights that have their direct light baked (Light3D.light_bake_mode set to Light3D.BAKE_STATIC and with Light3D.editor_only set to `false`). The directional information is also used to provide rough reflections for static and dynamic objects. This has a small run-time performance cost as the shader has to perform more work to interpret the direction information from the lightmap. Directional lightmaps also take longer to bake and result in larger file sizes.
+
+**Note:** The property's name has no relationship with DirectionalLight3D. directional works with all light types.
+
+---
+
+Color **environment_custom_color** = `Color(1, 1, 1, 1)`
+
+- void **set_environment_custom_color**(value: Color)
+- Color **get_environment_custom_color**()
 
 The color to use for environment lighting. Only effective if environment_mode is ENVIRONMENT_MODE_CUSTOM_COLOR.
 
 ---
 
-[float](class_float.md#class-float) **environment_custom_energy** = `1.0`
+float **environment_custom_energy** = `1.0`
 
--  **set_environment_custom_energy**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_environment_custom_energy**()
+- void **set_environment_custom_energy**(value: float)
+- float **get_environment_custom_energy**()
 
 The color multiplier to use for environment lighting. Only effective if environment_mode is ENVIRONMENT_MODE_CUSTOM_COLOR.
 
 ---
 
-[Sky](class_sky.md#class-sky) **environment_custom_sky**
+Sky **environment_custom_sky**
 
--  **set_environment_custom_sky**(value: [Sky](class_sky.md#class-sky))
-- [Sky](class_sky.md#class-sky) **get_environment_custom_sky**()
+- void **set_environment_custom_sky**(value: Sky)
+- Sky **get_environment_custom_sky**()
 
 The sky to use as a source of environment lighting. Only effective if environment_mode is ENVIRONMENT_MODE_CUSTOM_SKY.
 
@@ -270,7 +271,7 @@ The sky to use as a source of environment lighting. Only effective if environmen
 
 EnvironmentMode **environment_mode** = `1`
 
--  **set_environment_mode**(value: EnvironmentMode)
+- void **set_environment_mode**(value: EnvironmentMode)
 - EnvironmentMode **get_environment_mode**()
 
 The environment mode to use when baking lightmaps.
@@ -279,39 +280,39 @@ The environment mode to use when baking lightmaps.
 
 GenerateProbes **generate_probes_subdiv** = `2`
 
--  **set_generate_probes**(value: GenerateProbes)
+- void **set_generate_probes**(value: GenerateProbes)
 - GenerateProbes **get_generate_probes**()
 
-The level of subdivision to use when automatically generating [LightmapProbe](class_lightmapprobe.md#class-lightmapprobe)s for dynamic object lighting. Higher values result in more accurate indirect lighting on dynamic objects, at the cost of longer bake times and larger file sizes.
+The level of subdivision to use when automatically generating LightmapProbes for dynamic object lighting. Higher values result in more accurate indirect lighting on dynamic objects, at the cost of longer bake times and larger file sizes.
 
-**Note:** Automatically generated [LightmapProbe](class_lightmapprobe.md#class-lightmapprobe)s are not visible as nodes in the Scene tree dock, and cannot be modified this way after they are generated.
+**Note:** Automatically generated LightmapProbes are not visible as nodes in the Scene tree dock, and cannot be modified this way after they are generated.
 
-**Note:** Regardless of generate_probes_subdiv, direct lighting on dynamic objects is always applied using [Light3D](class_light3d.md#class-light3d) nodes in real-time.
+**Note:** Regardless of generate_probes_subdiv, direct lighting on dynamic objects is always applied using Light3D nodes in real-time.
 
 ---
 
-[bool](class_bool.md#class-bool) **interior** = `false`
+bool **interior** = `false`
 
--  **set_interior**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_interior**()
+- void **set_interior**(value: bool)
+- bool **is_interior**()
 
 If `true`, ignore environment lighting when baking lightmaps.
 
 ---
 
-[LightmapGIData](class_lightmapgidata.md#class-lightmapgidata) **light_data**
+LightmapGIData **light_data**
 
--  **set_light_data**(value: [LightmapGIData](class_lightmapgidata.md#class-lightmapgidata))
-- [LightmapGIData](class_lightmapgidata.md#class-lightmapgidata) **get_light_data**()
+- void **set_light_data**(value: LightmapGIData)
+- LightmapGIData **get_light_data**()
 
-The [LightmapGIData](class_lightmapgidata.md#class-lightmapgidata) associated to this **LightmapGI** node. This resource is automatically created after baking, and is not meant to be created manually.
+The LightmapGIData associated to this **LightmapGI** node. This resource is automatically created after baking, and is not meant to be created manually.
 
 ---
 
-[int](class_int.md#class-int) **max_texture_size** = `16384`
+int **max_texture_size** = `16384`
 
--  **set_max_texture_size**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_texture_size**()
+- void **set_max_texture_size**(value: int)
+- int **get_max_texture_size**()
 
 The maximum texture size for the generated texture atlas. Higher values will result in fewer slices being generated, but may not work on all hardware as a result of hardware limitations on texture sizes. Leave max_texture_size at its default value of `16384` if unsure.
 
@@ -319,7 +320,7 @@ The maximum texture size for the generated texture atlas. Higher values will res
 
 BakeQuality **quality** = `1`
 
--  **set_bake_quality**(value: BakeQuality)
+- void **set_bake_quality**(value: BakeQuality)
 - BakeQuality **get_bake_quality**()
 
 The quality preset to use when baking lightmaps. This affects bake times, but output file sizes remain mostly identical across quality levels.
@@ -330,25 +331,25 @@ To further increase quality, enable supersampling and/or increase texel_scale.
 
 ---
 
-[ShadowmaskMode](class_lightmapgidata.md#enum-lightmapgidata-shadowmaskmode) **shadowmask_mode** = `0`
+ShadowmaskMode **shadowmask_mode** = `0`
 
--  **set_shadowmask_mode**(value: [ShadowmaskMode](class_lightmapgidata.md#enum-lightmapgidata-shadowmaskmode))
-- [ShadowmaskMode](class_lightmapgidata.md#enum-lightmapgidata-shadowmaskmode) **get_shadowmask_mode**()
+- void **set_shadowmask_mode**(value: ShadowmaskMode)
+- ShadowmaskMode **get_shadowmask_mode**()
 
 **Experimental:** This property may be changed or removed in future versions.
 
 The shadowmasking policy to use for directional shadows on static objects that are baked with this **LightmapGI** instance.
 
-Shadowmasking allows [DirectionalLight3D](class_directionallight3d.md#class-directionallight3d) nodes to cast shadows even outside the range defined by their [DirectionalLight3D.directional_shadow_max_distance](class_directionallight3d.md#class-directionallight3d-property-directional-shadow-max-distance) property. This is done by baking a texture that contains a shadowmap for the directional light, then using this texture according to the current shadowmask mode.
+Shadowmasking allows DirectionalLight3D nodes to cast shadows even outside the range defined by their DirectionalLight3D.directional_shadow_max_distance property. This is done by baking a texture that contains a shadowmap for the directional light, then using this texture according to the current shadowmask mode.
 
-**Note:** The shadowmask texture is only created if shadowmask_mode is not [LightmapGIData.SHADOWMASK_MODE_NONE](class_lightmapgidata.md#class-lightmapgidata-constant-shadowmask-mode-none). To see a difference, you need to bake lightmaps again after switching from [LightmapGIData.SHADOWMASK_MODE_NONE](class_lightmapgidata.md#class-lightmapgidata-constant-shadowmask-mode-none) to any other mode.
+**Note:** The shadowmask texture is only created if shadowmask_mode is not LightmapGIData.SHADOWMASK_MODE_NONE. To see a difference, you need to bake lightmaps again after switching from LightmapGIData.SHADOWMASK_MODE_NONE to any other mode.
 
 ---
 
-[bool](class_bool.md#class-bool) **supersampling** = `false`
+bool **supersampling** = `false`
 
--  **set_supersampling_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_supersampling_enabled**()
+- void **set_supersampling_enabled**(value: bool)
+- bool **is_supersampling_enabled**()
 
 If `true`, lightmaps are baked with the texel scale multiplied with supersampling_factor and downsampled before saving the lightmap (so the effective texel density is identical to having supersampling disabled).
 
@@ -356,10 +357,10 @@ Supersampling provides increased lightmap quality with less noise, smoother shad
 
 ---
 
-[float](class_float.md#class-float) **supersampling_factor** = `2.0`
+float **supersampling_factor** = `2.0`
 
--  **set_supersampling_factor**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_supersampling_factor**()
+- void **set_supersampling_factor**(value: float)
+- float **get_supersampling_factor**()
 
 The factor by which the texel density is multiplied for supersampling. For best results, use an integer value. While fractional values are allowed, they can result in increased light leaking and a blurry lightmap.
 
@@ -369,10 +370,10 @@ See supersampling for more information.
 
 ---
 
-[float](class_float.md#class-float) **texel_scale** = `1.0`
+float **texel_scale** = `1.0`
 
--  **set_texel_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_texel_scale**()
+- void **set_texel_scale**(value: float)
+- float **get_texel_scale**()
 
 Scales the lightmap texel density of all meshes for the current bake. This is a multiplier that builds upon the existing lightmap texel size defined in each imported 3D scene, along with the per-mesh density multiplier (which is designed to be used when the same mesh is used at different scales). Lower values will result in faster bake times.
 
@@ -380,19 +381,19 @@ For example, doubling texel_scale doubles the lightmap texture resolution for al
 
 ---
 
-[bool](class_bool.md#class-bool) **use_denoiser** = `true`
+bool **use_denoiser** = `true`
 
--  **set_use_denoiser**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_denoiser**()
+- void **set_use_denoiser**(value: bool)
+- bool **is_using_denoiser**()
 
 If `true`, uses a GPU-based denoising algorithm on the generated lightmap. This eliminates most noise within the generated lightmap at the cost of longer bake times. File sizes are generally not impacted significantly by the use of a denoiser, although lossless compression may do a better job at compressing a denoised image.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_texture_for_bounces** = `true`
+bool **use_texture_for_bounces** = `true`
 
--  **set_use_texture_for_bounces**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_using_texture_for_bounces**()
+- void **set_use_texture_for_bounces**(value: bool)
+- bool **is_using_texture_for_bounces**()
 
 If `true`, a texture with the lighting information will be generated to speed up the generation of indirect lighting at the cost of some accuracy. The geometry might exhibit extra light leak artifacts when using low resolution lightmaps or UVs that stretch the lightmap significantly across surfaces. Leave use_texture_for_bounces at its default value of `true` if unsure.
 

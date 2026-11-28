@@ -1,6 +1,6 @@
 # VisualShaderNodeParticleEmit
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader node that forces to emit a particle from a sub-emitter.
 
@@ -10,8 +10,9 @@ This node internally calls `emit_subparticle` shader method. It will emit a part
 
 ## Properties
 
-| EmitFlags   | flags   | `31`   |
-|-------------------------------------------------------------|---------------------------------------------------------------|--------|
+| | | |
+|---|---|---|
+| EmitFlags | flags | `31` |
 
 ---
 
@@ -45,7 +46,7 @@ If enabled, the particle starts with the `CUSTOM` data defined by this node.
 
 EmitFlags **flags** = `31`
 
--  **set_flags**(value: EmitFlags)
+- void **set_flags**(value: EmitFlags)
 - EmitFlags **get_flags**()
 
 Flags used to override the properties defined in the sub-emitter's process material.

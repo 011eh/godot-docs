@@ -1,15 +1,15 @@
 # C# signals
 
-For a detailed explanation of signals in general, see the [Using signals](../../../getting_started/step_by_step/signals.md#doc-signals) section in the step
+For a detailed explanation of signals in general, see the [Using signals](../../../getting_started/step_by_step/signals.md) section in the step
 by step tutorial.
 
 Signals are implemented using C# events, the idiomatic way to represent
-[the observer pattern](../../../getting_started/introduction/key_concepts_overview.md#doc-key-concepts-signals) in C#. This is the
+[the observer pattern](../../../getting_started/introduction/key_concepts_overview.md) in C#. This is the
 recommended way to use signals in C# and the focus of this page.
 
 In some cases it's necessary to use the older
-[Connect()](../../../classes/class_object.md#class-object-method-connect) and
-[Disconnect()](../../../classes/class_object.md#class-object-method-disconnect) APIs.
+Connect() and
+Disconnect() APIs.
 See Using Connect and Disconnect for more details.
 
 If you encounter a `System.ObjectDisposedException` while handling a signal,
@@ -27,7 +27,7 @@ myTimer.Timeout += () => GD.Print("Timeout!");
 ```
 
 In addition, you can always access signal names associated with a node type through its nested
-`SignalName` class. This is useful when, for example, you want to await on a signal (see [await keyword](c_sharp_differences.md#doc-c-sharp-differences-await)).
+`SignalName` class. This is useful when, for example, you want to await on a signal (see [await keyword](c_sharp_differences.md)).
 
 ```csharp
 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -84,7 +84,7 @@ public void MyMethodEmittingSignals()
 
 In contrast with other C# events, you cannot use `Invoke` to raise events tied to Godot signals.
 
-Signals support arguments of any [Variant-compatible type](c_sharp_variant.md#c-sharp-variant-compatible-types).
+Signals support arguments of any [Variant-compatible type](c_sharp_variant.md).
 
 Consequently, any `Node` or `RefCounted` will be compatible automatically, but custom data objects will need
 to inherit from `GodotObject` or one of its subclasses.
@@ -105,7 +105,7 @@ Sometimes you'll want to bind values to a signal when the connection is establis
 (or in addition to) when the signal is emitted. To do so, you can use an anonymous function like in
 the following example.
 
-Here, the [Button.Pressed](../../../classes/class_basebutton.md#class-basebutton-signal-pressed) signal does not take any argument. But we
+Here, the Button.Pressed signal does not take any argument. But we
 want to use the same `ModifyValue` for both the "plus" and "minus" buttons. So we bind the
 modifier value at the time we're connecting the signals.
 
@@ -145,11 +145,11 @@ public override void _Ready()
 ## Using Connect and Disconnect
 
 In general, it isn't recommended to use
-[Connect()](../../../classes/class_object.md#class-object-method-connect) and
-[Disconnect()](../../../classes/class_object.md#class-object-method-disconnect). These APIs don't provide as
+Connect() and
+Disconnect(). These APIs don't provide as
 much type safety as the events. However, they're necessary for
-[connecting to signals defined by GDScript](../cross_language_scripting.md#connecting-to-signals-cross-language)
-and passing [ConnectFlags](../../../classes/class_object.md#enum-object-connectflags).
+[connecting to signals defined by GDScript](../cross_language_scripting.md)
+and passing ConnectFlags.
 
 In the following example, pressing the button for the first time prints
 `Greetings!`. `OneShot` disconnects the signal, so pressing the button again

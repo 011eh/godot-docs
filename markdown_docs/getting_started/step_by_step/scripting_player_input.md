@@ -1,10 +1,10 @@
 # Listening to player input
 
-Building upon the previous lesson, [Creating your first script](scripting_first_script.md#doc-scripting-first-script), let's look
+Building upon the previous lesson, [Creating your first script](scripting_first_script.md), let's look
 at another important feature of any game: giving control to the player.
 To add this, we need to modify our `sprite_2d.gd` code.
 
-![image](img/scripting_first_script_moving_with_input.gif)
+![](img/scripting_first_script_moving_with_input.gif)
 
 You have two main tools to process the player's input in Godot:
 
@@ -12,7 +12,7 @@ You have two main tools to process the player's input in Godot:
    `_process()`, it's a built-in virtual function that Godot calls every time
    the player presses a key. It's the tool you want to use to react to events
    that don't happen every frame, like pressing `Space` to jump. To learn
-   more about input callbacks, see [Using InputEvent](../../tutorials/inputs/inputevent.md#doc-inputevent).
+   more about input callbacks, see [Using InputEvent](../../tutorials/inputs/inputevent.md).
 2. The `Input` singleton. A singleton is a globally accessible object. Godot
    provides access to several in scripts. It's the right tool to check for input
    every frame.
@@ -196,7 +196,7 @@ public partial class MySprite2D : Sprite2D
 If you run the scene, you should now be able to rotate with the left and right
 arrow keys and move forward by pressing `Up`.
 
-![image](img/scripting_first_script_moving_with_input.gif)
+![](img/scripting_first_script_moving_with_input.gif)
 
 ## Summary
 
@@ -217,5 +217,5 @@ button presses from the users. There are quite a few more.
 The `Input` singleton allows you to react to the player's input anywhere in
 your code. In particular, you'll get to use it in the `_process()` loop.
 
-In the next lesson, [Using signals](signals.md#doc-signals), we'll build upon the relationship between
+In the next lesson, [Using signals](signals.md), we'll build upon the relationship between
 scripts and nodes by having our nodes trigger code in scripts.

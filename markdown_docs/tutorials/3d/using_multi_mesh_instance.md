@@ -2,13 +2,13 @@
 
 ## Introduction
 
-In a normal scenario, you would use a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d)
+In a normal scenario, you would use a MeshInstance3D
 node to display a 3D mesh like a human model for the main character, but in some
 cases, you would like to create multiple instances of the same mesh in a scene.
 You *could* duplicate the same node multiple times and adjust the transforms
 manually. This may be a tedious process and the result may look mechanical.
 Also, this method is not conducive to rapid iterations.
-[MultiMeshInstance3D](../../classes/class_multimeshinstance3d.md#class-multimeshinstance3d) is one of the possible
+MultiMeshInstance3D is one of the possible
 solutions to this problem.
 
 MultiMeshInstance3D, as the name suggests, creates multiple copies of a
@@ -26,10 +26,10 @@ on. In the tree example, this would be the landscape.
 The other node is used as the source, the mesh that you want to have duplicated.
 In the tree case, this would be the tree itself.
 
-In our example, we would use a [Node3D](../../classes/class_node3d.md#class-node3d) node as the root node of
+In our example, we would use a Node3D node as the root node of
 the scene. Your scene tree would look like this:
 
-![image](img/multimesh_scene_tree.png)
+![](img/multimesh_scene_tree.png)
 
 #### NOTE
 For simplicity's sake, this tutorial uses built-in primitives.
@@ -39,7 +39,7 @@ toolbar, you should see an extra button called `MultiMesh` next to `View`.
 Click it and select *Populate surface* in the dropdown menu. A new window titled
 *Populate MultiMesh* will pop up.
 
-![image](img/multimesh_toolbar.png)![image](img/multimesh_settings.png)
+![](img/multimesh_toolbar.png)![](img/multimesh_settings.png)
 
 ## MultiMesh settings
 
@@ -86,6 +86,6 @@ result, you can delete the mesh instance used as the source mesh.
 
 The end result should look like this:
 
-![image](img/multimesh_result.png)
+![](img/multimesh_result.png)
 
 To change the result, repeat the previous steps with different parameters.

@@ -1,9 +1,9 @@
 # AudioStreamPlaybackPlaylist
 
-**Inherits:** [AudioStreamPlayback](class_audiostreamplayback.md#class-audiostreamplayback) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioStreamPlayback **<** RefCounted **<** Object
 
-Playback class used for [AudioStreamPlaylist](class_audiostreamplaylist.md#class-audiostreamplaylist).
+Playback class used for AudioStreamPlaylist.
 
 ## Description
 
-Playback component of [AudioStreamPlaylist](class_audiostreamplaylist.md#class-audiostreamplaylist). Handles the playback of multiple [AudioStream](class_audiostream.md#class-audiostream)s in sequence.
+Playback component of AudioStreamPlaylist. Handles the playback of multiple AudioStreams in sequence.

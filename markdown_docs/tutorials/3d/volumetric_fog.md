@@ -4,10 +4,10 @@
 Volumetric fog is only supported in the Forward+ renderer, not the Mobile or
 Compatibility renderers.
 
-As described in [Environment and post-processing](environment_and_post_processing.md#doc-environment-and-post-processing), Godot supports
+As described in [Environment and post-processing](environment_and_post_processing.md), Godot supports
 various visual effects including two types of fog: traditional (non-volumetric)
 fog and volumetric fog. Traditional fog affects the entire scene at once and
-cannot be customized with [Fog shaders](../shaders/shader_reference/fog_shader.md#doc-fog-shader).
+cannot be customized with [Fog shaders](../shaders/shader_reference/fog_shader.md).
 
 Volumetric fog can be used at the same time as non-volumetric fog if desired.
 
@@ -23,7 +23,7 @@ You can see how volumetric fog works in action using the
 Here is a comparison between traditional fog (which does not interact with lighting)
 and volumetric fog, which is able to interact with lighting:
 
-![image](img/volumetric_fog_comparison.png)
+![](img/volumetric_fog_comparison.png)
 
 ## Volumetric fog properties
 
@@ -118,7 +118,7 @@ This can be done by setting volumetric fog density to the lowest permitted value
 property on lights to much higher values than the default to compensate. Values
 between `200.0` and `5000.0` usually work well for this.
 
-![image](img/volumetric_fog_lighting.png)
+![](img/volumetric_fog_lighting.png)
 
 ## Balancing performance and quality
 
@@ -141,7 +141,7 @@ and quality:
 
 #### NOTE
 Volumetric fog can cause banding to appear on the viewport, especially at
-higher density levels. See [Color banding](3d_rendering_limitations.md#doc-3d-rendering-limitations-color-banding)
+higher density levels. See [Color banding](3d_rendering_limitations.md)
 for guidance on reducing banding.
 
 ## Using fog volumes for local volumetric fog
@@ -180,7 +180,7 @@ density in the **Material**.
 - **Shape:** The shape of the FogVolume. This can be set to **Ellipsoid**,
   **Cone**, **Cylinder**, **Box** or **World** (acts as global volumetric fog).
 - **Material:** The material used by the FogVolume. Can be either a
-  built-in FogMaterial or a custom ShaderMaterial ([Fog shaders](../shaders/shader_reference/fog_shader.md#doc-fog-shader)).
+  built-in FogMaterial or a custom ShaderMaterial ([Fog shaders](../shaders/shader_reference/fog_shader.md)).
 
 After choosing **New FogMaterial** in the **Material** property, you can adjust
 the following properties in FogMaterial:
@@ -205,9 +205,9 @@ the following properties in FogMaterial:
 - **Density Texture:** The 3D texture that is used to scale the member density
   of the FogVolume. This can be used to vary fog density within the FogVolume
   with any kind of static pattern. For animated effects, consider using a custom
-  [fog shader](../shaders/shader_reference/fog_shader.md#doc-fog-shader).
+  [fog shader](../shaders/shader_reference/fog_shader.md).
   You can import any image as a 3D texture by
-  [changing its import type in the Import dock](../assets_pipeline/importing_images.md#doc-importing-images-changing-import-type).
+  [changing its import type in the Import dock](../assets_pipeline/importing_images.md).
 
 ### Using 3D noise density textures
 
@@ -216,6 +216,9 @@ procedurally generate 3D noise. This is well-suited to FogMaterial density
 textures, which can result in more detailed fog effects:
 
 ![FogMaterial comparison (without and with density texture)](img/volumetric_fog_fog_material_density_texture.webp)
+
+*Screenshot taken with **Volume Size** project setting set to 192 to make
+high-frequency detail more visible in the fog.*
 
 To do so, select the **Density Texture** property and choose **New NoiseTexture3D**.
 Edit this NoiseTexture3D by clicking it, then click **Noise** at the bottom of the
@@ -241,7 +244,7 @@ achieve this.
 
 This page only covers the built-in settings offered by FogMaterial. If you need
 to customize fog behavior within a FogVolume node (such as creating animated fog),
-FogVolume nodes' appearance can be customized using [Fog shaders](../shaders/shader_reference/fog_shader.md#doc-fog-shader).
+FogVolume nodes' appearance can be customized using [Fog shaders](../shaders/shader_reference/fog_shader.md).
 
 ## Faking volumetric fog using quads
 
@@ -270,7 +273,7 @@ To create a QuadMesh-based fog sprite:
    **Billboard > Mode** to **Enabled**, enable **Proximity Fade** and set
    **Distance Fade** to **Pixel Alpha**.
 4. Set the **Albedo > Texture** to the texture below (right-click and choose **Save as…**):
-   ![image](img/volumetric_fog_quad_mesh_texture.webp)
+   ![](img/volumetric_fog_quad_mesh_texture.webp)
 5. *After* setting the albedo texture, go to the Import dock, select the texture
    and change its compression mode to **Lossless** to improve quality.
 

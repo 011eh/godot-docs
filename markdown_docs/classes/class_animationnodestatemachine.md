@@ -1,12 +1,12 @@
 # AnimationNodeStateMachine
 
-**Inherits:** [AnimationRootNode](class_animationrootnode.md#class-animationrootnode) **<** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationRootNode **<** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-A state machine with multiple [AnimationRootNode](class_animationrootnode.md#class-animationrootnode)s, used by [AnimationTree](class_animationtree.md#class-animationtree).
+A state machine with multiple AnimationRootNodes, used by AnimationTree.
 
 ## Description
 
-Contains multiple [AnimationRootNode](class_animationrootnode.md#class-animationrootnode)s representing animation states, connected in a graph. State transitions can be configured to happen automatically or via code, using a shortest-path algorithm. Retrieve the [AnimationNodeStateMachinePlayback](class_animationnodestatemachineplayback.md#class-animationnodestatemachineplayback) object from the [AnimationTree](class_animationtree.md#class-animationtree) node to control it programmatically.
+Contains multiple AnimationRootNodes representing animation states, connected in a graph. State transitions can be configured to happen automatically or via code, using a shortest-path algorithm. Retrieve the AnimationNodeStateMachinePlayback object from the AnimationTree node to control it programmatically.
 
 GDScript
 
@@ -28,34 +28,36 @@ stateMachine.Travel("some_state");
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                                     | allow_transition_to_self   | `false`   |
-|----------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|-----------|
-| [bool](class_bool.md#class-bool)                                     | reset_ends                               | `false`   |
-| StateMachineType | state_machine_type               | `0`       |
+| | | |
+|---|---|---|
+| bool | allow_transition_to_self | `false` |
+| bool | reset_ends | `false` |
+| StateMachineType | state_machine_type | `0` |
 
 ## Methods
 
-|                                                                                                                               | add_node(name: [StringName](class_stringname.md#class-stringname), node: [AnimationNode](class_animationnode.md#class-animationnode), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))                                                                        |
-|-------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                                                               | add_transition(from: [StringName](class_stringname.md#class-stringname), to: [StringName](class_stringname.md#class-stringname), transition: [AnimationNodeStateMachineTransition](class_animationnodestatemachinetransition.md#class-animationnodestatemachinetransition)) |
-| [Vector2](class_vector2.md#class-vector2)                                                                                     | get_graph_offset()                                                                                                                                                                                                                                                        |
-| [AnimationNode](class_animationnode.md#class-animationnode)                                                                   | get_node(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                                                |
-| [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)]                                       | get_node_list()                                                                                                                                                                                                                                                              |
-| [StringName](class_stringname.md#class-stringname)                                                                            | get_node_name(node: [AnimationNode](class_animationnode.md#class-animationnode))                                                                                                                                                                                             |
-| [Vector2](class_vector2.md#class-vector2)                                                                                     | get_node_position(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                              |
-| [AnimationNodeStateMachineTransition](class_animationnodestatemachinetransition.md#class-animationnodestatemachinetransition) | get_transition(idx: [int](class_int.md#class-int))                                                                                                                                                                                                                          |
-| [int](class_int.md#class-int)                                                                                                 | get_transition_count()                                                                                                                                                                                                                                                |
-| [StringName](class_stringname.md#class-stringname)                                                                            | get_transition_from(idx: [int](class_int.md#class-int))                                                                                                                                                                                                                |
-| [StringName](class_stringname.md#class-stringname)                                                                            | get_transition_to(idx: [int](class_int.md#class-int))                                                                                                                                                                                                                    |
-| [bool](class_bool.md#class-bool)                                                                                              | has_node(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                                                                              | has_transition(from: [StringName](class_stringname.md#class-stringname), to: [StringName](class_stringname.md#class-stringname))                                                                                                                                            |
-|                                                                                                                               | remove_node(name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                                          |
-|                                                                                                                               | remove_transition(from: [StringName](class_stringname.md#class-stringname), to: [StringName](class_stringname.md#class-stringname))                                                                                                                                      |
-|                                                                                                                               | remove_transition_by_index(idx: [int](class_int.md#class-int))                                                                                                                                                                                                  |
-|                                                                                                                               | rename_node(name: [StringName](class_stringname.md#class-stringname), new_name: [StringName](class_stringname.md#class-stringname))                                                                                                                                            |
-|                                                                                                                               | replace_node(name: [StringName](class_stringname.md#class-stringname), node: [AnimationNode](class_animationnode.md#class-animationnode))                                                                                                                                     |
-|                                                                                                                               | set_graph_offset(offset: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                       |
-|                                                                                                                               | set_node_position(name: [StringName](class_stringname.md#class-stringname), position: [Vector2](class_vector2.md#class-vector2))                                                                                                                                         |
+| | |
+|---|---|
+| void | add_node(name: StringName, node: AnimationNode, position: Vector2 = Vector2(0, 0)) |
+| void | add_transition(from: StringName, to: StringName, transition: AnimationNodeStateMachineTransition) |
+| Vector2 | get_graph_offset() const |
+| AnimationNode | get_node(name: StringName) const |
+| Array[StringName] | get_node_list() const |
+| StringName | get_node_name(node: AnimationNode) const |
+| Vector2 | get_node_position(name: StringName) const |
+| AnimationNodeStateMachineTransition | get_transition(idx: int) const |
+| int | get_transition_count() const |
+| StringName | get_transition_from(idx: int) const |
+| StringName | get_transition_to(idx: int) const |
+| bool | has_node(name: StringName) const |
+| bool | has_transition(from: StringName, to: StringName) const |
+| void | remove_node(name: StringName) |
+| void | remove_transition(from: StringName, to: StringName) |
+| void | remove_transition_by_index(idx: int) |
+| void | rename_node(name: StringName, new_name: StringName) |
+| void | replace_node(name: StringName, node: AnimationNode) |
+| void | set_graph_offset(offset: Vector2) |
+| void | set_node_position(name: StringName, position: Vector2) |
 
 ---
 
@@ -79,29 +81,29 @@ This is a grouped state machine that can be controlled from a parent state machi
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **allow_transition_to_self** = `false`
+bool **allow_transition_to_self** = `false`
 
--  **set_allow_transition_to_self**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_allow_transition_to_self**()
+- void **set_allow_transition_to_self**(value: bool)
+- bool **is_allow_transition_to_self**()
 
-If `true`, allows teleport to the self state with [AnimationNodeStateMachinePlayback.travel()](class_animationnodestatemachineplayback.md#class-animationnodestatemachineplayback-method-travel). When the reset option is enabled in [AnimationNodeStateMachinePlayback.travel()](class_animationnodestatemachineplayback.md#class-animationnodestatemachineplayback-method-travel), the animation is restarted. If `false`, nothing happens on the teleportation to the self state.
+If `true`, allows teleport to the self state with AnimationNodeStateMachinePlayback.travel(). When the reset option is enabled in AnimationNodeStateMachinePlayback.travel(), the animation is restarted. If `false`, nothing happens on the teleportation to the self state.
 
 ---
 
-[bool](class_bool.md#class-bool) **reset_ends** = `false`
+bool **reset_ends** = `false`
 
--  **set_reset_ends**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **are_ends_reset**()
+- void **set_reset_ends**(value: bool)
+- bool **are_ends_reset**()
 
 If `true`, treat the cross-fade to the start and end nodes as a blend with the RESET animation.
 
-In most cases, when additional cross-fades are performed in the parent [AnimationNode](class_animationnode.md#class-animationnode) of the state machine, setting this property to `false` and matching the cross-fade time of the parent [AnimationNode](class_animationnode.md#class-animationnode) and the state machine's start node and end node gives good results.
+In most cases, when additional cross-fades are performed in the parent AnimationNode of the state machine, setting this property to `false` and matching the cross-fade time of the parent AnimationNode and the state machine's start node and end node gives good results.
 
 ---
 
 StateMachineType **state_machine_type** = `0`
 
--  **set_state_machine_type**(value: StateMachineType)
+- void **set_state_machine_type**(value: StateMachineType)
 - StateMachineType **get_state_machine_type**()
 
 This property can define the process of transitions for different use cases. See also StateMachineType.
@@ -110,120 +112,120 @@ This property can define the process of transitions for different use cases. See
 
 ## Method Descriptions
 
- **add_node**(name: [StringName](class_stringname.md#class-stringname), node: [AnimationNode](class_animationnode.md#class-animationnode), position: [Vector2](class_vector2.md#class-vector2) = Vector2(0, 0))
+void **add_node**(name: StringName, node: AnimationNode, position: Vector2 = Vector2(0, 0))
 
 Adds a new animation node to the graph. The `position` is used for display in the editor.
 
 ---
 
- **add_transition**(from: [StringName](class_stringname.md#class-stringname), to: [StringName](class_stringname.md#class-stringname), transition: [AnimationNodeStateMachineTransition](class_animationnodestatemachinetransition.md#class-animationnodestatemachinetransition))
+void **add_transition**(from: StringName, to: StringName, transition: AnimationNodeStateMachineTransition)
 
 Adds a transition between the given animation nodes.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_graph_offset**()
+Vector2 **get_graph_offset**() const
 
 Returns the draw offset of the graph. Used for display in the editor.
 
 ---
 
-[AnimationNode](class_animationnode.md#class-animationnode) **get_node**(name: [StringName](class_stringname.md#class-stringname))
+AnimationNode **get_node**(name: StringName) const
 
 Returns the animation node with the given name.
 
 ---
 
-[Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] **get_node_list**()
+Array[StringName] **get_node_list**() const
 
 Returns a list containing the names of all animation nodes in this state machine.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_node_name**(node: [AnimationNode](class_animationnode.md#class-animationnode))
+StringName **get_node_name**(node: AnimationNode) const
 
 Returns the given animation node's name.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_node_position**(name: [StringName](class_stringname.md#class-stringname))
+Vector2 **get_node_position**(name: StringName) const
 
 Returns the given animation node's coordinates. Used for display in the editor.
 
 ---
 
-[AnimationNodeStateMachineTransition](class_animationnodestatemachinetransition.md#class-animationnodestatemachinetransition) **get_transition**(idx: [int](class_int.md#class-int))
+AnimationNodeStateMachineTransition **get_transition**(idx: int) const
 
 Returns the given transition.
 
 ---
 
-[int](class_int.md#class-int) **get_transition_count**()
+int **get_transition_count**() const
 
 Returns the number of connections in the graph.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_transition_from**(idx: [int](class_int.md#class-int))
+StringName **get_transition_from**(idx: int) const
 
 Returns the given transition's start node.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_transition_to**(idx: [int](class_int.md#class-int))
+StringName **get_transition_to**(idx: int) const
 
 Returns the given transition's end node.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_node**(name: [StringName](class_stringname.md#class-stringname))
+bool **has_node**(name: StringName) const
 
 Returns `true` if the graph contains the given animation node.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_transition**(from: [StringName](class_stringname.md#class-stringname), to: [StringName](class_stringname.md#class-stringname))
+bool **has_transition**(from: StringName, to: StringName) const
 
 Returns `true` if there is a transition between the given animation nodes.
 
 ---
 
- **remove_node**(name: [StringName](class_stringname.md#class-stringname))
+void **remove_node**(name: StringName)
 
 Deletes the given animation node from the graph.
 
 ---
 
- **remove_transition**(from: [StringName](class_stringname.md#class-stringname), to: [StringName](class_stringname.md#class-stringname))
+void **remove_transition**(from: StringName, to: StringName)
 
 Deletes the transition between the two specified animation nodes.
 
 ---
 
- **remove_transition_by_index**(idx: [int](class_int.md#class-int))
+void **remove_transition_by_index**(idx: int)
 
 Deletes the given transition by index.
 
 ---
 
- **rename_node**(name: [StringName](class_stringname.md#class-stringname), new_name: [StringName](class_stringname.md#class-stringname))
+void **rename_node**(name: StringName, new_name: StringName)
 
 Renames the given animation node.
 
 ---
 
- **replace_node**(name: [StringName](class_stringname.md#class-stringname), node: [AnimationNode](class_animationnode.md#class-animationnode))
+void **replace_node**(name: StringName, node: AnimationNode)
 
 Replaces the given animation node with a new animation node.
 
 ---
 
- **set_graph_offset**(offset: [Vector2](class_vector2.md#class-vector2))
+void **set_graph_offset**(offset: Vector2)
 
 Sets the draw offset of the graph. Used for display in the editor.
 
 ---
 
- **set_node_position**(name: [StringName](class_stringname.md#class-stringname), position: [Vector2](class_vector2.md#class-vector2))
+void **set_node_position**(name: StringName, position: Vector2)
 
 Sets the animation node's coordinates. Used for display in the editor.

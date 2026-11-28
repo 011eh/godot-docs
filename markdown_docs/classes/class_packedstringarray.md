@@ -1,12 +1,12 @@
 # PackedStringArray
 
-A packed array of [String](class_string.md#class-string)s.
+A packed array of Strings.
 
 ## Description
 
-An array specifically designed to hold [String](class_string.md#class-string)s. Packs data tightly, so it saves memory for large array sizes.
+An array specifically designed to hold Strings. Packs data tightly, so it saves memory for large array sizes.
 
-If you want to join the strings in the array, use [String.join()](class_string.md#class-string-method-join).
+If you want to join the strings in the array, use String.join().
 
 ```gdscript
 var string_array = PackedStringArray(["hello", "world"])
@@ -14,14 +14,14 @@ var string = " ".join(string_array)
 print(string) # "hello world"
 ```
 
-**Differences between packed arrays, typed arrays, and untyped arrays:** Packed arrays are generally faster to iterate on and modify compared to a typed array of the same type (e.g. **PackedStringArray** versus `Array[String]`). Also, packed arrays consume less memory. As a downside, packed arrays are less flexible as they don't offer as many convenience methods such as [Array.map()](class_array.md#class-array-method-map). Typed arrays are in turn faster to iterate on and modify than untyped arrays.
+**Differences between packed arrays, typed arrays, and untyped arrays:** Packed arrays are generally faster to iterate on and modify compared to a typed array of the same type (e.g. **PackedStringArray** versus `Array[String]`). Also, packed arrays consume less memory. As a downside, packed arrays are less flexible as they don't offer as many convenience methods such as Array.map(). Typed arrays are in turn faster to iterate on and modify than untyped arrays.
 
 **Note:** Packed arrays are always passed by reference. To get a copy of an array that can be modified independently of the original array, use duplicate(). This is *not* the case for built-in properties and methods. In these cases the returned packed array is a copy, and changing it will *not* affect the original value. To update a built-in property of this type, modify the returned array and then assign it to the property again.
 
 **Note:** In a boolean context, a packed array will evaluate to `false` if it's empty. Otherwise, a packed array will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -29,45 +29,48 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Constructors
 
-| PackedStringArray   | PackedStringArray()                                                    |
-|-------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
-| PackedStringArray   | PackedStringArray(from: PackedStringArray) |
-| PackedStringArray   | PackedStringArray(from: [Array](class_array.md#class-array))           |
+| | |
+|---|---|
+| PackedStringArray | PackedStringArray() |
+| PackedStringArray | PackedStringArray(from: PackedStringArray) |
+| PackedStringArray | PackedStringArray(from: Array) |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                  | append(value: [String](class_string.md#class-string))                                                    |
-|-------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                   | append_array(array: PackedStringArray)                                 |
-| [int](class_int.md#class-int)                                     | bsearch(value: [String](class_string.md#class-string), before: [bool](class_bool.md#class-bool) = true) |
-|                                                                   | clear()                                                                                                   |
-| [int](class_int.md#class-int)                                     | count(value: [String](class_string.md#class-string))                                                      |
-| PackedStringArray                     | duplicate()                                                                                           |
-| [bool](class_bool.md#class-bool)                                  | erase(value: [String](class_string.md#class-string))                                                      |
-|                                                                   | fill(value: [String](class_string.md#class-string))                                                        |
-| [int](class_int.md#class-int)                                     | find(value: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0)               |
-| [String](class_string.md#class-string)                            | get(index: [int](class_int.md#class-int))                                                                   |
-| [bool](class_bool.md#class-bool)                                  | has(value: [String](class_string.md#class-string))                                                          |
-| [int](class_int.md#class-int)                                     | insert(at_index: [int](class_int.md#class-int), value: [String](class_string.md#class-string))           |
-| [bool](class_bool.md#class-bool)                                  | is_empty()                                                                                             |
-| [bool](class_bool.md#class-bool)                                  | push_back(value: [String](class_string.md#class-string))                                              |
-|                                                                   | remove_at(index: [int](class_int.md#class-int))                                                       |
-| [int](class_int.md#class-int)                                     | resize(new_size: [int](class_int.md#class-int))                                                          |
-|                                                                   | reverse()                                                                                               |
-| [int](class_int.md#class-int)                                     | rfind(value: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = -1)            |
-|                                                                   | set(index: [int](class_int.md#class-int), value: [String](class_string.md#class-string))                    |
-| [int](class_int.md#class-int)                                     | size()                                                                                                     |
-| PackedStringArray                     | slice(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647)              |
-|                                                                   | sort()                                                                                                     |
-| [PackedByteArray](class_packedbytearray.md#class-packedbytearray) | to_byte_array()                                                                                   |
+| | |
+|---|---|
+| bool | append(value: String) |
+| void | append_array(array: PackedStringArray) |
+| int | bsearch(value: String, before: bool = true) const |
+| void | clear() |
+| int | count(value: String) const |
+| PackedStringArray | duplicate() const |
+| bool | erase(value: String) |
+| void | fill(value: String) |
+| int | find(value: String, from: int = 0) const |
+| String | get(index: int) const |
+| bool | has(value: String) const |
+| int | insert(at_index: int, value: String) |
+| bool | is_empty() const |
+| bool | push_back(value: String) |
+| void | remove_at(index: int) |
+| int | resize(new_size: int) |
+| void | reverse() |
+| int | rfind(value: String, from: int = -1) const |
+| void | set(index: int, value: String) |
+| int | size() const |
+| PackedStringArray | slice(begin: int, end: int = 2147483647) const |
+| void | sort() |
+| PackedByteArray | to_byte_array() const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)              | operator !=(right: PackedStringArray)   |
-|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| PackedStringArray | operator +(right: PackedStringArray)    |
-| [bool](class_bool.md#class-bool)              | operator ==(right: PackedStringArray)    |
-| [String](class_string.md#class-string)        | operator [](index: [int](class_int.md#class-int))                                 |
+| | |
+|---|---|
+| bool | operator !=(right: PackedStringArray) |
+| PackedStringArray | operator +(right: PackedStringArray) |
+| bool | operator ==(right: PackedStringArray) |
+| String | operator [](index: int) |
 
 ---
 
@@ -85,27 +88,27 @@ Constructs a **PackedStringArray** as a copy of the given **PackedStringArray**.
 
 ---
 
-PackedStringArray **PackedStringArray**(from: [Array](class_array.md#class-array))
+PackedStringArray **PackedStringArray**(from: Array)
 
-Constructs a new **PackedStringArray**. Optionally, you can pass in a generic [Array](class_array.md#class-array) that will be converted.
+Constructs a new **PackedStringArray**. Optionally, you can pass in a generic Array that will be converted.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **append**(value: [String](class_string.md#class-string))
+bool **append**(value: String)
 
 Appends an element at the end of the array (alias of push_back()).
 
 ---
 
- **append_array**(array: PackedStringArray)
+void **append_array**(array: PackedStringArray)
 
 Appends a **PackedStringArray** at the end of this array.
 
 ---
 
-[int](class_int.md#class-int) **bsearch**(value: [String](class_string.md#class-string), before: [bool](class_bool.md#class-bool) = true)
+int **bsearch**(value: String, before: bool = true) const
 
 Finds the index of an existing value (or the insertion index that maintains sorting order, if the value is not yet present in the array) using binary search. Optionally, a `before` specifier can be passed. If `false`, the returned index comes after all existing entries of the value in the array.
 
@@ -113,113 +116,113 @@ Finds the index of an existing value (or the insertion index that maintains sort
 
 ---
 
- **clear**()
+void **clear**()
 
 Clears the array. This is equivalent to using resize() with a size of `0`.
 
 ---
 
-[int](class_int.md#class-int) **count**(value: [String](class_string.md#class-string))
+int **count**(value: String) const
 
 Returns the number of times an element is in the array.
 
 ---
 
-PackedStringArray **duplicate**()
+PackedStringArray **duplicate**() const
 
 Creates a copy of the array, and returns it.
 
 ---
 
-[bool](class_bool.md#class-bool) **erase**(value: [String](class_string.md#class-string))
+bool **erase**(value: String)
 
 Removes the first occurrence of a value from the array and returns `true`. If the value does not exist in the array, nothing happens and `false` is returned. To remove an element by index, use remove_at() instead.
 
 ---
 
- **fill**(value: [String](class_string.md#class-string))
+void **fill**(value: String)
 
 Assigns the given value to all elements in the array. This can typically be used together with resize() to create an array with a given size and initialized elements.
 
 ---
 
-[int](class_int.md#class-int) **find**(value: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = 0)
+int **find**(value: String, from: int = 0) const
 
 Searches the array for a value and returns its index or `-1` if not found. Optionally, the initial search index can be passed.
 
 ---
 
-[String](class_string.md#class-string) **get**(index: [int](class_int.md#class-int))
+String **get**(index: int) const
 
-Returns the [String](class_string.md#class-string) at the given `index` in the array. If `index` is out-of-bounds or negative, this method fails and returns an empty string.
+Returns the String at the given `index` in the array. If `index` is out-of-bounds or negative, this method fails and returns an empty string.
 
 This method is similar (but not identical) to the `[]` operator. Most notably, when this method fails, it doesn't pause project execution if run from the editor.
 
 ---
 
-[bool](class_bool.md#class-bool) **has**(value: [String](class_string.md#class-string))
+bool **has**(value: String) const
 
 Returns `true` if the array contains `value`.
 
 ---
 
-[int](class_int.md#class-int) **insert**(at_index: [int](class_int.md#class-int), value: [String](class_string.md#class-string))
+int **insert**(at_index: int, value: String)
 
 Inserts a new element at a given position in the array. The position must be valid, or at the end of the array (`idx == size()`).
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the array is empty.
 
 ---
 
-[bool](class_bool.md#class-bool) **push_back**(value: [String](class_string.md#class-string))
+bool **push_back**(value: String)
 
 Appends a string element at end of the array.
 
 ---
 
- **remove_at**(index: [int](class_int.md#class-int))
+void **remove_at**(index: int)
 
 Removes an element from the array by index.
 
 ---
 
-[int](class_int.md#class-int) **resize**(new_size: [int](class_int.md#class-int))
+int **resize**(new_size: int)
 
 Sets the size of the array. If the array is grown, reserves elements at the end of the array. If the array is shrunk, truncates the array to the new size. Calling resize() once and assigning the new values is faster than adding new elements one by one.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success, or one of the following [Error](class_@globalscope.md#enum-globalscope-error) constants if this method fails: [@GlobalScope.ERR_INVALID_PARAMETER](class_@globalscope.md#class-globalscope-constant-err-invalid-parameter) if the size is negative, or [@GlobalScope.ERR_OUT_OF_MEMORY](class_@globalscope.md#class-globalscope-constant-err-out-of-memory) if allocations fail. Use size() to find the actual size of the array after resize.
+Returns @GlobalScope.OK on success, or one of the following Error constants if this method fails: @GlobalScope.ERR_INVALID_PARAMETER if the size is negative, or @GlobalScope.ERR_OUT_OF_MEMORY if allocations fail. Use size() to find the actual size of the array after resize.
 
 ---
 
- **reverse**()
+void **reverse**()
 
 Reverses the order of the elements in the array.
 
 ---
 
-[int](class_int.md#class-int) **rfind**(value: [String](class_string.md#class-string), from: [int](class_int.md#class-int) = -1)
+int **rfind**(value: String, from: int = -1) const
 
 Searches the array in reverse order. Optionally, a start search index can be passed. If negative, the start index is considered relative to the end of the array.
 
 ---
 
- **set**(index: [int](class_int.md#class-int), value: [String](class_string.md#class-string))
+void **set**(index: int, value: String)
 
-Changes the [String](class_string.md#class-string) at the given index.
+Changes the String at the given index.
 
 ---
 
-[int](class_int.md#class-int) **size**()
+int **size**() const
 
 Returns the number of elements in the array.
 
 ---
 
-PackedStringArray **slice**(begin: [int](class_int.md#class-int), end: [int](class_int.md#class-int) = 2147483647)
+PackedStringArray **slice**(begin: int, end: int = 2147483647) const
 
 Returns the slice of the **PackedStringArray**, from `begin` (inclusive) to `end` (exclusive), as a new **PackedStringArray**.
 
@@ -229,21 +232,21 @@ If either `begin` or `end` are negative, they will be relative to the end of the
 
 ---
 
- **sort**()
+void **sort**()
 
 Sorts the elements of the array in ascending order.
 
 ---
 
-[PackedByteArray](class_packedbytearray.md#class-packedbytearray) **to_byte_array**()
+PackedByteArray **to_byte_array**() const
 
-Returns a [PackedByteArray](class_packedbytearray.md#class-packedbytearray) with each string encoded as UTF-8. Strings are `null` terminated.
+Returns a PackedByteArray with each string encoded as UTF-8. Strings are `null` terminated.
 
 ---
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: PackedStringArray)
+bool **operator !=**(right: PackedStringArray)
 
 Returns `true` if contents of the arrays differ.
 
@@ -255,12 +258,12 @@ Returns a new **PackedStringArray** with contents of `right` added at the end of
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: PackedStringArray)
+bool **operator ==**(right: PackedStringArray)
 
-Returns `true` if contents of both arrays are the same, i.e. they have all equal [String](class_string.md#class-string)s at the corresponding indices.
+Returns `true` if contents of both arrays are the same, i.e. they have all equal Strings at the corresponding indices.
 
 ---
 
-[String](class_string.md#class-string) **operator []**(index: [int](class_int.md#class-int))
+String **operator []**(index: int)
 
-Returns the [String](class_string.md#class-string) at index `index`. Negative indices can be used to access the elements starting from the end. Using index out of array's bounds will result in an error.
+Returns the String at index `index`. Negative indices can be used to access the elements starting from the end. Using index out of array's bounds will result in an error.

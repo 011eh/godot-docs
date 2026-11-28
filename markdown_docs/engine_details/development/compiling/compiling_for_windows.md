@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 This page describes how to compile Windows editor and export template binaries from source.
-If you're looking to export your project to Windows instead, read [Exporting for Windows](../../../tutorials/export/exporting_for_windows.md#doc-exporting-for-windows).
+If you're looking to export your project to Windows instead, read [Exporting for Windows](../../../tutorials/export/exporting_for_windows.md).
 
 ## Requirements
 
@@ -67,10 +67,10 @@ pip3 install scons in its shell.
 
 #### SEE ALSO
 To get the Godot source code for compiling, see
-[Getting the source](getting_source.md#doc-getting-source).
+[Getting the source](getting_source.md).
 
 For a general overview of SCons usage for Godot, see
-[Introduction to the buildsystem](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+[Introduction to the buildsystem](introduction_to_the_buildsystem.md).
 
 ## Setting up SCons
 
@@ -101,7 +101,7 @@ SCons version is too old. Update it to the latest version with
 
 ## Downloading Godot's source
 
-Refer to [Getting the source](getting_source.md#doc-getting-source) for detailed instructions.
+Refer to [Getting the source](getting_source.md) for detailed instructions.
 
 The tutorial will assume from now on that you placed the source code in
 `C:\godot`.
@@ -129,6 +129,19 @@ builds cannot be performed from the MSYS2 or MinGW shells. Use either
 `cmd.exe` or PowerShell instead. If you are using MinGW-LLVM, pass both
 `use_mingw=yes` and `use_llvm=yes` to the SCons command line.
 
+#### TIP
+During development, using the Visual Studio compiler is usually a better
+idea, as it links the Godot binary much faster than MinGW. However, MinGW
+can produce more optimized binaries using link-time optimization (see
+below), making it a better choice for production use. This is particularly
+the case for the GDScript VM which performs much better with MinGW compared
+to MSVC. Therefore, it's recommended to use MinGW to produce builds that you
+distribute to players.
+
+All official Godot binaries are built in
+[custom containers](https://github.com/godotengine/build-containers)
+using MinGW.
+
 ### Running SCons
 
 After opening a command prompt, change to the root directory of
@@ -142,6 +155,12 @@ C:\godot> scons platform=windows
 When compiling with multiple CPU threads, SCons may warn about
 pywin32 being missing. You can safely ignore this warning.
 
+#### TIP
+If you are compiling Godot to make changes or contribute to the engine,
+you may want to use the SCons options `dev_build=yes` or `dev_mode=yes`.
+See [Development and production aliases](introduction_to_the_buildsystem.md)
+for more info.
+
 If all goes well, the resulting binary executable will be placed in
 `C:\godot\bin\` with the name `godot.windows.editor.x86_32.exe` or
 `godot.windows.editor.x86_64.exe`. By default, SCons will build a binary matching
@@ -151,10 +170,21 @@ your CPU architecture, but this can be overridden using `arch=x86_64`,
 This executable file contains the whole engine and runs without any
 dependencies. Running it will bring up the Project Manager.
 
+#### TIP
+If you are compiling Godot for production use, you can
+make the final executable smaller and faster by adding the
+SCons option `production=yes`. This enables additional compiler
+optimizations and link-time optimization.
+
+LTO takes some time to run and requires up to 30 GB of available RAM
+while compiling (depending on toolchain). If you're running out of memory
+with the above option, use `production=yes lto=none` or `production=yes lto=thin`
+(LLVM only) for a lightweight but less effective form of LTO.
+
 #### NOTE
 If you want to use separate editor settings for your own Godot builds
 and official releases, you can enable
-[Self-contained mode](../../../tutorials/io/data_paths.md#doc-data-paths-self-contained-mode) by creating a file called
+[Self-contained mode](../../../tutorials/io/data_paths.md) by creating a file called
 `._sc_` or `_sc_` in the `bin/` folder.
 
 ## Installing Direct3D 12 requirements
@@ -402,7 +432,7 @@ You will be able to open Godot's source in a Visual Studio solution now,
 and able to build Godot using Visual Studio's **Build** button.
 
 #### SEE ALSO
-See [Visual Studio](../configuring_an_ide/visual_studio.md#doc-configuring-an-ide-vs) for further details.
+See [Visual Studio](../configuring_an_ide/visual_studio.md) for further details.
 
 ### Troubleshooting
 
@@ -419,12 +449,13 @@ and 64-bit variants, or [MinGW-LLVM](https://github.com/mstorsjo/llvm-mingw/rele
 which comes as a single archive for all target architectures.
 The package names may differ based on your distribution, here are some known ones:
 
-| **Arch Linux**              | ```shell<br/>pacman -S mingw-w64<br/>```                                                                                                 |
-|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| **Debian** /<br/>**Ubuntu** | ```shell<br/>apt install mingw-w64<br/>```                                                                                               |
-| **Fedora**                  | ```shell<br/>dnf install mingw64-gcc-c++ mingw64-winpthreads-static \<br/>            mingw32-gcc-c++ mingw32-winpthreads-static<br/>``` |
-| **macOS**                   | ```shell<br/>brew install mingw-w64<br/>```                                                                                              |
-| **Mageia**                  | ```shell<br/>urpmi mingw64-gcc-c++ mingw64-winpthreads-static \<br/>      mingw32-gcc-c++ mingw32-winpthreads-static<br/>```             |
+| | |
+|---|---|
+| **Arch Linux** | ```shell<br/>pacman -S mingw-w64<br/>``` |
+| **Debian** /<br/>**Ubuntu** | ```shell<br/>apt install mingw-w64<br/>``` |
+| **Fedora** | ```shell<br/>dnf install mingw64-gcc-c++ mingw64-winpthreads-static \<br/>            mingw32-gcc-c++ mingw32-winpthreads-static<br/>``` |
+| **macOS** | ```shell<br/>brew install mingw-w64<br/>``` |
+| **Mageia** | ```shell<br/>urpmi mingw64-gcc-c++ mingw64-winpthreads-static \<br/>      mingw32-gcc-c++ mingw32-winpthreads-static<br/>``` |
 
 Before attempting the compilation, SCons will check for
 the following binaries in your `PATH` environment variable:
@@ -538,7 +569,7 @@ may instead want to configure your binaries as custom export templates
 in the project export menu. You must have **Advanced Options** enabled
 to set this.
 
-![image](img/wintemplates.webp)
+![](img/wintemplates.webp)
 
 You don't need to copy them in this case, just reference the resulting
 files in the `bin\` directory of your Godot source folder, so the next

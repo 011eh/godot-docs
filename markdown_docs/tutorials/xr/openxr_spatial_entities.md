@@ -24,20 +24,20 @@ This means that you can start a process, and then get informed of it finishing l
 In order to use spatial entities you need to enable the related project settings.
 You can find these in the OpenXR section:
 
-![image](img/openxr_spatial_entities_project_settings.webp)
+![](img/openxr_spatial_entities_project_settings.webp)
 
 #### Spatial entity settings
 
-| Setting                          | Description                                                                                                                                                          |
-|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Enabled                          | Enables the core of the spatial entities system. This must be enabled for any of the spatial<br/>entities systems to work.                                           |
-| Enable spatial anchors           | Enables the spatial anchors capability that allow creating and tracking spatial anchors.                                                                             |
-| Enable persistent anchors        | Enables the ability to make spatial anchors persistent. This means that their location is stored<br/>and can be retrieved in subsequent sessions.                    |
+| Setting | Description |
+|---|---|
+| Enabled | Enables the core of the spatial entities system. This must be enabled for any of the spatial<br/>entities systems to work. |
+| Enable spatial anchors | Enables the spatial anchors capability that allow creating and tracking spatial anchors. |
+| Enable persistent anchors | Enables the ability to make spatial anchors persistent. This means that their location is stored<br/>and can be retrieved in subsequent sessions. |
 | Enable built-in anchor detection | Enables our built-in anchor detection logic, this will automatically retrieve persistent anchors<br/>and adjust the positioning of anchors when tracking is updated. |
-| Enable plane tracking            | Enables the plane tracking capability that allows detection of surfaces such as floors, walls,<br/>ceilings, and tables.                                             |
-| Enable built-in plane detection  | Enables our built-in plane detection logic, this will automatically react to new plane data<br/>becoming available.                                                  |
-| Enable marker tracking           | Enables our marker tracking capability that allows detection of markers such as QR codes,<br/>Aruco markers, and April tags.                                         |
-| Enable built-in marker tracking  | Enables our built-in marker detection logic, this will automatically react to new markers being<br/>found or markers being moved around the player's space.          |
+| Enable plane tracking | Enables the plane tracking capability that allows detection of surfaces such as floors, walls,<br/>ceilings, and tables. |
+| Enable built-in plane detection | Enables our built-in plane detection logic, this will automatically react to new plane data<br/>becoming available. |
+| Enable marker tracking | Enables our marker tracking capability that allows detection of markers such as QR codes,<br/>Aruco markers, and April tags. |
+| Enable built-in marker tracking | Enables our built-in marker detection logic, this will automatically react to new markers being<br/>found or markers being moved around the player's space. |
 
 #### NOTE
 Note that various XR devices also require permission flags to be set. These will need to be
@@ -55,20 +55,20 @@ GDExtension plugins to implement additional capabilities.
 ## Creating our spatial manager
 
 When spatial entities are detected or created an
-[OpenXRSpatialEntityTracker](../../classes/class_openxrspatialentitytracker.md#class-openxrspatialentitytracker)
-object is instantiated and registered with the [XRServer](../../classes/class_xrserver.md#class-xrserver).
+OpenXRSpatialEntityTracker
+object is instantiated and registered with the XRServer.
 
 Each type of spatial entity will implement its own subclass and we can thus react differently to
 each type of entity.
 
 Generally speaking we will instance different subscenes for each type of entity.
-As the tracker objects can be used with [XRAnchor3D](../../classes/class_xranchor3d.md#class-xranchor3d) nodes, these subscenes
+As the tracker objects can be used with XRAnchor3D nodes, these subscenes
 should have such a node as their root node.
 
 All entity trackers will expose their location through the `default` pose.
 
 We can automate creating these subscenes and adding them to our scene tree by creating a manager
-object. As all locations are local to the [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node, we should create
+object. As all locations are local to the XROrigin3D node, we should create
 our manager as a child node of our origin node.
 
 Below is the basis of the script that implements our manager logic:
@@ -222,11 +222,11 @@ You can think of use cases such as:
 - placing virtual windows around your space that are recreated when your application restarts
 - placing virtual objects on your table or on your walls and have them recreated
 
-Spatial anchors are tracked using [OpenXRAnchorTracker](../../classes/class_openxranchortracker.md#class-openxranchortracker) objects
+Spatial anchors are tracked using OpenXRAnchorTracker objects
 registered with the XRServer.
 
 When needed, the location of the spatial anchor will be updated automatically; the pose on the
-related tracker will be updated and thus the [XRAnchor3D](../../classes/class_xranchor3d.md#class-xranchor3d) node will
+related tracker will be updated and thus the XRAnchor3D node will
 reposition.
 
 When a spatial anchor has been made persistent, a Universally Unique Identifier (or UUID) is
@@ -254,7 +254,7 @@ Also you will get an error if you try to destroy an anchor that is still persist
 To complete our anchor system we start by creating a scene that we'll set as the scene
 to instantiate for anchors on our spatial manager node.
 
-This scene should have an [XRAnchor3D](../../classes/class_xranchor3d.md#class-xranchor3d) node as the root but nothing
+This scene should have an XRAnchor3D node as the root but nothing
 else. We will add a script to it that will load a subscene that contains the actual visual
 aspect of our anchor so we can create different anchors in our scene.
 We'll assume the intention is to make these anchors persistent and save the path to this
@@ -441,12 +441,12 @@ but the data will be exposed through this extension.
 The code we wrote up above for the spatial manager will already detect our new planes.
 We do need to set up a new scene and assign that scene to the spatial manager.
 
-The root node for this scene must be an [XRAnchor3D](../../classes/class_xranchor3d.md#class-xranchor3d) node.
-We'll add a [StaticBody3D](../../classes/class_staticbody3d.md#class-staticbody3d) node as a child and add a
-[CollisionShape3D](../../classes/class_collisionshape3d.md#class-collisionshape3d) and [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d)
+The root node for this scene must be an XRAnchor3D node.
+We'll add a StaticBody3D node as a child and add a
+CollisionShape3D and MeshInstance3D
 node as children of the static body.
 
-![image](img/openxr_plane_anchor.webp)
+![](img/openxr_plane_anchor.webp)
 
 The static body and collision shape will allow us to make the plane interactable.
 
@@ -455,7 +455,7 @@ when combined with passthrough this turns our plane into a visual occluder.
 Alternatively we can assign a material that will visualize the plane for debugging.
 
 We configure this material as the `material_override` material on our MeshInstance3D.
-For our "hole punch" material, create a [ShaderMaterial](../../classes/class_shadermaterial.md#class-shadermaterial)
+For our "hole punch" material, create a ShaderMaterial
 and use the following code as the shader code:
 
 ```glsl
@@ -498,7 +498,7 @@ func _ready():
 If supported by the XR runtime there is additional metadata you can query on the plane tracker
 object.
 Of specific note is the `plane_label` property that, if available, identifies the type of surface.
-Please consult the [OpenXRPlaneTracker](../../classes/class_openxrplanetracker.md#class-openxrplanetracker) class documentation for
+Please consult the OpenXRPlaneTracker class documentation for
 further information.
 
 ## Marker tracking
@@ -509,11 +509,11 @@ as QR codes.
 The API exposes support for 4 different codes, QR codes, Micro QR codes, Aruco codes, and April tags,
 however XR runtimes are not required to support them all.
 
-When markers are detected, [OpenXRMarkerTracker](../../classes/class_openxrmarkertracker.md#class-openxrmarkertracker) objects are
+When markers are detected, OpenXRMarkerTracker objects are
 instantiated and registered with the XRServer.
 
 Our existing spatial manager code already detects these, all we need to do is create a scene
-with an [XRAnchor3D](../../classes/class_xranchor3d.md#class-xranchor3d) node at the root, save this, and assign it to the
+with an XRAnchor3D node at the root, save this, and assign it to the
 spatial manager as the scene to instantiate for markers.
 
 The marker tracker should be fully configured when assigned, so all that is needed is a
@@ -578,7 +578,7 @@ returned as RIDs.
 ### Spatial entity core
 
 The core spatial entity functionality is exposed through the
-[OpenXRSpatialEntityExtension](../../classes/class_openxrspatialentityextension.md#class-openxrspatialentityextension) singleton.
+OpenXRSpatialEntityExtension singleton.
 
 Specific logic is exposed through capabilities that introduce specialised component types,
 and give access to specific types of entities, however they all use the same mechanisms
@@ -685,7 +685,7 @@ This function is asynchronous as it may take some time to gather this data and o
 Generally speaking you will want to perform a discovery snapshot when new entities are found.
 OpenXR emits an event when there are new entities to be processed, this results in the
 `spatial_discovery_recommended` signal being emitted by our
-[OpenXRSpatialEntityExtension](../../classes/class_openxrspatialentityextension.md#class-openxrspatialentityextension) singleton.
+OpenXRSpatialEntityExtension singleton.
 
 Note in the example code shown above, we're already connecting to this signal and calling the
 `_on_perform_discovery` method on our node. Let's implement this:
@@ -786,7 +786,7 @@ This data object has a double function, adding it to your query ensures we query
 and it is the object into which the queried data is loaded.
 
 There is one special data object that must always be added to our request list as the very first
-entry and that is [OpenXRSpatialQueryResultData](../../classes/class_openxrspatialqueryresultdata.md#class-openxrspatialqueryresultdata).
+entry and that is OpenXRSpatialQueryResultData.
 This object will hold an entry for every returned entity with its unique ID and the current state
 of the entity.
 
@@ -884,11 +884,11 @@ Both functions return an RID that we can use in further functions that require o
 When we're done we can call `OpenXRSpatialEntityExtension.free_spatial_entity`.
 
 Note that we didn't do so in our example code. This is automatically handled when our
-[OpenXRSpatialEntityTracker](../../classes/class_openxrspatialentitytracker.md#class-openxrspatialentitytracker) instance is destroyed.
+OpenXRSpatialEntityTracker instance is destroyed.
 
 ### Spatial anchor capability
 
-Spatial anchors are managed by our [OpenXRSpatialAnchorCapability](../../classes/class_openxrspatialanchorcapability.md#class-openxrspatialanchorcapability)
+Spatial anchors are managed by our OpenXRSpatialAnchorCapability
 singleton object.
 After the OpenXR session has been created you can call `OpenXRSpatialAnchorCapability.is_spatial_anchor_supported`
 to check if the spatial anchor feature is supported on your hardware.
@@ -906,7 +906,7 @@ or anchors shared with us.
 Sharing of anchors is currently not supported in the spatial entities specification.
 
 As we showed in our example before we always start with creating a spatial context but now using the
-[OpenXRSpatialCapabilityConfigurationAnchor](../../classes/class_openxrspatialcapabilityconfigurationanchor.md#class-openxrspatialcapabilityconfigurationanchor)
+OpenXRSpatialCapabilityConfigurationAnchor
 configuration object.
 We'll show an example of this code after we discuss persistence scopes.
 First we'll look at managing local anchors.
@@ -923,10 +923,10 @@ In the core of OpenXR two types of persistence scopes are supported:
 
 #### Persistence scopes
 
-| Enum                             | Description                                                                                                                                                                                                                                                                                                     |
-|----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Enum | Description |
+|---|---|
 | PERSISTENCE_SCOPE_SYSTEM_MANAGED | Provides the application with read-only access (i.e. applications cannot modify this store)<br/>to spatial entities persisted and managed by the system.<br/>The application can use the UUID in the persistence component for this store to correlate<br/>entities across spatial contexts and device reboots. |
-| PERSISTENCE_SCOPE_LOCAL_ANCHORS  | Persistence operations and data access is limited to spatial anchors, on the same device,<br/>for the same user and app (using persist_anchor and<br/>unpersist_anchor functions)                                                                                                                               |
+| PERSISTENCE_SCOPE_LOCAL_ANCHORS | Persistence operations and data access is limited to spatial anchors, on the same device,<br/>for the same user and app (using persist_anchor and<br/>unpersist_anchor functions) |
 
 We'll start with a new script that handles our spatial anchors. It will be similar to the
 script presented earlier but with a few differences.
@@ -1064,10 +1064,10 @@ The anchor system gives us access to two components:
 
 #### Anchor components
 
-| Component                  | Data class                                                                                                                                        | Description                                                       |
-|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
-| COMPONENT_TYPE_ANCHOR      | [OpenXRSpatialComponentAnchorList](../../classes/class_openxrspatialcomponentanchorlist.md#class-openxrspatialcomponentanchorlist)                | Provides us with the pose (location + orientation) of each anchor |
-| COMPONENT_TYPE_PERSISTENCE | [OpenXRSpatialComponentPersistenceList](../../classes/class_openxrspatialcomponentpersistencelist.md#class-openxrspatialcomponentpersistencelist) | Provides us with the persistence state and UUID of each anchor    |
+| Component | Data class | Description |
+|---|---|---|
+| COMPONENT_TYPE_ANCHOR | OpenXRSpatialComponentAnchorList | Provides us with the pose (location + orientation) of each anchor |
+| COMPONENT_TYPE_PERSISTENCE | OpenXRSpatialComponentPersistenceList | Provides us with the persistence state and UUID of each anchor |
 ```gdscript
 ...
 
@@ -1132,7 +1132,7 @@ func _process_snapshot(p_snapshot, p_get_uuids):
     pass
 ```
 
-Finally we can process our snapshot. Note that we are using [OpenXRAnchorTracker](../../classes/class_openxranchortracker.md#class-openxranchortracker)
+Finally we can process our snapshot. Note that we are using OpenXRAnchorTracker
 as our tracker class as this already has all the support for anchors built in.
 
 ```gdscript
@@ -1206,7 +1206,7 @@ func _process_snapshot(p_snapshot, p_get_uuids):
 ### Plane tracking capability
 
 Plane tracking is handled by the
-[OpenXRSpatialPlaneTrackingCapability](../../classes/class_openxrspatialplanetrackingcapability.md#class-openxrspatialplanetrackingcapability)
+OpenXRSpatialPlaneTrackingCapability
 singleton class.
 
 After the OpenXR session has been created you can call `OpenXRSpatialPlaneTrackingCapability.is_supported`
@@ -1220,17 +1220,17 @@ Plane tracking gives access to two components that are guaranteed to be supporte
 
 #### Plane tracking components
 
-| Component                           | Data class                                                                                                                                                             | Description                                                             |
-|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
-| COMPONENT_TYPE_BOUNDED_2D           | [OpenXRSpatialComponentBounded2DList](../../classes/class_openxrspatialcomponentbounded2dlist.md#class-openxrspatialcomponentbounded2dlist)                            | Provides us with the center pose and bounding rectangle for each plane. |
-| COMPONENT_TYPE_PLANE_ALIGNMENT      | [OpenXRSpatialComponentPlaneAlignmentList](../../classes/class_openxrspatialcomponentplanealignmentlist.md#class-openxrspatialcomponentplanealignmentlist)             | Provides us with the alignment of each plane                            |
-| COMPONENT_TYPE_MESH_2D              | [OpenXRSpatialComponentMesh2DList](../../classes/class_openxrspatialcomponentmesh2dlist.md#class-openxrspatialcomponentmesh2dlist)                                     | Provides us with a 2D mesh that shapes each plane                       |
-| COMPONENT_TYPE_POLYGON_2D           | [OpenXRSpatialComponentPolygon2DList](../../classes/class_openxrspatialcomponentpolygon2dlist.md#class-openxrspatialcomponentpolygon2dlist)                            | Provides us with a 2D polygon that shapes each plane                    |
-| COMPONENT_TYPE_PLANE_SEMANTIC_LABEL | [OpenXRSpatialComponentPlaneSemanticLabelList](../../classes/class_openxrspatialcomponentplanesemanticlabellist.md#class-openxrspatialcomponentplanesemanticlabellist) | Provides us with a type identification of each plane                    |
+| Component | Data class | Description |
+|---|---|---|
+| COMPONENT_TYPE_BOUNDED_2D | OpenXRSpatialComponentBounded2DList | Provides us with the center pose and bounding rectangle for each plane. |
+| COMPONENT_TYPE_PLANE_ALIGNMENT | OpenXRSpatialComponentPlaneAlignmentList | Provides us with the alignment of each plane |
+| COMPONENT_TYPE_MESH_2D | OpenXRSpatialComponentMesh2DList | Provides us with a 2D mesh that shapes each plane |
+| COMPONENT_TYPE_POLYGON_2D | OpenXRSpatialComponentPolygon2DList | Provides us with a 2D polygon that shapes each plane |
+| COMPONENT_TYPE_PLANE_SEMANTIC_LABEL | OpenXRSpatialComponentPlaneSemanticLabelList | Provides us with a type identification of each plane |
 
 Our plane tracking configuration object already enables all supported components, but we'll need to interrogate
 it so we'll store our instance in a member variable.
-We can use our [OpenXRPlaneTracker](../../classes/class_openxrplanetracker.md#class-openxrplanetracker) tracker object to store our component data.
+We can use our OpenXRPlaneTracker tracker object to store our component data.
 
 ```gdscript
 extends Node
@@ -1427,7 +1427,7 @@ func _process_snapshot(p_snapshot):
 ### Marker tracking capability
 
 Marker tracking is handled by the
-[OpenXRSpatialMarkerTrackingCapability](../../classes/class_openxrspatialmarkertrackingcapability.md#class-openxrspatialmarkertrackingcapability)
+OpenXRSpatialMarkerTrackingCapability
 singleton class.
 
 Marker tracking works similarly to plane tracking, however we're now tracking specific entities in
@@ -1439,12 +1439,12 @@ a given option:
 
 #### Marker tracking options
 
-| Option        | Check for support           | Configuration object                                                                                                                                                            |
-|---------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| April tag     | `april_tag_is_supported`    | [OpenXRSpatialCapabilityConfigurationAprilTag](../../classes/class_openxrspatialcapabilityconfigurationapriltag.md#class-openxrspatialcapabilityconfigurationapriltag)          |
-| Aruco         | `aruco_is_supported`        | [OpenXRSpatialCapabilityConfigurationAruco](../../classes/class_openxrspatialcapabilityconfigurationaruco.md#class-openxrspatialcapabilityconfigurationaruco)                   |
-| QR code       | `qrcode_is_supported`       | [OpenXRSpatialCapabilityConfigurationQrCode](../../classes/class_openxrspatialcapabilityconfigurationqrcode.md#class-openxrspatialcapabilityconfigurationqrcode)                |
-| Micro QR code | `micro_qrcode_is_supported` | [OpenXRSpatialCapabilityConfigurationMicroQrCode](../../classes/class_openxrspatialcapabilityconfigurationmicroqrcode.md#class-openxrspatialcapabilityconfigurationmicroqrcode) |
+| Option | Check for support | Configuration object |
+|---|---|---|
+| April tag | `april_tag_is_supported` | OpenXRSpatialCapabilityConfigurationAprilTag |
+| Aruco | `aruco_is_supported` | OpenXRSpatialCapabilityConfigurationAruco |
+| QR code | `qrcode_is_supported` | OpenXRSpatialCapabilityConfigurationQrCode |
+| Micro QR code | `micro_qrcode_is_supported` | OpenXRSpatialCapabilityConfigurationMicroQrCode |
 
 Each option has its own configuration object that you can use when creating a spatial entity.
 
@@ -1528,10 +1528,10 @@ Every marker regardless of typer will consist of two components:
 
 #### Marker tracking components
 
-| Component                 | Data class                                                                                                                                  | Description                                                                                 |
-|---------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| COMPONENT_TYPE_MARKER     | [OpenXRSpatialComponentMarkerList](../../classes/class_openxrspatialcomponentmarkerlist.md#class-openxrspatialcomponentmarkerlist)          | Provides us with the type, ID (Aruco and April Tag), and/or data (QR Code) for each marker. |
-| COMPONENT_TYPE_BOUNDED_2D | [OpenXRSpatialComponentBounded2DList](../../classes/class_openxrspatialcomponentbounded2dlist.md#class-openxrspatialcomponentbounded2dlist) | Provides us with the center pose and bounding rectangle for each plane.                     |
+| Component | Data class | Description |
+|---|---|---|
+| COMPONENT_TYPE_MARKER | OpenXRSpatialComponentMarkerList | Provides us with the type, ID (Aruco and April Tag), and/or data (QR Code) for each marker. |
+| COMPONENT_TYPE_BOUNDED_2D | OpenXRSpatialComponentBounded2DList | Provides us with the center pose and bounding rectangle for each plane. |
 
 We add our discovery implementation:
 

@@ -10,31 +10,31 @@ necessary for specific effects.
 
 #### NOTE
 If you are not familiar with shaders, start by reading
-[Introduction to shaders](introduction_to_shaders.md#doc-introduction-to-shaders).
+[Introduction to shaders](introduction_to_shaders.md).
 
 ## Creating a VisualShader
 
-VisualShaders can be created in any [ShaderMaterial](../../classes/class_shadermaterial.md#class-shadermaterial). To begin using
+VisualShaders can be created in any ShaderMaterial. To begin using
 VisualShaders, create a new `ShaderMaterial` in an object of your choice.
 
-![image](img/shader_material_create_mesh.webp)
+![](img/shader_material_create_mesh.webp)
 
-Then assign a [Shader](../../classes/class_shader.md#class-shader) resource to the `Shader` property.
+Then assign a Shader resource to the `Shader` property.
 
-![image](img/visual_shader_create.webp)
+![](img/visual_shader_create.webp)
 
 Click on the new `Shader` resource and the Create Shader dialog will
-open automatically. Change the Type option to [VisualShader](../../classes/class_visualshader.md#class-visualshader)
+open automatically. Change the Type option to VisualShader
 in the dropdown, then give it a name.
 
-![image](img/visual_shader_create2.webp)
+![](img/visual_shader_create2.webp)
 
 Click on the visual shader you just created to open the Shader Editor.
 The layout of the Shader Editor comprises four parts, a file list on
 the left, the upper toolbar, the graph itself, and a material preview
 on the right that can be toggled off
 
-![image](img/visual_shader_editor2.webp)
+![](img/visual_shader_editor2.webp)
 
 From left to right in the toolbar:
 
@@ -77,7 +77,7 @@ create your shader. To add a new node, click on the `Add Node` button on the
 upper left corner or right click on any empty location in the graph, and a menu
 will pop up.
 
-![image](img/vs_popup.webp)
+![](img/vs_popup.webp)
 
 This popup has the following properties:
 
@@ -105,19 +105,19 @@ scalar will be the average of the vector's components.
 
 Visual shader nodes have input and output ports. The input ports are located on the left side of the node, and output ports are located on the right side of the node.
 
-![image](img/vs_node.webp)
+![](img/vs_node.webp)
 
 These ports are colored to differentiate type of port:
 
 #### Port types
 
-| Type      | Color   | Description                                           | Example                                               |
-|-----------|---------|-------------------------------------------------------|-------------------------------------------------------|
-| Scalar    | Gray    | Scalar is a single value.                             | ![scalar](img/vs_scalar.webp)       |
-| Vector    | Purple  | Vector is a set of values.                            | ![vector](img/vs_vector.webp)       |
-| Boolean   | Green   | On or off, true or false.                             | ![boolean](img/vs_boolean.webp)     |
-| Transform | Pink    | A matrix, usually used to transform vertices.         | ![transform](img/vs_transform.webp) |
-| Sampler   | Orange  | A texture sampler. It can be used to sample textures. | ![sampler](img/vs_sampler.webp)     |
+| Type | Color | Description | Example |
+|---|---|---|---|
+| Scalar | Gray | Scalar is a single value. | ![scalar](img/vs_scalar.webp) |
+| Vector | Purple | Vector is a set of values. | ![vector](img/vs_vector.webp) |
+| Boolean | Green | On or off, true or false. | ![boolean](img/vs_boolean.webp) |
+| Transform | Pink | A matrix, usually used to transform vertices. | ![transform](img/vs_transform.webp) |
+| Sampler | Orange | A texture sampler. It can be used to sample textures. | ![sampler](img/vs_sampler.webp) |
 
 All of the types are used in the calculations of vertices, fragments, and lights in the shader. For example: matrix multiplication,
 vector addition, or scalar division.
@@ -144,7 +144,7 @@ The possibilities of this node are almost limitless – you can write complex
 procedures, and use all the power of text-based shaders, such as loops, the
 `discard` keyword, extended types, etc. For example:
 
-![image](img/vs_expression2.png)
+![](img/vs_expression2.png)
 
 ### Reroute node
 
@@ -154,12 +154,12 @@ things hard to read. Reroute, as its name suggests, allows you to adjust the pat
 between nodes to make things easier to read. You can even have multiple reroute
 nodes for a single path, which can be used to make right angles.
 
-![image](img/vs_reroute.webp)
+![](img/vs_reroute.webp)
 
 To move a reroute node move your mouse cursor above it, and grab the handle that
 appears.
 
-![image](img/vs_reroute_handle.webp)
+![](img/vs_reroute_handle.webp)
 
 ### Fresnel node
 
@@ -168,7 +168,7 @@ a scalar which is the saturated dot product between them. Additionally, you can
 setup the inversion and the power of equation. The `Fresnel` node is great for
 adding a rim-like lighting effect to objects.
 
-![image](img/vs_fresnel.webp)
+![](img/vs_fresnel.webp)
 
 ### Boolean node
 
@@ -176,7 +176,7 @@ The `Boolean` node can be converted to `Scalar` or `Vector` to represent
 `0` or `1` and `(0, 0, 0)` or `(1, 1, 1)` respectively. This property
 can be used to enable or disable some effect parts with one click.
 
-![image](img/vs_boolean.gif)
+![](img/vs_boolean.gif)
 
 ### If node
 
@@ -186,7 +186,7 @@ returned: `a == b` (in that case the tolerance parameter is provided as a
 comparison threshold – by default it is equal to the minimal value, i.e.
 `0.00001`), `a > b` and `a < b`.
 
-![image](img/vs_if.png)
+![](img/vs_if.png)
 
 ### Switch node
 
@@ -194,7 +194,7 @@ The `Switch` node returns a vector if the boolean condition is `true` or
 `false`. `Boolean` was introduced above. If you want to convert a vector
 to a true boolean, all components of the vector should be non-zero.
 
-![image](img/vs_switch.webp)
+![](img/vs_switch.webp)
 
 ### Mesh Emitter
 
@@ -205,7 +205,7 @@ Keep in mind that not all 3D objects are mesh files. a glTF file can't be dragge
 and dropped into the graph. However, you can create an inherited scene from it,
 save the mesh in that scene as its own file, and use that.
 
-![image](img/vs_meshemitter.webp)
+![](img/vs_meshemitter.webp)
 
 You can also drag and drop obj files into the graph editor to add the node
 for that specific mesh, other mesh files will not work for this.

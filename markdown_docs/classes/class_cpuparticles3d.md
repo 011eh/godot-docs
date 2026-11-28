@@ -1,6 +1,6 @@
 # CPUParticles3D
 
-**Inherits:** [GeometryInstance3D](class_geometryinstance3d.md#class-geometryinstance3d) **<** [VisualInstance3D](class_visualinstance3d.md#class-visualinstance3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** GeometryInstance3D **<** VisualInstance3D **<** Node3D **<** Node **<** Object
 
 A CPU-based 3D particle emitter.
 
@@ -8,7 +8,7 @@ A CPU-based 3D particle emitter.
 
 CPU-based 3D particle node used to create a variety of particle systems and effects.
 
-See also [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d), which provides the same functionality with hardware acceleration, but may not run on older devices.
+See also GPUParticles3D, which provides the same functionality with hardware acceleration, but may not run on older devices.
 
 ## Tutorials
 
@@ -16,100 +16,102 @@ See also [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d), which p
 
 ## Properties
 
-| [int](class_int.md#class-int)                                              | amount                                         | `8`                      |
-|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|--------------------------|
-| [Curve](class_curve.md#class-curve)                                        | angle_curve                               |                          |
-| [float](class_float.md#class-float)                                        | angle_max                                   | `0.0`                    |
-| [float](class_float.md#class-float)                                        | angle_min                                   | `0.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | angular_velocity_curve         |                          |
-| [float](class_float.md#class-float)                                        | angular_velocity_max             | `0.0`                    |
-| [float](class_float.md#class-float)                                        | angular_velocity_min             | `0.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | anim_offset_curve                   |                          |
-| [float](class_float.md#class-float)                                        | anim_offset_max                       | `0.0`                    |
-| [float](class_float.md#class-float)                                        | anim_offset_min                       | `0.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | anim_speed_curve                     |                          |
-| [float](class_float.md#class-float)                                        | anim_speed_max                         | `0.0`                    |
-| [float](class_float.md#class-float)                                        | anim_speed_min                         | `0.0`                    |
-| [Color](class_color.md#class-color)                                        | color                                           | `Color(1, 1, 1, 1)`      |
-| [Gradient](class_gradient.md#class-gradient)                               | color_initial_ramp                 |                          |
-| [Gradient](class_gradient.md#class-gradient)                               | color_ramp                                 |                          |
-| [Curve](class_curve.md#class-curve)                                        | damping_curve                           |                          |
-| [float](class_float.md#class-float)                                        | damping_max                               | `0.0`                    |
-| [float](class_float.md#class-float)                                        | damping_min                               | `0.0`                    |
-| [Vector3](class_vector3.md#class-vector3)                                  | direction                                   | `Vector3(1, 0, 0)`       |
-| DrawOrder                                | draw_order                                 | `0`                      |
-| [Vector3](class_vector3.md#class-vector3)                                  | emission_box_extents             |                          |
-| [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray)       | emission_colors                       | `PackedColorArray()`     |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | emission_normals                     |                          |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | emission_points                       |                          |
-| [Vector3](class_vector3.md#class-vector3)                                  | emission_ring_axis                 |                          |
-| [float](class_float.md#class-float)                                        | emission_ring_cone_angle     |                          |
-| [float](class_float.md#class-float)                                        | emission_ring_height             |                          |
-| [float](class_float.md#class-float)                                        | emission_ring_inner_radius |                          |
-| [float](class_float.md#class-float)                                        | emission_ring_radius             |                          |
-| EmissionShape                        | emission_shape                         | `0`                      |
-| [float](class_float.md#class-float)                                        | emission_sphere_radius         |                          |
-| [bool](class_bool.md#class-bool)                                           | emitting                                     | `true`                   |
-| [float](class_float.md#class-float)                                        | explosiveness                           | `0.0`                    |
-| [int](class_int.md#class-int)                                              | fixed_fps                                   | `0`                      |
-| [float](class_float.md#class-float)                                        | flatness                                     | `0.0`                    |
-| [bool](class_bool.md#class-bool)                                           | fract_delta                               | `true`                   |
-| [Vector3](class_vector3.md#class-vector3)                                  | gravity                                       | `Vector3(0, -9.8, 0)`    |
-| [Curve](class_curve.md#class-curve)                                        | hue_variation_curve               |                          |
-| [float](class_float.md#class-float)                                        | hue_variation_max                   | `0.0`                    |
-| [float](class_float.md#class-float)                                        | hue_variation_min                   | `0.0`                    |
-| [float](class_float.md#class-float)                                        | initial_velocity_max             | `0.0`                    |
-| [float](class_float.md#class-float)                                        | initial_velocity_min             | `0.0`                    |
-| [float](class_float.md#class-float)                                        | lifetime                                     | `1.0`                    |
-| [float](class_float.md#class-float)                                        | lifetime_randomness               | `0.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | linear_accel_curve                 |                          |
-| [float](class_float.md#class-float)                                        | linear_accel_max                     | `0.0`                    |
-| [float](class_float.md#class-float)                                        | linear_accel_min                     | `0.0`                    |
-| [bool](class_bool.md#class-bool)                                           | local_coords                             | `false`                  |
-| [Mesh](class_mesh.md#class-mesh)                                           | mesh                                             |                          |
-| [bool](class_bool.md#class-bool)                                           | one_shot                                     | `false`                  |
-| [Curve](class_curve.md#class-curve)                                        | orbit_velocity_curve             |                          |
-| [float](class_float.md#class-float)                                        | orbit_velocity_max                 |                          |
-| [float](class_float.md#class-float)                                        | orbit_velocity_min                 |                          |
-| [bool](class_bool.md#class-bool)                                           | particle_flag_align_y           | `false`                  |
-| [bool](class_bool.md#class-bool)                                           | particle_flag_disable_z       | `false`                  |
-| [bool](class_bool.md#class-bool)                                           | particle_flag_rotate_y         | `false`                  |
-| [float](class_float.md#class-float)                                        | preprocess                                 | `0.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | radial_accel_curve                 |                          |
-| [float](class_float.md#class-float)                                        | radial_accel_max                     | `0.0`                    |
-| [float](class_float.md#class-float)                                        | radial_accel_min                     | `0.0`                    |
-| [float](class_float.md#class-float)                                        | randomness                                 | `0.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | scale_amount_curve                 |                          |
-| [float](class_float.md#class-float)                                        | scale_amount_max                     | `1.0`                    |
-| [float](class_float.md#class-float)                                        | scale_amount_min                     | `1.0`                    |
-| [Curve](class_curve.md#class-curve)                                        | scale_curve_x                           |                          |
-| [Curve](class_curve.md#class-curve)                                        | scale_curve_y                           |                          |
-| [Curve](class_curve.md#class-curve)                                        | scale_curve_z                           |                          |
-| [int](class_int.md#class-int)                                              | seed                                             | `0`                      |
-| [float](class_float.md#class-float)                                        | speed_scale                               | `1.0`                    |
-| [bool](class_bool.md#class-bool)                                           | split_scale                               | `false`                  |
-| [float](class_float.md#class-float)                                        | spread                                         | `45.0`                   |
-| [Curve](class_curve.md#class-curve)                                        | tangential_accel_curve         |                          |
-| [float](class_float.md#class-float)                                        | tangential_accel_max             | `0.0`                    |
-| [float](class_float.md#class-float)                                        | tangential_accel_min             | `0.0`                    |
-| [bool](class_bool.md#class-bool)                                           | use_fixed_seed                         | `false`                  |
-| [AABB](class_aabb.md#class-aabb)                                           | visibility_aabb                       | `AABB(0, 0, 0, 0, 0, 0)` |
+| | | |
+|---|---|---|
+| int | amount | `8` |
+| Curve | angle_curve | |
+| float | angle_max | `0.0` |
+| float | angle_min | `0.0` |
+| Curve | angular_velocity_curve | |
+| float | angular_velocity_max | `0.0` |
+| float | angular_velocity_min | `0.0` |
+| Curve | anim_offset_curve | |
+| float | anim_offset_max | `0.0` |
+| float | anim_offset_min | `0.0` |
+| Curve | anim_speed_curve | |
+| float | anim_speed_max | `0.0` |
+| float | anim_speed_min | `0.0` |
+| Color | color | `Color(1, 1, 1, 1)` |
+| Gradient | color_initial_ramp | |
+| Gradient | color_ramp | |
+| Curve | damping_curve | |
+| float | damping_max | `0.0` |
+| float | damping_min | `0.0` |
+| Vector3 | direction | `Vector3(1, 0, 0)` |
+| DrawOrder | draw_order | `0` |
+| Vector3 | emission_box_extents | |
+| PackedColorArray | emission_colors | `PackedColorArray()` |
+| PackedVector3Array | emission_normals | |
+| PackedVector3Array | emission_points | |
+| Vector3 | emission_ring_axis | |
+| float | emission_ring_cone_angle | |
+| float | emission_ring_height | |
+| float | emission_ring_inner_radius | |
+| float | emission_ring_radius | |
+| EmissionShape | emission_shape | `0` |
+| float | emission_sphere_radius | |
+| bool | emitting | `true` |
+| float | explosiveness | `0.0` |
+| int | fixed_fps | `0` |
+| float | flatness | `0.0` |
+| bool | fract_delta | `true` |
+| Vector3 | gravity | `Vector3(0, -9.8, 0)` |
+| Curve | hue_variation_curve | |
+| float | hue_variation_max | `0.0` |
+| float | hue_variation_min | `0.0` |
+| float | initial_velocity_max | `0.0` |
+| float | initial_velocity_min | `0.0` |
+| float | lifetime | `1.0` |
+| float | lifetime_randomness | `0.0` |
+| Curve | linear_accel_curve | |
+| float | linear_accel_max | `0.0` |
+| float | linear_accel_min | `0.0` |
+| bool | local_coords | `false` |
+| Mesh | mesh | |
+| bool | one_shot | `false` |
+| Curve | orbit_velocity_curve | |
+| float | orbit_velocity_max | |
+| float | orbit_velocity_min | |
+| bool | particle_flag_align_y | `false` |
+| bool | particle_flag_disable_z | `false` |
+| bool | particle_flag_rotate_y | `false` |
+| float | preprocess | `0.0` |
+| Curve | radial_accel_curve | |
+| float | radial_accel_max | `0.0` |
+| float | radial_accel_min | `0.0` |
+| float | randomness | `0.0` |
+| Curve | scale_amount_curve | |
+| float | scale_amount_max | `1.0` |
+| float | scale_amount_min | `1.0` |
+| Curve | scale_curve_x | |
+| Curve | scale_curve_y | |
+| Curve | scale_curve_z | |
+| int | seed | `0` |
+| float | speed_scale | `1.0` |
+| bool | split_scale | `false` |
+| float | spread | `45.0` |
+| Curve | tangential_accel_curve | |
+| float | tangential_accel_max | `0.0` |
+| float | tangential_accel_min | `0.0` |
+| bool | use_fixed_seed | `false` |
+| AABB | visibility_aabb | `AABB(0, 0, 0, 0, 0, 0)` |
 
 ## Methods
 
-| [AABB](class_aabb.md#class-aabb)    | capture_aabb()                                                                                                                                              |
-|-------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                     | convert_from_particles(particles: [Node](class_node.md#class-node))                                                                               |
-| [Curve](class_curve.md#class-curve) | get_param_curve(param: Parameter)                                                                                      |
-| [float](class_float.md#class-float) | get_param_max(param: Parameter)                                                                                          |
-| [float](class_float.md#class-float) | get_param_min(param: Parameter)                                                                                          |
-| [bool](class_bool.md#class-bool)    | get_particle_flag(particle_flag: ParticleFlags)                                                                  |
-|                                     | request_particles_process(process_time: [float](class_float.md#class-float), process_time_residual: [float](class_float.md#class-float) = 0.0) |
-|                                     | restart(keep_seed: [bool](class_bool.md#class-bool) = false)                                                                                                     |
-|                                     | set_param_curve(param: Parameter, curve: [Curve](class_curve.md#class-curve))                                          |
-|                                     | set_param_max(param: Parameter, value: [float](class_float.md#class-float))                                              |
-|                                     | set_param_min(param: Parameter, value: [float](class_float.md#class-float))                                              |
-|                                     | set_particle_flag(particle_flag: ParticleFlags, enable: [bool](class_bool.md#class-bool))                        |
+| | |
+|---|---|
+| AABB | capture_aabb() const |
+| void | convert_from_particles(particles: Node) |
+| Curve | get_param_curve(param: Parameter) const |
+| float | get_param_max(param: Parameter) const |
+| float | get_param_min(param: Parameter) const |
+| bool | get_particle_flag(particle_flag: ParticleFlags) const |
+| void | request_particles_process(process_time: float, process_time_residual: float = 0.0) |
+| void | restart(keep_seed: bool = false) |
+| void | set_param_curve(param: Parameter, curve: Curve) |
+| void | set_param_max(param: Parameter, value: float) |
+| void | set_param_min(param: Parameter, value: float) |
+| void | set_particle_flag(particle_flag: ParticleFlags, enable: bool) |
 
 ---
 
@@ -253,187 +255,187 @@ Represents the size of the EmissionShape enum.
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **amount** = `8`
+int **amount** = `8`
 
--  **set_amount**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_amount**()
+- void **set_amount**(value: int)
+- int **get_amount**()
 
 Number of particles emitted in one emission cycle.
 
 ---
 
-[Curve](class_curve.md#class-curve) **angle_curve**
+Curve **angle_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's rotation will be animated along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's rotation will be animated along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **angle_max** = `0.0`
+float **angle_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum angle.
 
 ---
 
-[float](class_float.md#class-float) **angle_min** = `0.0`
+float **angle_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum angle.
 
 ---
 
-[Curve](class_curve.md#class-curve) **angular_velocity_curve**
+Curve **angular_velocity_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's angular velocity (rotation speed) will vary along this [Curve](class_curve.md#class-curve) over its lifetime. Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's angular velocity (rotation speed) will vary along this Curve over its lifetime. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **angular_velocity_max** = `0.0`
+float **angular_velocity_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum initial angular velocity (rotation speed) applied to each particle in *degrees* per second.
 
 ---
 
-[float](class_float.md#class-float) **angular_velocity_min** = `0.0`
+float **angular_velocity_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum initial angular velocity (rotation speed) applied to each particle in *degrees* per second.
 
 ---
 
-[Curve](class_curve.md#class-curve) **anim_offset_curve**
+Curve **anim_offset_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's animation offset will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's animation offset will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **anim_offset_max** = `0.0`
+float **anim_offset_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum animation offset.
 
 ---
 
-[float](class_float.md#class-float) **anim_offset_min** = `0.0`
+float **anim_offset_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum animation offset.
 
 ---
 
-[Curve](class_curve.md#class-curve) **anim_speed_curve**
+Curve **anim_speed_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's animation speed will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's animation speed will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **anim_speed_max** = `0.0`
+float **anim_speed_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum particle animation speed.
 
 ---
 
-[float](class_float.md#class-float) **anim_speed_min** = `0.0`
+float **anim_speed_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum particle animation speed.
 
 ---
 
-[Color](class_color.md#class-color) **color** = `Color(1, 1, 1, 1)`
+Color **color** = `Color(1, 1, 1, 1)`
 
--  **set_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_color**()
+- void **set_color**(value: Color)
+- Color **get_color**()
 
 Each particle's initial color.
 
-**Note:** color multiplies the particle mesh's vertex colors. To have a visible effect on a [BaseMaterial3D](class_basematerial3d.md#class-basematerial3d), [BaseMaterial3D.vertex_color_use_as_albedo](class_basematerial3d.md#class-basematerial3d-property-vertex-color-use-as-albedo) *must* be `true`. For a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial), `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, color will have no visible effect.
+**Note:** color multiplies the particle mesh's vertex colors. To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo *must* be `true`. For a ShaderMaterial, `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, color will have no visible effect.
 
 ---
 
-[Gradient](class_gradient.md#class-gradient) **color_initial_ramp**
+Gradient **color_initial_ramp**
 
--  **set_color_initial_ramp**(value: [Gradient](class_gradient.md#class-gradient))
-- [Gradient](class_gradient.md#class-gradient) **get_color_initial_ramp**()
+- void **set_color_initial_ramp**(value: Gradient)
+- Gradient **get_color_initial_ramp**()
 
-Each particle's initial color will vary along this [Gradient](class_gradient.md#class-gradient) (multiplied with color).
+Each particle's initial color will vary along this Gradient (multiplied with color).
 
-**Note:** color_initial_ramp multiplies the particle mesh's vertex colors. To have a visible effect on a [BaseMaterial3D](class_basematerial3d.md#class-basematerial3d), [BaseMaterial3D.vertex_color_use_as_albedo](class_basematerial3d.md#class-basematerial3d-property-vertex-color-use-as-albedo) *must* be `true`. For a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial), `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, color_initial_ramp will have no visible effect.
-
----
-
-[Gradient](class_gradient.md#class-gradient) **color_ramp**
-
--  **set_color_ramp**(value: [Gradient](class_gradient.md#class-gradient))
-- [Gradient](class_gradient.md#class-gradient) **get_color_ramp**()
-
-Each particle's color will vary along this [Gradient](class_gradient.md#class-gradient) over its lifetime (multiplied with color).
-
-**Note:** color_ramp multiplies the particle mesh's vertex colors. To have a visible effect on a [BaseMaterial3D](class_basematerial3d.md#class-basematerial3d), [BaseMaterial3D.vertex_color_use_as_albedo](class_basematerial3d.md#class-basematerial3d-property-vertex-color-use-as-albedo) *must* be `true`. For a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial), `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, color_ramp will have no visible effect.
+**Note:** color_initial_ramp multiplies the particle mesh's vertex colors. To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo *must* be `true`. For a ShaderMaterial, `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, color_initial_ramp will have no visible effect.
 
 ---
 
-[Curve](class_curve.md#class-curve) **damping_curve**
+Gradient **color_ramp**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_color_ramp**(value: Gradient)
+- Gradient **get_color_ramp**()
 
-Damping will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's color will vary along this Gradient over its lifetime (multiplied with color).
+
+**Note:** color_ramp multiplies the particle mesh's vertex colors. To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo *must* be `true`. For a ShaderMaterial, `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, color_ramp will have no visible effect.
 
 ---
 
-[float](class_float.md#class-float) **damping_max** = `0.0`
+Curve **damping_curve**
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
+
+Damping will vary along this Curve. Should be a unit Curve.
+
+---
+
+float **damping_max** = `0.0`
+
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum damping.
 
 ---
 
-[float](class_float.md#class-float) **damping_min** = `0.0`
+float **damping_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum damping.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **direction** = `Vector3(1, 0, 0)`
+Vector3 **direction** = `Vector3(1, 0, 0)`
 
--  **set_direction**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_direction**()
+- void **set_direction**(value: Vector3)
+- Vector3 **get_direction**()
 
 Unit vector specifying the particles' emission direction.
 
@@ -441,70 +443,70 @@ Unit vector specifying the particles' emission direction.
 
 DrawOrder **draw_order** = `0`
 
--  **set_draw_order**(value: DrawOrder)
+- void **set_draw_order**(value: DrawOrder)
 - DrawOrder **get_draw_order**()
 
 Particle draw order.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **emission_box_extents**
+Vector3 **emission_box_extents**
 
--  **set_emission_box_extents**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_emission_box_extents**()
+- void **set_emission_box_extents**(value: Vector3)
+- Vector3 **get_emission_box_extents**()
 
 The rectangle's extents if emission_shape is set to EMISSION_SHAPE_BOX.
 
 ---
 
-[PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) **emission_colors** = `PackedColorArray()`
+PackedColorArray **emission_colors** = `PackedColorArray()`
 
--  **set_emission_colors**(value: [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray))
-- [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) **get_emission_colors**()
+- void **set_emission_colors**(value: PackedColorArray)
+- PackedColorArray **get_emission_colors**()
 
-Sets the [Color](class_color.md#class-color)s to modulate particles by when using EMISSION_SHAPE_POINTS or EMISSION_SHAPE_DIRECTED_POINTS.
+Sets the Colors to modulate particles by when using EMISSION_SHAPE_POINTS or EMISSION_SHAPE_DIRECTED_POINTS.
 
-**Note:** emission_colors multiplies the particle mesh's vertex colors. To have a visible effect on a [BaseMaterial3D](class_basematerial3d.md#class-basematerial3d), [BaseMaterial3D.vertex_color_use_as_albedo](class_basematerial3d.md#class-basematerial3d-property-vertex-color-use-as-albedo) *must* be `true`. For a [ShaderMaterial](class_shadermaterial.md#class-shadermaterial), `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, emission_colors will have no visible effect.
+**Note:** emission_colors multiplies the particle mesh's vertex colors. To have a visible effect on a BaseMaterial3D, BaseMaterial3D.vertex_color_use_as_albedo *must* be `true`. For a ShaderMaterial, `ALBEDO *= COLOR.rgb;` must be inserted in the shader's `fragment()` function. Otherwise, emission_colors will have no visible effect.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedColorArray](class_packedcolorarray.md#class-packedcolorarray) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedColorArray for more details.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **emission_normals**
+PackedVector3Array **emission_normals**
 
--  **set_emission_normals**(value: [PackedVector3Array](class_packedvector3array.md#class-packedvector3array))
-- [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_emission_normals**()
+- void **set_emission_normals**(value: PackedVector3Array)
+- PackedVector3Array **get_emission_normals**()
 
 Sets the direction the particles will be emitted in when using EMISSION_SHAPE_DIRECTED_POINTS.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedVector3Array for more details.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **emission_points**
+PackedVector3Array **emission_points**
 
--  **set_emission_points**(value: [PackedVector3Array](class_packedvector3array.md#class-packedvector3array))
-- [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_emission_points**()
+- void **set_emission_points**(value: PackedVector3Array)
+- PackedVector3Array **get_emission_points**()
 
 Sets the initial positions to spawn particles when using EMISSION_SHAPE_POINTS or EMISSION_SHAPE_DIRECTED_POINTS.
 
-**Note:** The returned array is *copied* and any changes to it will not update the original property value. See [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) for more details.
+**Note:** The returned array is *copied* and any changes to it will not update the original property value. See PackedVector3Array for more details.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **emission_ring_axis**
+Vector3 **emission_ring_axis**
 
--  **set_emission_ring_axis**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_emission_ring_axis**()
+- void **set_emission_ring_axis**(value: Vector3)
+- Vector3 **get_emission_ring_axis**()
 
 The axis of the ring when using the emitter EMISSION_SHAPE_RING.
 
 ---
 
-[float](class_float.md#class-float) **emission_ring_cone_angle**
+float **emission_ring_cone_angle**
 
--  **set_emission_ring_cone_angle**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_ring_cone_angle**()
+- void **set_emission_ring_cone_angle**(value: float)
+- float **get_emission_ring_cone_angle**()
 
 The angle of the cone when using the emitter EMISSION_SHAPE_RING. The default angle of 90 degrees results in a ring, while an angle of 0 degrees results in a cone. Intermediate values will result in a ring where one end is larger than the other.
 
@@ -512,28 +514,28 @@ The angle of the cone when using the emitter EMISSION_SHAPE_RING. The default an
 
 ---
 
-[float](class_float.md#class-float) **emission_ring_height**
+float **emission_ring_height**
 
--  **set_emission_ring_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_ring_height**()
+- void **set_emission_ring_height**(value: float)
+- float **get_emission_ring_height**()
 
 The height of the ring when using the emitter EMISSION_SHAPE_RING.
 
 ---
 
-[float](class_float.md#class-float) **emission_ring_inner_radius**
+float **emission_ring_inner_radius**
 
--  **set_emission_ring_inner_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_ring_inner_radius**()
+- void **set_emission_ring_inner_radius**(value: float)
+- float **get_emission_ring_inner_radius**()
 
 The inner radius of the ring when using the emitter EMISSION_SHAPE_RING.
 
 ---
 
-[float](class_float.md#class-float) **emission_ring_radius**
+float **emission_ring_radius**
 
--  **set_emission_ring_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_ring_radius**()
+- void **set_emission_ring_radius**(value: float)
+- float **get_emission_ring_radius**()
 
 The radius of the ring when using the emitter EMISSION_SHAPE_RING.
 
@@ -541,468 +543,468 @@ The radius of the ring when using the emitter EMISSION_SHAPE_RING.
 
 EmissionShape **emission_shape** = `0`
 
--  **set_emission_shape**(value: EmissionShape)
+- void **set_emission_shape**(value: EmissionShape)
 - EmissionShape **get_emission_shape**()
 
 Particles will be emitted inside this region.
 
 ---
 
-[float](class_float.md#class-float) **emission_sphere_radius**
+float **emission_sphere_radius**
 
--  **set_emission_sphere_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_emission_sphere_radius**()
+- void **set_emission_sphere_radius**(value: float)
+- float **get_emission_sphere_radius**()
 
 The sphere's radius if EmissionShape is set to EMISSION_SHAPE_SPHERE.
 
 ---
 
-[bool](class_bool.md#class-bool) **emitting** = `true`
+bool **emitting** = `true`
 
--  **set_emitting**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_emitting**()
+- void **set_emitting**(value: bool)
+- bool **is_emitting**()
 
 If `true`, particles are being emitted. emitting can be used to start and stop particles from emitting. However, if one_shot is `true` setting emitting to `true` will not restart the emission cycle until after all active particles finish processing. You can use the finished signal to be notified once all active particles finish processing.
 
 ---
 
-[float](class_float.md#class-float) **explosiveness** = `0.0`
+float **explosiveness** = `0.0`
 
--  **set_explosiveness_ratio**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_explosiveness_ratio**()
+- void **set_explosiveness_ratio**(value: float)
+- float **get_explosiveness_ratio**()
 
 How rapidly particles in an emission cycle are emitted. If greater than `0`, there will be a gap in emissions before the next cycle begins.
 
 ---
 
-[int](class_int.md#class-int) **fixed_fps** = `0`
+int **fixed_fps** = `0`
 
--  **set_fixed_fps**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_fixed_fps**()
+- void **set_fixed_fps**(value: int)
+- int **get_fixed_fps**()
 
 The particle system's frame rate is fixed to a value. For example, changing the value to 2 will make the particles render at 2 frames per second. Note this does not slow down the particle system itself.
 
 ---
 
-[float](class_float.md#class-float) **flatness** = `0.0`
+float **flatness** = `0.0`
 
--  **set_flatness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_flatness**()
+- void **set_flatness**(value: float)
+- float **get_flatness**()
 
 Amount of spread in Y/Z plane. A value of `1` restricts particles to X/Z plane.
 
 ---
 
-[bool](class_bool.md#class-bool) **fract_delta** = `true`
+bool **fract_delta** = `true`
 
--  **set_fractional_delta**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_fractional_delta**()
+- void **set_fractional_delta**(value: bool)
+- bool **get_fractional_delta**()
 
 If `true`, results in fractional delta calculation which has a smoother particles display effect.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **gravity** = `Vector3(0, -9.8, 0)`
+Vector3 **gravity** = `Vector3(0, -9.8, 0)`
 
--  **set_gravity**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_gravity**()
+- void **set_gravity**(value: Vector3)
+- Vector3 **get_gravity**()
 
 Gravity applied to every particle.
 
 ---
 
-[Curve](class_curve.md#class-curve) **hue_variation_curve**
+Curve **hue_variation_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's hue will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's hue will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **hue_variation_max** = `0.0`
+float **hue_variation_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum hue variation.
 
 ---
 
-[float](class_float.md#class-float) **hue_variation_min** = `0.0`
+float **hue_variation_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum hue variation.
 
 ---
 
-[float](class_float.md#class-float) **initial_velocity_max** = `0.0`
+float **initial_velocity_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum value of the initial velocity.
 
 ---
 
-[float](class_float.md#class-float) **initial_velocity_min** = `0.0`
+float **initial_velocity_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum value of the initial velocity.
 
 ---
 
-[float](class_float.md#class-float) **lifetime** = `1.0`
+float **lifetime** = `1.0`
 
--  **set_lifetime**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_lifetime**()
+- void **set_lifetime**(value: float)
+- float **get_lifetime**()
 
 Amount of time each particle will exist.
 
 ---
 
-[float](class_float.md#class-float) **lifetime_randomness** = `0.0`
+float **lifetime_randomness** = `0.0`
 
--  **set_lifetime_randomness**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_lifetime_randomness**()
+- void **set_lifetime_randomness**(value: float)
+- float **get_lifetime_randomness**()
 
 Particle lifetime randomness ratio.
 
 ---
 
-[Curve](class_curve.md#class-curve) **linear_accel_curve**
+Curve **linear_accel_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's linear acceleration will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's linear acceleration will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **linear_accel_max** = `0.0`
+float **linear_accel_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum linear acceleration.
 
 ---
 
-[float](class_float.md#class-float) **linear_accel_min** = `0.0`
+float **linear_accel_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum linear acceleration.
 
 ---
 
-[bool](class_bool.md#class-bool) **local_coords** = `false`
+bool **local_coords** = `false`
 
--  **set_use_local_coordinates**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_use_local_coordinates**()
+- void **set_use_local_coordinates**(value: bool)
+- bool **get_use_local_coordinates**()
 
 If `true`, particles use the parent node's coordinate space (known as local coordinates). This will cause particles to move and rotate along the **CPUParticles3D** node (and its parents) when it is moved or rotated. If `false`, particles use global coordinates; they will not move or rotate along the **CPUParticles3D** node (and its parents) when it is moved or rotated.
 
 ---
 
-[Mesh](class_mesh.md#class-mesh) **mesh**
+Mesh **mesh**
 
--  **set_mesh**(value: [Mesh](class_mesh.md#class-mesh))
-- [Mesh](class_mesh.md#class-mesh) **get_mesh**()
+- void **set_mesh**(value: Mesh)
+- Mesh **get_mesh**()
 
-The [Mesh](class_mesh.md#class-mesh) used for each particle. If `null`, particles will be spheres.
+The Mesh used for each particle. If `null`, particles will be spheres.
 
 ---
 
-[bool](class_bool.md#class-bool) **one_shot** = `false`
+bool **one_shot** = `false`
 
--  **set_one_shot**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_one_shot**()
+- void **set_one_shot**(value: bool)
+- bool **get_one_shot**()
 
 If `true`, only one emission cycle occurs. If set `true` during a cycle, emission will stop at the cycle's end.
 
 ---
 
-[Curve](class_curve.md#class-curve) **orbit_velocity_curve**
+Curve **orbit_velocity_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's orbital velocity will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's orbital velocity will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **orbit_velocity_max**
+float **orbit_velocity_max**
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum orbit velocity.
 
 ---
 
-[float](class_float.md#class-float) **orbit_velocity_min**
+float **orbit_velocity_min**
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum orbit velocity.
 
 ---
 
-[bool](class_bool.md#class-bool) **particle_flag_align_y** = `false`
+bool **particle_flag_align_y** = `false`
 
--  **set_particle_flag**(particle_flag: ParticleFlags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_particle_flag**(particle_flag: ParticleFlags) 
+- void **set_particle_flag**(particle_flag: ParticleFlags, enable: bool)
+- bool **get_particle_flag**(particle_flag: ParticleFlags) const
 
 Align Y axis of particle with the direction of its velocity.
 
 ---
 
-[bool](class_bool.md#class-bool) **particle_flag_disable_z** = `false`
+bool **particle_flag_disable_z** = `false`
 
--  **set_particle_flag**(particle_flag: ParticleFlags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_particle_flag**(particle_flag: ParticleFlags) 
+- void **set_particle_flag**(particle_flag: ParticleFlags, enable: bool)
+- bool **get_particle_flag**(particle_flag: ParticleFlags) const
 
 If `true`, particles will not move on the Z axis.
 
 ---
 
-[bool](class_bool.md#class-bool) **particle_flag_rotate_y** = `false`
+bool **particle_flag_rotate_y** = `false`
 
--  **set_particle_flag**(particle_flag: ParticleFlags, enable: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_particle_flag**(particle_flag: ParticleFlags) 
+- void **set_particle_flag**(particle_flag: ParticleFlags, enable: bool)
+- bool **get_particle_flag**(particle_flag: ParticleFlags) const
 
 If `true`, particles rotate around Y axis by angle_min.
 
 ---
 
-[float](class_float.md#class-float) **preprocess** = `0.0`
+float **preprocess** = `0.0`
 
--  **set_pre_process_time**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_pre_process_time**()
+- void **set_pre_process_time**(value: float)
+- float **get_pre_process_time**()
 
 Particle system starts as if it had already run for this many seconds.
 
 ---
 
-[Curve](class_curve.md#class-curve) **radial_accel_curve**
+Curve **radial_accel_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's radial acceleration will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's radial acceleration will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **radial_accel_max** = `0.0`
+float **radial_accel_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum radial acceleration.
 
 ---
 
-[float](class_float.md#class-float) **radial_accel_min** = `0.0`
+float **radial_accel_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum radial acceleration.
 
 ---
 
-[float](class_float.md#class-float) **randomness** = `0.0`
+float **randomness** = `0.0`
 
--  **set_randomness_ratio**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_randomness_ratio**()
+- void **set_randomness_ratio**(value: float)
+- float **get_randomness_ratio**()
 
 Emission lifetime randomness ratio.
 
 ---
 
-[Curve](class_curve.md#class-curve) **scale_amount_curve**
+Curve **scale_amount_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's scale will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's scale will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **scale_amount_max** = `1.0`
+float **scale_amount_max** = `1.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum scale.
 
 ---
 
-[float](class_float.md#class-float) **scale_amount_min** = `1.0`
+float **scale_amount_min** = `1.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum scale.
 
 ---
 
-[Curve](class_curve.md#class-curve) **scale_curve_x**
+Curve **scale_curve_x**
 
--  **set_scale_curve_x**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_scale_curve_x**()
+- void **set_scale_curve_x**(value: Curve)
+- Curve **get_scale_curve_x**()
 
 Curve for the scale over life, along the x axis.
 
 ---
 
-[Curve](class_curve.md#class-curve) **scale_curve_y**
+Curve **scale_curve_y**
 
--  **set_scale_curve_y**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_scale_curve_y**()
+- void **set_scale_curve_y**(value: Curve)
+- Curve **get_scale_curve_y**()
 
 Curve for the scale over life, along the y axis.
 
 ---
 
-[Curve](class_curve.md#class-curve) **scale_curve_z**
+Curve **scale_curve_z**
 
--  **set_scale_curve_z**(value: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_scale_curve_z**()
+- void **set_scale_curve_z**(value: Curve)
+- Curve **get_scale_curve_z**()
 
 Curve for the scale over life, along the z axis.
 
 ---
 
-[int](class_int.md#class-int) **seed** = `0`
+int **seed** = `0`
 
--  **set_seed**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_seed**()
+- void **set_seed**(value: int)
+- int **get_seed**()
 
 Sets the random seed used by the particle system. Only effective if use_fixed_seed is `true`.
 
 ---
 
-[float](class_float.md#class-float) **speed_scale** = `1.0`
+float **speed_scale** = `1.0`
 
--  **set_speed_scale**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_speed_scale**()
+- void **set_speed_scale**(value: float)
+- float **get_speed_scale**()
 
 Particle system's running speed scaling ratio. A value of `0` can be used to pause the particles.
 
 ---
 
-[bool](class_bool.md#class-bool) **split_scale** = `false`
+bool **split_scale** = `false`
 
--  **set_split_scale**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_split_scale**()
+- void **set_split_scale**(value: bool)
+- bool **get_split_scale**()
 
 If set to `true`, three different scale curves can be specified, one per scale axis.
 
 ---
 
-[float](class_float.md#class-float) **spread** = `45.0`
+float **spread** = `45.0`
 
--  **set_spread**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_spread**()
+- void **set_spread**(value: float)
+- float **get_spread**()
 
 Each particle's initial direction range from `+spread` to `-spread` degrees. Applied to X/Z plane and Y/Z planes.
 
 ---
 
-[Curve](class_curve.md#class-curve) **tangential_accel_curve**
+Curve **tangential_accel_curve**
 
--  **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
-- [Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter) 
+- void **set_param_curve**(param: Parameter, curve: Curve)
+- Curve **get_param_curve**(param: Parameter) const
 
-Each particle's tangential acceleration will vary along this [Curve](class_curve.md#class-curve). Should be a unit [Curve](class_curve.md#class-curve).
+Each particle's tangential acceleration will vary along this Curve. Should be a unit Curve.
 
 ---
 
-[float](class_float.md#class-float) **tangential_accel_max** = `0.0`
+float **tangential_accel_max** = `0.0`
 
--  **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_max**(param: Parameter) 
+- void **set_param_max**(param: Parameter, value: float)
+- float **get_param_max**(param: Parameter) const
 
 Maximum tangent acceleration.
 
 ---
 
-[float](class_float.md#class-float) **tangential_accel_min** = `0.0`
+float **tangential_accel_min** = `0.0`
 
--  **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_param_min**(param: Parameter) 
+- void **set_param_min**(param: Parameter, value: float)
+- float **get_param_min**(param: Parameter) const
 
 Minimum tangent acceleration.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_fixed_seed** = `false`
+bool **use_fixed_seed** = `false`
 
--  **set_use_fixed_seed**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_use_fixed_seed**()
+- void **set_use_fixed_seed**(value: bool)
+- bool **get_use_fixed_seed**()
 
 If `true`, particles will use the same seed for every simulation using the seed defined in seed. This is useful for situations where the visual outcome should be consistent across replays, for example when using Movie Maker mode.
 
 ---
 
-[AABB](class_aabb.md#class-aabb) **visibility_aabb** = `AABB(0, 0, 0, 0, 0, 0)`
+AABB **visibility_aabb** = `AABB(0, 0, 0, 0, 0, 0)`
 
--  **set_visibility_aabb**(value: [AABB](class_aabb.md#class-aabb))
-- [AABB](class_aabb.md#class-aabb) **get_visibility_aabb**()
+- void **set_visibility_aabb**(value: AABB)
+- AABB **get_visibility_aabb**()
 
-The [AABB](class_aabb.md#class-aabb) that determines the node's region which needs to be visible on screen for the particle system to be active.
+The AABB that determines the node's region which needs to be visible on screen for the particle system to be active.
 
-Grow the box if particles suddenly appear/disappear when the node enters/exits the screen. The [AABB](class_aabb.md#class-aabb) can be grown via code or with the **Particles → Generate AABB** editor tool.
+Grow the box if particles suddenly appear/disappear when the node enters/exits the screen. The AABB can be grown via code or with the **Particles → Generate AABB** editor tool.
 
 ---
 
 ## Method Descriptions
 
-[AABB](class_aabb.md#class-aabb) **capture_aabb**()
+AABB **capture_aabb**() const
 
 Returns the axis-aligned bounding box that contains all the particles that are active in the current frame.
 
 ---
 
- **convert_from_particles**(particles: [Node](class_node.md#class-node))
+void **convert_from_particles**(particles: Node)
 
-Sets this node's properties to match a given [GPUParticles3D](class_gpuparticles3d.md#class-gpuparticles3d) node with an assigned [ParticleProcessMaterial](class_particleprocessmaterial.md#class-particleprocessmaterial).
-
----
-
-[Curve](class_curve.md#class-curve) **get_param_curve**(param: Parameter)
-
-Returns the [Curve](class_curve.md#class-curve) of the parameter specified by Parameter.
+Sets this node's properties to match a given GPUParticles3D node with an assigned ParticleProcessMaterial.
 
 ---
 
-[float](class_float.md#class-float) **get_param_max**(param: Parameter)
+Curve **get_param_curve**(param: Parameter) const
+
+Returns the Curve of the parameter specified by Parameter.
+
+---
+
+float **get_param_max**(param: Parameter) const
 
 Returns the maximum value range for the given parameter.
 
 ---
 
-[float](class_float.md#class-float) **get_param_min**(param: Parameter)
+float **get_param_min**(param: Parameter) const
 
 Returns the minimum value range for the given parameter.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_particle_flag**(particle_flag: ParticleFlags)
+bool **get_particle_flag**(particle_flag: ParticleFlags) const
 
 Returns the enabled state of the given particle flag.
 
 ---
 
- **request_particles_process**(process_time: [float](class_float.md#class-float), process_time_residual: [float](class_float.md#class-float) = 0.0)
+void **request_particles_process**(process_time: float, process_time_residual: float = 0.0)
 
 Requests the particles to process for extra process time during a single frame.
 
@@ -1010,7 +1012,7 @@ Requests the particles to process for extra process time during a single frame.
 
 ---
 
- **restart**(keep_seed: [bool](class_bool.md#class-bool) = false)
+void **restart**(keep_seed: bool = false)
 
 Restarts the particle emitter.
 
@@ -1018,24 +1020,24 @@ If `keep_seed` is `true`, the current random seed will be preserved. Useful for 
 
 ---
 
- **set_param_curve**(param: Parameter, curve: [Curve](class_curve.md#class-curve))
+void **set_param_curve**(param: Parameter, curve: Curve)
 
-Sets the [Curve](class_curve.md#class-curve) of the parameter specified by Parameter. Should be a unit [Curve](class_curve.md#class-curve).
+Sets the Curve of the parameter specified by Parameter. Should be a unit Curve.
 
 ---
 
- **set_param_max**(param: Parameter, value: [float](class_float.md#class-float))
+void **set_param_max**(param: Parameter, value: float)
 
 Sets the maximum value for the given parameter.
 
 ---
 
- **set_param_min**(param: Parameter, value: [float](class_float.md#class-float))
+void **set_param_min**(param: Parameter, value: float)
 
 Sets the minimum value for the given parameter.
 
 ---
 
- **set_particle_flag**(particle_flag: ParticleFlags, enable: [bool](class_bool.md#class-bool))
+void **set_particle_flag**(particle_flag: ParticleFlags, enable: bool)
 
 Enables or disables the given particle flag.

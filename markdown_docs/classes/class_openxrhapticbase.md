@@ -1,8 +1,8 @@
 # OpenXRHapticBase
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [OpenXRHapticVibration](class_openxrhapticvibration.md#class-openxrhapticvibration)
+**Inherited By:** OpenXRHapticVibration
 
 OpenXR Haptic feedback base class.
 

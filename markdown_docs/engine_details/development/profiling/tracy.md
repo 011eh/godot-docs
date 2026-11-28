@@ -1,12 +1,12 @@
 # Tracy
 
 #### SEE ALSO
-Please see the [tracing profiler instructions](index.md#doc-tracing-profilers) for more information.
+Please see the [tracing profiler instructions](index.md) for more information.
 
 [Tracy](https://github.com/wolfpld/tracy) is an Open Source profiler that runs on a wide variety of platforms,
 including Windows, Linux, and macOS. While it is primarily a tracing profiler,
 it can also periodically sample data like a
-[sampling profiler](index.md#doc-sampling-profilers), giving some of the benefits
+[sampling profiler](index.md), giving some of the benefits
 of both approaches.
 
 ## Build Godot with Tracy support
@@ -76,7 +76,7 @@ This will place the binary at `tracy/profiler/build/tracy-profiler` or
 
 Launch the Tracy server - you'll see something like this:
 
-![image](img/cpp_profiler_tracy_start.webp)
+![](img/cpp_profiler_tracy_start.webp)
 
 Press "connect". This will ensure tracy makes a connection immediately when
 the game launches. If you forget to press "connect", Tracy will store system
@@ -87,7 +87,7 @@ Now, export your game using the release templates you built above, and run it.
 As soon as both are running, and you have pressed the "Connect" button in
 Tracy, you'll see data coming in:
 
-![image](img/cpp_profiler_tracy_recording.webp)
+![](img/cpp_profiler_tracy_recording.webp)
 
 When you think you've gathered enough data, press the "Stop" button. If you
 clicked somewhere and the box with the "Stop" button disappeared, you can

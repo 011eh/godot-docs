@@ -2,54 +2,54 @@
 
 ## Introduction
 
-This tutorial will introduce you to using the [SubViewport](../../classes/class_subviewport.md#class-subviewport) as a
+This tutorial will introduce you to using the SubViewport as a
 texture that can be applied to 3D objects. In order to do so, it will walk you through the process
 of making a procedural planet like the one below:
 
-![image](img/planet_example.png)
+![](img/planet_example.png)
 
 #### NOTE
 This tutorial does not cover how to code a dynamic atmosphere like the one this planet has.
 
 This tutorial assumes you are familiar with how to set up a basic scene including:
-a [Camera3D](../../classes/class_camera3d.md#class-camera3d), a [light source](../../classes/class_omnilight3d.md#class-omnilight3d), a
-[MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) with a [Primitive Mesh](../../classes/class_primitivemesh.md#class-primitivemesh),
-and applying a [StandardMaterial3D](../../classes/class_standardmaterial3d.md#class-standardmaterial3d) to the mesh. The focus will be on using
-the [SubViewport](../../classes/class_subviewport.md#class-subviewport) to dynamically create textures that can be applied to the mesh.
+a Camera3D, a light source, a
+MeshInstance3D with a Primitive Mesh,
+and applying a StandardMaterial3D to the mesh. The focus will be on using
+the SubViewport to dynamically create textures that can be applied to the mesh.
 
 In this tutorial, we'll cover the following topics:
 
-- How to use a [SubViewport](../../classes/class_subviewport.md#class-subviewport) as a render texture
+- How to use a SubViewport as a render texture
 - Mapping a texture to a sphere with equirectangular mapping
 - Fragment shader techniques for procedural planets
-- Setting a Roughness map from a [Viewport Texture](../../classes/class_viewporttexture.md#class-viewporttexture)
+- Setting a Roughness map from a Viewport Texture
 
 ## Setting up the scene
 
 Create a new scene and add the following nodes exactly as shown below.
 
-![image](img/viewport_texture_node_tree.webp)
+![](img/viewport_texture_node_tree.webp)
 
 Go into the the MeshInstance3D and make the mesh a SphereMesh
 
 ## Setting up the SubViewport
 
-Click on the [SubViewport](../../classes/class_subviewport.md#class-subviewport) node and set its size to `(1024, 512)`. The
-[SubViewport](../../classes/class_subviewport.md#class-subviewport) can actually be any size so long as the width is double the
+Click on the SubViewport node and set its size to `(1024, 512)`. The
+SubViewport can actually be any size so long as the width is double the
 height. The width needs to be double the height so that the image will accurately map onto the
 sphere, as we will be using equirectangular projection, but more on that later.
 
-Next disable 3D. We will be using a [ColorRect](../../classes/class_colorrect.md#class-colorrect) to render the surface, so
+Next disable 3D. We will be using a ColorRect to render the surface, so
 we don't need 3D either.
 
-![image](img/planet_new_viewport.webp)
+![](img/planet_new_viewport.webp)
 
-Select the [ColorRect](../../classes/class_colorrect.md#class-colorrect) and in the inspector set the anchors preset to `Full Rect`.
-This will ensure that the [ColorRect](../../classes/class_colorrect.md#class-colorrect) takes up the entire [SubViewport](../../classes/class_subviewport.md#class-subviewport).
+Select the ColorRect and in the inspector set the anchors preset to `Full Rect`.
+This will ensure that the ColorRect takes up the entire SubViewport.
 
-![image](img/planet_new_colorrect.webp)
+![](img/planet_new_colorrect.webp)
 
-Next, we add a [Shader Material](../../classes/class_shadermaterial.md#class-shadermaterial) to the [ColorRect](../../classes/class_colorrect.md#class-colorrect) (ColorRect > CanvasItem > Material > Material > `New ShaderMaterial`).
+Next, we add a Shader Material to the ColorRect (ColorRect > CanvasItem > Material > Material > `New ShaderMaterial`).
 
 #### NOTE
 Basic familiarity with shading is recommended for this tutorial. However, even if you are new
@@ -69,15 +69,15 @@ void fragment() {
 
 save the shader code, you'll see in the inspector that the above code renders a gradient like the one below.
 
-![image](img/planet_gradient.png)
+![](img/planet_gradient.png)
 
-Now we have the basics of a [SubViewport](../../classes/class_subviewport.md#class-subviewport) that we render to and we have a unique image that we can
+Now we have the basics of a SubViewport that we render to and we have a unique image that we can
 apply to the sphere.
 
 ## Applying the texture
 
-Now go into the [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) and add a [StandardMaterial3D](../../classes/class_standardmaterial3d.md#class-standardmaterial3d)
-to it. No need for a special [Shader Material](../../classes/class_shadermaterial.md#class-shadermaterial) (although that would be a good idea
+Now go into the MeshInstance3D and add a StandardMaterial3D
+to it. No need for a special Shader Material (although that would be a good idea
 for more advanced effects, like the atmosphere in the example above).
 
 MeshInstance3D > GeometryInstance > Geometry > Material Override > `New StandardMaterial3D`
@@ -88,16 +88,16 @@ Go to the "Resource" section and check the `Local to scene` box. Then, go to the
 and click beside the "Texture" property to add an Albedo Texture. Here we will apply the texture we made.
 Choose "New ViewportTexture"
 
-![image](img/planet_new_viewport_texture.webp)
+![](img/planet_new_viewport_texture.webp)
 
 Click on the ViewportTexture you just created in the inspector, then click "Assign".
 Then, from the menu that pops up, select the Viewport that we rendered to earlier.
 
-![image](img/planet_pick_viewport_texture.webp)
+![](img/planet_pick_viewport_texture.webp)
 
 Your sphere should now be colored in with the colors we rendered to the Viewport.
 
-![image](img/planet_seam.webp)
+![](img/planet_seam.webp)
 
 Notice the ugly seam that forms where the texture wraps around? This is because we are picking
 a color based on UV coordinates and UV coordinates do not wrap around the texture. This is a classic
@@ -107,7 +107,7 @@ problem that we will illustrate in the next section.
 
 ## Making the planet texture
 
-So now, when we render to our [SubViewport](../../classes/class_subviewport.md#class-subviewport), it appears magically on the sphere. But there is an ugly
+So now, when we render to our SubViewport, it appears magically on the sphere. But there is an ugly
 seam created by our texture coordinates. So how do we get a range of coordinates that wrap around
 the sphere in a nice way? One solution is to use a function that repeats on the domain of our texture.
 `sin` and `cos` are two such functions. Let's apply them to the texture and see what happens. Replace the
@@ -117,11 +117,11 @@ existing color code in the shader with the following:
 COLOR.xyz = vec3(sin(UV.x * 3.14159 * 4.0) * cos(UV.y * 3.14159 * 4.0) * 0.5 + 0.5);
 ```
 
-![image](img/planet_sincos.webp)
+![](img/planet_sincos.webp)
 
 Not too bad. If you look around, you can see that the seam has now disappeared, but in its place, we
 have pinching at the poles. This pinching is due to the way Godot maps textures to spheres in its
-[StandardMaterial3D](../../classes/class_standardmaterial3d.md#class-standardmaterial3d). It uses a projection technique called equirectangular
+StandardMaterial3D. It uses a projection technique called equirectangular
 projection, which translates a spherical map onto a 2D plane.
 
 #### NOTE
@@ -151,7 +151,7 @@ unit = normalize(unit);
 
 And if we use `unit` as an output `COLOR` value, we get:
 
-![image](img/planet_normals.webp)
+![](img/planet_normals.webp)
 
 Now that we can calculate the 3D position of the surface of the sphere, we can use 3D noise
 to make the planet. We will be using this noise function directly from a [Shadertoy](https://www.shadertoy.com/view/Xsl3Dl):
@@ -191,7 +191,7 @@ float n = noise(unit * 5.0);
 COLOR.xyz = vec3(n * 0.5 + 0.5);
 ```
 
-![image](img/planet_noise.webp)
+![](img/planet_noise.webp)
 
 #### NOTE
 In order to highlight the texture, we set the material to unshaded.
@@ -219,7 +219,7 @@ all alien planets need red terrain). And finally, they are mixed together by `n 
 `n` smoothly varies between `-1` and `1`. So we map it into the `0-1` range that `mix` expects.
 Now you can see that the colors change between blue and red.
 
-![image](img/planet_noise_color.webp)
+![](img/planet_noise_color.webp)
 
 That is a little more blurry than we want. Planets typically have a relatively clear separation between
 land and sea. In order to do that, we will change the last term to `smoothstep(-0.1, 0.0, n)`.
@@ -234,7 +234,7 @@ third argument is larger than the second and smoothly blends between `0` and `1`
 is between the first and the second. So in this line, `smoothstep` returns `0` whenever `n` is less than `-0.1`
 and it returns `1` whenever `n` is above `0`.
 
-![image](img/planet_noise_smooth.webp)
+![](img/planet_noise_smooth.webp)
 
 One more thing to make this a little more planet-y. The land shouldn't be so blobby; let's make the edges
 a little rougher. A trick that is often used in shaders to make rough looking terrain with noise is
@@ -252,7 +252,7 @@ n += noise(unit * 40.0) * 0.0625;
 
 And now the planet looks like:
 
-![image](img/planet_noise_fbm.webp)
+![](img/planet_noise_fbm.webp)
 
 ## Making an ocean
 
@@ -272,19 +272,19 @@ And then, in the material, under the "Metallic" section, make sure `Metallic` is
 isn't metallic. These values are not physically accurate, but they are good enough for this demo.
 
 Next, under the "Roughness" section set the roughness texture to a
-[Viewport Texture](../../classes/class_viewporttexture.md#class-viewporttexture) pointing to our planet texture [SubViewport](../../classes/class_subviewport.md#class-subviewport).
+Viewport Texture pointing to our planet texture SubViewport.
 Finally, set the `Texture Channel` to `Alpha`. This instructs the renderer to use the `alpha`
 channel of our output `COLOR` as the `Roughness` value.
 
-![image](img/planet_ocean.webp)
+![](img/planet_ocean.webp)
 
 You'll notice that very little changes except that the planet is no longer reflecting the sky.
 This is happening because, by default, when something is rendered with an
 alpha value, it gets drawn as a transparent object over the background. And since the default background
-of the [SubViewport](../../classes/class_subviewport.md#class-subviewport) is opaque, the `alpha` channel of the
-[Viewport Texture](../../classes/class_viewporttexture.md#class-viewporttexture) is `1`, resulting in the planet texture being
+of the SubViewport is opaque, the `alpha` channel of the
+Viewport Texture is `1`, resulting in the planet texture being
 drawn with slightly fainter colors and a `Roughness` value of `1` everywhere. To correct this, we
-go into the [SubViewport](../../classes/class_subviewport.md#class-subviewport) and enable the "Transparent Bg" property. Since we are now
+go into the SubViewport and enable the "Transparent Bg" property. Since we are now
 rendering one transparent object on top of another, we want to enable `blend_premul_alpha`:
 
 ```glsl
@@ -295,9 +295,9 @@ This pre-multiplies the colors by the `alpha` value and then blends them correct
 when blending one transparent color on top of another, even if the background has an `alpha` of `0` (as it
 does in this case), you end up with weird color bleed issues. Setting `blend_premul_alpha` fixes that.
 
-Now the planet should look like it is reflecting light on the ocean but not the land. move around the [OmniLight3D](../../classes/class_omnilight3d.md#class-omnilight3d)
+Now the planet should look like it is reflecting light on the ocean but not the land. move around the OmniLight3D
 in the scene so you can see the effect of the reflections on the ocean.
 
-![image](img/planet_ocean_reflect.webp)
+![](img/planet_ocean_reflect.webp)
 
-And there you have it. A procedural planet generated using a [SubViewport](../../classes/class_subviewport.md#class-subviewport).
+And there you have it. A procedural planet generated using a SubViewport.

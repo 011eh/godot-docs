@@ -33,9 +33,9 @@ To complete the picture and allow efficient support for translations,
 Godot has a special importer that can read CSV files. Most spreadsheet
 editors can export to this format, so the only requirement is that the
 files have a special arrangement. See
-[Localization using spreadsheets](../i18n/localization_using_spreadsheets.md#doc-localization-using-spreadsheets) for detailed info on
+[Localization using spreadsheets](../i18n/localization_using_spreadsheets.md) for detailed info on
 formatting and importing CSVs.
 
 If you need a more powerful file format, Godot also supports loading
 translations written in the gettext `.po` format. See
-[Localization using gettext (PO files)](../i18n/localization_using_gettext.md#doc-localization-using-gettext) for details.
+[Localization using gettext (PO files)](../i18n/localization_using_gettext.md) for details.

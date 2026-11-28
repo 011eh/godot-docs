@@ -4,7 +4,7 @@ To optimize Godot's performance, you need to know what to optimize first.
 To this end, profilers are useful tools.
 
 #### NOTE
-There is a [built-in GDScript profiler](../../../tutorials/scripting/debug/the_profiler.md#doc-the-profiler) in the editor,
+There is a [built-in GDScript profiler](../../../tutorials/scripting/debug/the_profiler.md) in the editor,
 but using a C++ profiler may be useful in cases where the GDScript profiler
 is not accurate enough or is missing information due to bugs in the profiler.
 
@@ -31,9 +31,9 @@ and see what you can learn from them!
 
 We recommend the following sampling profilers:
 
-- [VerySleepy](very_sleepy.md#doc-profiler-very-sleepy) (Windows only)
-- [Hotspot](hotspot.md#doc-profiler-hotspot) (Linux only)
-- [Instruments](instruments.md#doc-profiler-instruments) (Apple only)
+- [VerySleepy](very_sleepy.md) (Windows only)
+- [Hotspot](hotspot.md) (Linux only)
+- [Instruments](instruments.md) (Apple only)
 
 These profilers may not be the most powerful or flexible options, but their
 standalone operation and limited feature set tends to make them easier to use.
@@ -64,16 +64,16 @@ The `--quit` option works with `--editor`, `--project-manager`, and
 `--path <path to project directory>` (which runs a project directly).
 
 #### SEE ALSO
-See [Command line tutorial](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial) for more command line arguments
+See [Command line tutorial](../../../tutorials/editor/command_line_tutorial.md) for more command line arguments
 supported by Godot.
 
 ## Tracing profilers
 
 Godot currently supports three tracing profilers:
 
-- [Tracy](tracy.md#doc-profiler-tracy)
-- [Perfetto](perfetto.md#doc-profiler-perfetto)
-- [Instruments](instruments.md#doc-profiler-instruments) (Apple only)
+- [Tracy](tracy.md)
+- [Perfetto](perfetto.md)
+- [Instruments](instruments.md) (Apple only)
 
 #### NOTE
 Perfetto is the default tracing system for Android, so pre-built export templates
@@ -82,7 +82,7 @@ the [GitHub Releases page](https://github.com/godotengine/godot-builds/releases)
 
 In order to use either of them, you'll need to build the engine from source.
 If you've never done this before, please read
-[these docs](../compiling/index.md#doc-compiling-index) for the platform you want to profile on.
+[these docs](../compiling/index.md) for the platform you want to profile on.
 You'll need to perform the same steps here, but with some additional arguments
 for `scons`.
 

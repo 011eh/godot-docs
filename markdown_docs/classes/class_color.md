@@ -4,7 +4,7 @@ A color represented in RGBA format.
 
 ## Description
 
-A color represented in RGBA format by a red (r), green (g), blue (b), and alpha (a) component. Each component is a 32-bit floating-point value, usually ranging from `0.0` to `1.0`. Some properties (such as [CanvasItem.modulate](class_canvasitem.md#class-canvasitem-property-modulate)) may support values greater than `1.0`, for overbright or HDR (High Dynamic Range) colors.
+A color represented in RGBA format by a red (r), green (g), blue (b), and alpha (a) component. Each component is a 32-bit floating-point value, usually ranging from `0.0` to `1.0`. Some properties (such as CanvasItem.modulate) may support values greater than `1.0`, for overbright or HDR (High Dynamic Range) colors.
 
 Colors can be created in a number of ways: By the various **Color** constructors, by static methods such as from_hsv(), and by using a name from the set of standardized colors based on [X11 color names](https://en.wikipedia.org/wiki/X11_color_names) with the addition of TRANSPARENT.
 
@@ -19,7 +19,7 @@ All physical simulation, such as lighting calculations, and colorimetry transfor
 **Note:** In C#, color constants are defined in the `Colors` static class instead of `Color`. Additionally, named colors use `PascalCase` syntax instead of `UPPER_SNAKE_CASE`. For example, `Color.ALICE_BLUE` in GDScript is `Colors.AliceBlue` in C#.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -29,79 +29,83 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Properties
 
-| [float](class_float.md#class-float)   | a               | `1.0`   |
-|---------------------------------------|--------------------------------------------|---------|
-| [int](class_int.md#class-int)         | a8             | `255`   |
-| [float](class_float.md#class-float)   | b               | `0.0`   |
-| [int](class_int.md#class-int)         | b8             | `0`     |
-| [float](class_float.md#class-float)   | g               | `0.0`   |
-| [int](class_int.md#class-int)         | g8             | `0`     |
-| [float](class_float.md#class-float)   | h               | `0.0`   |
-| [float](class_float.md#class-float)   | ok_hsl_h | `0.0`   |
-| [float](class_float.md#class-float)   | ok_hsl_l | `0.0`   |
-| [float](class_float.md#class-float)   | ok_hsl_s | `0.0`   |
-| [float](class_float.md#class-float)   | r               | `0.0`   |
-| [int](class_int.md#class-int)         | r8             | `0`     |
-| [float](class_float.md#class-float)   | s               | `0.0`   |
-| [float](class_float.md#class-float)   | v               | `0.0`   |
+| | | |
+|---|---|---|
+| float | a | `1.0` |
+| int | a8 | `255` |
+| float | b | `0.0` |
+| int | b8 | `0` |
+| float | g | `0.0` |
+| int | g8 | `0` |
+| float | h | `0.0` |
+| float | ok_hsl_h | `0.0` |
+| float | ok_hsl_l | `0.0` |
+| float | ok_hsl_s | `0.0` |
+| float | r | `0.0` |
+| int | r8 | `0` |
+| float | s | `0.0` |
+| float | v | `0.0` |
 
 ## Constructors
 
-| Color   | Color()                                                                                                                                                               |
-|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Color   | Color(from: Color, alpha: [float](class_float.md#class-float))                                                                                        |
-| Color   | Color(from: Color)                                                                                                                                    |
-| Color   | Color(code: [String](class_string.md#class-string))                                                                                                                   |
-| Color   | Color(code: [String](class_string.md#class-string), alpha: [float](class_float.md#class-float))                                                                       |
-| Color   | Color(r: [float](class_float.md#class-float), g: [float](class_float.md#class-float), b: [float](class_float.md#class-float))                                         |
-| Color   | Color(r: [float](class_float.md#class-float), g: [float](class_float.md#class-float), b: [float](class_float.md#class-float), a: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| Color | Color() |
+| Color | Color(from: Color, alpha: float) |
+| Color | Color(from: Color) |
+| Color | Color(code: String) |
+| Color | Color(code: String, alpha: float) |
+| Color | Color(r: float, g: float, b: float) |
+| Color | Color(r: float, g: float, b: float, a: float) |
 
 ## Methods
 
-| Color                  | blend(over: Color)                                                                                                                                                          |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Color                  | clamp(min: Color = Color(0, 0, 0, 0), max: Color = Color(1, 1, 1, 1))                                                                                       |
-| Color                  | darkened(amount: [float](class_float.md#class-float))                                                                                                                                    |
-| Color                  | from_hsv(h: [float](class_float.md#class-float), s: [float](class_float.md#class-float), v: [float](class_float.md#class-float), alpha: [float](class_float.md#class-float) = 1.0)       |
-| Color                  | from_ok_hsl(h: [float](class_float.md#class-float), s: [float](class_float.md#class-float), l: [float](class_float.md#class-float), alpha: [float](class_float.md#class-float) = 1.0) |
-| Color                  | from_rgba8(r8: [int](class_int.md#class-int), g8: [int](class_int.md#class-int), b8: [int](class_int.md#class-int), a8: [int](class_int.md#class-int) = 255)                           |
-| Color                  | from_rgbe9995(rgbe: [int](class_int.md#class-int))                                                                                                                                  |
-| Color                  | from_string(str: [String](class_string.md#class-string), default: Color)                                                                                              |
-| [float](class_float.md#class-float)    | get_luminance()                                                                                                                                                                     |
-| Color                  | hex(hex: [int](class_int.md#class-int))                                                                                                                                                       |
-| Color                  | hex64(hex: [int](class_int.md#class-int))                                                                                                                                                   |
-| Color                  | html(rgba: [String](class_string.md#class-string))                                                                                                                                           |
-| [bool](class_bool.md#class-bool)       | html_is_valid(color: [String](class_string.md#class-string))                                                                                                                        |
-| Color                  | inverted()                                                                                                                                                                               |
-| [bool](class_bool.md#class-bool)       | is_equal_approx(to: Color)                                                                                                                                        |
-| Color                  | lerp(to: Color, weight: [float](class_float.md#class-float))                                                                                                                 |
-| Color                  | lightened(amount: [float](class_float.md#class-float))                                                                                                                                  |
-| Color                  | linear_to_srgb()                                                                                                                                                                   |
-| Color                  | srgb_to_linear()                                                                                                                                                                   |
-| [int](class_int.md#class-int)          | to_abgr32()                                                                                                                                                                             |
-| [int](class_int.md#class-int)          | to_abgr64()                                                                                                                                                                             |
-| [int](class_int.md#class-int)          | to_argb32()                                                                                                                                                                             |
-| [int](class_int.md#class-int)          | to_argb64()                                                                                                                                                                             |
-| [String](class_string.md#class-string) | to_html(with_alpha: [bool](class_bool.md#class-bool) = true)                                                                                                                              |
-| [int](class_int.md#class-int)          | to_rgba32()                                                                                                                                                                             |
-| [int](class_int.md#class-int)          | to_rgba64()                                                                                                                                                                             |
+| | |
+|---|---|
+| Color | blend(over: Color) const |
+| Color | clamp(min: Color = Color(0, 0, 0, 0), max: Color = Color(1, 1, 1, 1)) const |
+| Color | darkened(amount: float) const |
+| Color | from_hsv(h: float, s: float, v: float, alpha: float = 1.0) static |
+| Color | from_ok_hsl(h: float, s: float, l: float, alpha: float = 1.0) static |
+| Color | from_rgba8(r8: int, g8: int, b8: int, a8: int = 255) static |
+| Color | from_rgbe9995(rgbe: int) static |
+| Color | from_string(str: String, default: Color) static |
+| float | get_luminance() const |
+| Color | hex(hex: int) static |
+| Color | hex64(hex: int) static |
+| Color | html(rgba: String) static |
+| bool | html_is_valid(color: String) static |
+| Color | inverted() const |
+| bool | is_equal_approx(to: Color) const |
+| Color | lerp(to: Color, weight: float) const |
+| Color | lightened(amount: float) const |
+| Color | linear_to_srgb() const |
+| Color | srgb_to_linear() const |
+| int | to_abgr32() const |
+| int | to_abgr64() const |
+| int | to_argb32() const |
+| int | to_argb64() const |
+| String | to_html(with_alpha: bool = true) const |
+| int | to_rgba32() const |
+| int | to_rgba64() const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)    | operator !=(right: Color)               |
-|-------------------------------------|--------------------------------------------------------------------------------------------|
-| Color               | operator \*(right: Color)               |
-| Color               | operator \*(right: [float](class_float.md#class-float)) |
-| Color               | operator \*(right: [int](class_int.md#class-int))         |
-| Color               | operator +(right: Color)                |
-| Color               | operator -(right: Color)                |
-| Color               | operator /(right: Color)                |
-| Color               | operator /(right: [float](class_float.md#class-float))  |
-| Color               | operator /(right: [int](class_int.md#class-int))          |
-| [bool](class_bool.md#class-bool)    | operator ==(right: Color)                |
-| [float](class_float.md#class-float) | operator [](index: [int](class_int.md#class-int))         |
-| Color               | operator unary+()                                          |
-| Color               | operator unary-()                                         |
+| | |
+|---|---|
+| bool | operator !=(right: Color) |
+| Color | operator \*(right: Color) |
+| Color | operator \*(right: float) |
+| Color | operator \*(right: int) |
+| Color | operator +(right: Color) |
+| Color | operator -(right: Color) |
+| Color | operator /(right: Color) |
+| Color | operator /(right: float) |
+| Color | operator /(right: int) |
+| bool | operator ==(right: Color) |
+| float | operator [](index: int) |
+| Color | operator unary+() |
+| Color | operator unary-() |
 
 ---
 
@@ -695,7 +699,7 @@ Yellow green color.
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **a** = `1.0`
+float **a** = `1.0`
 
 The color's alpha component, typically on the range of 0 to 1. A value of 0 means that the color is fully transparent. A value of 1 means that the color is fully opaque.
 
@@ -703,79 +707,79 @@ The color's alpha component, typically on the range of 0 to 1. A value of 0 mean
 
 ---
 
-[int](class_int.md#class-int) **a8** = `255`
+int **a8** = `255`
 
 Wrapper for a that uses the range 0 to 255, instead of 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **b** = `0.0`
+float **b** = `0.0`
 
 The color's blue component, typically on the range of 0 to 1.
 
 ---
 
-[int](class_int.md#class-int) **b8** = `0`
+int **b8** = `0`
 
 Wrapper for b that uses the range 0 to 255, instead of 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **g** = `0.0`
+float **g** = `0.0`
 
 The color's green component, typically on the range of 0 to 1.
 
 ---
 
-[int](class_int.md#class-int) **g8** = `0`
+int **g8** = `0`
 
 Wrapper for g that uses the range 0 to 255, instead of 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **h** = `0.0`
+float **h** = `0.0`
 
 The HSV hue of this color, on the range 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **ok_hsl_h** = `0.0`
+float **ok_hsl_h** = `0.0`
 
 The OKHSL hue of this color, on the range 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **ok_hsl_l** = `0.0`
+float **ok_hsl_l** = `0.0`
 
 The OKHSL lightness of this color, on the range 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **ok_hsl_s** = `0.0`
+float **ok_hsl_s** = `0.0`
 
 The OKHSL saturation of this color, on the range 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **r** = `0.0`
+float **r** = `0.0`
 
 The color's red component, typically on the range of 0 to 1.
 
 ---
 
-[int](class_int.md#class-int) **r8** = `0`
+int **r8** = `0`
 
 Wrapper for r that uses the range 0 to 255, instead of 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **s** = `0.0`
+float **s** = `0.0`
 
 The HSV saturation of this color, on the range 0 to 1.
 
 ---
 
-[float](class_float.md#class-float) **v** = `0.0`
+float **v** = `0.0`
 
 The HSV value (brightness) of this color, on the range 0 to 1.
 
@@ -791,7 +795,7 @@ Constructs a default **Color** from opaque black. This is the same as BLACK.
 
 ---
 
-Color **Color**(from: Color, alpha: [float](class_float.md#class-float))
+Color **Color**(from: Color, alpha: float)
 
 Constructs a **Color** from the existing color, with a set to the given `alpha` value.
 
@@ -815,19 +819,19 @@ Constructs a **Color** as a copy of the given **Color**.
 
 ---
 
-Color **Color**(code: [String](class_string.md#class-string))
+Color **Color**(code: String)
 
 Constructs a **Color** either from an HTML color code or from a standardized color name. The supported color names are the same as the constants.
 
 ---
 
-Color **Color**(code: [String](class_string.md#class-string), alpha: [float](class_float.md#class-float))
+Color **Color**(code: String, alpha: float)
 
 Constructs a **Color** either from an HTML color code or from a standardized color name, with `alpha` on the range of 0.0 to 1.0. The supported color names are the same as the constants.
 
 ---
 
-Color **Color**(r: [float](class_float.md#class-float), g: [float](class_float.md#class-float), b: [float](class_float.md#class-float))
+Color **Color**(r: float, g: float, b: float)
 
 Constructs a **Color** from RGB values, typically between 0.0 and 1.0. a is set to 1.0.
 
@@ -845,7 +849,7 @@ var color = new Color(0.2f, 1.0f, 0.7f); // Similar to `Color.Color8(51, 255, 17
 
 ---
 
-Color **Color**(r: [float](class_float.md#class-float), g: [float](class_float.md#class-float), b: [float](class_float.md#class-float), a: [float](class_float.md#class-float))
+Color **Color**(r: float, g: float, b: float, a: float)
 
 Constructs a **Color** from RGBA values, typically between 0.0 and 1.0.
 
@@ -865,7 +869,7 @@ var color = new Color(0.2f, 1.0f, 0.7f, 0.8f); // Similar to `Color.Color8(51, 2
 
 ## Method Descriptions
 
-Color **blend**(over: Color)
+Color **blend**(over: Color) const
 
 Returns a new color resulting from overlaying this color over the given color. In a painting program, you can imagine it as the `over` color painted over this color (including alpha).
 
@@ -887,13 +891,13 @@ Color blendedColor = bg.Blend(fg); // Brown with alpha of 75%
 
 ---
 
-Color **clamp**(min: Color = Color(0, 0, 0, 0), max: Color = Color(1, 1, 1, 1))
+Color **clamp**(min: Color = Color(0, 0, 0, 0), max: Color = Color(1, 1, 1, 1)) const
 
-Returns a new color with all components clamped between the components of `min` and `max`, by running [@GlobalScope.clamp()](class_@globalscope.md#class-globalscope-method-clamp) on each component.
+Returns a new color with all components clamped between the components of `min` and `max`, by running @GlobalScope.clamp() on each component.
 
 ---
 
-Color **darkened**(amount: [float](class_float.md#class-float))
+Color **darkened**(amount: float) const
 
 Returns a new color resulting from making this color darker by the specified `amount` (ratio from 0.0 to 1.0). See also lightened().
 
@@ -913,7 +917,7 @@ Color darkgreen = green.Darkened(0.2f); // 20% darker than regular green
 
 ---
 
-Color **from_hsv**(h: [float](class_float.md#class-float), s: [float](class_float.md#class-float), v: [float](class_float.md#class-float), alpha: [float](class_float.md#class-float) = 1.0)
+Color **from_hsv**(h: float, s: float, v: float, alpha: float = 1.0) static
 
 Constructs a color from an [HSV profile](https://en.wikipedia.org/wiki/HSL_and_HSV). The hue (`h`), saturation (`s`), and value (`v`) are typically between 0.0 and 1.0.
 
@@ -931,7 +935,7 @@ var color = Color.FromHsv(0.58f, 0.5f, 0.79f, 0.8f);
 
 ---
 
-Color **from_ok_hsl**(h: [float](class_float.md#class-float), s: [float](class_float.md#class-float), l: [float](class_float.md#class-float), alpha: [float](class_float.md#class-float) = 1.0)
+Color **from_ok_hsl**(h: float, s: float, l: float, alpha: float = 1.0) static
 
 Constructs a color from an [OK HSL profile](https://bottosson.github.io/posts/colorpicker/). The hue (`h`), saturation (`s`), and lightness (`l`) are typically between 0.0 and 1.0.
 
@@ -949,7 +953,7 @@ var color = Color.FromOkHsl(0.58f, 0.5f, 0.79f, 0.8f);
 
 ---
 
-Color **from_rgba8**(r8: [int](class_int.md#class-int), g8: [int](class_int.md#class-int), b8: [int](class_int.md#class-int), a8: [int](class_int.md#class-int) = 255)
+Color **from_rgba8**(r8: int, g8: int, b8: int, a8: int = 255) static
 
 Returns a **Color** constructed from red (`r8`), green (`g8`), blue (`b8`), and optionally alpha (`a8`) integer channels, each divided by `255.0` for their final value.
 
@@ -963,13 +967,13 @@ var my_color = Color.from_rgba8(306, 255, 0, 102) # Same as Color(1.2, 1, 0, 0.4
 
 ---
 
-Color **from_rgbe9995**(rgbe: [int](class_int.md#class-int))
+Color **from_rgbe9995**(rgbe: int) static
 
-Decodes a **Color** from an RGBE9995 format integer. See [Image.FORMAT_RGBE9995](class_image.md#class-image-constant-format-rgbe9995).
+Decodes a **Color** from an RGBE9995 format integer. See Image.FORMAT_RGBE9995.
 
 ---
 
-Color **from_string**(str: [String](class_string.md#class-string), default: Color)
+Color **from_string**(str: String, default: Color) static
 
 Creates a **Color** from the given string, which can be either an HTML color code or a named color (case-insensitive). Returns `default` if the color cannot be inferred from the string.
 
@@ -977,7 +981,7 @@ If you want to create a color from String in a constant expression, use the equi
 
 ---
 
-[float](class_float.md#class-float) **get_luminance**()
+float **get_luminance**() const
 
 Returns the light intensity of the color, as a value between 0.0 and 1.0 (inclusive). This is useful when determining light or dark color. Colors with a luminance smaller than 0.5 can be generally considered dark.
 
@@ -985,11 +989,11 @@ Returns the light intensity of the color, as a value between 0.0 and 1.0 (inclus
 
 ---
 
-Color **hex**(hex: [int](class_int.md#class-int))
+Color **hex**(hex: int) static
 
 Returns the **Color** associated with the provided `hex` integer in 32-bit RGBA format (8 bits per channel). This method is the inverse of to_rgba32().
 
-In GDScript and C#, the [int](class_int.md#class-int) is best visualized with hexadecimal notation (`"0x"` prefix, making it `"0xRRGGBBAA"`).
+In GDScript and C#, the int is best visualized with hexadecimal notation (`"0x"` prefix, making it `"0xRRGGBBAA"`).
 
 GDScript
 
@@ -1011,15 +1015,15 @@ If you want to use hex notation in a constant expression, use the equivalent con
 
 ---
 
-Color **hex64**(hex: [int](class_int.md#class-int))
+Color **hex64**(hex: int) static
 
 Returns the **Color** associated with the provided `hex` integer in 64-bit RGBA format (16 bits per channel). This method is the inverse of to_rgba64().
 
-In GDScript and C#, the [int](class_int.md#class-int) is best visualized with hexadecimal notation (`"0x"` prefix, making it `"0xRRRRGGGGBBBBAAAA"`).
+In GDScript and C#, the int is best visualized with hexadecimal notation (`"0x"` prefix, making it `"0xRRRRGGGGBBBBAAAA"`).
 
 ---
 
-Color **html**(rgba: [String](class_string.md#class-string))
+Color **html**(rgba: String) static
 
 Returns a new color from `rgba`, an HTML hexadecimal color string. `rgba` is not case-sensitive, and may be prefixed by a hash sign (`#`).
 
@@ -1043,9 +1047,9 @@ var col = Color.FromHtml("663399cc"); // col is Color(0.4, 0.2, 0.6, 0.8)
 
 ---
 
-[bool](class_bool.md#class-bool) **html_is_valid**(color: [String](class_string.md#class-string))
+bool **html_is_valid**(color: String) static
 
-Returns `true` if `color` is a valid HTML hexadecimal color string. The string must be a hexadecimal value (case-insensitive) of either 3, 4, 6 or 8 digits, and may be prefixed by a hash sign (`#`). This method is identical to [String.is_valid_html_color()](class_string.md#class-string-method-is-valid-html-color).
+Returns `true` if `color` is a valid HTML hexadecimal color string. The string must be a hexadecimal value (case-insensitive) of either 3, 4, 6 or 8 digits, and may be prefixed by a hash sign (`#`). This method is identical to String.is_valid_html_color().
 
 GDScript
 
@@ -1073,7 +1077,7 @@ Color.HtmlIsValid("#55aaFF5");  // Returns false
 
 ---
 
-Color **inverted**()
+Color **inverted**() const
 
 Returns the color with its r, g, and b components inverted (`(1 - r, 1 - g, 1 - b, a)`).
 
@@ -1095,15 +1099,15 @@ Color invertedColor = color.Inverted(); // Equivalent to `new Color(0.7f, 0.6f, 
 
 ---
 
-[bool](class_bool.md#class-bool) **is_equal_approx**(to: Color)
+bool **is_equal_approx**(to: Color) const
 
-Returns `true` if this color and `to` are approximately equal, by running [@GlobalScope.is_equal_approx()](class_@globalscope.md#class-globalscope-method-is-equal-approx) on each component.
+Returns `true` if this color and `to` are approximately equal, by running @GlobalScope.is_equal_approx() on each component.
 
 ---
 
-Color **lerp**(to: Color, weight: [float](class_float.md#class-float))
+Color **lerp**(to: Color, weight: float) const
 
-Returns the linear interpolation between this color's components and `to`'s components. The interpolation factor `weight` should be between 0.0 and 1.0 (inclusive). See also [@GlobalScope.lerp()](class_@globalscope.md#class-globalscope-method-lerp).
+Returns the linear interpolation between this color's components and `to`'s components. The interpolation factor `weight` should be between 0.0 and 1.0 (inclusive). See also @GlobalScope.lerp().
 
 GDScript
 
@@ -1129,7 +1133,7 @@ red.Lerp(aqua, 1.0f); // Returns Color(0.0f, 1.0f, 0.8f)
 
 ---
 
-Color **lightened**(amount: [float](class_float.md#class-float))
+Color **lightened**(amount: float) const
 
 Returns a new color resulting from making this color lighter by the specified `amount`, which should be a ratio from 0.0 to 1.0. See also darkened().
 
@@ -1149,7 +1153,7 @@ Color lightGreen = green.Lightened(0.2f); // 20% lighter than regular green
 
 ---
 
-Color **linear_to_srgb**()
+Color **linear_to_srgb**() const
 
 Returns a copy of the color that is encoded using the [nonlinear sRGB transfer function](https://en.wikipedia.org/wiki/SRGB). This method requires the original color to use linear encoding. See also srgb_to_linear() which performs the opposite operation.
 
@@ -1157,7 +1161,7 @@ Returns a copy of the color that is encoded using the [nonlinear sRGB transfer f
 
 ---
 
-Color **srgb_to_linear**()
+Color **srgb_to_linear**() const
 
 Returns a copy of the color that uses linear encoding. This method requires the original color to be encoded using the [nonlinear sRGB transfer function](https://en.wikipedia.org/wiki/SRGB). See also linear_to_srgb() which performs the opposite operation.
 
@@ -1165,7 +1169,7 @@ Returns a copy of the color that uses linear encoding. This method requires the 
 
 ---
 
-[int](class_int.md#class-int) **to_abgr32**()
+int **to_abgr32**() const
 
 Returns the color converted to a 32-bit integer in ABGR format (each component is 8 bits). ABGR is the reversed version of the default RGBA format.
 
@@ -1185,7 +1189,7 @@ GD.Print(color.ToAbgr32()); // Prints 4281565439
 
 ---
 
-[int](class_int.md#class-int) **to_abgr64**()
+int **to_abgr64**() const
 
 Returns the color converted to a 64-bit integer in ABGR format (each component is 16 bits). ABGR is the reversed version of the default RGBA format.
 
@@ -1205,7 +1209,7 @@ GD.Print(color.ToAbgr64()); // Prints -225178692812801
 
 ---
 
-[int](class_int.md#class-int) **to_argb32**()
+int **to_argb32**() const
 
 Returns the color converted to a 32-bit integer in ARGB format (each component is 8 bits). ARGB is more compatible with DirectX.
 
@@ -1225,7 +1229,7 @@ GD.Print(color.ToArgb32()); // Prints 4294934323
 
 ---
 
-[int](class_int.md#class-int) **to_argb64**()
+int **to_argb64**() const
 
 Returns the color converted to a 64-bit integer in ARGB format (each component is 16 bits). ARGB is more compatible with DirectX.
 
@@ -1245,9 +1249,9 @@ GD.Print(color.ToArgb64()); // Prints -2147470541
 
 ---
 
-[String](class_string.md#class-string) **to_html**(with_alpha: [bool](class_bool.md#class-bool) = true)
+String **to_html**(with_alpha: bool = true) const
 
-Returns the color converted to an HTML hexadecimal color [String](class_string.md#class-string) in RGBA format, without the hash (`#`) prefix.
+Returns the color converted to an HTML hexadecimal color String in RGBA format, without the hash (`#`) prefix.
 
 Setting `with_alpha` to `false`, excludes alpha from the hexadecimal string, using RGB format instead of RGBA format.
 
@@ -1269,7 +1273,7 @@ string withoutAlpha = white.ToHtml(false); // Returns "ffffff"
 
 ---
 
-[int](class_int.md#class-int) **to_rgba32**()
+int **to_rgba32**() const
 
 Returns the color converted to a 32-bit integer in RGBA format (each component is 8 bits). RGBA is Godot's default format. This method is the inverse of hex().
 
@@ -1289,7 +1293,7 @@ GD.Print(color.ToRgba32()); // Prints 4286526463
 
 ---
 
-[int](class_int.md#class-int) **to_rgba64**()
+int **to_rgba64**() const
 
 Returns the color converted to a 64-bit integer in RGBA format (each component is 16 bits). RGBA is Godot's default format. This method is the inverse of hex64().
 
@@ -1311,7 +1315,7 @@ GD.Print(color.ToRgba64()); // Prints -140736629309441
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Color)
+bool **operator !=**(right: Color)
 
 Returns `true` if the colors are not exactly equal.
 
@@ -1325,15 +1329,15 @@ Multiplies each component of the **Color** by the components of the given **Colo
 
 ---
 
-Color **operator \***(right: [float](class_float.md#class-float))
+Color **operator \***(right: float)
 
-Multiplies each component of the **Color** by the given [float](class_float.md#class-float).
+Multiplies each component of the **Color** by the given float.
 
 ---
 
-Color **operator \***(right: [int](class_int.md#class-int))
+Color **operator \***(right: int)
 
-Multiplies each component of the **Color** by the given [int](class_int.md#class-int).
+Multiplies each component of the **Color** by the given int.
 
 ---
 
@@ -1355,19 +1359,19 @@ Divides each component of the **Color** by the components of the given **Color**
 
 ---
 
-Color **operator /**(right: [float](class_float.md#class-float))
+Color **operator /**(right: float)
 
-Divides each component of the **Color** by the given [float](class_float.md#class-float).
-
----
-
-Color **operator /**(right: [int](class_int.md#class-int))
-
-Divides each component of the **Color** by the given [int](class_int.md#class-int).
+Divides each component of the **Color** by the given float.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Color)
+Color **operator /**(right: int)
+
+Divides each component of the **Color** by the given int.
+
+---
+
+bool **operator ==**(right: Color)
 
 Returns `true` if the colors are exactly equal.
 
@@ -1375,7 +1379,7 @@ Returns `true` if the colors are exactly equal.
 
 ---
 
-[float](class_float.md#class-float) **operator []**(index: [int](class_int.md#class-int))
+float **operator []**(index: int)
 
 Access color components using their index. `[0]` is equivalent to r, `[1]` is equivalent to g, `[2]` is equivalent to b, and `[3]` is equivalent to a.
 

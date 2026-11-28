@@ -1,12 +1,12 @@
 # AudioEffectEQ
 
-**Inherits:** [AudioEffect](class_audioeffect.md#class-audioeffect) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AudioEffect **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [AudioEffectEQ10](class_audioeffecteq10.md#class-audioeffecteq10), [AudioEffectEQ21](class_audioeffecteq21.md#class-audioeffecteq21), [AudioEffectEQ6](class_audioeffecteq6.md#class-audioeffecteq6)
+**Inherited By:** AudioEffectEQ10, AudioEffectEQ21, AudioEffectEQ6
 
 Base class for audio equalizers (EQ). Gives you control over frequencies.
 
-Use it to create a custom equalizer if [AudioEffectEQ6](class_audioeffecteq6.md#class-audioeffecteq6), [AudioEffectEQ10](class_audioeffecteq10.md#class-audioeffecteq10), or [AudioEffectEQ21](class_audioeffecteq21.md#class-audioeffecteq21) don't fit your needs.
+Use it to create a custom equalizer if AudioEffectEQ6, AudioEffectEQ10, or AudioEffectEQ21 don't fit your needs.
 
 ## Description
 
@@ -21,27 +21,28 @@ Use equalizers to compensate for existing deficiencies in the audio, make room f
 
 ## Methods
 
-| [int](class_int.md#class-int)       | get_band_count()                                                                                            |
-|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float) | get_band_gain_db(band_idx: [int](class_int.md#class-int))                                                 |
-|                                     | set_band_gain_db(band_idx: [int](class_int.md#class-int), volume_db: [float](class_float.md#class-float)) |
+| | |
+|---|---|
+| int | get_band_count() const |
+| float | get_band_gain_db(band_idx: int) const |
+| void | set_band_gain_db(band_idx: int, volume_db: float) |
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_band_count**()
+int **get_band_count**() const
 
 Returns the number of bands of the equalizer.
 
 ---
 
-[float](class_float.md#class-float) **get_band_gain_db**(band_idx: [int](class_int.md#class-int))
+float **get_band_gain_db**(band_idx: int) const
 
 Returns the band's gain at the specified index, in dB.
 
 ---
 
- **set_band_gain_db**(band_idx: [int](class_int.md#class-int), volume_db: [float](class_float.md#class-float))
+void **set_band_gain_db**(band_idx: int, volume_db: float)
 
 Sets band's gain at the specified index, in dB.

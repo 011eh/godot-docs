@@ -24,22 +24,28 @@ some formats may not be available.
 Here is a comparative chart representing the file size of 1 second of audio with
 each format:
 
-| Format                       | 1 second of audio   |
-|------------------------------|---------------------|
-| WAV 24-bit, 96 kHz, stereo   | 576 KB              |
-| WAV 16-bit, 44 kHz, mono     | 88 KB               |
-| WAV IMA ADPCM, 44 kHz, mono  | 22 KB               |
-| Quite OK Audio, 44 kHz, mono | 17 KB               |
-| MP3 192 Kb/s, stereo         | 24 KB               |
-| Ogg Vorbis 128 Kb/s, stereo  | 16 KB               |
-| Ogg Vorbis 96 Kb/s, stereo   | 12 KB               |
+| Format | 1 second of audio |
+|---|---|
+| WAV 24-bit, 96 kHz, stereo | 576 KB |
+| WAV 16-bit, 44 kHz, mono | 88 KB |
+| WAV IMA ADPCM, 44 kHz, mono | 22 KB |
+| Quite OK Audio, 44 kHz, mono | 17 KB |
+| MP3 192 Kb/s, stereo | 24 KB |
+| Ogg Vorbis 128 Kb/s, stereo | 16 KB |
+| Ogg Vorbis 96 Kb/s, stereo | 12 KB |
 
 Note that the MP3 and Ogg Vorbis figures can vary depending on the encoding
-type. The above figures use  encoding for
+type. The above figures use CBR encoding for
 simplicity, but most Ogg Vorbis and MP3 files you can find online are encoded
-with  encoding which is more efficient.
+with VBR encoding which is more efficient.
 VBR encoding makes the effective audio file size depend on how "complex" the
 source audio is.
+
+#### TIP
+Consider using WAV for short and repetitive sound effects, and Ogg Vorbis for
+music, speech, and long sound effects. MP3 is useful for mobile and web projects
+where CPU resources are limited, especially when playing multiple compressed
+sounds at the same time (such as long ambient sounds).
 
 ## Importing audio samples
 
@@ -48,12 +54,17 @@ the FileSystem dock:
 
 ![Import options in the Import dock after selecting a WAV file in the FileSystem dock](img/importing_audio_samples_import_options_wav.webp)
 
+*Import options in the Import dock after selecting a WAV file in the FileSystem dock*
+
 The set of options available after selecting an Ogg Vorbis or MP3 file is different:
 
 ![Import options in the Import dock after selecting an MP3 file in the FileSystem dock](img/importing_audio_samples_import_options_mp3.webp)
 
+*Import options in the Import dock after selecting an MP3 file in the
+FileSystem dock. Options are identical for Ogg Vorbis files.*
+
 After importing a sound, you can play it back using the AudioStreamPlayer,
-AudioStreamPlayer2D or AudioStreamPlayer3D nodes. See [Audio streams](../audio/audio_streams.md#doc-audio-streams)
+AudioStreamPlayer2D or AudioStreamPlayer3D nodes. See [Audio streams](../audio/audio_streams.md)
 for more information.
 
 ## Import options (WAV)
@@ -84,7 +95,7 @@ Best practices for more information.
 ## Edit > Trim
 
 The source audio file may contain long silences at the beginning and/or the end.
-These silences are inserted by  when
+These silences are inserted by DAWs when
 saving to a waveform, which increases their size unnecessarily and add latency
 to the moment they are played back.
 
@@ -204,8 +215,10 @@ If you double-click an Ogg Vorbis or MP3 file in the FileSystem dock (or choose
 
 ![Advanced dialog when double-clicking an Ogg Vorbis or MP3 file in the FileSystem dock](img/importing_audio_samples_advanced_import_settings.webp)
 
+*Advanced dialog when double-clicking an Ogg Vorbis or MP3 file in the FileSystem dock*
+
 This dialog allows you to edit the audio's loop point with a real-time preview,
-in addition to the , beat count and bar beats.
+in addition to the BPM, beat count and bar beats.
 These 3 settings are currently unused, but they will be used in the future for
 interactive music support (which allows smoothly transitioning between different
 music tracks).
@@ -244,16 +257,16 @@ sample rate and number of channels for your audio:
 
 ### Use real-time audio effects to reduce file size
 
-Godot has an [extensive bus system](../audio/audio_buses.md#doc-audio-buses) with built-in effects.
+Godot has an [extensive bus system](../audio/audio_buses.md) with built-in effects.
 This saves SFX artists the need to add reverb to the sound effects,
 reducing their size greatly and ensuring correct trimming.
 
-![image](img/reverb.png)
+![](img/reverb.png)
 
 As you can see above, sound effects become much larger in file size with reverb
 added.
 
 #### SEE ALSO
 Audio samples can be loaded and saved at runtime using
-[runtime file loading and saving](../io/runtime_file_loading_and_saving.md#doc-runtime-file-loading-and-saving-audio-video-files),
+[runtime file loading and saving](../io/runtime_file_loading_and_saving.md),
 including from an exported project.

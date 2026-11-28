@@ -1,9 +1,9 @@
 # VisualShaderNodeParticleSphereEmitter
 
-**Inherits:** [VisualShaderNodeParticleEmitter](class_visualshadernodeparticleemitter.md#class-visualshadernodeparticleemitter) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeParticleEmitter **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader node that makes particles emitted in a sphere shape.
 
 ## Description
 
-[VisualShaderNodeParticleEmitter](class_visualshadernodeparticleemitter.md#class-visualshadernodeparticleemitter) that makes the particles emitted in sphere shape with the specified inner and outer radii.
+VisualShaderNodeParticleEmitter that makes the particles emitted in sphere shape with the specified inner and outer radii.

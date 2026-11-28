@@ -1,6 +1,6 @@
 # LimitAngularVelocityModifier3D
 
-**Inherits:** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
 Limit bone rotation angular velocity.
 
@@ -14,43 +14,45 @@ You can add bone chains by specifying their root and end bones, then add the bon
 
 ## Properties
 
-| [int](class_int.md#class-int)       | chain_count                   | `0`         |
-|-------------------------------------|---------------------------------------------------------------------------------------------|-------------|
-| [bool](class_bool.md#class-bool)    | exclude                           | `false`     |
-| [int](class_int.md#class-int)       | joint_count                   | `0`         |
-| [float](class_float.md#class-float) | max_angular_velocity | `6.2831855` |
+| | | |
+|---|---|---|
+| int | chain_count | `0` |
+| bool | exclude | `false` |
+| int | joint_count | `0` |
+| float | max_angular_velocity | `6.2831855` |
 
 ## Methods
 
-|                                        | clear_chains()                                                                                                    |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)          | get_end_bone(index: [int](class_int.md#class-int))                                                                |
-| [String](class_string.md#class-string) | get_end_bone_name(index: [int](class_int.md#class-int))                                                      |
-| [int](class_int.md#class-int)          | get_root_bone(index: [int](class_int.md#class-int))                                                              |
-| [String](class_string.md#class-string) | get_root_bone_name(index: [int](class_int.md#class-int))                                                    |
-|                                        | reset()                                                                                                                  |
-|                                        | set_end_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                           |
-|                                        | set_end_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))   |
-|                                        | set_root_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                         |
-|                                        | set_root_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string)) |
+| | |
+|---|---|
+| void | clear_chains() |
+| int | get_end_bone(index: int) const |
+| String | get_end_bone_name(index: int) const |
+| int | get_root_bone(index: int) const |
+| String | get_root_bone_name(index: int) const |
+| void | reset() |
+| void | set_end_bone(index: int, bone: int) |
+| void | set_end_bone_name(index: int, bone_name: String) |
+| void | set_root_bone(index: int, bone: int) |
+| void | set_root_bone_name(index: int, bone_name: String) |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **chain_count** = `0`
+int **chain_count** = `0`
 
--  **set_chain_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_chain_count**()
+- void **set_chain_count**(value: int)
+- int **get_chain_count**()
 
 The number of chains.
 
 ---
 
-[bool](class_bool.md#class-bool) **exclude** = `false`
+bool **exclude** = `false`
 
--  **set_exclude**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_exclude**()
+- void **set_exclude**(value: bool)
+- bool **is_exclude**()
 
 If `true`, the modifier processes bones not included in the bone list.
 
@@ -58,16 +60,16 @@ If `false`, the bones processed by the modifier are equal to the bone list.
 
 ---
 
-[int](class_int.md#class-int) **joint_count** = `0`
+int **joint_count** = `0`
 
 The number of joints in the list which created by chains dynamically.
 
 ---
 
-[float](class_float.md#class-float) **max_angular_velocity** = `6.2831855`
+float **max_angular_velocity** = `6.2831855`
 
--  **set_max_angular_velocity**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_max_angular_velocity**()
+- void **set_max_angular_velocity**(value: float)
+- float **get_max_angular_velocity**()
 
 The maximum angular velocity per second.
 
@@ -75,49 +77,49 @@ The maximum angular velocity per second.
 
 ## Method Descriptions
 
- **clear_chains**()
+void **clear_chains**()
 
 Clear all chains.
 
 ---
 
-[int](class_int.md#class-int) **get_end_bone**(index: [int](class_int.md#class-int))
+int **get_end_bone**(index: int) const
 
 Returns the end bone index of the bone chain.
 
 ---
 
-[String](class_string.md#class-string) **get_end_bone_name**(index: [int](class_int.md#class-int))
+String **get_end_bone_name**(index: int) const
 
 Returns the end bone name of the bone chain.
 
 ---
 
-[int](class_int.md#class-int) **get_root_bone**(index: [int](class_int.md#class-int))
+int **get_root_bone**(index: int) const
 
 Returns the root bone index of the bone chain.
 
 ---
 
-[String](class_string.md#class-string) **get_root_bone_name**(index: [int](class_int.md#class-int))
+String **get_root_bone_name**(index: int) const
 
 Returns the root bone name of the bone chain.
 
 ---
 
- **reset**()
+void **reset**()
 
 Sets the reference pose for angle comparison to the current pose with the influence of constraints removed. This function is automatically triggered when joints change or upon activation.
 
 ---
 
- **set_end_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_end_bone**(index: int, bone: int)
 
 Sets the end bone index of the bone chain.
 
 ---
 
- **set_end_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_end_bone_name**(index: int, bone_name: String)
 
 Sets the end bone name of the bone chain.
 
@@ -125,12 +127,12 @@ Sets the end bone name of the bone chain.
 
 ---
 
- **set_root_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_root_bone**(index: int, bone: int)
 
 Sets the root bone index of the bone chain.
 
 ---
 
- **set_root_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_root_bone_name**(index: int, bone_name: String)
 
 Sets the root bone name of the bone chain.

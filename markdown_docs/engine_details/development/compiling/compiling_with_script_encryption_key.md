@@ -63,7 +63,7 @@ PCK encryption.
    *** Make sure to use templates compiled with this key when exporting a project with encryption.
    ```
 4. Set the encryption key in the **Encryption** tab of the export preset:
-   ![image](img/encryption_key.png)
+   ![](img/encryption_key.png)
 5. Add filters for the files/folders to encrypt. **By default**, include filters
    are empty and **nothing will be encrypted**.
 6. Export the project. The project should run with the files encrypted now.

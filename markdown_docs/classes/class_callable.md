@@ -4,7 +4,7 @@ A built-in type representing a method or a standalone function.
 
 ## Description
 
-**Callable** is a built-in [Variant](class_variant.md#class-variant) type that represents a function. It can either be a method within an [Object](class_object.md#class-object) instance, or a custom callable used for different purposes (see is_custom()). Like all [Variant](class_variant.md#class-variant) types, it can be stored in variables and passed to other functions. It is most commonly used for signal callbacks.
+**Callable** is a built-in Variant type that represents a function. It can either be a method within an Object instance, or a custom callable used for different purposes (see is_custom()). Like all Variant types, it can be stored in variables and passed to other functions. It is most commonly used for signal callbacks.
 
 GDScript
 
@@ -38,7 +38,7 @@ public void Test()
 }
 ```
 
-In GDScript, it's possible to create lambda functions within a method. Lambda functions are custom callables that are not associated with an [Object](class_object.md#class-object) instance. Optionally, lambda functions can also be named. The name will be displayed in the debugger, or when calling get_method().
+In GDScript, it's possible to create lambda functions within a method. Lambda functions are custom callables that are not associated with an Object instance. Optionally, lambda functions can also be named. The name will be displayed in the debugger, or when calling get_method().
 
 ```gdscript
 func _init():
@@ -60,7 +60,7 @@ tween.tween_callback(array.clear)  # Methods of built-in types.
 tween.tween_callback(print.bind("Test"))  # Global functions.
 ```
 
-**Note:** [Dictionary](class_dictionary.md#class-dictionary) does not support the above due to ambiguity with keys.
+**Note:** Dictionary does not support the above due to ambiguity with keys.
 
 ```gdscript
 var dictionary = { "hello": "world" }
@@ -75,45 +75,48 @@ tween.tween_callback(Callable.create(dictionary, "clear"))
 **Note:** In a boolean context, a callable will evaluate to `false` if it's null (see is_null()). Otherwise, a callable will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Constructors
 
-| Callable   | Callable()                                                                                                           |
-|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Callable   | Callable(from: Callable)                                                                          |
-| Callable   | Callable(object: [Object](class_object.md#class-object), method: [StringName](class_stringname.md#class-stringname)) |
+| | |
+|---|---|
+| Callable | Callable() |
+| Callable | Callable(from: Callable) |
+| Callable | Callable(object: Object, method: StringName) |
 
 ## Methods
 
-| Callable                        | bind(...)                                                                                                                |
-|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Callable                        | bindv(arguments: [Array](class_array.md#class-array))                                                                   |
-| [Variant](class_variant.md#class-variant)          | call(...)                                                                                                                |
-|                                                    | call_deferred(...)                                                                                              |
-| [Variant](class_variant.md#class-variant)          | callv(arguments: [Array](class_array.md#class-array))                                                                   |
-| Callable                        | create(variant: [Variant](class_variant.md#class-variant), method: [StringName](class_stringname.md#class-stringname)) |
-| [int](class_int.md#class-int)                      | get_argument_count()                                                                                       |
-| [Array](class_array.md#class-array)                | get_bound_arguments()                                                                                     |
-| [int](class_int.md#class-int)                      | get_bound_arguments_count()                                                                         |
-| [StringName](class_stringname.md#class-stringname) | get_method()                                                                                                       |
-| [Object](class_object.md#class-object)             | get_object()                                                                                                       |
-| [int](class_int.md#class-int)                      | get_object_id()                                                                                                 |
-| [int](class_int.md#class-int)                      | get_unbound_arguments_count()                                                                     |
-| [int](class_int.md#class-int)                      | hash()                                                                                                                   |
-| [bool](class_bool.md#class-bool)                   | is_custom()                                                                                                         |
-| [bool](class_bool.md#class-bool)                   | is_null()                                                                                                             |
-| [bool](class_bool.md#class-bool)                   | is_standard()                                                                                                     |
-| [bool](class_bool.md#class-bool)                   | is_valid()                                                                                                           |
-|                                                    | rpc(...)                                                                                                                  |
-|                                                    | rpc_id(peer_id: [int](class_int.md#class-int), ...)                                                                    |
-| Callable                        | unbind(argcount: [int](class_int.md#class-int))                                                                        |
+| | |
+|---|---|
+| Callable | bind(...) vararg const |
+| Callable | bindv(arguments: Array) |
+| Variant | call(...) vararg const |
+| void | call_deferred(...) vararg const |
+| Variant | callv(arguments: Array) const |
+| Callable | create(variant: Variant, method: StringName) static |
+| int | get_argument_count() const |
+| Array | get_bound_arguments() const |
+| int | get_bound_arguments_count() const |
+| StringName | get_method() const |
+| Object | get_object() const |
+| int | get_object_id() const |
+| int | get_unbound_arguments_count() const |
+| int | hash() const |
+| bool | is_custom() const |
+| bool | is_null() const |
+| bool | is_standard() const |
+| bool | is_valid() const |
+| void | rpc(...) vararg const |
+| void | rpc_id(peer_id: int, ...) vararg const |
+| Callable | unbind(argcount: int) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)   | operator !=(right: Callable)   |
-|------------------------------------|--------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)   | operator ==(right: Callable)    |
+| | |
+|---|---|
+| bool | operator !=(right: Callable) |
+| bool | operator ==(right: Callable) |
 
 ---
 
@@ -131,17 +134,17 @@ Constructs a **Callable** as a copy of the given **Callable**.
 
 ---
 
-Callable **Callable**(object: [Object](class_object.md#class-object), method: [StringName](class_stringname.md#class-stringname))
+Callable **Callable**(object: Object, method: StringName)
 
 Creates a new **Callable** for the method named `method` in the specified `object`.
 
-**Note:** For methods of built-in [Variant](class_variant.md#class-variant) types, use create() instead.
+**Note:** For methods of built-in Variant types, use create() instead.
 
 ---
 
 ## Method Descriptions
 
-Callable **bind**(...)
+Callable **bind**(...) vararg const
 
 Returns a copy of this **Callable** with one or more arguments bound. When called, the bound arguments are passed *after* the arguments supplied by call(). See also unbind().
 
@@ -149,7 +152,7 @@ Returns a copy of this **Callable** with one or more arguments bound. When calle
 
 ---
 
-Callable **bindv**(arguments: [Array](class_array.md#class-array))
+Callable **bindv**(arguments: Array)
 
 Returns a copy of this **Callable** with one or more arguments bound, reading them from an array. When called, the bound arguments are passed *after* the arguments supplied by call(). See also unbind().
 
@@ -157,13 +160,13 @@ Returns a copy of this **Callable** with one or more arguments bound, reading th
 
 ---
 
-[Variant](class_variant.md#class-variant) **call**(...)
+Variant **call**(...) vararg const
 
 Calls the method represented by this **Callable**. Arguments can be passed and should match the method's signature.
 
 ---
 
- **call_deferred**(...)
+void **call_deferred**(...) vararg const
 
 Calls the method represented by this **Callable** in deferred mode, i.e. at the end of the current frame. Arguments can be passed and should match the method's signature.
 
@@ -185,31 +188,31 @@ public override void _Ready()
 
 **Note:** Deferred calls are processed at idle time. Idle time happens mainly at the end of process and physics frames. In it, deferred calls will be run until there are none left, which means you can defer calls from other deferred calls and they'll still be run in the current idle time cycle. This means you should not call a method deferred from itself (or from a method called by it), as this causes infinite recursion the same way as if you had called the method directly.
 
-See also [Object.call_deferred()](class_object.md#class-object-method-call-deferred).
+See also Object.call_deferred().
 
 ---
 
-[Variant](class_variant.md#class-variant) **callv**(arguments: [Array](class_array.md#class-array))
+Variant **callv**(arguments: Array) const
 
-Calls the method represented by this **Callable**. Unlike call(), this method expects all arguments to be contained inside the `arguments` [Array](class_array.md#class-array).
-
----
-
-Callable **create**(variant: [Variant](class_variant.md#class-variant), method: [StringName](class_stringname.md#class-stringname))
-
-Creates a new **Callable** for the method named `method` in the specified `variant`. To represent a method of a built-in [Variant](class_variant.md#class-variant) type, a custom callable is used (see is_custom()). If `variant` is [Object](class_object.md#class-object), then a standard callable will be created instead.
-
-**Note:** This method is always necessary for the [Dictionary](class_dictionary.md#class-dictionary) type, as property syntax is used to access its entries. You may also use this method when `variant`'s type is not known in advance (for polymorphism).
+Calls the method represented by this **Callable**. Unlike call(), this method expects all arguments to be contained inside the `arguments` Array.
 
 ---
 
-[int](class_int.md#class-int) **get_argument_count**()
+Callable **create**(variant: Variant, method: StringName) static
+
+Creates a new **Callable** for the method named `method` in the specified `variant`. To represent a method of a built-in Variant type, a custom callable is used (see is_custom()). If `variant` is Object, then a standard callable will be created instead.
+
+**Note:** This method is always necessary for the Dictionary type, as property syntax is used to access its entries. You may also use this method when `variant`'s type is not known in advance (for polymorphism).
+
+---
+
+int **get_argument_count**() const
 
 Returns the total number of arguments this **Callable** should take, including optional arguments. This means that any arguments bound with bind() are *subtracted* from the result, and any arguments unbound with unbind() are *added* to the result.
 
 ---
 
-[Array](class_array.md#class-array) **get_bound_arguments**()
+Array **get_bound_arguments**() const
 
 Returns the array of arguments bound via successive bind() or unbind() calls. These arguments will be added *after* the arguments passed to the call, from which get_unbound_arguments_count() arguments on the right have been previously excluded.
 
@@ -223,7 +226,7 @@ func get_effective_arguments(callable, call_args):
 
 ---
 
-[int](class_int.md#class-int) **get_bound_arguments_count**()
+int **get_bound_arguments_count**() const
 
 Returns the total amount of arguments bound via successive bind() or unbind() calls. This is the same as the size of the array returned by get_bound_arguments(). See get_bound_arguments() for details.
 
@@ -231,25 +234,25 @@ Returns the total amount of arguments bound via successive bind() or unbind() ca
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_method**()
+StringName **get_method**() const
 
 Returns the name of the method represented by this **Callable**. If the callable is a GDScript lambda function, returns the function's name or `"<anonymous lambda>"`.
 
 ---
 
-[Object](class_object.md#class-object) **get_object**()
+Object **get_object**() const
 
 Returns the object on which this **Callable** is called.
 
 ---
 
-[int](class_int.md#class-int) **get_object_id**()
+int **get_object_id**() const
 
-Returns the ID of this **Callable**'s object (see [Object.get_instance_id()](class_object.md#class-object-method-get-instance-id)).
+Returns the ID of this **Callable**'s object (see Object.get_instance_id()).
 
 ---
 
-[int](class_int.md#class-int) **get_unbound_arguments_count**()
+int **get_unbound_arguments_count**() const
 
 Returns the total amount of arguments unbound via successive bind() or unbind() calls. See get_bound_arguments() for details.
 
@@ -257,7 +260,7 @@ Returns the total amount of arguments unbound via successive bind() or unbind() 
 
 ---
 
-[int](class_int.md#class-int) **hash**()
+int **hash**() const
 
 Returns the 32-bit hash value of this **Callable**'s object.
 
@@ -265,18 +268,18 @@ Returns the 32-bit hash value of this **Callable**'s object.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_custom**()
+bool **is_custom**() const
 
 Returns `true` if this **Callable** is a custom callable. Custom callables are used:
 
 - for binding/unbinding arguments (see bind() and unbind());
-- for representing methods of built-in [Variant](class_variant.md#class-variant) types (see create());
+- for representing methods of built-in Variant types (see create());
 - for representing global, lambda, and RPC functions in GDScript;
 - for other purposes in the core, GDExtension, and C#.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_null**()
+bool **is_null**() const
 
 Returns `true` if this **Callable** has no target to call the method on. Equivalent to `callable == Callable()`.
 
@@ -284,31 +287,31 @@ Returns `true` if this **Callable** has no target to call the method on. Equival
 
 ---
 
-[bool](class_bool.md#class-bool) **is_standard**()
+bool **is_standard**() const
 
 Returns `true` if this **Callable** is a standard callable. This method is the opposite of is_custom(). Returns `false` if this callable is a lambda function.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid**()
+bool **is_valid**() const
 
 Returns `true` if the callable's object exists and has a valid method name assigned, or is a custom callable.
 
 ---
 
- **rpc**(...)
+void **rpc**(...) vararg const
 
-Perform an RPC (Remote Procedure Call) on all connected peers. This is used for multiplayer and is normally not available, unless the function being called has been marked as *RPC* (using [@GDScript.@rpc](class_@gdscript.md#class-gdscript-annotation-rpc) or [Node.rpc_config()](class_node.md#class-node-method-rpc-config)). Calling this method on unsupported functions will result in an error. See [Node.rpc()](class_node.md#class-node-method-rpc).
-
----
-
- **rpc_id**(peer_id: [int](class_int.md#class-int), ...)
-
-Perform an RPC (Remote Procedure Call) on a specific peer ID (see multiplayer documentation for reference). This is used for multiplayer and is normally not available unless the function being called has been marked as *RPC* (using [@GDScript.@rpc](class_@gdscript.md#class-gdscript-annotation-rpc) or [Node.rpc_config()](class_node.md#class-node-method-rpc-config)). Calling this method on unsupported functions will result in an error. See [Node.rpc_id()](class_node.md#class-node-method-rpc-id).
+Perform an RPC (Remote Procedure Call) on all connected peers. This is used for multiplayer and is normally not available, unless the function being called has been marked as *RPC* (using @GDScript.@rpc or Node.rpc_config()). Calling this method on unsupported functions will result in an error. See Node.rpc().
 
 ---
 
-Callable **unbind**(argcount: [int](class_int.md#class-int))
+void **rpc_id**(peer_id: int, ...) vararg const
+
+Perform an RPC (Remote Procedure Call) on a specific peer ID (see multiplayer documentation for reference). This is used for multiplayer and is normally not available unless the function being called has been marked as *RPC* (using @GDScript.@rpc or Node.rpc_config()). Calling this method on unsupported functions will result in an error. See Node.rpc_id().
+
+---
+
+Callable **unbind**(argcount: int) const
 
 Returns a copy of this **Callable** with a number of arguments unbound. In other words, when the new callable is called the last few arguments supplied by the user are ignored, according to `argcount`. The remaining arguments are passed to the callable. This allows to use the original callable in a context that attempts to pass more arguments than this callable can handle, e.g. a signal with a fixed number of arguments. See also bind().
 
@@ -324,12 +327,12 @@ func _ready():
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Callable)
+bool **operator !=**(right: Callable)
 
 Returns `true` if both **Callable**s invoke different targets.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Callable)
+bool **operator ==**(right: Callable)
 
 Returns `true` if both **Callable**s invoke the same custom target.

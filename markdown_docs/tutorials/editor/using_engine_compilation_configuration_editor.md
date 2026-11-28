@@ -5,7 +5,7 @@ this also means its binary size is larger than it could be, especially
 for projects that only use a small portion of its feature set.
 
 To help reduce binary size, it is possible to compile custom export templates
-with certain features disabled. This is described in detail in [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size).
+with certain features disabled. This is described in detail in [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md).
 However, determining which features need to be disabled can be a tedious task.
 The engine compilation configuration editor aims to address this
 by providing an interface to view and manage these features easily,
@@ -25,11 +25,15 @@ From now on, you have two possibilities:
 
 ![Opening the Engine Compilation Configuration Editor](img/engine_compilation_configuration_editor_detect.webp)
 
+*Opening the Engine Compilation Configuration Editor*
+
 Once you click Detect from Project, the project detection step will run.
 This can take from a few seconds up to several minutes depending on the project size.
 Once detection is complete, you'll see an updated list of features with some features disabled:
 
 ![Updated features list after using feature detection (example from the 3D platformer demo)](img/engine_compilation_configuration_editor_detected.webp)
+
+*Updated features list after using feature detection (example from the 3D platformer demo)*
 
 #### WARNING
 Unchecking features in this dialog will not reduce binary size directly on export.
@@ -64,7 +68,7 @@ after detection in the above example:
 }
 ```
 
-This file can be passed as a SCons option when [compiling](../../engine_details/development/compiling/index.md#doc-compiling-index)
+This file can be passed as a SCons option when [compiling](../../engine_details/development/compiling/index.md)
 export templates:
 
 ```gdscript
@@ -79,15 +83,15 @@ The Detect from Project functionality relies on reading the project's scenes and
 It will not be able to detect used features in the following scenarios:
 
 - Features that are used in GDScripts that are procedurally created then run at runtime.
-- Features that are used in [expressions](../scripting/evaluating_expressions.md#doc-evaluating-expressions).
-- Features that are used in [GDExtensions](../../engine_details/engine_api/gdextension/index.md#doc-gdextension), unless the language binding
+- Features that are used in [expressions](../scripting/evaluating_expressions.md).
+- Features that are used in [GDExtensions](../../engine_details/engine_api/gdextension/index.md), unless the language binding
   allows for defining used classes and the extension makes use of the functionality.
   See [GH-104129](https://github.com/godotengine/godot/pull/104129) for details.
-- Features that are used in [external PCKs loaded at runtime](../export/exporting_pcks.md#doc-exporting-pcks).
+- Features that are used in [external PCKs loaded at runtime](../export/exporting_pcks.md).
 - Certain edge cases may exist. If unsure, please
   [open an issue on GitHub](https://github.com/godotengine/godot/issues)
   with a minimal reproduction project attached.
 
 #### SEE ALSO
 You can achieve further size reductions by passing other options that reduce binary size.
-See [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md#doc-optimizing-for-size) for more information.
+See [Optimizing a build for size](../../engine_details/development/compiling/optimizing_for_size.md) for more information.

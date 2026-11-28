@@ -1,30 +1,32 @@
 # UPNPDevice
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Universal Plug and Play (UPnP) device.
 
 ## Description
 
-Universal Plug and Play (UPnP) device. See [UPNP](class_upnp.md#class-upnp) for UPnP discovery and utility functions. Provides low-level access to UPNP control commands. Allows to manage port mappings (port forwarding) and to query network information of the device (like local and external IP address and status). Note that methods on this class are synchronous and block the calling thread.
+Universal Plug and Play (UPnP) device. See UPNP for UPnP discovery and utility functions. Provides low-level access to UPNP control commands. Allows to manage port mappings (port forwarding) and to query network information of the device (like local and external IP address and status). Note that methods on this class are synchronous and block the calling thread.
 
 ## Properties
 
-| [String](class_string.md#class-string)   | description_url   | `""`   |
-|------------------------------------------|-----------------------------------------------------------------|--------|
-| [String](class_string.md#class-string)   | igd_control_url   | `""`   |
-| [String](class_string.md#class-string)   | igd_our_addr         | `""`   |
-| [String](class_string.md#class-string)   | igd_service_type | `""`   |
-| IGDStatus  | igd_status             | `9`    |
-| [String](class_string.md#class-string)   | service_type         | `""`   |
+| | | |
+|---|---|---|
+| String | description_url | `""` |
+| String | igd_control_url | `""` |
+| String | igd_our_addr | `""` |
+| String | igd_service_type | `""` |
+| IGDStatus | igd_status | `9` |
+| String | service_type | `""` |
 
 ## Methods
 
-| [int](class_int.md#class-int)          | add_port_mapping(port: [int](class_int.md#class-int), port_internal: [int](class_int.md#class-int) = 0, desc: [String](class_string.md#class-string) = "", proto: [String](class_string.md#class-string) = "UDP", duration: [int](class_int.md#class-int) = 0)    |
-|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)          | delete_port_mapping(port: [int](class_int.md#class-int), proto: [String](class_string.md#class-string) = "UDP")                                                                                                                                                |
-| [bool](class_bool.md#class-bool)       | is_valid_gateway()                                                                                                                                                                                                                                                |
-| [String](class_string.md#class-string) | query_external_address()                                                                                                                                                                                                                                    |
+| | |
+|---|---|
+| int | add_port_mapping(port: int, port_internal: int = 0, desc: String = "", proto: String = "UDP", duration: int = 0) const |
+| int | delete_port_mapping(port: int, proto: String = "UDP") const |
+| bool | is_valid_gateway() const |
+| String | query_external_address() const |
 
 ---
 
@@ -80,37 +82,37 @@ Unknown error.
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **description_url** = `""`
+String **description_url** = `""`
 
--  **set_description_url**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_description_url**()
+- void **set_description_url**(value: String)
+- String **get_description_url**()
 
 URL to the device description.
 
 ---
 
-[String](class_string.md#class-string) **igd_control_url** = `""`
+String **igd_control_url** = `""`
 
--  **set_igd_control_url**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_igd_control_url**()
+- void **set_igd_control_url**(value: String)
+- String **get_igd_control_url**()
 
 IDG control URL.
 
 ---
 
-[String](class_string.md#class-string) **igd_our_addr** = `""`
+String **igd_our_addr** = `""`
 
--  **set_igd_our_addr**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_igd_our_addr**()
+- void **set_igd_our_addr**(value: String)
+- String **get_igd_our_addr**()
 
 Address of the local machine in the network connecting it to this **UPNPDevice**.
 
 ---
 
-[String](class_string.md#class-string) **igd_service_type** = `""`
+String **igd_service_type** = `""`
 
--  **set_igd_service_type**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_igd_service_type**()
+- void **set_igd_service_type**(value: String)
+- String **get_igd_service_type**()
 
 IGD service type.
 
@@ -118,17 +120,17 @@ IGD service type.
 
 IGDStatus **igd_status** = `9`
 
--  **set_igd_status**(value: IGDStatus)
+- void **set_igd_status**(value: IGDStatus)
 - IGDStatus **get_igd_status**()
 
 IGD status.
 
 ---
 
-[String](class_string.md#class-string) **service_type** = `""`
+String **service_type** = `""`
 
--  **set_service_type**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_service_type**()
+- void **set_service_type**(value: String)
+- String **get_service_type**()
 
 Service type.
 
@@ -136,24 +138,24 @@ Service type.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **add_port_mapping**(port: [int](class_int.md#class-int), port_internal: [int](class_int.md#class-int) = 0, desc: [String](class_string.md#class-string) = "", proto: [String](class_string.md#class-string) = "UDP", duration: [int](class_int.md#class-int) = 0)
+int **add_port_mapping**(port: int, port_internal: int = 0, desc: String = "", proto: String = "UDP", duration: int = 0) const
 
-Adds a port mapping to forward the given external port on this **UPNPDevice** for the given protocol to the local machine. See [UPNP.add_port_mapping()](class_upnp.md#class-upnp-method-add-port-mapping).
-
----
-
-[int](class_int.md#class-int) **delete_port_mapping**(port: [int](class_int.md#class-int), proto: [String](class_string.md#class-string) = "UDP")
-
-Deletes the port mapping identified by the given port and protocol combination on this device. See [UPNP.delete_port_mapping()](class_upnp.md#class-upnp-method-delete-port-mapping).
+Adds a port mapping to forward the given external port on this **UPNPDevice** for the given protocol to the local machine. See UPNP.add_port_mapping().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid_gateway**()
+int **delete_port_mapping**(port: int, proto: String = "UDP") const
+
+Deletes the port mapping identified by the given port and protocol combination on this device. See UPNP.delete_port_mapping().
+
+---
+
+bool **is_valid_gateway**() const
 
 Returns `true` if this is a valid IGD (InternetGatewayDevice) which potentially supports port forwarding.
 
 ---
 
-[String](class_string.md#class-string) **query_external_address**()
+String **query_external_address**() const
 
 Returns the external IP address of this **UPNPDevice** or an empty string.

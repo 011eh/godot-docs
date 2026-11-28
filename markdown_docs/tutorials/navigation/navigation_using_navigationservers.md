@@ -1,8 +1,8 @@
 # Using NavigationServer
 
 2D and 3D version of the NavigationServer are available as
-[NavigationServer2D](../../classes/class_navigationserver2d.md#class-navigationserver2d) and
-[NavigationServer3D](../../classes/class_navigationserver3d.md#class-navigationserver3d) respectively.
+NavigationServer2D and
+NavigationServer3D respectively.
 
 ## Communicating with the NavigationServer
 
@@ -171,7 +171,7 @@ public partial class MyNode3D : Node3D
 If RVO avoidance agents are registered for avoidance callbacks the NavigationServer dispatches
 their `velocity_computed` signals just before the PhysicsServer synchronization.
 
-To learn more about NavigationAgents see [Using NavigationAgents](navigation_using_navigationagents.md#doc-navigation-using-navigationagents).
+To learn more about NavigationAgents see [Using NavigationAgents](navigation_using_navigationagents.md).
 
 The simplified order of execution for NavigationAgents that use avoidance:
 

@@ -1,12 +1,12 @@
 # InputMap
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-A singleton that manages all [InputEventAction](class_inputeventaction.md#class-inputeventaction)s.
+A singleton that manages all InputEventActions.
 
 ## Description
 
-Manages all [InputEventAction](class_inputeventaction.md#class-inputeventaction) which can be created/modified from the project settings menu **Project > Project Settings > Input Map** or in code with add_action() and action_add_event(). See [Node._input()](class_node.md#class-node-private-method-input).
+Manages all InputEventAction which can be created/modified from the project settings menu **Project > Project Settings > Input Map** or in code with add_action() and action_add_event(). See Node._input().
 
 ## Tutorials
 
@@ -14,21 +14,22 @@ Manages all [InputEventAction](class_inputeventaction.md#class-inputeventaction)
 
 ## Methods
 
-|                                                                                         | action_add_event(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent))                                                      |
-|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                         | action_erase_event(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent))                                                  |
-|                                                                                         | action_erase_events(action: [StringName](class_stringname.md#class-stringname))                                                                                                           |
-| [float](class_float.md#class-float)                                                     | action_get_deadzone(action: [StringName](class_stringname.md#class-stringname))                                                                                                           |
-| [Array](class_array.md#class-array)[[InputEvent](class_inputevent.md#class-inputevent)] | action_get_events(action: [StringName](class_stringname.md#class-stringname))                                                                                                               |
-| [bool](class_bool.md#class-bool)                                                        | action_has_event(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent))                                                      |
-|                                                                                         | action_set_deadzone(action: [StringName](class_stringname.md#class-stringname), deadzone: [float](class_float.md#class-float))                                                            |
-|                                                                                         | add_action(action: [StringName](class_stringname.md#class-stringname), deadzone: [float](class_float.md#class-float) = 0.2)                                                                        |
-|                                                                                         | erase_action(action: [StringName](class_stringname.md#class-stringname))                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                                        | event_is_action(event: [InputEvent](class_inputevent.md#class-inputevent), action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false) |
-| [String](class_string.md#class-string)                                                  | get_action_description(action: [StringName](class_stringname.md#class-stringname))                                                                                                     |
-| [Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] | get_actions()                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | has_action(action: [StringName](class_stringname.md#class-stringname))                                                                                                                             |
-|                                                                                         | load_from_project_settings()                                                                                                                                                       |
+| | |
+|---|---|
+| void | action_add_event(action: StringName, event: InputEvent) |
+| void | action_erase_event(action: StringName, event: InputEvent) |
+| void | action_erase_events(action: StringName) |
+| float | action_get_deadzone(action: StringName) |
+| Array[InputEvent] | action_get_events(action: StringName) |
+| bool | action_has_event(action: StringName, event: InputEvent) |
+| void | action_set_deadzone(action: StringName, deadzone: float) |
+| void | add_action(action: StringName, deadzone: float = 0.2) |
+| void | erase_action(action: StringName) |
+| bool | event_is_action(event: InputEvent, action: StringName, exact_match: bool = false) const |
+| String | get_action_description(action: StringName) const |
+| Array[StringName] | get_actions() |
+| bool | has_action(action: StringName) const |
+| void | load_from_project_settings() |
 
 ---
 
@@ -36,96 +37,96 @@ Manages all [InputEventAction](class_inputeventaction.md#class-inputeventaction)
 
 **project_settings_loaded**()
 
-Emitted when the [ProjectSettings](class_projectsettings.md#class-projectsettings) **InputMap** has been loaded.
+Emitted when the ProjectSettings **InputMap** has been loaded.
 
 ---
 
 ## Method Descriptions
 
- **action_add_event**(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent))
+void **action_add_event**(action: StringName, event: InputEvent)
 
-Adds an [InputEvent](class_inputevent.md#class-inputevent) to an action. This [InputEvent](class_inputevent.md#class-inputevent) will trigger the action.
-
----
-
- **action_erase_event**(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent))
-
-Removes an [InputEvent](class_inputevent.md#class-inputevent) from an action.
+Adds an InputEvent to an action. This InputEvent will trigger the action.
 
 ---
 
- **action_erase_events**(action: [StringName](class_stringname.md#class-stringname))
+void **action_erase_event**(action: StringName, event: InputEvent)
+
+Removes an InputEvent from an action.
+
+---
+
+void **action_erase_events**(action: StringName)
 
 Removes all events from an action.
 
 ---
 
-[float](class_float.md#class-float) **action_get_deadzone**(action: [StringName](class_stringname.md#class-stringname))
+float **action_get_deadzone**(action: StringName)
 
 Returns a deadzone value for the action.
 
 ---
 
-[Array](class_array.md#class-array)[[InputEvent](class_inputevent.md#class-inputevent)] **action_get_events**(action: [StringName](class_stringname.md#class-stringname))
+Array[InputEvent] **action_get_events**(action: StringName)
 
-Returns an array of [InputEvent](class_inputevent.md#class-inputevent)s associated with a given action.
+Returns an array of InputEvents associated with a given action.
 
-**Note:** When used in the editor (e.g. a tool script or [EditorPlugin](class_editorplugin.md#class-editorplugin)), this method will return events for the editor action. If you want to access your project's input binds from the editor, read the `input/*` settings from [ProjectSettings](class_projectsettings.md#class-projectsettings).
-
----
-
-[bool](class_bool.md#class-bool) **action_has_event**(action: [StringName](class_stringname.md#class-stringname), event: [InputEvent](class_inputevent.md#class-inputevent))
-
-Returns `true` if the action has the given [InputEvent](class_inputevent.md#class-inputevent) associated with it.
+**Note:** When used in the editor (e.g. a tool script or EditorPlugin), this method will return events for the editor action. If you want to access your project's input binds from the editor, read the `input/*` settings from ProjectSettings.
 
 ---
 
- **action_set_deadzone**(action: [StringName](class_stringname.md#class-stringname), deadzone: [float](class_float.md#class-float))
+bool **action_has_event**(action: StringName, event: InputEvent)
+
+Returns `true` if the action has the given InputEvent associated with it.
+
+---
+
+void **action_set_deadzone**(action: StringName, deadzone: float)
 
 Sets a deadzone value for the action.
 
 ---
 
- **add_action**(action: [StringName](class_stringname.md#class-stringname), deadzone: [float](class_float.md#class-float) = 0.2)
+void **add_action**(action: StringName, deadzone: float = 0.2)
 
 Adds an empty action to the **InputMap** with a configurable `deadzone`.
 
-An [InputEvent](class_inputevent.md#class-inputevent) can then be added to this action with action_add_event().
+An InputEvent can then be added to this action with action_add_event().
 
 ---
 
- **erase_action**(action: [StringName](class_stringname.md#class-stringname))
+void **erase_action**(action: StringName)
 
 Removes an action from the **InputMap**.
 
 ---
 
-[bool](class_bool.md#class-bool) **event_is_action**(event: [InputEvent](class_inputevent.md#class-inputevent), action: [StringName](class_stringname.md#class-stringname), exact_match: [bool](class_bool.md#class-bool) = false)
+bool **event_is_action**(event: InputEvent, action: StringName, exact_match: bool = false) const
 
-Returns `true` if the given event is part of an existing action. This method ignores keyboard modifiers if the given [InputEvent](class_inputevent.md#class-inputevent) is not pressed (for proper release detection). See action_has_event() if you don't want this behavior.
+Returns `true` if the given event is part of an existing action. This method ignores keyboard modifiers if the given InputEvent is not pressed (for proper release detection). See action_has_event() if you don't want this behavior.
 
-If `exact_match` is `false`, it ignores additional input modifiers for [InputEventKey](class_inputeventkey.md#class-inputeventkey) and [InputEventMouseButton](class_inputeventmousebutton.md#class-inputeventmousebutton) events, and the direction for [InputEventJoypadMotion](class_inputeventjoypadmotion.md#class-inputeventjoypadmotion) events.
+If `exact_match` is `false`, it ignores additional input modifiers for InputEventKey and InputEventMouseButton events, and the direction for InputEventJoypadMotion events.
 
 ---
 
-[String](class_string.md#class-string) **get_action_description**(action: [StringName](class_stringname.md#class-stringname))
+String **get_action_description**(action: StringName) const
 
 Returns the human-readable description of the given action.
 
 ---
 
-[Array](class_array.md#class-array)[[StringName](class_stringname.md#class-stringname)] **get_actions**()
+Array[StringName] **get_actions**()
 
 Returns an array of all actions in the **InputMap**.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_action**(action: [StringName](class_stringname.md#class-stringname))
+bool **has_action**(action: StringName) const
 
 Returns `true` if the **InputMap** has a registered action with the given name.
 
 ---
 
- **load_from_project_settings**()
+void **load_from_project_settings**()
 
-Clears all [InputEventAction](class_inputeventaction.md#class-inputeventaction) in the **InputMap** and load it anew from [ProjectSettings](class_projectsettings.md#class-projectsettings).
+Clears all InputEventAction in the **InputMap** and load it anew from ProjectSettings.

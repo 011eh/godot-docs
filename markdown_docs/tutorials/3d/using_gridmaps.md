@@ -2,10 +2,10 @@
 
 ## Introduction
 
-[Gridmaps](../../classes/class_gridmap.md#class-gridmap) are a tool for creating 3D
-game levels, similar to the way [TileMap](../2d/using_tilemaps.md#doc-using-tilemaps)
+Gridmaps are a tool for creating 3D
+game levels, similar to the way [TileMap](../2d/using_tilemaps.md)
 works in 2D. You start with a predefined collection of 3D meshes (a
-[MeshLibrary](../../classes/class_meshlibrary.md#class-meshlibrary)) that can be placed on a grid,
+MeshLibrary) that can be placed on a grid,
 as if you were building a level with an unlimited amount of Lego blocks.
 
 Collisions and navigation can also be added to the meshes, just like you
@@ -22,32 +22,32 @@ version, click **Convert project.godot**.
 
 ## Creating a MeshLibrary
 
-To begin, you need a [MeshLibrary](../../classes/class_meshlibrary.md#class-meshlibrary), which is a collection
+To begin, you need a MeshLibrary, which is a collection
 of individual meshes that can be used in the gridmap. Open the "mesh_library_source.tscn"
 scene to see an example of how to set up the mesh library.
 
-![image](img/gridmap_meshlibrary1.webp)
+![](img/gridmap_meshlibrary1.webp)
 
-As you can see, this scene has a [Node3D](../../classes/class_node3d.md#class-node3d) node as its root, and
-a number of [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) node children.
+As you can see, this scene has a Node3D node as its root, and
+a number of MeshInstance3D node children.
 
 If you don't need any physics in your scene, then you're done. However, in most
 cases you'll want to assign collision bodies to the meshes.
 
 ## Collisions
 
-You can manually assign a [StaticBody3D](../../classes/class_staticbody3d.md#class-staticbody3d) and
-[CollisionShape3D](../../classes/class_collisionshape3d.md#class-collisionshape3d) to each mesh. Alternatively, you can use the "Mesh" menu
+You can manually assign a StaticBody3D and
+CollisionShape3D to each mesh. Alternatively, you can use the "Mesh" menu
 to automatically create the collision body based on the mesh data.
 
-![image](img/gridmap_create_body.webp)
+![](img/gridmap_create_body.webp)
 
 Note that a "Convex" collision body will work better for simple meshes. For more
 complex shapes, select "Create Trimesh Static Body". Once each mesh has
 a physics body and collision shape assigned, your mesh library is ready to
 be used.
 
-![image](img/gridmap_mesh_scene.webp)
+![](img/gridmap_mesh_scene.webp)
 
 ## Materials
 
@@ -56,11 +56,11 @@ library. Materials set on the node will be ignored.
 
 ## NavigationMeshes
 
-Like all mesh instances, MeshLibrary items can be assigned a [NavigationMesh](../../classes/class_navigationmesh.md#class-navigationmesh)
+Like all mesh instances, MeshLibrary items can be assigned a NavigationMesh
 resource, which can be created manually, or baked as described below.
 
 To create the NavigationMesh from a MeshLibrary scene export, place a
-[NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d) child node below the main MeshInstance3D for the GridMap
+NavigationRegion3D child node below the main MeshInstance3D for the GridMap
 item. Add a valid NavigationMesh resource to the NavigationRegion3D and some source
 geometry nodes below and bake the NavigationMesh.
 
@@ -68,7 +68,7 @@ geometry nodes below and bake the NavigationMesh.
 With small grid cells it is often necessary to reduce the NavigationMesh properties
 for agent radius and region minimum size.
 
-![image](img/meshlibrary_scene.png)
+![](img/meshlibrary_scene.png)
 
 Nodes below the NavigationRegion3D are ignored for the MeshLibrary scene export, so
 additional nodes can be added as source geometry just for baking the navmesh.
@@ -89,7 +89,7 @@ is converted to a MeshLibrary, as changing it later on will not affect
 the existing MeshLibrary data.
 
 Aside from this peculiarity, the lightmap baking process is the same as for any other 3D scene.
-See [Using Lightmap global illumination](global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi) for more information about lightmap baking.
+See [Using Lightmap global illumination](global_illumination/using_lightmap_gi.md) for more information about lightmap baking.
 
 ## MeshLibrary format
 
@@ -97,14 +97,14 @@ To summarize the specific constraints of the MeshLibrary format, a MeshLibrary
 scene has a Node3D as the root node, and several child nodes which will become
 MeshLibrary items. Each child of the root node should:
 
-- Be a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d), which will become the MeshLibrary item. Only
+- Be a MeshInstance3D, which will become the MeshLibrary item. Only
   this visual mesh will be exported.
 - Have a material, in the mesh's material slot, *not* the MeshInstance3D's
   material slots.
-- Have up to one [StaticBody3D](../../classes/class_staticbody3d.md#class-staticbody3d) child, for collision. The
-  StaticBody3D should have one or more [CollisionShape3D](../../classes/class_collisionshape3d.md#class-collisionshape3d) children.
-- Have up to one [NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d) child, for navigation. The
-  NavigationRegion3D can have one or more additional [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d)
+- Have up to one StaticBody3D child, for collision. The
+  StaticBody3D should have one or more CollisionShape3D children.
+- Have up to one NavigationRegion3D child, for navigation. The
+  NavigationRegion3D can have one or more additional MeshInstance3D
   children, which can be baked for navigation, but won't be exported as a visual
   mesh.
 
@@ -118,7 +118,7 @@ place *meshes* with collisions and navigation.
 To export the library, click on **Scene > Export As... > MeshLibrary...**, and save it
 as a resource.
 
-![image](img/gridmap_export.webp)
+![](img/gridmap_export.webp)
 
 You can find an already exported MeshLibrary in the project named `MeshLibrary.tres`.
 
@@ -128,7 +128,7 @@ Create a new scene and add a GridMap node. Add the mesh library by dragging
 the resource file from the FileSystem dock and dropping it in the **Mesh Library**
 property in the Inspector.
 
-![image](img/gridmap_mesh_library_inspector.webp)
+![](img/gridmap_mesh_library_inspector.webp)
 
 ### Inspector properties
 
@@ -140,7 +140,7 @@ can leave it at the default value for the demo. Uncheck the **Center Y** propert
 
 The **Collision** options allow you to set the collision layer, collision mask, and
 priority for the entire grid. For more information on how those work see the
-[Physics](../physics/index.md#doc-physics-index) section.
+[Physics](../physics/index.md) section.
 
 Under **Navigation** is the "Bake Navigation" option. If enabled it creates a
 navigation region for each cell that uses a mesh library item with a navigation
@@ -150,14 +150,14 @@ If you click on the MeshLibrary itself in the inspector you can adjust settings 
 individual meshes, such as their navigation mesh, navigation layers, or if the mesh
 casts shadows.
 
-![image](img/gridmap_mesh_library_settings.webp)
+![](img/gridmap_mesh_library_settings.webp)
 
 ### GridMap panel
 
 At the bottom of the editor is the GridMap panel, which should have opened
 automatically when you added the GridMap node.
 
-![image](img/gridmap_panel.webp)
+![](img/gridmap_panel.webp)
 
 From left to right in the toolbar:
 
@@ -193,7 +193,7 @@ From left to right in the toolbar:
   in the bottom panel.
 - **Tools dropdown**: This button opens a dropdown menu with a few more options.
 
-![image](img/gridmap_dropdown.webp)
+![](img/gridmap_dropdown.webp)
 
 Clicking on **Settings** in that dropdown brings up a window that allows you to
 change the **Pick Distance**, which is the maximum distance at which tiles can be placed
@@ -201,4 +201,4 @@ on a GridMap, relative to the camera position (in meters).
 
 ## Using GridMap in code
 
-See [GridMap](../../classes/class_gridmap.md#class-gridmap) for details on the node's methods and member variables.
+See GridMap for details on the node's methods and member variables.

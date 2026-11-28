@@ -1,6 +1,6 @@
 # PackedScene
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 An abstraction of a serialized scene.
 
@@ -8,7 +8,7 @@ An abstraction of a serialized scene.
 
 A simplified interface to a scene file. Provides access to operations and checks that can be performed on the scene resource itself.
 
-Can be used to save a node to a file. When saving, the node as well as all the nodes it owns get saved (see [Node.owner](class_node.md#class-node-property-owner) property).
+Can be used to save a node to a file. When saving, the node as well as all the nodes it owns get saved (see Node.owner property).
 
 **Note:** The node doesn't need to own itself.
 
@@ -32,7 +32,7 @@ var scene = ResourceLoader.Load<PackedScene>("res://scene.tscn").Instantiate();
 AddChild(scene);
 ```
 
-**Example:** Save a node with different owners. The following example creates 3 objects: [Node2D](class_node2d.md#class-node2d) (`node`), [RigidBody2D](class_rigidbody2d.md#class-rigidbody2d) (`body`) and [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d) (`collision`). `collision` is a child of `body` which is a child of `node`. Only `body` is owned by `node` and pack() will therefore only save those two nodes, but not `collision`.
+**Example:** Save a node with different owners. The following example creates 3 objects: Node2D (`node`), RigidBody2D (`body`) and CollisionObject2D (`collision`). `collision` is a child of `body` which is a child of `node`. Only `body` is owned by `node` and pack() will therefore only save those two nodes, but not `collision`.
 
 GDScript
 
@@ -92,11 +92,12 @@ if (result == Error.Ok)
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                      | can_instantiate()                                                       |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| [SceneState](class_scenestate.md#class-scenestate)    | get_state()                                                                   |
-| [Node](class_node.md#class-node)                      | instantiate(edit_state: GenEditState = 0) |
-| [Error](class_@globalscope.md#enum-globalscope-error) | pack(path: [Node](class_node.md#class-node))                                       |
+| | |
+|---|---|
+| bool | can_instantiate() const |
+| SceneState | get_state() const |
+| Node | instantiate(edit_state: GenEditState = 0) const |
+| Error | pack(path: Node) |
 
 ---
 
@@ -130,24 +131,24 @@ It's similar to GEN_EDIT_STATE_MAIN, but for the case where the scene is being i
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **can_instantiate**()
+bool **can_instantiate**() const
 
 Returns `true` if the scene file has nodes.
 
 ---
 
-[SceneState](class_scenestate.md#class-scenestate) **get_state**()
+SceneState **get_state**() const
 
-Returns the [SceneState](class_scenestate.md#class-scenestate) representing the scene file contents.
-
----
-
-[Node](class_node.md#class-node) **instantiate**(edit_state: GenEditState = 0)
-
-Instantiates the scene's node hierarchy. Triggers child scene instantiation(s). Triggers a [Node.NOTIFICATION_SCENE_INSTANTIATED](class_node.md#class-node-constant-notification-scene-instantiated) notification on the root node.
+Returns the SceneState representing the scene file contents.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **pack**(path: [Node](class_node.md#class-node))
+Node **instantiate**(edit_state: GenEditState = 0) const
 
-Packs the `path` node, and all owned sub-nodes, into this **PackedScene**. Any existing data will be cleared. See [Node.owner](class_node.md#class-node-property-owner).
+Instantiates the scene's node hierarchy. Triggers child scene instantiation(s). Triggers a Node.NOTIFICATION_SCENE_INSTANTIATED notification on the root node.
+
+---
+
+Error **pack**(path: Node)
+
+Packs the `path` node, and all owned sub-nodes, into this **PackedScene**. Any existing data will be cleared. See Node.owner.

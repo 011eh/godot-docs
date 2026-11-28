@@ -13,7 +13,7 @@ its own internal custom AudioStreamPlayback which translates
 AudioStream into PCM data.
 
 This guide assumes the reader knows how to create C++ modules. If not, refer to this guide
-[Custom modules in C++](custom_modules_in_cpp.md#doc-custom-modules-in-cpp).
+[Custom modules in C++](custom_modules_in_cpp.md).
 
 ### References:
 
@@ -37,6 +37,8 @@ Some AudioStreams need to be stateless such as objects loaded from
 ResourceLoader. ResourceLoader loads once and references the same
 object regardless how many times `load` is called on a specific resource.
 Therefore, playback state must be self-contained in AudioStreamPlayback.
+
+*audiostream_mytone.h*
 
 ```cpp
 #include "core/reference.h"
@@ -66,6 +68,8 @@ protected:
     static void _bind_methods();
 };
 ```
+
+*audiostream_mytone.cpp*
 
 ```cpp
 #include "audiostream_mytone.h"
@@ -112,6 +116,8 @@ AudioStreamPlayer uses `mix` callback to obtain PCM data. The callback must matc
 
 Since AudioStreamPlayback is controlled by the audio thread, i/o and dynamic memory allocation are forbidden.
 
+*audiostreamplayer_mytone.h*
+
 ```cpp
 #include "core/reference.h"
 #include "core/resource.h"
@@ -147,6 +153,8 @@ public:
     ~AudioStreamPlaybackMyTone();
 };
 ```
+
+*audiostreamplayer_mytone.cpp*
 
 ```cpp
 #include "audiostreamplayer_mytone.h"
@@ -219,6 +227,8 @@ Godot provides cubic interpolation for audio resampling.
 Instead of overloading `mix`, AudioStreamPlaybackResampled uses `_mix_internal` to
 query AudioFrames and `get_stream_sampling_rate` to query current mix rate.
 
+*mytone_audiostream_resampled.h*
+
 ```cpp
 #include "core/reference.h"
 #include "core/resource.h"
@@ -259,6 +269,8 @@ public:
     ~AudioStreamPlaybackResampledMyTone();
 };
 ```
+
+*mytone_audiostream_resampled.cpp*
 
 ```cpp
 #include "mytone_audiostream_resampled.h"

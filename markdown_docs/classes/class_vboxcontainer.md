@@ -1,14 +1,14 @@
 # VBoxContainer
 
-**Inherits:** [BoxContainer](class_boxcontainer.md#class-boxcontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** BoxContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [ColorPicker](class_colorpicker.md#class-colorpicker), [ScriptEditorBase](class_scripteditorbase.md#class-scripteditorbase)
+**Inherited By:** ColorPicker, ScriptEditorBase
 
 A container that arranges its child controls vertically.
 
 ## Description
 
-A variant of [BoxContainer](class_boxcontainer.md#class-boxcontainer) that can only arrange its child controls vertically. Child controls are rearranged automatically when their minimum size changes.
+A variant of BoxContainer that can only arrange its child controls vertically. Child controls are rearranged automatically when their minimum size changes.
 
 ## Tutorials
 

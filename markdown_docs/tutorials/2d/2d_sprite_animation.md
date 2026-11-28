@@ -9,12 +9,12 @@ it will come in one of two ways: as individual images or as a single sprite shee
 containing all the animation's frames.
 Both can be animated in Godot with the AnimatedSprite2D class.
 
-First, we'll use [AnimatedSprite2D](../../classes/class_animatedsprite2d.md#class-animatedsprite2d) to
+First, we'll use AnimatedSprite2D to
 animate a collection of individual images.
 Then we will animate a sprite sheet using this class.
 Finally, we will learn another way to animate a sprite sheet
-with [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) and the *Animation*
-property of [Sprite2D](../../classes/class_sprite2d.md#class-sprite2d).
+with AnimationPlayer and the *Animation*
+property of Sprite2D.
 
 #### NOTE
 Art for the following examples by [https://opengameart.org/users/ansimuz](https://opengameart.org/users/ansimuz) and tgfcoder.
@@ -25,7 +25,7 @@ In this scenario, you have a collection of images, each containing one of your
 character's animation frames. For this example, we'll use the following
 animation:
 
-![image](img/2d_animation_run_preview.gif)
+![](img/2d_animation_run_preview.gif)
 
 You can download the images here:
 [2d_sprite_animation_assets.zip](https://github.com/godotengine/godot-docs-project-starters/releases/download/latest-4.x/2d_sprite_animation_assets.zip)
@@ -33,31 +33,31 @@ You can download the images here:
 Unzip the images and place them in your project folder. Set up your scene tree
 with the following nodes:
 
-![image](img/2d_animation_tree1.webp)
+![](img/2d_animation_tree1.webp)
 
 #### NOTE
-The root node could also be [Area2D](../../classes/class_area2d.md#class-area2d) or
-[RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d). The animation will still be
+The root node could also be Area2D or
+RigidBody2D. The animation will still be
 made in the same way. Once the animation is completed, you can
 assign a shape to the CollisionShape2D. See
-[Physics Introduction](../physics/physics_introduction.md#doc-physics-introduction) for more
+[Physics Introduction](../physics/physics_introduction.md) for more
 information.
 
 Now select the `AnimatedSprite2D` and in its *SpriteFrames* property, select
 "New SpriteFrames".
 
-![image](img/2d_animation_new_spriteframes.webp)
+![](img/2d_animation_new_spriteframes.webp)
 
 Click on the new SpriteFrames resource and you'll see a new panel appear at the
 bottom of the editor window:
 
-![image](img/2d_animation_spriteframes.webp)
+![](img/2d_animation_spriteframes.webp)
 
 From the FileSystem dock on the left side, drag the 8 individual images into
 the center part of the SpriteFrames panel. On the left side, change the name
 of the animation from "default" to "run".
 
-![image](img/2d_animation_spriteframes_done.webp)
+![](img/2d_animation_spriteframes_done.webp)
 
 Use the "Play" buttons on the top-right of the *Filter Animations* input to preview the animation.
 You should now see the animation playing in the viewport.
@@ -121,7 +121,7 @@ public partial class Character : CharacterBody2D
 You can also easily animate from a sprite sheet with the class `AnimatedSprite2D`.
 We will use this public domain sprite sheet:
 
-![image](img/2d_animation_frog_spritesheet.png)
+![](img/2d_animation_frog_spritesheet.png)
 
 Right-click the image and choose "Save Image As" to download it,
 and then copy the image into your project folder.
@@ -132,7 +132,7 @@ Select the `AnimatedSprite2D` and in its *SpriteFrames* property, select "New Sp
 Click on the new SpriteFrames resource.
 This time, when the bottom panel appears, select "Add frames from a Sprite Sheet".
 
-![image](img/2d_animation_add_from_spritesheet.webp)
+![](img/2d_animation_add_from_spritesheet.webp)
 
 You will be prompted to open a file. Select your sprite sheet.
 
@@ -140,31 +140,31 @@ A new window will open, showing your sprite sheet.
 The first thing you will need to do is to change the number of vertical and horizontal images in your sprite sheet.
 In this sprite sheet, we have four images horizontally and two images vertically.
 
-![image](img/2d_animation_spritesheet_select_rows.webp)
+![](img/2d_animation_spritesheet_select_rows.webp)
 
 Next, select the frames from the sprite sheet that you want to include in your animation.
 We will select the top four, then click "Add 4 frames" to create the animation.
 
-![image](img/2d_animation_spritesheet_selectframes.webp)
+![](img/2d_animation_spritesheet_selectframes.webp)
 
 You will now see your animation under the list of animations in the bottom panel.
 Double click on default to change the name of the animation to jump.
 
-![image](img/2d_animation_spritesheet_animation.webp)
+![](img/2d_animation_spritesheet_animation.webp)
 
 Finally, check the play button on the SpriteFrames editor to see your frog jump!
 
-![image](img/2d_animation_play_spritesheet_animation.webp)
+![](img/2d_animation_play_spritesheet_animation.webp)
 
 ## Sprite sheet with AnimationPlayer
 
 Another way that you can animate when using a sprite sheet is to use a standard
-[Sprite2D](../../classes/class_sprite2d.md#class-sprite2d) node to display the texture, and then animating the
-change from texture to texture with [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer).
+Sprite2D node to display the texture, and then animating the
+change from texture to texture with AnimationPlayer.
 
 Consider this sprite sheet, which contains 6 frames of animation:
 
-![image](img/2d_animation_player-run.png)
+![](img/2d_animation_player-run.png)
 
 Right-click the image and choose "Save Image As" to download, then copy the
 image into your project folder.
@@ -172,14 +172,14 @@ image into your project folder.
 Our goal is to display these images one after another in a loop. Start by
 setting up your scene tree:
 
-![image](img/2d_animation_tree2.webp)
+![](img/2d_animation_tree2.webp)
 
 #### NOTE
-The root node could also be [Area2D](../../classes/class_area2d.md#class-area2d) or
-[RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d). The animation will still be
+The root node could also be Area2D or
+RigidBody2D. The animation will still be
 made in the same way. Once the animation is completed, you can
 assign a shape to the CollisionShape2D. See
-[Physics Introduction](../physics/physics_introduction.md#doc-physics-introduction) for more
+[Physics Introduction](../physics/physics_introduction.md) for more
 information.
 
 Drag the spritesheet into the Sprite's *Texture* property, and you'll see the
@@ -188,7 +188,7 @@ expand the *Animation* section in the Inspector and set the *Hframes* to `6`.
 *Hframes* and *Vframes* are the number of horizontal and vertical frames in
 your sprite sheet.
 
-![image](img/2d_animation_setframes.webp)
+![](img/2d_animation_setframes.webp)
 
 Now try changing the value of the *Frame* property. You'll see that it ranges
 from `0` to `5` and the image displayed by the Sprite2D changes accordingly.
@@ -198,21 +198,21 @@ Select the `AnimationPlayer` and click the "Animation" button followed by
 "New". Name the new animation "walk". Set the animation length to `0.6` and
 click the "Loop" button so that our animation will repeat.
 
-![image](img/2d_animation_new_animation.webp)
+![](img/2d_animation_new_animation.webp)
 
 Now select the `Sprite2D` node and click the key icon to add a new track.
 
-![image](img/2d_animation_new_track.webp)
+![](img/2d_animation_new_track.webp)
 
 Continue adding frames at each point in the timeline (`0.1` seconds by
 default), until you have all the frames from 0 to 5. You'll see the frames
 actually appearing in the animation track:
 
-![image](img/2d_animation_full_animation.webp)
+![](img/2d_animation_full_animation.webp)
 
 Press "Play" on the animation to see how it looks.
 
-![image](img/2d_animation_running.gif)
+![](img/2d_animation_running.gif)
 
 ### Controlling an AnimationPlayer animation
 
@@ -268,7 +268,7 @@ If updating both an animation and a separate property at once
 (for example, a platformer may update the sprite's `h_flip`/`v_flip`
 properties when a character turns while starting a 'turning' animation),
 it's important to keep in mind that `play()` isn't applied instantly.
-Instead, it's applied the next time the [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) is processed.
+Instead, it's applied the next time the AnimationPlayer is processed.
 This may end up being on the next frame, causing a 'glitch' frame,
 where the property change was applied, but the animation was not.
 If this turns out to be a problem, after calling `play()`, you can call `advance(0)`

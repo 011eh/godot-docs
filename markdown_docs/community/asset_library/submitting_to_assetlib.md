@@ -6,7 +6,7 @@ This tutorial aims to serve as a guide on how you can submit your own assets
 to the [Godot Asset Library](https://godotengine.org/asset-library/asset)
 and share them with the Godot community.
 
-As mentioned in the [Using the Asset Library](using_assetlib.md#doc-using-assetlib) document, in order to be able to
+As mentioned in the [Using the Asset Library](using_assetlib.md) document, in order to be able to
 submit assets to the AssetLib, you need to have a registered account, and be
 logged in.
 
@@ -57,7 +57,7 @@ library a better place for all users.
 * Make your code conform to the official **style guides**. Having a
   consistent style helps other people read your code, and it also helps
   if other people wish to contribute to your asset. See: the
-  [GDScript style guide](../../tutorials/scripting/gdscript/gdscript_styleguide.md#doc-gdscript-styleguide) or the [C# style guide](../../tutorials/scripting/c_sharp/c_sharp_style_guide.md#doc-c-sharp-styleguide).
+  [GDScript style guide](../../tutorials/scripting/gdscript/gdscript_styleguide.md) or the [C# style guide](../../tutorials/scripting/c_sharp/c_sharp_style_guide.md).
 * If you have screenshots in your repo, place them in their own subfolder
   and add an empty **.gdignore** file in the same folder (note: **gd**, not **git**).
   This prevents Godot from importing your screenshots.

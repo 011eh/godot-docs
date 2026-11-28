@@ -60,11 +60,12 @@ doctest.
 The wildcard syntax `*` is supported for matching any number of characters in
 test suites, test cases, and source file names:
 
-| **Filter options**   | **Shorthand**   | **Examples**         |
-|----------------------|-----------------|----------------------|
-| `--test-suite`       | `-ts`           | `-ts="*[GDScript]*"` |
-| `--test-case`        | `-tc`           | `-tc="*[String]*"`   |
-| `--source-file`      | `-sf`           | `-sf="*test_color*"` |
+| | | |
+|---|---|---|
+| **Filter options** | **Shorthand** | **Examples** |
+| `--test-suite` | `-ts` | `-ts="*[GDScript]*"` |
+| `--test-case` | `-tc` | `-tc="*[String]*"` |
+| `--source-file` | `-sf` | `-sf="*test_color*"` |
 
 For instance, to run only the `String` unit tests, run:
 
@@ -138,7 +139,7 @@ written to accommodate the repeating testing procedures such as populating
 common test data for each test, or writing parameterized tests.
 
 Godot supports writing tests per C++ module. For instructions on how to write
-module tests, refer to [Writing custom unit tests](../engine_api/custom_modules_in_cpp.md#doc-custom-module-unit-tests).
+module tests, refer to [Writing custom unit tests](../engine_api/custom_modules_in_cpp.md).
 
 ### Subcases
 
@@ -164,14 +165,15 @@ Subcases can be nested to an arbitrary depth, but it is advised to limit nesting
 A list of all commonly used assertions used throughout the Godot tests, sorted
 by severity.
 
-| **Assertion**   | **Description**                                                                                                                  |
-|-----------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `REQUIRE`       | Test if condition holds true. Fails the entire test immediately if the condition does not hold true.                             |
-| `REQUIRE_FALSE` | Test if condition does not hold true. Fails the entire test immediately if the condition holds true.                             |
-| `CHECK`         | Test if condition holds true. Marks the test run as failing, but allow to run other assertions.                                  |
-| `CHECK_FALSE`   | Test if condition does not hold true. Marks the test run as failing, but allow to run other assertions.                          |
-| `WARN`          | Test if condition holds true. Does not fail the test under any circumstance, but logs a warning if something does not hold true. |
-| `WARN_FALSE`    | Test if condition does not hold true. Does not fail the test under any circumstance, but logs a warning if something holds true. |
+| | |
+|---|---|
+| **Assertion** | **Description** |
+| `REQUIRE` | Test if condition holds true. Fails the entire test immediately if the condition does not hold true. |
+| `REQUIRE_FALSE` | Test if condition does not hold true. Fails the entire test immediately if the condition holds true. |
+| `CHECK` | Test if condition holds true. Marks the test run as failing, but allow to run other assertions. |
+| `CHECK_FALSE` | Test if condition does not hold true. Marks the test run as failing, but allow to run other assertions. |
+| `WARN` | Test if condition holds true. Does not fail the test under any circumstance, but logs a warning if something does not hold true. |
+| `WARN_FALSE` | Test if condition does not hold true. Does not fail the test under any circumstance, but logs a warning if something holds true. |
 
 All of the above assertions have corresponding `*_MESSAGE` macros, which allow
 to print optional message with rationale of what should happen.
@@ -188,11 +190,12 @@ The test output is handled by doctest itself, and does not rely on Godot
 printing or logging functionality at all, so it's recommended to use dedicated
 macros which allow to log test output in a format written by doctest.
 
-| **Macro**    | **Description**                                                                                           |
-|--------------|-----------------------------------------------------------------------------------------------------------|
-| `MESSAGE`    | Prints a message.                                                                                         |
+| | |
+|---|---|
+| **Macro** | **Description** |
+| `MESSAGE` | Prints a message. |
 | `FAIL_CHECK` | Marks the test as failing, but continue the execution. Can be wrapped in conditionals for complex checks. |
-| `FAIL`       | Fails the test immediately. Can be wrapped in conditionals for complex checks.                            |
+| `FAIL` | Fails the test immediately. Can be wrapped in conditionals for complex checks. |
 
 Different reporters can be chosen at runtime. For instance, here's how the
 output can be redirected to an XML file:
@@ -235,13 +238,14 @@ TEST_CASE("[Color] Constructor methods") {
 
 These tags can be added to the test case name to modify or extend the test environment:
 
-| **Tag**          | **Description**                                                                                                                                                                           |
-|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `[SceneTree]`    | Required for test cases that rely on a scene tree with MessageQueue to be available. It also enables a mock rendering server and [ThemeDB](../../classes/class_themedb.md#class-themedb). |
-| `[Editor]`       | Like `[SceneTree]`, but with additional editor-related infrastructure available, such as [EditorSettings](../../classes/class_editorsettings.md#class-editorsettings).                    |
-| `[Audio]`        | Initializes the [AudioServer](../../classes/class_audioserver.md#class-audioserver) using a mock audio driver.                                                                            |
-| `[Navigation2D]` | Creates the default 2D navigation server and makes it available for testing.                                                                                                              |
-| `[Navigation3D]` | Creates the default 3D navigation server and makes it available for testing.                                                                                                              |
+| | |
+|---|---|
+| **Tag** | **Description** |
+| `[SceneTree]` | Required for test cases that rely on a scene tree with MessageQueue to be available. It also enables a mock rendering server and ThemeDB. |
+| `[Editor]` | Like `[SceneTree]`, but with additional editor-related infrastructure available, such as EditorSettings. |
+| `[Audio]` | Initializes the AudioServer using a mock audio driver. |
+| `[Navigation2D]` | Creates the default 2D navigation server and makes it available for testing. |
+| `[Navigation3D]` | Creates the default 3D navigation server and makes it available for testing. |
 
 You can use them together to combine multiple test environment extensions.
 
@@ -249,13 +253,13 @@ You can use them together to combine multiple test environment extensions.
 
 The following macros can be use to test signals:
 
-| Macro                                                  | Description                                                                                                                                                                                         |
-|--------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `SIGNAL_WATCH(object, "signal_name")`                  | Starts watching the specified signal on the given object.                                                                                                                                           |
-| `SIGNAL_UNWATCH(object, "signal_name")`                | Stops watching the specified signal on the given object.                                                                                                                                            |
+| Macro | Description |
+|---|---|
+| `SIGNAL_WATCH(object, "signal_name")` | Starts watching the specified signal on the given object. |
+| `SIGNAL_UNWATCH(object, "signal_name")` | Stops watching the specified signal on the given object. |
 | `SIGNAL_CHECK("signal_name", Vector<Vector<Variant>>)` | Checks the arguments of all fired signals. The outer vector contains each fired signal, while the inner vector contains the list of arguments for that signal. The order of signals is significant. |
-| `SIGNAL_CHECK_FALSE("signal_name")`                    | Checks if the specified signal was not fired.                                                                                                                                                       |
-| `SIGNAL_DISCARD("signal_name")`                        | Discards all records of the specified signal.                                                                                                                                                       |
+| `SIGNAL_CHECK_FALSE("signal_name")` | Checks if the specified signal was not fired. |
+| `SIGNAL_DISCARD("signal_name")` | Discards all records of the specified signal. |
 
 Below is an example demonstrating the use of these macros:
 
@@ -323,7 +327,7 @@ REGISTER_TEST_COMMAND("gdscript-compiler", &test_compiler);
 ```
 
 The custom command-line parsing can be performed by a test tool itself with the
-help of OS [get_cmdline_args](../../classes/class_os.md#class-os-method-get-cmdline-args) method.
+help of OS get_cmdline_args method.
 
 ## Integration tests for GDScript
 

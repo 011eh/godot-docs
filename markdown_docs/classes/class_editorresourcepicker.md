@@ -1,44 +1,46 @@
 # EditorResourcePicker
 
-**Inherits:** [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer) **<** [BoxContainer](class_boxcontainer.md#class-boxcontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** HBoxContainer **<** BoxContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [EditorScriptPicker](class_editorscriptpicker.md#class-editorscriptpicker)
+**Inherited By:** EditorScriptPicker
 
-Godot editor's control for selecting [Resource](class_resource.md#class-resource) type properties.
+Godot editor's control for selecting Resource type properties.
 
 ## Description
 
-This [Control](class_control.md#class-control) node is used in the editor's Inspector dock to allow editing of [Resource](class_resource.md#class-resource) type properties. It provides options for creating, loading, saving and converting resources. Can be used with [EditorInspectorPlugin](class_editorinspectorplugin.md#class-editorinspectorplugin) to recreate the same behavior.
+This Control node is used in the editor's Inspector dock to allow editing of Resource type properties. It provides options for creating, loading, saving and converting resources. Can be used with EditorInspectorPlugin to recreate the same behavior.
 
-**Note:** This [Control](class_control.md#class-control) does not include any editor for the resource, as editing is controlled by the Inspector dock itself or sub-Inspectors.
+**Note:** This Control does not include any editor for the resource, as editing is controlled by the Inspector dock itself or sub-Inspectors.
 
 ## Properties
 
-| [String](class_string.md#class-string)       | base_type             | `""`    |
-|----------------------------------------------|-------------------------------------------------------------------------|---------|
-| [bool](class_bool.md#class-bool)             | editable               | `true`  |
-| [Resource](class_resource.md#class-resource) | edited_resource |         |
-| [bool](class_bool.md#class-bool)             | toggle_mode         | `false` |
+| | | |
+|---|---|---|
+| String | base_type | `""` |
+| bool | editable | `true` |
+| Resource | edited_resource | |
+| bool | toggle_mode | `false` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                        | \_handle_menu_selected(id: [int](class_int.md#class-int))             |
-|-------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                         | \_set_create_options(menu_node: [Object](class_object.md#class-object)) |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_allowed_types()                                                              |
-|                                                                         | set_toggle_pressed(pressed: [bool](class_bool.md#class-bool))                   |
+| | |
+|---|---|
+| bool | \_handle_menu_selected(id: int) virtual |
+| void | \_set_create_options(menu_node: Object) virtual |
+| PackedStringArray | get_allowed_types() const |
+| void | set_toggle_pressed(pressed: bool) |
 
 ---
 
 ## Signals
 
-**resource_changed**(resource: [Resource](class_resource.md#class-resource))
+**resource_changed**(resource: Resource)
 
 Emitted when the value of the edited resource was changed.
 
 ---
 
-**resource_selected**(resource: [Resource](class_resource.md#class-resource), inspect: [bool](class_bool.md#class-bool))
+**resource_selected**(resource: Resource, inspect: bool)
 
 Emitted when the resource value was set and user clicked to edit it. When `inspect` is `true`, the signal was caused by the context menu "Edit" or "Inspect" option.
 
@@ -46,37 +48,37 @@ Emitted when the resource value was set and user clicked to edit it. When `inspe
 
 ## Property Descriptions
 
-[String](class_string.md#class-string) **base_type** = `""`
+String **base_type** = `""`
 
--  **set_base_type**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_base_type**()
+- void **set_base_type**(value: String)
+- String **get_base_type**()
 
 The base type of allowed resource types. Can be a comma-separated list of several options.
 
 ---
 
-[bool](class_bool.md#class-bool) **editable** = `true`
+bool **editable** = `true`
 
--  **set_editable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_editable**()
+- void **set_editable**(value: bool)
+- bool **is_editable**()
 
 If `true`, the value can be selected and edited.
 
 ---
 
-[Resource](class_resource.md#class-resource) **edited_resource**
+Resource **edited_resource**
 
--  **set_edited_resource**(value: [Resource](class_resource.md#class-resource))
-- [Resource](class_resource.md#class-resource) **get_edited_resource**()
+- void **set_edited_resource**(value: Resource)
+- Resource **get_edited_resource**()
 
 The edited resource value.
 
 ---
 
-[bool](class_bool.md#class-bool) **toggle_mode** = `false`
+bool **toggle_mode** = `false`
 
--  **set_toggle_mode**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_toggle_mode**()
+- void **set_toggle_mode**(value: bool)
+- bool **is_toggle_mode**()
 
 If `true`, the main button with the resource preview works in the toggle mode. Use set_toggle_pressed() to manually set the state.
 
@@ -84,15 +86,15 @@ If `true`, the main button with the resource preview works in the toggle mode. U
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **\_handle_menu_selected**(id: [int](class_int.md#class-int))
+bool **\_handle_menu_selected**(id: int) virtual
 
 This virtual method can be implemented to handle context menu items not handled by default. See \_set_create_options().
 
 ---
 
- **\_set_create_options**(menu_node: [Object](class_object.md#class-object))
+void **\_set_create_options**(menu_node: Object) virtual
 
-This virtual method is called when updating the context menu of an editable **EditorResourcePicker**. Implement this method to override the "New" items section with your own options. `menu_node` is a reference to the [PopupMenu](class_popupmenu.md#class-popupmenu) node.
+This virtual method is called when updating the context menu of an editable **EditorResourcePicker**. Implement this method to override the "New" items section with your own options. `menu_node` is a reference to the PopupMenu node.
 
 **Note:** Implement \_handle_menu_selected() to handle these custom items.
 
@@ -100,12 +102,12 @@ This virtual method is called when updating the context menu of an editable **Ed
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_allowed_types**()
+PackedStringArray **get_allowed_types**() const
 
 Returns a list of all allowed types and subtypes corresponding to the base_type. If the base_type is empty, an empty list is returned.
 
 ---
 
- **set_toggle_pressed**(pressed: [bool](class_bool.md#class-bool))
+void **set_toggle_pressed**(pressed: bool)
 
 Sets the toggle mode state for the main button. Works only if toggle_mode is set to `true`.

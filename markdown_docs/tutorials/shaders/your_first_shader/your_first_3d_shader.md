@@ -2,12 +2,12 @@
 
 You have decided to start writing your own custom Spatial shader. Maybe you saw
 a cool trick online that was done with shaders, or you have found that the
-[StandardMaterial3D](../../../classes/class_standardmaterial3d.md#class-standardmaterial3d) isn't quite meeting your
+StandardMaterial3D isn't quite meeting your
 needs. Either way, you have decided to write your own and now you need to figure
 out where to start.
 
 This tutorial will explain how to write a Spatial shader and will cover more
-topics than the [CanvasItem](your_first_2d_shader.md#doc-your-first-canvasitem-shader) tutorial.
+topics than the [CanvasItem](your_first_2d_shader.md) tutorial.
 
 Spatial shaders have more built-in functionality than CanvasItem shaders. The
 expectation with spatial shaders is that Godot has already provided the
@@ -17,7 +17,7 @@ rendering) workflow.
 
 This is a two-part tutorial. In this first part we will create terrain using
 vertex displacement from a heightmap in the
-vertex function. In the [second part](your_second_3d_shader.md#doc-your-second-spatial-shader) we
+vertex function. In the [second part](your_second_3d_shader.md) we
 will take the concepts from this tutorial and set up
 custom materials in a fragment shader by writing an ocean water shader.
 
@@ -29,16 +29,16 @@ introduction from [The Book of Shaders](https://thebookofshaders.com) before com
 
 ## Where to assign my material
 
-In 3D, objects are drawn using [Meshes](../../../classes/class_mesh.md#class-mesh). Meshes are a resource
+In 3D, objects are drawn using Meshes. Meshes are a resource
 type that store geometry (the shape of your object) and materials (the color and
 how the object reacts to light) in units called "surfaces". A Mesh can have
 multiple surfaces, or just one. Typically, you would import a mesh from another
-program (e.g. Blender). But Godot also has a few [PrimitiveMeshes](../../../classes/class_primitivemesh.md#class-primitivemesh) that allow you to add basic geometry to a scene without
+program (e.g. Blender). But Godot also has a few PrimitiveMeshes that allow you to add basic geometry to a scene without
 importing Meshes.
 
 There are multiple node types that you can use to draw a mesh. The main one is
-[MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d), but you can also use [GPUParticles3D](../../../classes/class_gpuparticles3d.md#class-gpuparticles3d), [MultiMeshes](../../../classes/class_multimesh.md#class-multimesh) (with a
-[MultiMeshInstance3D](../../../classes/class_multimeshinstance3d.md#class-multimeshinstance3d)), or others.
+MeshInstance3D, but you can also use GPUParticles3D, MultiMeshes (with a
+MultiMeshInstance3D), or others.
 
 Typically, a material is associated with a given surface in a mesh, but some
 nodes, like MeshInstance3D, allow you to override the material for a specific
@@ -54,10 +54,10 @@ advantage of the MeshInstance3D's ability to override materials.
 
 ## Setting up
 
-Add a new [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d) node to your scene.
+Add a new MeshInstance3D node to your scene.
 
 In the inspector tab, set the MeshInstance3D's **Mesh** property to a new
-[PlaneMesh](../../../classes/class_planemesh.md#class-planemesh) resource, by clicking on `<empty>` and
+PlaneMesh resource, by clicking on `<empty>` and
 choosing **New PlaneMesh**. Then expand the resource by clicking on the image of
 a plane that appears.
 
@@ -68,26 +68,26 @@ In the menu that appears, select **Display Wireframe**.
 
 This will allow you to see the triangles making up the plane.
 
-![image](img/plane.webp)
+![](img/plane.webp)
 
-Now set **Subdivide Width** and **Subdivide Depth** of the [PlaneMesh](../../../classes/class_planemesh.md#class-planemesh) to `32`.
+Now set **Subdivide Width** and **Subdivide Depth** of the PlaneMesh to `32`.
 
-![image](img/plane-sub-set.webp)
+![](img/plane-sub-set.webp)
 
 You can see that there are now many more triangles in the
-[MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d). This will give us more vertices to work with
+MeshInstance3D. This will give us more vertices to work with
 and thus allow us to add more detail.
 
-![image](img/plane-sub.webp)
+![](img/plane-sub.webp)
 
-[PrimitiveMeshes](../../../classes/class_primitivemesh.md#class-primitivemesh), like PlaneMesh, only have one
+PrimitiveMeshes, like PlaneMesh, only have one
 surface, so instead of an array of materials there is only one. Set the
 **Material** to a new ShaderMaterial, then expand the material by clicking on
 the sphere that appears.
 
 #### NOTE
-Materials that inherit from the [Material](../../../classes/class_material.md#class-material) resource, such as [StandardMaterial3D](../../../classes/class_standardmaterial3d.md#class-standardmaterial3d)
-and [ParticleProcessMaterial](../../../classes/class_particleprocessmaterial.md#class-particleprocessmaterial), can be converted to a [ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial)
+Materials that inherit from the Material resource, such as StandardMaterial3D
+and ParticleProcessMaterial, can be converted to a ShaderMaterial
 and their existing properties will be converted to an accompanying text shader.
 To do so, right-click on the material in the FileSystem dock and choose
 **Convert to ShaderMaterial**. You can also do so by right-clicking on any
@@ -102,7 +102,7 @@ are ready to begin writing your first Spatial shader!
 
 ## Shader magic
 
-![image](img/shader-editor.webp)
+![](img/shader-editor.webp)
 
 The new shader is already generated with a `shader_type` variable, the
 `vertex()` function, and the `fragment()` function. The first thing Godot
@@ -113,7 +113,7 @@ shaders need is a declaration of what type of shader they are. In this case the
 shader_type spatial;
 ```
 
-The `vertex()` function determines where the vertices of your [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d)
+The `vertex()` function determines where the vertices of your MeshInstance3D
 appear in the final scene. We will be using it to offset the height of each vertex
 and make our flat plane appear like a little terrain.
 
@@ -128,11 +128,11 @@ void vertex() {
 
 Adding this line, you should get an image like the one below.
 
-![image](img/cos.webp)
+![](img/cos.webp)
 
 Okay, let's unpack this. The `y` value of the `VERTEX` is being increased.
 And we are passing the `x` and `z` components of the `VERTEX` as arguments
-to [cos()](../shader_reference/shader_functions.md#shader-func-cos) and [sin()](../shader_reference/shader_functions.md#shader-func-sin); that gives
+to [cos()](../shader_reference/shader_functions.md) and [sin()](../shader_reference/shader_functions.md); that gives
 us a wave-like appearance across the `x` and `z` axes.
 
 What we want to achieve is the look of little hills; after all. `cos()` and
@@ -145,7 +145,7 @@ void vertex() {
 }
 ```
 
-![image](img/cos4.webp)
+![](img/cos4.webp)
 
 This looks better, but it is still too spiky and repetitive, let's make it a
 little more interesting.
@@ -156,7 +156,7 @@ Noise is a very popular tool for faking the look of terrain. Think of it as
 similar to the cosine function where you have repeating hills except, with
 noise, each hill has a different height.
 
-Godot provides the [NoiseTexture2D](../../../classes/class_noisetexture2d.md#class-noisetexture2d) resource for
+Godot provides the NoiseTexture2D resource for
 generating a noise texture that can be accessed from a shader.
 
 To access a texture in a shader add the following code near the top of your
@@ -170,14 +170,14 @@ This will allow you to send a noise texture to the shader. Now look in the
 inspector under your material. You should see a section called **Shader Parameters**.
 If you open it up, you'll see a parameter called "Noise".
 
-Set this **Noise** parameter to a new [NoiseTexture2D](../../../classes/class_noisetexture2d.md#class-noisetexture2d).
+Set this **Noise** parameter to a new NoiseTexture2D.
 Then in your NoiseTexture2D, set its **Noise** property to a new
-[FastNoiseLite](../../../classes/class_fastnoiselite.md#class-fastnoiselite). The FastNoiseLite class is used by
+FastNoiseLite. The FastNoiseLite class is used by
 the NoiseTexture2D to generate a heightmap.
 
 Once you set it up and should look like this.
 
-![image](img/noise-set.webp)
+![](img/noise-set.webp)
 
 Now, access the noise texture using the `texture()` function:
 
@@ -188,7 +188,7 @@ void vertex() {
 }
 ```
 
-[texture()](../shader_reference/shader_functions.md#shader-func-texture) takes a texture as the first argument and
+[texture()](../shader_reference/shader_functions.md) takes a texture as the first argument and
 a `vec2` for the position on the texture as the second argument. We use the
 `x` and `z` channels of `VERTEX` to determine where on the texture to look
 up.
@@ -210,7 +210,7 @@ details.
 
 Using this code you can see the texture creates random looking hills.
 
-![image](img/noise.webp)
+![](img/noise.webp)
 
 Right now it is too spiky, we want to soften the hills a bit. To do that, we
 will use a uniform. You already used a uniform above to pass in the noise
@@ -218,11 +218,11 @@ texture, now let's learn how they work.
 
 ## Uniforms
 
-[Uniform variables](../shader_reference/shading_language.md#doc-shading-language-uniforms) allow you to pass data
+[Uniform variables](../shader_reference/shading_language.md) allow you to pass data
 from the game into the shader. They are
 very useful for controlling shader effects. Uniforms can be almost any datatype
 that can be used in the shader. To use a uniform, you declare it in your
-[Shader](../../../classes/class_shader.md#class-shader) using the keyword `uniform`.
+Shader using the keyword `uniform`.
 
 Let's make a uniform that changes the height of the terrain.
 
@@ -232,7 +232,7 @@ uniform float height_scale = 0.5;
 
 Godot lets you initialize a uniform with a value; here, `height_scale` is set
 to `0.5`. You can set uniforms from GDScript by calling the function
-[set_shader_parameter()](../../../classes/class_shadermaterial.md#class-shadermaterial-method-set-shader-parameter)
+set_shader_parameter()
 on the material corresponding to the shader. The value passed from GDScript
 takes precedence over the value used to initialize it in the shader.
 
@@ -260,10 +260,10 @@ VERTEX.y += height * height_scale;
 
 Now it looks much better.
 
-![image](img/noise-low.webp)
+![](img/noise-low.webp)
 
 Using uniforms, we can even change the value every frame to animate the height
-of the terrain. Combined with [Tweens](../../../classes/class_tween.md#class-tween), this can be
+of the terrain. Combined with Tweens, this can be
 especially useful for animations.
 
 ## Interacting with light
@@ -272,19 +272,19 @@ First, turn wireframe off. To do so, open the **Perspective** menu in the
 upper-left of the viewport again, and select **Display Normal**. Additionally in
 the 3D scene toolbar, turn off preview sunlight.
 
-![image](img/normal.webp)
+![](img/normal.webp)
 
 Note how the mesh color goes flat. This is because the lighting on it is flat.
 Let's add a light!
 
-First, we will add an [OmniLight3D](../../../classes/class_omnilight3d.md#class-omnilight3d) to the scene, and
+First, we will add an OmniLight3D to the scene, and
 drag it up so it is above the terrain.
 
-![image](img/light.webp)
+![](img/light.webp)
 
 You can see the light affecting the terrain, but it looks odd. The problem is
 the light is affecting the terrain as if it were a flat plane. This is because
-the light shader uses the normals from the [Mesh](../../../classes/class_mesh.md#class-mesh) to calculate
+the light shader uses the normals from the Mesh to calculate
 light.
 
 The normals are stored in the Mesh, but we are changing the shape of the Mesh in
@@ -304,10 +304,10 @@ do that by passing in a second noise texture.
 uniform sampler2D normalmap;
 ```
 
-Set this second uniform texture to another [NoiseTexture2D](../../../classes/class_noisetexture2d.md#class-noisetexture2d) with another
-[FastNoiseLite](../../../classes/class_fastnoiselite.md#class-fastnoiselite). But this time, check **As Normal Map**.
+Set this second uniform texture to another NoiseTexture2D with another
+FastNoiseLite. But this time, check **As Normal Map**.
 
-![image](img/normal-set.webp)
+![](img/normal-set.webp)
 
 When we have normals that correspond to a specific vertex we set `NORMAL`, but
 if you have a normalmap that comes from a texture, set the normal using
@@ -317,7 +317,7 @@ wrapping the texture around the mesh automatically.
 Lastly, in order to ensure that we are reading from the same places on the noise
 texture and the normalmap texture, we are going to pass the `VERTEX.xz`
 position from the `vertex()` function to the `fragment()` function. We do
-that using a [varying](../shader_reference/shading_language.md#doc-shading-language-varyings).
+that using a [varying](../shader_reference/shading_language.md).
 
 Above the `vertex()` define a `varying vec2` called `tex_position`. And
 inside the `vertex()` function assign `VERTEX.xz` to `tex_position`.
@@ -343,11 +343,11 @@ void fragment() {
 With the normals in place the light now reacts to the height of the mesh
 dynamically.
 
-![image](img/normalmap.webp)
+![](img/normalmap.webp)
 
 We can even drag the light around and the lighting will update automatically.
 
-![image](img/normalmap2.webp)
+![](img/normalmap2.webp)
 
 ## Full code
 

@@ -1,16 +1,16 @@
 # MainLoop
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-**Inherited By:** [SceneTree](class_scenetree.md#class-scenetree)
+**Inherited By:** SceneTree
 
 Abstract base class for the game's main loop.
 
 ## Description
 
-**MainLoop** is the abstract base class for a Godot project's game loop. It is inherited by [SceneTree](class_scenetree.md#class-scenetree), which is the default game loop implementation used in Godot projects, though it is also possible to write and use one's own **MainLoop** subclass instead of the scene tree.
+**MainLoop** is the abstract base class for a Godot project's game loop. It is inherited by SceneTree, which is the default game loop implementation used in Godot projects, though it is also possible to write and use one's own **MainLoop** subclass instead of the scene tree.
 
-Upon the application start, a **MainLoop** implementation must be provided to the OS; otherwise, the application will exit. This happens automatically (and a [SceneTree](class_scenetree.md#class-scenetree) is created) unless a **MainLoop** [Script](class_script.md#class-script) is provided from the command line (with e.g. `godot -s my_loop.gd`) or the [ProjectSettings.application/run/main_loop_type](class_projectsettings.md#class-projectsettings-property-application-run-main-loop-type) project setting is overwritten.
+Upon the application start, a **MainLoop** implementation must be provided to the OS; otherwise, the application will exit. This happens automatically (and a SceneTree is created) unless a **MainLoop** Script is provided from the command line (with e.g. `godot -s my_loop.gd`) or the ProjectSettings.application/run/main_loop_type project setting is overwritten.
 
 Here is an example script implementing a simple **MainLoop**:
 
@@ -69,17 +69,18 @@ public partial class CustomMainLoop : MainLoop
 
 ## Methods
 
-|                                  | \_finalize()                                                         |
-|----------------------------------|-----------------------------------------------------------------------------------------------------------------|
-|                                  | \_initialize()                                                     |
-| [bool](class_bool.md#class-bool) | \_physics_process(delta: [float](class_float.md#class-float)) |
-| [bool](class_bool.md#class-bool) | \_process(delta: [float](class_float.md#class-float))                 |
+| | |
+|---|---|
+| void | \_finalize() virtual |
+| void | \_initialize() virtual |
+| bool | \_physics_process(delta: float) virtual |
+| bool | \_process(delta: float) virtual |
 
 ---
 
 ## Signals
 
-**on_request_permissions_result**(permission: [String](class_string.md#class-string), granted: [bool](class_bool.md#class-bool))
+**on_request_permissions_result**(permission: String, granted: bool)
 
 Emitted when a user responds to a permission request.
 
@@ -95,7 +96,7 @@ Specific to the iOS platform.
 
 **NOTIFICATION_TRANSLATION_CHANGED** = `2010`
 
-Notification received when translations may have changed. Can be triggered by the user changing the locale. Can be used to respond to language changes, for example to change the UI strings on the fly. Useful when working with the built-in translation support, like [Object.tr()](class_object.md#class-object-method-tr).
+Notification received when translations may have changed. Can be triggered by the user changing the locale. Can be used to respond to language changes, for example to change the UI strings on the fly. Useful when working with the built-in translation support, like Object.tr().
 
 **NOTIFICATION_WM_ABOUT** = `2011`
 
@@ -157,38 +158,38 @@ Notification received when the application exits picture-in-picture mode.
 
 ## Method Descriptions
 
- **\_finalize**()
+void **\_finalize**() virtual
 
 Called before the program exits.
 
 ---
 
- **\_initialize**()
+void **\_initialize**() virtual
 
 Called once during initialization.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_physics_process**(delta: [float](class_float.md#class-float))
+bool **\_physics_process**(delta: float) virtual
 
-Called each physics tick. `delta` is the logical time between physics ticks in seconds and is equal to [Engine.time_scale](class_engine.md#class-engine-property-time-scale) / [Engine.physics_ticks_per_second](class_engine.md#class-engine-property-physics-ticks-per-second). Equivalent to [Node._physics_process()](class_node.md#class-node-private-method-physics-process).
+Called each physics tick. `delta` is the logical time between physics ticks in seconds and is equal to Engine.time_scale / Engine.physics_ticks_per_second. Equivalent to Node._physics_process().
 
 If implemented, the method must return a boolean value. `true` ends the main loop, while `false` lets it proceed to the next step.
 
-**Note:** \_physics_process() may be called up to [Engine.max_physics_steps_per_frame](class_engine.md#class-engine-property-max-physics-steps-per-frame) times per (idle) frame. This step limit may be reached when the engine is suffering performance issues.
+**Note:** \_physics_process() may be called up to Engine.max_physics_steps_per_frame times per (idle) frame. This step limit may be reached when the engine is suffering performance issues.
 
 **Note:** Accumulated `delta` may diverge from real world seconds.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_process**(delta: [float](class_float.md#class-float))
+bool **\_process**(delta: float) virtual
 
-Called on each idle frame, prior to rendering, and after physics ticks have been processed. `delta` is the time between frames in seconds. Equivalent to [Node._process()](class_node.md#class-node-private-method-process).
+Called on each idle frame, prior to rendering, and after physics ticks have been processed. `delta` is the time between frames in seconds. Equivalent to Node._process().
 
 If implemented, the method must return a boolean value. `true` ends the main loop, while `false` lets it proceed to the next frame.
 
-**Note:** When the engine is struggling and the frame rate is lowered, `delta` will increase. When `delta` is increased, it's capped at a maximum of [Engine.time_scale](class_engine.md#class-engine-property-time-scale) \* [Engine.max_physics_steps_per_frame](class_engine.md#class-engine-property-max-physics-steps-per-frame) / [Engine.physics_ticks_per_second](class_engine.md#class-engine-property-physics-ticks-per-second). As a result, accumulated `delta` may not represent real world time.
+**Note:** When the engine is struggling and the frame rate is lowered, `delta` will increase. When `delta` is increased, it's capped at a maximum of Engine.time_scale \* Engine.max_physics_steps_per_frame / Engine.physics_ticks_per_second. As a result, accumulated `delta` may not represent real world time.
 
-**Note:** When `--fixed-fps` is enabled or the engine is running in Movie Maker mode (see [MovieWriter](class_moviewriter.md#class-moviewriter)), process `delta` will always be the same for every frame, regardless of how much time the frame took to render.
+**Note:** When `--fixed-fps` is enabled or the engine is running in Movie Maker mode (see MovieWriter), process `delta` will always be the same for every frame, regardless of how much time the frame took to render.
 
-**Note:** Frame delta may be post-processed by [OS.delta_smoothing](class_os.md#class-os-property-delta-smoothing) if this is enabled for the project.
+**Note:** Frame delta may be post-processed by OS.delta_smoothing if this is enabled for the project.

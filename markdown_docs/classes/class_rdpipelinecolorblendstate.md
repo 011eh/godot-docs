@@ -1,55 +1,56 @@
 # RDPipelineColorBlendState
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-Pipeline color blend state (used by [RenderingDevice](class_renderingdevice.md#class-renderingdevice)).
+Pipeline color blend state (used by RenderingDevice).
 
 ## Description
 
-This object is used by [RenderingDevice](class_renderingdevice.md#class-renderingdevice).
+This object is used by RenderingDevice.
 
 ## Properties
 
-| [Array](class_array.md#class-array)[[RDPipelineColorBlendStateAttachment](class_rdpipelinecolorblendstateattachment.md#class-rdpipelinecolorblendstateattachment)]   | attachments         | `[]`                |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|---------------------|
-| [Color](class_color.md#class-color)                                                                                                                                  | blend_constant   | `Color(0, 0, 0, 1)` |
-| [bool](class_bool.md#class-bool)                                                                                                                                     | enable_logic_op | `false`             |
-| [LogicOperation](class_renderingdevice.md#enum-renderingdevice-logicoperation)                                                                                       | logic_op               | `0`                 |
+| | | |
+|---|---|---|
+| Array[RDPipelineColorBlendStateAttachment] | attachments | `[]` |
+| Color | blend_constant | `Color(0, 0, 0, 1)` |
+| bool | enable_logic_op | `false` |
+| LogicOperation | logic_op | `0` |
 
 ---
 
 ## Property Descriptions
 
-[Array](class_array.md#class-array)[[RDPipelineColorBlendStateAttachment](class_rdpipelinecolorblendstateattachment.md#class-rdpipelinecolorblendstateattachment)] **attachments** = `[]`
+Array[RDPipelineColorBlendStateAttachment] **attachments** = `[]`
 
--  **set_attachments**(value: [Array](class_array.md#class-array)[[RDPipelineColorBlendStateAttachment](class_rdpipelinecolorblendstateattachment.md#class-rdpipelinecolorblendstateattachment)])
-- [Array](class_array.md#class-array)[[RDPipelineColorBlendStateAttachment](class_rdpipelinecolorblendstateattachment.md#class-rdpipelinecolorblendstateattachment)] **get_attachments**()
+- void **set_attachments**(value: Array[RDPipelineColorBlendStateAttachment])
+- Array[RDPipelineColorBlendStateAttachment] **get_attachments**()
 
 The attachments that are blended together.
 
 ---
 
-[Color](class_color.md#class-color) **blend_constant** = `Color(0, 0, 0, 1)`
+Color **blend_constant** = `Color(0, 0, 0, 1)`
 
--  **set_blend_constant**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_blend_constant**()
+- void **set_blend_constant**(value: Color)
+- Color **get_blend_constant**()
 
-The constant color to blend with. See also [RenderingDevice.draw_list_set_blend_constants()](class_renderingdevice.md#class-renderingdevice-method-draw-list-set-blend-constants).
+The constant color to blend with. See also RenderingDevice.draw_list_set_blend_constants().
 
 ---
 
-[bool](class_bool.md#class-bool) **enable_logic_op** = `false`
+bool **enable_logic_op** = `false`
 
--  **set_enable_logic_op**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_enable_logic_op**()
+- void **set_enable_logic_op**(value: bool)
+- bool **get_enable_logic_op**()
 
 If `true`, performs the logic operation defined in logic_op.
 
 ---
 
-[LogicOperation](class_renderingdevice.md#enum-renderingdevice-logicoperation) **logic_op** = `0`
+LogicOperation **logic_op** = `0`
 
--  **set_logic_op**(value: [LogicOperation](class_renderingdevice.md#enum-renderingdevice-logicoperation))
-- [LogicOperation](class_renderingdevice.md#enum-renderingdevice-logicoperation) **get_logic_op**()
+- void **set_logic_op**(value: LogicOperation)
+- LogicOperation **get_logic_op**()
 
 The logic operation to perform for blending. Only effective if enable_logic_op is `true`.

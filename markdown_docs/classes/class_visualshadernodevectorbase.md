@@ -1,8 +1,8 @@
 # VisualShaderNodeVectorBase
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VisualShaderNodeFaceForward](class_visualshadernodefaceforward.md#class-visualshadernodefaceforward), [VisualShaderNodeVectorCompose](class_visualshadernodevectorcompose.md#class-visualshadernodevectorcompose), [VisualShaderNodeVectorDecompose](class_visualshadernodevectordecompose.md#class-visualshadernodevectordecompose), [VisualShaderNodeVectorDistance](class_visualshadernodevectordistance.md#class-visualshadernodevectordistance), [VisualShaderNodeVectorFunc](class_visualshadernodevectorfunc.md#class-visualshadernodevectorfunc), [VisualShaderNodeVectorLen](class_visualshadernodevectorlen.md#class-visualshadernodevectorlen), [VisualShaderNodeVectorOp](class_visualshadernodevectorop.md#class-visualshadernodevectorop), [VisualShaderNodeVectorRefract](class_visualshadernodevectorrefract.md#class-visualshadernodevectorrefract)
+**Inherited By:** VisualShaderNodeFaceForward, VisualShaderNodeVectorCompose, VisualShaderNodeVectorDecompose, VisualShaderNodeVectorDistance, VisualShaderNodeVectorFunc, VisualShaderNodeVectorLen, VisualShaderNodeVectorOp, VisualShaderNodeVectorRefract
 
 A base type for the nodes that perform vector operations within the visual shader graph.
 
@@ -12,8 +12,9 @@ This is an abstract class. See the derived types for descriptions of the possibl
 
 ## Properties
 
-| OpType   | op_type   | `1`   |
-|-----------------------------------------------------|-----------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| OpType | op_type | `1` |
 
 ---
 
@@ -43,7 +44,7 @@ Represents the size of the OpType enum.
 
 OpType **op_type** = `1`
 
--  **set_op_type**(value: OpType)
+- void **set_op_type**(value: OpType)
 - OpType **get_op_type**()
 
 A vector type that this operation is performed on.

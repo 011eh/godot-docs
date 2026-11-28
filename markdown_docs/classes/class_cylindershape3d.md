@@ -1,16 +1,16 @@
 # CylinderShape3D
 
-**Inherits:** [Shape3D](class_shape3d.md#class-shape3d) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Shape3D **<** Resource **<** RefCounted **<** Object
 
 A 3D cylinder shape used for physics collision.
 
 ## Description
 
-A 3D cylinder shape, intended for use in physics. Usually used to provide a shape for a [CollisionShape3D](class_collisionshape3d.md#class-collisionshape3d).
+A 3D cylinder shape, intended for use in physics. Usually used to provide a shape for a CollisionShape3D.
 
-**Note:** There are several known bugs with cylinder collision shapes. Using [CapsuleShape3D](class_capsuleshape3d.md#class-capsuleshape3d) or [BoxShape3D](class_boxshape3d.md#class-boxshape3d) instead is recommended.
+**Note:** There are several known bugs with cylinder collision shapes. Using CapsuleShape3D or BoxShape3D instead is recommended.
 
-**Performance:** **CylinderShape3D** is fast to check collisions against, but it is slower than [CapsuleShape3D](class_capsuleshape3d.md#class-capsuleshape3d), [BoxShape3D](class_boxshape3d.md#class-boxshape3d), and [SphereShape3D](class_sphereshape3d.md#class-sphereshape3d).
+**Performance:** **CylinderShape3D** is fast to check collisions against, but it is slower than CapsuleShape3D, BoxShape3D, and SphereShape3D.
 
 ## Tutorials
 
@@ -20,26 +20,27 @@ A 3D cylinder shape, intended for use in physics. Usually used to provide a shap
 
 ## Properties
 
-| [float](class_float.md#class-float)   | height   | `2.0`   |
-|---------------------------------------|----------------------------------------------------|---------|
-| [float](class_float.md#class-float)   | radius   | `0.5`   |
+| | | |
+|---|---|---|
+| float | height | `2.0` |
+| float | radius | `0.5` |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **height** = `2.0`
+float **height** = `2.0`
 
--  **set_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_height**()
+- void **set_height**(value: float)
+- float **get_height**()
 
 The cylinder's height.
 
 ---
 
-[float](class_float.md#class-float) **radius** = `0.5`
+float **radius** = `0.5`
 
--  **set_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radius**()
+- void **set_radius**(value: float)
+- float **get_radius**()
 
 The cylinder's radius.

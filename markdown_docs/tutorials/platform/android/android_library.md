@@ -25,7 +25,7 @@ An Android plugin is an Android library with a dependency on the Godot Android l
 which the plugin uses to integrate into the engine's lifecycle and to access Godot APIs,
 granting it powerful capabilities such as GDExtension support which allows to update / mod the engine behavior as needed.
 
-For more information, see [Godot Android plugins](android_plugin.md#doc-android-plugin).
+For more information, see [Godot Android plugins](android_plugin.md).
 
 ## Embedding Godot in existing Android projects
 
@@ -43,7 +43,7 @@ The [GLTF Viewer](https://github.com/m4gr3d/Godot-Android-Samples/tree/master/ap
 a list of glTF items, populated from [Kenney's Food Kit pack](https://kenney.nl/assets/food-kit).
 When an item on the list is selected, the app's logic interacts with the embedded Godot Engine to render the selected glTF item as a 3D model.
 
-![image](img/gltf_viewer_sample_app_screenshot.webp)
+![](img/gltf_viewer_sample_app_screenshot.webp)
 
 The sample app source code can be found [on GitHub](https://github.com/m4gr3d/Godot-Android-Samples/tree/master/apps/gltf_viewer).
 Follow the instructions on [its README](https://github.com/m4gr3d/Godot-Android-Samples/blob/master/apps/gltf_viewer/README.md) to build and install it.
@@ -80,7 +80,7 @@ so feel free to use what you're familiar with, and update the steps below accord
 - If using `gradle`, include the following `aaptOptions` configuration under the `android > defaultConfig` section of the app's gradle build file. Doing so allows `gradle` to include Godot's hidden directories when building the app binary.
   - If your build system does not support including hidden directories, you can
     configure the Godot project to not use hidden directories by deselecting
-    [Application > Config > Use Hidden Project Data Directory](../../../classes/class_projectsettings.md#class-projectsettings-property-application-config-use-hidden-project-data-directory)
+    Application > Config > Use Hidden Project Data Directory
     in the Project Settings.
 
 ```groovy
@@ -125,8 +125,8 @@ The Godot Android library also provide [GodotActivity](https://github.com/godote
 
 Alternatively, applications can directly create a [Godot](https://github.com/godotengine/godot/blob/master/platform/android/java/lib/src/org/godotengine/godot/Godot.kt) instance, host and manage it themselves.
 
-- Using [GodotHost#getHostPlugins(...)](https://github.com/m4gr3d/Godot-Android-Samples/blob/0e3440f357f8be5b4c63a4fe75766793199a99d0/apps/gltf_viewer/src/main/java/fhuyakou/godot/app/android/gltfviewer/MainActivity.kt#L55), the sample app creates a [runtime GodotPlugin instance](https://github.com/m4gr3d/Godot-Android-Samples/blob/master/apps/gltf_viewer/src/main/java/fhuyakou/godot/app/android/gltfviewer/AppPlugin.kt) that's used to send [signals](../../../getting_started/step_by_step/signals.md#doc-signals) to the `gdscript` logic
-  - The runtime `GodotPlugin` can also be used by `gdscript` logic to access JVM methods. For more information, see [Godot Android plugins](android_plugin.md#doc-android-plugin).
+- Using [GodotHost#getHostPlugins(...)](https://github.com/m4gr3d/Godot-Android-Samples/blob/0e3440f357f8be5b4c63a4fe75766793199a99d0/apps/gltf_viewer/src/main/java/fhuyakou/godot/app/android/gltfviewer/MainActivity.kt#L55), the sample app creates a [runtime GodotPlugin instance](https://github.com/m4gr3d/Godot-Android-Samples/blob/master/apps/gltf_viewer/src/main/java/fhuyakou/godot/app/android/gltfviewer/AppPlugin.kt) that's used to send [signals](../../../getting_started/step_by_step/signals.md) to the `gdscript` logic
+  - The runtime `GodotPlugin` can also be used by `gdscript` logic to access JVM methods. For more information, see [Godot Android plugins](android_plugin.md).
 - Add any additional logic that will be used by your application
   - For the sample app, this includes adding the [ItemsSelectionFragment fragment](https://github.com/m4gr3d/Godot-Android-Samples/blob/master/apps/gltf_viewer/src/main/java/fhuyakou/godot/app/android/gltfviewer/ItemsSelectionFragment.kt) (and related classes), a fragment used to build and show the list of glTF items
 - Open the `AndroidManifest.xml` file, and configure the orientation if needed using the [android:screenOrientation attribute](https://developer.android.com/guide/topics/manifest/activity-element#screen)

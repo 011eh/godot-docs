@@ -1,26 +1,27 @@
 # UDSServer
 
-**Inherits:** [SocketServer](class_socketserver.md#class-socketserver) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** SocketServer **<** RefCounted **<** Object
 
 A Unix Domain Socket (UDS) server.
 
 ## Description
 
-A Unix Domain Socket (UDS) server. Listens to connections on a socket path and returns a [StreamPeerUDS](class_streampeeruds.md#class-streampeeruds) when it gets an incoming connection. Unix Domain Sockets provide inter-process communication on the same machine using the filesystem namespace.
+A Unix Domain Socket (UDS) server. Listens to connections on a socket path and returns a StreamPeerUDS when it gets an incoming connection. Unix Domain Sockets provide inter-process communication on the same machine using the filesystem namespace.
 
 **Note:** Unix Domain Sockets are only available on Unix-like systems (Linux, macOS, etc.) and are not supported on Windows.
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)       | listen(path: [String](class_string.md#class-string))   |
-|-------------------------------------------------------------|------------------------------------------------------------------------------------------|
-| [StreamPeerUDS](class_streampeeruds.md#class-streampeeruds) | take_connection()                             |
+| | |
+|---|---|
+| Error | listen(path: String) |
+| StreamPeerUDS | take_connection() |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **listen**(path: [String](class_string.md#class-string))
+Error **listen**(path: String)
 
 Listens on the socket at `path`. The socket file will be created at the specified path.
 
@@ -28,6 +29,6 @@ Listens on the socket at `path`. The socket file will be created at the specifie
 
 ---
 
-[StreamPeerUDS](class_streampeeruds.md#class-streampeeruds) **take_connection**()
+StreamPeerUDS **take_connection**()
 
 If a connection is available, returns a StreamPeerUDS with the connection.

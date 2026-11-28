@@ -211,7 +211,7 @@ var typedDictKeyOnly = new Godot.Collections.Dictionary<String, Variant> {
 **Note:** In a boolean context, a dictionary will evaluate to `false` if it's empty (`{}`). Otherwise, a dictionary will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Tutorials
 
@@ -221,55 +221,58 @@ There are notable differences when using this API with C#. See [C# API differenc
 
 ## Constructors
 
-| Dictionary   | Dictionary()                                                                                                                                                                                                                                                                                                                                                                                    |
-|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Dictionary   | Dictionary(base: Dictionary, key_type: [int](class_int.md#class-int), key_class_name: [StringName](class_stringname.md#class-stringname), key_script: [Variant](class_variant.md#class-variant), value_type: [int](class_int.md#class-int), value_class_name: [StringName](class_stringname.md#class-stringname), value_script: [Variant](class_variant.md#class-variant)) |
-| Dictionary   | Dictionary(from: Dictionary)                                                                                                                                                                                                                                                                                                                                               |
+| | |
+|---|---|
+| Dictionary | Dictionary() |
+| Dictionary | Dictionary(base: Dictionary, key_type: int, key_class_name: StringName, key_script: Variant, value_type: int, value_class_name: StringName, value_script: Variant) |
+| Dictionary | Dictionary(from: Dictionary) |
 
 ## Methods
 
-|                                                    | assign(dictionary: Dictionary)                                                                       |
-|----------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                    | clear()                                                                                                                    |
-| Dictionary                    | duplicate(deep: [bool](class_bool.md#class-bool) = false)                                                              |
-| Dictionary                    | duplicate_deep(deep_subresources_mode: [int](class_int.md#class-int) = 1)                                         |
-| [bool](class_bool.md#class-bool)                   | erase(key: [Variant](class_variant.md#class-variant))                                                                      |
-| [Variant](class_variant.md#class-variant)          | find_key(value: [Variant](class_variant.md#class-variant))                                                              |
-| [Variant](class_variant.md#class-variant)          | get(key: [Variant](class_variant.md#class-variant), default: [Variant](class_variant.md#class-variant) = null)               |
-| [Variant](class_variant.md#class-variant)          | get_or_add(key: [Variant](class_variant.md#class-variant), default: [Variant](class_variant.md#class-variant) = null) |
-| [int](class_int.md#class-int)                      | get_typed_key_builtin()                                                                                    |
-| [StringName](class_stringname.md#class-stringname) | get_typed_key_class_name()                                                                              |
-| [Variant](class_variant.md#class-variant)          | get_typed_key_script()                                                                                      |
-| [int](class_int.md#class-int)                      | get_typed_value_builtin()                                                                                |
-| [StringName](class_stringname.md#class-stringname) | get_typed_value_class_name()                                                                          |
-| [Variant](class_variant.md#class-variant)          | get_typed_value_script()                                                                                  |
-| [bool](class_bool.md#class-bool)                   | has(key: [Variant](class_variant.md#class-variant))                                                                          |
-| [bool](class_bool.md#class-bool)                   | has_all(keys: [Array](class_array.md#class-array))                                                                       |
-| [int](class_int.md#class-int)                      | hash()                                                                                                                      |
-| [bool](class_bool.md#class-bool)                   | is_empty()                                                                                                              |
-| [bool](class_bool.md#class-bool)                   | is_read_only()                                                                                                      |
-| [bool](class_bool.md#class-bool)                   | is_same_typed(dictionary: Dictionary)                                                         |
-| [bool](class_bool.md#class-bool)                   | is_same_typed_key(dictionary: Dictionary)                                                 |
-| [bool](class_bool.md#class-bool)                   | is_same_typed_value(dictionary: Dictionary)                                             |
-| [bool](class_bool.md#class-bool)                   | is_typed()                                                                                                              |
-| [bool](class_bool.md#class-bool)                   | is_typed_key()                                                                                                      |
-| [bool](class_bool.md#class-bool)                   | is_typed_value()                                                                                                  |
-| [Array](class_array.md#class-array)                | keys()                                                                                                                      |
-|                                                    | make_read_only()                                                                                                  |
-|                                                    | merge(dictionary: Dictionary, overwrite: [bool](class_bool.md#class-bool) = false)                    |
-| Dictionary                    | merged(dictionary: Dictionary, overwrite: [bool](class_bool.md#class-bool) = false)                  |
-| [bool](class_bool.md#class-bool)                   | recursive_equal(dictionary: Dictionary, recursion_count: [int](class_int.md#class-int))     |
-| [bool](class_bool.md#class-bool)                   | set(key: [Variant](class_variant.md#class-variant), value: [Variant](class_variant.md#class-variant))                        |
-| [int](class_int.md#class-int)                      | size()                                                                                                                      |
-|                                                    | sort()                                                                                                                      |
-| [Array](class_array.md#class-array)                | values()                                                                                                                  |
+| | |
+|---|---|
+| void | assign(dictionary: Dictionary) |
+| void | clear() |
+| Dictionary | duplicate(deep: bool = false) const |
+| Dictionary | duplicate_deep(deep_subresources_mode: int = 1) const |
+| bool | erase(key: Variant) |
+| Variant | find_key(value: Variant) const |
+| Variant | get(key: Variant, default: Variant = null) const |
+| Variant | get_or_add(key: Variant, default: Variant = null) |
+| int | get_typed_key_builtin() const |
+| StringName | get_typed_key_class_name() const |
+| Variant | get_typed_key_script() const |
+| int | get_typed_value_builtin() const |
+| StringName | get_typed_value_class_name() const |
+| Variant | get_typed_value_script() const |
+| bool | has(key: Variant) const |
+| bool | has_all(keys: Array) const |
+| int | hash() const |
+| bool | is_empty() const |
+| bool | is_read_only() const |
+| bool | is_same_typed(dictionary: Dictionary) const |
+| bool | is_same_typed_key(dictionary: Dictionary) const |
+| bool | is_same_typed_value(dictionary: Dictionary) const |
+| bool | is_typed() const |
+| bool | is_typed_key() const |
+| bool | is_typed_value() const |
+| Array | keys() const |
+| void | make_read_only() |
+| void | merge(dictionary: Dictionary, overwrite: bool = false) |
+| Dictionary | merged(dictionary: Dictionary, overwrite: bool = false) const |
+| bool | recursive_equal(dictionary: Dictionary, recursion_count: int) const |
+| bool | set(key: Variant, value: Variant) |
+| int | size() const |
+| void | sort() |
+| Array | values() const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)          | operator !=(right: Dictionary)      |
-|-------------------------------------------|-------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)          | operator ==(right: Dictionary)       |
-| [Variant](class_variant.md#class-variant) | operator [](key: [Variant](class_variant.md#class-variant)) |
+| | |
+|---|---|
+| bool | operator !=(right: Dictionary) |
+| bool | operator ==(right: Dictionary) |
+| Variant | operator [](key: Variant) |
 
 ---
 
@@ -281,7 +284,7 @@ Constructs an empty **Dictionary**.
 
 ---
 
-Dictionary **Dictionary**(base: Dictionary, key_type: [int](class_int.md#class-int), key_class_name: [StringName](class_stringname.md#class-stringname), key_script: [Variant](class_variant.md#class-variant), value_type: [int](class_int.md#class-int), value_class_name: [StringName](class_stringname.md#class-stringname), value_script: [Variant](class_variant.md#class-variant))
+Dictionary **Dictionary**(base: Dictionary, key_type: int, key_class_name: StringName, key_script: Variant, value_type: int, value_class_name: StringName, value_script: Variant)
 
 Creates a typed dictionary from the `base` dictionary. A typed dictionary can only contain keys and values of the given types, or that inherit from the given classes, as described by this constructor's parameters.
 
@@ -295,37 +298,37 @@ Returns the same dictionary as `from`. If you need a copy of the dictionary, use
 
 ## Method Descriptions
 
- **assign**(dictionary: Dictionary)
+void **assign**(dictionary: Dictionary)
 
 Assigns elements of another `dictionary` into the dictionary. Resizes the dictionary to match `dictionary`. Performs type conversions if the dictionary is typed.
 
 ---
 
- **clear**()
+void **clear**()
 
 Clears the dictionary, removing all entries from it.
 
 ---
 
-Dictionary **duplicate**(deep: [bool](class_bool.md#class-bool) = false)
+Dictionary **duplicate**(deep: bool = false) const
 
 Returns a new copy of the dictionary.
 
-By default, a **shallow** copy is returned: all nested [Array](class_array.md#class-array), **Dictionary**, and [Resource](class_resource.md#class-resource) keys and values are shared with the original dictionary. Modifying any of those in one dictionary will also affect them in the other.
+By default, a **shallow** copy is returned: all nested Array, **Dictionary**, and Resource keys and values are shared with the original dictionary. Modifying any of those in one dictionary will also affect them in the other.
 
-If `deep` is `true`, a **deep** copy is returned: all nested arrays and dictionaries are also duplicated (recursively). Any [Resource](class_resource.md#class-resource) is still shared with the original dictionary, though.
+If `deep` is `true`, a **deep** copy is returned: all nested arrays and dictionaries are also duplicated (recursively). Any Resource is still shared with the original dictionary, though.
 
 ---
 
-Dictionary **duplicate_deep**(deep_subresources_mode: [int](class_int.md#class-int) = 1)
+Dictionary **duplicate_deep**(deep_subresources_mode: int = 1) const
 
 Duplicates this dictionary, deeply, like duplicate() when passing `true`, with extra control over how subresources are handled.
 
-`deep_subresources_mode` must be one of the values from [DeepDuplicateMode](class_resource.md#enum-resource-deepduplicatemode). By default, only internal resources will be duplicated (recursively).
+`deep_subresources_mode` must be one of the values from DeepDuplicateMode. By default, only internal resources will be duplicated (recursively).
 
 ---
 
-[bool](class_bool.md#class-bool) **erase**(key: [Variant](class_variant.md#class-variant))
+bool **erase**(key: Variant)
 
 Removes the dictionary entry by key, if it exists. Returns `true` if the given `key` existed in the dictionary, otherwise `false`.
 
@@ -333,7 +336,7 @@ Removes the dictionary entry by key, if it exists. Returns `true` if the given `
 
 ---
 
-[Variant](class_variant.md#class-variant) **find_key**(value: [Variant](class_variant.md#class-variant))
+Variant **find_key**(value: Variant) const
 
 Finds and returns the first key whose associated value is equal to `value`, or `null` if it is not found.
 
@@ -341,7 +344,7 @@ Finds and returns the first key whose associated value is equal to `value`, or `
 
 ---
 
-[Variant](class_variant.md#class-variant) **get**(key: [Variant](class_variant.md#class-variant), default: [Variant](class_variant.md#class-variant) = null)
+Variant **get**(key: Variant, default: Variant = null) const
 
 Returns the corresponding value for the given `key` in the dictionary. If the `key` does not exist, returns `default`, or `null` if the parameter is omitted.
 
@@ -356,49 +359,49 @@ dict.get("key") if dict.has("key") else expensive_function()
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_or_add**(key: [Variant](class_variant.md#class-variant), default: [Variant](class_variant.md#class-variant) = null)
+Variant **get_or_add**(key: Variant, default: Variant = null)
 
 Gets a value and ensures the key is set. If the `key` exists in the dictionary, this behaves like get(). Otherwise, the `default` value is inserted into the dictionary and returned.
 
 ---
 
-[int](class_int.md#class-int) **get_typed_key_builtin**()
+int **get_typed_key_builtin**() const
 
-Returns the built-in [Variant](class_variant.md#class-variant) type of the typed dictionary's keys as a [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) constant. If the keys are not typed, returns [@GlobalScope.TYPE_NIL](class_@globalscope.md#class-globalscope-constant-type-nil). See also is_typed_key().
-
----
-
-[StringName](class_stringname.md#class-stringname) **get_typed_key_class_name**()
-
-Returns the **built-in** class name of the typed dictionary's keys, if the built-in [Variant](class_variant.md#class-variant) type is [@GlobalScope.TYPE_OBJECT](class_@globalscope.md#class-globalscope-constant-type-object). Otherwise, returns an empty [StringName](class_stringname.md#class-stringname). See also is_typed_key() and [Object.get_class()](class_object.md#class-object-method-get-class).
+Returns the built-in Variant type of the typed dictionary's keys as a Variant.Type constant. If the keys are not typed, returns @GlobalScope.TYPE_NIL. See also is_typed_key().
 
 ---
 
-[Variant](class_variant.md#class-variant) **get_typed_key_script**()
+StringName **get_typed_key_class_name**() const
 
-Returns the [Script](class_script.md#class-script) instance associated with this typed dictionary's keys, or `null` if it does not exist. See also is_typed_key().
-
----
-
-[int](class_int.md#class-int) **get_typed_value_builtin**()
-
-Returns the built-in [Variant](class_variant.md#class-variant) type of the typed dictionary's values as a [Variant.Type](class_@globalscope.md#enum-globalscope-variant-type) constant. If the values are not typed, returns [@GlobalScope.TYPE_NIL](class_@globalscope.md#class-globalscope-constant-type-nil). See also is_typed_value().
+Returns the **built-in** class name of the typed dictionary's keys, if the built-in Variant type is @GlobalScope.TYPE_OBJECT. Otherwise, returns an empty StringName. See also is_typed_key() and Object.get_class().
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **get_typed_value_class_name**()
+Variant **get_typed_key_script**() const
 
-Returns the **built-in** class name of the typed dictionary's values, if the built-in [Variant](class_variant.md#class-variant) type is [@GlobalScope.TYPE_OBJECT](class_@globalscope.md#class-globalscope-constant-type-object). Otherwise, returns an empty [StringName](class_stringname.md#class-stringname). See also is_typed_value() and [Object.get_class()](class_object.md#class-object-method-get-class).
-
----
-
-[Variant](class_variant.md#class-variant) **get_typed_value_script**()
-
-Returns the [Script](class_script.md#class-script) instance associated with this typed dictionary's values, or `null` if it does not exist. See also is_typed_value().
+Returns the Script instance associated with this typed dictionary's keys, or `null` if it does not exist. See also is_typed_key().
 
 ---
 
-[bool](class_bool.md#class-bool) **has**(key: [Variant](class_variant.md#class-variant))
+int **get_typed_value_builtin**() const
+
+Returns the built-in Variant type of the typed dictionary's values as a Variant.Type constant. If the values are not typed, returns @GlobalScope.TYPE_NIL. See also is_typed_value().
+
+---
+
+StringName **get_typed_value_class_name**() const
+
+Returns the **built-in** class name of the typed dictionary's values, if the built-in Variant type is @GlobalScope.TYPE_OBJECT. Otherwise, returns an empty StringName. See also is_typed_value() and Object.get_class().
+
+---
+
+Variant **get_typed_value_script**() const
+
+Returns the Script instance associated with this typed dictionary's values, or `null` if it does not exist. See also is_typed_value().
+
+---
+
+bool **has**(key: Variant) const
 
 Returns `true` if the dictionary contains an entry with the given `key`.
 
@@ -440,7 +443,7 @@ if "Godot" in { "Godot": 4 }:
 
 ---
 
-[bool](class_bool.md#class-bool) **has_all**(keys: [Array](class_array.md#class-array))
+bool **has_all**(keys: Array) const
 
 Returns `true` if the dictionary contains all keys in the given `keys` array.
 
@@ -451,7 +454,7 @@ data.has_all(["height", "width"]) # Returns true
 
 ---
 
-[int](class_int.md#class-int) **hash**()
+int **hash**() const
 
 Returns a hashed 32-bit integer value representing the dictionary contents.
 
@@ -480,67 +483,67 @@ GD.Print(GD.Hash(dict1) == GD.Hash(dict2)); // Prints True
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the dictionary is empty (its size is `0`). See also size().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_read_only**()
+bool **is_read_only**() const
 
 Returns `true` if the dictionary is read-only. See make_read_only(). Dictionaries are automatically read-only if declared with `const` keyword.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_same_typed**(dictionary: Dictionary)
+bool **is_same_typed**(dictionary: Dictionary) const
 
 Returns `true` if the dictionary is typed the same as `dictionary`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_same_typed_key**(dictionary: Dictionary)
+bool **is_same_typed_key**(dictionary: Dictionary) const
 
 Returns `true` if the dictionary's keys are typed the same as `dictionary`'s keys.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_same_typed_value**(dictionary: Dictionary)
+bool **is_same_typed_value**(dictionary: Dictionary) const
 
 Returns `true` if the dictionary's values are typed the same as `dictionary`'s values.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_typed**()
+bool **is_typed**() const
 
-Returns `true` if the dictionary is typed. Typed dictionaries can only store keys/values of their associated type and provide type safety for the `[]` operator. Methods of typed dictionary still return [Variant](class_variant.md#class-variant).
+Returns `true` if the dictionary is typed. Typed dictionaries can only store keys/values of their associated type and provide type safety for the `[]` operator. Methods of typed dictionary still return Variant.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_typed_key**()
+bool **is_typed_key**() const
 
 Returns `true` if the dictionary's keys are typed.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_typed_value**()
+bool **is_typed_value**() const
 
 Returns `true` if the dictionary's values are typed.
 
 ---
 
-[Array](class_array.md#class-array) **keys**()
+Array **keys**() const
 
 Returns the list of keys in the dictionary.
 
 ---
 
- **make_read_only**()
+void **make_read_only**()
 
 Makes the dictionary read-only, i.e. disables modification of the dictionary's contents. Does not apply to nested content, e.g. content of nested dictionaries.
 
 ---
 
- **merge**(dictionary: Dictionary, overwrite: [bool](class_bool.md#class-bool) = false)
+void **merge**(dictionary: Dictionary, overwrite: bool = false)
 
 Adds entries from `dictionary` to this dictionary. By default, duplicate keys are not copied over, unless `overwrite` is `true`.
 
@@ -587,7 +590,7 @@ GD.Print(dict); // { "item": "sword", "quantity": 15, "color": "silver" }
 
 ---
 
-Dictionary **merged**(dictionary: Dictionary, overwrite: [bool](class_bool.md#class-bool) = false)
+Dictionary **merged**(dictionary: Dictionary, overwrite: bool = false) const
 
 Returns a copy of this dictionary merged with the other `dictionary`. By default, duplicate keys are not copied over, unless `overwrite` is `true`. See also merge().
 
@@ -604,25 +607,25 @@ print(extra.merged(base, true))
 
 ---
 
-[bool](class_bool.md#class-bool) **recursive_equal**(dictionary: Dictionary, recursion_count: [int](class_int.md#class-int))
+bool **recursive_equal**(dictionary: Dictionary, recursion_count: int) const
 
-Returns `true` if the two dictionaries contain the same keys and values, inner **Dictionary** and [Array](class_array.md#class-array) keys and values are compared recursively.
+Returns `true` if the two dictionaries contain the same keys and values, inner **Dictionary** and Array keys and values are compared recursively.
 
 ---
 
-[bool](class_bool.md#class-bool) **set**(key: [Variant](class_variant.md#class-variant), value: [Variant](class_variant.md#class-variant))
+bool **set**(key: Variant, value: Variant)
 
 Sets the value of the element at the given `key` to the given `value`. Returns `true` if the value is set successfully. Fails and returns `false` if the dictionary is read-only, or if `key` and `value` don't match the dictionary's types. This is the same as using the `[]` operator (`dict[key] = value`).
 
 ---
 
-[int](class_int.md#class-int) **size**()
+int **size**() const
 
 Returns the number of entries in the dictionary. Empty dictionaries (`{ }`) always return `0`. See also is_empty().
 
 ---
 
- **sort**()
+void **sort**()
 
 Sorts the dictionary in ascending order, by key. The final order is dependent on the "less than" (`<`) comparison between keys.
 
@@ -634,11 +637,11 @@ numbers.sort()
 print(numbers) # Prints { "a": 0, "b": 1, "c": 2 }
 ```
 
-This method ensures that the dictionary's entries are ordered consistently when keys() or values() are called, or when the dictionary needs to be converted to a string through [@GlobalScope.str()](class_@globalscope.md#class-globalscope-method-str) or [JSON.stringify()](class_json.md#class-json-method-stringify).
+This method ensures that the dictionary's entries are ordered consistently when keys() or values() are called, or when the dictionary needs to be converted to a string through @GlobalScope.str() or JSON.stringify().
 
 ---
 
-[Array](class_array.md#class-array) **values**()
+Array **values**() const
 
 Returns the list of values in this dictionary.
 
@@ -646,13 +649,13 @@ Returns the list of values in this dictionary.
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Dictionary)
+bool **operator !=**(right: Dictionary)
 
 Returns `true` if the two dictionaries do not contain the same keys and values.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Dictionary)
+bool **operator ==**(right: Dictionary)
 
 Returns `true` if the two dictionaries contain the same keys and values. The order of the entries does not matter.
 
@@ -660,6 +663,6 @@ Returns `true` if the two dictionaries contain the same keys and values. The ord
 
 ---
 
-[Variant](class_variant.md#class-variant) **operator []**(key: [Variant](class_variant.md#class-variant))
+Variant **operator []**(key: Variant)
 
 Returns the corresponding value for the given `key` in the dictionary. If the entry does not exist, fails and returns `null`. For safe access, use get() or has().

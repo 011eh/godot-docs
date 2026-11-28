@@ -1,6 +1,6 @@
 # TextureRect
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
 A control that displays a texture.
 
@@ -14,13 +14,14 @@ A control that displays a texture, for example an icon inside a GUI. The texture
 
 ## Properties
 
-| ExpandMode               | expand_mode   | `0`                                                                             |
-|----------------------------------------------------------|----------------------------------------------------------|---------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                         | flip_h             | `false`                                                                         |
-| [bool](class_bool.md#class-bool)                         | flip_v             | `false`                                                                         |
-| [MouseFilter](class_control.md#enum-control-mousefilter) | mouse_filter                                             | `1` (overrides [Control](class_control.md#class-control-property-mouse-filter)) |
-| StretchMode             | stretch_mode | `0`                                                                             |
-| [Texture2D](class_texture2d.md#class-texture2d)          | texture           |                                                                                 |
+| | | |
+|---|---|---|
+| ExpandMode | expand_mode | `0` |
+| bool | flip_h | `false` |
+| bool | flip_v | `false` |
+| MouseFilter | mouse_filter | `1` (overrides Control) |
+| StretchMode | stretch_mode | `0` |
+| Texture2D | texture | |
 
 ---
 
@@ -38,7 +39,7 @@ The size of the texture won't be considered for minimum size calculation, so the
 
 ExpandMode **EXPAND_FIT_WIDTH** = `2`
 
-The height of the texture will be ignored. Minimum width will be equal to the current height. Useful for horizontal layouts, e.g. inside [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer).
+The height of the texture will be ignored. Minimum width will be equal to the current height. Useful for horizontal layouts, e.g. inside HBoxContainer.
 
 ExpandMode **EXPAND_FIT_WIDTH_PROPORTIONAL** = `3`
 
@@ -46,7 +47,7 @@ Same as EXPAND_FIT_WIDTH, but keeps texture's aspect ratio.
 
 ExpandMode **EXPAND_FIT_HEIGHT** = `4`
 
-The width of the texture will be ignored. Minimum height will be equal to the current width. Useful for vertical layouts, e.g. inside [VBoxContainer](class_vboxcontainer.md#class-vboxcontainer).
+The width of the texture will be ignored. Minimum height will be equal to the current width. Useful for vertical layouts, e.g. inside VBoxContainer.
 
 ExpandMode **EXPAND_FIT_HEIGHT_PROPORTIONAL** = `5`
 
@@ -64,7 +65,7 @@ StretchMode **STRETCH_TILE** = `1`
 
 Tile inside the node's bounding rectangle.
 
-**Note:** STRETCH_TILE mode is not supported for texture set to an [AtlasTexture](class_atlastexture.md#class-atlastexture) with non-zero [AtlasTexture.margin](class_atlastexture.md#class-atlastexture-property-margin).
+**Note:** STRETCH_TILE mode is not supported for texture set to an AtlasTexture with non-zero AtlasTexture.margin.
 
 StretchMode **STRETCH_KEEP** = `2`
 
@@ -92,28 +93,28 @@ Scale the texture so that the shorter side fits the bounding rectangle. The othe
 
 ExpandMode **expand_mode** = `0`
 
--  **set_expand_mode**(value: ExpandMode)
+- void **set_expand_mode**(value: ExpandMode)
 - ExpandMode **get_expand_mode**()
 
-**Experimental:** Using EXPAND_FIT_WIDTH, EXPAND_FIT_WIDTH_PROPORTIONAL, EXPAND_FIT_HEIGHT, or EXPAND_FIT_HEIGHT_PROPORTIONAL may result in unstable behavior in some [Container](class_container.md#class-container) controls. This behavior may be re-evaluated and changed in the future.
+**Experimental:** Using EXPAND_FIT_WIDTH, EXPAND_FIT_WIDTH_PROPORTIONAL, EXPAND_FIT_HEIGHT, or EXPAND_FIT_HEIGHT_PROPORTIONAL may result in unstable behavior in some Container controls. This behavior may be re-evaluated and changed in the future.
 
 Defines how minimum size is determined based on the texture's size.
 
 ---
 
-[bool](class_bool.md#class-bool) **flip_h** = `false`
+bool **flip_h** = `false`
 
--  **set_flip_h**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_flipped_h**()
+- void **set_flip_h**(value: bool)
+- bool **is_flipped_h**()
 
 If `true`, texture is flipped horizontally.
 
 ---
 
-[bool](class_bool.md#class-bool) **flip_v** = `false`
+bool **flip_v** = `false`
 
--  **set_flip_v**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_flipped_v**()
+- void **set_flip_v**(value: bool)
+- bool **is_flipped_v**()
 
 If `true`, texture is flipped vertically.
 
@@ -121,16 +122,16 @@ If `true`, texture is flipped vertically.
 
 StretchMode **stretch_mode** = `0`
 
--  **set_stretch_mode**(value: StretchMode)
+- void **set_stretch_mode**(value: StretchMode)
 - StretchMode **get_stretch_mode**()
 
 Controls the texture's behavior when resizing the node's bounding rectangle.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **texture**
+Texture2D **texture**
 
--  **set_texture**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_texture**()
+- void **set_texture**(value: Texture2D)
+- Texture2D **get_texture**()
 
-The node's [Texture2D](class_texture2d.md#class-texture2d) resource.
+The node's Texture2D resource.

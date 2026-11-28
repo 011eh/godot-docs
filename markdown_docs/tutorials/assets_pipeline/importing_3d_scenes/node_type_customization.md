@@ -34,7 +34,7 @@ Disabling these options makes editor-imported files more similar to the
 original files, and more similar to importing files at runtime.
 For an import workflow that works at runtime, gives more predictable
 results, and only has explicitly defined behavior, consider setting these
-options to `false` and using [GLTFDocumentExtension](../../../classes/class_gltfdocumentextension.md#class-gltfdocumentextension) instead.
+options to `false` and using GLTFDocumentExtension instead.
 
 ## Remove nodes and animations (-noimp)
 
@@ -53,8 +53,8 @@ will create a triangle mesh collision shape, which is a slow, but accurate
 option for collision detection. This option is usually what you want for level
 geometry (but see also `-colonly` below).
 
-The option `-convcol` will create a [ConvexPolygonShape3D](../../../classes/class_convexpolygonshape3d.md#class-convexpolygonshape3d) instead of
-a [ConcavePolygonShape3D](../../../classes/class_concavepolygonshape3d.md#class-concavepolygonshape3d). Unlike triangle meshes which can be concave,
+The option `-convcol` will create a ConvexPolygonShape3D instead of
+a ConcavePolygonShape3D. Unlike triangle meshes which can be concave,
 a convex shape can only accurately represent a shape that doesn't have any
 concave angles (a pyramid is convex, but a hollow box is concave). Due to this,
 convex collision shapes are generally not suited for level geometry. When
@@ -67,22 +67,25 @@ enough for collisions. This can create physics glitches and slow down the engine
 unnecessarily.
 
 To solve this, the `-colonly` modifier exists. It will remove the mesh upon
-importing and will create a [StaticBody3D](../../../classes/class_staticbody3d.md#class-staticbody3d) collision instead.
+importing and will create a StaticBody3D collision instead.
 This helps the visual mesh and actual collision to be separated.
 
 The option `-convcolonly` works in a similar way, but will create a
-[ConvexPolygonShape3D](../../../classes/class_convexpolygonshape3d.md#class-convexpolygonshape3d) instead using convex decomposition.
+ConvexPolygonShape3D instead using convex decomposition.
 
 With Collada files, the option `-colonly` can also be used with Blender's
-empty objects. On import, it will create a [StaticBody3D](../../../classes/class_staticbody3d.md#class-staticbody3d) with a
+empty objects. On import, it will create a StaticBody3D with a
 collision node as a child. The collision node will have one of a number of
 predefined shapes, depending on Blender's empty draw type:
 
 ![Choosing a draw type for an Empty on creation in Blender](img/importing_3d_scenes_blender_empty_draw_types.webp)
-- Single arrow will create a [SeparationRayShape3D](../../../classes/class_separationrayshape3d.md#class-separationrayshape3d).
-- Cube will create a [BoxShape3D](../../../classes/class_boxshape3d.md#class-boxshape3d).
-- Image will create a [WorldBoundaryShape3D](../../../classes/class_worldboundaryshape3d.md#class-worldboundaryshape3d).
-- Sphere (and the others not listed) will create a [SphereShape3D](../../../classes/class_sphereshape3d.md#class-sphereshape3d).
+
+*Choosing a draw type for an Empty on creation in Blender*
+
+- Single arrow will create a SeparationRayShape3D.
+- Cube will create a BoxShape3D.
+- Image will create a WorldBoundaryShape3D.
+- Sphere (and the others not listed) will create a SphereShape3D.
 
 When possible, **try to use a few primitive collision shapes** instead of triangle
 mesh or convex shapes. Primitive shapes often have the best performance and
@@ -97,15 +100,15 @@ If using Blender 2.79 or older, follow these steps instead:
 **User Preferences > Themes > 3D View > Empty**.
 
 #### SEE ALSO
-See [Collision shapes (3D)](../../physics/collision_shapes_3d.md#doc-collision-shapes-3d) for a comprehensive overview of collision
+See [Collision shapes (3D)](../../physics/collision_shapes_3d.md) for a comprehensive overview of collision
 shapes.
 
 ## Create Occluder (-occ, -occonly)
 
-If a mesh is imported with the `-occ` suffix an [Occluder3D](../../../classes/class_occluder3d.md#class-occluder3d) node
+If a mesh is imported with the `-occ` suffix an Occluder3D node
 will be created based on the geometry of the mesh, it does not replace the mesh.
 A mesh node with the `-occonly` suffix will be converted to an
-[Occluder3D](../../../classes/class_occluder3d.md#class-occluder3d) on import.
+Occluder3D on import.
 
 ## Create navigation (-navmesh)
 
@@ -115,21 +118,21 @@ The original Mesh object will be removed at import-time.
 ## Create a VehicleBody (-vehicle)
 
 A mesh node with the `-vehicle` suffix will be imported as a child to a
-[VehicleBody3D](../../../classes/class_vehiclebody3d.md#class-vehiclebody3d) node.
+VehicleBody3D node.
 
 ## Create a VehicleWheel (-wheel)
 
 A mesh node with the `-wheel` suffix will be imported as a child to a
-[VehicleWheel3D](../../../classes/class_vehiclewheel3d.md#class-vehiclewheel3d) node.
+VehicleWheel3D node.
 
 ## Rigid Body (-rigid)
 
-A mesh node with the `-rigid` suffix will be imported as a [RigidBody3D](../../../classes/class_rigidbody3d.md#class-rigidbody3d).
+A mesh node with the `-rigid` suffix will be imported as a RigidBody3D.
 
 ## Animation loop (-loop, -cycle)
 
 Animation clips in the source 3D file that start or end with the token `loop` or `cycle`
-will be imported as a Godot [Animation](../../../classes/class_animation.md#class-animation) with the loop flag set.
+will be imported as a Godot Animation with the loop flag set.
 **Unlike the other suffixes described above, this does not require a hyphen.**
 
 In Blender, this requires using the NLA Editor and naming the Action with the `loop` or
@@ -138,10 +141,10 @@ In Blender, this requires using the NLA Editor and naming the Action with the `l
 ## Material alpha (-alpha)
 
 A material with the `-alpha` suffix will be imported with the
-[TRANSPARENCY_ALPHA](../../../classes/class_basematerial3d.md#class-basematerial3d-constant-transparency-alpha) transparency mode.
+TRANSPARENCY_ALPHA transparency mode.
 
 ## Material vertex color (-vcol)
 
 A material with the `-vcol` suffix will be imported with the
-[FLAG_ALBEDO_FROM_VERTEX_COLOR](../../../classes/class_basematerial3d.md#class-basematerial3d-constant-flag-albedo-from-vertex-color) and
-[FLAG_SRGB_VERTEX_COLOR](../../../classes/class_basematerial3d.md#class-basematerial3d-constant-flag-srgb-vertex-color) flags set.
+FLAG_ALBEDO_FROM_VERTEX_COLOR and
+FLAG_SRGB_VERTEX_COLOR flags set.

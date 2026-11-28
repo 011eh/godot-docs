@@ -1,14 +1,14 @@
 # IKModifier3D
 
-**Inherits:** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
-**Inherited By:** [ChainIK3D](class_chainik3d.md#class-chainik3d), [TwoBoneIK3D](class_twoboneik3d.md#class-twoboneik3d)
+**Inherited By:** ChainIK3D, TwoBoneIK3D
 
 A node for inverse kinematics which may modify more than one bone.
 
 ## Description
 
-Base class of [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d)s that has some joint lists and applies inverse kinematics. This class has some structs, enums, and helper methods which are useful to solve inverse kinematics.
+Base class of SkeletonModifier3Ds that has some joint lists and applies inverse kinematics. This class has some structs, enums, and helper methods which are useful to solve inverse kinematics.
 
 ## Tutorials
 
@@ -16,25 +16,27 @@ Base class of [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmod
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | mutable_bone_axes   | `true`   |
-|------------------------------------|-----------------------------------------------------------------------|----------|
+| | | |
+|---|---|---|
+| bool | mutable_bone_axes | `true` |
 
 ## Methods
 
-|                               | clear_settings()                                           |
-|-------------------------------|---------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int) | get_setting_count()                                     |
-|                               | reset()                                                             |
-|                               | set_setting_count(count: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| void | clear_settings() |
+| int | get_setting_count() const |
+| void | reset() |
+| void | set_setting_count(count: int) |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **mutable_bone_axes** = `true`
+bool **mutable_bone_axes** = `true`
 
--  **set_mutable_bone_axes**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **are_bone_axes_mutable**()
+- void **set_mutable_bone_axes**(value: bool)
+- bool **are_bone_axes_mutable**()
 
 If `true`, the solver retrieves the bone axis from the bone pose every frame.
 
@@ -44,24 +46,24 @@ If `false`, the solver retrieves the bone axis from the bone rest and caches it,
 
 ## Method Descriptions
 
- **clear_settings**()
+void **clear_settings**()
 
 Clears all settings.
 
 ---
 
-[int](class_int.md#class-int) **get_setting_count**()
+int **get_setting_count**() const
 
 Returns the number of settings.
 
 ---
 
- **reset**()
+void **reset**()
 
 Resets a state with respect to the current bone pose.
 
 ---
 
- **set_setting_count**(count: [int](class_int.md#class-int))
+void **set_setting_count**(count: int)
 
 Sets the number of settings.

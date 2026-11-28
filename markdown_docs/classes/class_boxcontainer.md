@@ -1,8 +1,8 @@
 # BoxContainer
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer), [VBoxContainer](class_vboxcontainer.md#class-vboxcontainer)
+**Inherited By:** HBoxContainer, VBoxContainer
 
 A container that arranges its child controls horizontally or vertically.
 
@@ -16,19 +16,22 @@ A container that arranges its child controls horizontally or vertically, rearran
 
 ## Properties
 
-| AlignmentMode   | alignment   | `0`     |
-|-----------------------------------------------------|-------------------------------------------------------|---------|
-| [bool](class_bool.md#class-bool)                    | vertical     | `false` |
+| | | |
+|---|---|---|
+| AlignmentMode | alignment | `0` |
+| bool | vertical | `false` |
 
 ## Methods
 
-| [Control](class_control.md#class-control)   | add_spacer(begin: [bool](class_bool.md#class-bool))   |
-|---------------------------------------------|------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| Control | add_spacer(begin: bool) |
 
 ## Theme Properties
 
-| [int](class_int.md#class-int)   | separation   | `4`   |
-|---------------------------------|---------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | separation | `4` |
 
 ---
 
@@ -54,34 +57,34 @@ The child controls will be arranged at the end of the container, i.e. bottom if 
 
 AlignmentMode **alignment** = `0`
 
--  **set_alignment**(value: AlignmentMode)
+- void **set_alignment**(value: AlignmentMode)
 - AlignmentMode **get_alignment**()
 
 The alignment of the container's children (must be one of ALIGNMENT_BEGIN, ALIGNMENT_CENTER, or ALIGNMENT_END).
 
 ---
 
-[bool](class_bool.md#class-bool) **vertical** = `false`
+bool **vertical** = `false`
 
--  **set_vertical**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_vertical**()
+- void **set_vertical**(value: bool)
+- bool **is_vertical**()
 
 If `true`, the **BoxContainer** will arrange its children vertically, rather than horizontally.
 
-Can't be changed when using [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer) and [VBoxContainer](class_vboxcontainer.md#class-vboxcontainer).
+Can't be changed when using HBoxContainer and VBoxContainer.
 
 ---
 
 ## Method Descriptions
 
-[Control](class_control.md#class-control) **add_spacer**(begin: [bool](class_bool.md#class-bool))
+Control **add_spacer**(begin: bool)
 
-Adds a [Control](class_control.md#class-control) node to the box as a spacer. If `begin` is `true`, it will insert the [Control](class_control.md#class-control) node in front of all other children.
+Adds a Control node to the box as a spacer. If `begin` is `true`, it will insert the Control node in front of all other children.
 
 ---
 
 ## Theme Property Descriptions
 
-[int](class_int.md#class-int) **separation** = `4`
+int **separation** = `4`
 
 The space between the **BoxContainer**'s elements, in pixels.

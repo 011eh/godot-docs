@@ -20,11 +20,11 @@ to better display the actual mouse input.
 ## Using project settings
 
 Open the **Project Settings** and go to **Display > Mouse Cursor**. You will see the settings
-[Custom Image](../../classes/class_projectsettings.md#class-projectsettings-property-display-mouse-cursor-custom-image),
-[Custom Image Hotspot](../../classes/class_projectsettings.md#class-projectsettings-property-display-mouse-cursor-custom-image-hotspot),
-and [Tooltip Position Offset](../../classes/class_projectsettings.md#class-projectsettings-property-display-mouse-cursor-tooltip-position-offset).
+Custom Image,
+Custom Image Hotspot,
+and Tooltip Position Offset.
 
-![image](img/cursor_project_settings.webp)
+![](img/cursor_project_settings.webp)
 
 **Custom Image** is the desired image that you would like to set as the mouse cursor.
 **Custom Hotspot** is the point in the image that you would like to use as the cursor's detection point.
@@ -83,11 +83,11 @@ public partial class MyNode : Node
 ```
 
 #### SEE ALSO
-Check [Input.set_custom_mouse_cursor()](../../classes/class_input.md#class-input-method-set-custom-mouse-cursor)'s
+Check Input.set_custom_mouse_cursor()'s
 documentation for more information on usage and platform-specific caveats.
 
 ## Cursor list
 
 There are multiple mouse cursors you can define, documented in the
-[Input.CursorShape](../../classes/class_input.md#enum-input-cursorshape) enum. Which ones you want to use
+Input.CursorShape enum. Which ones you want to use
 depends on your use case.

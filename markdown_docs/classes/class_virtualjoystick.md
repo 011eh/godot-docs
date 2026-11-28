@@ -1,6 +1,6 @@
 # VirtualJoystick
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
 A virtual joystick control for touchscreen devices.
 
@@ -12,26 +12,28 @@ This control can simulate directional actions (see action_up, action_down, actio
 
 ## Properties
 
-| [StringName](class_stringname.md#class-stringname)     | action_down                   | `&"ui_down"`        |
-|--------------------------------------------------------|------------------------------------------------------------------------------|---------------------|
-| [StringName](class_stringname.md#class-stringname)     | action_left                   | `&"ui_left"`        |
-| [StringName](class_stringname.md#class-stringname)     | action_right                 | `&"ui_right"`       |
-| [StringName](class_stringname.md#class-stringname)     | action_up                       | `&"ui_up"`          |
-| [float](class_float.md#class-float)                    | clampzone_ratio           | `1.0`               |
-| [float](class_float.md#class-float)                    | deadzone_ratio             | `0.0`               |
-| [Vector2](class_vector2.md#class-vector2)              | initial_offset_ratio | `Vector2(0.5, 0.5)` |
-| JoystickMode     | joystick_mode               | `0`                 |
-| [float](class_float.md#class-float)                    | joystick_size               | `100.0`             |
-| [float](class_float.md#class-float)                    | tip_size                         | `50.0`              |
-| VisibilityMode | visibility_mode           | `0`                 |
+| | | |
+|---|---|---|
+| StringName | action_down | `&"ui_down"` |
+| StringName | action_left | `&"ui_left"` |
+| StringName | action_right | `&"ui_right"` |
+| StringName | action_up | `&"ui_up"` |
+| float | clampzone_ratio | `1.0` |
+| float | deadzone_ratio | `0.0` |
+| Vector2 | initial_offset_ratio | `Vector2(0.5, 0.5)` |
+| JoystickMode | joystick_mode | `0` |
+| float | joystick_size | `100.0` |
+| float | tip_size | `50.0` |
+| VisibilityMode | visibility_mode | `0` |
 
 ## Theme Properties
 
-| [StyleBox](class_stylebox.md#class-stylebox)   | normal_joystick   |
-|------------------------------------------------|-------------------------------------------------------------------------|
-| [StyleBox](class_stylebox.md#class-stylebox)   | normal_tip             |
-| [StyleBox](class_stylebox.md#class-stylebox)   | pressed_joystick |
-| [StyleBox](class_stylebox.md#class-stylebox)   | pressed_tip           |
+| | |
+|---|---|
+| StyleBox | normal_joystick |
+| StyleBox | normal_tip |
+| StyleBox | pressed_joystick |
+| StyleBox | pressed_tip |
 
 ---
 
@@ -43,7 +45,7 @@ Emitted when the tip enters the deadzone after being outside of it.
 
 ---
 
-**flicked**(input_vector: [Vector2](class_vector2.md#class-vector2))
+**flicked**(input_vector: Vector2)
 
 Emitted when the tip moved outside the deadzone and the joystick is released. The `input_vector` contains the last input direction and strength before release. Its length is between `0.0` and `1.0`.
 
@@ -55,7 +57,7 @@ Emitted when the joystick is pressed.
 
 ---
 
-**released**(input_vector: [Vector2](class_vector2.md#class-vector2))
+**released**(input_vector: Vector2)
 
 Emitted when the joystick is released. The `input_vector` is the final input direction and strength, with a length between `0.0` and `1.0`.
 
@@ -99,46 +101,46 @@ The joystick is only visible when being touched.
 
 ## Property Descriptions
 
-[StringName](class_stringname.md#class-stringname) **action_down** = `&"ui_down"`
+StringName **action_down** = `&"ui_down"`
 
--  **set_action_down**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_action_down**()
+- void **set_action_down**(value: StringName)
+- StringName **get_action_down**()
 
 The action to trigger when the joystick is moved down.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **action_left** = `&"ui_left"`
+StringName **action_left** = `&"ui_left"`
 
--  **set_action_left**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_action_left**()
+- void **set_action_left**(value: StringName)
+- StringName **get_action_left**()
 
 The action to trigger when the joystick is moved left.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **action_right** = `&"ui_right"`
+StringName **action_right** = `&"ui_right"`
 
--  **set_action_right**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_action_right**()
+- void **set_action_right**(value: StringName)
+- StringName **get_action_right**()
 
 The action to trigger when the joystick is moved right.
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **action_up** = `&"ui_up"`
+StringName **action_up** = `&"ui_up"`
 
--  **set_action_up**(value: [StringName](class_stringname.md#class-stringname))
-- [StringName](class_stringname.md#class-stringname) **get_action_up**()
+- void **set_action_up**(value: StringName)
+- StringName **get_action_up**()
 
 The action to trigger when the joystick is moved up.
 
 ---
 
-[float](class_float.md#class-float) **clampzone_ratio** = `1.0`
+float **clampzone_ratio** = `1.0`
 
--  **set_clampzone_ratio**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_clampzone_ratio**()
+- void **set_clampzone_ratio**(value: float)
+- float **get_clampzone_ratio**()
 
 The multiplier applied to the joystick's radius that defines the clamp zone.
 
@@ -150,10 +152,10 @@ In JOYSTICK_FOLLOWING mode, this radius also determines how far the finger can m
 
 ---
 
-[float](class_float.md#class-float) **deadzone_ratio** = `0.0`
+float **deadzone_ratio** = `0.0`
 
--  **set_deadzone_ratio**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_deadzone_ratio**()
+- void **set_deadzone_ratio**(value: float)
+- float **get_deadzone_ratio**()
 
 The ratio of the joystick size that defines the joystick deadzone. The joystick tip must move beyond this ratio before being considered active.
 
@@ -165,10 +167,10 @@ By default, this value is `0.0`, meaning the joystick does not apply its own dea
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **initial_offset_ratio** = `Vector2(0.5, 0.5)`
+Vector2 **initial_offset_ratio** = `Vector2(0.5, 0.5)`
 
--  **set_initial_offset_ratio**(value: [Vector2](class_vector2.md#class-vector2))
-- [Vector2](class_vector2.md#class-vector2) **get_initial_offset_ratio**()
+- void **set_initial_offset_ratio**(value: Vector2)
+- Vector2 **get_initial_offset_ratio**()
 
 The initial position of the joystick as a ratio of the control's size. `(0, 0)` is top-left and `(1, 1)` is bottom-right.
 
@@ -176,26 +178,26 @@ The initial position of the joystick as a ratio of the control's size. `(0, 0)` 
 
 JoystickMode **joystick_mode** = `0`
 
--  **set_joystick_mode**(value: JoystickMode)
+- void **set_joystick_mode**(value: JoystickMode)
 - JoystickMode **get_joystick_mode**()
 
 The joystick mode to use.
 
 ---
 
-[float](class_float.md#class-float) **joystick_size** = `100.0`
+float **joystick_size** = `100.0`
 
--  **set_joystick_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_joystick_size**()
+- void **set_joystick_size**(value: float)
+- float **get_joystick_size**()
 
 The size of the joystick in pixels.
 
 ---
 
-[float](class_float.md#class-float) **tip_size** = `50.0`
+float **tip_size** = `50.0`
 
--  **set_tip_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_tip_size**()
+- void **set_tip_size**(value: float)
+- float **get_tip_size**()
 
 The size of the joystick tip in pixels.
 
@@ -203,7 +205,7 @@ The size of the joystick tip in pixels.
 
 VisibilityMode **visibility_mode** = `0`
 
--  **set_visibility_mode**(value: VisibilityMode)
+- void **set_visibility_mode**(value: VisibilityMode)
 - VisibilityMode **get_visibility_mode**()
 
 The visibility mode to use.
@@ -212,24 +214,24 @@ The visibility mode to use.
 
 ## Theme Property Descriptions
 
-[StyleBox](class_stylebox.md#class-stylebox) **normal_joystick**
+StyleBox **normal_joystick**
 
-Base joystick [StyleBox](class_stylebox.md#class-stylebox).
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **normal_tip**
-
-Tip joystick [StyleBox](class_stylebox.md#class-stylebox).
+Base joystick StyleBox.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **pressed_joystick**
+StyleBox **normal_tip**
 
-Base joystick [StyleBox](class_stylebox.md#class-stylebox) when pressed.
+Tip joystick StyleBox.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **pressed_tip**
+StyleBox **pressed_joystick**
 
-Tip joystick [StyleBox](class_stylebox.md#class-stylebox) when pressed.
+Base joystick StyleBox when pressed.
+
+---
+
+StyleBox **pressed_tip**
+
+Tip joystick StyleBox when pressed.

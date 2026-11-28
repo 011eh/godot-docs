@@ -1,39 +1,41 @@
 # VScrollBar
 
-**Inherits:** [ScrollBar](class_scrollbar.md#class-scrollbar) **<** [Range](class_range.md#class-range) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** ScrollBar **<** Range **<** Control **<** CanvasItem **<** Node **<** Object
 
 A vertical scrollbar that goes from top (min) to bottom (max).
 
 ## Description
 
-A vertical scrollbar, typically used to navigate through content that extends beyond the visible height of a control. It is a [Range](class_range.md#class-range)-based control and goes from top (min) to bottom (max). Note that this direction is the opposite of [VSlider](class_vslider.md#class-vslider)'s.
+A vertical scrollbar, typically used to navigate through content that extends beyond the visible height of a control. It is a Range-based control and goes from top (min) to bottom (max). Note that this direction is the opposite of VSlider's.
 
 ## Properties
 
-| [[SizeFlags](class_control.md#enum-control-sizeflags)]   | size_flags_horizontal   | `0` (overrides [Control](class_control.md#class-control-property-size-flags-horizontal))   |
-|----------------------------------------------------------|-------------------------|--------------------------------------------------------------------------------------------|
-| [[SizeFlags](class_control.md#enum-control-sizeflags)]   | size_flags_vertical     | `1` (overrides [Control](class_control.md#class-control-property-size-flags-vertical))     |
+| | | |
+|---|---|---|
+| BitField[SizeFlags] | size_flags_horizontal | `0` (overrides Control) |
+| BitField[SizeFlags] | size_flags_vertical | `1` (overrides Control) |
 
 ## Theme Properties
 
-| [int](class_int.md#class-int)   | padding_left   | `0`   |
-|---------------------------------|-----------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)   | padding_right | `0`   |
+| | | |
+|---|---|---|
+| int | padding_left | `0` |
+| int | padding_right | `0` |
 
 ---
 
 ## Theme Property Descriptions
 
-[int](class_int.md#class-int) **padding_left** = `0`
+int **padding_left** = `0`
 
-Padding between the left of the [ScrollBar.scroll](class_scrollbar.md#class-scrollbar-theme-style-scroll) element and the [ScrollBar.grabber](class_scrollbar.md#class-scrollbar-theme-style-grabber).
+Padding between the left of the ScrollBar.scroll element and the ScrollBar.grabber.
 
-**Note:** To apply vertical padding, modify the top/bottom content margins of [ScrollBar.scroll](class_scrollbar.md#class-scrollbar-theme-style-scroll) instead.
+**Note:** To apply vertical padding, modify the top/bottom content margins of ScrollBar.scroll instead.
 
 ---
 
-[int](class_int.md#class-int) **padding_right** = `0`
+int **padding_right** = `0`
 
-Padding between the right of the [ScrollBar.scroll](class_scrollbar.md#class-scrollbar-theme-style-scroll) element and the [ScrollBar.grabber](class_scrollbar.md#class-scrollbar-theme-style-grabber).
+Padding between the right of the ScrollBar.scroll element and the ScrollBar.grabber.
 
-**Note:** To apply vertical padding, modify the top/bottom content margins of [ScrollBar.scroll](class_scrollbar.md#class-scrollbar-theme-style-scroll) instead.
+**Note:** To apply vertical padding, modify the top/bottom content margins of ScrollBar.scroll instead.

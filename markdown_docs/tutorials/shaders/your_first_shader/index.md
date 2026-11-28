@@ -4,7 +4,7 @@ This tutorial series will walk you through writing your first shader. It is inte
 for people who have very little prior experience with shaders and want to get started
 with the basics. This tutorial will not cover advanced topics and it is not
 comprehensive. For a comprehensive and detailed overview of shaders in Godot see the
-[Shading Reference Page](../shader_reference/index.md#toc-shading-reference).
+[Shading Reference Page](../shader_reference/index.md).
 
 The "your first shader" tutorials walk you through the process of writing a shader
 step-by-step.

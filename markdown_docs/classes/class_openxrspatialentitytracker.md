@@ -2,9 +2,9 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker) **<** [XRTracker](class_xrtracker.md#class-xrtracker) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRPositionalTracker **<** XRTracker **<** RefCounted **<** Object
 
-**Inherited By:** [OpenXRAnchorTracker](class_openxranchortracker.md#class-openxranchortracker), [OpenXRMarkerTracker](class_openxrmarkertracker.md#class-openxrmarkertracker), [OpenXRPlaneTracker](class_openxrplanetracker.md#class-openxrplanetracker)
+**Inherited By:** OpenXRAnchorTracker, OpenXRMarkerTracker, OpenXRPlaneTracker
 
 Base class for Positional trackers managed by OpenXR's spatial entity extensions.
 
@@ -14,19 +14,21 @@ These are trackers created and managed by OpenXR's spatial entity extensions tha
 
 ## Properties
 
-| [RID](class_rid.md#class-rid)                                               | entity                                 | `RID()`                                                                       |
-|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| EntityTrackingState | spatial_tracking_state | `2`                                                                           |
-| [TrackerType](class_xrserver.md#enum-xrserver-trackertype)                  | type                                                                                        | `8` (overrides [XRTracker](class_xrtracker.md#class-xrtracker-property-type)) |
+| | | |
+|---|---|---|
+| RID | entity | `RID()` |
+| EntityTrackingState | spatial_tracking_state | `2` |
+| TrackerType | type | `8` (overrides XRTracker) |
 
 ## Methods
 
-|                                                                               | add_next(next: [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase))       |
-|-------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase) | get_next()                                                                                          |
-| [RID](class_rid.md#class-rid)                                                 | get_spatial_context()                                                                    |
-|                                                                               | remove_next(next: [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase)) |
-|                                                                               | set_spatial_context(spatial_context: [RID](class_rid.md#class-rid))                      |
+| | |
+|---|---|
+| void | add_next(next: OpenXRStructureBase) |
+| OpenXRStructureBase | get_next() const |
+| RID | get_spatial_context() const |
+| void | remove_next(next: OpenXRStructureBase) |
+| void | set_spatial_context(spatial_context: RID) |
 
 ---
 
@@ -38,7 +40,7 @@ Emitted when the next-chain changes, from either add_next() or remove_next().
 
 ---
 
-**spatial_tracking_state_changed**(spatial_tracking_state: [int](class_int.md#class-int))
+**spatial_tracking_state_changed**(spatial_tracking_state: int)
 
 There is currently no description for this signal. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
@@ -64,10 +66,10 @@ This anchor is currently being tracked.
 
 ## Property Descriptions
 
-[RID](class_rid.md#class-rid) **entity** = `RID()`
+RID **entity** = `RID()`
 
--  **set_entity**(value: [RID](class_rid.md#class-rid))
-- [RID](class_rid.md#class-rid) **get_entity**()
+- void **set_entity**(value: RID)
+- RID **get_entity**()
 
 The spatial entity associated with this tracker.
 
@@ -75,7 +77,7 @@ The spatial entity associated with this tracker.
 
 EntityTrackingState **spatial_tracking_state** = `2`
 
--  **set_spatial_tracking_state**(value: EntityTrackingState)
+- void **set_spatial_tracking_state**(value: EntityTrackingState)
 - EntityTrackingState **get_spatial_tracking_state**()
 
 The spatial tracking state for this tracker.
@@ -84,34 +86,34 @@ The spatial tracking state for this tracker.
 
 ## Method Descriptions
 
- **add_next**(next: [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase))
+void **add_next**(next: OpenXRStructureBase)
 
-Adds a new [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase) to the next-chain.
+Adds a new OpenXRStructureBase to the next-chain.
 
 get_next() will return this `next` until either add_next() is called again or it's removed in remove_next().
 
 ---
 
-[OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase) **get_next**()
+OpenXRStructureBase **get_next**() const
 
-Gets the head [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase) in the next-chain.
+Gets the head OpenXRStructureBase in the next-chain.
 
 See also add_next() and remove_next().
 
 ---
 
-[RID](class_rid.md#class-rid) **get_spatial_context**()
+RID **get_spatial_context**() const
 
 Gets the spatial context used to create this **OpenXRSpatialEntityTracker**.
 
 ---
 
- **remove_next**(next: [OpenXRStructureBase](class_openxrstructurebase.md#class-openxrstructurebase))
+void **remove_next**(next: OpenXRStructureBase)
 
 Removes a `next` object previously added in add_next() from the next-chain.
 
 ---
 
- **set_spatial_context**(spatial_context: [RID](class_rid.md#class-rid))
+void **set_spatial_context**(spatial_context: RID)
 
 Sets the spatial context used to create this tracker.

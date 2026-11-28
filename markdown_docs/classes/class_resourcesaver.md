@@ -1,24 +1,25 @@
 # ResourceSaver
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-A singleton for saving [Resource](class_resource.md#class-resource)s to the filesystem.
+A singleton for saving Resources to the filesystem.
 
 ## Description
 
 A singleton for saving resource types to the filesystem.
 
-It uses the many [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver) classes registered in the engine (either built-in or from a plugin) to save resource data to text-based (e.g. `.tres` or `.tscn`) or binary files (e.g. `.res` or `.scn`).
+It uses the many ResourceFormatSaver classes registered in the engine (either built-in or from a plugin) to save resource data to text-based (e.g. `.tres` or `.tscn`) or binary files (e.g. `.res` or `.scn`).
 
 ## Methods
 
-|                                                                         | add_resource_format_saver(format_saver: [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver), at_front: [bool](class_bool.md#class-bool) = false)   |
-|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray) | get_recognized_extensions(type: [Resource](class_resource.md#class-resource))                                                                                                |
-| [int](class_int.md#class-int)                                           | get_resource_id_for_path(path: [String](class_string.md#class-string), generate: [bool](class_bool.md#class-bool) = false)                                                    |
-|                                                                         | remove_resource_format_saver(format_saver: [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver))                                                 |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | save(resource: [Resource](class_resource.md#class-resource), path: [String](class_string.md#class-string) = "", flags: [SaverFlags] = 0)                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_uid(resource: [String](class_string.md#class-string), uid: [int](class_int.md#class-int))                                                                                                  |
+| | |
+|---|---|
+| void | add_resource_format_saver(format_saver: ResourceFormatSaver, at_front: bool = false) |
+| PackedStringArray | get_recognized_extensions(type: Resource) |
+| int | get_resource_id_for_path(path: String, generate: bool = false) |
+| void | remove_resource_format_saver(format_saver: ResourceFormatSaver) |
+| Error | save(resource: Resource, path: String = "", flags: BitField[SaverFlags] = 0) |
+| Error | set_uid(resource: String, uid: int) |
 
 ---
 
@@ -40,7 +41,7 @@ Bundles external resources.
 
 SaverFlags **FLAG_CHANGE_PATH** = `4`
 
-Changes the [Resource.resource_path](class_resource.md#class-resource-property-resource-path) of the saved resource to match its new location.
+Changes the Resource.resource_path of the saved resource to match its new location.
 
 SaverFlags **FLAG_OMIT_EDITOR_PROPERTIES** = `8`
 
@@ -48,60 +49,60 @@ Do not save editor-specific metadata (identified by their `__editor` prefix).
 
 SaverFlags **FLAG_SAVE_BIG_ENDIAN** = `16`
 
-Save as big endian (see [FileAccess.big_endian](class_fileaccess.md#class-fileaccess-property-big-endian)).
+Save as big endian (see FileAccess.big_endian).
 
 SaverFlags **FLAG_COMPRESS** = `32`
 
-Compress the resource on save using [FileAccess.COMPRESSION_ZSTD](class_fileaccess.md#class-fileaccess-constant-compression-zstd). Only available for binary resource types.
+Compress the resource on save using FileAccess.COMPRESSION_ZSTD. Only available for binary resource types.
 
 SaverFlags **FLAG_REPLACE_SUBRESOURCE_PATHS** = `64`
 
-Take over the paths of the saved subresources (see [Resource.take_over_path()](class_resource.md#class-resource-method-take-over-path)).
+Take over the paths of the saved subresources (see Resource.take_over_path()).
 
 ---
 
 ## Method Descriptions
 
- **add_resource_format_saver**(format_saver: [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver), at_front: [bool](class_bool.md#class-bool) = false)
+void **add_resource_format_saver**(format_saver: ResourceFormatSaver, at_front: bool = false)
 
-Registers a new [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver). The ResourceSaver will use the ResourceFormatSaver as described in save().
+Registers a new ResourceFormatSaver. The ResourceSaver will use the ResourceFormatSaver as described in save().
 
-This method is performed implicitly for ResourceFormatSavers written in GDScript (see [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver) for more information).
+This method is performed implicitly for ResourceFormatSavers written in GDScript (see ResourceFormatSaver for more information).
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_recognized_extensions**(type: [Resource](class_resource.md#class-resource))
+PackedStringArray **get_recognized_extensions**(type: Resource)
 
 Returns the list of extensions available for saving a resource of a given type.
 
 ---
 
-[int](class_int.md#class-int) **get_resource_id_for_path**(path: [String](class_string.md#class-string), generate: [bool](class_bool.md#class-bool) = false)
+int **get_resource_id_for_path**(path: String, generate: bool = false)
 
-Returns the resource ID for the given path. If `generate` is `true`, a new resource ID will be generated if one for the path is not found. If `generate` is `false` and the path is not found, [ResourceUID.INVALID_ID](class_resourceuid.md#class-resourceuid-constant-invalid-id) is returned.
-
----
-
- **remove_resource_format_saver**(format_saver: [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver))
-
-Unregisters the given [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver).
+Returns the resource ID for the given path. If `generate` is `true`, a new resource ID will be generated if one for the path is not found. If `generate` is `false` and the path is not found, ResourceUID.INVALID_ID is returned.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **save**(resource: [Resource](class_resource.md#class-resource), path: [String](class_string.md#class-string) = "", flags: [SaverFlags] = 0)
+void **remove_resource_format_saver**(format_saver: ResourceFormatSaver)
 
-Saves a resource to disk to the given path, using a [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver) that recognizes the resource object. If `path` is empty, **ResourceSaver** will try to use [Resource.resource_path](class_resource.md#class-resource-property-resource-path).
+Unregisters the given ResourceFormatSaver.
+
+---
+
+Error **save**(resource: Resource, path: String = "", flags: BitField[SaverFlags] = 0)
+
+Saves a resource to disk to the given path, using a ResourceFormatSaver that recognizes the resource object. If `path` is empty, **ResourceSaver** will try to use Resource.resource_path.
 
 The `flags` bitmask can be specified to customize the save behavior.
 
-Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) on success.
+Returns @GlobalScope.OK on success.
 
 **Note:** When the project is running, any generated UID associated with the resource will not be saved as the required code is only executed in editor mode.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_uid**(resource: [String](class_string.md#class-string), uid: [int](class_int.md#class-int))
+Error **set_uid**(resource: String, uid: int)
 
-Sets the UID of the given `resource` path to `uid`. You can generate a new UID using [ResourceUID.create_id()](class_resourceuid.md#class-resourceuid-method-create-id).
+Sets the UID of the given `resource` path to `uid`. You can generate a new UID using ResourceUID.create_id().
 
 Since resources will normally get a UID automatically, this method is only useful in very specific cases.

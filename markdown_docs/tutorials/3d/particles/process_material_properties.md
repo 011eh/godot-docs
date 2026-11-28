@@ -2,6 +2,8 @@
 
 ![ParticleProcessMaterial properties](img/particle_minmaxcurve.webp)
 
+*Min, max, and curve properties*
+
 The properties in this material control how particles behave and change over their lifetime.
 A lot of them have `Min`, `Max`, and `Curve` values that allow you to fine-tune
 their behavior. The relationship between these values is this: When a particle is spawned,
@@ -13,31 +15,31 @@ complex behavior can be expressed this way.
 
 #### NOTE
 This page covers how to use ParticleProcessMaterial for 3D scenes specifically.
-For information on how to use it in a 2D Scene see [ParticleProcessMaterial 2D Usage](../../2d/particle_process_material_2d.md#doc-particle-process-material-2d).
+For information on how to use it in a 2D Scene see [ParticleProcessMaterial 2D Usage](../../2d/particle_process_material_2d.md).
 
 ## Time
 
 The `Lifetime Randomness` property controls how much randomness to apply to each particle's
 lifetime. A value of `0` means there is no randomness at all and all particles live for
-the same amount of time, set by the [Lifetime](properties.md#doc-3d-particles-properties-time) property. A value of `1` means
+the same amount of time, set by the [Lifetime](properties.md) property. A value of `1` means
 that a particle's lifetime is completely random within the range of [0.0, `Lifetime`].
 
 # Particle flags
 
 The `Align Y` property aligns each particle's Y-axis with its velocity. Enabling this
-property is the same as setting the [Transform Align](properties.md#doc-3d-particles-properties-draw) property to
+property is the same as setting the [Transform Align](properties.md) property to
 `Y to Velocity`.
 
 The `Rotate Y` property works with the properties in the Angle and
 Angular Velocity groups to control particle rotation. `Rotate Y`
 has to be enabled if you want to apply any rotation to particles. The exception to this
-is any particle that uses the [Standard Material](../standard_material_3d.md#doc-standard-material-3d)
+is any particle that uses the [Standard Material](../standard_material_3d.md)
 where the `Billboard` property is set to `Particle Billboard`. In that case, particles
 rotate even without `Rotate Y` enabled.
 
 When the `Disable Z` property is enabled, particles will not move along the Z-axis.
 Whether that is going to be the particle system's local Z-axis or the world Z-axis is
-determined by the [Local Coords](properties.md#doc-3d-particles-properties-draw) property.
+determined by the [Local Coords](properties.md) property.
 
 The `Damping as Friction` property changes the behavior of damping from a constant
 deceleration to a deceleration based on speed.
@@ -53,7 +55,13 @@ or `Box`, particles emit in a way that they fill out a sphere or a box shape eve
 You have full control over the size of these shapes. `Sphere Surface` works like `Sphere`,
 but instead of filling it out, all particles spawn on the sphere's surface.
 
-![Simple particle emission shapes](img/particle_shapes_simple.webp)![Ring-shaped particle system](img/particle_ring.webp)
+![Simple particle emission shapes](img/particle_shapes_simple.webp)
+
+*Particles emitting from a point (left), in a sphere (middle), and in a box (right)*
+
+![Ring-shaped particle system](img/particle_ring.webp)
+
+*A ring-shaped particle system*
 
 The `Ring` emission shape makes particles emit in the shape of a ring. You can control the ring's
 direction by changing the `Ring Axis` property. `Ring Height` controls the thickness
@@ -64,7 +72,7 @@ global Z-axis.
 
 In addition to these relatively simple shapes, you can select the `Points` or
 `Directed Points` option to create highly complex emission shapes. See the
-[Complex emission shapes](complex_shapes.md#doc-3d-particles-complex-shapes) section for a detailed
+[Complex emission shapes](complex_shapes.md) section for a detailed
 explanation of how to set these up.
 
 ## Angle
@@ -72,7 +80,7 @@ explanation of how to set these up.
 The `Angle` property controls a particle's starting rotation as described above.
 In order to have an actual effect on the particle, you have to enable one of two properties: Rotate Y
 rotates the particle around the particle system's Y-axis. The `Billboard` property in
-the [Standard Material](../standard_material_3d.md#doc-standard-material-3d), if it is set to `Particle Billboard`, rotates
+the [Standard Material](../standard_material_3d.md), if it is set to `Particle Billboard`, rotates
 the particle around the axis that points from the particle to the camera.
 
 ## Direction
@@ -88,6 +96,8 @@ air, a value of `(X=0,Y=1,Z=0)` would be a good starting point.
 
 ![Different values for particle direction](img/particle_direction.webp)
 
+*Different direction values: Y-axis only (left), equal values for X and Y (middle), X and Y with gravity enabled (right)*
+
 After setting a direction, you will notice that all particles move in the same direction in
 a straight line. The `Spread` property adds some variation and randomness to each particle's
 direction. The higher the value, the stronger the deviation from the original path. A value
@@ -95,6 +105,8 @@ of `0` means there is no spread at all while a value of `180` makes particles sh
 every direction. You could use this for something like pieces of debris during an explosion effect.
 
 ![Different values for particle spread](img/particle_spread.webp)
+
+*No spread (left), 45 degree angle (middle), full 180 degrees (right)*
 
 The `Flatness` property limits the spread along the Y-axis. A value of `0` means there
 is no limit and a value of `1` will eliminate all particle movement along the Y-axis. The
@@ -125,12 +137,14 @@ no particle will ever move at all if none of the other movement properties are s
 
 ![Different values for particle gravity](img/particle_gravity.webp)
 
+*Left: (X=0,Y=-9.8,Z=0), middle: (X=0,Y=9.8,Z=0), right: (X=4,Y=2,Z=0).*
+
 ## Angular velocity
 
 `Angular Velocity` controls a particle's speed of rotation as described above.
 You can reverse the direction by using negative numbers for `Velocity Min` or `Velocity Max`. Like the
 Angle property, the rotation will only be visible if the Rotate Y flag is set
-or the `Particle Billboard` mode is selected in the [Standard Material](../standard_material_3d.md#doc-standard-material-3d).
+or the `Particle Billboard` mode is selected in the [Standard Material](../standard_material_3d.md).
 
 #### NOTE
 The Damping property has no effect on the angular velocity.
@@ -144,6 +158,8 @@ Positive values will speed up the particle and make it move faster. Negative val
 down until it stops and starts moving in the other direction.
 
 ![Different values for particle linear acceleration](img/particle_accel_linear.webp)
+
+*Negative (top) and positive (bottom) linear acceleration*
 
 It's important to keep in mind that when we change acceleration, we're not changing the velocity
 directly, we're changing the *change* in velocity. A value of `0` on the acceleration curve
@@ -160,9 +176,13 @@ values make particles move away from the center.
 
 ![Different values for particle radial acceleration](img/particle_accel_radial.webp)
 
+*Negative (left) and positive (right) radial acceleration*
+
 ## Tangential acceleration
 
 ![Tangents on a circle](img/particle_tangent.webp)
+
+*Tangents on a circle*
 
 This property adds particle acceleration in the direction of the tangent to a circle on the particle
 system's XZ-plane with the origin at the system's center and a radius the distance between each
@@ -175,6 +195,8 @@ radius at the touch point. A circle on the particle system's XZ-plane is the cir
 when you look straight down at the particle system from above.
 
 ![Tangential acceleration from above](img/particle_accel_tangent.webp)
+
+*Tangential acceleration from above*
 
 `Tangential Accel` is always limited to that plane and never move particles along the system's Y-axis.
 A particle's location is enough to define such a circle where the distance to the system's center is
@@ -193,7 +215,7 @@ time it takes to bring particles to a complete halt.
 
 ## Attractor interaction
 
-If you want the particle system to interact with [particle attractors](attractors.md#doc-3d-particles-attractors),
+If you want the particle system to interact with [particle attractors](attractors.md),
 you have to check the `Enabled` property. When it is disabled, the particle system
 ignores all particle attractors.
 
@@ -204,17 +226,19 @@ ignores all particle attractors.
 `Scale` controls a particle's size as described above. You can set
 different values for `Scale Min` and `Scale Max` to randomize each particle's size. Negative values
 are not allowed, so you won't be able to flip particles with this property. If you emit particles as
-billboards, the `Keep Size` property on the [Standard Material](../standard_material_3d.md#doc-standard-material-3d)
+billboards, the `Keep Size` property on the [Standard Material](../standard_material_3d.md)
 in your draw passes has to be enabled for any scaling to have an effect.
 
 ## Color
 
 The `Color` property controls a particle's initial color. It will have an effect only after the
-`Use As Albedo` property in the `Vertex Color` group of the [Standard Material](../standard_material_3d.md#doc-standard-material-3d)
+`Use As Albedo` property in the `Vertex Color` group of the [Standard Material](../standard_material_3d.md)
 is enabled. This property is multiplied with color coming from the particle material's
 own `Color` or `Texture` property.
 
 ![Particle color ramp](img/particle_ramp.webp)
+
+*Setting up a color ramp*
 
 There are two `Ramp` properties in the `Color` group. These allow you to define a range of colors
 that are used to set the particle's color. The `Color Ramp` property changes a particle's color
@@ -247,10 +271,12 @@ limits the available colors to the closest neighbors of the original color.
 
 ![Different values for hue variation](img/particle_hue.webp)
 
+*Different values for hue variation, both times with blue as base color: 0.6 (left) and 0.1 (right)*
+
 ## Animation
 
 The `Animation` property group controls the behavior of sprite
-sheet animations in the particle's [Standard Material](../standard_material_3d.md#doc-standard-material-3d).
+sheet animations in the particle's [Standard Material](../standard_material_3d.md).
 The `Min`, `Max`, and `Curve` values work as described above.
 
 An animated sprite sheet is a texture that contains several smaller images aligned on a grid.
@@ -259,6 +285,9 @@ animation, like a flipbook. You can use them for animated particles like smoke o
 These are the steps to create an animated particle system:
 
 ![A sprite sheet](img/particle_sprite.webp)
+
+*An 8x8 animated smoke sprite sheet*
+
 1. Import a sprite sheet texture into the engine. If you don't have one at hand, you can download the [`high-res version of the example image`](img/particle_sprite_smoke.webp).
 2. Set up a particle system with at least one draw pass and assign a `Standard Material` to the mesh in that draw pass.
 3. Assign the sprite sheet to the `Texture` property in the `Albedo` group
@@ -275,6 +304,8 @@ You can add some variety by changing `Offset Min` and `Offset Max` to randomize
 the starting position.
 
 ![Animated particles](img/particle_animate.webp)
+
+*Three different particle systems using the same smoke sprite sheet*
 
 Depending on how many images your sprite sheet contains and for how long your
 particle is alive, the animation might not look smooth. The relationship between
@@ -300,6 +331,8 @@ to reach an acceptable framerate.
 
 ![Animated particles lifetimes](img/particle_animate_lifetime.webp)
 
+*The same particle system at different lifetimes: 1 second (left), 2 seconds (middle), 8 seconds (right)*
+
 Note that the GPUParticles3D node's **Fixed FPS** also affects animation
 playback. For smooth animation playback, it's recommended to set it to 0 so that
 the particle is simulated on every rendered frame. If this is not an option for
@@ -312,7 +345,7 @@ Turbulence adds noise to particle movement, creating interesting and lively patt
 Check the box next to the `Enabled` property to activate it. A number
 of new properties show up that control the movement speed, noise pattern and overall influence
 on the particle system. You can find a detailed explanation of these in the section on
-[particle turbulence](turbulence.md#doc-3d-particles-turbulence).
+[particle turbulence](turbulence.md).
 
 # Collision
 
@@ -328,17 +361,19 @@ place instead of sliding all the way to the bottom, like snow falling on a mount
 A high `Bounce` value will make particles bounce off surfaces they collide with,
 like rubber balls on a solid floor.
 
-If the `Use Scale` property is enabled, the [collision base size](properties.md#doc-3d-particles-properties-collision)
+If the `Use Scale` property is enabled, the [collision base size](properties.md)
 is multiplied by the particle's current scale. You can use this to
 make sure that the rendered size and the collision size match for particles
 with random scale or scale that varies over time.
 
-You can learn more about particle collisions in the [Collisions](collision.md#doc-3d-particles-collision)
+You can learn more about particle collisions in the [Collisions](collision.md)
 section in this manual.
 
 # Sub-emitter
 
 ![Sub-emitter modes](img/particle_sub_mode.webp)
+
+*The available sub-emitter modes*
 
 The `Mode` property controls how and when sub-emitters are spawned. Set it to `Disabled`
 and no sub-emitters will ever be spawned. Set it to `Constant` to make sub-emitters
@@ -352,13 +387,13 @@ environment. The `Amount At Collision` property controls how many sub-emitters w
 When the `Keep Velocity` property is enabled, the newly spawned sub-emitter starts off
 with the parent particle's velocity at the time the sub-emitter is created.
 
-See the [Sub-emitters](subemitters.md#doc-3d-particles-subemitters) section in this manual for a detailed explanation of how
+See the [Sub-emitters](subemitters.md) section in this manual for a detailed explanation of how
 to add a sub-emitter to a particle system.
 
 # Customizing the process material
 
 If you need to change or implement new behaviors in shader code, you can do so by converting
-the current ParticleProcessMaterial to a [ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial). Existing properties
+the current ParticleProcessMaterial to a ShaderMaterial. Existing properties
 are preserved by the conversion process. Features that are enabled will also affect
 what's present in the converted shader code.
 

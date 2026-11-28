@@ -1,6 +1,6 @@
 # VisualShaderNodeDerivativeFunc
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 Calculates a derivative within the visual shader graph.
 
@@ -10,10 +10,11 @@ This node is only available in `Fragment` and `Light` visual shaders.
 
 ## Properties
 
-| Function   | function   | `0`   |
-|-------------------------------------------------------------|-----------------------------------------------------------------------|-------|
-| OpType       | op_type     | `0`   |
-| Precision | precision | `0`   |
+| | | |
+|---|---|---|
+| Function | function | `0` |
+| OpType | op_type | `0` |
+| Precision | precision | `0` |
 
 ---
 
@@ -87,7 +88,7 @@ Represents the size of the Precision enum.
 
 Function **function** = `0`
 
--  **set_function**(value: Function)
+- void **set_function**(value: Function)
 - Function **get_function**()
 
 A derivative function type.
@@ -96,7 +97,7 @@ A derivative function type.
 
 OpType **op_type** = `0`
 
--  **set_op_type**(value: OpType)
+- void **set_op_type**(value: OpType)
 - OpType **get_op_type**()
 
 A type of operands and returned value.
@@ -105,7 +106,7 @@ A type of operands and returned value.
 
 Precision **precision** = `0`
 
--  **set_precision**(value: Precision)
+- void **set_precision**(value: Precision)
 - Precision **get_precision**()
 
 Sets the level of precision to use for the derivative function. When using the Compatibility renderer, this setting has no effect.

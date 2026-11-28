@@ -1,18 +1,18 @@
 # Resource
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [Animation](class_animation.md#class-animation), [AnimationLibrary](class_animationlibrary.md#class-animationlibrary), [AnimationNode](class_animationnode.md#class-animationnode), [AnimationNodeStateMachinePlayback](class_animationnodestatemachineplayback.md#class-animationnodestatemachineplayback), [AnimationNodeStateMachineTransition](class_animationnodestatemachinetransition.md#class-animationnodestatemachinetransition), [AudioBusLayout](class_audiobuslayout.md#class-audiobuslayout), [AudioEffect](class_audioeffect.md#class-audioeffect), [AudioStream](class_audiostream.md#class-audiostream), [BitMap](class_bitmap.md#class-bitmap), [BoneMap](class_bonemap.md#class-bonemap), [ButtonGroup](class_buttongroup.md#class-buttongroup), [CameraAttributes](class_cameraattributes.md#class-cameraattributes), [ColorPalette](class_colorpalette.md#class-colorpalette), [Compositor](class_compositor.md#class-compositor), [CompositorEffect](class_compositoreffect.md#class-compositoreffect), [CryptoKey](class_cryptokey.md#class-cryptokey), [Curve](class_curve.md#class-curve), [Curve2D](class_curve2d.md#class-curve2d), [Curve3D](class_curve3d.md#class-curve3d), [EditorNode3DGizmoPlugin](class_editornode3dgizmoplugin.md#class-editornode3dgizmoplugin), [EditorSettings](class_editorsettings.md#class-editorsettings), [Environment](class_environment.md#class-environment), [FoldableGroup](class_foldablegroup.md#class-foldablegroup), [Font](class_font.md#class-font), [GDExtension](class_gdextension.md#class-gdextension), [GLTFAccessor](class_gltfaccessor.md#class-gltfaccessor), [GLTFAnimation](class_gltfanimation.md#class-gltfanimation), [GLTFBufferView](class_gltfbufferview.md#class-gltfbufferview), [GLTFCamera](class_gltfcamera.md#class-gltfcamera), [GLTFDocument](class_gltfdocument.md#class-gltfdocument), [GLTFDocumentExtension](class_gltfdocumentextension.md#class-gltfdocumentextension), [GLTFLight](class_gltflight.md#class-gltflight), [GLTFMesh](class_gltfmesh.md#class-gltfmesh), [GLTFNode](class_gltfnode.md#class-gltfnode), [GLTFPhysicsBody](class_gltfphysicsbody.md#class-gltfphysicsbody), [GLTFPhysicsShape](class_gltfphysicsshape.md#class-gltfphysicsshape), [GLTFSkeleton](class_gltfskeleton.md#class-gltfskeleton), [GLTFSkin](class_gltfskin.md#class-gltfskin), [GLTFSpecGloss](class_gltfspecgloss.md#class-gltfspecgloss), [GLTFState](class_gltfstate.md#class-gltfstate), [GLTFTexture](class_gltftexture.md#class-gltftexture), [GLTFTextureSampler](class_gltftexturesampler.md#class-gltftexturesampler), [Gradient](class_gradient.md#class-gradient), [Image](class_image.md#class-image), [ImporterMesh](class_importermesh.md#class-importermesh), [InputEvent](class_inputevent.md#class-inputevent), [JointLimitation3D](class_jointlimitation3d.md#class-jointlimitation3d), [JSON](class_json.md#class-json), [LabelSettings](class_labelsettings.md#class-labelsettings), [LightmapGIData](class_lightmapgidata.md#class-lightmapgidata), [Material](class_material.md#class-material), [Mesh](class_mesh.md#class-mesh), [MeshLibrary](class_meshlibrary.md#class-meshlibrary), [MissingResource](class_missingresource.md#class-missingresource), [MultiMesh](class_multimesh.md#class-multimesh), [NavigationMesh](class_navigationmesh.md#class-navigationmesh), [NavigationMeshSourceGeometryData2D](class_navigationmeshsourcegeometrydata2d.md#class-navigationmeshsourcegeometrydata2d), [NavigationMeshSourceGeometryData3D](class_navigationmeshsourcegeometrydata3d.md#class-navigationmeshsourcegeometrydata3d), [NavigationPolygon](class_navigationpolygon.md#class-navigationpolygon), [Noise](class_noise.md#class-noise), [Occluder3D](class_occluder3d.md#class-occluder3d), [OccluderPolygon2D](class_occluderpolygon2d.md#class-occluderpolygon2d), [OggPacketSequence](class_oggpacketsequence.md#class-oggpacketsequence), [OpenXRAction](class_openxraction.md#class-openxraction), [OpenXRActionMap](class_openxractionmap.md#class-openxractionmap), [OpenXRActionSet](class_openxractionset.md#class-openxractionset), [OpenXRBindingModifier](class_openxrbindingmodifier.md#class-openxrbindingmodifier), [OpenXRHapticBase](class_openxrhapticbase.md#class-openxrhapticbase), [OpenXRInteractionProfile](class_openxrinteractionprofile.md#class-openxrinteractionprofile), [OpenXRIPBinding](class_openxripbinding.md#class-openxripbinding), [PackedDataContainer](class_packeddatacontainer.md#class-packeddatacontainer), [PackedScene](class_packedscene.md#class-packedscene), [PhysicsMaterial](class_physicsmaterial.md#class-physicsmaterial), [PolygonPathFinder](class_polygonpathfinder.md#class-polygonpathfinder), [RDShaderFile](class_rdshaderfile.md#class-rdshaderfile), [RDShaderSPIRV](class_rdshaderspirv.md#class-rdshaderspirv), [RichTextEffect](class_richtexteffect.md#class-richtexteffect), [SceneReplicationConfig](class_scenereplicationconfig.md#class-scenereplicationconfig), [Script](class_script.md#class-script), [Shader](class_shader.md#class-shader), [ShaderInclude](class_shaderinclude.md#class-shaderinclude), [Shape2D](class_shape2d.md#class-shape2d), [Shape3D](class_shape3d.md#class-shape3d), [Shortcut](class_shortcut.md#class-shortcut), [SkeletonModification2D](class_skeletonmodification2d.md#class-skeletonmodification2d), [SkeletonModificationStack2D](class_skeletonmodificationstack2d.md#class-skeletonmodificationstack2d), [SkeletonProfile](class_skeletonprofile.md#class-skeletonprofile), [Skin](class_skin.md#class-skin), [Sky](class_sky.md#class-sky), [SpriteFrames](class_spriteframes.md#class-spriteframes), [StyleBox](class_stylebox.md#class-stylebox), [SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter), [Texture](class_texture.md#class-texture), [Theme](class_theme.md#class-theme), [TileMapPattern](class_tilemappattern.md#class-tilemappattern), [TileSet](class_tileset.md#class-tileset), [TileSetSource](class_tilesetsource.md#class-tilesetsource), [Translation](class_translation.md#class-translation), [VideoStream](class_videostream.md#class-videostream), [VideoStreamPlayback](class_videostreamplayback.md#class-videostreamplayback), [VisualShaderNode](class_visualshadernode.md#class-visualshadernode), [VoxelGIData](class_voxelgidata.md#class-voxelgidata), [World2D](class_world2d.md#class-world2d), [World3D](class_world3d.md#class-world3d), [X509Certificate](class_x509certificate.md#class-x509certificate)
+**Inherited By:** Animation, AnimationLibrary, AnimationNode, AnimationNodeStateMachinePlayback, AnimationNodeStateMachineTransition, AudioBusLayout, AudioEffect, AudioStream, BitMap, BoneMap, ButtonGroup, CameraAttributes, ColorPalette, Compositor, CompositorEffect, CryptoKey, Curve, Curve2D, Curve3D, EditorNode3DGizmoPlugin, EditorSettings, Environment, FoldableGroup, Font, GDExtension, GLTFAccessor, GLTFAnimation, GLTFBufferView, GLTFCamera, GLTFDocument, GLTFDocumentExtension, GLTFLight, GLTFMesh, GLTFNode, GLTFPhysicsBody, GLTFPhysicsShape, GLTFSkeleton, GLTFSkin, GLTFSpecGloss, GLTFState, GLTFTexture, GLTFTextureSampler, Gradient, Image, ImporterMesh, InputEvent, JointLimitation3D, JSON, LabelSettings, LightmapGIData, Material, Mesh, MeshLibrary, MissingResource, MultiMesh, NavigationMesh, NavigationMeshSourceGeometryData2D, NavigationMeshSourceGeometryData3D, NavigationPolygon, Noise, Occluder3D, OccluderPolygon2D, OggPacketSequence, OpenXRAction, OpenXRActionMap, OpenXRActionSet, OpenXRBindingModifier, OpenXRHapticBase, OpenXRInteractionProfile, OpenXRIPBinding, PackedDataContainer, PackedScene, PhysicsMaterial, PolygonPathFinder, RDShaderFile, RDShaderSPIRV, RichTextEffect, SceneReplicationConfig, Script, Shader, ShaderInclude, Shape2D, Shape3D, Shortcut, SkeletonModification2D, SkeletonModificationStack2D, SkeletonProfile, Skin, Sky, SpriteFrames, StyleBox, SyntaxHighlighter, Texture, Theme, TileMapPattern, TileSet, TileSetSource, Translation, VideoStream, VideoStreamPlayback, VisualShaderNode, VoxelGIData, World2D, World3D, X509Certificate
 
 Base class for serializable objects.
 
 ## Description
 
-Resource is the base class for all Godot-specific resource types, serving primarily as data containers. Since they inherit from [RefCounted](class_refcounted.md#class-refcounted), resources are reference-counted and freed when no longer in use. They can also be nested within other resources, and saved on disk. [PackedScene](class_packedscene.md#class-packedscene), one of the most common [Object](class_object.md#class-object)s in a Godot project, is also a resource, uniquely capable of storing and instantiating the [Node](class_node.md#class-node)s it contains as many times as desired.
+Resource is the base class for all Godot-specific resource types, serving primarily as data containers. Since they inherit from RefCounted, resources are reference-counted and freed when no longer in use. They can also be nested within other resources, and saved on disk. PackedScene, one of the most common Objects in a Godot project, is also a resource, uniquely capable of storing and instantiating the Nodes it contains as many times as desired.
 
-In GDScript, resources can loaded from disk by their resource_path using [@GDScript.load()](class_@gdscript.md#class-gdscript-method-load) or [@GDScript.preload()](class_@gdscript.md#class-gdscript-method-preload).
+In GDScript, resources can loaded from disk by their resource_path using @GDScript.load() or @GDScript.preload().
 
-The engine keeps a global cache of all loaded resources, referenced by paths (see [ResourceLoader.has_cached()](class_resourceloader.md#class-resourceloader-method-has-cached)). A resource will be cached when loaded for the first time and removed from cache once all references are released. When a resource is cached, subsequent loads using its path will return the cached reference.
+The engine keeps a global cache of all loaded resources, referenced by paths (see ResourceLoader.has_cached()). A resource will be cached when loaded for the first time and removed from cache once all references are released. When a resource is cached, subsequent loads using its path will return the cached reference.
 
 **Note:** In C#, resources will not be freed instantly after they are no longer in use. Instead, garbage collection will run periodically and will free resources that are no longer in use. This means that unused resources will remain in memory for a while before being removed.
 
@@ -23,33 +23,35 @@ The engine keeps a global cache of all loaded resources, referenced by paths (se
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)       | resource_local_to_scene   | `false`   |
-|----------------------------------------|-------------------------------------------------------------------------------|-----------|
-| [String](class_string.md#class-string) | resource_name                       | `""`      |
-| [String](class_string.md#class-string) | resource_path                       | `""`      |
-| [String](class_string.md#class-string) | resource_scene_unique_id |           |
+| | | |
+|---|---|---|
+| bool | resource_local_to_scene | `false` |
+| String | resource_name | `""` |
+| String | resource_path | `""` |
+| String | resource_scene_unique_id | |
 
 ## Methods
 
-| [RID](class_rid.md#class-rid)                         | \_get_rid()                                                                                               |
-|-------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                       | \_reset_state()                                                                                       |
-|                                                       | \_set_path_cache(path: [String](class_string.md#class-string))                                     |
-|                                                       | \_setup_local_to_scene()                                                                     |
-| [Error](class_@globalscope.md#enum-globalscope-error) | copy_from_resource(resource: Resource)                                              |
-| Resource                           | duplicate(deep: [bool](class_bool.md#class-bool) = false)                                                       |
-| Resource                           | duplicate_deep(deep_subresources_mode: DeepDuplicateMode = 1)          |
-|                                                       | emit_changed()                                                                                               |
-| [String](class_string.md#class-string)                | generate_scene_unique_id()                                                                       |
-| [String](class_string.md#class-string)                | get_id_for_path(path: [String](class_string.md#class-string))                                             |
-| [Node](class_node.md#class-node)                      | get_local_scene()                                                                                         |
-| [RID](class_rid.md#class-rid)                         | get_rid()                                                                                                         |
-| [bool](class_bool.md#class-bool)                      | is_built_in()                                                                                                 |
-|                                                       | reset_state()                                                                                                 |
-|                                                       | set_id_for_path(path: [String](class_string.md#class-string), id: [String](class_string.md#class-string)) |
-|                                                       | set_path_cache(path: [String](class_string.md#class-string))                                               |
-|                                                       | setup_local_to_scene()                                                                               |
-|                                                       | take_over_path(path: [String](class_string.md#class-string))                                               |
+| | |
+|---|---|
+| RID | \_get_rid() virtual const |
+| void | \_reset_state() virtual |
+| void | \_set_path_cache(path: String) virtual const |
+| void | \_setup_local_to_scene() virtual |
+| Error | copy_from_resource(resource: Resource) |
+| Resource | duplicate(deep: bool = false) const |
+| Resource | duplicate_deep(deep_subresources_mode: DeepDuplicateMode = 1) const |
+| void | emit_changed() |
+| String | generate_scene_unique_id() static |
+| String | get_id_for_path(path: String) const |
+| Node | get_local_scene() const |
+| RID | get_rid() const |
+| bool | is_built_in() const |
+| void | reset_state() |
+| void | set_id_for_path(path: String, id: String) |
+| void | set_path_cache(path: String) |
+| void | setup_local_to_scene() |
+| void | take_over_path(path: String) |
 
 ---
 
@@ -91,21 +93,21 @@ Every subresource found will be duplicated, even if it has a non-local path. In 
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **resource_local_to_scene** = `false`
+bool **resource_local_to_scene** = `false`
 
--  **set_local_to_scene**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_local_to_scene**()
+- void **set_local_to_scene**(value: bool)
+- bool **is_local_to_scene**()
 
-If `true`, the resource is duplicated for each instance of all scenes using it. At run-time, the resource can be modified in one scene without affecting other instances (see [PackedScene.instantiate()](class_packedscene.md#class-packedscene-method-instantiate)).
+If `true`, the resource is duplicated for each instance of all scenes using it. At run-time, the resource can be modified in one scene without affecting other instances (see PackedScene.instantiate()).
 
 **Note:** Changing this property at run-time has no effect on already created duplicate resources.
 
 ---
 
-[String](class_string.md#class-string) **resource_name** = `""`
+String **resource_name** = `""`
 
--  **set_name**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_name**()
+- void **set_name**(value: String)
+- String **get_name**()
 
 An optional name for this resource. When defined, its value is displayed to represent the resource in the Inspector dock. For built-in scripts, the name is displayed as part of the tab name in the script editor.
 
@@ -113,25 +115,25 @@ An optional name for this resource. When defined, its value is displayed to repr
 
 ---
 
-[String](class_string.md#class-string) **resource_path** = `""`
+String **resource_path** = `""`
 
--  **set_path**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_path**()
+- void **set_path**(value: String)
+- String **get_path**()
 
-The unique path to this resource. If it has been saved to disk, the value will be its filepath. If the resource is exclusively contained within a scene, the value will be the [PackedScene](class_packedscene.md#class-packedscene)'s filepath, followed by a unique identifier.
+The unique path to this resource. If it has been saved to disk, the value will be its filepath. If the resource is exclusively contained within a scene, the value will be the PackedScene's filepath, followed by a unique identifier.
 
 **Note:** Setting this property manually may fail if a resource with the same path has already been previously loaded. If necessary, use take_over_path().
 
 ---
 
-[String](class_string.md#class-string) **resource_scene_unique_id**
+String **resource_scene_unique_id**
 
--  **set_scene_unique_id**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_scene_unique_id**()
+- void **set_scene_unique_id**(value: String)
+- String **get_scene_unique_id**()
 
-A unique identifier relative to this resource's scene. If left empty, the ID is automatically generated when this resource is saved inside a [PackedScene](class_packedscene.md#class-packedscene). If the resource is not inside a scene, this property is empty by default.
+A unique identifier relative to this resource's scene. If left empty, the ID is automatically generated when this resource is saved inside a PackedScene. If the resource is not inside a scene, this property is empty by default.
 
-**Note:** When the [PackedScene](class_packedscene.md#class-packedscene) is saved, if multiple resources in the same scene use the same ID, only the earliest resource in the scene hierarchy keeps the original ID. The other resources are assigned new IDs from generate_scene_unique_id().
+**Note:** When the PackedScene is saved, if multiple resources in the same scene use the same ID, only the earliest resource in the scene hierarchy keeps the original ID. The other resources are assigned new IDs from generate_scene_unique_id().
 
 **Note:** Setting this property does not emit the changed signal.
 
@@ -141,27 +143,27 @@ A unique identifier relative to this resource's scene. If left empty, the ID is 
 
 ## Method Descriptions
 
-[RID](class_rid.md#class-rid) **\_get_rid**()
+RID **\_get_rid**() virtual const
 
-Override this method to return a custom [RID](class_rid.md#class-rid) when get_rid() is called.
-
----
-
- **\_reset_state**()
-
-For resources that store state in non-exported properties, such as via [Object._validate_property()](class_object.md#class-object-private-method-validate-property) or [Object._get_property_list()](class_object.md#class-object-private-method-get-property-list), this method must be implemented to clear them.
+Override this method to return a custom RID when get_rid() is called.
 
 ---
 
- **\_set_path_cache**(path: [String](class_string.md#class-string))
+void **\_reset_state**() virtual
+
+For resources that store state in non-exported properties, such as via Object._validate_property() or Object._get_property_list(), this method must be implemented to clear them.
+
+---
+
+void **\_set_path_cache**(path: String) virtual const
 
 Override this method to execute additional logic after set_path_cache() is called on this object.
 
 ---
 
- **\_setup_local_to_scene**()
+void **\_setup_local_to_scene**() virtual
 
-Override this method to customize the newly duplicated resource created from [PackedScene.instantiate()](class_packedscene.md#class-packedscene-method-instantiate), if the original's resource_local_to_scene is set to `true`.
+Override this method to customize the newly duplicated resource created from PackedScene.instantiate(), if the original's resource_local_to_scene is set to `true`.
 
 **Example:** Set a random `damage` value to every local resource from an instantiated scene:
 
@@ -176,42 +178,42 @@ func _setup_local_to_scene():
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **copy_from_resource**(resource: Resource)
+Error **copy_from_resource**(resource: Resource)
 
 Copies the data from `resource` into this resource. Both resources must share the same class.
 
 ---
 
-Resource **duplicate**(deep: [bool](class_bool.md#class-bool) = false)
+Resource **duplicate**(deep: bool = false) const
 
-Duplicates this resource, returning a new resource with its `export`ed or [@GlobalScope.PROPERTY_USAGE_STORAGE](class_@globalscope.md#class-globalscope-constant-property-usage-storage) properties copied from the original.
+Duplicates this resource, returning a new resource with its `export`ed or @GlobalScope.PROPERTY_USAGE_STORAGE properties copied from the original.
 
-If `deep` is `false`, a **shallow** copy is returned: nested [Array](class_array.md#class-array), [Dictionary](class_dictionary.md#class-dictionary), and **Resource** properties are not duplicated and are shared with the original resource.
+If `deep` is `false`, a **shallow** copy is returned: nested Array, Dictionary, and **Resource** properties are not duplicated and are shared with the original resource.
 
 If `deep` is `true`, a **deep** copy is returned: all nested arrays, dictionaries, and packed arrays are also duplicated (recursively). Any **Resource** found inside will only be duplicated if it's local, like DEEP_DUPLICATE_INTERNAL used with duplicate_deep().
 
 The following exceptions apply:
 
-- Subresource properties with the [@GlobalScope.PROPERTY_USAGE_ALWAYS_DUPLICATE](class_@globalscope.md#class-globalscope-constant-property-usage-always-duplicate) flag are always duplicated (recursively or not, depending on `deep`).
-- Subresource properties with the [@GlobalScope.PROPERTY_USAGE_NEVER_DUPLICATE](class_@globalscope.md#class-globalscope-constant-property-usage-never-duplicate) flag are never duplicated.
+- Subresource properties with the @GlobalScope.PROPERTY_USAGE_ALWAYS_DUPLICATE flag are always duplicated (recursively or not, depending on `deep`).
+- Subresource properties with the @GlobalScope.PROPERTY_USAGE_NEVER_DUPLICATE flag are never duplicated.
 
-**Note:** For custom resources, this method will fail if [Object._init()](class_object.md#class-object-private-method-init) has been defined with required parameters.
+**Note:** For custom resources, this method will fail if Object._init() has been defined with required parameters.
 
 **Note:** When duplicating with `deep` set to `true`, each resource found, including the one on which this method is called, will be only duplicated once and referenced as many times as needed in the duplicate. For instance, if you are duplicating resource A that happens to have resource B referenced twice, you'll get a new resource A' referencing a new resource B' twice.
 
 ---
 
-Resource **duplicate_deep**(deep_subresources_mode: DeepDuplicateMode = 1)
+Resource **duplicate_deep**(deep_subresources_mode: DeepDuplicateMode = 1) const
 
 Duplicates this resource, deeply, like duplicate() when passing `true`, with extra control over how subresources are handled.
 
 ---
 
- **emit_changed**()
+void **emit_changed**()
 
 Emits the changed signal. This method is called automatically for some built-in resources.
 
-**Note:** For custom resources, it's recommended to call this method whenever a meaningful change occurs, such as a modified property. This ensures that custom [Object](class_object.md#class-object)s depending on the resource are properly updated.
+**Note:** For custom resources, it's recommended to call this method whenever a meaningful change occurs, such as a modified property. This ensures that custom Objects depending on the resource are properly updated.
 
 ```gdscript
 var damage:
@@ -223,66 +225,66 @@ var damage:
 
 ---
 
-[String](class_string.md#class-string) **generate_scene_unique_id**()
+String **generate_scene_unique_id**() static
 
-Generates a unique identifier for a resource to be contained inside a [PackedScene](class_packedscene.md#class-packedscene), based on the current date, time, and a random value. The returned string is only composed of letters (`a` to `y`) and numbers (`0` to `8`). See also resource_scene_unique_id.
+Generates a unique identifier for a resource to be contained inside a PackedScene, based on the current date, time, and a random value. The returned string is only composed of letters (`a` to `y`) and numbers (`0` to `8`). See also resource_scene_unique_id.
 
 ---
 
-[String](class_string.md#class-string) **get_id_for_path**(path: [String](class_string.md#class-string))
+String **get_id_for_path**(path: String) const
 
-From the internal cache for scene-unique IDs, returns the ID of this resource for the scene at `path`. If there is no entry, an empty string is returned. Useful to keep scene-unique IDs the same when implementing a VCS-friendly custom resource format by extending [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) and [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver).
+From the internal cache for scene-unique IDs, returns the ID of this resource for the scene at `path`. If there is no entry, an empty string is returned. Useful to keep scene-unique IDs the same when implementing a VCS-friendly custom resource format by extending ResourceFormatLoader and ResourceFormatSaver.
 
 **Note:** This method is only implemented when running in an editor context. At runtime, it returns an empty string.
 
 ---
 
-[Node](class_node.md#class-node) **get_local_scene**()
+Node **get_local_scene**() const
 
-If resource_local_to_scene is set to `true` and the resource has been loaded from a [PackedScene](class_packedscene.md#class-packedscene) instantiation, returns the root [Node](class_node.md#class-node) of the scene where this resource is used. Otherwise, returns `null`.
-
----
-
-[RID](class_rid.md#class-rid) **get_rid**()
-
-Returns the [RID](class_rid.md#class-rid) of this resource (or an empty RID). Many resources (such as [Texture2D](class_texture2d.md#class-texture2d), [Mesh](class_mesh.md#class-mesh), and so on) are high-level abstractions of resources stored in a specialized server ([DisplayServer](class_displayserver.md#class-displayserver), [RenderingServer](class_renderingserver.md#class-renderingserver), etc.), so this function will return the original [RID](class_rid.md#class-rid).
+If resource_local_to_scene is set to `true` and the resource has been loaded from a PackedScene instantiation, returns the root Node of the scene where this resource is used. Otherwise, returns `null`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_built_in**()
+RID **get_rid**() const
+
+Returns the RID of this resource (or an empty RID). Many resources (such as Texture2D, Mesh, and so on) are high-level abstractions of resources stored in a specialized server (DisplayServer, RenderingServer, etc.), so this function will return the original RID.
+
+---
+
+bool **is_built_in**() const
 
 Returns `true` if the resource is saved on disk as a part of another resource's file.
 
 ---
 
- **reset_state**()
+void **reset_state**()
 
-Makes the resource clear its non-exported properties. See also \_reset_state(). Useful when implementing a custom resource format by extending [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) and [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver).
+Makes the resource clear its non-exported properties. See also \_reset_state(). Useful when implementing a custom resource format by extending ResourceFormatLoader and ResourceFormatSaver.
 
 ---
 
- **set_id_for_path**(path: [String](class_string.md#class-string), id: [String](class_string.md#class-string))
+void **set_id_for_path**(path: String, id: String)
 
-In the internal cache for scene-unique IDs, sets the ID of this resource to `id` for the scene at `path`. If `id` is empty, the cache entry for `path` is cleared. Useful to keep scene-unique IDs the same when implementing a VCS-friendly custom resource format by extending [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) and [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver).
+In the internal cache for scene-unique IDs, sets the ID of this resource to `id` for the scene at `path`. If `id` is empty, the cache entry for `path` is cleared. Useful to keep scene-unique IDs the same when implementing a VCS-friendly custom resource format by extending ResourceFormatLoader and ResourceFormatSaver.
 
 **Note:** This method is only implemented when running in an editor context.
 
 ---
 
- **set_path_cache**(path: [String](class_string.md#class-string))
+void **set_path_cache**(path: String)
 
-Sets the resource's path to `path` without involving the resource cache. Useful for handling [CacheMode](class_resourceformatloader.md#enum-resourceformatloader-cachemode) values when implementing a custom resource format by extending [ResourceFormatLoader](class_resourceformatloader.md#class-resourceformatloader) and [ResourceFormatSaver](class_resourceformatsaver.md#class-resourceformatsaver).
+Sets the resource's path to `path` without involving the resource cache. Useful for handling CacheMode values when implementing a custom resource format by extending ResourceFormatLoader and ResourceFormatSaver.
 
 ---
 
- **setup_local_to_scene**()
+void **setup_local_to_scene**()
 
 **Deprecated:** This method should only be called internally.
 
-Calls \_setup_local_to_scene(). If resource_local_to_scene is set to `true`, this method is automatically called from [PackedScene.instantiate()](class_packedscene.md#class-packedscene-method-instantiate) by the newly duplicated resource within the scene instance.
+Calls \_setup_local_to_scene(). If resource_local_to_scene is set to `true`, this method is automatically called from PackedScene.instantiate() by the newly duplicated resource within the scene instance.
 
 ---
 
- **take_over_path**(path: [String](class_string.md#class-string))
+void **take_over_path**(path: String)
 
 Sets the resource_path to `path`, potentially overriding an existing cache entry for this path. Further attempts to load an overridden resource by path will instead return this resource.

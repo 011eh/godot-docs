@@ -1,17 +1,18 @@
 # VisualShaderNodeRemap
 
-**Inherits:** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A visual shader node for remap function.
 
 ## Description
 
-Remap will transform the input range into output range, e.g. you can change a `0..1` value to `-2..2` etc. See [@GlobalScope.remap()](class_@globalscope.md#class-globalscope-method-remap) for more details.
+Remap will transform the input range into output range, e.g. you can change a `0..1` value to `-2..2` etc. See @GlobalScope.remap() for more details.
 
 ## Properties
 
-| OpType   | op_type   | `0`   |
-|------------------------------------------------|------------------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| OpType | op_type | `0` |
 
 ---
 
@@ -57,7 +58,7 @@ Represents the size of the OpType enum.
 
 OpType **op_type** = `0`
 
--  **set_op_type**(value: OpType)
+- void **set_op_type**(value: OpType)
 - OpType **get_op_type**()
 
 There is currently no description for this property. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!

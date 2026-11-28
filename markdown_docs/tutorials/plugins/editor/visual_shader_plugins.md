@@ -1,6 +1,6 @@
 # Visual Shader plugins
 
-Visual Shader plugins are used to create custom [VisualShader](../../../classes/class_visualshader.md#class-visualshader) nodes
+Visual Shader plugins are used to create custom VisualShader nodes
 in GDScript.
 
 The creation process is different from usual editor plugins. You do not need to
@@ -11,19 +11,19 @@ file and it will be ready to use, provided the custom node is registered with
 This short tutorial will explain how to make a Perlin-3D noise node (original
 code from this [GPU noise shaders plugin](https://github.com/curly-brace/Godot-3.0-Noise-Shaders/blob/master/assets/gpu_noise_shaders/classic_perlin3d.tres).
 
-Create a Sprite2D and assign a [ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial) to its material slot:
+Create a Sprite2D and assign a ShaderMaterial to its material slot:
 
-![image](img/visual_shader_plugins_start.png)
+![](img/visual_shader_plugins_start.png)
 
-Assign [VisualShader](../../../classes/class_visualshader.md#class-visualshader) to the shader slot of the material:
+Assign VisualShader to the shader slot of the material:
 
-![image](img/visual_shader_plugins_start2.png)
+![](img/visual_shader_plugins_start2.png)
 
 Don't forget to change its mode to "CanvasItem" (if you are using a Sprite2D):
 
-![image](img/visual_shader_plugins_start3.png)
+![](img/visual_shader_plugins_start3.png)
 
-Create a script which derives from [VisualShaderNodeCustom](../../../classes/class_visualshadernodecustom.md#class-visualshadernodecustom). This is
+Create a script which derives from VisualShaderNodeCustom. This is
 all you need to initialize your plugin.
 
 ```gdscript
@@ -196,10 +196,10 @@ func _get_code(input_vars, output_vars, mode, type):
 
 Save it and open the Visual Shader. You should see your new node type within the member's dialog under the Addons category (if you can't see your new node, try restarting the editor):
 
-![image](img/visual_shader_plugins_result1.png)
+![](img/visual_shader_plugins_result1.png)
 
 Place it on a graph and connect the required ports:
 
-![image](img/visual_shader_plugins_result2.png)
+![](img/visual_shader_plugins_result2.png)
 
 That is everything you need to do, as you can see it is easy to create your own custom VisualShader nodes!

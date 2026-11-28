@@ -20,7 +20,7 @@ of pseudorandom number generators.
 ## Global scope versus RandomNumberGenerator class
 
 Godot exposes two ways to generate random numbers: via *global scope* methods or
-using the [RandomNumberGenerator](../../classes/class_randomnumbergenerator.md#class-randomnumbergenerator) class.
+using the RandomNumberGenerator class.
 
 Global scope methods are easier to set up, but they don't offer as much control.
 
@@ -39,7 +39,7 @@ the project starts. This means you don't need to call `randomize()` in
 However, you can still use `randomize()` if you want to use a specific
 seed number, or generate it using a different method.
 
-In global scope, you can find a [randomize()](../../classes/class_@globalscope.md#class-globalscope-method-randomize) method. **This method should be called only
+In global scope, you can find a randomize() method. **This method should be called only
 once when your project starts to initialize the random seed.** Calling it
 multiple times is unnecessary and may impact performance negatively.
 
@@ -61,7 +61,7 @@ public override void _Ready()
 }
 ```
 
-You can also set a fixed random seed instead using [seed()](../../classes/class_@globalscope.md#class-globalscope-method-seed). Doing so will give you *deterministic* results
+You can also set a fixed random seed instead using seed(). Doing so will give you *deterministic* results
 across runs:
 
 GDScript
@@ -106,7 +106,7 @@ random.Randomize();
 Let's look at some of the most commonly used functions and methods to generate
 random numbers in Godot.
 
-The function [randi()](../../classes/class_@globalscope.md#class-globalscope-method-randi) returns a random
+The function randi() returns a random
 number between `0` and `2^32 - 1`. Since the maximum value is huge, you most
 likely want to use the modulo operator (`%`) to bound the result between 0 and
 the denominator:
@@ -131,12 +131,12 @@ GD.Print(GD.Randi() % 50);
 GD.Print(GD.Randi() % 51 + 10);
 ```
 
-[randf()](../../classes/class_@globalscope.md#class-globalscope-method-randf) returns a random floating-point
+randf() returns a random floating-point
 number between 0 and 1. This is useful to implement a
 Weighted random probability system, among
 other things.
 
-[randfn()](../../classes/class_@globalscope.md#class-globalscope-method-randfn) returns a random
+randfn() returns a random
 floating-point number following a [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution). This means the returned
 value is more likely to be around the mean (0.0 by default),
 varying by the deviation (1.0 by default):
@@ -155,7 +155,7 @@ C#
 GD.Print(GD.Randfn(0.0, 1.0));
 ```
 
-[randf_range()](../../classes/class_@globalscope.md#class-globalscope-method-randf-range) takes two arguments
+randf_range() takes two arguments
 `from` and `to`, and returns a random floating-point number between `from`
 and `to`:
 
@@ -173,7 +173,7 @@ C#
 GD.Print(GD.RandRange(-4.0, 6.5));
 ```
 
-[randi_range()](../../classes/class_@globalscope.md#class-globalscope-method-randi-range) takes two arguments `from`
+randi_range() takes two arguments `from`
 and `to`, and returns a random integer between `from` and `to`:
 
 GDScript
@@ -193,7 +193,7 @@ GD.Print(GD.RandRange(-10, 10));
 ## Get a random array element
 
 We can use random integer generation to get a random element from an array,
-or use the [Array.pick_random](../../classes/class_array.md#class-array-method-pick-random) method
+or use the Array.pick_random method
 to do it for us:
 
 GDScript
@@ -251,7 +251,7 @@ public string GetFruit()
 
 To prevent the same fruit from being picked more than once in a row, we can add
 more logic to the above method. In this case, we can't use
-[Array.pick_random](../../classes/class_array.md#class-array-method-pick-random) since it lacks a way to
+Array.pick_random since it lacks a way to
 prevent repetition:
 
 GDScript
@@ -374,7 +374,7 @@ public Godot.Collections.Dictionary<string, int> GetMetal()
 
 ## Weighted random probability
 
-The [randf()](../../classes/class_@globalscope.md#class-globalscope-method-randf) method returns a
+The randf() method returns a
 floating-point number between 0.0 and 1.0. We can use this to create a
 "weighted" probability where different outcomes have different likelihoods:
 
@@ -434,7 +434,7 @@ public string GetItemRarity()
 ```
 
 You can also get a weighted random *index* using the
-[rand_weighted()](../../classes/class_randomnumbergenerator.md#class-randomnumbergenerator-method-rand-weighted) method
+rand_weighted() method
 on a RandomNumberGenerator instance. This returns a random integer
 between 0 and the size of the array that is passed as a parameter. Each value in the
 array is a floating-point number that represents the *relative* likelihood that it
@@ -565,7 +565,7 @@ time, or anything else.
 
 To achieve this, you can use random *noise* functions. Noise functions are
 especially popular in procedural generation to generate realistic-looking
-terrain. Godot provides [FastNoiseLite](../../classes/class_fastnoiselite.md#class-fastnoiselite) for this, which supports
+terrain. Godot provides FastNoiseLite for this, which supports
 1D, 2D and 3D noise. Here's an example with 1D noise:
 
 GDScript
@@ -613,15 +613,15 @@ So far, the approaches mentioned above are **not** suitable for
 for games, but this is not sufficient for scenarios where encryption,
 authentication or signing is involved.
 
-Godot offers a [Crypto](../../classes/class_crypto.md#class-crypto) class for this. This class can perform
+Godot offers a Crypto class for this. This class can perform
 asymmetric key encryption/decryption, signing/verification, while also
 generating cryptographically secure random bytes, RSA keys, HMAC digests, and
-self-signed [X509Certificate](../../classes/class_x509certificate.md#class-x509certificate)s.
+self-signed X509Certificates.
 
-The downside of 
+The downside of CSPRNG
 is that it's much slower than standard pseudorandom number generation. Its API
 is also less convenient to use. As a result,
-
+CSPRNG
 should be avoided for gameplay elements.
 
 Example of using the Crypto class to generate 2 random integers between `0`
@@ -645,6 +645,6 @@ prints("Random integers:", random_int_1, random_int_2)
 ```
 
 #### SEE ALSO
-See [PackedByteArray](../../classes/class_packedbytearray.md#class-packedbytearray)'s documentation for other methods you can
+See PackedByteArray's documentation for other methods you can
 use to decode the generated bytes into various types of data, such as
 integers or floats.

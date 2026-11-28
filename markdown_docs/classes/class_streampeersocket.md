@@ -1,8 +1,8 @@
 # StreamPeerSocket
 
-**Inherits:** [StreamPeer](class_streampeer.md#class-streampeer) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** StreamPeer **<** RefCounted **<** Object
 
-**Inherited By:** [StreamPeerTCP](class_streampeertcp.md#class-streampeertcp), [StreamPeerUDS](class_streampeeruds.md#class-streampeeruds)
+**Inherited By:** StreamPeerTCP, StreamPeerUDS
 
 Abstract base class for interacting with socket streams.
 
@@ -12,10 +12,11 @@ StreamPeerSocket is an abstract base class that defines common behavior for sock
 
 ## Methods
 
-|                                                       | disconnect_from_host()   |
-|-------------------------------------------------------|---------------------------------------------------------------------------------|
-| Status               | get_status()                       |
-| [Error](class_@globalscope.md#enum-globalscope-error) | poll()                                   |
+| | |
+|---|---|
+| void | disconnect_from_host() |
+| Status | get_status() const |
+| Error | poll() |
 
 ---
 
@@ -43,18 +44,18 @@ A status representing a **StreamPeerSocket** in error state.
 
 ## Method Descriptions
 
- **disconnect_from_host**()
+void **disconnect_from_host**()
 
 Disconnects from host.
 
 ---
 
-Status **get_status**()
+Status **get_status**() const
 
 Returns the status of the connection.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **poll**()
+Error **poll**()
 
 Polls the socket, updating its state. See get_status().

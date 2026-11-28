@@ -1,9 +1,9 @@
 # Vendor Runtime Module
 
-A Vendor Runtime Module is a [Godot module](custom_modules_in_cpp.md#doc-custom-modules-in-cpp)
+A Vendor Runtime Module is a [Godot module](custom_modules_in_cpp.md)
 which is only applicable at runtime in a running project.
-It is created like a regular [custom C++ module](custom_modules_in_cpp.md#doc-custom-modules-in-cpp), but is
-packaged using an [editor plugin](../../tutorials/plugins/editor/making_plugins.md#doc-making-plugins) to make the functionality
+It is created like a regular [custom C++ module](custom_modules_in_cpp.md), but is
+packaged using an [editor plugin](../../tutorials/plugins/editor/making_plugins.md) to make the functionality
 it provides easily accessible and usable within a *stock* Godot project.
 
 ## What for?
@@ -20,18 +20,18 @@ technologies to improve their games.
 
 ### Generating export templates
 
-Make sure to follow the [instructions for creating a custom C++ module](custom_modules_in_cpp.md#doc-creating-custom-modules-in-cpp).
+Make sure to follow the [instructions for creating a custom C++ module](custom_modules_in_cpp.md).
 
 Since this is a runtime module whose functionality is meant to only be accessed from the running project, you must
 generate an export template for every platform you plan to support.
-See the [Compiling](../development/compiling/index.md#toc-devel-compiling) pages for more information.
+See the [Compiling](../development/compiling/index.md) pages for more information.
 
 ### Creating the wrapper editor plugin
 
 Once the export templates are generated, you must create an editor plugin to package them and make them easily
 accessible to end users via the [Godot Asset Store](https://store.godotengine.org/).
 
-Follow [these instructions](../../tutorials/plugins/editor/making_plugins.md#doc-making-plugins-template) to start creating the plugin. Your base plugin script should look like the following:
+Follow [these instructions](../../tutorials/plugins/editor/making_plugins.md) to start creating the plugin. Your base plugin script should look like the following:
 
 ```gdscript
 @tool
@@ -48,8 +48,8 @@ func _exit_tree():
     pass
 ```
 
-The next step is to define and instantiate an [EditorExportPlugin](../../classes/class_editorexportplugin.md#class-editorexportplugin) instance.
-The [EditorExportPlugin](../../classes/class_editorexportplugin.md#class-editorexportplugin) instance is used to hook into the export flow and
+The next step is to define and instantiate an EditorExportPlugin instance.
+The EditorExportPlugin instance is used to hook into the export flow and
 replace the default export templates with the ones generated from the vendor runtime module.
 
 Using our base editor plugin template code above, an example implementation looks like this:
@@ -100,3 +100,9 @@ class VRMExportPlugin extends EditorExportPlugin:
     func _get_name():
         return "VRM Plugin"
 ```
+
+#### TIP
+This section covers the basics to wrap and expose a vendor runtime module via an editor plugin, but
+editor plugins have a lot more functionality that can be used to customize the editor further.
+Feel free to [explore and leverage those functionalities](../../tutorials/plugins/editor/index.md) to improve the
+user experience for your vendor runtime module.

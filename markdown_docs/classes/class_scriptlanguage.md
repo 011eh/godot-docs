@@ -1,8 +1,8 @@
 # ScriptLanguage
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-**Inherited By:** [ScriptLanguageExtension](class_scriptlanguageextension.md#class-scriptlanguageextension)
+**Inherited By:** ScriptLanguageExtension
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 

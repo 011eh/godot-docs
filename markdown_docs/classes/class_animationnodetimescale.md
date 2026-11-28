@@ -1,12 +1,12 @@
 # AnimationNodeTimeScale
 
-**Inherits:** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-A time-scaling animation node used in [AnimationTree](class_animationtree.md#class-animationtree).
+A time-scaling animation node used in AnimationTree.
 
 ## Description
 
-Allows to scale the speed of the animation (or reverse it) in any child [AnimationNode](class_animationnode.md#class-animationnode)s. Setting it to `0.0` will pause the animation.
+Allows to scale the speed of the animation (or reverse it) in any child AnimationNodes. Setting it to `0.0` will pause the animation.
 
 ## Tutorials
 

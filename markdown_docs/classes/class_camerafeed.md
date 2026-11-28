@@ -1,43 +1,45 @@
 # CameraFeed
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 A camera feed gives you access to a single physical camera attached to your device.
 
 ## Description
 
-A camera feed gives you access to a single physical camera attached to your device. When enabled, Godot will start capturing frames from the camera which can then be used. See also [CameraServer](class_cameraserver.md#class-cameraserver).
+A camera feed gives you access to a single physical camera attached to your device. When enabled, Godot will start capturing frames from the camera which can then be used. See also CameraServer.
 
 **Note:** Many cameras will return YCbCr images which are split into two textures and need to be combined in a shader. Godot does this automatically for you if you set the environment to show the camera image in the background.
 
-**Note:** This class is currently only implemented on Linux, Android, macOS, and iOS. On other platforms no **CameraFeed**s will be available. To get a **CameraFeed** on iOS, enable [EditorExportPlatformIOS.modules/camera](class_editorexportplatformios.md#class-editorexportplatformios-property-modules-camera).
+**Note:** This class is currently only implemented on Linux, Android, macOS, and iOS. On other platforms no **CameraFeed**s will be available. To get a **CameraFeed** on iOS, enable EditorExportPlatformIOS.modules/camera.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                      | feed_is_active   | `false`                          |
-|-------------------------------------------------------|---------------------------------------------------------------|----------------------------------|
-| [Transform2D](class_transform2d.md#class-transform2d) | feed_transform   | `Transform2D(1, 0, 0, -1, 0, 1)` |
-| [Array](class_array.md#class-array)                   | formats                 | `[]`                             |
+| | | |
+|---|---|---|
+| bool | feed_is_active | `false` |
+| Transform2D | feed_transform | `Transform2D(1, 0, 0, -1, 0, 1)` |
+| Array | formats | `[]` |
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)              | \_activate_feed()                                                                                               |
-|-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                               | \_deactivate_feed()                                                                                           |
-| [Array](class_array.md#class-array)           | \_get_formats()                                                                                                   |
-| [bool](class_bool.md#class-bool)              | \_set_format(index: [int](class_int.md#class-int), parameters: [Dictionary](class_dictionary.md#class-dictionary)) |
-| FeedDataType | get_datatype()                                                                                                           |
-| [int](class_int.md#class-int)                 | get_id()                                                                                                                       |
-| [String](class_string.md#class-string)        | get_name()                                                                                                                   |
-| FeedPosition | get_position()                                                                                                           |
-| [int](class_int.md#class-int)                 | get_texture_tex_id(feed_image_type: [FeedImage](class_cameraserver.md#enum-cameraserver-feedimage))                |
-|                                               | set_external(width: [int](class_int.md#class-int), height: [int](class_int.md#class-int))                                |
-| [bool](class_bool.md#class-bool)              | set_format(index: [int](class_int.md#class-int), parameters: [Dictionary](class_dictionary.md#class-dictionary))           |
-|                                               | set_name(name: [String](class_string.md#class-string))                                                                       |
-|                                               | set_position(position: FeedPosition)                                                    |
-|                                               | set_rgb_image(rgb_image: [Image](class_image.md#class-image))                                                           |
-|                                               | set_ycbcr_image(ycbcr_image: [Image](class_image.md#class-image))                                                     |
-|                                               | set_ycbcr_images(y_image: [Image](class_image.md#class-image), cbcr_image: [Image](class_image.md#class-image))      |
+| | |
+|---|---|
+| bool | \_activate_feed() virtual |
+| void | \_deactivate_feed() virtual |
+| Array | \_get_formats() virtual const |
+| bool | \_set_format(index: int, parameters: Dictionary) virtual |
+| FeedDataType | get_datatype() const |
+| int | get_id() const |
+| String | get_name() const |
+| FeedPosition | get_position() const |
+| int | get_texture_tex_id(feed_image_type: FeedImage) |
+| void | set_external(width: int, height: int) |
+| bool | set_format(index: int, parameters: Dictionary) |
+| void | set_name(name: String) |
+| void | set_position(position: FeedPosition) |
+| void | set_rgb_image(rgb_image: Image) |
+| void | set_ycbcr_image(ycbcr_image: Image) |
+| void | set_ycbcr_images(y_image: Image, cbcr_image: Image) |
 
 ---
 
@@ -99,95 +101,95 @@ Camera is mounted at the back of the device.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **feed_is_active** = `false`
+bool **feed_is_active** = `false`
 
--  **set_active**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_active**()
+- void **set_active**(value: bool)
+- bool **is_active**()
 
 If `true`, the feed is active.
 
 ---
 
-[Transform2D](class_transform2d.md#class-transform2d) **feed_transform** = `Transform2D(1, 0, 0, -1, 0, 1)`
+Transform2D **feed_transform** = `Transform2D(1, 0, 0, -1, 0, 1)`
 
--  **set_transform**(value: [Transform2D](class_transform2d.md#class-transform2d))
-- [Transform2D](class_transform2d.md#class-transform2d) **get_transform**()
+- void **set_transform**(value: Transform2D)
+- Transform2D **get_transform**()
 
 The transform applied to the camera's image.
 
 ---
 
-[Array](class_array.md#class-array) **formats** = `[]`
+Array **formats** = `[]`
 
-- [Array](class_array.md#class-array) **get_formats**()
+- Array **get_formats**()
 
-Formats supported by the feed. Each entry is a [Dictionary](class_dictionary.md#class-dictionary) describing format parameters.
+Formats supported by the feed. Each entry is a Dictionary describing format parameters.
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **\_activate_feed**()
+bool **\_activate_feed**() virtual
 
 Called when the camera feed is activated.
 
 ---
 
- **\_deactivate_feed**()
+void **\_deactivate_feed**() virtual
 
 Called when the camera feed is deactivated.
 
 ---
 
-[Array](class_array.md#class-array) **\_get_formats**()
+Array **\_get_formats**() virtual const
 
 Override this method to define supported formats of the camera feed.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_set_format**(index: [int](class_int.md#class-int), parameters: [Dictionary](class_dictionary.md#class-dictionary))
+bool **\_set_format**(index: int, parameters: Dictionary) virtual
 
 Override this method to set the format of the camera feed.
 
 ---
 
-FeedDataType **get_datatype**()
+FeedDataType **get_datatype**() const
 
 Returns feed image data type.
 
 ---
 
-[int](class_int.md#class-int) **get_id**()
+int **get_id**() const
 
 Returns the unique ID for this feed.
 
 ---
 
-[String](class_string.md#class-string) **get_name**()
+String **get_name**() const
 
 Returns the camera's name.
 
 ---
 
-FeedPosition **get_position**()
+FeedPosition **get_position**() const
 
 Returns the position of camera on the device.
 
 ---
 
-[int](class_int.md#class-int) **get_texture_tex_id**(feed_image_type: [FeedImage](class_cameraserver.md#enum-cameraserver-feedimage))
+int **get_texture_tex_id**(feed_image_type: FeedImage)
 
 Returns the texture backend ID (usable by some external libraries that need a handle to a texture to write data).
 
 ---
 
- **set_external**(width: [int](class_int.md#class-int), height: [int](class_int.md#class-int))
+void **set_external**(width: int, height: int)
 
 Sets the feed as external feed provided by another library.
 
 ---
 
-[bool](class_bool.md#class-bool) **set_format**(index: [int](class_int.md#class-int), parameters: [Dictionary](class_dictionary.md#class-dictionary))
+bool **set_format**(index: int, parameters: Dictionary)
 
 Sets the feed format parameters for the given `index` in the formats array. Returns `true` on success. By default, the YUYV encoded stream is transformed to FEED_RGB. The YUYV encoded stream output format can be changed by setting `parameters`'s `output` entry to one of the following:
 
@@ -197,30 +199,30 @@ Sets the feed format parameters for the given `index` in the formats array. Retu
 
 ---
 
- **set_name**(name: [String](class_string.md#class-string))
+void **set_name**(name: String)
 
 Sets the camera's name.
 
 ---
 
- **set_position**(position: FeedPosition)
+void **set_position**(position: FeedPosition)
 
 Sets the position of this camera.
 
 ---
 
- **set_rgb_image**(rgb_image: [Image](class_image.md#class-image))
+void **set_rgb_image**(rgb_image: Image)
 
 Sets RGB image for this feed.
 
 ---
 
- **set_ycbcr_image**(ycbcr_image: [Image](class_image.md#class-image))
+void **set_ycbcr_image**(ycbcr_image: Image)
 
 Sets YCbCr image for this feed.
 
 ---
 
- **set_ycbcr_images**(y_image: [Image](class_image.md#class-image), cbcr_image: [Image](class_image.md#class-image))
+void **set_ycbcr_images**(y_image: Image, cbcr_image: Image)
 
 Sets Y and CbCr images for this feed.

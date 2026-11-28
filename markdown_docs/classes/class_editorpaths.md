@@ -1,6 +1,6 @@
 # EditorPaths
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Editor-only singleton that returns paths to various OS-specific data folders and files.
 
@@ -8,7 +8,7 @@ Editor-only singleton that returns paths to various OS-specific data folders and
 
 This editor-only singleton returns OS-specific paths to various data folders and files. It can be used in editor plugins to ensure files are saved in the correct location on each operating system.
 
-**Note:** This singleton is not accessible in exported projects. Attempting to access it in an exported project will result in a script error as the singleton won't be declared. To prevent script errors in exported projects, use [Engine.has_singleton()](class_engine.md#class-engine-method-has-singleton) to check whether the singleton is available before using it.
+**Note:** This singleton is not accessible in exported projects. Attempting to access it in an exported project will result in a script error as the singleton won't be declared. To prevent script errors in exported projects, use Engine.has_singleton() to check whether the singleton is available before using it.
 
 **Note:** On the Linux/BSD platform, Godot complies with the [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html). You can override environment variables following the specification to change the editor and project data paths.
 
@@ -18,19 +18,20 @@ This editor-only singleton returns OS-specific paths to various data folders and
 
 ## Methods
 
-| [String](class_string.md#class-string)   | get_cache_dir()                       |
-|------------------------------------------|----------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)   | get_config_dir()                     |
-| [String](class_string.md#class-string)   | get_data_dir()                         |
-| [String](class_string.md#class-string)   | get_project_settings_dir() |
-| [String](class_string.md#class-string)   | get_self_contained_file()   |
-| [bool](class_bool.md#class-bool)         | is_self_contained()               |
+| | |
+|---|---|
+| String | get_cache_dir() const |
+| String | get_config_dir() const |
+| String | get_data_dir() const |
+| String | get_project_settings_dir() const |
+| String | get_self_contained_file() const |
+| bool | is_self_contained() const |
 
 ---
 
 ## Method Descriptions
 
-[String](class_string.md#class-string) **get_cache_dir**()
+String **get_cache_dir**() const
 
 Returns the absolute path to the user's cache folder. This folder should be used for temporary data that can be removed safely whenever the editor is closed (such as generated resource thumbnails).
 
@@ -44,7 +45,7 @@ Returns the absolute path to the user's cache folder. This folder should be used
 
 ---
 
-[String](class_string.md#class-string) **get_config_dir**()
+String **get_config_dir**() const
 
 Returns the absolute path to the user's configuration folder. This folder should be used for *persistent* user configuration files.
 
@@ -58,7 +59,7 @@ Returns the absolute path to the user's configuration folder. This folder should
 
 ---
 
-[String](class_string.md#class-string) **get_data_dir**()
+String **get_data_dir**() const
 
 Returns the absolute path to the user's data folder. This folder should be used for *persistent* user data files such as installed export templates.
 
@@ -72,19 +73,19 @@ Returns the absolute path to the user's data folder. This folder should be used 
 
 ---
 
-[String](class_string.md#class-string) **get_project_settings_dir**()
+String **get_project_settings_dir**() const
 
 Returns the relative path to the editor settings for this project. This is usually `"res://.godot/editor"`. Projects all have a unique subdirectory inside the settings path where project-specific editor settings are saved.
 
 ---
 
-[String](class_string.md#class-string) **get_self_contained_file**()
+String **get_self_contained_file**() const
 
 Returns the absolute path to the self-contained file that makes the current Godot editor instance be considered as self-contained. Returns an empty string if the current Godot editor instance isn't self-contained. See also is_self_contained().
 
 ---
 
-[bool](class_bool.md#class-bool) **is_self_contained**()
+bool **is_self_contained**() const
 
 Returns `true` if the editor is marked as self-contained, `false` otherwise. When self-contained mode is enabled, user configuration, data and cache files are saved in an `editor_data/` folder next to the editor binary. This makes portable usage easier and ensures the Godot editor minimizes file writes outside its own folder. Self-contained mode is not available for exported projects.
 

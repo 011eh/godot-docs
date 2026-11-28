@@ -6,11 +6,16 @@
 #### NOTE
 This documentation is for contributing to the game engine, not for using
 JetBrains Rider as a C# or GDScript editor. To code C# or GDScript in an external editor, see
-[the C# guide to configure an external editor](../../../tutorials/scripting/c_sharp/c_sharp_basics.md#doc-c-sharp-setup-external-editor).
+[the C# guide to configure an external editor](../../../tutorials/scripting/c_sharp/c_sharp_basics.md).
 
 ## Importing the project
 
-If you are starting from the scratch, please follow [instructions](../compiling/index.md#doc-compiling-index), specifically:
+#### TIP
+If you already use Visual Studio as your main IDE, you can use the same solution file in Rider.
+Rider and Visual Studio use the same solution format, so you can switch between the two IDEs without rebuilding the solution file.
+Debug configurations need to be changed when going from one IDE to another.
+
+If you are starting from the scratch, please follow [instructions](../compiling/index.md), specifically:
 
 - Install all the dependencies.
 - Figure out the scons command for compiling to target a specific platform.
@@ -35,10 +40,10 @@ Rider comes with a built-in debugger that can be used to debug the Godot project
 by pressing the **Debug** icon at the top of the screen, this only works for the Project Manager,
 if you want to debug the editor, you need to configure the debugger first.
 
-![image](img/rider_run_debug.webp)
+![](img/rider_run_debug.webp)
 - Click on the **Godot > Edit Configurations** option at the top of the screen.
 
-![image](img/rider_configurations.webp)
+![](img/rider_configurations.webp)
 - Ensure the following values for the C++ Project Run Configuration:
   > - Exe Path : `$(LocalDebuggerCommand)`
   > - Program Arguments: `-e --path <path to the Godot project>`
@@ -48,16 +53,16 @@ if you want to debug the editor, you need to configure the debugger first.
 This will tell the executable to debug the specified project without opening the Project Manager.
 Use the root path to the project folder, not `project.godot` file path.
 
-![image](img/rider_configurations_changed.webp)
+![](img/rider_configurations_changed.webp)
 - Finally click on "Apply" and "OK" to save the changes.
 - When you press the **Debug** icon at the top of the screen, JetBrains Rider will launch the Godot editor with the debugger attached.
 
 Alternatively you can use **Run > Attach to Process** to attach the debugger to a running Godot instance.
 
-![image](img/rider_attach_to_process.webp)
+![](img/rider_attach_to_process.webp)
 - You can find the Godot instance by searching for `godot.editor` and then clicking `Attach with LLDB`
 
-![image](img/rider_attach_to_process_dialog.webp)
+![](img/rider_attach_to_process_dialog.webp)
 <br/>
 
 ## Debug visualizers
@@ -70,7 +75,7 @@ Please follow [RIDER-123535](https://youtrack.jetbrains.com/issue/RIDER-123535/n
 
 ## Unit testing
 
-Leverage Rider [doctest](../../architecture/unit_testing.md#doc-unit-testing) support.
+Leverage Rider [doctest](../../architecture/unit_testing.md) support.
 Please refer to [the instructions](https://github.com/JetBrains/godot-support/wiki/Godot-doctest-Unit-Tests).
 
 ## Profiling

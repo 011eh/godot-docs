@@ -41,23 +41,23 @@ but the following template can be used as a much simpler example:
 
 As shown by the example above, it is mostly a regular HTML document, with few placeholders
 which needs to be replaced during export, an html `<canvas>` element, and some simple
-JavaScript code that calls the [`Engine()`](html5_shell_classref.md#Engine) class.
+JavaScript code that calls the [`Engine()`](html5_shell_classref.md) class.
 
 The only required placeholders are:
 
 - `$GODOT_URL`:
-  The name of the main JavaScript file, which provides the [`Engine()`](html5_shell_classref.md#Engine) class required
+  The name of the main JavaScript file, which provides the [`Engine()`](html5_shell_classref.md) class required
   to start the engine and that must be included in the HTML as a `<script>`.
   The name is generated from the *Export Path* during the export process.
 - `$GODOT_CONFIG`:
   A JavaScript object, containing the export options and can be later overridden.
-  See [`EngineConfig`](html5_shell_classref.md#EngineConfig) for the full list of overrides.
+  See [`EngineConfig`](html5_shell_classref.md) for the full list of overrides.
 
 The following optional placeholders will enable some extra features in your custom HTML template.
 
 - `$GODOT_PROJECT_NAME`:
   The project name as defined in the
-  [Name](../../../classes/class_projectsettings.md#class-projectsettings-property-application-config-name) setting
+  Name setting
   in **Project Settings > Application > Config**.
   It is a good idea to use it as a `<title>` in your template.
 - `$GODOT_HEAD_INCLUDE`:
@@ -67,11 +67,11 @@ The following optional placeholders will enable some extra features in your cust
   HTML `head` element from the Godot Editor, e.g. for different Web export presets.
 - `$GODOT_SPLASH`:
   The path to the image used as the boot splash as defined in the
-  [Image](../../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-image) setting
+  Image setting
   in **Project Settings > Application > Boot Splash**.
 - `$GODOT_SPLASH_COLOR`
   The splash screen background color as defined in the
-  [BG Color](../../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-bg-color) setting
+  BG Color setting
   in **Project Settings > Application > Boot Splash**, converted to a hex color code.
 - `$GODOT_SPLASH_CLASSES`:
   This placeholder provides a string of setting names and their values, which affect the splash screen.
@@ -79,17 +79,17 @@ The following optional placeholders will enable some extra features in your cust
   based on the splash project settings.
   The following settings from **Project Settings > Application > Boot Splash** are provided,
   represented by the class names shown below depending on the setting's boolean value:
-  - [Show Image](../../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-show-image):
+  - Show Image:
     `show-image--true`, `show-image--false`
-  - [Stretch Mode](../../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-stretch-mode):
+  - Stretch Mode:
     `fullsize--true` (if **not** Disabled), `fullsize--false`
-  - [Use Filter](../../../classes/class_projectsettings.md#class-projectsettings-property-application-boot-splash-use-filter):
+  - Use Filter:
     `use-filter--true`, `use-filter--false`
 
 When the custom page is ready, it can be selected in the export options under the *Html / Custom Html Shell*
 section.
 
-![image](img/html5_export_options.png)
+![](img/html5_export_options.png)
 
 ## Starting the project
 
@@ -97,13 +97,13 @@ To be able to start the game, you need to write a script that initializes the en
 code. This process consists of three steps, but as shown here, most of them can be skipped depending on
 how much customization is needed.
 
-See the [HTML5 shell class reference](html5_shell_classref.md#doc-html5-shell-classref), for the full list of methods and options available.
+See the [HTML5 shell class reference](html5_shell_classref.md), for the full list of methods and options available.
 
 First, the engine must be loaded, then it needs to be initialized, and after this the project
 can finally be started. You can perform every of these steps manually and with great control.
-However, in the simplest case all you need to do is to create an instance of the [`Engine()`](html5_shell_classref.md#Engine)
-class with the exported configuration, and then call the [`engine.startGame`](html5_shell_classref.md#Engine.prototype.startGame) method
-optionally overriding any [`EngineConfig`](html5_shell_classref.md#EngineConfig) parameters.
+However, in the simplest case all you need to do is to create an instance of the [`Engine()`](html5_shell_classref.md)
+class with the exported configuration, and then call the [`engine.startGame`](html5_shell_classref.md) method
+optionally overriding any [`EngineConfig`](html5_shell_classref.md) parameters.
 
 ```js
 const engine = new Engine($GODOT_CONFIG);
@@ -116,16 +116,16 @@ engine.startGame({
 ```
 
 This snippet of code automatically loads and initializes the engine before starting the game.
-It uses the given configuration to load the engine. The [`engine.startGame`](html5_shell_classref.md#Engine.prototype.startGame)
+It uses the given configuration to load the engine. The [`engine.startGame`](html5_shell_classref.md)
 method is asynchronous and returns a `Promise`. This allows your control code to track if
 the game was loaded correctly without blocking execution or relying on polling.
 
 In case your project needs to have special control over the start arguments and dependency files,
-the [`engine.start`](html5_shell_classref.md#Engine.prototype.start) method can be used instead. Note, that this method do not
+the [`engine.start`](html5_shell_classref.md) method can be used instead. Note, that this method do not
 automatically preload the `pck` file, so you will probably want to manually preload it
-(and any other extra file) via the [`engine.preloadFile`](html5_shell_classref.md#Engine.prototype.preloadFile) method.
+(and any other extra file) via the [`engine.preloadFile`](html5_shell_classref.md) method.
 
-Optionally, you can also manually [`engine.init`](html5_shell_classref.md#Engine.prototype.init) to perform specific actions after
+Optionally, you can also manually [`engine.init`](html5_shell_classref.md) to perform specific actions after
 the module initialization, but before the engine starts.
 
 This process is a bit more complex, but gives you full control over the engine startup process.
@@ -147,13 +147,13 @@ Promise.all([
 });
 ```
 
-To load the engine manually the [`Engine.load()`](html5_shell_classref.md#Engine.load) static method must be called. As
+To load the engine manually the [`Engine.load()`](html5_shell_classref.md) static method must be called. As
 this method is static, multiple engine instances can be spawned if the share the same `wasm`.
 
 #### NOTE
 Multiple instances cannot be spawned by default, as the engine is immediately unloaded after it is initialized.
-To prevent this from happening see the [`unloadAfterInit`](html5_shell_classref.md#unloadAfterInit) override option. It is still possible
-to unload the engine manually afterwards by calling the [`Engine.unload()`](html5_shell_classref.md#Engine.unload) static method. Unloading the engine
+To prevent this from happening see the [`unloadAfterInit`](html5_shell_classref.md) override option. It is still possible
+to unload the engine manually afterwards by calling the [`Engine.unload()`](html5_shell_classref.md) static method. Unloading the engine
 frees browser memory by unloading files that are no longer needed once the instance is initialized.
 
 ## Customizing the behavior
@@ -161,13 +161,13 @@ frees browser memory by unloading files that are no longer needed once the insta
 In the Web environment several methods can be used to guarantee that the game will work as intended.
 
 If you target a specific version of WebGL, or just want to check if WebGL is available at all,
-you can call the [`Engine.isWebGLAvailable()`](html5_shell_classref.md#Engine.isWebGLAvailable) method. It optionally takes an argument that
+you can call the [`Engine.isWebGLAvailable()`](html5_shell_classref.md) method. It optionally takes an argument that
 allows to test for a specific major version of WebGL.
 
 As the real executable file does not exist in the Web environment, the engine only stores a virtual
 filename formed from the base name of loaded engine files. This value affects the output of the
-[OS.get_executable_path()](../../../classes/class_os.md#class-os-method-get-executable-path) method and defines the name of
-the automatically started main pack. The [`executable`](html5_shell_classref.md#executable) override option can be
+OS.get_executable_path() method and defines the name of
+the automatically started main pack. The [`executable`](html5_shell_classref.md) override option can be
 used to override this value.
 
 ## Customizing the presentation
@@ -175,7 +175,7 @@ used to override this value.
 Several configuration options can be used to further customize the look and behavior of the game on your page.
 
 By default, the first canvas element on the page is used for rendering. To use a different canvas
-element the [`canvas`](html5_shell_classref.md#canvas) override option can be used. It requires a reference to the DOM
+element the [`canvas`](html5_shell_classref.md) override option can be used. It requires a reference to the DOM
 element itself.
 
 ```js
@@ -183,11 +183,11 @@ const canvasElement = document.querySelector("#my-canvas-element");
 engine.startGame({ canvas: canvasElement });
 ```
 
-The way the engine resize the canvas can be configured via the [`canvasResizePolicy`](html5_shell_classref.md#canvasResizePolicy)
+The way the engine resize the canvas can be configured via the [`canvasResizePolicy`](html5_shell_classref.md)
 override option.
 
 If your game takes some time to load, it may be useful to display a custom loading UI which tracks
-the progress. This can be achieved with the [`onProgress`](html5_shell_classref.md#onProgress) callback option, which
+the progress. This can be achieved with the [`onProgress`](html5_shell_classref.md) callback option, which
 allows to set up a callback function that will be called regularly as the engine loads new bytes.
 
 ```js
@@ -199,7 +199,7 @@ engine.startGame({ onProgress: printProgress });
 
 Be aware that in some cases `total` can be `0`. This means that it cannot be calculated.
 
-If your game supports multiple languages, the [`locale`](html5_shell_classref.md#locale) override option can be used to
+If your game supports multiple languages, the [`locale`](html5_shell_classref.md) override option can be used to
 force a specific locale, provided you have a valid language code string. It may be good to use server-side
 logic to determine which languages a user may prefer. This way the language code can be taken from the
 `Accept-Language` HTTP header, or determined by a GeoIP service.
@@ -211,8 +211,8 @@ by the engine. This is similar to the output shown in the editor console window.
 `console.log` and `console.warn` are used for the output and error streams respectively. This
 behavior can be customized by setting your own functions to handle messages.
 
-Use the [`onPrint`](html5_shell_classref.md#onPrint) override option to set a callback function for the output stream,
-and the [`onPrintError`](html5_shell_classref.md#onPrintError) override option to set a callback function for the error stream.
+Use the [`onPrint`](html5_shell_classref.md) override option to set a callback function for the output stream,
+and the [`onPrintError`](html5_shell_classref.md) override option to set a callback function for the error stream.
 
 ```js
 function print(text) {

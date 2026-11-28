@@ -1,87 +1,89 @@
 # Curve3D
 
-**Inherits:** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** Resource **<** RefCounted **<** Object
 
 Describes a Bézier curve in 3D space.
 
 ## Description
 
-This class describes a Bézier curve in 3D space. It is mainly used to give a shape to a [Path3D](class_path3d.md#class-path3d), but can be manually sampled for other purposes.
+This class describes a Bézier curve in 3D space. It is mainly used to give a shape to a Path3D, but can be manually sampled for other purposes.
 
 It keeps a cache of precalculated points along the curve, to speed up further calculations.
 
 ## Properties
 
-| [float](class_float.md#class-float)       | bake_interval                 | `0.2`              |
-|-------------------------------------------|------------------------------------------------------------------------|--------------------|
-| [bool](class_bool.md#class-bool)          | closed                               | `false`            |
-| [int](class_int.md#class-int)             | point_count                     | `0`                |
-| [Vector3](class_vector3.md#class-vector3) | point_{index}/in             | `Vector3(0, 0, 0)` |
-| [Vector3](class_vector3.md#class-vector3) | point_{index}/out           | `Vector3(0, 0, 0)` |
-| [Vector3](class_vector3.md#class-vector3) | point_{index}/position | `Vector3(0, 0, 0)` |
-| [float](class_float.md#class-float)       | point_{index}/tilt         | `0.0`              |
-| [bool](class_bool.md#class-bool)          | up_vector_enabled         | `true`             |
+| | | |
+|---|---|---|
+| float | bake_interval | `0.2` |
+| bool | closed | `false` |
+| int | point_count | `0` |
+| Vector3 | point_{index}/in | `Vector3(0, 0, 0)` |
+| Vector3 | point_{index}/out | `Vector3(0, 0, 0)` |
+| Vector3 | point_{index}/position | `Vector3(0, 0, 0)` |
+| float | point_{index}/tilt | `0.0` |
+| bool | up_vector_enabled | `true` |
 
 ## Methods
 
-|                                                                            | add_point(position: [Vector3](class_vector3.md#class-vector3), in: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 0, 0), out: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 0, 0), index: [int](class_int.md#class-int) = -1)   |
-|----------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                            | clear_points()                                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                        | get_baked_length()                                                                                                                                                                                                                        |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | get_baked_points()                                                                                                                                                                                                                        |
-| [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) | get_baked_tilts()                                                                                                                                                                                                                          |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | get_baked_up_vectors()                                                                                                                                                                                                                |
-| [float](class_float.md#class-float)                                        | get_closest_offset(to_point: [Vector3](class_vector3.md#class-vector3))                                                                                                                                                                 |
-| [Vector3](class_vector3.md#class-vector3)                                  | get_closest_point(to_point: [Vector3](class_vector3.md#class-vector3))                                                                                                                                                                   |
-| [Vector3](class_vector3.md#class-vector3)                                  | get_point_in(idx: [int](class_int.md#class-int))                                                                                                                                                                                              |
-| [Vector3](class_vector3.md#class-vector3)                                  | get_point_out(idx: [int](class_int.md#class-int))                                                                                                                                                                                            |
-| [Vector3](class_vector3.md#class-vector3)                                  | get_point_position(idx: [int](class_int.md#class-int))                                                                                                                                                                                  |
-| [float](class_float.md#class-float)                                        | get_point_tilt(idx: [int](class_int.md#class-int))                                                                                                                                                                                          |
-|                                                                            | remove_point(idx: [int](class_int.md#class-int))                                                                                                                                                                                              |
-| [Vector3](class_vector3.md#class-vector3)                                  | sample(idx: [int](class_int.md#class-int), t: [float](class_float.md#class-float))                                                                                                                                                                  |
-| [Vector3](class_vector3.md#class-vector3)                                  | sample_baked(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false)                                                                                                                              |
-| [Vector3](class_vector3.md#class-vector3)                                  | sample_baked_up_vector(offset: [float](class_float.md#class-float), apply_tilt: [bool](class_bool.md#class-bool) = false)                                                                                                           |
-| [Transform3D](class_transform3d.md#class-transform3d)                      | sample_baked_with_rotation(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false, apply_tilt: [bool](class_bool.md#class-bool) = false)                                            |
-| [Vector3](class_vector3.md#class-vector3)                                  | samplef(fofs: [float](class_float.md#class-float))                                                                                                                                                                                                 |
-|                                                                            | set_point_in(idx: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))                                                                                                                                         |
-|                                                                            | set_point_out(idx: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))                                                                                                                                       |
-|                                                                            | set_point_position(idx: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))                                                                                                                             |
-|                                                                            | set_point_tilt(idx: [int](class_int.md#class-int), tilt: [float](class_float.md#class-float))                                                                                                                                               |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | tessellate(max_stages: [int](class_int.md#class-int) = 5, tolerance_degrees: [float](class_float.md#class-float) = 4)                                                                                                                           |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | tessellate_even_length(max_stages: [int](class_int.md#class-int) = 5, tolerance_length: [float](class_float.md#class-float) = 0.2)                                                                                                  |
+| | |
+|---|---|
+| void | add_point(position: Vector3, in: Vector3 = Vector3(0, 0, 0), out: Vector3 = Vector3(0, 0, 0), index: int = -1) |
+| void | clear_points() |
+| float | get_baked_length() const |
+| PackedVector3Array | get_baked_points() const |
+| PackedFloat32Array | get_baked_tilts() const |
+| PackedVector3Array | get_baked_up_vectors() const |
+| float | get_closest_offset(to_point: Vector3) const |
+| Vector3 | get_closest_point(to_point: Vector3) const |
+| Vector3 | get_point_in(idx: int) const |
+| Vector3 | get_point_out(idx: int) const |
+| Vector3 | get_point_position(idx: int) const |
+| float | get_point_tilt(idx: int) const |
+| void | remove_point(idx: int) |
+| Vector3 | sample(idx: int, t: float) const |
+| Vector3 | sample_baked(offset: float = 0.0, cubic: bool = false) const |
+| Vector3 | sample_baked_up_vector(offset: float, apply_tilt: bool = false) const |
+| Transform3D | sample_baked_with_rotation(offset: float = 0.0, cubic: bool = false, apply_tilt: bool = false) const |
+| Vector3 | samplef(fofs: float) const |
+| void | set_point_in(idx: int, position: Vector3) |
+| void | set_point_out(idx: int, position: Vector3) |
+| void | set_point_position(idx: int, position: Vector3) |
+| void | set_point_tilt(idx: int, tilt: float) |
+| PackedVector3Array | tessellate(max_stages: int = 5, tolerance_degrees: float = 4) const |
+| PackedVector3Array | tessellate_even_length(max_stages: int = 5, tolerance_length: float = 0.2) const |
 
 ---
 
 ## Property Descriptions
 
-[float](class_float.md#class-float) **bake_interval** = `0.2`
+float **bake_interval** = `0.2`
 
--  **set_bake_interval**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_bake_interval**()
+- void **set_bake_interval**(value: float)
+- float **get_bake_interval**()
 
 The distance in meters between two adjacent cached points. Changing it forces the cache to be recomputed the next time the get_baked_points() or get_baked_length() function is called. The smaller the distance, the more points in the cache and the more memory it will consume, so use with care.
 
 ---
 
-[bool](class_bool.md#class-bool) **closed** = `false`
+bool **closed** = `false`
 
--  **set_closed**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_closed**()
+- void **set_closed**(value: bool)
+- bool **is_closed**()
 
 If `true`, and the curve has more than 2 control points, the last point and the first one will be connected in a loop.
 
 ---
 
-[int](class_int.md#class-int) **point_count** = `0`
+int **point_count** = `0`
 
--  **set_point_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_point_count**()
+- void **set_point_count**(value: int)
+- int **get_point_count**()
 
 The number of points describing the curve.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **point_{index}/in** = `Vector3(0, 0, 0)`
+Vector3 **point_{index}/in** = `Vector3(0, 0, 0)`
 
 The position of the control point leading to the vertex at `index`.
 
@@ -89,7 +91,7 @@ The position of the control point leading to the vertex at `index`.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **point_{index}/out** = `Vector3(0, 0, 0)`
+Vector3 **point_{index}/out** = `Vector3(0, 0, 0)`
 
 The position of the control point leading out of the vertex at `index`.
 
@@ -97,7 +99,7 @@ The position of the control point leading out of the vertex at `index`.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **point_{index}/position** = `Vector3(0, 0, 0)`
+Vector3 **point_{index}/position** = `Vector3(0, 0, 0)`
 
 The position of for the vertex at `index`.
 
@@ -105,7 +107,7 @@ The position of for the vertex at `index`.
 
 ---
 
-[float](class_float.md#class-float) **point_{index}/tilt** = `0.0`
+float **point_{index}/tilt** = `0.0`
 
 The tilt angle in radians for the point at `index`.
 
@@ -113,18 +115,18 @@ The tilt angle in radians for the point at `index`.
 
 ---
 
-[bool](class_bool.md#class-bool) **up_vector_enabled** = `true`
+bool **up_vector_enabled** = `true`
 
--  **set_up_vector_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_up_vector_enabled**()
+- void **set_up_vector_enabled**(value: bool)
+- bool **is_up_vector_enabled**()
 
-If `true`, the curve will bake up vectors used for orientation. This is used when [PathFollow3D.rotation_mode](class_pathfollow3d.md#class-pathfollow3d-property-rotation-mode) is set to [PathFollow3D.ROTATION_ORIENTED](class_pathfollow3d.md#class-pathfollow3d-constant-rotation-oriented). Changing it forces the cache to be recomputed.
+If `true`, the curve will bake up vectors used for orientation. This is used when PathFollow3D.rotation_mode is set to PathFollow3D.ROTATION_ORIENTED. Changing it forces the cache to be recomputed.
 
 ---
 
 ## Method Descriptions
 
- **add_point**(position: [Vector3](class_vector3.md#class-vector3), in: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 0, 0), out: [Vector3](class_vector3.md#class-vector3) = Vector3(0, 0, 0), index: [int](class_int.md#class-int) = -1)
+void **add_point**(position: Vector3, in: Vector3 = Vector3(0, 0, 0), out: Vector3 = Vector3(0, 0, 0), index: int = -1)
 
 Adds a point with the specified `position` relative to the curve's own position, with control points `in` and `out`. Appends the new point at the end of the point list.
 
@@ -132,39 +134,39 @@ If `index` is given, the new point is inserted before the existing point identif
 
 ---
 
- **clear_points**()
+void **clear_points**()
 
 Removes all points from the curve.
 
 ---
 
-[float](class_float.md#class-float) **get_baked_length**()
+float **get_baked_length**() const
 
 Returns the total length of the curve, based on the cached points. Given enough density (see bake_interval), it should be approximate enough.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_baked_points**()
+PackedVector3Array **get_baked_points**() const
 
-Returns the cache of points as a [PackedVector3Array](class_packedvector3array.md#class-packedvector3array).
-
----
-
-[PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array) **get_baked_tilts**()
-
-Returns the cache of tilts as a [PackedFloat32Array](class_packedfloat32array.md#class-packedfloat32array).
+Returns the cache of points as a PackedVector3Array.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_baked_up_vectors**()
+PackedFloat32Array **get_baked_tilts**() const
 
-Returns the cache of up vectors as a [PackedVector3Array](class_packedvector3array.md#class-packedvector3array).
+Returns the cache of tilts as a PackedFloat32Array.
+
+---
+
+PackedVector3Array **get_baked_up_vectors**() const
+
+Returns the cache of up vectors as a PackedVector3Array.
 
 If up_vector_enabled is `false`, the cache will be empty.
 
 ---
 
-[float](class_float.md#class-float) **get_closest_offset**(to_point: [Vector3](class_vector3.md#class-vector3))
+float **get_closest_offset**(to_point: Vector3) const
 
 Returns the closest offset to `to_point`. This offset is meant to be used in sample_baked() or sample_baked_up_vector().
 
@@ -172,7 +174,7 @@ Returns the closest offset to `to_point`. This offset is meant to be used in sam
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_closest_point**(to_point: [Vector3](class_vector3.md#class-vector3))
+Vector3 **get_closest_point**(to_point: Vector3) const
 
 Returns the closest point on baked segments (in curve's local space) to `to_point`.
 
@@ -180,37 +182,37 @@ Returns the closest point on baked segments (in curve's local space) to `to_poin
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_point_in**(idx: [int](class_int.md#class-int))
+Vector3 **get_point_in**(idx: int) const
 
 Returns the position of the control point leading to the vertex `idx`. The returned position is relative to the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0, 0)`.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_point_out**(idx: [int](class_int.md#class-int))
+Vector3 **get_point_out**(idx: int) const
 
 Returns the position of the control point leading out of the vertex `idx`. The returned position is relative to the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0, 0)`.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_point_position**(idx: [int](class_int.md#class-int))
+Vector3 **get_point_position**(idx: int) const
 
 Returns the position of the vertex `idx`. If the index is out of bounds, the function sends an error to the console, and returns `(0, 0, 0)`.
 
 ---
 
-[float](class_float.md#class-float) **get_point_tilt**(idx: [int](class_int.md#class-int))
+float **get_point_tilt**(idx: int) const
 
 Returns the tilt angle in radians for the point `idx`. If the index is out of bounds, the function sends an error to the console, and returns `0`.
 
 ---
 
- **remove_point**(idx: [int](class_int.md#class-int))
+void **remove_point**(idx: int)
 
 Deletes the point `idx` from the curve. Sends an error to the console if `idx` is out of bounds.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **sample**(idx: [int](class_int.md#class-int), t: [float](class_float.md#class-float))
+Vector3 **sample**(idx: int, t: float) const
 
 Returns the position between the vertex `idx` and the vertex `idx + 1`, where `t` controls if the point is the first vertex (`t = 0.0`), the last vertex (`t = 1.0`), or in between. Values of `t` outside the range (`0.0 >= t <=1`) give strange, but predictable results.
 
@@ -218,7 +220,7 @@ If `idx` is out of bounds it is truncated to the first or last vertex, and `t` i
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **sample_baked**(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false)
+Vector3 **sample_baked**(offset: float = 0.0, cubic: bool = false) const
 
 Returns a point within the curve at position `offset`, where `offset` is measured as a distance in 3D units along the curve. To do that, it finds the two cached points where the `offset` lies between, then interpolates the values. This interpolation is cubic if `cubic` is set to `true`, or linear if set to `false`.
 
@@ -226,7 +228,7 @@ Cubic interpolation tends to follow the curves better, but linear is faster (and
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **sample_baked_up_vector**(offset: [float](class_float.md#class-float), apply_tilt: [bool](class_bool.md#class-bool) = false)
+Vector3 **sample_baked_up_vector**(offset: float, apply_tilt: bool = false) const
 
 Returns an up vector within the curve at position `offset`, where `offset` is measured as a distance in 3D units along the curve. To do that, it finds the two cached up vectors where the `offset` lies between, then interpolates the values. If `apply_tilt` is `true`, an interpolated tilt is applied to the interpolated up vector.
 
@@ -234,45 +236,45 @@ If the curve has no up vectors, the function sends an error to the console, and 
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **sample_baked_with_rotation**(offset: [float](class_float.md#class-float) = 0.0, cubic: [bool](class_bool.md#class-bool) = false, apply_tilt: [bool](class_bool.md#class-bool) = false)
+Transform3D **sample_baked_with_rotation**(offset: float = 0.0, cubic: bool = false, apply_tilt: bool = false) const
 
-Returns a [Transform3D](class_transform3d.md#class-transform3d) with `origin` as point position, `basis.x` as sideway vector, `basis.y` as up vector, `basis.z` as forward vector. When the curve length is 0, there is no reasonable way to calculate the rotation, all vectors aligned with global space axes. See also sample_baked().
+Returns a Transform3D with `origin` as point position, `basis.x` as sideway vector, `basis.y` as up vector, `basis.z` as forward vector. When the curve length is 0, there is no reasonable way to calculate the rotation, all vectors aligned with global space axes. See also sample_baked().
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **samplef**(fofs: [float](class_float.md#class-float))
+Vector3 **samplef**(fofs: float) const
 
 Returns the position at the vertex `fofs`. It calls sample() using the integer part of `fofs` as `idx`, and its fractional part as `t`.
 
 ---
 
- **set_point_in**(idx: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))
+void **set_point_in**(idx: int, position: Vector3)
 
 Sets the position of the control point leading to the vertex `idx`. If the index is out of bounds, the function sends an error to the console. The position is relative to the vertex.
 
 ---
 
- **set_point_out**(idx: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))
+void **set_point_out**(idx: int, position: Vector3)
 
 Sets the position of the control point leading out of the vertex `idx`. If the index is out of bounds, the function sends an error to the console. The position is relative to the vertex.
 
 ---
 
- **set_point_position**(idx: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))
+void **set_point_position**(idx: int, position: Vector3)
 
 Sets the position for the vertex `idx`. If the index is out of bounds, the function sends an error to the console.
 
 ---
 
- **set_point_tilt**(idx: [int](class_int.md#class-int), tilt: [float](class_float.md#class-float))
+void **set_point_tilt**(idx: int, tilt: float)
 
 Sets the tilt angle in radians for the point `idx`. If the index is out of bounds, the function sends an error to the console.
 
-The tilt controls the rotation along the look-at axis an object traveling the path would have. In the case of a curve controlling a [PathFollow3D](class_pathfollow3d.md#class-pathfollow3d), this tilt is an offset over the natural tilt the [PathFollow3D](class_pathfollow3d.md#class-pathfollow3d) calculates.
+The tilt controls the rotation along the look-at axis an object traveling the path would have. In the case of a curve controlling a PathFollow3D, this tilt is an offset over the natural tilt the PathFollow3D calculates.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **tessellate**(max_stages: [int](class_int.md#class-int) = 5, tolerance_degrees: [float](class_float.md#class-float) = 4)
+PackedVector3Array **tessellate**(max_stages: int = 5, tolerance_degrees: float = 4) const
 
 Returns a list of points along the curve, with a curvature controlled point density. That is, the curvier parts will have more points than the straighter parts.
 
@@ -284,7 +286,7 @@ This approximation makes straight segments between each point, then subdivides t
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **tessellate_even_length**(max_stages: [int](class_int.md#class-int) = 5, tolerance_length: [float](class_float.md#class-float) = 0.2)
+PackedVector3Array **tessellate_even_length**(max_stages: int = 5, tolerance_length: float = 0.2) const
 
 Returns a list of points along the curve, with almost uniform density. `max_stages` controls how many subdivisions a curve segment may face before it is considered approximate enough. Each subdivision splits the segment in half, so the default 5 stages may mean up to 32 subdivisions per curve segment. Increase with care!
 

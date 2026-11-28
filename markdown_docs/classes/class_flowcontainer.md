@@ -1,8 +1,8 @@
 # FlowContainer
 
-**Inherits:** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [HFlowContainer](class_hflowcontainer.md#class-hflowcontainer), [VFlowContainer](class_vflowcontainer.md#class-vflowcontainer)
+**Inherited By:** HFlowContainer, VFlowContainer
 
 A container that arranges its child controls horizontally or vertically and wraps them around at the borders.
 
@@ -16,22 +16,25 @@ A container that arranges its child controls horizontally or vertically and wrap
 
 ## Properties
 
-| AlignmentMode                 | alignment                     | `0`     |
-|--------------------------------------------------------------------|--------------------------------------------------------------------------|---------|
-| LastWrapAlignmentMode | last_wrap_alignment | `0`     |
-| [bool](class_bool.md#class-bool)                                   | reverse_fill               | `false` |
-| [bool](class_bool.md#class-bool)                                   | vertical                       | `false` |
+| | | |
+|---|---|---|
+| AlignmentMode | alignment | `0` |
+| LastWrapAlignmentMode | last_wrap_alignment | `0` |
+| bool | reverse_fill | `false` |
+| bool | vertical | `false` |
 
 ## Methods
 
-| [int](class_int.md#class-int)   | get_line_count()    |
-|---------------------------------|-------------------------------------------------------------------|
+| | |
+|---|---|
+| int | get_line_count() const |
 
 ## Theme Properties
 
-| [int](class_int.md#class-int)   | h_separation   | `4`   |
-|---------------------------------|--------------------------------------------------------------------|-------|
-| [int](class_int.md#class-int)   | v_separation   | `4`   |
+| | | |
+|---|---|---|
+| int | h_separation | `4` |
+| int | v_separation | `4` |
 
 ---
 
@@ -77,7 +80,7 @@ The last partially filled row or column will wrap aligned to the end of the prev
 
 AlignmentMode **alignment** = `0`
 
--  **set_alignment**(value: AlignmentMode)
+- void **set_alignment**(value: AlignmentMode)
 - AlignmentMode **get_alignment**()
 
 The alignment of the container's children (must be one of ALIGNMENT_BEGIN, ALIGNMENT_CENTER, or ALIGNMENT_END).
@@ -86,38 +89,38 @@ The alignment of the container's children (must be one of ALIGNMENT_BEGIN, ALIGN
 
 LastWrapAlignmentMode **last_wrap_alignment** = `0`
 
--  **set_last_wrap_alignment**(value: LastWrapAlignmentMode)
+- void **set_last_wrap_alignment**(value: LastWrapAlignmentMode)
 - LastWrapAlignmentMode **get_last_wrap_alignment**()
 
 The wrap behavior of the last, partially filled row or column (must be one of LAST_WRAP_ALIGNMENT_INHERIT, LAST_WRAP_ALIGNMENT_BEGIN, LAST_WRAP_ALIGNMENT_CENTER, or LAST_WRAP_ALIGNMENT_END).
 
 ---
 
-[bool](class_bool.md#class-bool) **reverse_fill** = `false`
+bool **reverse_fill** = `false`
 
--  **set_reverse_fill**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_reverse_fill**()
+- void **set_reverse_fill**(value: bool)
+- bool **is_reverse_fill**()
 
 If `true`, reverses fill direction. Horizontal **FlowContainer**s will fill rows bottom to top, vertical **FlowContainer**s will fill columns right to left.
 
-When using a vertical **FlowContainer** with a right to left [Control.layout_direction](class_control.md#class-control-property-layout-direction), columns will fill left to right instead.
+When using a vertical **FlowContainer** with a right to left Control.layout_direction, columns will fill left to right instead.
 
 ---
 
-[bool](class_bool.md#class-bool) **vertical** = `false`
+bool **vertical** = `false`
 
--  **set_vertical**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_vertical**()
+- void **set_vertical**(value: bool)
+- bool **is_vertical**()
 
 If `true`, the **FlowContainer** will arrange its children vertically, rather than horizontally.
 
-Can't be changed when using [HFlowContainer](class_hflowcontainer.md#class-hflowcontainer) and [VFlowContainer](class_vflowcontainer.md#class-vflowcontainer).
+Can't be changed when using HFlowContainer and VFlowContainer.
 
 ---
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_line_count**()
+int **get_line_count**() const
 
 Returns the current line count.
 
@@ -125,12 +128,12 @@ Returns the current line count.
 
 ## Theme Property Descriptions
 
-[int](class_int.md#class-int) **h_separation** = `4`
+int **h_separation** = `4`
 
 The horizontal separation of child nodes.
 
 ---
 
-[int](class_int.md#class-int) **v_separation** = `4`
+int **v_separation** = `4`
 
 The vertical separation of child nodes.

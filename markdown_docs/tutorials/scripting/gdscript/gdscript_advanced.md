@@ -156,9 +156,9 @@ func do_something():
 In GDScript, only base types (int, float, string and the vector types)
 are passed by value to functions (value is copied). Everything else
 (instances, arrays, dictionaries, etc) is passed as reference. Classes
-that inherit [RefCounted](../../../classes/class_refcounted.md#class-refcounted) (the default if nothing is specified)
+that inherit RefCounted (the default if nothing is specified)
 will be freed when not used, but manual memory management is allowed too
-if inheriting manually from [Object](../../../classes/class_object.md#class-object).
+if inheriting manually from Object.
 
 ## Arrays
 
@@ -455,9 +455,9 @@ is supposed to be read-only.
 Returning `true` from `_iter_init()` and `_iter_next()` indicates that the
 iterator is valid. Returning `false` will terminate the loop.
 
-For more details see [\_iter_init()](../../../classes/class_object.md#class-object-private-method-iter-init),
-[\_iter_next()](../../../classes/class_object.md#class-object-private-method-iter-next), and
-[\_iter_get()](../../../classes/class_object.md#class-object-private-method-iter-get).
+For more details see \_iter_init(),
+\_iter_next(), and
+\_iter_get().
 
 ## Duck typing
 

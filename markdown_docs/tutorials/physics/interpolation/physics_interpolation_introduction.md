@@ -4,7 +4,7 @@
 
 One key concept to understand in Godot is the distinction between physics ticks
 (sometimes referred to as iterations or physics frames), and rendered frames. The
-physics proceeds at a fixed tick rate (set in [Project Settings > Physics > Common > Physics Tick per Second](../../../classes/class_projectsettings.md#class-projectsettings-property-physics-common-physics-ticks-per-second)),
+physics proceeds at a fixed tick rate (set in Project Settings > Physics > Common > Physics Tick per Second),
 which defaults to 60 ticks per second.
 
 However, the engine does not necessarily **render** at the same rate. Although many
@@ -29,7 +29,7 @@ of a second, rather than giving a smooth motion. When the physics calculates a n
 position for a new object, it is not rendered in this position for just one frame,
 but for 6 frames.
 
-![image](img/fti_graph_fixed_ticks.webp)
+![](img/fti_graph_fixed_ticks.webp)
 
 This jump can be seen in other combinations of tick / frame rate as glitches, or
 jitter, caused by this staircasing effect due to the discrepancy between physics
@@ -93,7 +93,7 @@ rotation and scaling)*? By using a little math magic, we can use **interpolation
 to calculate what the transform of the object would be between those two points, in
 our ideal world of smooth continuous movement.
 
-![image](img/fti_graph_interpolated.webp)
+![](img/fti_graph_interpolated.webp)
 
 ### Linear interpolation
 
@@ -128,7 +128,7 @@ fraction = 0.2
 ```
 
 This is called the **physics interpolation fraction**, and is handily calculated
-for you by Godot. It can be retrieved on any frame by calling [Engine.get_physics_interpolation_fraction](../../../classes/class_engine.md#class-engine-method-get-physics-interpolation-fraction).
+for you by Godot. It can be retrieved on any frame by calling Engine.get_physics_interpolation_fraction.
 
 ### Calculating the interpolated position
 
@@ -209,3 +209,12 @@ also hear it referred to as **"fixed timestep interpolation"**, as it is
 interpolating between objects moved with a fixed timestep (physics ticks per
 second). In some ways the second term is more accurate, because it can also be used
 to interpolate objects that are not driven by physics.
+
+#### TIP
+Although physics interpolation is usually a good choice, there are
+exceptions where you may choose not to use Godot's built-in physics
+interpolation (or use it in a limited fashion). An example category is
+internet multiplayer games. Multiplayer games often receive tick or timing
+based information from other players or a server and these may not
+coincide with local physics ticks, so a custom interpolation technique can
+often be a better fit.

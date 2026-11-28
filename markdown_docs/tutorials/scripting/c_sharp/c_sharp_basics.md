@@ -4,9 +4,9 @@
 
 This page provides a brief introduction to C#, both what it is and
 how to use it in Godot. Afterwards, you may want to look at
-[how to use specific features](c_sharp_features.md#doc-c-sharp-features), read about the
-[differences between the C# and the GDScript API](c_sharp_differences.md#doc-c-sharp-differences),
-and (re)visit the [Scripting section](../../../getting_started/step_by_step/scripting_languages.md#doc-scripting) of the
+[how to use specific features](c_sharp_features.md), read about the
+[differences between the C# and the GDScript API](c_sharp_differences.md),
+and (re)visit the [Scripting section](../../../getting_started/step_by_step/scripting_languages.md) of the
 step-by-step tutorial.
 
 C# is a high-level programming language developed by Microsoft. In Godot,
@@ -16,7 +16,7 @@ it is implemented with the modern .NET runtime.
 Projects written in C# using Godot 4 currently cannot be exported to the web
 platform. To use C# on the web platform, consider Godot 3 instead.
 Android and iOS platform support is available as of Godot 4.2, but is
-experimental and [some limitations apply](index.md#doc-c-sharp-platforms).
+experimental and [some limitations apply](index.md).
 
 #### NOTE
 This is **not** a full-scale tutorial on the C# language as a whole.
@@ -43,7 +43,7 @@ Be sure to install the 64-bit version of the SDK(s)
 if you are using the 64-bit version of Godot.
 
 If you are building Godot from source, make sure to follow the steps to enable
-.NET support in your build as outlined in the [Compiling with .NET](../../../engine_details/development/compiling/compiling_with_dotnet.md#doc-compiling-with-dotnet)
+.NET support in your build as outlined in the [Compiling with .NET](../../../engine_details/development/compiling/compiling_with_dotnet.md)
 page.
 
 ## Configuring an external editor
@@ -182,11 +182,11 @@ game will begin playing in debug mode.
 After you successfully set up C# for Godot, you should see the following option
 when selecting **Attach Script** in the context menu of a node in your scene:
 
-![image](img/attachcsharpscript.webp)
+![](img/attachcsharpscript.webp)
 
 Note that while some specifics change, most concepts work the same
 when using C# for scripting. If you're new to Godot, you may want to follow
-the tutorials on [Scripting languages](../../../getting_started/step_by_step/scripting_languages.md#doc-scripting) at this point.
+the tutorials on [Scripting languages](../../../getting_started/step_by_step/scripting_languages.md) at this point.
 While some documentation pages still lack C# examples, most notions
 can be transferred from GDScript.
 
@@ -234,7 +234,7 @@ As you can see, functions normally in global scope in GDScript like Godot's
 `print` function are available in the `GD` static class which is part of
 the `Godot` namespace. For a full list of methods in the `GD` class, see the
 class reference pages for
-[@GDScript](../../../classes/class_@gdscript.md#class-gdscript) and [@GlobalScope](../../../classes/class_@globalscope.md#class-globalscope).
+@GDScript and @GlobalScope.
 
 #### NOTE
 Keep in mind that the class you wish to attach to your node should have the same
@@ -248,7 +248,7 @@ The C# API uses `PascalCase` instead of `snake_case` in GDScript/C++.
 Where possible, fields and getters/setters have been converted to properties.
 In general, the C# Godot API strives to be as idiomatic as is reasonably possible.
 
-For more information, see the [C# API differences to GDScript](c_sharp_differences.md#doc-c-sharp-differences) page.
+For more information, see the [C# API differences to GDScript](c_sharp_differences.md) page.
 
 #### WARNING
 You need to (re)build the project assemblies whenever you want to see new
@@ -256,7 +256,7 @@ exported variables or signals in the editor. This build can be manually
 triggered by clicking the **Build** button in the top right corner of the
 editor.
 
-![image](img/build_dotnet.webp)
+![](img/build_dotnet.webp)
 
 You will also need to rebuild the project assemblies to apply changes in
 "tool" scripts.
@@ -331,7 +331,7 @@ You can read more about this error on the [C# language reference](https://learn.
 
 #### SEE ALSO
 For a performance comparison of the languages Godot supports,
-see [Which programming language is fastest?](../../../about/faq.md#doc-faq-which-programming-language-is-fastest).
+see [Which programming language is fastest?](../../../about/faq.md).
 
 Most properties of Godot C# objects that are based on `GodotObject`
 (e.g. any `Node` like `Control` or `Node3D` like `Camera3D`) require native (interop) calls as they talk to

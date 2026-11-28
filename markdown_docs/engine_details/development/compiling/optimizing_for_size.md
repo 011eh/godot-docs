@@ -33,7 +33,7 @@ On Windows, `strip.exe` is included in most MinGW toolchain setups.
 This will reduce the size of compiled binaries by a factor between 5× and 10×.
 The downside is that crash backtraces will no longer provide accurate information
 (which is useful for troubleshooting the cause of a crash).
-[C++ profilers](../profiling/index.md#doc-using-cpp-profilers) will also no longer be able to display
+[C++ profilers](../profiling/index.md) will also no longer be able to display
 function names (this does not affect the built-in GDScript profiler).
 
 #### NOTE
@@ -89,7 +89,7 @@ scons target=template_release optimize=size_extra
 - **Difficulty:** Easy to medium depending on project
 - **Performed in official builds:** No
 
-Godot features an [Using the engine compilation configuration editor](../../../tutorials/editor/using_engine_compilation_configuration_editor.md#doc-engine-compilation-configuration-editor) tool that can detect
+Godot features an [Using the engine compilation configuration editor](../../../tutorials/editor/using_engine_compilation_configuration_editor.md) tool that can detect
 the features used in the current project and create a build profile. Once saved,
 this build profile can then be passed to SCons when compiling custom export templates:
 
@@ -172,36 +172,36 @@ scons target=template_release disable_advanced_gui=yes
 
 This is everything that will be disabled:
 
-- [AcceptDialog](../../../classes/class_acceptdialog.md#class-acceptdialog)
-- [CharFXTransform](../../../classes/class_charfxtransform.md#class-charfxtransform)
-- [CodeEdit](../../../classes/class_codeedit.md#class-codeedit)
-- [CodeHighlighter](../../../classes/class_codehighlighter.md#class-codehighlighter)
-- [ColorPicker](../../../classes/class_colorpicker.md#class-colorpicker)
-- [ColorPickerButton](../../../classes/class_colorpickerbutton.md#class-colorpickerbutton)
-- [ConfirmationDialog](../../../classes/class_confirmationdialog.md#class-confirmationdialog)
-- [FileDialog](../../../classes/class_filedialog.md#class-filedialog)
-- [FoldableContainer](../../../classes/class_foldablecontainer.md#class-foldablecontainer)
-- [FoldableGroup](../../../classes/class_foldablegroup.md#class-foldablegroup)
-- [GraphEdit](../../../classes/class_graphedit.md#class-graphedit)
-- [GraphElement](../../../classes/class_graphelement.md#class-graphelement)
-- [GraphFrame](../../../classes/class_graphframe.md#class-graphframe)
-- [GraphNode](../../../classes/class_graphnode.md#class-graphnode)
-- [HSplitContainer](../../../classes/class_hsplitcontainer.md#class-hsplitcontainer)
-- [MenuBar](../../../classes/class_menubar.md#class-menubar)
-- [MenuButton](../../../classes/class_menubutton.md#class-menubutton)
-- [OptionButton](../../../classes/class_optionbutton.md#class-optionbutton)
-- [PopupMenu](../../../classes/class_popupmenu.md#class-popupmenu) (will make all popup menus unavailable in code for classes that use them,
-  like [LineEdit](../../../classes/class_lineedit.md#class-lineedit), even though those classes are still available)
-- [RichTextEffect](../../../classes/class_richtexteffect.md#class-richtexteffect)
-- [RichTextLabel](../../../classes/class_richtextlabel.md#class-richtextlabel)
-- [SpinBox](../../../classes/class_spinbox.md#class-spinbox)
-- [SplitContainer](../../../classes/class_splitcontainer.md#class-splitcontainer)
-- [SubViewportContainer](../../../classes/class_subviewportcontainer.md#class-subviewportcontainer)
-- [SyntaxHighlighter](../../../classes/class_syntaxhighlighter.md#class-syntaxhighlighter)
-- [TextEdit](../../../classes/class_textedit.md#class-textedit)
-- [Tree](../../../classes/class_tree.md#class-tree)
-- [TreeItem](../../../classes/class_treeitem.md#class-treeitem)
-- [VSplitContainer](../../../classes/class_vsplitcontainer.md#class-vsplitcontainer)
+- AcceptDialog
+- CharFXTransform
+- CodeEdit
+- CodeHighlighter
+- ColorPicker
+- ColorPickerButton
+- ConfirmationDialog
+- FileDialog
+- FoldableContainer
+- FoldableGroup
+- GraphEdit
+- GraphElement
+- GraphFrame
+- GraphNode
+- HSplitContainer
+- MenuBar
+- MenuButton
+- OptionButton
+- PopupMenu (will make all popup menus unavailable in code for classes that use them,
+  like LineEdit, even though those classes are still available)
+- RichTextEffect
+- RichTextLabel
+- SpinBox
+- SplitContainer
+- SubViewportContainer
+- SyntaxHighlighter
+- TextEdit
+- Tree
+- TreeItem
+- VSplitContainer
 
 ## Disabling physics engines
 
@@ -264,6 +264,8 @@ Alternatively, you can supply a list of disabled modules by creating
 `custom.py` at the root of the source, with the contents similar to the
 following:
 
+*custom.py*
+
 ```python
 module_astcenc_enabled = "no"
 module_basis_universal_enabled = "no"
@@ -308,7 +310,7 @@ module_zip_enabled = "no"
 ```
 
 #### SEE ALSO
-[Overriding the build options](introduction_to_the_buildsystem.md#doc-overriding-build-options).
+[Overriding the build options](introduction_to_the_buildsystem.md).
 
 ## Optimizing the distribution of your project
 
@@ -353,4 +355,4 @@ even more efficient, as long as the web server is configured to serve those
 files when they exist. When supported, Brotli should be preferred over gzip as
 it has a greater potential for file size reduction.
 
-See [Serving the files](../../../tutorials/export/exporting_for_web.md#doc-exporting-for-web-serving-the-files) for instructions.
+See [Serving the files](../../../tutorials/export/exporting_for_web.md) for instructions.

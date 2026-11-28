@@ -2,7 +2,7 @@
 
 #### NOTE
 This page describes how to compile macOS editor and export template binaries from source.
-If you're looking to export your project to macOS instead, read [Exporting for macOS](../../../tutorials/export/exporting_for_macos.md#doc-exporting-for-macos).
+If you're looking to export your project to macOS instead, read [Exporting for macOS](../../../tutorials/export/exporting_for_macos.md).
 
 ## Requirements
 
@@ -38,10 +38,10 @@ sudo port install scons
 
 #### SEE ALSO
 To get the Godot source code for compiling, see
-[Getting the source](getting_source.md#doc-getting-source).
+[Getting the source](getting_source.md).
 
 For a general overview of SCons usage for Godot, see
-[Introduction to the buildsystem](introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem).
+[Introduction to the buildsystem](introduction_to_the_buildsystem.md).
 
 ## Compiling
 
@@ -59,6 +59,12 @@ To compile for Apple Silicon (ARM64) powered Macs, use:
 scons platform=macos arch=arm64
 ```
 
+#### TIP
+If you are compiling Godot to make changes or contribute to the engine,
+you may want to use the SCons options `dev_build=yes` or `dev_mode=yes`.
+See [Development and production aliases](introduction_to_the_buildsystem.md)
+for more info.
+
 If all goes well, the resulting binary executable will be placed in the
 `bin/` subdirectory. This executable file contains the whole engine and
 runs without any dependencies. Executing it will bring up the Project
@@ -71,7 +77,7 @@ Using a standalone editor executable is not recommended, it should be always pac
 #### NOTE
 If you want to use separate editor settings for your own Godot builds
 and official releases, you can enable
-[Self-contained mode](../../../tutorials/io/data_paths.md#doc-data-paths-self-contained-mode) by creating a file called
+[Self-contained mode](../../../tutorials/io/data_paths.md) by creating a file called
 `._sc_` or `_sc_` in the `bin/` folder.
 
 ## Compiling with AccessKit support
@@ -207,7 +213,7 @@ And then use the `--headless` command line argument:
 ```
 
 To compile a debug *server* build which can be used with
-[remote debugging tools](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial), use:
+[remote debugging tools](../../../tutorials/editor/command_line_tutorial.md), use:
 
 ```shell
 scons platform=macos target=template_debug
@@ -274,7 +280,7 @@ zip -r9 macos.zip macos_template.app
 To use your custom export templates, you can select the `godot_macos.zip` file in
 the advanced options of your export presets:
 
-![image](img/mactemplates.webp)
+![](img/mactemplates.webp)
 
 Alternatively, if you want all your presets to use your custom export template, you
 can rename the `godot_macos.zip` file to `macos.zip` and move it to the default

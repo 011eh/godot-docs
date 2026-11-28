@@ -8,7 +8,13 @@ another particle system. Fireworks are a good example of that. They usually cons
 several stages of explosions that happen in sequence. Sub-emitters are a good way to achieve
 this kind of effect.
 
-![Assign sub-emitter](img/particle_sub_assign.webp)![List particle systems](img/particle_sub_list.webp)
+![Assign sub-emitter](img/particle_sub_assign.webp)
+
+*Click to assign a sub-emitter...*
+
+![List particle systems](img/particle_sub_list.webp)
+
+ *...and select one from the scene*
 
 A sub-emitter is a particle system that spawns as a child of another particle system.
 You can add sub-emitters to sub-emitters, chaining particle effects as deep as you like.
@@ -39,7 +45,7 @@ sub-emitter setup.
 
 When you assign a sub-emitter, you don't see it spawn right away. Emitting is disabled
 by default and needs to be enabled first. Set the `Mode` property in the `Sub Emitter` group
-of the [ParticleProcessMaterial](process_material_properties.md#doc-process-material-properties-subemitter) to something other than `Disabled`.
+of the [ParticleProcessMaterial](process_material_properties.md) to something other than `Disabled`.
 
 The emitter mode also determines how many sub-emitter particles are spawned. `Constant`
 spawns a single particle at a frequency set by the `Frequency` property. For `At End`

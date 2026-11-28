@@ -1,6 +1,6 @@
 # XMLParser
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Provides a low-level interface for creating parsers for XML files.
 
@@ -48,24 +48,25 @@ while (parser.Read() != Error.FileEof)
 
 ## Methods
 
-| [int](class_int.md#class-int)                         | get_attribute_count()                                                                   |
-|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| [String](class_string.md#class-string)                | get_attribute_name(idx: [int](class_int.md#class-int))                                   |
-| [String](class_string.md#class-string)                | get_attribute_value(idx: [int](class_int.md#class-int))                                 |
-| [int](class_int.md#class-int)                         | get_current_line()                                                                         |
-| [String](class_string.md#class-string)                | get_named_attribute_value(name: [String](class_string.md#class-string))           |
-| [String](class_string.md#class-string)                | get_named_attribute_value_safe(name: [String](class_string.md#class-string)) |
-| [String](class_string.md#class-string)                | get_node_data()                                                                               |
-| [String](class_string.md#class-string)                | get_node_name()                                                                               |
-| [int](class_int.md#class-int)                         | get_node_offset()                                                                           |
-| NodeType                  | get_node_type()                                                                               |
-| [bool](class_bool.md#class-bool)                      | has_attribute(name: [String](class_string.md#class-string))                                   |
-| [bool](class_bool.md#class-bool)                      | is_empty()                                                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error) | open(file: [String](class_string.md#class-string))                                                     |
-| [Error](class_@globalscope.md#enum-globalscope-error) | open_buffer(buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))          |
-| [Error](class_@globalscope.md#enum-globalscope-error) | read()                                                                                                 |
-| [Error](class_@globalscope.md#enum-globalscope-error) | seek(position: [int](class_int.md#class-int))                                                          |
-|                                                       | skip_section()                                                                                 |
+| | |
+|---|---|
+| int | get_attribute_count() const |
+| String | get_attribute_name(idx: int) const |
+| String | get_attribute_value(idx: int) const |
+| int | get_current_line() const |
+| String | get_named_attribute_value(name: String) const |
+| String | get_named_attribute_value_safe(name: String) const |
+| String | get_node_data() const |
+| String | get_node_name() const |
+| int | get_node_offset() const |
+| NodeType | get_node_type() |
+| bool | has_attribute(name: String) const |
+| bool | is_empty() const |
+| Error | open(file: String) |
+| Error | open_buffer(buffer: PackedByteArray) |
+| Error | read() |
+| Error | seek(position: int) |
+| void | skip_section() |
 
 ---
 
@@ -105,7 +106,7 @@ An unknown node type.
 
 ## Method Descriptions
 
-[int](class_int.md#class-int) **get_attribute_count**()
+int **get_attribute_count**() const
 
 Returns the number of attributes in the currently parsed element.
 
@@ -113,43 +114,43 @@ Returns the number of attributes in the currently parsed element.
 
 ---
 
-[String](class_string.md#class-string) **get_attribute_name**(idx: [int](class_int.md#class-int))
+String **get_attribute_name**(idx: int) const
 
 Returns the name of an attribute of the currently parsed element, specified by the `idx` index.
 
 ---
 
-[String](class_string.md#class-string) **get_attribute_value**(idx: [int](class_int.md#class-int))
+String **get_attribute_value**(idx: int) const
 
 Returns the value of an attribute of the currently parsed element, specified by the `idx` index.
 
 ---
 
-[int](class_int.md#class-int) **get_current_line**()
+int **get_current_line**() const
 
 Returns the current line in the parsed file, counting from 0.
 
 ---
 
-[String](class_string.md#class-string) **get_named_attribute_value**(name: [String](class_string.md#class-string))
+String **get_named_attribute_value**(name: String) const
 
 Returns the value of an attribute of the currently parsed element, specified by its `name`. This method will raise an error if the element has no such attribute.
 
 ---
 
-[String](class_string.md#class-string) **get_named_attribute_value_safe**(name: [String](class_string.md#class-string))
+String **get_named_attribute_value_safe**(name: String) const
 
 Returns the value of an attribute of the currently parsed element, specified by its `name`. This method will return an empty string if the element has no such attribute.
 
 ---
 
-[String](class_string.md#class-string) **get_node_data**()
+String **get_node_data**() const
 
 Returns the contents of a text node. This method will raise an error if the current parsed node is of any other type.
 
 ---
 
-[String](class_string.md#class-string) **get_node_name**()
+String **get_node_name**() const
 
 Returns the name of a node. This method will raise an error if the currently parsed node is a text node.
 
@@ -157,7 +158,7 @@ Returns the name of a node. This method will raise an error if the currently par
 
 ---
 
-[int](class_int.md#class-int) **get_node_offset**()
+int **get_node_offset**() const
 
 Returns the byte offset of the currently parsed node since the beginning of the file or buffer. This is usually equivalent to the number of characters before the read position.
 
@@ -169,42 +170,42 @@ Returns the type of the current node. Compare with NodeType constants.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_attribute**(name: [String](class_string.md#class-string))
+bool **has_attribute**(name: String) const
 
 Returns `true` if the currently parsed element has an attribute with the `name`.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_empty**()
+bool **is_empty**() const
 
 Returns `true` if the currently parsed element is empty, e.g. `<element />`.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **open**(file: [String](class_string.md#class-string))
+Error **open**(file: String)
 
 Opens an XML `file` for parsing. This method returns an error code.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **open_buffer**(buffer: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **open_buffer**(buffer: PackedByteArray)
 
 Opens an XML raw `buffer` for parsing. This method returns an error code.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **read**()
+Error **read**()
 
 Parses the next node in the file. This method returns an error code.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **seek**(position: [int](class_int.md#class-int))
+Error **seek**(position: int)
 
 Moves the buffer cursor to a certain offset (since the beginning) and reads the next node there. This method returns an error code.
 
 ---
 
- **skip_section**()
+void **skip_section**()
 
 Skips the current section. If the currently parsed node contains more inner nodes, they will be ignored and the cursor will go to the closing of the current element.

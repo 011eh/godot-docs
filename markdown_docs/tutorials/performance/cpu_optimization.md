@@ -25,6 +25,8 @@ After profiling, you can look back at the results for a frame.
 
 ![Screenshot of the Godot profiler](img/godot_profiler.png)
 
+*Results of a profile of one of the demo projects.*
+
 #### NOTE
 We can see the cost of built-in processes such as physics and audio,
 as well as seeing the cost of our own scripting functions at the
@@ -38,17 +40,19 @@ process taking a lot more time than others. This is your primary bottleneck, and
 you can usually increase speed by optimizing this area.
 
 For more info about using Godot's built-in profiler, see
-[Debugger panel](../scripting/debug/debugger_panel.md#doc-debugger-panel).
+[Debugger panel](../scripting/debug/debugger_panel.md).
 
 ## External profilers
 
 Although the Godot IDE profiler is very convenient and useful, sometimes you
 need more power, and the ability to profile the Godot engine source code itself.
 
-You can [use a number of third-party C++ profilers](../../engine_details/development/profiling/index.md#doc-using-cpp-profilers)
+You can [use a number of third-party C++ profilers](../../engine_details/development/profiling/index.md)
 to do this.
 
 ![Screenshot of Callgrind](img/valgrind.png)
+
+*Example results from Callgrind, which is part of Valgrind.*
 
 From the left, Callgrind is listing the percentage of time within a function and
 its children (Inclusive), the percentage of time spent within the function
@@ -157,7 +161,7 @@ code, consider moving those calculations to a faster language.
 
 ### GDScript
 
-[GDScript](../scripting/gdscript/index.md#doc-gdscript) is designed to be easy to use and iterate,
+[GDScript](../scripting/gdscript/index.md) is designed to be easy to use and iterate,
 and is ideal for making many types of games. However, in this language, ease of
 use is considered more important than performance. If you need to make heavy
 calculations, consider moving some of your project to one of the other
@@ -165,7 +169,7 @@ languages.
 
 ### C#
 
-[C#](../scripting/c_sharp/index.md#doc-c-sharp) is popular and has first-class support in Godot. It
+[C#](../scripting/c_sharp/index.md) is popular and has first-class support in Godot. It
 offers a good compromise between speed and ease of use. Beware of possible
 garbage collection pauses and leaks that can occur during gameplay, though. A
 common approach to workaround issues with garbage collection is to use *object
@@ -181,7 +185,7 @@ Godot is written in C++. Using C++ will usually result in the fastest code.
 However, on a practical level, it is the most difficult to deploy to end users'
 machines on different platforms. Options for using C++ include
 GDExtensions and
-[custom modules](../../engine_details/engine_api/custom_modules_in_cpp.md#doc-custom-modules-in-cpp).
+[custom modules](../../engine_details/engine_api/custom_modules_in_cpp.md).
 
 ## Threads
 
@@ -197,7 +201,7 @@ is writing: this is called a *race condition*. Before you use threads, make sure
 you understand the dangers and how to try and prevent these race conditions.
 Threads can make debugging considerably more difficult.
 
-For more information on threads, see [Using multiple threads](using_multiple_threads.md#doc-using-multiple-threads).
+For more information on threads, see [Using multiple threads](using_multiple_threads.md).
 
 ## SceneTree
 
@@ -212,16 +216,16 @@ during development).
 Each node is handled individually in the Godot renderer. Therefore, a smaller
 number of nodes with more in each can lead to better performance.
 
-One quirk of the [SceneTree](../../classes/class_scenetree.md#class-scenetree) is that you can sometimes
+One quirk of the SceneTree is that you can sometimes
 get much better performance by removing nodes from the SceneTree, rather than by
 pausing or hiding them. You don't have to delete a detached node. You can for
 example, keep a reference to a node, detach it from the scene tree using
-[Node.remove_child(node)](../../classes/class_node.md#class-node-method-remove-child), then reattach
-it later using [Node.add_child(node)](../../classes/class_node.md#class-node-method-add-child).
+Node.remove_child(node), then reattach
+it later using Node.add_child(node).
 This can be very useful for adding and removing areas from a game, for example.
 
 You can avoid the SceneTree altogether by using Server APIs. For more
-information, see [Optimization using Servers](using_servers.md#doc-using-servers).
+information, see [Optimization using Servers](using_servers.md).
 
 ## Physics
 
@@ -251,7 +255,7 @@ that feature real-time player movement.
 The solution to jitter is to use *fixed timestep interpolation*, which involves
 smoothing the rendered positions and rotations over multiple frames to match the
 physics. Godot has built-in physics interpolation which you can read about
-[here](../physics/interpolation/index.md#doc-physics-interpolation).
+[here](../physics/interpolation/index.md).
 Performance-wise, interpolation is a very cheap operation compared to running a
 physics tick. It's orders of magnitude faster, so this can be a significant
 performance win while also reducing jitter.

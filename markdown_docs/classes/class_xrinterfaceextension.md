@@ -1,6 +1,6 @@
 # XRInterfaceExtension
 
-**Inherits:** [XRInterface](class_xrinterface.md#class-xrinterface) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** XRInterface **<** RefCounted **<** Object
 
 Base class for XR interface extensions (plugins).
 
@@ -14,265 +14,266 @@ External XR interface plugins should inherit from this class.
 
 ## Methods
 
-|                                                                            | \_end_frame()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-|----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                           | \_get_anchor_detection_is_enabled()                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [int](class_int.md#class-int)                                              | \_get_camera_feed_id()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [Transform3D](class_transform3d.md#class-transform3d)                      | \_get_camera_transform()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                              | \_get_capabilities()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [RID](class_rid.md#class-rid)                                              | \_get_color_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [RID](class_rid.md#class-rid)                                              | \_get_depth_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [StringName](class_stringname.md#class-stringname)                         | \_get_name()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | \_get_play_area()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| [PlayAreaMode](class_xrinterface.md#enum-xrinterface-playareamode)         | \_get_play_area_mode()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) | \_get_projection_for_view(view: [int](class_int.md#class-int), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                   |
-| [Vector2](class_vector2.md#class-vector2)                                  | \_get_render_target_size()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)    | \_get_suggested_pose_names(tracker_name: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)    | \_get_suggested_tracker_names()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [Dictionary](class_dictionary.md#class-dictionary)                         | \_get_system_info()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [TrackingStatus](class_xrinterface.md#enum-xrinterface-trackingstatus)     | \_get_tracking_status()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| [Transform3D](class_transform3d.md#class-transform3d)                      | \_get_transform_for_view(view: [int](class_int.md#class-int), cam_transform: [Transform3D](class_transform3d.md#class-transform3d))                                                                                                                                                                                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                              | \_get_velocity_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [int](class_int.md#class-int)                                              | \_get_view_count()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [RID](class_rid.md#class-rid)                                              | \_get_vrs_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [VRSTextureFormat](class_xrinterface.md#enum-xrinterface-vrstextureformat) | \_get_vrs_texture_format()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                           | \_initialize()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                           | \_is_initialized()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|                                                                            | \_post_draw_viewport(render_target: [RID](class_rid.md#class-rid), screen_rect: [Rect2](class_rect2.md#class-rect2))                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                           | \_pre_draw_viewport(render_target: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|                                                                            | \_pre_render()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|                                                                            | \_process()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|                                                                            | \_set_anchor_detection_is_enabled(enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                           | \_set_play_area_mode(mode: [PlayAreaMode](class_xrinterface.md#enum-xrinterface-playareamode))                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| [bool](class_bool.md#class-bool)                                           | \_supports_play_area_mode(mode: [PlayAreaMode](class_xrinterface.md#enum-xrinterface-playareamode))                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|                                                                            | \_trigger_haptic_pulse(action_name: [String](class_string.md#class-string), tracker_name: [StringName](class_stringname.md#class-stringname), frequency: [float](class_float.md#class-float), amplitude: [float](class_float.md#class-float), duration_sec: [float](class_float.md#class-float), delay_sec: [float](class_float.md#class-float))                                                                                                                                                                          |
-|                                                                            | \_uninitialize()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|                                                                            | add_blit(render_target: [RID](class_rid.md#class-rid), src_rect: [Rect2](class_rect2.md#class-rect2), dst_rect: [Rect2i](class_rect2i.md#class-rect2i), use_layer: [bool](class_bool.md#class-bool), layer: [int](class_int.md#class-int), apply_lens_distortion: [bool](class_bool.md#class-bool), eye_center: [Vector2](class_vector2.md#class-vector2), k1: [float](class_float.md#class-float), k2: [float](class_float.md#class-float), upscale: [float](class_float.md#class-float), aspect_ratio: [float](class_float.md#class-float)) |
-| [RID](class_rid.md#class-rid)                                              | get_color_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [RID](class_rid.md#class-rid)                                              | get_depth_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| [RID](class_rid.md#class-rid)                                              | get_render_target_texture(render_target: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [RID](class_rid.md#class-rid)                                              | get_velocity_texture()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| | |
+|---|---|
+| void | \_end_frame() virtual |
+| bool | \_get_anchor_detection_is_enabled() virtual const |
+| int | \_get_camera_feed_id() virtual const |
+| Transform3D | \_get_camera_transform() virtual |
+| int | \_get_capabilities() virtual const |
+| RID | \_get_color_texture() virtual |
+| RID | \_get_depth_texture() virtual |
+| StringName | \_get_name() virtual const |
+| PackedVector3Array | \_get_play_area() virtual const |
+| PlayAreaMode | \_get_play_area_mode() virtual const |
+| PackedFloat64Array | \_get_projection_for_view(view: int, aspect: float, z_near: float, z_far: float) virtual |
+| Vector2 | \_get_render_target_size() virtual |
+| PackedStringArray | \_get_suggested_pose_names(tracker_name: StringName) virtual const |
+| PackedStringArray | \_get_suggested_tracker_names() virtual const |
+| Dictionary | \_get_system_info() virtual const |
+| TrackingStatus | \_get_tracking_status() virtual const |
+| Transform3D | \_get_transform_for_view(view: int, cam_transform: Transform3D) virtual |
+| RID | \_get_velocity_texture() virtual |
+| int | \_get_view_count() virtual |
+| RID | \_get_vrs_texture() virtual |
+| VRSTextureFormat | \_get_vrs_texture_format() virtual |
+| bool | \_initialize() virtual |
+| bool | \_is_initialized() virtual const |
+| void | \_post_draw_viewport(render_target: RID, screen_rect: Rect2) virtual |
+| bool | \_pre_draw_viewport(render_target: RID) virtual |
+| void | \_pre_render() virtual |
+| void | \_process() virtual |
+| void | \_set_anchor_detection_is_enabled(enabled: bool) virtual |
+| bool | \_set_play_area_mode(mode: PlayAreaMode) virtual const |
+| bool | \_supports_play_area_mode(mode: PlayAreaMode) virtual const |
+| void | \_trigger_haptic_pulse(action_name: String, tracker_name: StringName, frequency: float, amplitude: float, duration_sec: float, delay_sec: float) virtual |
+| void | \_uninitialize() virtual |
+| void | add_blit(render_target: RID, src_rect: Rect2, dst_rect: Rect2i, use_layer: bool, layer: int, apply_lens_distortion: bool, eye_center: Vector2, k1: float, k2: float, upscale: float, aspect_ratio: float) |
+| RID | get_color_texture() |
+| RID | get_depth_texture() |
+| RID | get_render_target_texture(render_target: RID) |
+| RID | get_velocity_texture() |
 
 ---
 
 ## Method Descriptions
 
- **\_end_frame**()
+void **\_end_frame**() virtual
 
 Called if interface is active and queues have been submitted.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_get_anchor_detection_is_enabled**()
+bool **\_get_anchor_detection_is_enabled**() virtual const
 
 Return `true` if anchor detection is enabled for this interface.
 
 ---
 
-[int](class_int.md#class-int) **\_get_camera_feed_id**()
+int **\_get_camera_feed_id**() virtual const
 
-Returns the camera feed ID for the [CameraFeed](class_camerafeed.md#class-camerafeed) registered with the [CameraServer](class_cameraserver.md#class-cameraserver) that should be presented as the background on an AR capable device (if applicable).
-
----
-
-[Transform3D](class_transform3d.md#class-transform3d) **\_get_camera_transform**()
-
-Returns the [Transform3D](class_transform3d.md#class-transform3d) that positions the [XRCamera3D](class_xrcamera3d.md#class-xrcamera3d) in the world.
+Returns the camera feed ID for the CameraFeed registered with the CameraServer that should be presented as the background on an AR capable device (if applicable).
 
 ---
 
-[int](class_int.md#class-int) **\_get_capabilities**()
+Transform3D **\_get_camera_transform**() virtual
+
+Returns the Transform3D that positions the XRCamera3D in the world.
+
+---
+
+int **\_get_capabilities**() virtual const
 
 Returns the capabilities of this interface.
 
 ---
 
-[RID](class_rid.md#class-rid) **\_get_color_texture**()
+RID **\_get_color_texture**() virtual
 
 Return color texture into which to render (if applicable).
 
 ---
 
-[RID](class_rid.md#class-rid) **\_get_depth_texture**()
+RID **\_get_depth_texture**() virtual
 
 Return depth texture into which to render (if applicable).
 
 ---
 
-[StringName](class_stringname.md#class-stringname) **\_get_name**()
+StringName **\_get_name**() virtual const
 
 Returns the name of this interface.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **\_get_play_area**()
+PackedVector3Array **\_get_play_area**() virtual const
 
-Returns a [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) that represents the play areas boundaries (if applicable).
+Returns a PackedVector3Array that represents the play areas boundaries (if applicable).
 
 ---
 
-[PlayAreaMode](class_xrinterface.md#enum-xrinterface-playareamode) **\_get_play_area_mode**()
+PlayAreaMode **\_get_play_area_mode**() virtual const
 
 Returns the play area mode that sets up our play area.
 
 ---
 
-[PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array) **\_get_projection_for_view**(view: [int](class_int.md#class-int), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))
+PackedFloat64Array **\_get_projection_for_view**(view: int, aspect: float, z_near: float, z_far: float) virtual
 
-Returns the projection matrix for the given view as a [PackedFloat64Array](class_packedfloat64array.md#class-packedfloat64array).
-
----
-
-[Vector2](class_vector2.md#class-vector2) **\_get_render_target_size**()
-
-Returns the size of our render target for this interface, this overrides the size of the [Viewport](class_viewport.md#class-viewport) marked as the xr viewport.
+Returns the projection matrix for the given view as a PackedFloat64Array.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_suggested_pose_names**(tracker_name: [StringName](class_stringname.md#class-stringname))
+Vector2 **\_get_render_target_size**() virtual
 
-Returns a [PackedStringArray](class_packedstringarray.md#class-packedstringarray) with pose names configured by this interface. Note that user configuration can override this list.
-
----
-
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_suggested_tracker_names**()
-
-Returns a [PackedStringArray](class_packedstringarray.md#class-packedstringarray) with tracker names configured by this interface. Note that user configuration can override this list.
+Returns the size of our render target for this interface, this overrides the size of the Viewport marked as the xr viewport.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **\_get_system_info**()
+PackedStringArray **\_get_suggested_pose_names**(tracker_name: StringName) virtual const
 
-Returns a [Dictionary](class_dictionary.md#class-dictionary) with system information related to this interface.
+Returns a PackedStringArray with pose names configured by this interface. Note that user configuration can override this list.
 
 ---
 
-[TrackingStatus](class_xrinterface.md#enum-xrinterface-trackingstatus) **\_get_tracking_status**()
+PackedStringArray **\_get_suggested_tracker_names**() virtual const
+
+Returns a PackedStringArray with tracker names configured by this interface. Note that user configuration can override this list.
+
+---
+
+Dictionary **\_get_system_info**() virtual const
+
+Returns a Dictionary with system information related to this interface.
+
+---
+
+TrackingStatus **\_get_tracking_status**() virtual const
 
 Returns the current status of our tracking.
 
 ---
 
-[Transform3D](class_transform3d.md#class-transform3d) **\_get_transform_for_view**(view: [int](class_int.md#class-int), cam_transform: [Transform3D](class_transform3d.md#class-transform3d))
+Transform3D **\_get_transform_for_view**(view: int, cam_transform: Transform3D) virtual
 
-Returns a [Transform3D](class_transform3d.md#class-transform3d) for a given view.
+Returns a Transform3D for a given view.
 
 ---
 
-[RID](class_rid.md#class-rid) **\_get_velocity_texture**()
+RID **\_get_velocity_texture**() virtual
 
 Return velocity texture into which to render (if applicable).
 
 ---
 
-[int](class_int.md#class-int) **\_get_view_count**()
+int **\_get_view_count**() virtual
 
 Returns the number of views this interface requires, 1 for mono, 2 for stereoscopic.
 
 ---
 
-[RID](class_rid.md#class-rid) **\_get_vrs_texture**()
+RID **\_get_vrs_texture**() virtual
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[VRSTextureFormat](class_xrinterface.md#enum-xrinterface-vrstextureformat) **\_get_vrs_texture_format**()
+VRSTextureFormat **\_get_vrs_texture_format**() virtual
 
 Returns the format of the texture returned by \_get_vrs_texture().
 
 ---
 
-[bool](class_bool.md#class-bool) **\_initialize**()
+bool **\_initialize**() virtual
 
 Initializes the interface, returns `true` on success.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_initialized**()
+bool **\_is_initialized**() virtual const
 
 Returns `true` if this interface has been initialized.
 
 ---
 
- **\_post_draw_viewport**(render_target: [RID](class_rid.md#class-rid), screen_rect: [Rect2](class_rect2.md#class-rect2))
+void **\_post_draw_viewport**(render_target: RID, screen_rect: Rect2) virtual
 
-Called after the XR [Viewport](class_viewport.md#class-viewport) draw logic has completed.
-
----
-
-[bool](class_bool.md#class-bool) **\_pre_draw_viewport**(render_target: [RID](class_rid.md#class-rid))
-
-Called if this is our primary **XRInterfaceExtension** before we start processing a [Viewport](class_viewport.md#class-viewport) for every active XR [Viewport](class_viewport.md#class-viewport), returns `true` if that viewport should be rendered. An XR interface may return `false` if the user has taken off their headset and we can pause rendering.
+Called after the XR Viewport draw logic has completed.
 
 ---
 
- **\_pre_render**()
+bool **\_pre_draw_viewport**(render_target: RID) virtual
+
+Called if this is our primary **XRInterfaceExtension** before we start processing a Viewport for every active XR Viewport, returns `true` if that viewport should be rendered. An XR interface may return `false` if the user has taken off their headset and we can pause rendering.
+
+---
+
+void **\_pre_render**() virtual
 
 Called if this **XRInterfaceExtension** is active before rendering starts. Most XR interfaces will sync tracking at this point in time.
 
 ---
 
- **\_process**()
+void **\_process**() virtual
 
-Called if this **XRInterfaceExtension** is active before our physics and game process is called. Most XR interfaces will update its [XRPositionalTracker](class_xrpositionaltracker.md#class-xrpositionaltracker)s at this point in time.
+Called if this **XRInterfaceExtension** is active before our physics and game process is called. Most XR interfaces will update its XRPositionalTrackers at this point in time.
 
 ---
 
- **\_set_anchor_detection_is_enabled**(enabled: [bool](class_bool.md#class-bool))
+void **\_set_anchor_detection_is_enabled**(enabled: bool) virtual
 
 Enables anchor detection on this interface if supported.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_set_play_area_mode**(mode: [PlayAreaMode](class_xrinterface.md#enum-xrinterface-playareamode))
+bool **\_set_play_area_mode**(mode: PlayAreaMode) virtual const
 
 Set the play area mode for this interface.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_supports_play_area_mode**(mode: [PlayAreaMode](class_xrinterface.md#enum-xrinterface-playareamode))
+bool **\_supports_play_area_mode**(mode: PlayAreaMode) virtual const
 
 Returns `true` if this interface supports this play area mode.
 
 ---
 
- **\_trigger_haptic_pulse**(action_name: [String](class_string.md#class-string), tracker_name: [StringName](class_stringname.md#class-stringname), frequency: [float](class_float.md#class-float), amplitude: [float](class_float.md#class-float), duration_sec: [float](class_float.md#class-float), delay_sec: [float](class_float.md#class-float))
+void **\_trigger_haptic_pulse**(action_name: String, tracker_name: StringName, frequency: float, amplitude: float, duration_sec: float, delay_sec: float) virtual
 
 Triggers a haptic pulse to be emitted on the specified tracker.
 
 ---
 
- **\_uninitialize**()
+void **\_uninitialize**() virtual
 
 Uninitialize the interface.
 
 ---
 
- **add_blit**(render_target: [RID](class_rid.md#class-rid), src_rect: [Rect2](class_rect2.md#class-rect2), dst_rect: [Rect2i](class_rect2i.md#class-rect2i), use_layer: [bool](class_bool.md#class-bool), layer: [int](class_int.md#class-int), apply_lens_distortion: [bool](class_bool.md#class-bool), eye_center: [Vector2](class_vector2.md#class-vector2), k1: [float](class_float.md#class-float), k2: [float](class_float.md#class-float), upscale: [float](class_float.md#class-float), aspect_ratio: [float](class_float.md#class-float))
+void **add_blit**(render_target: RID, src_rect: Rect2, dst_rect: Rect2i, use_layer: bool, layer: int, apply_lens_distortion: bool, eye_center: Vector2, k1: float, k2: float, upscale: float, aspect_ratio: float)
 
 Blits our render results to screen optionally applying lens distortion. This can only be called while processing `_commit_views`.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_color_texture**()
+RID **get_color_texture**()
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[RID](class_rid.md#class-rid) **get_depth_texture**()
+RID **get_depth_texture**()
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[RID](class_rid.md#class-rid) **get_render_target_texture**(render_target: [RID](class_rid.md#class-rid))
+RID **get_render_target_texture**(render_target: RID)
 
-Returns a valid [RID](class_rid.md#class-rid) for a texture to which we should render the current frame if supported by the interface.
+Returns a valid RID for a texture to which we should render the current frame if supported by the interface.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_velocity_texture**()
+RID **get_velocity_texture**()
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!

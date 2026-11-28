@@ -2,7 +2,7 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node **<** Object
 
 A 3D agent used to pathfind to a position while avoiding obstacles.
 
@@ -14,7 +14,7 @@ Dynamic obstacles are avoided using RVO collision avoidance. Avoidance is comput
 
 **Note:** After setting the target_position property, the get_next_path_position() method must be used once every physics frame to update the internal path logic of the navigation agent. The vector position it returns should be used as the next movement position for the agent's parent node.
 
-**Note:** Several methods of this class, such as get_next_path_position(), can trigger a new path calculation. Calling these in your callback to an agent's signal, such as waypoint_reached, can cause infinite recursion. It is recommended to call these methods in the physics step or, alternatively, delay their call until the end of the frame (see [Object.call_deferred()](class_object.md#class-object-method-call-deferred) or [Object.CONNECT_DEFERRED](class_object.md#class-object-constant-connect-deferred)).
+**Note:** Several methods of this class, such as get_next_path_position(), can trigger a new path calculation. Calling these in your callback to an agent's signal, such as waypoint_reached, can cause infinite recursion. It is recommended to call these methods in the physics step or, alternatively, delay their call until the end of the frame (see Object.call_deferred() or Object.CONNECT_DEFERRED).
 
 ## Tutorials
 
@@ -22,81 +22,83 @@ Dynamic obstacles are avoided using RVO collision avoidance. Avoidance is comput
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)                                                                                           | avoidance_enabled                       | `false`             |
-|----------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|---------------------|
-| [int](class_int.md#class-int)                                                                                              | avoidance_layers                         | `1`                 |
-| [int](class_int.md#class-int)                                                                                              | avoidance_mask                             | `1`                 |
-| [float](class_float.md#class-float)                                                                                        | avoidance_priority                     | `1.0`               |
-| [bool](class_bool.md#class-bool)                                                                                           | debug_enabled                               | `false`             |
-| [Color](class_color.md#class-color)                                                                                        | debug_path_custom_color           | `Color(1, 1, 1, 1)` |
-| [float](class_float.md#class-float)                                                                                        | debug_path_custom_point_size | `4.0`               |
-| [bool](class_bool.md#class-bool)                                                                                           | debug_use_custom                         | `false`             |
-| [float](class_float.md#class-float)                                                                                        | height                                             | `1.0`               |
-| [bool](class_bool.md#class-bool)                                                                                           | keep_y_velocity                           | `true`              |
-| [int](class_int.md#class-int)                                                                                              | max_neighbors                               | `10`                |
-| [float](class_float.md#class-float)                                                                                        | max_speed                                       | `10.0`              |
-| [int](class_int.md#class-int)                                                                                              | navigation_layers                       | `1`                 |
-| [float](class_float.md#class-float)                                                                                        | neighbor_distance                       | `50.0`              |
-| [float](class_float.md#class-float)                                                                                        | path_desired_distance               | `1.0`               |
-| [float](class_float.md#class-float)                                                                                        | path_height_offset                     | `0.0`               |
-| [float](class_float.md#class-float)                                                                                        | path_max_distance                       | `5.0`               |
-| [[PathMetadataFlags](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathmetadataflags)]     | path_metadata_flags                   | `7`                 |
-| [PathPostProcessing](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathpostprocessing)     | path_postprocessing                   | `0`                 |
-| [float](class_float.md#class-float)                                                                                        | path_return_max_length             | `0.0`               |
-| [float](class_float.md#class-float)                                                                                        | path_return_max_radius             | `0.0`               |
-| [float](class_float.md#class-float)                                                                                        | path_search_max_distance         | `0.0`               |
-| [int](class_int.md#class-int)                                                                                              | path_search_max_polygons         | `4096`              |
-| [PathfindingAlgorithm](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathfindingalgorithm) | pathfinding_algorithm               | `0`                 |
-| [float](class_float.md#class-float)                                                                                        | radius                                             | `0.5`               |
-| [float](class_float.md#class-float)                                                                                        | simplify_epsilon                         | `0.0`               |
-| [bool](class_bool.md#class-bool)                                                                                           | simplify_path                               | `false`             |
-| [float](class_float.md#class-float)                                                                                        | target_desired_distance           | `1.0`               |
-| [Vector3](class_vector3.md#class-vector3)                                                                                  | target_position                           | `Vector3(0, 0, 0)`  |
-| [float](class_float.md#class-float)                                                                                        | time_horizon_agents                   | `1.0`               |
-| [float](class_float.md#class-float)                                                                                        | time_horizon_obstacles             | `0.0`               |
-| [bool](class_bool.md#class-bool)                                                                                           | use_3d_avoidance                         | `false`             |
-| [Vector3](class_vector3.md#class-vector3)                                                                                  | velocity                                         | `Vector3(0, 0, 0)`  |
+| | | |
+|---|---|---|
+| bool | avoidance_enabled | `false` |
+| int | avoidance_layers | `1` |
+| int | avoidance_mask | `1` |
+| float | avoidance_priority | `1.0` |
+| bool | debug_enabled | `false` |
+| Color | debug_path_custom_color | `Color(1, 1, 1, 1)` |
+| float | debug_path_custom_point_size | `4.0` |
+| bool | debug_use_custom | `false` |
+| float | height | `1.0` |
+| bool | keep_y_velocity | `true` |
+| int | max_neighbors | `10` |
+| float | max_speed | `10.0` |
+| int | navigation_layers | `1` |
+| float | neighbor_distance | `50.0` |
+| float | path_desired_distance | `1.0` |
+| float | path_height_offset | `0.0` |
+| float | path_max_distance | `5.0` |
+| BitField[PathMetadataFlags] | path_metadata_flags | `7` |
+| PathPostProcessing | path_postprocessing | `0` |
+| float | path_return_max_length | `0.0` |
+| float | path_return_max_radius | `0.0` |
+| float | path_search_max_distance | `0.0` |
+| int | path_search_max_polygons | `4096` |
+| PathfindingAlgorithm | pathfinding_algorithm | `0` |
+| float | radius | `0.5` |
+| float | simplify_epsilon | `0.0` |
+| bool | simplify_path | `false` |
+| float | target_desired_distance | `1.0` |
+| Vector3 | target_position | `Vector3(0, 0, 0)` |
+| float | time_horizon_agents | `1.0` |
+| float | time_horizon_obstacles | `0.0` |
+| bool | use_3d_avoidance | `false` |
+| Vector3 | velocity | `Vector3(0, 0, 0)` |
 
 ## Methods
 
-| [float](class_float.md#class-float)                                                                   | distance_to_target()                                                                                                     |
-|-------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                                                      | get_avoidance_layer_value(layer_number: [int](class_int.md#class-int))                                            |
-| [bool](class_bool.md#class-bool)                                                                      | get_avoidance_mask_value(mask_number: [int](class_int.md#class-int))                                               |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array)                            | get_current_navigation_path()                                                                                   |
-| [int](class_int.md#class-int)                                                                         | get_current_navigation_path_index()                                                                       |
-| [NavigationPathQueryResult3D](class_navigationpathqueryresult3d.md#class-navigationpathqueryresult3d) | get_current_navigation_result()                                                                               |
-| [Vector3](class_vector3.md#class-vector3)                                                             | get_final_position()                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                                      | get_navigation_layer_value(layer_number: [int](class_int.md#class-int))                                          |
-| [RID](class_rid.md#class-rid)                                                                         | get_navigation_map()                                                                                                     |
-| [Vector3](class_vector3.md#class-vector3)                                                             | get_next_path_position()                                                                                             |
-| [float](class_float.md#class-float)                                                                   | get_path_length()                                                                                                           |
-| [RID](class_rid.md#class-rid)                                                                         | get_rid()                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                                      | is_navigation_finished()                                                                                             |
-| [bool](class_bool.md#class-bool)                                                                      | is_target_reachable()                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                                      | is_target_reached()                                                                                                       |
-|                                                                                                       | set_avoidance_layer_value(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))   |
-|                                                                                                       | set_avoidance_mask_value(mask_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))      |
-|                                                                                                       | set_navigation_layer_value(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool)) |
-|                                                                                                       | set_navigation_map(navigation_map: [RID](class_rid.md#class-rid))                                                        |
-|                                                                                                       | set_velocity_forced(velocity: [Vector3](class_vector3.md#class-vector3))                                                |
+| | |
+|---|---|
+| float | distance_to_target() const |
+| bool | get_avoidance_layer_value(layer_number: int) const |
+| bool | get_avoidance_mask_value(mask_number: int) const |
+| PackedVector3Array | get_current_navigation_path() const |
+| int | get_current_navigation_path_index() const |
+| NavigationPathQueryResult3D | get_current_navigation_result() const |
+| Vector3 | get_final_position() |
+| bool | get_navigation_layer_value(layer_number: int) const |
+| RID | get_navigation_map() const |
+| Vector3 | get_next_path_position() |
+| float | get_path_length() const |
+| RID | get_rid() const |
+| bool | is_navigation_finished() |
+| bool | is_target_reachable() |
+| bool | is_target_reached() const |
+| void | set_avoidance_layer_value(layer_number: int, value: bool) |
+| void | set_avoidance_mask_value(mask_number: int, value: bool) |
+| void | set_navigation_layer_value(layer_number: int, value: bool) |
+| void | set_navigation_map(navigation_map: RID) |
+| void | set_velocity_forced(velocity: Vector3) |
 
 ---
 
 ## Signals
 
-**link_reached**(details: [Dictionary](class_dictionary.md#class-dictionary))
+**link_reached**(details: Dictionary)
 
 Signals that the agent reached a navigation link. Emitted when the agent moves within path_desired_distance of the next position of the path when that position is a navigation link.
 
 The details dictionary may contain the following keys depending on the value of path_metadata_flags:
 
 - `position`: The start position of the link that was reached.
-- `type`: Always [NavigationPathQueryResult3D.PATH_SEGMENT_TYPE_LINK](class_navigationpathqueryresult3d.md#class-navigationpathqueryresult3d-constant-path-segment-type-link).
-- `rid`: The [RID](class_rid.md#class-rid) of the link.
-- `owner`: The object which manages the link (usually [NavigationLink3D](class_navigationlink3d.md#class-navigationlink3d)).
-- `link_entry_position`: If `owner` is available and the owner is a [NavigationLink3D](class_navigationlink3d.md#class-navigationlink3d), it will contain the global position of the link's point the agent is entering.
-- `link_exit_position`: If `owner` is available and the owner is a [NavigationLink3D](class_navigationlink3d.md#class-navigationlink3d), it will contain the global position of the link's point which the agent is exiting.
+- `type`: Always NavigationPathQueryResult3D.PATH_SEGMENT_TYPE_LINK.
+- `rid`: The RID of the link.
+- `owner`: The object which manages the link (usually NavigationLink3D).
+- `link_entry_position`: If `owner` is available and the owner is a NavigationLink3D, it will contain the global position of the link's point the agent is entering.
+- `link_exit_position`: If `owner` is available and the owner is a NavigationLink3D, it will contain the global position of the link's point which the agent is exiting.
 
 ---
 
@@ -128,13 +130,13 @@ It may not always be possible to reach the target but it should always be possib
 
 ---
 
-**velocity_computed**(safe_velocity: [Vector3](class_vector3.md#class-vector3))
+**velocity_computed**(safe_velocity: Vector3)
 
 Notifies when the collision avoidance velocity is calculated. Emitted every update as long as avoidance_enabled is `true` and the agent has a navigation map.
 
 ---
 
-**waypoint_reached**(details: [Dictionary](class_dictionary.md#class-dictionary))
+**waypoint_reached**(details: Dictionary)
 
 Signals that the agent reached a waypoint. Emitted when the agent moves within path_desired_distance of the next position of the path.
 
@@ -142,197 +144,197 @@ The details dictionary may contain the following keys depending on the value of 
 
 - `position`: The position of the waypoint that was reached.
 - `type`: The type of navigation primitive (region or link) that contains this waypoint.
-- `rid`: The [RID](class_rid.md#class-rid) of the containing navigation primitive (region or link).
+- `rid`: The RID of the containing navigation primitive (region or link).
 - `owner`: The object which manages the containing navigation primitive (region or link).
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **avoidance_enabled** = `false`
+bool **avoidance_enabled** = `false`
 
--  **set_avoidance_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_avoidance_enabled**()
+- void **set_avoidance_enabled**(value: bool)
+- bool **get_avoidance_enabled**()
 
-If `true` the agent is registered for an RVO avoidance callback on the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d). When velocity is set and the processing is completed a `safe_velocity` Vector3 is received with a signal connection to velocity_computed. Avoidance processing with many registered agents has a significant performance cost and should only be enabled on agents that currently require it.
+If `true` the agent is registered for an RVO avoidance callback on the NavigationServer3D. When velocity is set and the processing is completed a `safe_velocity` Vector3 is received with a signal connection to velocity_computed. Avoidance processing with many registered agents has a significant performance cost and should only be enabled on agents that currently require it.
 
 ---
 
-[int](class_int.md#class-int) **avoidance_layers** = `1`
+int **avoidance_layers** = `1`
 
--  **set_avoidance_layers**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_avoidance_layers**()
+- void **set_avoidance_layers**(value: int)
+- int **get_avoidance_layers**()
 
 A bitfield determining the avoidance layers for this NavigationAgent. Other agents with a matching bit on the avoidance_mask will avoid this agent.
 
 ---
 
-[int](class_int.md#class-int) **avoidance_mask** = `1`
+int **avoidance_mask** = `1`
 
--  **set_avoidance_mask**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_avoidance_mask**()
+- void **set_avoidance_mask**(value: int)
+- int **get_avoidance_mask**()
 
 A bitfield determining what other avoidance agents and obstacles this NavigationAgent will avoid when a bit matches at least one of their avoidance_layers.
 
 ---
 
-[float](class_float.md#class-float) **avoidance_priority** = `1.0`
+float **avoidance_priority** = `1.0`
 
--  **set_avoidance_priority**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_avoidance_priority**()
+- void **set_avoidance_priority**(value: float)
+- float **get_avoidance_priority**()
 
 The agent does not adjust the velocity for other agents that would match the avoidance_mask but have a lower avoidance_priority. This in turn makes the other agents with lower priority adjust their velocities even more to avoid collision with this agent.
 
 ---
 
-[bool](class_bool.md#class-bool) **debug_enabled** = `false`
+bool **debug_enabled** = `false`
 
--  **set_debug_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_debug_enabled**()
+- void **set_debug_enabled**(value: bool)
+- bool **get_debug_enabled**()
 
 If `true` shows debug visuals for this agent.
 
 ---
 
-[Color](class_color.md#class-color) **debug_path_custom_color** = `Color(1, 1, 1, 1)`
+Color **debug_path_custom_color** = `Color(1, 1, 1, 1)`
 
--  **set_debug_path_custom_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_debug_path_custom_color**()
+- void **set_debug_path_custom_color**(value: Color)
+- Color **get_debug_path_custom_color**()
 
 If debug_use_custom is `true` uses this color for this agent instead of global color.
 
 ---
 
-[float](class_float.md#class-float) **debug_path_custom_point_size** = `4.0`
+float **debug_path_custom_point_size** = `4.0`
 
--  **set_debug_path_custom_point_size**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_debug_path_custom_point_size**()
+- void **set_debug_path_custom_point_size**(value: float)
+- float **get_debug_path_custom_point_size**()
 
 If debug_use_custom is `true` uses this rasterized point size for rendering path points for this agent instead of global point size.
 
 ---
 
-[bool](class_bool.md#class-bool) **debug_use_custom** = `false`
+bool **debug_use_custom** = `false`
 
--  **set_debug_use_custom**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_debug_use_custom**()
+- void **set_debug_use_custom**(value: bool)
+- bool **get_debug_use_custom**()
 
 If `true` uses the defined debug_path_custom_color for this agent instead of global color.
 
 ---
 
-[float](class_float.md#class-float) **height** = `1.0`
+float **height** = `1.0`
 
--  **set_height**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_height**()
+- void **set_height**(value: float)
+- float **get_height**()
 
 The height of the avoidance agent. Agents will ignore other agents or obstacles that are above or below their current position + height in 2D avoidance. Does nothing in 3D avoidance which uses radius spheres alone.
 
 ---
 
-[bool](class_bool.md#class-bool) **keep_y_velocity** = `true`
+bool **keep_y_velocity** = `true`
 
--  **set_keep_y_velocity**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_keep_y_velocity**()
+- void **set_keep_y_velocity**(value: bool)
+- bool **get_keep_y_velocity**()
 
 If `true`, and the agent uses 2D avoidance, it will remember the set y-axis velocity and reapply it after the avoidance step. While 2D avoidance has no y-axis and simulates on a flat plane this setting can help to soften the most obvious clipping on uneven 3D geometry.
 
 ---
 
-[int](class_int.md#class-int) **max_neighbors** = `10`
+int **max_neighbors** = `10`
 
--  **set_max_neighbors**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_neighbors**()
+- void **set_max_neighbors**(value: int)
+- int **get_max_neighbors**()
 
 The maximum number of neighbors for the agent to consider.
 
 ---
 
-[float](class_float.md#class-float) **max_speed** = `10.0`
+float **max_speed** = `10.0`
 
--  **set_max_speed**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_max_speed**()
+- void **set_max_speed**(value: float)
+- float **get_max_speed**()
 
 The maximum speed that an agent can move.
 
 ---
 
-[int](class_int.md#class-int) **navigation_layers** = `1`
+int **navigation_layers** = `1`
 
--  **set_navigation_layers**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_navigation_layers**()
+- void **set_navigation_layers**(value: int)
+- int **get_navigation_layers**()
 
 A bitfield determining which navigation layers of navigation regions this agent will use to calculate a path. Changing it during runtime will clear the current navigation path and generate a new one, according to the new navigation layers.
 
 ---
 
-[float](class_float.md#class-float) **neighbor_distance** = `50.0`
+float **neighbor_distance** = `50.0`
 
--  **set_neighbor_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_neighbor_distance**()
+- void **set_neighbor_distance**(value: float)
+- float **get_neighbor_distance**()
 
 The distance to search for other agents.
 
 ---
 
-[float](class_float.md#class-float) **path_desired_distance** = `1.0`
+float **path_desired_distance** = `1.0`
 
--  **set_path_desired_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_path_desired_distance**()
+- void **set_path_desired_distance**(value: float)
+- float **get_path_desired_distance**()
 
 The distance threshold before a path point is considered to be reached. This allows agents to not have to hit a path point on the path exactly, but only to reach its general area. If this value is set too high, the NavigationAgent will skip points on the path, which can lead to it leaving the navigation mesh. If this value is set too low, the NavigationAgent will be stuck in a repath loop because it will constantly overshoot the distance to the next point on each physics frame update.
 
 ---
 
-[float](class_float.md#class-float) **path_height_offset** = `0.0`
+float **path_height_offset** = `0.0`
 
--  **set_path_height_offset**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_path_height_offset**()
+- void **set_path_height_offset**(value: float)
+- float **get_path_height_offset**()
 
 The height offset is subtracted from the y-axis value of any vector path position for this NavigationAgent. The NavigationAgent height offset does not change or influence the navigation mesh or pathfinding query result. Additional navigation maps that use regions with navigation meshes that the developer baked with appropriate agent radius or height values are required to support different-sized agents.
 
 ---
 
-[float](class_float.md#class-float) **path_max_distance** = `5.0`
+float **path_max_distance** = `5.0`
 
--  **set_path_max_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_path_max_distance**()
+- void **set_path_max_distance**(value: float)
+- float **get_path_max_distance**()
 
 The maximum distance the agent is allowed away from the ideal path to the final position. This can happen due to trying to avoid collisions. When the maximum distance is exceeded, it recalculates the ideal path.
 
 ---
 
-[[PathMetadataFlags](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathmetadataflags)] **path_metadata_flags** = `7`
+BitField[PathMetadataFlags] **path_metadata_flags** = `7`
 
--  **set_path_metadata_flags**(value: [[PathMetadataFlags](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathmetadataflags)])
-- [[PathMetadataFlags](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathmetadataflags)] **get_path_metadata_flags**()
+- void **set_path_metadata_flags**(value: BitField[PathMetadataFlags])
+- BitField[PathMetadataFlags] **get_path_metadata_flags**()
 
 Additional information to return with the navigation path.
 
 ---
 
-[PathPostProcessing](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathpostprocessing) **path_postprocessing** = `0`
+PathPostProcessing **path_postprocessing** = `0`
 
--  **set_path_postprocessing**(value: [PathPostProcessing](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathpostprocessing))
-- [PathPostProcessing](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathpostprocessing) **get_path_postprocessing**()
+- void **set_path_postprocessing**(value: PathPostProcessing)
+- PathPostProcessing **get_path_postprocessing**()
 
 The path postprocessing applied to the raw path corridor found by the pathfinding_algorithm.
 
 ---
 
-[float](class_float.md#class-float) **path_return_max_length** = `0.0`
+float **path_return_max_length** = `0.0`
 
--  **set_path_return_max_length**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_path_return_max_length**()
+- void **set_path_return_max_length**(value: float)
+- float **get_path_return_max_length**()
 
 The maximum allowed length of the returned path in world units. A path will be clipped when going over this length.
 
 ---
 
-[float](class_float.md#class-float) **path_return_max_radius** = `0.0`
+float **path_return_max_radius** = `0.0`
 
--  **set_path_return_max_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_path_return_max_radius**()
+- void **set_path_return_max_radius**(value: float)
+- float **get_path_return_max_radius**()
 
 The maximum allowed radius in world units that the returned path can be from the path start. The path will be clipped when going over this radius. Compared to path_return_max_length, this allows the agent to go that much further, if they need to walk around a corner.
 
@@ -340,57 +342,57 @@ The maximum allowed radius in world units that the returned path can be from the
 
 ---
 
-[float](class_float.md#class-float) **path_search_max_distance** = `0.0`
+float **path_search_max_distance** = `0.0`
 
--  **set_path_search_max_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_path_search_max_distance**()
+- void **set_path_search_max_distance**(value: float)
+- float **get_path_search_max_distance**()
 
 The maximum distance a searched polygon can be away from the start polygon before the pathfinding cancels the search for a path to the (possibly unreachable or very far away) target position polygon. In this case the pathfinding resets and builds a path from the start polygon to the polygon that was found closest to the target position so far. A value of `0` or below counts as unlimited. In case of unlimited the pathfinding will search all polygons connected with the start polygon until either the target position polygon is found or all available polygon search options are exhausted.
 
 ---
 
-[int](class_int.md#class-int) **path_search_max_polygons** = `4096`
+int **path_search_max_polygons** = `4096`
 
--  **set_path_search_max_polygons**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_path_search_max_polygons**()
+- void **set_path_search_max_polygons**(value: int)
+- int **get_path_search_max_polygons**()
 
 The maximum number of polygons that are searched before the pathfinding cancels the search for a path to the (possibly unreachable or very far away) target position polygon. In this case the pathfinding resets and builds a path from the start polygon to the polygon that was found closest to the target position so far. A value of `0` or below counts as unlimited. In case of unlimited the pathfinding will search all polygons connected with the start polygon until either the target position polygon is found or all available polygon search options are exhausted.
 
 ---
 
-[PathfindingAlgorithm](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathfindingalgorithm) **pathfinding_algorithm** = `0`
+PathfindingAlgorithm **pathfinding_algorithm** = `0`
 
--  **set_pathfinding_algorithm**(value: [PathfindingAlgorithm](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathfindingalgorithm))
-- [PathfindingAlgorithm](class_navigationpathqueryparameters3d.md#enum-navigationpathqueryparameters3d-pathfindingalgorithm) **get_pathfinding_algorithm**()
+- void **set_pathfinding_algorithm**(value: PathfindingAlgorithm)
+- PathfindingAlgorithm **get_pathfinding_algorithm**()
 
 The pathfinding algorithm used in the path query.
 
 ---
 
-[float](class_float.md#class-float) **radius** = `0.5`
+float **radius** = `0.5`
 
--  **set_radius**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_radius**()
+- void **set_radius**(value: float)
+- float **get_radius**()
 
 The radius of the avoidance agent. This is the "body" of the avoidance agent and not the avoidance maneuver starting radius (which is controlled by neighbor_distance).
 
-Does not affect normal pathfinding. To change an actor's pathfinding radius bake [NavigationMesh](class_navigationmesh.md#class-navigationmesh) resources with a different [NavigationMesh.agent_radius](class_navigationmesh.md#class-navigationmesh-property-agent-radius) property and use different navigation maps for each actor size.
+Does not affect normal pathfinding. To change an actor's pathfinding radius bake NavigationMesh resources with a different NavigationMesh.agent_radius property and use different navigation maps for each actor size.
 
 ---
 
-[float](class_float.md#class-float) **simplify_epsilon** = `0.0`
+float **simplify_epsilon** = `0.0`
 
--  **set_simplify_epsilon**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_simplify_epsilon**()
+- void **set_simplify_epsilon**(value: float)
+- float **get_simplify_epsilon**()
 
 The path simplification amount in worlds units.
 
 ---
 
-[bool](class_bool.md#class-bool) **simplify_path** = `false`
+bool **simplify_path** = `false`
 
--  **set_simplify_path**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_simplify_path**()
+- void **set_simplify_path**(value: bool)
+- bool **get_simplify_path**()
 
 If `true` a simplified version of the path will be returned with less critical path points removed. The simplification amount is controlled by simplify_epsilon. The simplification uses a variant of Ramer-Douglas-Peucker algorithm for curve point decimation.
 
@@ -398,10 +400,10 @@ Path simplification can be helpful to mitigate various path following issues tha
 
 ---
 
-[float](class_float.md#class-float) **target_desired_distance** = `1.0`
+float **target_desired_distance** = `1.0`
 
--  **set_target_desired_distance**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_target_desired_distance**()
+- void **set_target_desired_distance**(value: float)
+- float **get_target_desired_distance**()
 
 The distance threshold before the target is considered to be reached. On reaching the target, target_reached is emitted and navigation ends (see is_navigation_finished() and navigation_finished).
 
@@ -411,37 +413,37 @@ You can also make navigation end closer to the target than each individual path 
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **target_position** = `Vector3(0, 0, 0)`
+Vector3 **target_position** = `Vector3(0, 0, 0)`
 
--  **set_target_position**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_target_position**()
+- void **set_target_position**(value: Vector3)
+- Vector3 **get_target_position**()
 
 If set, a new navigation path from the current agent position to the target_position is requested from the NavigationServer.
 
 ---
 
-[float](class_float.md#class-float) **time_horizon_agents** = `1.0`
+float **time_horizon_agents** = `1.0`
 
--  **set_time_horizon_agents**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_time_horizon_agents**()
+- void **set_time_horizon_agents**(value: float)
+- float **get_time_horizon_agents**()
 
 The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to other agents. The larger the number, the sooner the agent will respond to other agents, but less freedom in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
 
 ---
 
-[float](class_float.md#class-float) **time_horizon_obstacles** = `0.0`
+float **time_horizon_obstacles** = `0.0`
 
--  **set_time_horizon_obstacles**(value: [float](class_float.md#class-float))
-- [float](class_float.md#class-float) **get_time_horizon_obstacles**()
+- void **set_time_horizon_obstacles**(value: float)
+- float **get_time_horizon_obstacles**()
 
 The minimal amount of time for which this agent's velocities, that are computed with the collision avoidance algorithm, are safe with respect to static avoidance obstacles. The larger the number, the sooner the agent will respond to static avoidance obstacles, but less freedom in choosing its velocities. A too high value will slow down agents movement considerably. Must be positive.
 
 ---
 
-[bool](class_bool.md#class-bool) **use_3d_avoidance** = `false`
+bool **use_3d_avoidance** = `false`
 
--  **set_use_3d_avoidance**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_use_3d_avoidance**()
+- void **set_use_3d_avoidance**(value: bool)
+- bool **get_use_3d_avoidance**()
 
 If `true`, the agent calculates avoidance velocities in 3D omnidirectionally, e.g. for games that take place in air, underwater or space. Agents using 3D avoidance only avoid other agents using 3D avoidance, and react to radius-based avoidance obstacles. They ignore any vertex-based obstacles.
 
@@ -449,10 +451,10 @@ If `false`, the agent calculates avoidance velocities in 2D along the x and z-ax
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **velocity** = `Vector3(0, 0, 0)`
+Vector3 **velocity** = `Vector3(0, 0, 0)`
 
--  **set_velocity**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_velocity**()
+- void **set_velocity**(value: Vector3)
+- Vector3 **get_velocity**()
 
 Sets the new wanted velocity for the agent. The avoidance simulation will try to fulfill this velocity if possible but will modify it to avoid collision with other agents and obstacles. When an agent is teleported to a new position, use set_velocity_forced() as well to reset the internal simulation velocity.
 
@@ -460,79 +462,79 @@ Sets the new wanted velocity for the agent. The avoidance simulation will try to
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **distance_to_target**()
+float **distance_to_target**() const
 
 Returns the distance to the target position, using the agent's global position. The user must set target_position in order for this to be accurate.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_avoidance_layer_value**(layer_number: [int](class_int.md#class-int))
+bool **get_avoidance_layer_value**(layer_number: int) const
 
 Returns whether or not the specified layer of the avoidance_layers bitmask is enabled, given a `layer_number` between 1 and 32.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_avoidance_mask_value**(mask_number: [int](class_int.md#class-int))
+bool **get_avoidance_mask_value**(mask_number: int) const
 
 Returns whether or not the specified mask of the avoidance_mask bitmask is enabled, given a `mask_number` between 1 and 32.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_current_navigation_path**()
+PackedVector3Array **get_current_navigation_path**() const
 
 Returns this agent's current path from start to finish in global coordinates. The path only updates when the target position is changed or the agent requires a repath. The path array is not intended to be used in direct path movement as the agent has its own internal path logic that would get corrupted by changing the path array manually. Use the intended get_next_path_position() once every physics frame to receive the next path point for the agents movement as this function also updates the internal path logic.
 
 ---
 
-[int](class_int.md#class-int) **get_current_navigation_path_index**()
+int **get_current_navigation_path_index**() const
 
-Returns which index the agent is currently on in the navigation path's [PackedVector3Array](class_packedvector3array.md#class-packedvector3array).
+Returns which index the agent is currently on in the navigation path's PackedVector3Array.
 
 ---
 
-[NavigationPathQueryResult3D](class_navigationpathqueryresult3d.md#class-navigationpathqueryresult3d) **get_current_navigation_result**()
+NavigationPathQueryResult3D **get_current_navigation_result**() const
 
 Returns the path query result for the path the agent is currently following.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_final_position**()
+Vector3 **get_final_position**()
 
 Returns the reachable final position of the current navigation path in global coordinates. This position can change if the agent needs to update the navigation path which makes the agent emit the path_changed signal.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_navigation_layer_value**(layer_number: [int](class_int.md#class-int))
+bool **get_navigation_layer_value**(layer_number: int) const
 
 Returns whether or not the specified layer of the navigation_layers bitmask is enabled, given a `layer_number` between 1 and 32.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_navigation_map**()
+RID **get_navigation_map**() const
 
-Returns the [RID](class_rid.md#class-rid) of the navigation map for this NavigationAgent node. This function returns always the map set on the NavigationAgent node and not the map of the abstract agent on the NavigationServer. If the agent map is changed directly with the NavigationServer API the NavigationAgent node will not be aware of the map change. Use set_navigation_map() to change the navigation map for the NavigationAgent and also update the agent on the NavigationServer.
+Returns the RID of the navigation map for this NavigationAgent node. This function returns always the map set on the NavigationAgent node and not the map of the abstract agent on the NavigationServer. If the agent map is changed directly with the NavigationServer API the NavigationAgent node will not be aware of the map change. Use set_navigation_map() to change the navigation map for the NavigationAgent and also update the agent on the NavigationServer.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_next_path_position**()
+Vector3 **get_next_path_position**()
 
 Returns the next position in global coordinates that can be moved to, making sure that there are no static objects in the way. If the agent does not have a navigation path, it will return the position of the agent's parent. The use of this function once every physics frame is required to update the internal path logic of the NavigationAgent.
 
 ---
 
-[float](class_float.md#class-float) **get_path_length**()
+float **get_path_length**() const
 
 Returns the length of the currently calculated path. The returned value is `0.0`, if the path is still calculating or no calculation has been requested yet.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_rid**()
+RID **get_rid**() const
 
-Returns the [RID](class_rid.md#class-rid) of this agent on the [NavigationServer3D](class_navigationserver3d.md#class-navigationserver3d).
+Returns the RID of this agent on the NavigationServer3D.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_navigation_finished**()
+bool **is_navigation_finished**()
 
 Returns `true` if the agent's navigation has finished. If the target is reachable, navigation ends when the target is reached. If the target is unreachable, navigation ends when the last waypoint of the path is reached.
 
@@ -540,42 +542,42 @@ Returns `true` if the agent's navigation has finished. If the target is reachabl
 
 ---
 
-[bool](class_bool.md#class-bool) **is_target_reachable**()
+bool **is_target_reachable**()
 
 Returns `true` if get_final_position() is within target_desired_distance of the target_position.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_target_reached**()
+bool **is_target_reached**() const
 
 Returns `true` if the agent reached the target, i.e. the agent moved within target_desired_distance of the target_position. It may not always be possible to reach the target but it should always be possible to reach the final position. See get_final_position().
 
 ---
 
- **set_avoidance_layer_value**(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))
+void **set_avoidance_layer_value**(layer_number: int, value: bool)
 
 Based on `value`, enables or disables the specified layer in the avoidance_layers bitmask, given a `layer_number` between 1 and 32.
 
 ---
 
- **set_avoidance_mask_value**(mask_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))
+void **set_avoidance_mask_value**(mask_number: int, value: bool)
 
 Based on `value`, enables or disables the specified mask in the avoidance_mask bitmask, given a `mask_number` between 1 and 32.
 
 ---
 
- **set_navigation_layer_value**(layer_number: [int](class_int.md#class-int), value: [bool](class_bool.md#class-bool))
+void **set_navigation_layer_value**(layer_number: int, value: bool)
 
 Based on `value`, enables or disables the specified layer in the navigation_layers bitmask, given a `layer_number` between 1 and 32.
 
 ---
 
- **set_navigation_map**(navigation_map: [RID](class_rid.md#class-rid))
+void **set_navigation_map**(navigation_map: RID)
 
-Sets the [RID](class_rid.md#class-rid) of the navigation map this NavigationAgent node should use and also updates the `agent` on the NavigationServer.
+Sets the RID of the navigation map this NavigationAgent node should use and also updates the `agent` on the NavigationServer.
 
 ---
 
- **set_velocity_forced**(velocity: [Vector3](class_vector3.md#class-vector3))
+void **set_velocity_forced**(velocity: Vector3)
 
 Replaces the internal velocity in the collision avoidance simulation with `velocity`. When an agent is teleported to a new position this function should be used in the same frame. If called frequently this function can get agents stuck.

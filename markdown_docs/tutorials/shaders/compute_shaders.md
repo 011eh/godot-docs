@@ -6,8 +6,8 @@ Godot.
 
 #### NOTE
 This tutorial assumes you are familiar with shaders generally. If you are new
-to shaders please read [Introduction to shaders](introduction_to_shaders.md#doc-introduction-to-shaders) and [your
-first shader](your_first_shader/index.md#toc-your-first-shader) before proceeding with this tutorial.
+to shaders please read [Introduction to shaders](introduction_to_shaders.md) and [your
+first shader](your_first_shader/index.md) before proceeding with this tutorial.
 
 A compute shader is a special type of shader program that is orientated towards
 general purpose programming. In other words, they are more flexible than vertex
@@ -149,8 +149,8 @@ To interact with and execute a compute shader, we need a script.
 Create a new script in the language of your choice and attach it to any Node
 in your scene.
 
-Now to execute our shader we need a local [RenderingDevice](../../classes/class_renderingdevice.md#class-renderingdevice)
-which can be created using the [RenderingServer](../../classes/class_renderingserver.md#class-renderingserver):
+Now to execute our shader we need a local RenderingDevice
+which can be created using the RenderingServer:
 
 GDScript
 
@@ -334,7 +334,7 @@ synchronizing so that the GPU is able to run in parallel with the CPU.
 
 #### WARNING
 Long computations can cause Windows graphics drivers to "crash" due to
- being triggered by Windows.
+TDR being triggered by Windows.
 This is a mechanism that reinitializes the graphics driver after a certain
 amount of time has passed without any activity from the graphics driver
 (usually 5 to 10 seconds).
@@ -376,11 +376,11 @@ GD.Print("Output: ", string.Join(", ", output));
 ## Freeing memory
 
 The `buffer`, `pipeline`, and `uniform_set` variables we've been using are
-each an [RID](../../classes/class_rid.md#class-rid). Because RenderingDevice is meant to be a lower-level
+each an RID. Because RenderingDevice is meant to be a lower-level
 API, RIDs aren't freed automatically. This means that once you're done using
 `buffer` or any other RID, you are responsible for freeing its memory
 manually using the RenderingDevice's
-[free_rid()](../../classes/class_renderingdevice.md#class-renderingdevice-method-free-rid) method.
+free_rid() method.
 
 With that, you have everything you need to get started working with compute
 shaders.

@@ -1,12 +1,12 @@
 # ResourceImporterTexture
 
-**Inherits:** [ResourceImporter](class_resourceimporter.md#class-resourceimporter) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** ResourceImporter **<** RefCounted **<** Object
 
 Imports an image for use in 2D or 3D rendering.
 
 ## Description
 
-This importer imports [CompressedTexture2D](class_compressedtexture2d.md#class-compressedtexture2d) resources. If you need to process the image in scripts in a more convenient way, use [ResourceImporterImage](class_resourceimporterimage.md#class-resourceimporterimage) instead. See also [ResourceImporterLayeredTexture](class_resourceimporterlayeredtexture.md#class-resourceimporterlayeredtexture).
+This importer imports CompressedTexture2D resources. If you need to process the image in scripts in a more convenient way, use ResourceImporterImage instead. See also ResourceImporterLayeredTexture.
 
 ## Tutorials
 
@@ -14,39 +14,40 @@ This importer imports [CompressedTexture2D](class_compressedtexture2d.md#class-c
 
 ## Properties
 
-| [int](class_int.md#class-int)          | compress/channel_pack                                     | `0`     |
-|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------|---------|
-| [int](class_int.md#class-int)          | compress/hdr_compression                               | `1`     |
-| [bool](class_bool.md#class-bool)       | compress/high_quality                                     | `false` |
-| [float](class_float.md#class-float)    | compress/lossy_quality                                   | `0.7`   |
-| [int](class_int.md#class-int)          | compress/mode                                                     | `0`     |
-| [int](class_int.md#class-int)          | compress/normal_map                                         | `0`     |
-| [float](class_float.md#class-float)    | compress/rdo_quality_loss                             | `0.0`   |
-| [int](class_int.md#class-int)          | compress/uastc_level                                       | `0`     |
-| [int](class_int.md#class-int)          | detect_3d/compress_to                                     | `1`     |
-| [bool](class_bool.md#class-bool)       | editor/convert_colors_with_editor_theme | `false` |
-| [bool](class_bool.md#class-bool)       | editor/scale_with_editor_scale                   | `false` |
-| [bool](class_bool.md#class-bool)       | mipmaps/generate                                               | `false` |
-| [int](class_int.md#class-int)          | mipmaps/limit                                                     | `-1`    |
-| [int](class_int.md#class-int)          | process/channel_remap/alpha                         | `3`     |
-| [int](class_int.md#class-int)          | process/channel_remap/blue                           | `2`     |
-| [int](class_int.md#class-int)          | process/channel_remap/green                         | `1`     |
-| [int](class_int.md#class-int)          | process/channel_remap/red                             | `0`     |
-| [bool](class_bool.md#class-bool)       | process/fix_alpha_border                               | `true`  |
-| [bool](class_bool.md#class-bool)       | process/hdr_as_srgb                                         | `false` |
-| [bool](class_bool.md#class-bool)       | process/hdr_clamp_exposure                           | `false` |
-| [bool](class_bool.md#class-bool)       | process/normal_map_invert_y                         | `false` |
-| [bool](class_bool.md#class-bool)       | process/premult_alpha                                     | `false` |
-| [int](class_int.md#class-int)          | process/size_limit                                           | `0`     |
-| [int](class_int.md#class-int)          | roughness/mode                                                   | `0`     |
-| [String](class_string.md#class-string) | roughness/src_normal                                       | `""`    |
-| [float](class_float.md#class-float)    | svg/scale                                                             | `1.0`   |
+| | | |
+|---|---|---|
+| int | compress/channel_pack | `0` |
+| int | compress/hdr_compression | `1` |
+| bool | compress/high_quality | `false` |
+| float | compress/lossy_quality | `0.7` |
+| int | compress/mode | `0` |
+| int | compress/normal_map | `0` |
+| float | compress/rdo_quality_loss | `0.0` |
+| int | compress/uastc_level | `0` |
+| int | detect_3d/compress_to | `1` |
+| bool | editor/convert_colors_with_editor_theme | `false` |
+| bool | editor/scale_with_editor_scale | `false` |
+| bool | mipmaps/generate | `false` |
+| int | mipmaps/limit | `-1` |
+| int | process/channel_remap/alpha | `3` |
+| int | process/channel_remap/blue | `2` |
+| int | process/channel_remap/green | `1` |
+| int | process/channel_remap/red | `0` |
+| bool | process/fix_alpha_border | `true` |
+| bool | process/hdr_as_srgb | `false` |
+| bool | process/hdr_clamp_exposure | `false` |
+| bool | process/normal_map_invert_y | `false` |
+| bool | process/premult_alpha | `false` |
+| int | process/size_limit | `0` |
+| int | roughness/mode | `0` |
+| String | roughness/src_normal | `""` |
+| float | svg/scale | `1.0` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **compress/channel_pack** = `0`
+int **compress/channel_pack** = `0`
 
 Controls how color channels should be used in the imported texture.
 
@@ -56,7 +57,7 @@ Controls how color channels should be used in the imported texture.
 
 ---
 
-[int](class_int.md#class-int) **compress/hdr_compression** = `1`
+int **compress/hdr_compression** = `1`
 
 Controls how VRAM compression should be performed for HDR images.
 
@@ -70,7 +71,7 @@ Controls how VRAM compression should be performed for HDR images.
 
 ---
 
-[bool](class_bool.md#class-bool) **compress/high_quality** = `false`
+bool **compress/high_quality** = `false`
 
 If `true`, uses BPTC compression on desktop platforms and ASTC compression on mobile platforms. When using BPTC, BC7 is used for SDR textures and BC6H is used for HDR textures.
 
@@ -80,13 +81,13 @@ BPTC and ASTC support VRAM compression for HDR textures, but S3TC and ETC2 do no
 
 ---
 
-[float](class_float.md#class-float) **compress/lossy_quality** = `0.7`
+float **compress/lossy_quality** = `0.7`
 
 The quality to use when using the **Lossy** compression mode. Higher values result in better quality, at the cost of larger file sizes. Lossy quality does not affect memory usage of the imported texture, only its file size on disk.
 
 ---
 
-[int](class_int.md#class-int) **compress/mode** = `0`
+int **compress/mode** = `0`
 
 The compression mode to use. Each compression mode provides a different tradeoff:
 
@@ -104,7 +105,7 @@ See [Compress mode](../tutorials/assets_pipeline/importing_images.html#compress-
 
 ---
 
-[int](class_int.md#class-int) **compress/normal_map** = `0`
+int **compress/normal_map** = `0`
 
 When using a texture as normal map, only the red and green channels are required. Given regular texture compression algorithms produce artifacts that don't look that nice in normal maps, the RGTC compression format is the best fit for this data. Forcing this option to Enable will make Godot import the image as RGTC compressed. By default, it's set to Detect. This means that if the texture is ever detected to be used as a normal map, it will be changed to Enable and reimported automatically.
 
@@ -112,23 +113,23 @@ Note that RGTC compression affects the resulting normal map image. You will have
 
 ---
 
-[float](class_float.md#class-float) **compress/rdo_quality_loss** = `0.0`
+float **compress/rdo_quality_loss** = `0.0`
 
 If greater than or equal to `0.01`, enables Rate-Distortion Optimization (RDO) to reduce file size. Higher values result in smaller file sizes but lower quality.
 
 **Note:** Enabling RDO makes encoding times significantly longer, especially when the image is large.
 
-See also [ProjectSettings.rendering/textures/basis_universal/rdo_dict_size](class_projectsettings.md#class-projectsettings-property-rendering-textures-basis-universal-rdo-dict-size) and [ProjectSettings.rendering/textures/basis_universal/zstd_supercompression_level](class_projectsettings.md#class-projectsettings-property-rendering-textures-basis-universal-zstd-supercompression-level) if you want to reduce the file size further.
+See also ProjectSettings.rendering/textures/basis_universal/rdo_dict_size and ProjectSettings.rendering/textures/basis_universal/zstd_supercompression_level if you want to reduce the file size further.
 
 ---
 
-[int](class_int.md#class-int) **compress/uastc_level** = `0`
+int **compress/uastc_level** = `0`
 
 The UASTC encoding level. Higher values result in better quality but make encoding times longer.
 
 ---
 
-[int](class_int.md#class-int) **detect_3d/compress_to** = `1`
+int **detect_3d/compress_to** = `1`
 
 This changes the compress/mode option that is used when a texture is detected as being used in 3D.
 
@@ -136,27 +137,27 @@ Changing this import option only has an effect if a texture is detected as being
 
 ---
 
-[bool](class_bool.md#class-bool) **editor/convert_colors_with_editor_theme** = `false`
+bool **editor/convert_colors_with_editor_theme** = `false`
 
-If `true`, converts the imported image's colors to match [EditorSettings.interface/theme/icon_and_font_color](class_editorsettings.md#class-editorsettings-property-interface-theme-icon-and-font-color). This assumes the image uses the exact same colors as [Godot's own color palette for editor icons](../engine_details/editor/creating_icons.md), with the source file designed for a dark editor theme. This should be enabled for editor plugin icons and custom class icons, but should be left disabled otherwise.
-
-**Note:** Only available for SVG images.
-
----
-
-[bool](class_bool.md#class-bool) **editor/scale_with_editor_scale** = `false`
-
-If `true`, scales the imported image to match [EditorSettings.interface/editor/appearance/custom_display_scale](class_editorsettings.md#class-editorsettings-property-interface-editor-appearance-custom-display-scale). This should be enabled for editor plugin icons and custom class icons, but should be left disabled otherwise.
+If `true`, converts the imported image's colors to match EditorSettings.interface/theme/icon_and_font_color. This assumes the image uses the exact same colors as [Godot's own color palette for editor icons](../engine_details/editor/creating_icons.md), with the source file designed for a dark editor theme. This should be enabled for editor plugin icons and custom class icons, but should be left disabled otherwise.
 
 **Note:** Only available for SVG images.
 
 ---
 
-[bool](class_bool.md#class-bool) **mipmaps/generate** = `false`
+bool **editor/scale_with_editor_scale** = `false`
+
+If `true`, scales the imported image to match EditorSettings.interface/editor/appearance/custom_display_scale. This should be enabled for editor plugin icons and custom class icons, but should be left disabled otherwise.
+
+**Note:** Only available for SVG images.
+
+---
+
+bool **mipmaps/generate** = `false`
 
 If `true`, smaller versions of the texture are generated on import. For example, a 64×64 texture will generate 6 mipmaps (32×32, 16×16, 8×8, 4×4, 2×2, 1×1). This has several benefits:
 
-- Textures will not become grainy in the distance (in 3D), or if scaled down due to [Camera2D](class_camera2d.md#class-camera2d) zoom or [CanvasItem](class_canvasitem.md#class-canvasitem) scale (in 2D).
+- Textures will not become grainy in the distance (in 3D), or if scaled down due to Camera2D zoom or CanvasItem scale (in 2D).
 - Performance will improve if the texture is displayed in the distance, since sampling smaller versions of the original texture is faster and requires less memory bandwidth.
 
 The downside of mipmaps is that they increase memory usage by roughly 33%.
@@ -165,13 +166,13 @@ It's recommended to enable mipmaps in 3D. However, in 2D, this should only be en
 
 ---
 
-[int](class_int.md#class-int) **mipmaps/limit** = `-1`
+int **mipmaps/limit** = `-1`
 
 Unimplemented. This currently has no effect when changed.
 
 ---
 
-[int](class_int.md#class-int) **process/channel_remap/alpha** = `3`
+int **process/channel_remap/alpha** = `3`
 
 Specifies the data source of the output image's alpha channel.
 
@@ -199,7 +200,7 @@ Specifies the data source of the output image's alpha channel.
 
 ---
 
-[int](class_int.md#class-int) **process/channel_remap/blue** = `2`
+int **process/channel_remap/blue** = `2`
 
 Specifies the data source of the output image's blue channel.
 
@@ -227,7 +228,7 @@ Specifies the data source of the output image's blue channel.
 
 ---
 
-[int](class_int.md#class-int) **process/channel_remap/green** = `1`
+int **process/channel_remap/green** = `1`
 
 Specifies the data source of the output image's green channel.
 
@@ -255,7 +256,7 @@ Specifies the data source of the output image's green channel.
 
 ---
 
-[int](class_int.md#class-int) **process/channel_remap/red** = `0`
+int **process/channel_remap/red** = `0`
 
 Specifies the data source of the output image's red channel.
 
@@ -283,7 +284,7 @@ Specifies the data source of the output image's red channel.
 
 ---
 
-[bool](class_bool.md#class-bool) **process/fix_alpha_border** = `true`
+bool **process/fix_alpha_border** = `true`
 
 If `true`, puts pixels of the same surrounding color in transition from transparent to opaque areas. For textures displayed with bilinear filtering, this helps to reduce the outline effect when exporting images from an image editor.
 
@@ -291,7 +292,7 @@ It's recommended to leave this enabled (as it is by default), unless this causes
 
 ---
 
-[bool](class_bool.md#class-bool) **process/hdr_as_srgb** = `false`
+bool **process/hdr_as_srgb** = `false`
 
 Some HDR images you can find online may be broken and contain data that is encoded using the nonlinear sRGB transfer function (instead of using linear encoding). It is advised not to use those files. If you absolutely have to, enabling process/hdr_as_srgb will make them look correct.
 
@@ -299,7 +300,7 @@ Some HDR images you can find online may be broken and contain data that is encod
 
 ---
 
-[bool](class_bool.md#class-bool) **process/hdr_clamp_exposure** = `false`
+bool **process/hdr_clamp_exposure** = `false`
 
 If `true`, clamps exposure in the imported high dynamic range images using a smart clamping formula (without introducing *visible* clipping).
 
@@ -309,7 +310,7 @@ While these HDR panorama images are accurate to real life, this can cause the ra
 
 ---
 
-[bool](class_bool.md#class-bool) **process/normal_map_invert_y** = `false`
+bool **process/normal_map_invert_y** = `false`
 
 **Deprecated:** The same result can be achieved by setting process/channel_remap/green to `Green Inverted`.
 
@@ -319,16 +320,16 @@ More information about normal maps (including a coordinate order table for popul
 
 ---
 
-[bool](class_bool.md#class-bool) **process/premult_alpha** = `false`
+bool **process/premult_alpha** = `false`
 
 An alternative to fixing darkened borders with process/fix_alpha_border is to use premultiplied alpha. By enabling this option, the texture will be converted to this format. A premultiplied alpha texture requires specific materials to be displayed correctly:
 
-- In 2D, a [CanvasItemMaterial](class_canvasitemmaterial.md#class-canvasitemmaterial) will need to be created and configured to use the [CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA](class_canvasitemmaterial.md#class-canvasitemmaterial-constant-blend-mode-premult-alpha) blend mode on [CanvasItem](class_canvasitem.md#class-canvasitem)s that use this texture. In custom `canvas_item` shaders, `render_mode blend_premul_alpha;` should be used.
-- In 3D, a [BaseMaterial3D](class_basematerial3d.md#class-basematerial3d) will need to be created and configured to use the [BaseMaterial3D.BLEND_MODE_PREMULT_ALPHA](class_basematerial3d.md#class-basematerial3d-constant-blend-mode-premult-alpha) blend mode on materials that use this texture. In custom `spatial` shaders, `render_mode blend_premul_alpha;` should be used.
+- In 2D, a CanvasItemMaterial will need to be created and configured to use the CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA blend mode on CanvasItems that use this texture. In custom `canvas_item` shaders, `render_mode blend_premul_alpha;` should be used.
+- In 3D, a BaseMaterial3D will need to be created and configured to use the BaseMaterial3D.BLEND_MODE_PREMULT_ALPHA blend mode on materials that use this texture. In custom `spatial` shaders, `render_mode blend_premul_alpha;` should be used.
 
 ---
 
-[int](class_int.md#class-int) **process/size_limit** = `0`
+int **process/size_limit** = `0`
 
 If set to a value greater than `0`, the size of the texture is limited on import to a value smaller than or equal to the value specified here. For non-square textures, the size limit affects the longer dimension, with the shorter dimension scaled to preserve aspect ratio. Resizing is performed using cubic interpolation.
 
@@ -342,13 +343,13 @@ This can be used to reduce memory usage without affecting the source images, or 
 
 ---
 
-[int](class_int.md#class-int) **roughness/mode** = `0`
+int **roughness/mode** = `0`
 
 The color channel to consider as a roughness map in this texture. Only effective if roughness/src_normal is not empty.
 
 ---
 
-[String](class_string.md#class-string) **roughness/src_normal** = `""`
+String **roughness/src_normal** = `""`
 
 The path to the texture to consider as a normal map for roughness filtering on import. Specifying this can help decrease specular aliasing slightly in 3D.
 
@@ -356,7 +357,7 @@ Roughness filtering on import is only used in 3D rendering, not 2D.
 
 ---
 
-[float](class_float.md#class-float) **svg/scale** = `1.0`
+float **svg/scale** = `1.0`
 
 The scale the SVG should be rendered at, with `1.0` being the original design size. Higher values result in a larger image. Note that unlike font oversampling, this affects the size the SVG is rendered at in 2D. See also editor/scale_with_editor_scale.
 

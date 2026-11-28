@@ -1,12 +1,12 @@
 # ResourceImporterLayeredTexture
 
-**Inherits:** [ResourceImporter](class_resourceimporter.md#class-resourceimporter) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** ResourceImporter **<** RefCounted **<** Object
 
-Imports a 3-dimensional texture ([Texture3D](class_texture3d.md#class-texture3d)), a [Texture2DArray](class_texture2darray.md#class-texture2darray), a [Cubemap](class_cubemap.md#class-cubemap) or a [CubemapArray](class_cubemaparray.md#class-cubemaparray).
+Imports a 3-dimensional texture (Texture3D), a Texture2DArray, a Cubemap or a CubemapArray.
 
 ## Description
 
-This imports a 3-dimensional texture, which can then be used in custom shaders, as a [FogMaterial](class_fogmaterial.md#class-fogmaterial) density map or as a [GPUParticlesAttractorVectorField3D](class_gpuparticlesattractorvectorfield3d.md#class-gpuparticlesattractorvectorfield3d). See also [ResourceImporterTexture](class_resourceimportertexture.md#class-resourceimportertexture) and [ResourceImporterTextureAtlas](class_resourceimportertextureatlas.md#class-resourceimportertextureatlas).
+This imports a 3-dimensional texture, which can then be used in custom shaders, as a FogMaterial density map or as a GPUParticlesAttractorVectorField3D. See also ResourceImporterTexture and ResourceImporterTextureAtlas.
 
 ## Tutorials
 
@@ -14,23 +14,24 @@ This imports a 3-dimensional texture, which can then be used in custom shaders, 
 
 ## Properties
 
-| [int](class_int.md#class-int)       | compress/channel_pack         | `0`     |
-|-------------------------------------|-------------------------------------------------------------------------------------------------------|---------|
-| [int](class_int.md#class-int)       | compress/hdr_compression   | `1`     |
-| [bool](class_bool.md#class-bool)    | compress/high_quality         | `false` |
-| [float](class_float.md#class-float) | compress/lossy_quality       | `0.7`   |
-| [int](class_int.md#class-int)       | compress/mode                         | `1`     |
-| [float](class_float.md#class-float) | compress/rdo_quality_loss | `0.0`   |
-| [int](class_int.md#class-int)       | compress/uastc_level           | `0`     |
-| [bool](class_bool.md#class-bool)    | mipmaps/generate                   | `true`  |
-| [int](class_int.md#class-int)       | mipmaps/limit                         | `-1`    |
-| [int](class_int.md#class-int)       | slices/arrangement               | `1`     |
+| | | |
+|---|---|---|
+| int | compress/channel_pack | `0` |
+| int | compress/hdr_compression | `1` |
+| bool | compress/high_quality | `false` |
+| float | compress/lossy_quality | `0.7` |
+| int | compress/mode | `1` |
+| float | compress/rdo_quality_loss | `0.0` |
+| int | compress/uastc_level | `0` |
+| bool | mipmaps/generate | `true` |
+| int | mipmaps/limit | `-1` |
+| int | slices/arrangement | `1` |
 
 ---
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **compress/channel_pack** = `0`
+int **compress/channel_pack** = `0`
 
 Controls how color channels should be used in the imported texture.
 
@@ -38,11 +39,11 @@ Controls how color channels should be used in the imported texture.
 
 **Optimized:**, allows the RG color format to be used if the texture does not use the blue channel. This reduces memory usage if the texture's blue channel can be discarded (all pixels must have a blue value of `0`).
 
-**Normal Map (RG Channels):** This forces all layers from the texture to be imported with the RG color format, with only the red and green channels preserved. RGTC (Red-Green Texture Compression) compression is able to preserve its detail much better, while using the same amount of memory as a standard RGBA VRAM-compressed texture. This only has an effect on textures with the VRAM Compressed or Basis Universal compression modes. This mode is only available in layered textures ([Cubemap](class_cubemap.md#class-cubemap), [CubemapArray](class_cubemaparray.md#class-cubemaparray), [Texture2DArray](class_texture2darray.md#class-texture2darray) and [Texture3D](class_texture3d.md#class-texture3d)).
+**Normal Map (RG Channels):** This forces all layers from the texture to be imported with the RG color format, with only the red and green channels preserved. RGTC (Red-Green Texture Compression) compression is able to preserve its detail much better, while using the same amount of memory as a standard RGBA VRAM-compressed texture. This only has an effect on textures with the VRAM Compressed or Basis Universal compression modes. This mode is only available in layered textures (Cubemap, CubemapArray, Texture2DArray and Texture3D).
 
 ---
 
-[int](class_int.md#class-int) **compress/hdr_compression** = `1`
+int **compress/hdr_compression** = `1`
 
 Controls how VRAM compression should be performed for HDR images.
 
@@ -56,7 +57,7 @@ Controls how VRAM compression should be performed for HDR images.
 
 ---
 
-[bool](class_bool.md#class-bool) **compress/high_quality** = `false`
+bool **compress/high_quality** = `false`
 
 If `true`, uses BPTC compression on desktop platforms and ASTC compression on mobile platforms. When using BPTC, BC7 is used for SDR textures and BC6H is used for HDR textures.
 
@@ -66,13 +67,13 @@ BPTC and ASTC support VRAM compression for HDR textures, but S3TC and ETC2 do no
 
 ---
 
-[float](class_float.md#class-float) **compress/lossy_quality** = `0.7`
+float **compress/lossy_quality** = `0.7`
 
 The quality to use when using the **Lossy** compression mode. Higher values result in better quality, at the cost of larger file sizes. Lossy quality does not affect memory usage of the imported texture, only its file size on disk.
 
 ---
 
-[int](class_int.md#class-int) **compress/mode** = `1`
+int **compress/mode** = `1`
 
 The compression mode to use. Each compression mode provides a different tradeoff:
 
@@ -90,41 +91,41 @@ See [Compress mode](../tutorials/assets_pipeline/importing_images.html#compress-
 
 ---
 
-[float](class_float.md#class-float) **compress/rdo_quality_loss** = `0.0`
+float **compress/rdo_quality_loss** = `0.0`
 
 If greater than or equal to `0.01`, enables Rate-Distortion Optimization (RDO) to reduce file size. Higher values result in smaller file sizes but lower quality.
 
 **Note:** Enabling RDO makes encoding times significantly longer, especially when the image is large.
 
-See also [ProjectSettings.rendering/textures/basis_universal/rdo_dict_size](class_projectsettings.md#class-projectsettings-property-rendering-textures-basis-universal-rdo-dict-size) and [ProjectSettings.rendering/textures/basis_universal/zstd_supercompression_level](class_projectsettings.md#class-projectsettings-property-rendering-textures-basis-universal-zstd-supercompression-level) if you want to reduce the file size further.
+See also ProjectSettings.rendering/textures/basis_universal/rdo_dict_size and ProjectSettings.rendering/textures/basis_universal/zstd_supercompression_level if you want to reduce the file size further.
 
 ---
 
-[int](class_int.md#class-int) **compress/uastc_level** = `0`
+int **compress/uastc_level** = `0`
 
 The UASTC encoding level. Higher values result in better quality but make encoding times longer.
 
 ---
 
-[bool](class_bool.md#class-bool) **mipmaps/generate** = `true`
+bool **mipmaps/generate** = `true`
 
 If `true`, smaller versions of the texture are generated on import. For example, a 64×64 texture will generate 6 mipmaps (32×32, 16×16, 8×8, 4×4, 2×2, 1×1). This has several benefits:
 
-- Textures will not become grainy in the distance (in 3D), or if scaled down due to [Camera2D](class_camera2d.md#class-camera2d) zoom or [CanvasItem](class_canvasitem.md#class-canvasitem) scale (in 2D).
+- Textures will not become grainy in the distance (in 3D), or if scaled down due to Camera2D zoom or CanvasItem scale (in 2D).
 - Performance will improve if the texture is displayed in the distance, since sampling smaller versions of the original texture is faster and requires less memory bandwidth.
 
-The downside of mipmaps is that they increase memory usage by roughly 33% (for [Texture2DArray](class_texture2darray.md#class-texture2darray), [Cubemap](class_cubemap.md#class-cubemap) and [CubemapArray](class_cubemaparray.md#class-cubemaparray)) or 14% (for [Texture3D](class_texture3d.md#class-texture3d)).
+The downside of mipmaps is that they increase memory usage by roughly 33% (for Texture2DArray, Cubemap and CubemapArray) or 14% (for Texture3D).
 
 It's recommended to enable mipmaps in 3D. However, in 2D, this should only be enabled if your project visibly benefits from having mipmaps enabled. If the camera never zooms out significantly, there won't be a benefit to enabling mipmaps but memory usage will increase.
 
 ---
 
-[int](class_int.md#class-int) **mipmaps/limit** = `-1`
+int **mipmaps/limit** = `-1`
 
 Unimplemented. This currently has no effect when changed.
 
 ---
 
-[int](class_int.md#class-int) **slices/arrangement** = `1`
+int **slices/arrangement** = `1`
 
 Controls how the cubemap's texture is internally laid out. When using high-resolution cubemaps, **2×3** and **3×2** are less prone to exceeding hardware texture size limits compared to **1×6** and **6×1**.

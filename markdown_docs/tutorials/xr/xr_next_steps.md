@@ -2,13 +2,13 @@
 
 Now that we have the basics covered there are several options to look at for your XR game dev journey:
 
-* You can take a look at the [Advanced topics](index.md#openxr-advanced-topics) section.
+* You can take a look at the [Advanced topics](index.md) section.
 * You can look at a number of [XR demos here](https://github.com/godotengine/godot-demo-projects/tree/master/xr).
-* You can find 3rd party tutorials on our [Tutorials and resources](../../community/tutorials.md#doc-community-tutorials) page.
+* You can find 3rd party tutorials on our [Tutorials and resources](../../community/tutorials.md) page.
 
 ## Godot OpenXR vendor plugin
 
-The vendor plugin isn't just for [deploying to Android](deploying_to_android.md#doc-deploying-to-android).
+The vendor plugin isn't just for [deploying to Android](deploying_to_android.md).
 In the vendor plugin, we implement many OpenXR vendor extensions that unlock unique features on certain devices,
 or features that are new enough that a standardized implementation is not available yet.
 
@@ -19,7 +19,7 @@ all the OpenXR extensions Godot supports and whether they require the vendor plu
 ## XR Toolkits
 
 There are various XR toolkits available that implement more complex XR logic ready for you to use.
-We have a [small introduction to Godot XR Tools](introducing_xr_tools.md#doc-introducing-xr-tools) that you can look at,
+We have a [small introduction to Godot XR Tools](introducing_xr_tools.md) that you can look at,
 a toolkit developed by core contributors of Godot.
 
 There are more toolkits available for Godot:

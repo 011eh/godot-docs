@@ -1,6 +1,6 @@
 # EditorImportPlugin
 
-**Inherits:** [ResourceImporter](class_resourceimporter.md#class-resourceimporter) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** ResourceImporter **<** RefCounted **<** Object
 
 Registers a custom resource importer in the editor. Use the class to parse any file and import it as a new resource type.
 
@@ -8,9 +8,9 @@ Registers a custom resource importer in the editor. Use the class to parse any f
 
 **EditorImportPlugin**s provide a way to extend the editor's resource import functionality. Use them to import resources from custom files or to provide alternatives to the editor's existing importers.
 
-EditorImportPlugins work by associating with specific file extensions and a resource type. See \_get_recognized_extensions() and \_get_resource_type(). They may optionally specify some import presets that affect the import process. EditorImportPlugins are responsible for creating the resources and saving them in the `.godot/imported` directory (see [ProjectSettings.application/config/use_hidden_project_data_directory](class_projectsettings.md#class-projectsettings-property-application-config-use-hidden-project-data-directory)).
+EditorImportPlugins work by associating with specific file extensions and a resource type. See \_get_recognized_extensions() and \_get_resource_type(). They may optionally specify some import presets that affect the import process. EditorImportPlugins are responsible for creating the resources and saving them in the `.godot/imported` directory (see ProjectSettings.application/config/use_hidden_project_data_directory).
 
-Below is an example EditorImportPlugin that imports a [Mesh](class_mesh.md#class-mesh) from a file with the extension ".special" or ".spec":
+Below is an example EditorImportPlugin that imports a Mesh from a file with the extension ".special" or ".spec":
 
 GDScript
 
@@ -123,7 +123,7 @@ public partial class MySpecialPlugin : EditorImportPlugin
 }
 ```
 
-To use **EditorImportPlugin**, register it using the [EditorPlugin.add_import_plugin()](class_editorplugin.md#class-editorplugin-method-add-import-plugin) method first.
+To use **EditorImportPlugin**, register it using the EditorPlugin.add_import_plugin() method first.
 
 ## Tutorials
 
@@ -131,28 +131,29 @@ To use **EditorImportPlugin**, register it using the [EditorPlugin.add_import_pl
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                                        | \_can_import_threaded()                                                                                                                                                                                                                                                                                                                                  |
-|-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [int](class_int.md#class-int)                                                           | \_get_format_version()                                                                                                                                                                                                                                                                                                                                    |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_import_options(path: [String](class_string.md#class-string), preset_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                           |
-| [int](class_int.md#class-int)                                                           | \_get_import_order()                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | \_get_importer_name()                                                                                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                        | \_get_option_visibility(path: [String](class_string.md#class-string), option_name: [StringName](class_stringname.md#class-stringname), options: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                           | \_get_preset_count()                                                                                                                                                                                                                                                                                                                                        |
-| [String](class_string.md#class-string)                                                  | \_get_preset_name(preset_index: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                               |
-| [float](class_float.md#class-float)                                                     | \_get_priority()                                                                                                                                                                                                                                                                                                                                                |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | \_get_recognized_extensions()                                                                                                                                                                                                                                                                                                                      |
-| [String](class_string.md#class-string)                                                  | \_get_resource_type()                                                                                                                                                                                                                                                                                                                                      |
-| [String](class_string.md#class-string)                                                  | \_get_save_extension()                                                                                                                                                                                                                                                                                                                                    |
-| [String](class_string.md#class-string)                                                  | \_get_visible_name()                                                                                                                                                                                                                                                                                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_import(source_file: [String](class_string.md#class-string), save_path: [String](class_string.md#class-string), options: [Dictionary](class_dictionary.md#class-dictionary), platform_variants: [Array](class_array.md#class-array)[[String](class_string.md#class-string)], gen_files: [Array](class_array.md#class-array)[[String](class_string.md#class-string)]) |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | append_import_external_resource(path: [String](class_string.md#class-string), custom_options: [Dictionary](class_dictionary.md#class-dictionary) = {}, custom_importer: [String](class_string.md#class-string) = "", generator_parameters: [Variant](class_variant.md#class-variant) = null)                                                         |
+| | |
+|---|---|
+| bool | \_can_import_threaded() virtual const |
+| int | \_get_format_version() virtual const |
+| Array[Dictionary] | \_get_import_options(path: String, preset_index: int) virtual required const |
+| int | \_get_import_order() virtual const |
+| String | \_get_importer_name() virtual required const |
+| bool | \_get_option_visibility(path: String, option_name: StringName, options: Dictionary) virtual const |
+| int | \_get_preset_count() virtual const |
+| String | \_get_preset_name(preset_index: int) virtual required const |
+| float | \_get_priority() virtual const |
+| PackedStringArray | \_get_recognized_extensions() virtual required const |
+| String | \_get_resource_type() virtual required const |
+| String | \_get_save_extension() virtual required const |
+| String | \_get_visible_name() virtual required const |
+| Error | \_import(source_file: String, save_path: String, options: Dictionary, platform_variants: Array[String], gen_files: Array[String]) virtual required const |
+| Error | append_import_external_resource(path: String, custom_options: Dictionary = {}, custom_importer: String = "", generator_parameters: Variant = null) |
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **\_can_import_threaded**()
+bool **\_can_import_threaded**() virtual const
 
 Tells whether this importer can be run in parallel on threads, or, on the contrary, it's only safe for the editor to call it from the main thread, for one file at a time.
 
@@ -162,7 +163,7 @@ If not overridden, returns `false`.
 
 ---
 
-[int](class_int.md#class-int) **\_get_format_version**()
+int **\_get_format_version**() virtual const
 
 Gets the format version of this importer. Increment this version when making incompatible changes to the format of the imported resources.
 
@@ -170,25 +171,25 @@ If not overridden, the format version is `0`.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_import_options**(path: [String](class_string.md#class-string), preset_index: [int](class_int.md#class-int))
+Array[Dictionary] **\_get_import_options**(path: String, preset_index: int) virtual required const
 
 Gets the options and default values for the preset at this index. Returns an Array of Dictionaries with the following keys: `name`, `default_value`, `property_hint` (optional), `hint_string` (optional), `usage` (optional).
 
 ---
 
-[int](class_int.md#class-int) **\_get_import_order**()
+int **\_get_import_order**() virtual const
 
-Gets the order of this importer to be run when importing resources. Importers with *lower* import orders will be called first, and higher values will be called later. Use this to ensure the importer runs after the dependencies are already imported. The default import order is `0` unless overridden by a specific importer. See [ImportOrder](class_resourceimporter.md#enum-resourceimporter-importorder) for some predefined values.
+Gets the order of this importer to be run when importing resources. Importers with *lower* import orders will be called first, and higher values will be called later. Use this to ensure the importer runs after the dependencies are already imported. The default import order is `0` unless overridden by a specific importer. See ImportOrder for some predefined values.
 
 ---
 
-[String](class_string.md#class-string) **\_get_importer_name**()
+String **\_get_importer_name**() virtual required const
 
 Gets the unique name of the importer.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_get_option_visibility**(path: [String](class_string.md#class-string), option_name: [StringName](class_stringname.md#class-stringname), options: [Dictionary](class_dictionary.md#class-dictionary))
+bool **\_get_option_visibility**(path: String, option_name: StringName, options: Dictionary) virtual const
 
 Gets whether the import option specified by `option_name` should be visible in the Import dock. The default implementation always returns `true`, making all options visible. This is mainly useful for hiding options that depend on others if one of them is disabled.
 
@@ -220,7 +221,7 @@ public override bool _GetOptionVisibility(string path, StringName optionName, Go
 
 ---
 
-[int](class_int.md#class-int) **\_get_preset_count**()
+int **\_get_preset_count**() virtual const
 
 Gets the number of initial presets defined by the plugin. Use \_get_import_options() to get the default options for the preset and \_get_preset_name() to get the name of the preset.
 
@@ -228,45 +229,45 @@ By default, there are no presets.
 
 ---
 
-[String](class_string.md#class-string) **\_get_preset_name**(preset_index: [int](class_int.md#class-int))
+String **\_get_preset_name**(preset_index: int) virtual required const
 
 Gets the name of the options preset at this index.
 
 ---
 
-[float](class_float.md#class-float) **\_get_priority**()
+float **\_get_priority**() virtual const
 
 Gets the priority of this plugin for the recognized extension. Higher priority plugins will be preferred. The default priority is `1.0`.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_recognized_extensions**()
+PackedStringArray **\_get_recognized_extensions**() virtual required const
 
 Gets the list of file extensions to associate with this loader (case-insensitive). e.g. `["obj"]`.
 
 ---
 
-[String](class_string.md#class-string) **\_get_resource_type**()
+String **\_get_resource_type**() virtual required const
 
 Gets the Godot resource type associated with this loader. e.g. `"Mesh"` or `"Animation"`.
 
 ---
 
-[String](class_string.md#class-string) **\_get_save_extension**()
+String **\_get_save_extension**() virtual required const
 
-Gets the extension used to save this resource in the `.godot/imported` directory (see [ProjectSettings.application/config/use_hidden_project_data_directory](class_projectsettings.md#class-projectsettings-property-application-config-use-hidden-project-data-directory)).
+Gets the extension used to save this resource in the `.godot/imported` directory (see ProjectSettings.application/config/use_hidden_project_data_directory).
 
 ---
 
-[String](class_string.md#class-string) **\_get_visible_name**()
+String **\_get_visible_name**() virtual required const
 
 Gets the name to display in the import window. You should choose this name as a continuation to "Import as", e.g. "Import as Special Mesh".
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_import**(source_file: [String](class_string.md#class-string), save_path: [String](class_string.md#class-string), options: [Dictionary](class_dictionary.md#class-dictionary), platform_variants: [Array](class_array.md#class-array)[[String](class_string.md#class-string)], gen_files: [Array](class_array.md#class-array)[[String](class_string.md#class-string)])
+Error **\_import**(source_file: String, save_path: String, options: Dictionary, platform_variants: Array[String], gen_files: Array[String]) virtual required const
 
-Imports `source_file` with the import `options` specified. Should return [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if the import is successful, other values indicate failure.
+Imports `source_file` with the import `options` specified. Should return @GlobalScope.OK if the import is successful, other values indicate failure.
 
 The imported resource is expected to be saved to `save_path + "." + _get_save_extension()`. If a different variant is preferred for a [feature tag](../tutorials/export/feature_tags.md), save the variant to `save_path + "." + tag + "." + _get_save_extension()` and add the feature tag to `platform_variants`.
 
@@ -276,6 +277,6 @@ This method must be overridden to do the actual importing work. See this class' 
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **append_import_external_resource**(path: [String](class_string.md#class-string), custom_options: [Dictionary](class_dictionary.md#class-dictionary) = {}, custom_importer: [String](class_string.md#class-string) = "", generator_parameters: [Variant](class_variant.md#class-variant) = null)
+Error **append_import_external_resource**(path: String, custom_options: Dictionary = {}, custom_importer: String = "", generator_parameters: Variant = null)
 
 This function can only be called during the \_import() callback and it allows manually importing resources from it. This is useful when the imported file generates external resources that require importing (as example, images). Custom parameters for the ".import" file can be passed via the `custom_options`. Additionally, in cases where multiple importers can handle a file, the `custom_importer` can be specified to force a specific one. This function performs a resource import and returns immediately with a success or error code. `generator_parameters` defines optional extra metadata which will be stored as `generator_parameters` in the `remap` section of the `.import` file, for example to store a md5 hash of the source data.

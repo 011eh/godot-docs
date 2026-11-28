@@ -2,7 +2,7 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [JSONRPC](class_jsonrpc.md#class-jsonrpc) **<** [Object](class_object.md#class-object)
+**Inherits:** JSONRPC **<** Object
 
 GDScript language server.
 
@@ -14,71 +14,72 @@ Provides access to certain features that are implemented in the language server.
 
 ## Methods
 
-| [GDScriptTextDocument](class_gdscripttextdocument.md#class-gdscripttextdocument)   | get_text_document()                                                                                                                                                |
-|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [GDScriptWorkspace](class_gdscriptworkspace.md#class-gdscriptworkspace)            | get_workspace()                                                                                                                                                        |
-| [Variant](class_variant.md#class-variant)                                          | initialize(params: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                    |
-|                                                                                    | initialized(params: [Variant](class_variant.md#class-variant))                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                   | is_initialized()                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                   | is_smart_resolve_enabled()                                                                                                                                  |
-|                                                                                    | notify_client(method: [String](class_string.md#class-string), params: [Variant](class_variant.md#class-variant) = null, client_id: [int](class_int.md#class-int) = -1) |
-| [Error](class_@globalscope.md#enum-globalscope-error)                              | on_client_connected()                                                                                                                                            |
-|                                                                                    | on_client_disconnected(client_id: [int](class_int.md#class-int))                                                                                              |
+| | |
+|---|---|
+| GDScriptTextDocument | get_text_document() |
+| GDScriptWorkspace | get_workspace() |
+| Variant | initialize(params: Dictionary) |
+| void | initialized(params: Variant) |
+| bool | is_initialized() const |
+| bool | is_smart_resolve_enabled() const |
+| void | notify_client(method: String, params: Variant = null, client_id: int = -1) |
+| Error | on_client_connected() |
+| void | on_client_disconnected(client_id: int) |
 
 ---
 
 ## Method Descriptions
 
-[GDScriptTextDocument](class_gdscripttextdocument.md#class-gdscripttextdocument) **get_text_document**()
+GDScriptTextDocument **get_text_document**()
 
-**Deprecated:** [GDScriptTextDocument](class_gdscripttextdocument.md#class-gdscripttextdocument) is deprecated.
+**Deprecated:** GDScriptTextDocument is deprecated.
 
-Returns the language server's [GDScriptTextDocument](class_gdscripttextdocument.md#class-gdscripttextdocument) instance.
-
----
-
-[GDScriptWorkspace](class_gdscriptworkspace.md#class-gdscriptworkspace) **get_workspace**()
-
-Returns the language server's [GDScriptWorkspace](class_gdscriptworkspace.md#class-gdscriptworkspace) instance.
+Returns the language server's GDScriptTextDocument instance.
 
 ---
 
-[Variant](class_variant.md#class-variant) **initialize**(params: [Dictionary](class_dictionary.md#class-dictionary))
+GDScriptWorkspace **get_workspace**()
+
+Returns the language server's GDScriptWorkspace instance.
+
+---
+
+Variant **initialize**(params: Dictionary)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
- **initialized**(params: [Variant](class_variant.md#class-variant))
+void **initialized**(params: Variant)
 
 **Deprecated:** Accessing LSP endpoints directly might lead to unwanted side effects. Connect to the server via TCP, like a regular language server client.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_initialized**()
+bool **is_initialized**() const
 
 Returns `true` if the language server was initialized by a language server client, `false` otherwise.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_smart_resolve_enabled**()
+bool **is_smart_resolve_enabled**() const
 
 Returns `true` if the language server is providing the smart resolve feature, `false` otherwise. The feature can be configured through the editor settings.
 
 ---
 
- **notify_client**(method: [String](class_string.md#class-string), params: [Variant](class_variant.md#class-variant) = null, client_id: [int](class_int.md#class-int) = -1)
+void **notify_client**(method: String, params: Variant = null, client_id: int = -1)
 
 **Deprecated:** Might result in unwanted side effects for connected clients.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **on_client_connected**()
+Error **on_client_connected**()
 
 **Deprecated:** Might result in unwanted side effects for connected clients.
 
 ---
 
- **on_client_disconnected**(client_id: [int](class_int.md#class-int))
+void **on_client_disconnected**(client_id: int)
 
 **Deprecated:** Might result in unwanted side effects for connected clients.

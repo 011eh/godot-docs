@@ -1,6 +1,6 @@
 # VisualShaderNodeBooleanConstant
 
-**Inherits:** [VisualShaderNodeConstant](class_visualshadernodeconstant.md#class-visualshadernodeconstant) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeConstant **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
 A boolean constant to be used within the visual shader graph.
 
@@ -12,16 +12,17 @@ Translated to `bool` in the shader language.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | constant   | `false`   |
-|------------------------------------|------------------------------------------------------------------------|-----------|
+| | | |
+|---|---|---|
+| bool | constant | `false` |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **constant** = `false`
+bool **constant** = `false`
 
--  **set_constant**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_constant**()
+- void **set_constant**(value: bool)
+- bool **get_constant**()
 
 A boolean constant which represents a state of this node.

@@ -5,15 +5,15 @@ The following section provides a quick overview over all available navigation re
 
 Godot provides the following objects and classes for 2D navigation:
 
-- [Astar2D](../../classes/class_astar2d.md#class-astar2d)
+- Astar2D
   : `Astar2D` objects provide an option to find the shortest path in a graph of weighted **points**.
     <br/>
     The AStar2D class is best suited for cell-based 2D gameplay that does not require actors to reach any possible position within an area but only predefined, distinct positions.
-- [AstarGrid2D](../../classes/class_astargrid2d.md#class-astargrid2d)
+- AstarGrid2D
   : `AstarGrid2D`  is a variant of AStar2D that is specialized for partial 2D grids.
     <br/>
     AstarGrid2D is simpler to use when applicable because it doesn't require you to manually create points and connect them together.
-- [NavigationServer2D](../../classes/class_navigationserver2d.md#class-navigationserver2d)
+- NavigationServer2D
   : `NavigationServer2D` provides a powerful server API to find the shortest path between two positions on an area defined by a navigation mesh.
     <br/>
     The NavigationServer is best suited for 2D realtime gameplay that does require actors to reach any possible position within a navigation mesh defined area.
@@ -41,28 +41,28 @@ Godot provides the following objects and classes for 2D navigation:
 
 The following scene tree nodes are available as helpers to work with the NavigationServer2D API.
 
-- [NavigationRegion2D](../../classes/class_navigationregion2d.md#class-navigationregion2d) Node
+- NavigationRegion2D Node
   : A Node that holds a NavigationPolygon resource that defines a navigation mesh for the NavigationServer2D.
     - The region can be enabled / disabled.
     - The use in pathfinding can be further restricted through the `navigation_layers` bitmask.
     - The NavigationServer2D will join the navigation meshes of regions by proximity for a combined navigation mesh.
-- [NavigationLink2D](../../classes/class_navigationlink2d.md#class-navigationlink2d) Node
+- NavigationLink2D Node
   : A Node that connects two positions on navigation meshes over arbitrary distances for pathfinding.
     - The link can be enabled / disabled.
     - The link can be made one-way or bidirectional.
     - The use in pathfinding can be further restricted through the `navigation_layers` bitmask.
     <br/>
     Links tell the pathfinding that a connection exists and at what cost. The actual agent handling and movement needs to happen in custom scripts.
-- [NavigationAgent2D](../../classes/class_navigationagent2d.md#class-navigationagent2d) Node
+- NavigationAgent2D Node
   : A helper Node used to facilitate common NavigationServer2D API calls for pathfinding and avoidance.
     Use this Node with a Node2D inheriting parent Node.
-- [NavigationObstacle2D](../../classes/class_navigationobstacle2d.md#class-navigationobstacle2d) Node
+- NavigationObstacle2D Node
   : A Node that can be used to affect and constrain the avoidance velocity of avoidance enabled agents.
     This Node does NOT affect the pathfinding of agents. You need to change the navigation meshes for that instead.
 
 The 2D navigation meshes are defined with the following resources:
 
-- [NavigationPolygon](../../classes/class_navigationpolygon.md#class-navigationpolygon) Resource
+- NavigationPolygon Resource
   : A resource that holds 2D navigation mesh data.
     It provides polygon drawing tools to allow defining navigation areas inside the Editor as well as at runtime.
     - The NavigationRegion2D Node uses this resource to define its navigation area.
@@ -82,10 +82,10 @@ It uses the NavigationServer2D and a NavigationAgent2D for path movement.
 
 1. Add a NavigationRegion2D Node to the scene.
 2. Click on the region node and add a new NavigationPolygon Resource to the region node.
-   ![image](img/nav_2d_min_setup_step1.png)
+   ![](img/nav_2d_min_setup_step1.png)
 3. Define the movable navigation area with the NavigationPolygon draw tool. Then click
    the Bake NavigationPolygon button on the toolbar.
-   ![image](img/nav_2d_min_setup_step2.png)
+   ![](img/nav_2d_min_setup_step2.png)
 
    #### NOTE
    The navigation mesh defines the area where an actor can stand and move with its center.
@@ -93,7 +93,7 @@ It uses the NavigationServer2D and a NavigationAgent2D for path movement.
 4. Add a CharacterBody2D node in the scene with a basic collision shape and a sprite or mesh
    for visuals.
 5. Add a NavigationAgent2D node below the character node.
-   ![image](img/nav_2d_min_setup_step3.webp)
+   ![](img/nav_2d_min_setup_step3.webp)
 6. Add the following script to the CharacterBody2D node. We make sure to set a movement target
    after the scene has fully loaded and the NavigationServer had time to sync.
 

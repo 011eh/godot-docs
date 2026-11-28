@@ -1,7 +1,7 @@
 # C# exported properties
 
 In Godot, class members can be exported. This means their value gets saved along
-with the resource (such as the [scene](../../../classes/class_packedscene.md#class-packedscene)) they're
+with the resource (such as the scene) they're
 attached to. They will also be available for editing in the property editor.
 Exporting is done by using the `[Export]` attribute.
 
@@ -23,11 +23,11 @@ them visible and editable in the editor. This way, artists and game designers
 can modify values that later influence how the program runs. For this, a
 special export syntax is provided.
 
-Exporting can only be done with [Variant-compatible types](c_sharp_variant.md#c-sharp-variant-compatible-types).
+Exporting can only be done with [Variant-compatible types](c_sharp_variant.md).
 
 #### NOTE
 Exporting properties can also be done in GDScript, for information on that
-see [GDScript exported properties](../gdscript/gdscript_exports.md#doc-gdscript-exports).
+see [GDScript exported properties](../gdscript/gdscript_exports.md).
 
 ## Basic use
 
@@ -103,8 +103,8 @@ node with an attached tool script, `_number` will be `2`, and
 `NumberWithBackingField` will return `5`. This difference may cause
 confusing behavior. To avoid this, don't use complex properties. Alternatively,
 if the default value can be explicitly specified, it can be overridden with the
-[\_PropertyCanRevert()](../../../classes/class_object.md#class-object-private-method-property-can-revert) and
-[\_PropertyGetRevert()](../../../classes/class_object.md#class-object-private-method-property-get-revert) methods.
+\_PropertyCanRevert() and
+\_PropertyGetRevert() methods.
 
 Any type of `Resource` or `Node` can be exported. The property editor shows
 a user-friendly assignment dialog for these types. This can be used instead of
@@ -248,7 +248,7 @@ public int Number { get; set; }
 
 ## Floats with easing hint
 
-Display a visual representation of the [ease](../../../classes/class_@globalscope.md#class-globalscope-method-ease)
+Display a visual representation of the ease
 function when editing.
 
 ```csharp
@@ -307,7 +307,7 @@ public Sprite2D Sprite2D { get; set; }
 
 Custom node classes can also be exported directly. The filtering behavior
 depends on whether the custom class is a
-[global class](c_sharp_global_classes.md#doc-c-sharp-global-classes).
+[global class](c_sharp_global_classes.md).
 
 Exporting NodePaths like in Godot 3.x is still possible, in case you need it:
 
@@ -342,11 +342,11 @@ public AnimationNode AnimationNode { get; set; }
 
 The drop-down menu will be limited to AnimationNode and all
 its derived classes. Custom resource classes can also be used,
-see [C# global classes](c_sharp_global_classes.md#doc-c-sharp-global-classes).
+see [C# global classes](c_sharp_global_classes.md).
 
 It must be noted that even if the script is not being run while in the
 editor, the exported properties are still editable. This can be used
-in conjunction with a [script in "tool" mode](../gdscript/gdscript_basics.md#doc-gdscript-tool-mode).
+in conjunction with a [script in "tool" mode](../gdscript/gdscript_basics.md).
 
 ## Exporting bit flags
 
@@ -474,7 +474,7 @@ public string CharacterName { get; set; } = "Rebecca";
 
 If you want to create a clickable button in the inspector, you can use the
 `[ExportToolButton]` attribute.  This exports a Callable property or field as
-a clickable button. Since this runs in the editor, usage of the [[Tool]](../../plugins/running_code_in_the_editor.md#doc-running-code-in-the-editor) attribute is required. When the button is
+a clickable button. Since this runs in the editor, usage of the [[Tool]](../../plugins/running_code_in_the_editor.md) attribute is required. When the button is
 pressed, the callable is called:
 
 ```csharp
@@ -492,7 +492,7 @@ public partial class MyNode : Node
 ```
 
 You can also set an icon for the button with a second argument. If specified, an
-icon will be fetched via [GetThemeIcon()](../../../classes/class_control.md#class-control-method-get-theme-icon),
+icon will be fetched via GetThemeIcon(),
 from the `"EditorIcons"` theme type.
 
 ```csharp
@@ -502,7 +502,7 @@ public Callable ClickMeButton => Callable.From(ClickMe);
 
 ## Exporting collections
 
-As explained in the [C# Variant](c_sharp_variant.md#doc-c-sharp-variant) documentation, only
+As explained in the [C# Variant](c_sharp_variant.md) documentation, only
 certain C# arrays and the collection types defined in the `Godot.Collections`
 namespace are Variant-compatible, therefore, only those types can be exported.
 
@@ -574,7 +574,7 @@ public Godot.Collections.Dictionary<string, int> CharacterLives { get; set; } = 
 
 ### Exporting C# arrays
 
-C# arrays can exported as long as the element type is a [Variant-compatible type](c_sharp_variant.md#c-sharp-variant-compatible-types).
+C# arrays can exported as long as the element type is a [Variant-compatible type](c_sharp_variant.md).
 
 ```csharp
 [Export]
@@ -598,9 +598,9 @@ public Vector3[] Vectors { get; set; } =
 ## Setting exported variables from a tool script
 
 When changing an exported variable's value from a script in
-[Tool mode](../gdscript/gdscript_basics.md#doc-gdscript-tool-mode), the value in the inspector won't be updated
+[Tool mode](../gdscript/gdscript_basics.md), the value in the inspector won't be updated
 automatically. To update it, call
-[NotifyPropertyListChanged()](../../../classes/class_object.md#class-object-method-notify-property-list-changed)
+NotifyPropertyListChanged()
 after setting the exported variable's value.
 
 ## Advanced exports
@@ -611,14 +611,14 @@ common exporting features which can be implemented with a low-level API.
 
 Before reading further, you should get familiar with the way properties are
 handled and how they can be customized with
-[\_Set()](../../../classes/class_object.md#class-object-private-method-set),
-[\_Get()](../../../classes/class_object.md#class-object-private-method-get), and
-[\_GetPropertyList()](../../../classes/class_object.md#class-object-private-method-get-property-list) methods as
-described in [Accessing data or logic from an object](../../best_practices/godot_interfaces.md#doc-accessing-data-or-logic-from-object).
+\_Set(),
+\_Get(), and
+\_GetPropertyList() methods as
+described in [Accessing data or logic from an object](../../best_practices/godot_interfaces.md).
 
 #### SEE ALSO
 For binding properties using the above methods in C++, see
-[Binding properties using \_set/_get/_get_property_list](../../../engine_details/architecture/object_class.md#doc-binding-properties-using-set-get-property-list).
+[Binding properties using \_set/_get/_get_property_list](../../../engine_details/architecture/object_class.md).
 
 #### WARNING
 The script must operate in the `tool` mode so the above methods

@@ -6,7 +6,7 @@ A 2D vector using integer coordinates.
 
 A 2-element structure that can be used to represent 2D grid coordinates or any other pair of integers.
 
-It uses integer coordinates and is therefore preferable to [Vector2](class_vector2.md#class-vector2) when exact precision is required. Note that the values are limited to 32 bits, and unlike [Vector2](class_vector2.md#class-vector2) this cannot be configured with an engine build option. Use [int](class_int.md#class-int) or [PackedInt64Array](class_packedint64array.md#class-packedint64array) if 64-bit values are needed.
+It uses integer coordinates and is therefore preferable to Vector2 when exact precision is required. Note that the values are limited to 32 bits, and unlike Vector2 this cannot be configured with an engine build option. Use int or PackedInt64Array if 64-bit values are needed.
 
 **Note:** In a boolean context, a Vector2i will evaluate to `false` if it's equal to `Vector2i(0, 0)`. Otherwise, a Vector2i will always evaluate to `true`.
 
@@ -18,61 +18,65 @@ It uses integer coordinates and is therefore preferable to [Vector2](class_vecto
 
 ## Properties
 
-| [int](class_int.md#class-int)   | x   | `0`   |
-|---------------------------------|-----------------------------------|-------|
-| [int](class_int.md#class-int)   | y   | `0`   |
+| | | |
+|---|---|---|
+| int | x | `0` |
+| int | y | `0` |
 
 ## Constructors
 
-| Vector2i   | Vector2i()                                                                   |
-|-------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| Vector2i   | Vector2i(from: Vector2i)                                  |
-| Vector2i   | Vector2i(from: [Vector2](class_vector2.md#class-vector2))                    |
-| Vector2i   | Vector2i(x: [int](class_int.md#class-int), y: [int](class_int.md#class-int)) |
+| | |
+|---|---|
+| Vector2i | Vector2i() |
+| Vector2i | Vector2i(from: Vector2i) |
+| Vector2i | Vector2i(from: Vector2) |
+| Vector2i | Vector2i(x: int, y: int) |
 
 ## Methods
 
-| Vector2i         | abs()                                                                             |
-|-------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float) | aspect()                                                                       |
-| Vector2i         | clamp(min: Vector2i, max: Vector2i)       |
-| Vector2i         | clampi(min: [int](class_int.md#class-int), max: [int](class_int.md#class-int)) |
-| [int](class_int.md#class-int)       | distance_squared_to(to: Vector2i)              |
-| [float](class_float.md#class-float) | distance_to(to: Vector2i)                              |
-| [float](class_float.md#class-float) | length()                                                                       |
-| [int](class_int.md#class-int)       | length_squared()                                                       |
-| Vector2i         | max(with: Vector2i)                                            |
-| [int](class_int.md#class-int)       | max_axis_index()                                                       |
-| Vector2i         | maxi(with: [int](class_int.md#class-int))                                        |
-| Vector2i         | min(with: Vector2i)                                            |
-| [int](class_int.md#class-int)       | min_axis_index()                                                       |
-| Vector2i         | mini(with: [int](class_int.md#class-int))                                        |
-| Vector2i         | sign()                                                                           |
-| Vector2i         | snapped(step: Vector2i)                                    |
-| Vector2i         | snappedi(step: [int](class_int.md#class-int))                                |
+| | |
+|---|---|
+| Vector2i | abs() const |
+| float | aspect() const |
+| Vector2i | clamp(min: Vector2i, max: Vector2i) const |
+| Vector2i | clampi(min: int, max: int) const |
+| int | distance_squared_to(to: Vector2i) const |
+| float | distance_to(to: Vector2i) const |
+| float | length() const |
+| int | length_squared() const |
+| Vector2i | max(with: Vector2i) const |
+| int | max_axis_index() const |
+| Vector2i | maxi(with: int) const |
+| Vector2i | min(with: Vector2i) const |
+| int | min_axis_index() const |
+| Vector2i | mini(with: int) const |
+| Vector2i | sign() const |
+| Vector2i | snapped(step: Vector2i) const |
+| Vector2i | snappedi(step: int) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)          | operator !=(right: Vector2i)      |
-|-------------------------------------------|-----------------------------------------------------------------------------------------------|
-| Vector2i               | operator %(right: Vector2i)       |
-| Vector2i               | operator %(right: [int](class_int.md#class-int))          |
-| Vector2i               | operator \*(right: Vector2i)      |
-| [Vector2](class_vector2.md#class-vector2) | operator \*(right: [float](class_float.md#class-float)) |
-| Vector2i               | operator \*(right: [int](class_int.md#class-int))         |
-| Vector2i               | operator +(right: Vector2i)       |
-| Vector2i               | operator -(right: Vector2i)       |
-| Vector2i               | operator /(right: Vector2i)       |
-| [Vector2](class_vector2.md#class-vector2) | operator /(right: [float](class_float.md#class-float))  |
-| Vector2i               | operator /(right: [int](class_int.md#class-int))          |
-| [bool](class_bool.md#class-bool)          | operator <(right: Vector2i)        |
-| [bool](class_bool.md#class-bool)          | operator <=(right: Vector2i)      |
-| [bool](class_bool.md#class-bool)          | operator ==(right: Vector2i)       |
-| [bool](class_bool.md#class-bool)          | operator >(right: Vector2i)        |
-| [bool](class_bool.md#class-bool)          | operator >=(right: Vector2i)      |
-| [int](class_int.md#class-int)             | operator [](index: [int](class_int.md#class-int))         |
-| Vector2i               | operator unary+()                                          |
-| Vector2i               | operator unary-()                                         |
+| | |
+|---|---|
+| bool | operator !=(right: Vector2i) |
+| Vector2i | operator %(right: Vector2i) |
+| Vector2i | operator %(right: int) |
+| Vector2i | operator \*(right: Vector2i) |
+| Vector2 | operator \*(right: float) |
+| Vector2i | operator \*(right: int) |
+| Vector2i | operator +(right: Vector2i) |
+| Vector2i | operator -(right: Vector2i) |
+| Vector2i | operator /(right: Vector2i) |
+| Vector2 | operator /(right: float) |
+| Vector2i | operator /(right: int) |
+| bool | operator <(right: Vector2i) |
+| bool | operator <=(right: Vector2i) |
+| bool | operator ==(right: Vector2i) |
+| bool | operator >(right: Vector2i) |
+| bool | operator >=(right: Vector2i) |
+| int | operator [](index: int) |
+| Vector2i | operator unary+() |
+| Vector2i | operator unary-() |
 
 ---
 
@@ -102,11 +106,11 @@ One vector, a vector with all components set to `1`.
 
 **MIN** = `Vector2i(-2147483648, -2147483648)`
 
-Min vector, a vector with all components equal to `INT32_MIN`. Can be used as a negative integer equivalent of [Vector2.INF](class_vector2.md#class-vector2-constant-inf).
+Min vector, a vector with all components equal to `INT32_MIN`. Can be used as a negative integer equivalent of Vector2.INF.
 
 **MAX** = `Vector2i(2147483647, 2147483647)`
 
-Max vector, a vector with all components equal to `INT32_MAX`. Can be used as an integer equivalent of [Vector2.INF](class_vector2.md#class-vector2-constant-inf).
+Max vector, a vector with all components equal to `INT32_MAX`. Can be used as an integer equivalent of Vector2.INF.
 
 **LEFT** = `Vector2i(-1, 0)`
 
@@ -128,13 +132,13 @@ Down unit vector. Y is down in 2D, so this vector points +Y.
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **x** = `0`
+int **x** = `0`
 
 The vector's X component. Also accessible by using the index position `[0]`.
 
 ---
 
-[int](class_int.md#class-int) **y** = `0`
+int **y** = `0`
 
 The vector's Y component. Also accessible by using the index position `[1]`.
 
@@ -154,13 +158,13 @@ Constructs a **Vector2i** as a copy of the given **Vector2i**.
 
 ---
 
-Vector2i **Vector2i**(from: [Vector2](class_vector2.md#class-vector2))
+Vector2i **Vector2i**(from: Vector2)
 
-Constructs a new **Vector2i** from the given [Vector2](class_vector2.md#class-vector2) by truncating components' fractional parts (rounding towards zero). For a different behavior consider passing the result of [Vector2.ceil()](class_vector2.md#class-vector2-method-ceil), [Vector2.floor()](class_vector2.md#class-vector2-method-floor) or [Vector2.round()](class_vector2.md#class-vector2-method-round) to this constructor instead.
+Constructs a new **Vector2i** from the given Vector2 by truncating components' fractional parts (rounding towards zero). For a different behavior consider passing the result of Vector2.ceil(), Vector2.floor() or Vector2.round() to this constructor instead.
 
 ---
 
-Vector2i **Vector2i**(x: [int](class_int.md#class-int), y: [int](class_int.md#class-int))
+Vector2i **Vector2i**(x: int, y: int)
 
 Constructs a new **Vector2i** from the given `x` and `y`.
 
@@ -168,31 +172,31 @@ Constructs a new **Vector2i** from the given `x` and `y`.
 
 ## Method Descriptions
 
-Vector2i **abs**()
+Vector2i **abs**() const
 
 Returns a new vector with all components in absolute values (i.e. positive).
 
 ---
 
-[float](class_float.md#class-float) **aspect**()
+float **aspect**() const
 
 Returns the aspect ratio of this vector, the ratio of x to y.
 
 ---
 
-Vector2i **clamp**(min: Vector2i, max: Vector2i)
+Vector2i **clamp**(min: Vector2i, max: Vector2i) const
 
-Returns a new vector with all components clamped between the components of `min` and `max`, by running [@GlobalScope.clamp()](class_@globalscope.md#class-globalscope-method-clamp) on each component.
-
----
-
-Vector2i **clampi**(min: [int](class_int.md#class-int), max: [int](class_int.md#class-int))
-
-Returns a new vector with all components clamped between `min` and `max`, by running [@GlobalScope.clamp()](class_@globalscope.md#class-globalscope-method-clamp) on each component.
+Returns a new vector with all components clamped between the components of `min` and `max`, by running @GlobalScope.clamp() on each component.
 
 ---
 
-[int](class_int.md#class-int) **distance_squared_to**(to: Vector2i)
+Vector2i **clampi**(min: int, max: int) const
+
+Returns a new vector with all components clamped between `min` and `max`, by running @GlobalScope.clamp() on each component.
+
+---
+
+int **distance_squared_to**(to: Vector2i) const
 
 Returns the squared [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and `to`.
 
@@ -200,19 +204,19 @@ This method runs faster than distance_to(), so prefer it if you need to compare 
 
 ---
 
-[float](class_float.md#class-float) **distance_to**(to: Vector2i)
+float **distance_to**(to: Vector2i) const
 
 Returns the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) between this vector and `to`.
 
 ---
 
-[float](class_float.md#class-float) **length**()
+float **length**() const
 
 Returns the length (magnitude) of this vector.
 
 ---
 
-[int](class_int.md#class-int) **length_squared**()
+int **length_squared**() const
 
 Returns the squared length (squared magnitude) of this vector.
 
@@ -220,55 +224,55 @@ This method runs faster than length(), so prefer it if you need to compare vecto
 
 ---
 
-Vector2i **max**(with: Vector2i)
+Vector2i **max**(with: Vector2i) const
 
 Returns the component-wise maximum of this and `with`, equivalent to `Vector2i(maxi(x, with.x), maxi(y, with.y))`.
 
 ---
 
-[int](class_int.md#class-int) **max_axis_index**()
+int **max_axis_index**() const
 
 Returns the axis of the vector's highest value. See `AXIS_*` constants. If all components are equal, this method returns AXIS_X.
 
 ---
 
-Vector2i **maxi**(with: [int](class_int.md#class-int))
+Vector2i **maxi**(with: int) const
 
 Returns the component-wise maximum of this and `with`, equivalent to `Vector2i(maxi(x, with), maxi(y, with))`.
 
 ---
 
-Vector2i **min**(with: Vector2i)
+Vector2i **min**(with: Vector2i) const
 
 Returns the component-wise minimum of this and `with`, equivalent to `Vector2i(mini(x, with.x), mini(y, with.y))`.
 
 ---
 
-[int](class_int.md#class-int) **min_axis_index**()
+int **min_axis_index**() const
 
 Returns the axis of the vector's lowest value. See `AXIS_*` constants. If all components are equal, this method returns AXIS_Y.
 
 ---
 
-Vector2i **mini**(with: [int](class_int.md#class-int))
+Vector2i **mini**(with: int) const
 
 Returns the component-wise minimum of this and `with`, equivalent to `Vector2i(mini(x, with), mini(y, with))`.
 
 ---
 
-Vector2i **sign**()
+Vector2i **sign**() const
 
-Returns a new vector with each component set to `1` if it's positive, `-1` if it's negative, and `0` if it's zero. The result is identical to calling [@GlobalScope.sign()](class_@globalscope.md#class-globalscope-method-sign) on each component.
+Returns a new vector with each component set to `1` if it's positive, `-1` if it's negative, and `0` if it's zero. The result is identical to calling @GlobalScope.sign() on each component.
 
 ---
 
-Vector2i **snapped**(step: Vector2i)
+Vector2i **snapped**(step: Vector2i) const
 
 Returns a new vector with each component snapped to the closest multiple of the corresponding component in `step`.
 
 ---
 
-Vector2i **snappedi**(step: [int](class_int.md#class-int))
+Vector2i **snappedi**(step: int) const
 
 Returns a new vector with each component snapped to the closest multiple of `step`.
 
@@ -276,7 +280,7 @@ Returns a new vector with each component snapped to the closest multiple of `ste
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Vector2i)
+bool **operator !=**(right: Vector2i)
 
 Returns `true` if the vectors are not equal.
 
@@ -284,7 +288,7 @@ Returns `true` if the vectors are not equal.
 
 Vector2i **operator %**(right: Vector2i)
 
-Gets the remainder of each component of the **Vector2i** with the components of the given **Vector2i**. This operation uses truncated division, which is often not desired as it does not work well with negative numbers. Consider using [@GlobalScope.posmod()](class_@globalscope.md#class-globalscope-method-posmod) instead if you want to handle negative numbers.
+Gets the remainder of each component of the **Vector2i** with the components of the given **Vector2i**. This operation uses truncated division, which is often not desired as it does not work well with negative numbers. Consider using @GlobalScope.posmod() instead if you want to handle negative numbers.
 
 ```gdscript
 print(Vector2i(10, -20) % Vector2i(7, 8)) # Prints (3, -4)
@@ -292,9 +296,9 @@ print(Vector2i(10, -20) % Vector2i(7, 8)) # Prints (3, -4)
 
 ---
 
-Vector2i **operator %**(right: [int](class_int.md#class-int))
+Vector2i **operator %**(right: int)
 
-Gets the remainder of each component of the **Vector2i** with the given [int](class_int.md#class-int). This operation uses truncated division, which is often not desired as it does not work well with negative numbers. Consider using [@GlobalScope.posmod()](class_@globalscope.md#class-globalscope-method-posmod) instead if you want to handle negative numbers.
+Gets the remainder of each component of the **Vector2i** with the given int. This operation uses truncated division, which is often not desired as it does not work well with negative numbers. Consider using @GlobalScope.posmod() instead if you want to handle negative numbers.
 
 ```gdscript
 print(Vector2i(10, -20) % 7) # Prints (3, -6)
@@ -312,9 +316,9 @@ print(Vector2i(10, 20) * Vector2i(3, 4)) # Prints (30, 80)
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **operator \***(right: [float](class_float.md#class-float))
+Vector2 **operator \***(right: float)
 
-Multiplies each component of the **Vector2i** by the given [float](class_float.md#class-float). Returns a [Vector2](class_vector2.md#class-vector2).
+Multiplies each component of the **Vector2i** by the given float. Returns a Vector2.
 
 ```gdscript
 print(Vector2i(10, 15) * 0.9) # Prints (9.0, 13.5)
@@ -322,9 +326,9 @@ print(Vector2i(10, 15) * 0.9) # Prints (9.0, 13.5)
 
 ---
 
-Vector2i **operator \***(right: [int](class_int.md#class-int))
+Vector2i **operator \***(right: int)
 
-Multiplies each component of the **Vector2i** by the given [int](class_int.md#class-int).
+Multiplies each component of the **Vector2i** by the given int.
 
 ---
 
@@ -358,9 +362,9 @@ print(Vector2i(10, 20) / Vector2i(2, 5)) # Prints (5, 4)
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **operator /**(right: [float](class_float.md#class-float))
+Vector2 **operator /**(right: float)
 
-Divides each component of the **Vector2i** by the given [float](class_float.md#class-float). Returns a [Vector2](class_vector2.md#class-vector2).
+Divides each component of the **Vector2i** by the given float. Returns a Vector2.
 
 ```gdscript
 print(Vector2i(1, 2) / 2.5) # Prints (0.4, 0.8)
@@ -368,43 +372,43 @@ print(Vector2i(1, 2) / 2.5) # Prints (0.4, 0.8)
 
 ---
 
-Vector2i **operator /**(right: [int](class_int.md#class-int))
+Vector2i **operator /**(right: int)
 
-Divides each component of the **Vector2i** by the given [int](class_int.md#class-int).
+Divides each component of the **Vector2i** by the given int.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <**(right: Vector2i)
+bool **operator <**(right: Vector2i)
 
 Compares two **Vector2i** vectors by first checking if the X value of the left vector is less than the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors. This operator is useful for sorting vectors.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator <=**(right: Vector2i)
+bool **operator <=**(right: Vector2i)
 
 Compares two **Vector2i** vectors by first checking if the X value of the left vector is less than or equal to the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors. This operator is useful for sorting vectors.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Vector2i)
+bool **operator ==**(right: Vector2i)
 
 Returns `true` if the vectors are equal.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >**(right: Vector2i)
+bool **operator >**(right: Vector2i)
 
 Compares two **Vector2i** vectors by first checking if the X value of the left vector is greater than the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors. This operator is useful for sorting vectors.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator >=**(right: Vector2i)
+bool **operator >=**(right: Vector2i)
 
 Compares two **Vector2i** vectors by first checking if the X value of the left vector is greater than or equal to the X value of the `right` vector. If the X values are exactly equal, then it repeats this check with the Y values of the two vectors. This operator is useful for sorting vectors.
 
 ---
 
-[int](class_int.md#class-int) **operator []**(index: [int](class_int.md#class-int))
+int **operator []**(index: int)
 
 Access vector components using their `index`. `v[0]` is equivalent to `v.x`, and `v[1]` is equivalent to `v.y`.
 

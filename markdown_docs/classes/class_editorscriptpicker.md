@@ -1,27 +1,28 @@
 # EditorScriptPicker
 
-**Inherits:** [EditorResourcePicker](class_editorresourcepicker.md#class-editorresourcepicker) **<** [HBoxContainer](class_hboxcontainer.md#class-hboxcontainer) **<** [BoxContainer](class_boxcontainer.md#class-boxcontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** EditorResourcePicker **<** HBoxContainer **<** BoxContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
-Godot editor's control for selecting the `script` property of a [Node](class_node.md#class-node).
+Godot editor's control for selecting the `script` property of a Node.
 
 ## Description
 
-Similar to [EditorResourcePicker](class_editorresourcepicker.md#class-editorresourcepicker) this [Control](class_control.md#class-control) node is used in the editor's Inspector dock, but only to edit the `script` property of a [Node](class_node.md#class-node). Default options for creating new resources of all possible subtypes are replaced with dedicated buttons that open the "Attach Node Script" dialog. Can be used with [EditorInspectorPlugin](class_editorinspectorplugin.md#class-editorinspectorplugin) to recreate the same behavior.
+Similar to EditorResourcePicker this Control node is used in the editor's Inspector dock, but only to edit the `script` property of a Node. Default options for creating new resources of all possible subtypes are replaced with dedicated buttons that open the "Attach Node Script" dialog. Can be used with EditorInspectorPlugin to recreate the same behavior.
 
 **Note:** You must set the script_owner for the custom context menu items to work.
 
 ## Properties
 
-| [Node](class_node.md#class-node)   | script_owner   |
-|------------------------------------|-------------------------------------------------------------------|
+| | |
+|---|---|
+| Node | script_owner |
 
 ---
 
 ## Property Descriptions
 
-[Node](class_node.md#class-node) **script_owner**
+Node **script_owner**
 
--  **set_script_owner**(value: [Node](class_node.md#class-node))
-- [Node](class_node.md#class-node) **get_script_owner**()
+- void **set_script_owner**(value: Node)
+- Node **get_script_owner**()
 
-The owner [Node](class_node.md#class-node) of the script property that holds the edited resource.
+The owner Node of the script property that holds the edited resource.

@@ -1,8 +1,8 @@
 # CompressedCubemap
 
-**Inherits:** [CompressedTextureLayered](class_compressedtexturelayered.md#class-compressedtexturelayered) **<** [TextureLayered](class_texturelayered.md#class-texturelayered) **<** [Texture](class_texture.md#class-texture) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** CompressedTextureLayered **<** TextureLayered **<** Texture **<** Resource **<** RefCounted **<** Object
 
-An optionally compressed [Cubemap](class_cubemap.md#class-cubemap).
+An optionally compressed Cubemap.
 
 ## Description
 
@@ -18,4 +18,4 @@ Only **VRAM Compressed** actually reduces the memory usage on the GPU. The **Los
 
 Using **VRAM Compressed** also improves loading times, as VRAM-compressed textures are faster to load compared to textures using lossless or lossy compression. VRAM compression can exhibit noticeable artifacts and is intended to be used for 3D rendering, not 2D.
 
-See [Cubemap](class_cubemap.md#class-cubemap) for a general description of cubemaps.
+See Cubemap for a general description of cubemaps.

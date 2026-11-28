@@ -1,59 +1,60 @@
 # EditorExportPlatformExtension
 
-**Inherits:** [EditorExportPlatform](class_editorexportplatform.md#class-editorexportplatform) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** EditorExportPlatform **<** RefCounted **<** Object
 
-Base class for custom [EditorExportPlatform](class_editorexportplatform.md#class-editorexportplatform) implementations (plugins).
+Base class for custom EditorExportPlatform implementations (plugins).
 
 ## Description
 
-External [EditorExportPlatform](class_editorexportplatform.md#class-editorexportplatform) implementations should inherit from this class.
+External EditorExportPlatform implementations should inherit from this class.
 
-To use [EditorExportPlatform](class_editorexportplatform.md#class-editorexportplatform), register it using the [EditorPlugin.add_export_platform()](class_editorplugin.md#class-editorplugin-method-add-export-platform) method first.
+To use EditorExportPlatform, register it using the EditorPlugin.add_export_platform() method first.
 
 ## Methods
 
-| [bool](class_bool.md#class-bool)                                                        | \_can_export(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                          |
-|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                         | \_cleanup()                                                                                                                                                                                                                                                                                                                                                                           |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_export_pack(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])                                                                                               |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_export_pack_patch(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), patches: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)]) |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_export_project(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])                                                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_export_zip(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])                                                                                                 |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_export_zip_patch(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), patches: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])   |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | \_get_binary_extensions(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset))                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                                                  | \_get_debug_protocol()                                                                                                                                                                                                                                                                                                                                                     |
-| [String](class_string.md#class-string)                                                  | \_get_device_architecture(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                      |
-| [bool](class_bool.md#class-bool)                                                        | \_get_export_option_visibility(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), option: [String](class_string.md#class-string))                                                                                                                                                                                               |
-| [String](class_string.md#class-string)                                                  | \_get_export_option_warning(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), option: [StringName](class_stringname.md#class-stringname))                                                                                                                                                                                         |
-| [Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] | \_get_export_options()                                                                                                                                                                                                                                                                                                                                                     |
-| [Texture2D](class_texture2d.md#class-texture2d)                                         | \_get_logo()                                                                                                                                                                                                                                                                                                                                                                         |
-| [String](class_string.md#class-string)                                                  | \_get_name()                                                                                                                                                                                                                                                                                                                                                                         |
-| [Texture2D](class_texture2d.md#class-texture2d)                                         | \_get_option_icon(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                      |
-| [String](class_string.md#class-string)                                                  | \_get_option_label(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                    |
-| [String](class_string.md#class-string)                                                  | \_get_option_tooltip(device: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                |
-| [int](class_int.md#class-int)                                                           | \_get_options_count()                                                                                                                                                                                                                                                                                                                                                       |
-| [String](class_string.md#class-string)                                                  | \_get_options_tooltip()                                                                                                                                                                                                                                                                                                                                                   |
-| [String](class_string.md#class-string)                                                  | \_get_os_name()                                                                                                                                                                                                                                                                                                                                                                   |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | \_get_platform_features()                                                                                                                                                                                                                                                                                                                                               |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | \_get_preset_features(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset))                                                                                                                                                                                                                                                                 |
-| [Texture2D](class_texture2d.md#class-texture2d)                                         | \_get_run_icon()                                                                                                                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                        | \_has_valid_export_configuration(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool))                                                                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                                        | \_has_valid_project_configuration(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset))                                                                                                                                                                                                                                         |
-|                                                                                         | \_initialize()                                                                                                                                                                                                                                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                                        | \_is_executable(path: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                        | \_poll_export()                                                                                                                                                                                                                                                                                                                                                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | \_run(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), device: [int](class_int.md#class-int), debug_flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)                                                        | \_should_update_export_options()                                                                                                                                                                                                                                                                                                                                 |
-| [String](class_string.md#class-string)                                                  | get_config_error()                                                                                                                                                                                                                                                                                                                                                                   |
-| [bool](class_bool.md#class-bool)                                                        | get_config_missing_templates()                                                                                                                                                                                                                                                                                                                                           |
-|                                                                                         | set_config_error(error_text: [String](class_string.md#class-string))                                                                                                                                                                                                                                                                                                                 |
-|                                                                                         | set_config_missing_templates(missing_templates: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                        |
+| | |
+|---|---|
+| bool | \_can_export(preset: EditorExportPreset, debug: bool) virtual const |
+| void | \_cleanup() virtual |
+| Error | \_export_pack(preset: EditorExportPreset, debug: bool, path: String, flags: BitField[DebugFlags]) virtual |
+| Error | \_export_pack_patch(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, flags: BitField[DebugFlags]) virtual |
+| Error | \_export_project(preset: EditorExportPreset, debug: bool, path: String, flags: BitField[DebugFlags]) virtual required |
+| Error | \_export_zip(preset: EditorExportPreset, debug: bool, path: String, flags: BitField[DebugFlags]) virtual |
+| Error | \_export_zip_patch(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, flags: BitField[DebugFlags]) virtual |
+| PackedStringArray | \_get_binary_extensions(preset: EditorExportPreset) virtual required const |
+| String | \_get_debug_protocol() virtual const |
+| String | \_get_device_architecture(device: int) virtual const |
+| bool | \_get_export_option_visibility(preset: EditorExportPreset, option: String) virtual const |
+| String | \_get_export_option_warning(preset: EditorExportPreset, option: StringName) virtual const |
+| Array[Dictionary] | \_get_export_options() virtual const |
+| Texture2D | \_get_logo() virtual required const |
+| String | \_get_name() virtual required const |
+| Texture2D | \_get_option_icon(device: int) virtual const |
+| String | \_get_option_label(device: int) virtual const |
+| String | \_get_option_tooltip(device: int) virtual const |
+| int | \_get_options_count() virtual const |
+| String | \_get_options_tooltip() virtual const |
+| String | \_get_os_name() virtual required const |
+| PackedStringArray | \_get_platform_features() virtual required const |
+| PackedStringArray | \_get_preset_features(preset: EditorExportPreset) virtual required const |
+| Texture2D | \_get_run_icon() virtual const |
+| bool | \_has_valid_export_configuration(preset: EditorExportPreset, debug: bool) virtual required const |
+| bool | \_has_valid_project_configuration(preset: EditorExportPreset) virtual required const |
+| void | \_initialize() virtual |
+| bool | \_is_executable(path: String) virtual const |
+| bool | \_poll_export() virtual |
+| Error | \_run(preset: EditorExportPreset, device: int, debug_flags: BitField[DebugFlags]) virtual |
+| bool | \_should_update_export_options() virtual |
+| String | get_config_error() const |
+| bool | get_config_missing_templates() const |
+| void | set_config_error(error_text: String) const |
+| void | set_config_missing_templates(missing_templates: bool) const |
 
 ---
 
 ## Method Descriptions
 
-[bool](class_bool.md#class-bool) **\_can_export**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool))
+bool **\_can_export**(preset: EditorExportPreset, debug: bool) virtual const
 
 Returns `true` if the specified `preset` is valid and can be exported. Use set_config_error() and set_config_missing_templates() to set error details.
 
@@ -61,13 +62,13 @@ Usual implementations call \_has_valid_export_configuration() and \_has_valid_pr
 
 ---
 
- **\_cleanup**()
+void **\_cleanup**() virtual
 
 Called by the editor before platform is unregistered.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_export_pack**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])
+Error **\_export_pack**(preset: EditorExportPreset, debug: bool, path: String, flags: BitField[DebugFlags]) virtual
 
 Creates a PCK archive at `path` for the specified `preset`.
 
@@ -75,7 +76,7 @@ This method is called when "Export PCK/ZIP" button is pressed in the export dial
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_export_pack_patch**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), patches: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])
+Error **\_export_pack_patch**(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, flags: BitField[DebugFlags]) virtual
 
 Creates a patch PCK archive at `path` for the specified `preset`, containing only the files that have changed since the last patch.
 
@@ -85,17 +86,17 @@ This method is called when "Export PCK/ZIP" button is pressed in the export dial
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_export_project**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])
+Error **\_export_project**(preset: EditorExportPreset, debug: bool, path: String, flags: BitField[DebugFlags]) virtual required
 
 Creates a full project at `path` for the specified `preset`.
 
 This method is called when "Export" button is pressed in the export dialog.
 
-This method implementation can call [EditorExportPlatform.save_pack()](class_editorexportplatform.md#class-editorexportplatform-method-save-pack) or [EditorExportPlatform.save_zip()](class_editorexportplatform.md#class-editorexportplatform-method-save-zip) to use default PCK/ZIP export process, or calls [EditorExportPlatform.export_project_files()](class_editorexportplatform.md#class-editorexportplatform-method-export-project-files) and implement custom callback for processing each exported file.
+This method implementation can call EditorExportPlatform.save_pack() or EditorExportPlatform.save_zip() to use default PCK/ZIP export process, or calls EditorExportPlatform.export_project_files() and implement custom callback for processing each exported file.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_export_zip**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])
+Error **\_export_zip**(preset: EditorExportPreset, debug: bool, path: String, flags: BitField[DebugFlags]) virtual
 
 Create a ZIP archive at `path` for the specified `preset`.
 
@@ -103,7 +104,7 @@ This method is called when "Export PCK/ZIP" button is pressed in the export dial
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_export_zip_patch**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool), path: [String](class_string.md#class-string), patches: [PackedStringArray](class_packedstringarray.md#class-packedstringarray), flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])
+Error **\_export_zip_patch**(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, flags: BitField[DebugFlags]) virtual
 
 Create a ZIP archive at `path` for the specified `preset`, containing only the files that have changed since the last patch.
 
@@ -113,39 +114,39 @@ This method is called when "Export PCK/ZIP" button is pressed in the export dial
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_binary_extensions**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset))
+PackedStringArray **\_get_binary_extensions**(preset: EditorExportPreset) virtual required const
 
 Returns array of supported binary extensions for the full project export.
 
 ---
 
-[String](class_string.md#class-string) **\_get_debug_protocol**()
+String **\_get_debug_protocol**() virtual const
 
 Returns protocol used for remote debugging. Default implementation return `tcp://`.
 
 ---
 
-[String](class_string.md#class-string) **\_get_device_architecture**(device: [int](class_int.md#class-int))
+String **\_get_device_architecture**(device: int) virtual const
 
 Returns device architecture for one-click deploy.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_get_export_option_visibility**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), option: [String](class_string.md#class-string))
+bool **\_get_export_option_visibility**(preset: EditorExportPreset, option: String) virtual const
 
 Validates `option` and returns visibility for the specified `preset`. Default implementation return `true` for all options.
 
 ---
 
-[String](class_string.md#class-string) **\_get_export_option_warning**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), option: [StringName](class_stringname.md#class-stringname))
+String **\_get_export_option_warning**(preset: EditorExportPreset, option: StringName) virtual const
 
 Validates `option` and returns warning message for the specified `preset`. Default implementation return empty string for all options.
 
 ---
 
-[Array](class_array.md#class-array)[[Dictionary](class_dictionary.md#class-dictionary)] **\_get_export_options**()
+Array[Dictionary] **\_get_export_options**() virtual const
 
-Returns a property list, as an [Array](class_array.md#class-array) of dictionaries. Each [Dictionary](class_dictionary.md#class-dictionary) must at least contain the `name: StringName` and `type: Variant.Type` entries.
+Returns a property list, as an Array of dictionaries. Each Dictionary must at least contain the `name: StringName` and `type: Variant.Type` entries.
 
 Additionally, the following keys are supported:
 
@@ -157,107 +158,107 @@ Additionally, the following keys are supported:
 - `update_visibility: bool`, if set to `true`, \_get_export_option_visibility() is called for each property when this property is changed.
 - `required: bool`, if set to `true`, this property warnings are critical, and should be resolved to make export possible. This value is a hint for the \_has_valid_export_configuration() implementation, and not used by the engine directly.
 
-See also [Object._get_property_list()](class_object.md#class-object-private-method-get-property-list).
+See also Object._get_property_list().
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **\_get_logo**()
+Texture2D **\_get_logo**() virtual required const
 
-Returns the platform logo displayed in the export dialog. The logo should be 32×32 pixels, adjusted for the current editor scale (see [EditorInterface.get_editor_scale()](class_editorinterface.md#class-editorinterface-method-get-editor-scale)).
+Returns the platform logo displayed in the export dialog. The logo should be 32×32 pixels, adjusted for the current editor scale (see EditorInterface.get_editor_scale()).
 
 ---
 
-[String](class_string.md#class-string) **\_get_name**()
+String **\_get_name**() virtual required const
 
 Returns export platform name.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **\_get_option_icon**(device: [int](class_int.md#class-int))
+Texture2D **\_get_option_icon**(device: int) virtual const
 
-Returns the item icon for the specified `device` in the one-click deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.get_editor_scale()](class_editorinterface.md#class-editorinterface-method-get-editor-scale)).
+Returns the item icon for the specified `device` in the one-click deploy menu. The icon should be 16×16 pixels, adjusted for the current editor scale (see EditorInterface.get_editor_scale()).
 
 ---
 
-[String](class_string.md#class-string) **\_get_option_label**(device: [int](class_int.md#class-int))
+String **\_get_option_label**(device: int) virtual const
 
 Returns one-click deploy menu item label for the specified `device`.
 
 ---
 
-[String](class_string.md#class-string) **\_get_option_tooltip**(device: [int](class_int.md#class-int))
+String **\_get_option_tooltip**(device: int) virtual const
 
 Returns one-click deploy menu item tooltip for the specified `device`.
 
 ---
 
-[int](class_int.md#class-int) **\_get_options_count**()
+int **\_get_options_count**() virtual const
 
 Returns the number of devices (or other options) available in the one-click deploy menu.
 
 ---
 
-[String](class_string.md#class-string) **\_get_options_tooltip**()
+String **\_get_options_tooltip**() virtual const
 
 Returns tooltip of the one-click deploy menu button.
 
 ---
 
-[String](class_string.md#class-string) **\_get_os_name**()
+String **\_get_os_name**() virtual required const
 
 Returns target OS name.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_platform_features**()
+PackedStringArray **\_get_platform_features**() virtual required const
 
 Returns array of platform specific features.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **\_get_preset_features**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset))
+PackedStringArray **\_get_preset_features**(preset: EditorExportPreset) virtual required const
 
 Returns array of platform specific features for the specified `preset`.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **\_get_run_icon**()
+Texture2D **\_get_run_icon**() virtual const
 
-Returns the icon of the one-click deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see [EditorInterface.get_editor_scale()](class_editorinterface.md#class-editorinterface-method-get-editor-scale)).
+Returns the icon of the one-click deploy menu button. The icon should be 16×16 pixels, adjusted for the current editor scale (see EditorInterface.get_editor_scale()).
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_valid_export_configuration**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), debug: [bool](class_bool.md#class-bool))
+bool **\_has_valid_export_configuration**(preset: EditorExportPreset, debug: bool) virtual required const
 
 Returns `true` if export configuration is valid.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_has_valid_project_configuration**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset))
+bool **\_has_valid_project_configuration**(preset: EditorExportPreset) virtual required const
 
 Returns `true` if project configuration is valid.
 
 ---
 
- **\_initialize**()
+void **\_initialize**() virtual
 
 Initializes the plugin. Called by the editor when platform is registered.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_is_executable**(path: [String](class_string.md#class-string))
+bool **\_is_executable**(path: String) virtual const
 
 Returns `true` if specified file is a valid executable (native executable or script) for the target platform.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_poll_export**()
+bool **\_poll_export**() virtual
 
 Returns `true` if one-click deploy options are changed and editor interface should be updated.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_run**(preset: [EditorExportPreset](class_editorexportpreset.md#class-editorexportpreset), device: [int](class_int.md#class-int), debug_flags: [[DebugFlags](class_editorexportplatform.md#enum-editorexportplatform-debugflags)])
+Error **\_run**(preset: EditorExportPreset, device: int, debug_flags: BitField[DebugFlags]) virtual
 
 This method is called when `device` one-click deploy menu option is selected.
 
@@ -265,30 +266,30 @@ Implementation should export project to a temporary location, upload and run it 
 
 ---
 
-[bool](class_bool.md#class-bool) **\_should_update_export_options**()
+bool **\_should_update_export_options**() virtual
 
 Returns `true` if export options list is changed and presets should be updated.
 
 ---
 
-[String](class_string.md#class-string) **get_config_error**()
+String **get_config_error**() const
 
 Returns current configuration error message text. This method should be called only from the \_can_export(), \_has_valid_export_configuration(), or \_has_valid_project_configuration() implementations.
 
 ---
 
-[bool](class_bool.md#class-bool) **get_config_missing_templates**()
+bool **get_config_missing_templates**() const
 
 Returns `true` is export templates are missing from the current configuration. This method should be called only from the \_can_export(), \_has_valid_export_configuration(), or \_has_valid_project_configuration() implementations.
 
 ---
 
- **set_config_error**(error_text: [String](class_string.md#class-string))
+void **set_config_error**(error_text: String) const
 
 Sets current configuration error message text. This method should be called only from the \_can_export(), \_has_valid_export_configuration(), or \_has_valid_project_configuration() implementations.
 
 ---
 
- **set_config_missing_templates**(missing_templates: [bool](class_bool.md#class-bool))
+void **set_config_missing_templates**(missing_templates: bool) const
 
 Set to `true` is export templates are missing from the current configuration. This method should be called only from the \_can_export(), \_has_valid_export_configuration(), or \_has_valid_project_configuration() implementations.

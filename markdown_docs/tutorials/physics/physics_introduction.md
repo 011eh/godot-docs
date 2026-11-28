@@ -28,36 +28,36 @@ this means physics is not guaranteed to run the same way for seemingly identical
 
 ## Collision objects
 
-Godot offers four kinds of collision objects which all extend [CollisionObject2D](../../classes/class_collisionobject2d.md#class-collisionobject2d).
-The last three listed below are physics bodies and additionally extend [PhysicsBody2D](../../classes/class_physicsbody2d.md#class-physicsbody2d).
+Godot offers four kinds of collision objects which all extend CollisionObject2D.
+The last three listed below are physics bodies and additionally extend PhysicsBody2D.
 
-- [Area2D](../../classes/class_area2d.md#class-area2d)
+- Area2D
   : `Area2D` nodes provide **detection** and **influence**. They can detect when
     objects overlap and can emit signals when bodies enter or exit. An `Area2D`
     can also be used to override physics properties, such as gravity or damping,
     in a defined area.
-- [StaticBody2D](../../classes/class_staticbody2d.md#class-staticbody2d)
+- StaticBody2D
   : A static body is one that is not moved by the physics engine. It participates
     in collision detection, but does not move in response to the collision. They
     are most often used for objects that are part of the environment or that do
     not need to have any dynamic behavior.
-- [RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d)
+- RigidBody2D
   : This is the node that implements simulated 2D physics. You do not control a
     `RigidBody2D` directly, but instead you apply forces to it (gravity, impulses,
     etc.) and the physics engine calculates the resulting movement.
-    [Read more about using rigid bodies.](rigid_body.md#doc-rigid-body)
-- [CharacterBody2D](../../classes/class_characterbody2d.md#class-characterbody2d)
+    [Read more about using rigid bodies.](rigid_body.md)
+- CharacterBody2D
   : A body that provides collision detection, but no physics. All movement and
     collision response must be implemented in code.
 
 ### Physics material
 
-Static bodies and rigid bodies can be configured to use a [PhysicsMaterial](../../classes/class_physicsmaterial.md#class-physicsmaterial). This allows adjusting the friction and bounce of an object,
+Static bodies and rigid bodies can be configured to use a PhysicsMaterial. This allows adjusting the friction and bounce of an object,
 and set if it's absorbent and/or rough.
 
 ### Collision shapes
 
-A physics body can hold any number of [Shape2D](../../classes/class_shape2d.md#class-shape2d) objects
+A physics body can hold any number of Shape2D objects
 as children. These shapes are used to define the object's collision bounds
 and to detect contact with other objects.
 
@@ -65,8 +65,8 @@ and to detect contact with other objects.
 In order to detect collisions, at least one `Shape2D` must be
 assigned to the object.
 
-The most common way to assign a shape is by adding a [CollisionShape2D](../../classes/class_collisionshape2d.md#class-collisionshape2d)
-or [CollisionPolygon2D](../../classes/class_collisionpolygon2d.md#class-collisionpolygon2d) as a child of the object.
+The most common way to assign a shape is by adding a CollisionShape2D
+or CollisionPolygon2D as a child of the object.
 These nodes allow you to draw the shape directly in the editor workspace.
 
 #### IMPORTANT
@@ -76,7 +76,7 @@ the size of the collision shape, you should always use the size handles, **not**
 the `Node2D` scale handles. Scaling a shape can result in unexpected
 collision behavior.
 
-![image](img/player_coll_shape.webp)
+![](img/player_coll_shape.webp)
 
 ### Physics process callback
 
@@ -85,12 +85,12 @@ is typically different from the frame rate which fluctuates based on what is ren
 available resources.
 
 It is important that all physics related code runs at this fixed rate. Therefore Godot
-differentiates [between physics and idle processing](../scripting/idle_and_physics_processing.md#doc-idle-and-physics-processing).
+differentiates [between physics and idle processing](../scripting/idle_and_physics_processing.md).
 Code that runs each frame is called idle processing and code that runs on each physics
 tick is called physics processing. Godot provides two different callbacks, one for each
 of those processing rates.
 
-The physics callback, [Node._physics_process()](../../classes/class_node.md#class-node-private-method-physics-process),
+The physics callback, Node._physics_process(),
 is called before each physics step. Any code that needs to access a body's properties should
 be run in here. This method will be passed a `delta`
 parameter, which is a floating-point number equal to the time passed in
@@ -126,7 +126,7 @@ Keeping track of what you're using each layer for can be difficult, so you
 may find it useful to assign names to the layers you're using. Names can
 be assigned in **Project Settings > Layer Names > 2D Physics**.
 
-![image](img/physics_layer_names.webp)
+![](img/physics_layer_names.webp)
 
 #### GUI example
 
@@ -140,7 +140,7 @@ place each node type in its respective layer using the "Layer" property.
 Then set each node's "Mask" property by selecting the layers it should
 interact with. For example, the Player's settings would look like this:
 
-![image](img/player_collision_layers.webp)![image](img/player_collision_mask.webp)
+![](img/player_collision_layers.webp)![](img/player_collision_mask.webp)
 
 #### Code example
 
@@ -178,7 +178,7 @@ would be as follows:
 ```
 
 You can also set bits independently by calling `set_collision_layer_value(layer_number, value)`
-or `set_collision_mask_value(layer_number, value)` on any given [CollisionObject2D](../../classes/class_collisionobject2d.md#class-collisionobject2d) as follows:
+or `set_collision_mask_value(layer_number, value)` on any given CollisionObject2D as follows:
 
 ```gdscript
 # Example: Setting mask value to enable layers 1, 3, and 4.
@@ -195,7 +195,7 @@ Export annotations can be used to export bitmasks in the editor with a user-frie
 @export_flags_2d_physics var layers_2d_physics
 ```
 
-Additional export annotations are available for render and navigation layers, in both 2D and 3D. See [Exporting bit flags](../scripting/gdscript/gdscript_exports.md#doc-gdscript-exports-exporting-bit-flags).
+Additional export annotations are available for render and navigation layers, in both 2D and 3D. See [Exporting bit flags](../scripting/gdscript/gdscript_exports.md).
 
 ## Area2D
 
@@ -204,7 +204,7 @@ objects overlap and emit signals when bodies enter or exit. Areas can also
 be used to override physics properties, such as gravity or damping, in a
 defined area.
 
-There are three main uses for [Area2D](../../classes/class_area2d.md#class-area2d):
+There are three main uses for Area2D:
 
 - Overriding physics parameters (such as gravity) in a given region.
 - Detecting when other bodies enter or exit a region or what bodies are currently in a region.
@@ -231,7 +231,7 @@ Example uses for `StaticBody2D`:
 ## RigidBody2D
 
 This is the node that implements simulated 2D physics. You do not control a
-[RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d) directly. Instead, you apply forces
+RigidBody2D directly. Instead, you apply forces
 to it and the physics engine calculates the resulting movement, including
 collisions with other bodies, and collision responses, such as bouncing,
 rotating, etc.
@@ -240,7 +240,7 @@ You can modify a rigid body's behavior via properties such as "Mass",
 "Friction", or "Bounce", which can be set in the Inspector.
 
 The body's behavior is also affected by the world's properties, as set in
-**Project Settings > Physics**, or by entering an [Area2D](../../classes/class_area2d.md#class-area2d)
+**Project Settings > Physics**, or by entering an Area2D
 that is overriding the global physics properties.
 
 When a rigid body is at rest and hasn't moved for a while, it goes to sleep.
@@ -259,9 +259,9 @@ automatically be calculated by the physics engine.
 However, if you do wish to have some control over the body, you should take
 care - altering the `position`, `linear_velocity`, or other physics properties
 of a rigid body can result in unexpected behavior. If you need to alter any
-of the physics-related properties, you should use the [\_integrate_forces()](../../classes/class_rigidbody2d.md#class-rigidbody2d-private-method-integrate-forces)
+of the physics-related properties, you should use the \_integrate_forces()
 callback instead of `_physics_process()`. In this callback, you have access
-to the body's [PhysicsDirectBodyState2D](../../classes/class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d),
+to the body's PhysicsDirectBodyState2D,
 which allows for safely changing properties and synchronizing them with
 the physics engine.
 
@@ -331,25 +331,25 @@ the body and letting the physics engine calculate the resulting movement.
 When a rigid body goes to sleep, the `_integrate_forces()`
 function will not be called. To override this behavior, you will
 need to keep the body awake by creating a collision, applying a
-force to it, or by disabling the [can_sleep](../../classes/class_rigidbody2d.md#class-rigidbody2d-property-can-sleep)
+force to it, or by disabling the can_sleep
 property. Be aware that this can have a negative effect on performance.
 
 ### Contact reporting
 
 By default, rigid bodies do not keep track of contacts, because this can
 require a huge amount of memory if many bodies are in the scene. To enable
-contact reporting, set the [max_contacts_reported](../../classes/class_rigidbody2d.md#class-rigidbody2d-property-max-contacts-reported)
+contact reporting, set the max_contacts_reported
 property to a non-zero value. The contacts can then be obtained via
-[PhysicsDirectBodyState2D.get_contact_count()](../../classes/class_physicsdirectbodystate2d.md#class-physicsdirectbodystate2d-method-get-contact-count)
+PhysicsDirectBodyState2D.get_contact_count()
 and related functions.
 
-Contact monitoring via signals can be enabled via the [contact_monitor](../../classes/class_rigidbody2d.md#class-rigidbody2d-property-contact-monitor)
-property. See [RigidBody2D](../../classes/class_rigidbody2d.md#class-rigidbody2d) for the list of available
+Contact monitoring via signals can be enabled via the contact_monitor
+property. See RigidBody2D for the list of available
 signals.
 
 ## CharacterBody2D
 
-[CharacterBody2D](../../classes/class_characterbody2d.md#class-characterbody2d) bodies detect collisions with
+CharacterBody2D bodies detect collisions with
 other bodies, but are not affected by physics properties like gravity or friction.
 Instead, they must be controlled by the user via code. The physics engine will
 not move a character body.
@@ -366,10 +366,10 @@ After a collision, you may want the body to bounce, to slide along a wall,
 or to alter the properties of the object it hit. The way you handle collision
 response depends on which method you used to move the CharacterBody2D.
 
-#### [move_and_collide](../../classes/class_physicsbody2d.md#class-physicsbody2d-method-move-and-collide)
+#### move_and_collide
 
 When using `move_and_collide()`, the function returns a
-[KinematicCollision2D](../../classes/class_kinematiccollision2d.md#class-kinematiccollision2d) object, which contains
+KinematicCollision2D object, which contains
 information about the collision and the colliding body. You can use this
 information to determine the response.
 
@@ -444,7 +444,7 @@ public partial class Body : PhysicsBody2D
 }
 ```
 
-#### [move_and_slide](../../classes/class_characterbody2d.md#class-characterbody2d-method-move-and-slide)
+#### move_and_slide
 
 Sliding is a common collision response; imagine a player moving along walls
 in a top-down game or running up and down slopes in a platformer. While it's
@@ -537,5 +537,5 @@ public partial class Body : CharacterBody2D
 }
 ```
 
-See [Kinematic character (2D)](kinematic_character_2d.md#doc-kinematic-character-2d) for more details on using `move_and_slide()`,
+See [Kinematic character (2D)](kinematic_character_2d.md) for more details on using `move_and_slide()`,
 including a demo project with detailed code.

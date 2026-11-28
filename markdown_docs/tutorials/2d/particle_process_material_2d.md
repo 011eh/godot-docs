@@ -4,6 +4,8 @@
 
 ![ParticleProcessMaterial properties](img/particle_minmaxcurve.webp)
 
+*Min, max, and curve properties*
+
 The properties in this material control how particles behave and change over their lifetime.
 A lot of them have `Min`, `Max`, and `Curve` values that allow you to fine-tune
 their behavior. The relationship between these values is this: When a particle is spawned,
@@ -15,13 +17,13 @@ complex behavior can be expressed this way.
 
 #### NOTE
 This page covers how to use ParticleProcessMaterial for 2D scenes specifically.
-For information on how to use it in a 3D scene see [Process material properties](../3d/particles/process_material_properties.md#doc-process-material-properties).
+For information on how to use it in a 3D scene see [Process material properties](../3d/particles/process_material_properties.md).
 
 ### Lifetime Randomness
 
 The `Lifetime Randomness` property controls how much randomness to apply to each particle's
 lifetime. A value of `0` means there is no randomness at all and all particles live for
-the same amount of time, set by the [Lifetime](../3d/particles/properties.md#doc-3d-particles-properties-time) property. A value of `1` means
+the same amount of time, set by the [Lifetime](../3d/particles/properties.md) property. A value of `1` means
 that a particle's lifetime is completely random within the range of [0.0, `Lifetime`].
 
 ## Particle Flags
@@ -33,7 +35,7 @@ that a particle's lifetime is completely random within the range of [0.0, `Lifet
 Determines the initial angle of the particle (in degrees). This parameter
 is mostly useful randomized.
 
-![image](img/paranim11.gif)
+![](img/paranim11.gif)
 
 ### Velocity
 
@@ -43,13 +45,13 @@ This is the base direction at which particles emit. The default is
 `Vector3(1, 0, 0)` which makes particles emit to the right. However,
 with the default gravity settings, particles will go straight down.
 
-![image](img/direction1.png)
+![](img/direction1.png)
 
 For this property to be noticeable, you need an *initial velocity* greater
 than 0. Here, we set the initial velocity to 40. You'll notice that
 particles emit toward the right, then go down because of gravity.
 
-![image](img/direction2.png)
+![](img/direction2.png)
 
 #### Spread
 
@@ -58,7 +60,7 @@ either direction to the base `Direction`. A spread of `180` will emit
 in all directions (+/- 180). For spread to do anything the "Initial Velocity"
 parameter must be greater than 0.
 
-![image](img/paranim3.gif)
+![](img/paranim3.gif)
 
 #### Flatness
 
@@ -70,7 +72,7 @@ Initial velocity is the speed at which particles will be emitted (in
 pixels/sec). Speed might later be modified by gravity or other
 accelerations (as described further below).
 
-![image](img/paranim4.gif)
+![](img/paranim4.gif)
 
 ## Animated Velocity
 
@@ -79,13 +81,13 @@ accelerations (as described further below).
 Angular velocity is the speed at which particles rotate around their center
 (in degrees/sec).
 
-![image](img/paranim5.gif)
+![](img/paranim5.gif)
 
 ### Orbit Velocity
 
 Orbit velocity is used to make particles turn around their center.
 
-![image](img/paranim6.gif)
+![](img/paranim6.gif)
 
 ## Accelerations
 
@@ -93,7 +95,7 @@ Orbit velocity is used to make particles turn around their center.
 
 The gravity applied to every particle.
 
-![image](img/paranim7.gif)
+![](img/paranim7.gif)
 
 ### Linear Acceleration
 
@@ -104,14 +106,14 @@ The linear acceleration applied to each particle.
 If this acceleration is positive, particles are accelerated away from
 the center. If negative, they are absorbed towards it.
 
-![image](img/paranim8.gif)
+![](img/paranim8.gif)
 
 ### Tangential Acceleration
 
 This acceleration will use the tangent vector to the center. Combining
 with radial acceleration can do nice effects.
 
-![image](img/paranim9.gif)
+![](img/paranim9.gif)
 
 ### Damping
 
@@ -119,7 +121,7 @@ Damping applies friction to the particles, forcing them to stop. It is
 especially useful for sparks or explosions, which usually begin with a
 high linear velocity and then stop as they fade.
 
-![image](img/paranim10.gif)
+![](img/paranim10.gif)
 
 ## Display
 
@@ -127,7 +129,7 @@ high linear velocity and then stop as they fade.
 
 Determines the initial scale of the particles.
 
-![image](img/paranim12.gif)
+![](img/paranim12.gif)
 
 ### Color Curves
 
@@ -146,11 +148,13 @@ randomness ratio.
 #### NOTE
 Particle flipbook animation is only effective if the CanvasItemMaterial used
 on the GPUParticles2D or CPUParticles2D node has been
-[configured accordingly](particle_systems_2d.md#doc-particle-systems-2d-using-flipbook).
+[configured accordingly](particle_systems_2d.md).
 
 To set up the particle flipbook for linear playback, set the **Speed Min** and **Speed Max** values to 1:
 
 ![Setting up particle animation for playback during the particle's lifetime](img/particles_flipbook_configure_animation_speed.webp)
+
+*Setting up particle animation for playback during the particle's lifetime*
 
 By default, looping is disabled. If the particle is done playing before its
 lifetime ends, the particle will keep using the flipbook's last frame (which may
@@ -178,6 +182,8 @@ to 1 instead:
 
 ![Setting up particle animation for random offset on emission](img/particles_flipbook_configure_animation_offset.webp)
 
+*Setting up particle animation for random offset on emission*
+
 Note that the GPUParticles2D node's **Fixed FPS** also affects animation
 playback. For smooth animation playback, it's recommended to set it to 0 so that
 the particle is simulated on every rendered frame. If this is not an option for
@@ -193,15 +199,15 @@ These can be generated from textures in your project.
 Ensure that a ParticleProcessMaterial is set, and the GPUParticles2D node is selected.
 A "Particles" menu should appear in the Toolbar:
 
-![image](img/emission_shapes1.webp)
+![](img/emission_shapes1.webp)
 
 Open it and select "Load Emission Mask":
 
-![image](img/emission_shapes2.webp)
+![](img/emission_shapes2.webp)
 
 Then select which texture you want to use as your mask:
 
-![image](img/emission_shapes3.webp)
+![](img/emission_shapes3.webp)
 
 A dialog box with several settings will appear.
 
@@ -212,16 +218,16 @@ Three types of emission masks can be generated from a texture:
 - Solid Pixels: Particles will spawn from any area of the texture,
   excluding transparent areas.
 
-![image](img/emission_mask_solid.gif)
+![](img/emission_mask_solid.gif)
 - Border Pixels: Particles will spawn from the outer edges of the texture.
 
-![image](img/emission_mask_border.gif)
+![](img/emission_mask_border.gif)
 - Directed Border Pixels: Similar to Border Pixels, but adds extra
   information to the mask to give particles the ability to emit away
   from the borders. Note that an `Initial Velocity` will need to
   be set in order to utilize this.
 
-![image](img/emission_mask_directed_border.gif)
+![](img/emission_mask_directed_border.gif)
 
 ### Emission Colors
 
@@ -230,7 +236,7 @@ Three types of emission masks can be generated from a texture:
 Once you click "OK", the mask will be generated and set to the
 ParticleProcessMaterial, under `Spawn` and  then `Position`
 
-![image](img/emission_shapes4.webp)
+![](img/emission_shapes4.webp)
 
 All of the values within this section have been automatically generated by the
 "Load Emission Mask" menu, so they should generally be left alone.
@@ -242,7 +248,7 @@ The "Load Emission Mask" menu should always be used instead.
 ## Customizing the process material
 
 If you need to change or implement new behaviors in shader code, you can do so by converting
-the current ParticleProcessMaterial to a [ShaderMaterial](../../classes/class_shadermaterial.md#class-shadermaterial). Existing properties
+the current ParticleProcessMaterial to a ShaderMaterial. Existing properties
 are preserved by the conversion process. Features that are enabled will also affect
 what's present in the converted shader code.
 

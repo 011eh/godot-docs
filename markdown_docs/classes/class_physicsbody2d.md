@@ -1,8 +1,8 @@
 # PhysicsBody2D
 
-**Inherits:** [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d) **<** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** CollisionObject2D **<** Node2D **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [CharacterBody2D](class_characterbody2d.md#class-characterbody2d), [RigidBody2D](class_rigidbody2d.md#class-rigidbody2d), [StaticBody2D](class_staticbody2d.md#class-staticbody2d)
+**Inherited By:** CharacterBody2D, RigidBody2D, StaticBody2D
 
 Abstract base class for 2D game objects affected by physics.
 
@@ -17,69 +17,71 @@ Abstract base class for 2D game objects affected by physics.
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | input_pickable   | `false` (overrides [CollisionObject2D](class_collisionobject2d.md#class-collisionobject2d-property-input-pickable))   |
-|------------------------------------|------------------|-----------------------------------------------------------------------------------------------------------------------|
+| | | |
+|---|---|---|
+| bool | input_pickable | `false` (overrides CollisionObject2D) |
 
 ## Methods
 
-|                                                                                  | add_collision_exception_with(body: [Node](class_node.md#class-node))                                                                                                                                                                                                                                                                 |
-|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Array](class_array.md#class-array)[PhysicsBody2D]       | get_collision_exceptions()                                                                                                                                                                                                                                                                                                               |
-| [Vector2](class_vector2.md#class-vector2)                                        | get_gravity()                                                                                                                                                                                                                                                                                                                                         |
-| [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) | move_and_collide(motion: [Vector2](class_vector2.md#class-vector2), test_only: [bool](class_bool.md#class-bool) = false, safe_margin: [float](class_float.md#class-float) = 0.08, recovery_as_collision: [bool](class_bool.md#class-bool) = false)                                                                                               |
-|                                                                                  | remove_collision_exception_with(body: [Node](class_node.md#class-node))                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                 | test_move(from: [Transform2D](class_transform2d.md#class-transform2d), motion: [Vector2](class_vector2.md#class-vector2), collision: [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) = null, safe_margin: [float](class_float.md#class-float) = 0.08, recovery_as_collision: [bool](class_bool.md#class-bool) = false) |
+| | |
+|---|---|
+| void | add_collision_exception_with(body: Node) |
+| Array[PhysicsBody2D] | get_collision_exceptions() |
+| Vector2 | get_gravity() const |
+| KinematicCollision2D | move_and_collide(motion: Vector2, test_only: bool = false, safe_margin: float = 0.08, recovery_as_collision: bool = false) |
+| void | remove_collision_exception_with(body: Node) |
+| bool | test_move(from: Transform2D, motion: Vector2, collision: KinematicCollision2D = null, safe_margin: float = 0.08, recovery_as_collision: bool = false) |
 
 ---
 
 ## Method Descriptions
 
- **add_collision_exception_with**(body: [Node](class_node.md#class-node))
+void **add_collision_exception_with**(body: Node)
 
 Adds a body to the list of bodies that this body can't collide with.
 
 ---
 
-[Array](class_array.md#class-array)[PhysicsBody2D] **get_collision_exceptions**()
+Array[PhysicsBody2D] **get_collision_exceptions**()
 
 Returns an array of nodes that were added as collision exceptions for this body.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_gravity**()
+Vector2 **get_gravity**() const
 
-Returns the gravity vector computed from all sources that can affect the body, including all gravity overrides from [Area2D](class_area2d.md#class-area2d) nodes and the global world gravity.
+Returns the gravity vector computed from all sources that can affect the body, including all gravity overrides from Area2D nodes and the global world gravity.
 
 ---
 
-[KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) **move_and_collide**(motion: [Vector2](class_vector2.md#class-vector2), test_only: [bool](class_bool.md#class-bool) = false, safe_margin: [float](class_float.md#class-float) = 0.08, recovery_as_collision: [bool](class_bool.md#class-bool) = false)
+KinematicCollision2D **move_and_collide**(motion: Vector2, test_only: bool = false, safe_margin: float = 0.08, recovery_as_collision: bool = false)
 
-Moves the body along the vector `motion`. In order to be frame rate independent in [Node._physics_process()](class_node.md#class-node-private-method-physics-process) or [Node._process()](class_node.md#class-node-private-method-process), `motion` should be computed using `delta`.
+Moves the body along the vector `motion`. In order to be frame rate independent in Node._physics_process() or Node._process(), `motion` should be computed using `delta`.
 
-Returns a [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d), which contains information about the collision when stopped, or when touching another body along the motion.
+Returns a KinematicCollision2D, which contains information about the collision when stopped, or when touching another body along the motion.
 
 If `test_only` is `true`, the body does not move but the would-be collision information is given.
 
-`safe_margin` is the extra margin used for collision recovery (see [CharacterBody2D.safe_margin](class_characterbody2d.md#class-characterbody2d-property-safe-margin) for more details).
+`safe_margin` is the extra margin used for collision recovery (see CharacterBody2D.safe_margin for more details).
 
-If `recovery_as_collision` is `true`, any depenetration from the recovery phase is also reported as a collision; this is used e.g. by [CharacterBody2D](class_characterbody2d.md#class-characterbody2d) for improving floor detection during floor snapping.
+If `recovery_as_collision` is `true`, any depenetration from the recovery phase is also reported as a collision; this is used e.g. by CharacterBody2D for improving floor detection during floor snapping.
 
 ---
 
- **remove_collision_exception_with**(body: [Node](class_node.md#class-node))
+void **remove_collision_exception_with**(body: Node)
 
 Removes a body from the list of bodies that this body can't collide with.
 
 ---
 
-[bool](class_bool.md#class-bool) **test_move**(from: [Transform2D](class_transform2d.md#class-transform2d), motion: [Vector2](class_vector2.md#class-vector2), collision: [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d) = null, safe_margin: [float](class_float.md#class-float) = 0.08, recovery_as_collision: [bool](class_bool.md#class-bool) = false)
+bool **test_move**(from: Transform2D, motion: Vector2, collision: KinematicCollision2D = null, safe_margin: float = 0.08, recovery_as_collision: bool = false)
 
-Checks for collisions without moving the body. In order to be frame rate independent in [Node._physics_process()](class_node.md#class-node-private-method-physics-process) or [Node._process()](class_node.md#class-node-private-method-process), `motion` should be computed using `delta`.
+Checks for collisions without moving the body. In order to be frame rate independent in Node._physics_process() or Node._process(), `motion` should be computed using `delta`.
 
-Virtually sets the node's position, scale and rotation to that of the given [Transform2D](class_transform2d.md#class-transform2d), then tries to move the body along the vector `motion`. Returns `true` if a collision would stop the body from moving along the whole path.
+Virtually sets the node's position, scale and rotation to that of the given Transform2D, then tries to move the body along the vector `motion`. Returns `true` if a collision would stop the body from moving along the whole path.
 
-`collision` is an optional object of type [KinematicCollision2D](class_kinematiccollision2d.md#class-kinematiccollision2d), which contains additional information about the collision when stopped, or when touching another body along the motion.
+`collision` is an optional object of type KinematicCollision2D, which contains additional information about the collision when stopped, or when touching another body along the motion.
 
-`safe_margin` is the extra margin used for collision recovery (see [CharacterBody2D.safe_margin](class_characterbody2d.md#class-characterbody2d-property-safe-margin) for more details).
+`safe_margin` is the extra margin used for collision recovery (see CharacterBody2D.safe_margin for more details).
 
 If `recovery_as_collision` is `true`, any depenetration from the recovery phase is also reported as a collision; this is useful for checking whether the body would *touch* any other bodies.

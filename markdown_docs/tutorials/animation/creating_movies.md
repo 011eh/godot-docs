@@ -5,7 +5,7 @@ This kind of recording is also called *offline rendering*.
 There are many scenarios where this is useful:
 
 - Recording game trailers for promotional use.
-- Recording cutscenes that will be [displayed as pre-recorded videos](playing_videos.md#doc-playing-videos)
+- Recording cutscenes that will be [displayed as pre-recorded videos](playing_videos.md)
   in the final game. This allows for using higher quality settings
   (at the cost of file size), regardless of the player's hardware.
 - Recording procedurally generated animations or motion design. User interaction
@@ -57,11 +57,15 @@ corner of the editor *before* running the project:
 
 ![Movie Maker mode is disabled, click the "movie reel" icon to enable](img/creating_movies_enable_movie_maker_mode.webp)
 
+*Movie Maker mode is disabled, click the "movie reel" icon to enable*
+
 A menu will be displayed with options to enable Movie Maker mode and to go to
 the settings. The icon gets a background matching the accent color when Movie
 Maker mode is enabled:
 
 ![Movie Maker mode is enabled, click the "movie reel" icon again to disable](img/creating_movies_disable_movie_maker_mode.webp)
+
+*Movie Maker mode is enabled, click the "movie reel" icon again to disable*
 
 Movie Maker status is **not** persisted when the editor quits, so you must
 re-enable Movie Maker mode again after restarting the editor if needed.
@@ -75,12 +79,16 @@ the output file path. This path can be set for all scenes in the Project Setting
 
 ![Movie Maker project settings (with Advanced toggle enabled)](img/creating_movies_project_settings.webp)
 
+*Movie Maker project settings (with Advanced toggle enabled)*
+
 Alternatively, you can set the output file path on a per-scene basis by adding a
 String metadata with the name `movie_file` to the scene's **root node**. This
 is only used when the main scene is set to the scene in question, or when
 running the scene directly by pressing `F6` (`Cmd + R` on macOS).
 
 ![Inspector view after creating a ``movie_file`` metadata of type String](img/creating_movies_set_per_scene_metadata.webp)
+
+*Inspector view after creating a `movie_file` metadata of type String*
 
 The path specified in the project settings or metadata can be either absolute,
 or relative to the project root.
@@ -90,7 +98,7 @@ when running the project from the editor.
 
 ### Command line usage
 
-Movie Maker can also be enabled from the [command line](../editor/command_line_tutorial.md#doc-command-line-tutorial):
+Movie Maker can also be enabled from the [command line](../editor/command_line_tutorial.md):
 
 ```gdscript
 godot --path /path/to/your_project --write-movie output.avi
@@ -103,7 +111,7 @@ written to `/path/to/your_project/output.avi`. This behavior is similar to the
 
 Since Movie Maker's output resolution is set by the viewport size, you can
 adjust the window size on startup to override it if the project uses the
-`disabled` or `canvas_items` [stretch mode](../rendering/multiple_resolutions.md#doc-multiple-resolutions):
+`disabled` or `canvas_items` [stretch mode](../rendering/multiple_resolutions.md):
 
 ```gdscript
 godot --path /path/to/your_project --write-movie output.avi --resolution 1280x720
@@ -123,13 +131,13 @@ godot --path /path/to/your_project --write-movie output.avi --fixed-fps 30
 #### NOTE
 The `--write-movie` and `--fixed-fps` command line arguments are both available
 in exported projects. Movie Maker mode cannot be toggled while the project is running,
-but you can use the [OS.execute()](../../classes/class_os.md#class-os-method-execute) method to
+but you can use the OS.execute() method to
 run a second instance of the exported project that will record a video file.
 
 ## Choosing an output format
 
-Output formats are provided by the [MovieWriter](../../classes/class_moviewriter.md#class-moviewriter) class.
-Godot has 3 built-in [MovieWriters](../../classes/class_moviewriter.md#class-moviewriter), and more can be
+Output formats are provided by the MovieWriter class.
+Godot has 3 built-in MovieWriters, and more can be
 implemented by extensions:
 
 ### OGV (recommended)
@@ -147,7 +155,7 @@ The Keyframe Interval can be adjusted by changing **Editor > Movie Writer >
 Keyframe Interval**. In some cases, increasing this setting can improve
 compression efficiency without downsides.
 
-The resulting file can be viewed in Godot with [VideoStreamPlayer](../../classes/class_videostreamplayer.md#class-videostreamplayer) and most video players but not web browsers. OGV
+The resulting file can be viewed in Godot with VideoStreamPlayer and most video players but not web browsers. OGV
 does not support transparency.
 
 To use OGV, specify a path to a `.ogv` file to be created in the **Editor >
@@ -155,7 +163,7 @@ Movie Writer > Movie File** project setting.
 
 #### NOTE
 OGV can only be recorded in editor builds.
-On the other hand, [OGV playback](playing_videos.md#doc-playing-videos)
+On the other hand, [OGV playback](playing_videos.md)
 is possible in both editor and export template builds.
 
 ### AVI
@@ -243,7 +251,7 @@ the **Advanced** toggle in the top-right corner of the Project Settings dialog.
   video seeks.
 
 #### NOTE
-When using the `disabled` or `2d` [stretch modes](../rendering/multiple_resolutions.md#doc-multiple-resolutions),
+When using the `disabled` or `2d` [stretch modes](../rendering/multiple_resolutions.md),
 the output file's resolution is set by the window size. Make sure to resize
 the window *before* the splash screen has ended. For this purpose, it's
 recommended to adjust the
@@ -281,7 +289,7 @@ Therefore, you need to make sure that the animation is set as non-looping.
 
 ## Using high-quality graphics settings
 
-The `movie` [feature tag](../export/feature_tags.md#doc-feature-tags) can be used to override
+The `movie` [feature tag](../export/feature_tags.md) can be used to override
 specific project settings. This is useful to enable high-quality graphics settings
 that wouldn't be fast enough to run in real-time speeds on your hardware.
 Remember that putting every setting to its maximum value can still slow down
@@ -346,7 +354,7 @@ If you wish to render 2D at a higher resolution, or if you actually need the
 higher raw pixel output for 3D rendering, you can increase the resolution above
 what the screen allows.
 
-By default, Godot uses the `disabled` [stretch modes](../rendering/multiple_resolutions.md#doc-multiple-resolutions)
+By default, Godot uses the `disabled` [stretch modes](../rendering/multiple_resolutions.md)
 in projects. If using `disabled` or `canvas_items` stretch mode,
 the window size dictates the output video resolution.
 
@@ -362,7 +370,7 @@ and **Window Height Override** advanced project settings to values greater than
 `0`.
 
 To apply a resolution override only when recording a movie, you can override
-those settings with the `movie` [feature tag](../export/feature_tags.md#doc-feature-tags).
+those settings with the `movie` [feature tag](../export/feature_tags.md).
 
 ## Post-processing steps
 

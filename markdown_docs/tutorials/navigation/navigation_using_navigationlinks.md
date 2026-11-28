@@ -1,25 +1,25 @@
 # Using NavigationLinks
 
-![image](img/nav_navmesh_links.png)
+![](img/nav_navmesh_links.png)
 
-NavigationLinks are used to connect navigation mesh polygons from [NavigationRegion2D](../../classes/class_navigationregion2d.md#class-navigationregion2d)
-and [NavigationRegion3D](../../classes/class_navigationregion3d.md#class-navigationregion3d) over arbitrary distances for pathfinding.
+NavigationLinks are used to connect navigation mesh polygons from NavigationRegion2D
+and NavigationRegion3D over arbitrary distances for pathfinding.
 
 NavigationLinks are also used to consider movement shortcuts in pathfinding available through
 interacting with gameplay objects e.g. ladders, jump pads or teleports.
 
 2D and 3D versions of NavigationJumplinks nodes are available as
-[NavigationLink2D](../../classes/class_navigationlink2d.md#class-navigationlink2d) and
-[NavigationLink3D](../../classes/class_navigationlink3d.md#class-navigationlink3d) respectively.
+NavigationLink2D and
+NavigationLink3D respectively.
 
 Different NavigationRegions can connect their navigation meshes without the need for a NavigationLink
 as long as they have overlapping edges or edges that are within navigation map `edge_connection_margin`.
 As soon as the distance becomes too large, building valid connections becomes a problem - a problem that NavigationLinks can solve.
 
-See [Using NavigationRegions](navigation_using_navigationregions.md#doc-navigation-using-navigationregions) to learn more about the use of navigation regions.
-See [Connecting navigation meshes](navigation_connecting_navmesh.md#doc-navigation-connecting-navmesh) to learn more about how to connect navigation meshes.
+See [Using NavigationRegions](navigation_using_navigationregions.md) to learn more about the use of navigation regions.
+See [Connecting navigation meshes](navigation_connecting_navmesh.md) to learn more about how to connect navigation meshes.
 
-![image](img/nav_link_properties.png)
+![](img/nav_link_properties.png)
 
 NavigationLinks share many properties with NavigationRegions like `navigation_layers`.
 NavigationLinks add a single connection between two positions over an arbitrary distance
@@ -37,9 +37,9 @@ a position shows the polygon search radius. All navigation mesh polygons inside 
 the closest is picked for the edge connection. If no valid polygon is found within the search
 radius the navigation link gets disabled.
 
-![image](img/nav_link_debug_visuals.webp)
+![](img/nav_link_debug_visuals.webp)
 
-The link debug visuals can be changed in the Editor [ProjectSettings](../../classes/class_projectsettings.md#class-projectsettings) under `debug/shapes/navigation`.
+The link debug visuals can be changed in the Editor ProjectSettings under `debug/shapes/navigation`.
 The visibility of the debug can also be controlled in the Editor 3D Viewport gizmo menu.
 
 A navigation link does not provide any specialized movement through the link. Instead, when

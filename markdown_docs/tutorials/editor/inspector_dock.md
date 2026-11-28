@@ -4,7 +4,7 @@ The Inspector dock lists all properties of an object, resource, or node.
 It will update the list of the properties as you select a different node from the
 Scene Tree dock, or if you use **Open** command from the FileSystem's context menu.
 
-![image](img/inspector_overview.webp)
+![](img/inspector_overview.webp)
 
 This page explains how the Inspector dock works in-depth. You will learn how to edit
 properties, fold and unfold areas, use the search bar, and more.
@@ -18,7 +18,7 @@ If it is not visible, you can show it by navigating to
 
 At the top of the dock are the file and navigation buttons.
 
-![image](img/inspector_top_buttons.webp)
+![](img/inspector_top_buttons.webp)
 
 From left to right:
 
@@ -47,7 +47,7 @@ Visibility property as this property contains all of these letters.
 Before discussing the tool button next to the filter bar, it is worth mentioning
 what you actually see below it and how it is structured.
 
-![image](img/inspector_dock_overlay.webp)
+![](img/inspector_dock_overlay.webp)
 
 Properties are grouped inside their respective *classes* as *sections*.
 You can expand each section to view the related properties.
@@ -65,7 +65,7 @@ You can directly change the values by clicking, typing, or selecting from the me
 If the property is a number or a slider, you can keep your left mouse button
 pressed and drag to change the values.
 
-![image](img/inspector_dock_subresource.webp)
+![](img/inspector_dock_subresource.webp)
 
 If a node's property is a sub-resource, you can click on the down arrow to pick a
 resource type, or load one using the **Quick Load** or **Load** options.
@@ -88,7 +88,7 @@ Now that we have a better understanding of the terms, we can proceed with the to
 If you click the tool menu icon next to the filter bar, a drop-down menu will offer
 various view and edit options.
 
-![image](img/inspector_tools_menu.webp)
+![](img/inspector_tools_menu.webp)
 - **Expand All**: Expands all sections showing all available properties.
 - **Collapse All**: Collapses all properties showing only classes and the sections.
 - **Expand Non-Default**: Only expands the sections where the original value is different
@@ -107,6 +107,11 @@ various view and edit options.
   Clicking this option makes each sub-resource used in this node unique, separated from
   other nodes.
 
+#### TIP
+If a node has exported variables in its attached script, you will also see these
+in the inspector. The first image in this section has one for the Player node:
+Action Suffix. See [GDScript exported properties](../scripting/gdscript/gdscript_exports.md) for more on this topic.
+
 #### SEE ALSO
-Refer to [Customizing the interface](customizing_editor.md#doc-customizing-editor) for dock customization options.
+Refer to [Customizing the interface](customizing_editor.md) for dock customization options.
 

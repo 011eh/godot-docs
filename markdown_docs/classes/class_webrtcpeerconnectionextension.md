@@ -1,88 +1,89 @@
 # WebRTCPeerConnectionExtension
 
-**Inherits:** [WebRTCPeerConnection](class_webrtcpeerconnection.md#class-webrtcpeerconnection) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** WebRTCPeerConnection **<** RefCounted **<** Object
 
 There is currently no description for this class. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)                                      | \_add_ice_candidate(sdp_mid_name: [String](class_string.md#class-string), sdp_mline_index: [int](class_int.md#class-int), sdp_name: [String](class_string.md#class-string))     |
-|--------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                                            | \_close()                                                                                                                                                                                   |
-| [WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel)                    | \_create_data_channel(label: [String](class_string.md#class-string), config: [Dictionary](class_dictionary.md#class-dictionary))                                              |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                      | \_create_offer()                                                                                                                                                                     |
-| [ConnectionState](class_webrtcpeerconnection.md#enum-webrtcpeerconnection-connectionstate) | \_get_connection_state()                                                                                                                                                     |
-| [GatheringState](class_webrtcpeerconnection.md#enum-webrtcpeerconnection-gatheringstate)   | \_get_gathering_state()                                                                                                                                                       |
-| [SignalingState](class_webrtcpeerconnection.md#enum-webrtcpeerconnection-signalingstate)   | \_get_signaling_state()                                                                                                                                                       |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                      | \_initialize(config: [Dictionary](class_dictionary.md#class-dictionary))                                                                                                               |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                      | \_poll()                                                                                                                                                                                     |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                      | \_set_local_description(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))                                                          |
-| [Error](class_@globalscope.md#enum-globalscope-error)                                      | \_set_remote_description(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))                                                        |
+| | |
+|---|---|
+| Error | \_add_ice_candidate(sdp_mid_name: String, sdp_mline_index: int, sdp_name: String) virtual required |
+| void | \_close() virtual required |
+| WebRTCDataChannel | \_create_data_channel(label: String, config: Dictionary) virtual required |
+| Error | \_create_offer() virtual required |
+| ConnectionState | \_get_connection_state() virtual required const |
+| GatheringState | \_get_gathering_state() virtual required const |
+| SignalingState | \_get_signaling_state() virtual required const |
+| Error | \_initialize(config: Dictionary) virtual required |
+| Error | \_poll() virtual required |
+| Error | \_set_local_description(type: String, sdp: String) virtual required |
+| Error | \_set_remote_description(type: String, sdp: String) virtual required |
 
 ---
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_add_ice_candidate**(sdp_mid_name: [String](class_string.md#class-string), sdp_mline_index: [int](class_int.md#class-int), sdp_name: [String](class_string.md#class-string))
+Error **\_add_ice_candidate**(sdp_mid_name: String, sdp_mline_index: int, sdp_name: String) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
- **\_close**()
+void **\_close**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel) **\_create_data_channel**(label: [String](class_string.md#class-string), config: [Dictionary](class_dictionary.md#class-dictionary))
+WebRTCDataChannel **\_create_data_channel**(label: String, config: Dictionary) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_create_offer**()
+Error **\_create_offer**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[ConnectionState](class_webrtcpeerconnection.md#enum-webrtcpeerconnection-connectionstate) **\_get_connection_state**()
+ConnectionState **\_get_connection_state**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[GatheringState](class_webrtcpeerconnection.md#enum-webrtcpeerconnection-gatheringstate) **\_get_gathering_state**()
+GatheringState **\_get_gathering_state**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[SignalingState](class_webrtcpeerconnection.md#enum-webrtcpeerconnection-signalingstate) **\_get_signaling_state**()
+SignalingState **\_get_signaling_state**() virtual required const
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_initialize**(config: [Dictionary](class_dictionary.md#class-dictionary))
+Error **\_initialize**(config: Dictionary) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_poll**()
+Error **\_poll**() virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_set_local_description**(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))
+Error **\_set_local_description**(type: String, sdp: String) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **\_set_remote_description**(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))
+Error **\_set_remote_description**(type: String, sdp: String) virtual required
 
 There is currently no description for this method. Please help us by [contributing one](https://contributing.godotengine.org/en/latest/documentation/class_reference.html)!

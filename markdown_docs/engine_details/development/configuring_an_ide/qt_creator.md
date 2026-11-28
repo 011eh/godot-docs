@@ -6,40 +6,41 @@
 
 - From the Qt Creator's main screen select **New Project > Import Project > Import Existing Project**.
 
-![image](img/qtcreator-new-project.png)
+![](img/qtcreator-new-project.png)
 - Under **Location** select the Godot root folder.
 
-![image](img/qtcreator-set-project-path.png)
+![](img/qtcreator-set-project-path.png)
 - Next, you can choose which folders and files will be visible to the project.
   While C/C++ files are added automatically, other extensions can be potentially useful:
   `*.glsl` for shader files, `*.py` for buildsystem files,
   `*.java` for Android platform development, `*.mm` for macOS platform development.
 
-![image](img/qtcreator-apply-import-filter.png)
+![](img/qtcreator-apply-import-filter.png)
 
 #### NOTE
 You can change this configuration later by right-clicking on your project
 and selecting the **Edit Files...** option.
 
-![image](img/qtcreator-edit-files-menu.png)
+![](img/qtcreator-edit-files-menu.png)
 
 - Finish the import.
 - Open the `project_name.includes` file and add a line containing `.` to it
   to correctly enable the code completion.
 
-![image](img/qtcreator-project-name-includes.png)
+![](img/qtcreator-project-name-includes.png)
 - From the left-side menu select **Projects** and open the **Build** tab.
 - Delete the predefined `make` build step.
 
-![image](img/qtcreator-projects-build.png)
+![](img/qtcreator-projects-build.png)
 - Click **Add Build Step > Custom Process Step** to add a new build step
   with the following settings:
 
-  | Command   | **scons**                                                                                                                                                |
-  |-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-  | Arguments | See [Introduction to the buildsystem](../compiling/introduction_to_the_buildsystem.md#doc-introduction-to-the-buildsystem) for a full list of arguments. |
+  | | |
+  |---|---|
+  | Command | **scons** |
+  | Arguments | See [Introduction to the buildsystem](../compiling/introduction_to_the_buildsystem.md) for a full list of arguments. |
 
-![image](img/qtcreator-set-scons-command.png)
+![](img/qtcreator-set-scons-command.png)
 
 #### NOTE
 If the build fails with `Could not start process "scons"`, it can mean that `scons`
@@ -57,10 +58,10 @@ full path to the SCons binary.
 - If you want to run a specific project, specify its root folder under **Working directory**.
 - If you want to run the editor, add `-e` to the **Command line arguments** field.
 
-![image](img/qtcreator-run-command.png)
+![](img/qtcreator-run-command.png)
 
 To learn more about command line arguments, refer to the
-[command line tutorial](../../../tutorials/editor/command_line_tutorial.md#doc-command-line-tutorial).
+[command line tutorial](../../../tutorials/editor/command_line_tutorial.md).
 
 ## Code style configuration
 
@@ -69,13 +70,13 @@ and the IDE should help them follow it. By default, Qt Creator uses spaces
 for indentation which doesn't match the Godot code style guidelines. You can
 change this behavior by changing the **Code Style** in **Tools > Options > C++**.
 
-![image](img/qtcreator-options-cpp.png)
+![](img/qtcreator-options-cpp.png)
 
 Click on **Edit** to change the current settings, then click on
 **Copy Built-in Code Style** button to set a new code style. Set a name for it
 (e.g. Godot) and change the Tab policy to be **Tabs Only**.
 
-![image](img/qtcreator-edit-codestyle.png)
+![](img/qtcreator-edit-codestyle.png)
 
 If you run into any issues, ask for help in one of
 [Godot's community channels](https://godotengine.org/community).

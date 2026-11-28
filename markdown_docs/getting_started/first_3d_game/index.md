@@ -6,7 +6,7 @@ project of your own like the animated gif below.
 
 ![image0](img/squash-the-creeps-final.gif)
 
-The game we'll code here is similar to [Your first 2D game](../first_2d_game/index.md#doc-your-first-2d-game), with a twist:
+The game we'll code here is similar to [Your first 2D game](../first_2d_game/index.md), with a twist:
 you can now jump and your goal is to squash the creeps. This way, you will both
 **recognize patterns** you learned in the previous tutorial and **build upon
 them** with new code and features.

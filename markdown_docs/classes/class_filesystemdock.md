@@ -1,21 +1,22 @@
 # FileSystemDock
 
-**Inherits:** [EditorDock](class_editordock.md#class-editordock) **<** [MarginContainer](class_margincontainer.md#class-margincontainer) **<** [Container](class_container.md#class-container) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** EditorDock **<** MarginContainer **<** Container **<** Control **<** CanvasItem **<** Node **<** Object
 
 Godot editor's dock for managing files in the project.
 
 ## Description
 
-This class is available only in [EditorPlugin](class_editorplugin.md#class-editorplugin)s and can't be instantiated. You can access it using [EditorInterface.get_file_system_dock()](class_editorinterface.md#class-editorinterface-method-get-file-system-dock).
+This class is available only in EditorPlugins and can't be instantiated. You can access it using EditorInterface.get_file_system_dock().
 
 While **FileSystemDock** doesn't expose any methods for file manipulation, it can listen for various file-related signals.
 
 ## Methods
 
-|    | add_resource_tooltip_plugin(plugin: [EditorResourceTooltipPlugin](class_editorresourcetooltipplugin.md#class-editorresourcetooltipplugin))       |
-|----|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|    | navigate_to_path(path: [String](class_string.md#class-string))                                                                                              |
-|    | remove_resource_tooltip_plugin(plugin: [EditorResourceTooltipPlugin](class_editorresourcetooltipplugin.md#class-editorresourcetooltipplugin)) |
+| | |
+|---|---|
+| void | add_resource_tooltip_plugin(plugin: EditorResourceTooltipPlugin) |
+| void | navigate_to_path(path: String) |
+| void | remove_resource_tooltip_plugin(plugin: EditorResourceTooltipPlugin) |
 
 ---
 
@@ -27,13 +28,13 @@ Emitted when the user switches file display mode or split mode.
 
 ---
 
-**file_removed**(file: [String](class_string.md#class-string))
+**file_removed**(file: String)
 
 Emitted when the given `file` was removed.
 
 ---
 
-**files_moved**(old_file: [String](class_string.md#class-string), new_file: [String](class_string.md#class-string))
+**files_moved**(old_file: String, new_file: String)
 
 Emitted when a file is moved from `old_file` path to `new_file` path.
 
@@ -45,31 +46,31 @@ Emitted when folders change color.
 
 ---
 
-**folder_moved**(old_folder: [String](class_string.md#class-string), new_folder: [String](class_string.md#class-string))
+**folder_moved**(old_folder: String, new_folder: String)
 
 Emitted when a folder is moved from `old_folder` path to `new_folder` path.
 
 ---
 
-**folder_removed**(folder: [String](class_string.md#class-string))
+**folder_removed**(folder: String)
 
 Emitted when the given `folder` was removed.
 
 ---
 
-**inherit**(file: [String](class_string.md#class-string))
+**inherit**(file: String)
 
 Emitted when a new scene is created that inherits the scene at `file` path.
 
 ---
 
-**instantiate**(files: [PackedStringArray](class_packedstringarray.md#class-packedstringarray))
+**instantiate**(files: PackedStringArray)
 
 Emitted when the given scenes are being instantiated in the editor.
 
 ---
 
-**resource_removed**(resource: [Resource](class_resource.md#class-resource))
+**resource_removed**(resource: Resource)
 
 Emitted when an external `resource` had its file removed.
 
@@ -77,24 +78,24 @@ Emitted when an external `resource` had its file removed.
 
 **selection_changed**()
 
-Emitted when the selection changes. Use [EditorInterface.get_selected_paths()](class_editorinterface.md#class-editorinterface-method-get-selected-paths) in the connected method to get the selected paths.
+Emitted when the selection changes. Use EditorInterface.get_selected_paths() in the connected method to get the selected paths.
 
 ---
 
 ## Method Descriptions
 
- **add_resource_tooltip_plugin**(plugin: [EditorResourceTooltipPlugin](class_editorresourcetooltipplugin.md#class-editorresourcetooltipplugin))
+void **add_resource_tooltip_plugin**(plugin: EditorResourceTooltipPlugin)
 
-Registers a new [EditorResourceTooltipPlugin](class_editorresourcetooltipplugin.md#class-editorresourcetooltipplugin).
+Registers a new EditorResourceTooltipPlugin.
 
 ---
 
- **navigate_to_path**(path: [String](class_string.md#class-string))
+void **navigate_to_path**(path: String)
 
 Sets the given `path` as currently selected, ensuring that the selected file/directory is visible.
 
 ---
 
- **remove_resource_tooltip_plugin**(plugin: [EditorResourceTooltipPlugin](class_editorresourcetooltipplugin.md#class-editorresourcetooltipplugin))
+void **remove_resource_tooltip_plugin**(plugin: EditorResourceTooltipPlugin)
 
-Removes an [EditorResourceTooltipPlugin](class_editorresourcetooltipplugin.md#class-editorresourcetooltipplugin). Fails if the plugin wasn't previously added.
+Removes an EditorResourceTooltipPlugin. Fails if the plugin wasn't previously added.

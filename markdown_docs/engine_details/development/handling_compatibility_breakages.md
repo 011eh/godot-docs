@@ -40,6 +40,8 @@ They should start with an `_` to indicate that they are internal, and end with `
 that introduced the change (`88047` in this example). These compatibility methods need to be implemented in a dedicated file,
 like `core/math/a_star_grid_2d.compat.inc` in this case:
 
+*core/math/a_star_grid_2d.compat.inc*
+
 ```cpp
 /**************************************************************************/
 /*  a_star_grid_2d.compat.inc                                             */
@@ -97,6 +99,8 @@ instead of duplicating that method. Make sure to match the default arguments for
 This file should always be placed next to the original file, and have `.compat.inc` at the end instead of `.cpp` or `.h`.
 Next, this should be included in the `.cpp` file we're adding compatibility methods to, so `core/math/a_star_grid_2d.cpp`:
 
+*core/math/a_star_grid_2d.cpp*
+
 ```cpp
 #include "a_star_grid_2d.h"
 #include "a_star_grid_2d.compat.inc"
@@ -150,6 +154,8 @@ Since this example was for PR #88047, its file name would be `GH-88047.txt`, and
 the development of 4.3 (thus changing from 4.2), the file would be in the `misc/extension_api_validation/4.2-stable/` folder.
 
 See below for a complete example of such a file for this PR:
+
+*misc/extension_api_validation/4.2-stable/GH-88047.txt*
 
 ```text
 GH-88047

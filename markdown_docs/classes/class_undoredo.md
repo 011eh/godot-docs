@@ -1,6 +1,6 @@
 # UndoRedo
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
 Provides a high-level interface for implementing undo and redo operations.
 
@@ -69,7 +69,7 @@ Before calling any of the `add_(un)do_*` methods, you need to first call create_
 
 If you don't need to register a method, you can leave add_do_method() and add_undo_method() out; the same goes for properties. You can also register more than one method/property.
 
-If you are making an [EditorPlugin](class_editorplugin.md#class-editorplugin) and want to integrate into the editor's undo history, use [EditorUndoRedoManager](class_editorundoredomanager.md#class-editorundoredomanager) instead.
+If you are making an EditorPlugin and want to integrate into the editor's undo history, use EditorUndoRedoManager instead.
 
 If you are registering multiple properties/method which depend on one another, be aware that by default undo operation are called in the same order they have been added. Therefore instead of grouping do operation with their undo operations it is better to group do on one side and undo on the other as shown below.
 
@@ -107,33 +107,35 @@ _undo_redo.CommitAction();
 
 ## Properties
 
-| [int](class_int.md#class-int)   | max_steps   | `0`   |
-|---------------------------------|---------------------------------------------------|-------|
+| | | |
+|---|---|---|
+| int | max_steps | `0` |
 
 ## Methods
 
-|                                        | add_do_method(callable: [Callable](class_callable.md#class-callable))                                                                                                                 |
-|----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                        | add_do_property(object: [Object](class_object.md#class-object), property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))     |
-|                                        | add_do_reference(object: [Object](class_object.md#class-object))                                                                                                                   |
-|                                        | add_undo_method(callable: [Callable](class_callable.md#class-callable))                                                                                                             |
-|                                        | add_undo_property(object: [Object](class_object.md#class-object), property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant)) |
-|                                        | add_undo_reference(object: [Object](class_object.md#class-object))                                                                                                               |
-|                                        | clear_history(increase_version: [bool](class_bool.md#class-bool) = true)                                                                                                              |
-|                                        | commit_action(execute: [bool](class_bool.md#class-bool) = true)                                                                                                                       |
-|                                        | create_action(name: [String](class_string.md#class-string), merge_mode: MergeMode = 0, backward_undo_ops: [bool](class_bool.md#class-bool) = false)       |
-|                                        | end_force_keep_in_merge_ends()                                                                                                                                         |
-| [String](class_string.md#class-string) | get_action_name(id: [int](class_int.md#class-int))                                                                                                                                  |
-| [int](class_int.md#class-int)          | get_current_action()                                                                                                                                                             |
-| [String](class_string.md#class-string) | get_current_action_name()                                                                                                                                                   |
-| [int](class_int.md#class-int)          | get_history_count()                                                                                                                                                               |
-| [int](class_int.md#class-int)          | get_version()                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)       | has_redo()                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)       | has_undo()                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)       | is_committing_action()                                                                                                                                                         |
-| [bool](class_bool.md#class-bool)       | redo()                                                                                                                                                                                         |
-|                                        | start_force_keep_in_merge_ends()                                                                                                                                     |
-| [bool](class_bool.md#class-bool)       | undo()                                                                                                                                                                                         |
+| | |
+|---|---|
+| void | add_do_method(callable: Callable) |
+| void | add_do_property(object: Object, property: StringName, value: Variant) |
+| void | add_do_reference(object: Object) |
+| void | add_undo_method(callable: Callable) |
+| void | add_undo_property(object: Object, property: StringName, value: Variant) |
+| void | add_undo_reference(object: Object) |
+| void | clear_history(increase_version: bool = true) |
+| void | commit_action(execute: bool = true) |
+| void | create_action(name: String, merge_mode: MergeMode = 0, backward_undo_ops: bool = false) |
+| void | end_force_keep_in_merge_ends() |
+| String | get_action_name(id: int) |
+| int | get_current_action() |
+| String | get_current_action_name() const |
+| int | get_history_count() |
+| int | get_version() const |
+| bool | has_redo() const |
+| bool | has_undo() const |
+| bool | is_committing_action() const |
+| bool | redo() |
+| void | start_force_keep_in_merge_ends() |
+| bool | undo() |
 
 ---
 
@@ -165,10 +167,10 @@ Merges this action with the previous one if they have the same name.
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **max_steps** = `0`
+int **max_steps** = `0`
 
--  **set_max_steps**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_max_steps**()
+- void **set_max_steps**(value: int)
+- int **get_max_steps**()
 
 The maximum number of steps that can be stored in the undo/redo history. If the number of stored steps exceeds this limit, older steps are removed from history and can no longer be reached by calling undo(). A value of `0` or lower means no limit.
 
@@ -176,23 +178,23 @@ The maximum number of steps that can be stored in the undo/redo history. If the 
 
 ## Method Descriptions
 
- **add_do_method**(callable: [Callable](class_callable.md#class-callable))
+void **add_do_method**(callable: Callable)
 
-Register a [Callable](class_callable.md#class-callable) that will be called when the action is committed.
+Register a Callable that will be called when the action is committed.
 
 ---
 
- **add_do_property**(object: [Object](class_object.md#class-object), property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+void **add_do_property**(object: Object, property: StringName, value: Variant)
 
 Register a `property` that would change its value to `value` when the action is committed.
 
 ---
 
- **add_do_reference**(object: [Object](class_object.md#class-object))
+void **add_do_reference**(object: Object)
 
 Register a reference to an object that will be erased if the "do" history is deleted. This is useful for objects added by the "do" action and removed by the "undo" action.
 
-When the "do" history is deleted, if the object is a [RefCounted](class_refcounted.md#class-refcounted), it will be unreferenced. Otherwise, it will be freed. Do not use for resources.
+When the "do" history is deleted, if the object is a RefCounted, it will be unreferenced. Otherwise, it will be freed. Do not use for resources.
 
 ```gdscript
 var node = Node2D.new()
@@ -205,23 +207,23 @@ undo_redo.commit_action()
 
 ---
 
- **add_undo_method**(callable: [Callable](class_callable.md#class-callable))
+void **add_undo_method**(callable: Callable)
 
-Register a [Callable](class_callable.md#class-callable) that will be called when the action is undone.
+Register a Callable that will be called when the action is undone.
 
 ---
 
- **add_undo_property**(object: [Object](class_object.md#class-object), property: [StringName](class_stringname.md#class-stringname), value: [Variant](class_variant.md#class-variant))
+void **add_undo_property**(object: Object, property: StringName, value: Variant)
 
 Register a `property` that would change its value to `value` when the action is undone.
 
 ---
 
- **add_undo_reference**(object: [Object](class_object.md#class-object))
+void **add_undo_reference**(object: Object)
 
 Register a reference to an object that will be erased if the "undo" history is deleted. This is useful for objects added by the "undo" action and removed by the "do" action.
 
-When the "undo" history is deleted, if the object is a [RefCounted](class_refcounted.md#class-refcounted), it will be unreferenced. Otherwise, it will be freed. Do not use for resources.
+When the "undo" history is deleted, if the object is a RefCounted, it will be unreferenced. Otherwise, it will be freed. Do not use for resources.
 
 ```gdscript
 var node = $Node2D
@@ -234,7 +236,7 @@ undo_redo.commit_action()
 
 ---
 
- **clear_history**(increase_version: [bool](class_bool.md#class-bool) = true)
+void **clear_history**(increase_version: bool = true)
 
 Clear the undo/redo history and associated references.
 
@@ -242,13 +244,13 @@ Passing `false` to `increase_version` will prevent the version number from incre
 
 ---
 
- **commit_action**(execute: [bool](class_bool.md#class-bool) = true)
+void **commit_action**(execute: bool = true)
 
 Commit the action. If `execute` is `true` (which it is by default), all "do" methods/properties are called/set when this function is called.
 
 ---
 
- **create_action**(name: [String](class_string.md#class-string), merge_mode: MergeMode = 0, backward_undo_ops: [bool](class_bool.md#class-bool) = false)
+void **create_action**(name: String, merge_mode: MergeMode = 0, backward_undo_ops: bool = false)
 
 Create a new action. After this is called, do all your calls to add_do_method(), add_undo_method(), add_do_property(), and add_undo_property(), then commit the action with commit_action().
 
@@ -258,37 +260,37 @@ The way undo operation are ordered in actions is dictated by `backward_undo_ops`
 
 ---
 
- **end_force_keep_in_merge_ends**()
+void **end_force_keep_in_merge_ends**()
 
 Stops marking operations as to be processed even if the action gets merged with another in the MERGE_ENDS mode. See start_force_keep_in_merge_ends().
 
 ---
 
-[String](class_string.md#class-string) **get_action_name**(id: [int](class_int.md#class-int))
+String **get_action_name**(id: int)
 
 Gets the action name from its index.
 
 ---
 
-[int](class_int.md#class-int) **get_current_action**()
+int **get_current_action**()
 
 Gets the index of the current action.
 
 ---
 
-[String](class_string.md#class-string) **get_current_action_name**()
+String **get_current_action_name**() const
 
 Gets the name of the current action, equivalent to `get_action_name(get_current_action())`.
 
 ---
 
-[int](class_int.md#class-int) **get_history_count**()
+int **get_history_count**()
 
 Returns how many elements are in the history.
 
 ---
 
-[int](class_int.md#class-int) **get_version**()
+int **get_version**() const
 
 Gets the version. Every time a new action is committed, the **UndoRedo**'s version number is increased automatically.
 
@@ -296,36 +298,36 @@ This is useful mostly to check if something changed from a saved version.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_redo**()
+bool **has_redo**() const
 
 Returns `true` if a "redo" action is available.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_undo**()
+bool **has_undo**() const
 
 Returns `true` if an "undo" action is available.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_committing_action**()
+bool **is_committing_action**() const
 
 Returns `true` if the **UndoRedo** is currently committing the action, i.e. running its "do" method or property change (see commit_action()).
 
 ---
 
-[bool](class_bool.md#class-bool) **redo**()
+bool **redo**()
 
 Redo the last action. Returns `false` if there was no action to redo.
 
 ---
 
- **start_force_keep_in_merge_ends**()
+void **start_force_keep_in_merge_ends**()
 
 Marks the next "do" and "undo" operations to be processed even if the action gets merged with another in the MERGE_ENDS mode. Return to normal operation using end_force_keep_in_merge_ends().
 
 ---
 
-[bool](class_bool.md#class-bool) **undo**()
+bool **undo**()
 
 Undo the last action. Returns `false` if there was no action to undo.

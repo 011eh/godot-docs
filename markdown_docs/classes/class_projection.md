@@ -4,71 +4,75 @@ A 4×4 matrix for 3D projective transformations.
 
 ## Description
 
-A 4×4 matrix used for 3D projective transformations. It can represent transformations such as translation, rotation, scaling, shearing, and perspective division. It consists of four [Vector4](class_vector4.md#class-vector4) columns.
+A 4×4 matrix used for 3D projective transformations. It can represent transformations such as translation, rotation, scaling, shearing, and perspective division. It consists of four Vector4 columns.
 
-For purely linear transformations (translation, rotation, and scale), it is recommended to use [Transform3D](class_transform3d.md#class-transform3d), as it is more performant and requires less memory.
+For purely linear transformations (translation, rotation, and scale), it is recommended to use Transform3D, as it is more performant and requires less memory.
 
-Used internally as [Camera3D](class_camera3d.md#class-camera3d)'s projection matrix.
+Used internally as Camera3D's projection matrix.
 
 **Note:** In a boolean context, a projection will evaluate to `false` if it's equal to IDENTITY. Otherwise, a projection will always evaluate to `true`.
 
 #### NOTE
-There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md#doc-c-sharp-differences) for more information.
+There are notable differences when using this API with C#. See [C# API differences to GDScript](../tutorials/scripting/c_sharp/c_sharp_differences.md) for more information.
 
 ## Properties
 
-| [Vector4](class_vector4.md#class-vector4)   | w   | `Vector4(0, 0, 0, 1)`   |
-|---------------------------------------------|-------------------------------------|-------------------------|
-| [Vector4](class_vector4.md#class-vector4)   | x   | `Vector4(1, 0, 0, 0)`   |
-| [Vector4](class_vector4.md#class-vector4)   | y   | `Vector4(0, 1, 0, 0)`   |
-| [Vector4](class_vector4.md#class-vector4)   | z   | `Vector4(0, 0, 1, 0)`   |
+| | | |
+|---|---|---|
+| Vector4 | w | `Vector4(0, 0, 0, 1)` |
+| Vector4 | x | `Vector4(1, 0, 0, 0)` |
+| Vector4 | y | `Vector4(0, 1, 0, 0)` |
+| Vector4 | z | `Vector4(0, 0, 1, 0)` |
 
 ## Constructors
 
-| Projection   | Projection()                                                                                                                                                                                                           |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Projection   | Projection(from: Projection)                                                                                                                                                                      |
-| Projection   | Projection(from: [Transform3D](class_transform3d.md#class-transform3d))                                                                                                                                                |
-| Projection   | Projection(x_axis: [Vector4](class_vector4.md#class-vector4), y_axis: [Vector4](class_vector4.md#class-vector4), z_axis: [Vector4](class_vector4.md#class-vector4), w_axis: [Vector4](class_vector4.md#class-vector4)) |
+| | |
+|---|---|
+| Projection | Projection() |
+| Projection | Projection(from: Projection) |
+| Projection | Projection(from: Transform3D) |
+| Projection | Projection(x_axis: Vector4, y_axis: Vector4, z_axis: Vector4, w_axis: Vector4) |
 
 ## Methods
 
-| Projection           | create_depth_correction(flip_y: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                                                                                                                                    |
-|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Projection           | create_fit_aabb(aabb: [AABB](class_aabb.md#class-aabb))                                                                                                                                                                                                                                                                                                                                                      |
-| Projection           | create_for_hmd(eye: [int](class_int.md#class-int), aspect: [float](class_float.md#class-float), intraocular_dist: [float](class_float.md#class-float), display_width: [float](class_float.md#class-float), display_to_lens: [float](class_float.md#class-float), oversample: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))    |
-| Projection           | create_frustum(left: [float](class_float.md#class-float), right: [float](class_float.md#class-float), bottom: [float](class_float.md#class-float), top: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))                                                                                                                         |
-| Projection           | create_frustum_aspect(size: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), offset: [Vector2](class_vector2.md#class-vector2), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool) = false)                                                                                          |
-| Projection           | create_light_atlas_rect(rect: [Rect2](class_rect2.md#class-rect2))                                                                                                                                                                                                                                                                                                                                   |
-| Projection           | create_orthogonal(left: [float](class_float.md#class-float), right: [float](class_float.md#class-float), bottom: [float](class_float.md#class-float), top: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))                                                                                                                   |
-| Projection           | create_orthogonal_aspect(size: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool) = false)                                                                                                                                       |
-| Projection           | create_perspective(fovy: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool) = false)                                                                                                                                                   |
-| Projection           | create_perspective_hmd(fovy: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool), eye: [int](class_int.md#class-int), intraocular_dist: [float](class_float.md#class-float), convergence_dist: [float](class_float.md#class-float)) |
-| [float](class_float.md#class-float)       | determinant()                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Projection           | flipped_y()                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [float](class_float.md#class-float)       | get_aspect()                                                                                                                                                                                                                                                                                                                                                                                                      |
-| [Vector2](class_vector2.md#class-vector2) | get_far_plane_half_extents()                                                                                                                                                                                                                                                                                                                                                                      |
-| [float](class_float.md#class-float)       | get_fov()                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [float](class_float.md#class-float)       | get_fovy(fovx: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                    |
-| [float](class_float.md#class-float)       | get_lod_multiplier()                                                                                                                                                                                                                                                                                                                                                                                      |
-| [int](class_int.md#class-int)             | get_pixels_per_meter(for_pixel_width: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                    |
-| [Plane](class_plane.md#class-plane)       | get_projection_plane(plane: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                                                                                              |
-| [Vector2](class_vector2.md#class-vector2) | get_viewport_half_extents()                                                                                                                                                                                                                                                                                                                                                                        |
-| [float](class_float.md#class-float)       | get_z_far()                                                                                                                                                                                                                                                                                                                                                                                                        |
-| [float](class_float.md#class-float)       | get_z_near()                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Projection           | inverse()                                                                                                                                                                                                                                                                                                                                                                                                            |
-| [bool](class_bool.md#class-bool)          | is_orthogonal()                                                                                                                                                                                                                                                                                                                                                                                                |
-| Projection           | jitter_offseted(offset: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                                                                                                                           |
-| Projection           | perspective_znear_adjusted(new_znear: [float](class_float.md#class-float))                                                                                                                                                                                                                                                                                                                        |
+| | |
+|---|---|
+| Projection | create_depth_correction(flip_y: bool) static |
+| Projection | create_fit_aabb(aabb: AABB) static |
+| Projection | create_for_hmd(eye: int, aspect: float, intraocular_dist: float, display_width: float, display_to_lens: float, oversample: float, z_near: float, z_far: float) static |
+| Projection | create_frustum(left: float, right: float, bottom: float, top: float, z_near: float, z_far: float) static |
+| Projection | create_frustum_aspect(size: float, aspect: float, offset: Vector2, z_near: float, z_far: float, flip_fov: bool = false) static |
+| Projection | create_light_atlas_rect(rect: Rect2) static |
+| Projection | create_orthogonal(left: float, right: float, bottom: float, top: float, z_near: float, z_far: float) static |
+| Projection | create_orthogonal_aspect(size: float, aspect: float, z_near: float, z_far: float, flip_fov: bool = false) static |
+| Projection | create_perspective(fovy: float, aspect: float, z_near: float, z_far: float, flip_fov: bool = false) static |
+| Projection | create_perspective_hmd(fovy: float, aspect: float, z_near: float, z_far: float, flip_fov: bool, eye: int, intraocular_dist: float, convergence_dist: float) static |
+| float | determinant() const |
+| Projection | flipped_y() const |
+| float | get_aspect() const |
+| Vector2 | get_far_plane_half_extents() const |
+| float | get_fov() const |
+| float | get_fovy(fovx: float, aspect: float) static |
+| float | get_lod_multiplier() const |
+| int | get_pixels_per_meter(for_pixel_width: int) const |
+| Plane | get_projection_plane(plane: int) const |
+| Vector2 | get_viewport_half_extents() const |
+| float | get_z_far() const |
+| float | get_z_near() const |
+| Projection | inverse() const |
+| bool | is_orthogonal() const |
+| Projection | jitter_offseted(offset: Vector2) const |
+| Projection | perspective_znear_adjusted(new_znear: float) const |
 
 ## Operators
 
-| [bool](class_bool.md#class-bool)          | operator !=(right: Projection)        |
-|-------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| Projection           | operator \*(right: Projection)        |
-| [Vector4](class_vector4.md#class-vector4) | operator \*(right: [Vector4](class_vector4.md#class-vector4)) |
-| [bool](class_bool.md#class-bool)          | operator ==(right: Projection)         |
-| [Vector4](class_vector4.md#class-vector4) | operator [](index: [int](class_int.md#class-int))                 |
+| | |
+|---|---|
+| bool | operator !=(right: Projection) |
+| Projection | operator \*(right: Projection) |
+| Vector4 | operator \*(right: Vector4) |
+| bool | operator ==(right: Projection) |
+| Vector4 | operator [](index: int) |
 
 ---
 
@@ -116,25 +120,25 @@ A **Projection** with all values initialized to 0. When applied to other data st
 
 ## Property Descriptions
 
-[Vector4](class_vector4.md#class-vector4) **w** = `Vector4(0, 0, 0, 1)`
+Vector4 **w** = `Vector4(0, 0, 0, 1)`
 
 The projection matrix's W vector (column 3). Equivalent to array index `3`.
 
 ---
 
-[Vector4](class_vector4.md#class-vector4) **x** = `Vector4(1, 0, 0, 0)`
+Vector4 **x** = `Vector4(1, 0, 0, 0)`
 
 The projection matrix's X vector (column 0). Equivalent to array index `0`.
 
 ---
 
-[Vector4](class_vector4.md#class-vector4) **y** = `Vector4(0, 1, 0, 0)`
+Vector4 **y** = `Vector4(0, 1, 0, 0)`
 
 The projection matrix's Y vector (column 1). Equivalent to array index `1`.
 
 ---
 
-[Vector4](class_vector4.md#class-vector4) **z** = `Vector4(0, 0, 1, 0)`
+Vector4 **z** = `Vector4(0, 0, 1, 0)`
 
 The projection matrix's Z vector (column 2). Equivalent to array index `2`.
 
@@ -156,33 +160,33 @@ Constructs a **Projection** as a copy of the given **Projection**.
 
 ---
 
-Projection **Projection**(from: [Transform3D](class_transform3d.md#class-transform3d))
+Projection **Projection**(from: Transform3D)
 
-Constructs a Projection as a copy of the given [Transform3D](class_transform3d.md#class-transform3d).
+Constructs a Projection as a copy of the given Transform3D.
 
 ---
 
-Projection **Projection**(x_axis: [Vector4](class_vector4.md#class-vector4), y_axis: [Vector4](class_vector4.md#class-vector4), z_axis: [Vector4](class_vector4.md#class-vector4), w_axis: [Vector4](class_vector4.md#class-vector4))
+Projection **Projection**(x_axis: Vector4, y_axis: Vector4, z_axis: Vector4, w_axis: Vector4)
 
-Constructs a Projection from four [Vector4](class_vector4.md#class-vector4) values (matrix columns).
+Constructs a Projection from four Vector4 values (matrix columns).
 
 ---
 
 ## Method Descriptions
 
-Projection **create_depth_correction**(flip_y: [bool](class_bool.md#class-bool))
+Projection **create_depth_correction**(flip_y: bool) static
 
 Creates a new **Projection** that projects positions from a depth range of `-1` to `1` to one that ranges from `0` to `1`, and flips the projected positions vertically, according to `flip_y`.
 
 ---
 
-Projection **create_fit_aabb**(aabb: [AABB](class_aabb.md#class-aabb))
+Projection **create_fit_aabb**(aabb: AABB) static
 
-Creates a new **Projection** that scales a given projection to fit around a given [AABB](class_aabb.md#class-aabb) in projection space.
+Creates a new **Projection** that scales a given projection to fit around a given AABB in projection space.
 
 ---
 
-Projection **create_for_hmd**(eye: [int](class_int.md#class-int), aspect: [float](class_float.md#class-float), intraocular_dist: [float](class_float.md#class-float), display_width: [float](class_float.md#class-float), display_to_lens: [float](class_float.md#class-float), oversample: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))
+Projection **create_for_hmd**(eye: int, aspect: float, intraocular_dist: float, display_width: float, display_to_lens: float, oversample: float, z_near: float, z_far: float) static
 
 Creates a new **Projection** for projecting positions onto a head-mounted display with the given X:Y aspect ratio, distance between eyes, display width, distance to lens, oversampling factor, and depth clipping planes.
 
@@ -190,13 +194,13 @@ Creates a new **Projection** for projecting positions onto a head-mounted displa
 
 ---
 
-Projection **create_frustum**(left: [float](class_float.md#class-float), right: [float](class_float.md#class-float), bottom: [float](class_float.md#class-float), top: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))
+Projection **create_frustum**(left: float, right: float, bottom: float, top: float, z_near: float, z_far: float) static
 
 Creates a new **Projection** that projects positions in a frustum with the given clipping planes.
 
 ---
 
-Projection **create_frustum_aspect**(size: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), offset: [Vector2](class_vector2.md#class-vector2), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool) = false)
+Projection **create_frustum_aspect**(size: float, aspect: float, offset: Vector2, z_near: float, z_far: float, flip_fov: bool = false) static
 
 Creates a new **Projection** that projects positions in a frustum with the given size, X:Y aspect ratio, offset, and clipping planes.
 
@@ -204,19 +208,19 @@ Creates a new **Projection** that projects positions in a frustum with the given
 
 ---
 
-Projection **create_light_atlas_rect**(rect: [Rect2](class_rect2.md#class-rect2))
+Projection **create_light_atlas_rect**(rect: Rect2) static
 
-Creates a new **Projection** that projects positions into the given [Rect2](class_rect2.md#class-rect2).
+Creates a new **Projection** that projects positions into the given Rect2.
 
 ---
 
-Projection **create_orthogonal**(left: [float](class_float.md#class-float), right: [float](class_float.md#class-float), bottom: [float](class_float.md#class-float), top: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float))
+Projection **create_orthogonal**(left: float, right: float, bottom: float, top: float, z_near: float, z_far: float) static
 
 Creates a new **Projection** that projects positions using an orthogonal projection with the given clipping planes.
 
 ---
 
-Projection **create_orthogonal_aspect**(size: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool) = false)
+Projection **create_orthogonal_aspect**(size: float, aspect: float, z_near: float, z_far: float, flip_fov: bool = false) static
 
 Creates a new **Projection** that projects positions using an orthogonal projection with the given size, X:Y aspect ratio, and clipping planes.
 
@@ -224,7 +228,7 @@ Creates a new **Projection** that projects positions using an orthogonal project
 
 ---
 
-Projection **create_perspective**(fovy: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool) = false)
+Projection **create_perspective**(fovy: float, aspect: float, z_near: float, z_far: float, flip_fov: bool = false) static
 
 Creates a new **Projection** that projects positions using a perspective projection with the given Y-axis field of view (in degrees), X:Y aspect ratio, and clipping planes.
 
@@ -232,7 +236,7 @@ Creates a new **Projection** that projects positions using a perspective project
 
 ---
 
-Projection **create_perspective_hmd**(fovy: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float), z_near: [float](class_float.md#class-float), z_far: [float](class_float.md#class-float), flip_fov: [bool](class_bool.md#class-bool), eye: [int](class_int.md#class-int), intraocular_dist: [float](class_float.md#class-float), convergence_dist: [float](class_float.md#class-float))
+Projection **create_perspective_hmd**(fovy: float, aspect: float, z_near: float, z_far: float, flip_fov: bool, eye: int, intraocular_dist: float, convergence_dist: float) static
 
 Creates a new **Projection** that projects positions using a perspective projection with the given Y-axis field of view (in degrees), X:Y aspect ratio, and clipping distances. The projection is adjusted for a head-mounted display with the given distance between eyes and distance to a point that can be focused on.
 
@@ -242,7 +246,7 @@ Creates a new **Projection** that projects positions using a perspective project
 
 ---
 
-[float](class_float.md#class-float) **determinant**()
+float **determinant**() const
 
 Returns a scalar value that is the signed factor by which areas are scaled by this matrix. If the sign is negative, the matrix flips the orientation of the area.
 
@@ -250,31 +254,31 @@ The determinant can be used to calculate the invertibility of a matrix or solve 
 
 ---
 
-Projection **flipped_y**()
+Projection **flipped_y**() const
 
 Returns a copy of this **Projection** with the signs of the values of the Y column flipped.
 
 ---
 
-[float](class_float.md#class-float) **get_aspect**()
+float **get_aspect**() const
 
 Returns the X:Y aspect ratio of this **Projection**'s viewport.
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_far_plane_half_extents**()
+Vector2 **get_far_plane_half_extents**() const
 
 Returns the dimensions of the far clipping plane of the projection, divided by two.
 
 ---
 
-[float](class_float.md#class-float) **get_fov**()
+float **get_fov**() const
 
 Returns the horizontal field of view of the projection (in degrees).
 
 ---
 
-[float](class_float.md#class-float) **get_fovy**(fovx: [float](class_float.md#class-float), aspect: [float](class_float.md#class-float))
+float **get_fovy**(fovx: float, aspect: float) static
 
 Returns the vertical field of view of the projection (in degrees) associated with the given horizontal field of view (in degrees) and aspect ratio.
 
@@ -282,19 +286,19 @@ Returns the vertical field of view of the projection (in degrees) associated wit
 
 ---
 
-[float](class_float.md#class-float) **get_lod_multiplier**()
+float **get_lod_multiplier**() const
 
 Returns the factor by which the visible level of detail is scaled by this **Projection**.
 
 ---
 
-[int](class_int.md#class-int) **get_pixels_per_meter**(for_pixel_width: [int](class_int.md#class-int))
+int **get_pixels_per_meter**(for_pixel_width: int) const
 
 Returns `for_pixel_width` divided by the viewport's width measured in meters on the near plane, after this **Projection** is applied.
 
 ---
 
-[Plane](class_plane.md#class-plane) **get_projection_plane**(plane: [int](class_int.md#class-int))
+Plane **get_projection_plane**(plane: int) const
 
 Returns the clipping plane of this **Projection** whose index is given by `plane`.
 
@@ -302,43 +306,43 @@ Returns the clipping plane of this **Projection** whose index is given by `plane
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **get_viewport_half_extents**()
+Vector2 **get_viewport_half_extents**() const
 
 Returns the dimensions of the viewport plane that this **Projection** projects positions onto, divided by two.
 
 ---
 
-[float](class_float.md#class-float) **get_z_far**()
+float **get_z_far**() const
 
 Returns the distance for this **Projection** beyond which positions are clipped.
 
 ---
 
-[float](class_float.md#class-float) **get_z_near**()
+float **get_z_near**() const
 
 Returns the distance for this **Projection** before which positions are clipped.
 
 ---
 
-Projection **inverse**()
+Projection **inverse**() const
 
 Returns a **Projection** that performs the inverse of this **Projection**'s projective transformation.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_orthogonal**()
+bool **is_orthogonal**() const
 
 Returns `true` if this **Projection** performs an orthogonal projection.
 
 ---
 
-Projection **jitter_offseted**(offset: [Vector2](class_vector2.md#class-vector2))
+Projection **jitter_offseted**(offset: Vector2) const
 
-Returns a **Projection** with the X and Y values from the given [Vector2](class_vector2.md#class-vector2) added to the first and second values of the final column respectively.
+Returns a **Projection** with the X and Y values from the given Vector2 added to the first and second values of the final column respectively.
 
 ---
 
-Projection **perspective_znear_adjusted**(new_znear: [float](class_float.md#class-float))
+Projection **perspective_znear_adjusted**(new_znear: float) const
 
 Returns a **Projection** with the near clipping distance adjusted to be `new_znear`.
 
@@ -348,7 +352,7 @@ Returns a **Projection** with the near clipping distance adjusted to be `new_zne
 
 ## Operator Descriptions
 
-[bool](class_bool.md#class-bool) **operator !=**(right: Projection)
+bool **operator !=**(right: Projection)
 
 Returns `true` if the projections are not equal.
 
@@ -362,13 +366,13 @@ Returns a **Projection** that applies the combined transformations of this **Pro
 
 ---
 
-[Vector4](class_vector4.md#class-vector4) **operator \***(right: [Vector4](class_vector4.md#class-vector4))
+Vector4 **operator \***(right: Vector4)
 
-Projects (multiplies) the given [Vector4](class_vector4.md#class-vector4) by this **Projection** matrix.
+Projects (multiplies) the given Vector4 by this **Projection** matrix.
 
 ---
 
-[bool](class_bool.md#class-bool) **operator ==**(right: Projection)
+bool **operator ==**(right: Projection)
 
 Returns `true` if the projections are equal.
 
@@ -376,7 +380,7 @@ Returns `true` if the projections are equal.
 
 ---
 
-[Vector4](class_vector4.md#class-vector4) **operator []**(index: [int](class_int.md#class-int))
+Vector4 **operator []**(index: int)
 
 Returns the column of the **Projection** with the given index.
 

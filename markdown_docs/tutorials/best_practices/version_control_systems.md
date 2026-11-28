@@ -42,13 +42,15 @@ repository with generated data, you should add them to your VCS ignore:
 
 - `.godot/`: This folder stores various project cache data.
 - `*.translation`: These files are binary imported
-  [translations](../i18n/internationalizing_games.md#doc-internationalizing-games) generated from CSV files.
+  [translations](../i18n/internationalizing_games.md) generated from CSV files.
 
 You can make the Godot project manager generate version control metadata for you
 automatically when creating a project. When choosing the **Git** option, this
 creates `.gitignore` and `.gitattributes` files in the project root:
 
 ![Creating version control metadata in the project manager's New Project dialog](img/version_control_systems_generate_metadata.webp)
+
+*Creating version control metadata in the project manager's **New Project** dialog*
 
 In existing projects, select the **Project** menu at the top of the editor, then
 choose **Version Control > Generate Version Control Metadata**. This creates the

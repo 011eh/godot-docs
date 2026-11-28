@@ -1,12 +1,12 @@
 # ZIPPacker
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Allows the creation of ZIP files.
 
 ## Description
 
-This class implements a writer that allows storing the multiple blobs in a ZIP archive. See also [ZIPReader](class_zipreader.md#class-zipreader) and [PCKPacker](class_pckpacker.md#class-pckpacker).
+This class implements a writer that allows storing the multiple blobs in a ZIP archive. See also ZIPReader and PCKPacker.
 
 ```gdscript
 # Create a ZIP archive with a single file at its root.
@@ -25,18 +25,20 @@ func write_zip_file():
 
 ## Properties
 
-| [int](class_int.md#class-int)   | compression_level   | `-1`   |
-|---------------------------------|--------------------------------------------------------------------|--------|
+| | | |
+|---|---|---|
+| int | compression_level | `-1` |
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)   | add_directory(path: [String](class_string.md#class-string), permissions: [[UnixPermissionFlags](class_fileaccess.md#enum-fileaccess-unixpermissionflags)] = 493, modified_time: [int](class_int.md#class-int) = 0)   |
-|---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)   | close()                                                                                                                                                                                                                      |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | close_file()                                                                                                                                                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | open(path: [String](class_string.md#class-string), append: ZipAppend = 0)                                                                                                                        |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | start_file(path: [String](class_string.md#class-string), permissions: [[UnixPermissionFlags](class_fileaccess.md#enum-fileaccess-unixpermissionflags)] = 420, modified_time: [int](class_int.md#class-int) = 0)         |
-| [Error](class_@globalscope.md#enum-globalscope-error)   | write_file(data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))                                                                                                                                     |
+| | |
+|---|---|
+| Error | add_directory(path: String, permissions: BitField[UnixPermissionFlags] = 493, modified_time: int = 0) |
+| Error | close() |
+| Error | close_file() |
+| Error | open(path: String, append: ZipAppend = 0) |
+| Error | start_file(path: String, permissions: BitField[UnixPermissionFlags] = 420, modified_time: int = 0) |
+| Error | write_file(data: PackedByteArray) |
 
 ---
 
@@ -80,10 +82,10 @@ Start a file with the best Deflate compression level (`9`). This is slow to comp
 
 ## Property Descriptions
 
-[int](class_int.md#class-int) **compression_level** = `-1`
+int **compression_level** = `-1`
 
--  **set_compression_level**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_compression_level**()
+- void **set_compression_level**(value: int)
+- int **get_compression_level**()
 
 The compression level used when start_file() is called. Use CompressionLevel as a reference.
 
@@ -91,7 +93,7 @@ The compression level used when start_file() is called. Use CompressionLevel as 
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **add_directory**(path: [String](class_string.md#class-string), permissions: [[UnixPermissionFlags](class_fileaccess.md#enum-fileaccess-unixpermissionflags)] = 493, modified_time: [int](class_int.md#class-int) = 0)
+Error **add_directory**(path: String, permissions: BitField[UnixPermissionFlags] = 493, modified_time: int = 0)
 
 Adds directory to the archive. If `modified_time` is set to `0`, current system time is used.
 
@@ -99,13 +101,13 @@ Adds directory to the archive. If `modified_time` is set to `0`, current system 
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **close**()
+Error **close**()
 
 Closes the underlying resources used by this instance.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **close_file**()
+Error **close_file**()
 
 Stops writing to a file within the archive.
 
@@ -113,7 +115,7 @@ It will fail if there is no open file.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **open**(path: [String](class_string.md#class-string), append: ZipAppend = 0)
+Error **open**(path: String, append: ZipAppend = 0)
 
 Opens a zip file for writing at the given path using the specified write mode.
 
@@ -121,7 +123,7 @@ This must be called before everything else.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **start_file**(path: [String](class_string.md#class-string), permissions: [[UnixPermissionFlags](class_fileaccess.md#enum-fileaccess-unixpermissionflags)] = 420, modified_time: [int](class_int.md#class-int) = 0)
+Error **start_file**(path: String, permissions: BitField[UnixPermissionFlags] = 420, modified_time: int = 0)
 
 Starts writing to a file within the archive. Only one file can be written at the same time. If `modified_time` is set to `0`, current system time is used.
 
@@ -129,7 +131,7 @@ Must be called after open().
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **write_file**(data: [PackedByteArray](class_packedbytearray.md#class-packedbytearray))
+Error **write_file**(data: PackedByteArray)
 
 Write the given `data` to the file.
 

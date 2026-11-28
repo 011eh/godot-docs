@@ -1,6 +1,6 @@
 # RegEx
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 Class for searching text for patterns using regular expressions.
 
@@ -19,7 +19,7 @@ var regex2 = RegEx.create_from_string("\\w-(\\d+)")
 
 The search pattern must be escaped first for GDScript before it is escaped for the expression. For example, `compile("\\d+")` would be read by RegEx as `\d+`. Similarly, `compile("\"(?:\\\\.|[^\"])*\"")` would be read as `"(?:\\.|[^"])*"`. In GDScript, you can also use raw string literals (r-strings). For example, `compile(r'"(?:\\.|[^"])*"')` would be read the same.
 
-Using search(), you can find the pattern within the given text. If a pattern is found, [RegExMatch](class_regexmatch.md#class-regexmatch) is returned and you can retrieve details of the results using methods such as [RegExMatch.get_string()](class_regexmatch.md#class-regexmatch-method-get-string) and [RegExMatch.get_start()](class_regexmatch.md#class-regexmatch-method-get-start).
+Using search(), you can find the pattern within the given text. If a pattern is found, RegExMatch is returned and you can retrieve details of the results using methods such as RegExMatch.get_string() and RegExMatch.get_start().
 
 ```gdscript
 var regex = RegEx.create_from_string("\\w-(\\d+)")
@@ -28,7 +28,7 @@ if result:
     print(result.get_string()) # Prints "n-0123"
 ```
 
-The results of capturing groups `()` can be retrieved by passing the group number to the various methods in [RegExMatch](class_regexmatch.md#class-regexmatch). Group 0 is the default and will always refer to the entire pattern. In the above example, calling `result.get_string(1)` would give you `0123`.
+The results of capturing groups `()` can be retrieved by passing the group number to the various methods in RegExMatch. Group 0 is the default and will always refer to the entire pattern. In the above example, calling `result.get_string(1)` would give you `0123`.
 
 This version of RegEx also supports named capturing groups, and the names can be used to retrieve the results. If two or more groups have the same name, the name would only refer to the first one with a match.
 
@@ -63,81 +63,82 @@ print(results) # Prints ["One", "Two", "Three"]
 
 ## Methods
 
-|                                                                                         | clear()                                                                                                                                                                                                                                    |
-|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Error](class_@globalscope.md#enum-globalscope-error)                                   | compile(pattern: [String](class_string.md#class-string), show_error: [bool](class_bool.md#class-bool) = true)                                                                                                                            |
-| RegEx                                                                   | create_from_string(pattern: [String](class_string.md#class-string), show_error: [bool](class_bool.md#class-bool) = true)                                                                                                      |
-| [int](class_int.md#class-int)                                                           | get_group_count()                                                                                                                                                                                                                |
-| [PackedStringArray](class_packedstringarray.md#class-packedstringarray)                 | get_names()                                                                                                                                                                                                                            |
-| [String](class_string.md#class-string)                                                  | get_pattern()                                                                                                                                                                                                                        |
-| [bool](class_bool.md#class-bool)                                                        | is_valid()                                                                                                                                                                                                                              |
-| [RegExMatch](class_regexmatch.md#class-regexmatch)                                      | search(subject: [String](class_string.md#class-string), offset: [int](class_int.md#class-int) = 0, end: [int](class_int.md#class-int) = -1)                                                                                               |
-| [Array](class_array.md#class-array)[[RegExMatch](class_regexmatch.md#class-regexmatch)] | search_all(subject: [String](class_string.md#class-string), offset: [int](class_int.md#class-int) = 0, end: [int](class_int.md#class-int) = -1)                                                                                       |
-| [String](class_string.md#class-string)                                                  | sub(subject: [String](class_string.md#class-string), replacement: [String](class_string.md#class-string), all: [bool](class_bool.md#class-bool) = false, offset: [int](class_int.md#class-int) = 0, end: [int](class_int.md#class-int) = -1) |
+| | |
+|---|---|
+| void | clear() |
+| Error | compile(pattern: String, show_error: bool = true) |
+| RegEx | create_from_string(pattern: String, show_error: bool = true) static |
+| int | get_group_count() const |
+| PackedStringArray | get_names() const |
+| String | get_pattern() const |
+| bool | is_valid() const |
+| RegExMatch | search(subject: String, offset: int = 0, end: int = -1) const |
+| Array[RegExMatch] | search_all(subject: String, offset: int = 0, end: int = -1) const |
+| String | sub(subject: String, replacement: String, all: bool = false, offset: int = 0, end: int = -1) const |
 
 ---
 
 ## Method Descriptions
 
- **clear**()
+void **clear**()
 
 This method resets the state of the object, as if it was freshly created. Namely, it unassigns the regular expression of this object.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **compile**(pattern: [String](class_string.md#class-string), show_error: [bool](class_bool.md#class-bool) = true)
+Error **compile**(pattern: String, show_error: bool = true)
 
-Compiles and assign the search pattern to use. Returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) if the compilation is successful. If compilation fails, returns [@GlobalScope.FAILED](class_@globalscope.md#class-globalscope-constant-failed) and when `show_error` is `true`, details are printed to standard output.
+Compiles and assign the search pattern to use. Returns @GlobalScope.OK if the compilation is successful. If compilation fails, returns @GlobalScope.FAILED and when `show_error` is `true`, details are printed to standard output.
 
 ---
 
-RegEx **create_from_string**(pattern: [String](class_string.md#class-string), show_error: [bool](class_bool.md#class-bool) = true)
+RegEx **create_from_string**(pattern: String, show_error: bool = true) static
 
 Creates and compiles a new **RegEx** object. See also compile().
 
 ---
 
-[int](class_int.md#class-int) **get_group_count**()
+int **get_group_count**() const
 
 Returns the number of capturing groups in compiled pattern.
 
 ---
 
-[PackedStringArray](class_packedstringarray.md#class-packedstringarray) **get_names**()
+PackedStringArray **get_names**() const
 
 Returns an array of names of named capturing groups in the compiled pattern. They are ordered by appearance.
 
 ---
 
-[String](class_string.md#class-string) **get_pattern**()
+String **get_pattern**() const
 
 Returns the original search pattern that was compiled.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_valid**()
+bool **is_valid**() const
 
 Returns whether this object has a valid search pattern assigned.
 
 ---
 
-[RegExMatch](class_regexmatch.md#class-regexmatch) **search**(subject: [String](class_string.md#class-string), offset: [int](class_int.md#class-int) = 0, end: [int](class_int.md#class-int) = -1)
+RegExMatch **search**(subject: String, offset: int = 0, end: int = -1) const
 
-Searches the text for the compiled pattern. Returns a [RegExMatch](class_regexmatch.md#class-regexmatch) container of the first matching result if found, otherwise `null`.
-
-The region to search within can be specified with `offset` and `end`. This is useful when searching for another match in the same `subject` by calling this method again after a previous success. Note that setting these parameters differs from passing over a shortened string. For example, the start anchor `^` is not affected by `offset`, and the character before `offset` will be checked for the word boundary `\b`.
-
----
-
-[Array](class_array.md#class-array)[[RegExMatch](class_regexmatch.md#class-regexmatch)] **search_all**(subject: [String](class_string.md#class-string), offset: [int](class_int.md#class-int) = 0, end: [int](class_int.md#class-int) = -1)
-
-Searches the text for the compiled pattern. Returns an array of [RegExMatch](class_regexmatch.md#class-regexmatch) containers for each non-overlapping result. If no results were found, an empty array is returned instead.
+Searches the text for the compiled pattern. Returns a RegExMatch container of the first matching result if found, otherwise `null`.
 
 The region to search within can be specified with `offset` and `end`. This is useful when searching for another match in the same `subject` by calling this method again after a previous success. Note that setting these parameters differs from passing over a shortened string. For example, the start anchor `^` is not affected by `offset`, and the character before `offset` will be checked for the word boundary `\b`.
 
 ---
 
-[String](class_string.md#class-string) **sub**(subject: [String](class_string.md#class-string), replacement: [String](class_string.md#class-string), all: [bool](class_bool.md#class-bool) = false, offset: [int](class_int.md#class-int) = 0, end: [int](class_int.md#class-int) = -1)
+Array[RegExMatch] **search_all**(subject: String, offset: int = 0, end: int = -1) const
+
+Searches the text for the compiled pattern. Returns an array of RegExMatch containers for each non-overlapping result. If no results were found, an empty array is returned instead.
+
+The region to search within can be specified with `offset` and `end`. This is useful when searching for another match in the same `subject` by calling this method again after a previous success. Note that setting these parameters differs from passing over a shortened string. For example, the start anchor `^` is not affected by `offset`, and the character before `offset` will be checked for the word boundary `\b`.
+
+---
+
+String **sub**(subject: String, replacement: String, all: bool = false, offset: int = 0, end: int = -1) const
 
 Searches the text for the compiled pattern and replaces it with the specified string. Escapes and backreferences such as `$1` and `$name` are expanded and resolved. By default, only the first instance is replaced, but it can be changed for all instances (global replacement).
 

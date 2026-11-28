@@ -15,7 +15,7 @@ can be found [here on GitHub](https://github.com/godot-jolt/godot-jolt) and in
 Godot's asset library.
 
 To change the 3D physics engine to be Jolt Physics, set
-[Project Settings > Physics > 3D > Physics Engine](../../classes/class_projectsettings.md#class-projectsettings-property-physics-3d-physics-engine)
+Project Settings > Physics > 3D > Physics Engine
 to `Jolt Physics`. Once you've done that, click the **Save & Restart** button.
 When the editor opens again, 3D scenes should now be using Jolt for physics.
 
@@ -44,7 +44,7 @@ default values.
 
 You can, in Godot, omit one of the joint bodies for a two-body joint and effectively
 have "the world" be the other body. However, the node path that you assign your body
-to ([node_a](../../classes/class_joint3d.md#class-joint3d-property-node-a) vs [node_b](../../classes/class_joint3d.md#class-joint3d-property-node-b))
+to (node_a vs node_b)
 is ignored. Godot Physics will always behave as if you
 assigned it to `node_a`, and since `node_a` is also what defines the frame of reference
 for the joint limits, you end up with inverted limits and a potentially strange
@@ -52,7 +52,7 @@ limit shape, especially if your limits allow both linear and angular degrees of
 freedom.
 
 Jolt will behave as if you assigned the body to `node_b` instead, with `node_a`
-representing "the world". There is a project setting called [Physics > Jolt Physics 3D > Joints > World Node](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-joints-world-node)
+representing "the world". There is a project setting called Physics > Jolt Physics 3D > Joints > World Node
 that lets you toggle this behavior, if you need compatibility for an existing project.
 
 ### Collision margins
@@ -73,7 +73,7 @@ shape.
 
 To prevent having to tweak this margin property manually, since its default value
 can be problematic for smaller shapes, the Jolt module exposes a project setting
-called [Physics > Jolt Physics 3D > Collisions > Collision Margin Fraction](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-collisions-collision-margin-fraction)
+called Physics > Jolt Physics 3D > Collisions > Collision Margin Fraction
 which is multiplied with the smallest axis of the shape's AABB to calculate the
 actual margin. The margin property of the shape is then instead used as an upper
 bound.
@@ -94,7 +94,7 @@ the velocity of the body. This means it cannot overshoot but it may take longer 
 resolve the penetration.
 
 The strength of this stabilization can be tweaked using the project setting
-[Physics > Jolt Physics 3D > Simulation > Baumgarte Stabilization Factor](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-simulation-baumgarte-stabilization-factor).
+Physics > Jolt Physics 3D > Simulation > Baumgarte Stabilization Factor.
 Setting this project setting to `0.0` will turn Baumgarte stabilization off.
 Setting it to `1.0` will resolve penetration in 1 simulation step. This is fast
 but often also unstable.
@@ -106,24 +106,24 @@ internal edges of shapes/bodies that result in collision normals that oppose the
 direction of movement.
 
 The first technique, called "active edge detection", marks edges of triangles in
-[ConcavePolygonShape3D](../../classes/class_concavepolygonshape3d.md#class-concavepolygonshape3d) or [HeightMapShape3D](../../classes/class_heightmapshape3d.md#class-heightmapshape3d) as either "active" or "inactive", based on
+ConcavePolygonShape3D or HeightMapShape3D as either "active" or "inactive", based on
 the angle to the neighboring triangle. When a collision happens with an inactive
 edge the collision normal will be replaced with the triangle's normal instead, to
 lessen the effect of ghost collisions.
 
 The angle threshold for this active edge detection is configurable through the
-project setting [Physics >Jolt Physics 3D > Collisions > Active Edge Threshold](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-collisions-active-edge-threshold).
+project setting Physics >Jolt Physics 3D > Collisions > Active Edge Threshold.
 
 The second technique, called "enhanced internal edge removal", instead adds runtime
 checks to detect whether an edge is active or inactive, based on the contact points
 of the two bodies. This has the benefit of applying not only to collisions with
-[ConcavePolygonShape3D](../../classes/class_concavepolygonshape3d.md#class-concavepolygonshape3d) and [HeightMapShape3D](../../classes/class_heightmapshape3d.md#class-heightmapshape3d), but also edges between any shapes within
+ConcavePolygonShape3D and HeightMapShape3D, but also edges between any shapes within
 the same body.
 
 Enhanced internal edge removal can be toggled on and off for the various contexts to
-which it's applied, using the [Physics >Jolt Physics 3D > Simulation > Use Enhanced Internal Edge Removal](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-simulation-use-enhanced-internal-edge-removal),
-project setting, and the similar settings for [queries](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-queries-use-enhanced-internal-edge-removal)
-and [motion queries](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-motion-queries-use-enhanced-internal-edge-removal).
+which it's applied, using the Physics >Jolt Physics 3D > Simulation > Use Enhanced Internal Edge Removal,
+project setting, and the similar settings for queries
+and motion queries.
 
 Note that neither the active edge detection nor enhanced internal edge removal apply
 when dealing with ghost collisions between two different bodies.
@@ -132,59 +132,59 @@ when dealing with ghost collisions between two different bodies.
 
 Jolt uses a stack allocator for temporary allocations within its simulation step.
 This stack allocator requires allocating a set amount of memory up front, which can
-be configured using the [Physics > Jolt Physics 3D > Limits > Temporary Memory Buffer Size](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-limits-temporary-memory-buffer-size)
+be configured using the Physics > Jolt Physics 3D > Limits > Temporary Memory Buffer Size
 project setting.
 
 ### Ray-cast face index
 
-The `face_index` property returned in the results of [intersect_ray()](../../classes/class_physicsdirectspacestate3d.md#class-physicsdirectspacestate3d-method-intersect-ray)
-and RayCast3D will by default always be `-1` with Jolt. The project setting [Physics > Jolt Physics 3D > Queries > Enable Ray Cast Face Index](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-queries-enable-ray-cast-face-index)
+The `face_index` property returned in the results of intersect_ray()
+and RayCast3D will by default always be `-1` with Jolt. The project setting Physics > Jolt Physics 3D > Queries > Enable Ray Cast Face Index
 will enable them.
 
-Note that enabling this setting will increase the memory requirement of [ConcavePolygonShape3D](../../classes/class_concavepolygonshape3d.md#class-concavepolygonshape3d)
+Note that enabling this setting will increase the memory requirement of ConcavePolygonShape3D
 with about 25%.
 
 ### Kinematic RigidBody3D contacts
 
-When using Jolt, a [RigidBody3D](../../classes/class_rigidbody3d.md#class-rigidbody3d) frozen with [FREEZE_MODE_KINEMATIC](../../classes/class_rigidbody3d.md#class-rigidbody3d-constant-freeze-mode-kinematic)
+When using Jolt, a RigidBody3D frozen with FREEZE_MODE_KINEMATIC
 will by default not report contacts from collisions with other static/kinematic
-bodies, for performance reasons, even when setting a non-zero [max_contacts_reported](../../classes/class_rigidbody3d.md#class-rigidbody3d-property-max-contacts-reported).
+bodies, for performance reasons, even when setting a non-zero max_contacts_reported.
 If you have many/large kinematic bodies overlapping with complex static geometry,
-such as [ConcavePolygonShape3D](../../classes/class_concavepolygonshape3d.md#class-concavepolygonshape3d) or [HeightMapShape3D](../../classes/class_heightmapshape3d.md#class-heightmapshape3d), you can
+such as ConcavePolygonShape3D or HeightMapShape3D, you can
 end up wasting a significant amount of CPU performance and memory without realizing
 it.
 
 For this reason this behavior is opt-in through the project setting
-[Physics > Jolt Physics 3D > Simulation > Generate All Kinematic Contacts](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-simulation-generate-all-kinematic-contacts).
+Physics > Jolt Physics 3D > Simulation > Generate All Kinematic Contacts.
 
 ### Contact impulses
 
-Due to limitations internal to Jolt, the contact impulses provided by [PhysicsDirectBodyState3D.get_contact_impulse()](../../classes/class_physicsdirectbodystate3d.md#class-physicsdirectbodystate3d-method-get-contact-impulse)
+Due to limitations internal to Jolt, the contact impulses provided by PhysicsDirectBodyState3D.get_contact_impulse()
 are estimated ahead of time based on things like the contact manifold and velocities
 of the colliding bodies. This means that the reported impulses will only be accurate
 in cases where the two bodies in question are not colliding with any other bodies.
 
 ### Area3D and SoftBody3D
 
-Jolt supports the same type of interactions between [SoftBody3D](../../classes/class_softbody3d.md#class-softbody3d) and
-[Area3D](../../classes/class_area3d.md#class-area3d) as Godot Physics, such as the wind and gravity properties found
-on [Area3D](../../classes/class_area3d.md#class-area3d). Unlike Godot Physics however, Jolt also supports the various
-overlap signals and methods found on [Area3D](../../classes/class_area3d.md#class-area3d), for when a [SoftBody3D](../../classes/class_softbody3d.md#class-softbody3d)
-enters or exits an overlap with it, such as [body_entered](../../classes/class_area3d.md#class-area3d-signal-body-entered).
+Jolt supports the same type of interactions between SoftBody3D and
+Area3D as Godot Physics, such as the wind and gravity properties found
+on Area3D. Unlike Godot Physics however, Jolt also supports the various
+overlap signals and methods found on Area3D, for when a SoftBody3D
+enters or exits an overlap with it, such as body_entered.
 
 To revert back to the behavior of Godot Physics, where no overlap signals are
-emitted, you need to configure the area's [collision_mask](../../classes/class_collisionobject3d.md#class-collisionobject3d-property-collision-mask)
-such that there's no overlap with the soft body's [collision_layer](../../classes/class_collisionobject3d.md#class-collisionobject3d-property-collision-layer).
-You can also filter out any [SoftBody3D](../../classes/class_softbody3d.md#class-softbody3d) in the signal connection yourself.
+emitted, you need to configure the area's collision_mask
+such that there's no overlap with the soft body's collision_layer.
+You can also filter out any SoftBody3D in the signal connection yourself.
 
 ### WorldBoundaryShape3D
 
-[WorldBoundaryShape3D](../../classes/class_worldboundaryshape3d.md#class-worldboundaryshape3d), which is meant to represent an infinite plane, is
+WorldBoundaryShape3D, which is meant to represent an infinite plane, is
 implemented a bit differently in Jolt compared to Godot Physics. Both engines have
 an upper limit for how big the effective size of this plane can be, but this size is
 much smaller when using Jolt, in order to avoid precision issues.
 
-You can configure this size using the [Physics > Jolt Physics 3D > Limits > World Boundary Shape Size](../../classes/class_projectsettings.md#class-projectsettings-property-physics-jolt-physics-3d-limits-world-boundary-shape-size)
+You can configure this size using the Physics > Jolt Physics 3D > Limits > World Boundary Shape Size
 project setting.
 
 ## Notable differences to the Godot Jolt extension
@@ -241,6 +241,6 @@ have not been included in the Jolt module.
 ### Thread safety
 
 Unlike the Godot Jolt extension, the Jolt module does have thread-safety,
-including support for the [Physics > 3D > Run On Separate Thread](../../classes/class_projectsettings.md#class-projectsettings-property-physics-3d-run-on-separate-thread)
+including support for the Physics > 3D > Run On Separate Thread
 project setting. However this has not been tested very thoroughly, so it should be
 considered experimental.

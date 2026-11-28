@@ -1,6 +1,6 @@
 # BoneTwistDisperser3D
 
-**Inherits:** [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d) **<** [Node3D](class_node3d.md#class-node3d) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** SkeletonModifier3D **<** Node3D **<** Node **<** Object
 
 A node that propagates and disperses the child bone's twist to the parent bones.
 
@@ -8,51 +8,53 @@ A node that propagates and disperses the child bone's twist to the parent bones.
 
 This **BoneTwistDisperser3D** allows for smooth twist interpolation between multiple bones by dispersing the end bone's twist to the parents. This only changes the twist without changing the global position of each joint.
 
-This is useful for smoothly twisting bones in combination with [CopyTransformModifier3D](class_copytransformmodifier3d.md#class-copytransformmodifier3d) and IK.
+This is useful for smoothly twisting bones in combination with CopyTransformModifier3D and IK.
 
-**Note:** If an extracted twist is greater than 180 degrees, flipping occurs. This is similar to [ConvertTransformModifier3D](class_converttransformmodifier3d.md#class-converttransformmodifier3d).
+**Note:** If an extracted twist is greater than 180 degrees, flipping occurs. This is similar to ConvertTransformModifier3D.
 
 **Note:** Most methods in this class take an `index` parameter. This parameter specifies which setting list entry to return if the IK has multiple entries (e.g. `settings/<index>/root_bone_name`).
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | mutable_bone_axes   | `true`   |
-|------------------------------------|-------------------------------------------------------------------------------|----------|
-| [int](class_int.md#class-int)      | setting_count           | `0`      |
+| | | |
+|---|---|---|
+| bool | mutable_bone_axes | `true` |
+| int | setting_count | `0` |
 
 ## Methods
 
-|                                                                                    | clear_settings()                                                                                                                                                         |
-|------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Curve](class_curve.md#class-curve)                                                | get_damping_curve(index: [int](class_int.md#class-int))                                                                                                               |
-| DisperseMode                            | get_disperse_mode(index: [int](class_int.md#class-int))                                                                                                               |
-| [int](class_int.md#class-int)                                                      | get_end_bone(index: [int](class_int.md#class-int))                                                                                                                         |
-| [BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection) | get_end_bone_direction(index: [int](class_int.md#class-int))                                                                                                     |
-| [String](class_string.md#class-string)                                             | get_end_bone_name(index: [int](class_int.md#class-int))                                                                                                               |
-| [int](class_int.md#class-int)                                                      | get_joint_bone(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int))                                                                               |
-| [String](class_string.md#class-string)                                             | get_joint_bone_name(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int))                                                                     |
-| [int](class_int.md#class-int)                                                      | get_joint_count(index: [int](class_int.md#class-int))                                                                                                                   |
-| [float](class_float.md#class-float)                                                | get_joint_twist_amount(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int))                                                               |
-| [int](class_int.md#class-int)                                                      | get_reference_bone(index: [int](class_int.md#class-int))                                                                                                             |
-| [String](class_string.md#class-string)                                             | get_reference_bone_name(index: [int](class_int.md#class-int))                                                                                                   |
-| [int](class_int.md#class-int)                                                      | get_root_bone(index: [int](class_int.md#class-int))                                                                                                                       |
-| [String](class_string.md#class-string)                                             | get_root_bone_name(index: [int](class_int.md#class-int))                                                                                                             |
-| [Quaternion](class_quaternion.md#class-quaternion)                                 | get_twist_from(index: [int](class_int.md#class-int))                                                                                                                     |
-| [float](class_float.md#class-float)                                                | get_weight_position(index: [int](class_int.md#class-int))                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                   | is_end_bone_extended(index: [int](class_int.md#class-int))                                                                                                         |
-| [bool](class_bool.md#class-bool)                                                   | is_twist_from_rest(index: [int](class_int.md#class-int))                                                                                                             |
-|                                                                                    | set_damping_curve(index: [int](class_int.md#class-int), curve: [Curve](class_curve.md#class-curve))                                                                   |
-|                                                                                    | set_disperse_mode(index: [int](class_int.md#class-int), disperse_mode: DisperseMode)                                       |
-|                                                                                    | set_end_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                                                                                    |
-|                                                                                    | set_end_bone_direction(index: [int](class_int.md#class-int), bone_direction: [BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection)) |
-|                                                                                    | set_end_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))                                                            |
-|                                                                                    | set_extend_end_bone(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                                                |
-|                                                                                    | set_joint_twist_amount(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int), twist_amount: [float](class_float.md#class-float))            |
-|                                                                                    | set_root_bone(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))                                                                                  |
-|                                                                                    | set_root_bone_name(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))                                                          |
-|                                                                                    | set_twist_from(index: [int](class_int.md#class-int), from: [Quaternion](class_quaternion.md#class-quaternion))                                                           |
-|                                                                                    | set_twist_from_rest(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                                                |
-|                                                                                    | set_weight_position(index: [int](class_int.md#class-int), weight_position: [float](class_float.md#class-float))                                                     |
+| | |
+|---|---|
+| void | clear_settings() |
+| Curve | get_damping_curve(index: int) const |
+| DisperseMode | get_disperse_mode(index: int) const |
+| int | get_end_bone(index: int) const |
+| BoneDirection | get_end_bone_direction(index: int) const |
+| String | get_end_bone_name(index: int) const |
+| int | get_joint_bone(index: int, joint: int) const |
+| String | get_joint_bone_name(index: int, joint: int) const |
+| int | get_joint_count(index: int) const |
+| float | get_joint_twist_amount(index: int, joint: int) const |
+| int | get_reference_bone(index: int) const |
+| String | get_reference_bone_name(index: int) const |
+| int | get_root_bone(index: int) const |
+| String | get_root_bone_name(index: int) const |
+| Quaternion | get_twist_from(index: int) const |
+| float | get_weight_position(index: int) const |
+| bool | is_end_bone_extended(index: int) const |
+| bool | is_twist_from_rest(index: int) const |
+| void | set_damping_curve(index: int, curve: Curve) |
+| void | set_disperse_mode(index: int, disperse_mode: DisperseMode) |
+| void | set_end_bone(index: int, bone: int) |
+| void | set_end_bone_direction(index: int, bone_direction: BoneDirection) |
+| void | set_end_bone_name(index: int, bone_name: String) |
+| void | set_extend_end_bone(index: int, enabled: bool) |
+| void | set_joint_twist_amount(index: int, joint: int, twist_amount: float) |
+| void | set_root_bone(index: int, bone: int) |
+| void | set_root_bone_name(index: int, bone_name: String) |
+| void | set_twist_from(index: int, from: Quaternion) |
+| void | set_twist_from_rest(index: int, enabled: bool) |
+| void | set_weight_position(index: int, weight_position: float) |
 
 ---
 
@@ -78,10 +80,10 @@ When is_end_bone_extended() is `false`, a child of the reference bone exists sol
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **mutable_bone_axes** = `true`
+bool **mutable_bone_axes** = `true`
 
--  **set_mutable_bone_axes**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **are_bone_axes_mutable**()
+- void **set_mutable_bone_axes**(value: bool)
+- bool **are_bone_axes_mutable**()
 
 If `true`, the solver retrieves the bone axis from the bone pose every frame.
 
@@ -89,10 +91,10 @@ If `false`, the solver retrieves the bone axis from the bone rest and caches it.
 
 ---
 
-[int](class_int.md#class-int) **setting_count** = `0`
+int **setting_count** = `0`
 
--  **set_setting_count**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_setting_count**()
+- void **set_setting_count**(value: int)
+- int **get_setting_count**()
 
 The number of settings.
 
@@ -100,67 +102,67 @@ The number of settings.
 
 ## Method Descriptions
 
- **clear_settings**()
+void **clear_settings**()
 
 Clears all settings.
 
 ---
 
-[Curve](class_curve.md#class-curve) **get_damping_curve**(index: [int](class_int.md#class-int))
+Curve **get_damping_curve**(index: int) const
 
 Returns the damping curve when get_disperse_mode() is DISPERSE_MODE_CUSTOM.
 
 ---
 
-DisperseMode **get_disperse_mode**(index: [int](class_int.md#class-int))
+DisperseMode **get_disperse_mode**(index: int) const
 
 Returns whether to use automatic amount assignment or to allow manual assignment.
 
 ---
 
-[int](class_int.md#class-int) **get_end_bone**(index: [int](class_int.md#class-int))
+int **get_end_bone**(index: int) const
 
 Returns the end bone index of the bone chain.
 
 ---
 
-[BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection) **get_end_bone_direction**(index: [int](class_int.md#class-int))
+BoneDirection **get_end_bone_direction**(index: int) const
 
 Returns the tail direction of the end bone of the bone chain when is_end_bone_extended() is `true`.
 
 ---
 
-[String](class_string.md#class-string) **get_end_bone_name**(index: [int](class_int.md#class-int))
+String **get_end_bone_name**(index: int) const
 
 Returns the end bone name of the bone chain.
 
 ---
 
-[int](class_int.md#class-int) **get_joint_bone**(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int))
+int **get_joint_bone**(index: int, joint: int) const
 
 Returns the bone index at `joint` in the bone chain's joint list.
 
 ---
 
-[String](class_string.md#class-string) **get_joint_bone_name**(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int))
+String **get_joint_bone_name**(index: int, joint: int) const
 
 Returns the bone name at `joint` in the bone chain's joint list.
 
 ---
 
-[int](class_int.md#class-int) **get_joint_count**(index: [int](class_int.md#class-int))
+int **get_joint_count**(index: int) const
 
 Returns the joint count of the bone chain's joint list.
 
 ---
 
-[float](class_float.md#class-float) **get_joint_twist_amount**(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int))
+float **get_joint_twist_amount**(index: int, joint: int) const
 
 Returns the twist amount at `joint` in the bone chain's joint list when get_disperse_mode() is DISPERSE_MODE_CUSTOM.
 
 ---
 
-[int](class_int.md#class-int) **get_reference_bone**(index: [int](class_int.md#class-int))
+int **get_reference_bone**(index: int) const
 
 Returns the reference bone to extract twist of the setting at `index`.
 
@@ -168,7 +170,7 @@ This bone is either the end of the chain or its parent, depending on is_end_bone
 
 ---
 
-[String](class_string.md#class-string) **get_reference_bone_name**(index: [int](class_int.md#class-int))
+String **get_reference_bone_name**(index: int) const
 
 Returns the reference bone name to extract twist of the setting at `index`.
 
@@ -176,67 +178,67 @@ This bone is either the end of the chain or its parent, depending on is_end_bone
 
 ---
 
-[int](class_int.md#class-int) **get_root_bone**(index: [int](class_int.md#class-int))
+int **get_root_bone**(index: int) const
 
 Returns the root bone index of the bone chain.
 
 ---
 
-[String](class_string.md#class-string) **get_root_bone_name**(index: [int](class_int.md#class-int))
+String **get_root_bone_name**(index: int) const
 
 Returns the root bone name of the bone chain.
 
 ---
 
-[Quaternion](class_quaternion.md#class-quaternion) **get_twist_from**(index: [int](class_int.md#class-int))
+Quaternion **get_twist_from**(index: int) const
 
 Returns the rotation to an arbitrary state before twisting for the current bone pose to extract the twist when is_twist_from_rest() is `false`.
 
 ---
 
-[float](class_float.md#class-float) **get_weight_position**(index: [int](class_int.md#class-int))
+float **get_weight_position**(index: int) const
 
 Returns the position at which to divide the segment between joints for weight assignment when get_disperse_mode() is DISPERSE_MODE_WEIGHTED.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_end_bone_extended**(index: [int](class_int.md#class-int))
+bool **is_end_bone_extended**(index: int) const
 
 Returns `true` if the end bone is extended to have a tail.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_twist_from_rest**(index: [int](class_int.md#class-int))
+bool **is_twist_from_rest**(index: int) const
 
 Returns `true` if extracting the twist amount from the difference between the bone rest and the current bone pose.
 
 ---
 
- **set_damping_curve**(index: [int](class_int.md#class-int), curve: [Curve](class_curve.md#class-curve))
+void **set_damping_curve**(index: int, curve: Curve)
 
 Sets the damping curve when get_disperse_mode() is DISPERSE_MODE_CUSTOM.
 
 ---
 
- **set_disperse_mode**(index: [int](class_int.md#class-int), disperse_mode: DisperseMode)
+void **set_disperse_mode**(index: int, disperse_mode: DisperseMode)
 
 Sets whether to use automatic amount assignment or to allow manual assignment.
 
 ---
 
- **set_end_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_end_bone**(index: int, bone: int)
 
 Sets the end bone index of the bone chain.
 
 ---
 
- **set_end_bone_direction**(index: [int](class_int.md#class-int), bone_direction: [BoneDirection](class_skeletonmodifier3d.md#enum-skeletonmodifier3d-bonedirection))
+void **set_end_bone_direction**(index: int, bone_direction: BoneDirection)
 
 Sets the end bone tail direction of the bone chain when is_end_bone_extended() is `true`.
 
 ---
 
- **set_end_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_end_bone_name**(index: int, bone_name: String)
 
 Sets the end bone name of the bone chain.
 
@@ -244,7 +246,7 @@ Sets the end bone name of the bone chain.
 
 ---
 
- **set_extend_end_bone**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_extend_end_bone**(index: int, enabled: bool)
 
 If `enabled` is `true`, the end bone is extended to have a tail.
 
@@ -252,33 +254,33 @@ If `enabled` is `false`, get_reference_bone() becomes a parent of the end bone a
 
 ---
 
- **set_joint_twist_amount**(index: [int](class_int.md#class-int), joint: [int](class_int.md#class-int), twist_amount: [float](class_float.md#class-float))
+void **set_joint_twist_amount**(index: int, joint: int, twist_amount: float)
 
 Sets the twist amount at `joint` in the bone chain's joint list when get_disperse_mode() is DISPERSE_MODE_CUSTOM.
 
 ---
 
- **set_root_bone**(index: [int](class_int.md#class-int), bone: [int](class_int.md#class-int))
+void **set_root_bone**(index: int, bone: int)
 
 Sets the root bone index of the bone chain.
 
 ---
 
- **set_root_bone_name**(index: [int](class_int.md#class-int), bone_name: [String](class_string.md#class-string))
+void **set_root_bone_name**(index: int, bone_name: String)
 
 Sets the root bone name of the bone chain.
 
 ---
 
- **set_twist_from**(index: [int](class_int.md#class-int), from: [Quaternion](class_quaternion.md#class-quaternion))
+void **set_twist_from**(index: int, from: Quaternion)
 
 Sets the rotation to an arbitrary state before twisting for the current bone pose to extract the twist when is_twist_from_rest() is `false`.
 
-In other words, by calling set_twist_from() by [SkeletonModifier3D.modification_processed](class_skeletonmodifier3d.md#class-skeletonmodifier3d-signal-modification-processed) of a specific [SkeletonModifier3D](class_skeletonmodifier3d.md#class-skeletonmodifier3d), you can extract only the twists generated by modifiers processed after that but before this **BoneTwistDisperser3D**.
+In other words, by calling set_twist_from() by SkeletonModifier3D.modification_processed of a specific SkeletonModifier3D, you can extract only the twists generated by modifiers processed after that but before this **BoneTwistDisperser3D**.
 
 ---
 
- **set_twist_from_rest**(index: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_twist_from_rest**(index: int, enabled: bool)
 
 If `enabled` is `true`, it extracts the twist amount from the difference between the bone rest and the current bone pose.
 
@@ -286,7 +288,7 @@ If `enabled` is `false`, it extracts the twist amount from the difference betwee
 
 ---
 
- **set_weight_position**(index: [int](class_int.md#class-int), weight_position: [float](class_float.md#class-float))
+void **set_weight_position**(index: int, weight_position: float)
 
 Sets the position at which to divide the segment between joints for weight assignment when get_disperse_mode() is DISPERSE_MODE_WEIGHTED.
 

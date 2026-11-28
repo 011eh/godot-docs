@@ -1,8 +1,8 @@
 # GDScript exported properties
 
 In Godot, class members can be exported. This means their value gets saved along
-with the resource (such as the [scene](../../../classes/class_packedscene.md#class-packedscene)) they're
-attached to, and get transferred over when using [RPCs](../../networking/high_level_multiplayer.md#doc-high-level-multiplayer-rpcs).
+with the resource (such as the scene) they're
+attached to, and get transferred over when using [RPCs](../../networking/high_level_multiplayer.md).
 They will also be available for editing in the property editor. Exporting is done by using
 the `@export` annotation.
 
@@ -19,12 +19,12 @@ in the variable. Some of the export annotations have a specific type and don't n
 One of the fundamental benefits of exporting member variables is to have
 them visible and editable in the editor. This way, artists and game designers
 can modify values that later influence how the program runs. For this, a
-special export syntax is provided. Additionally, [documentation comments](gdscript_documentation_comments.md#doc-gdscript-documentation-comments) can be
+special export syntax is provided. Additionally, [documentation comments](gdscript_documentation_comments.md) can be
 used for tooltip descriptions, visible on mouse over.
 
 #### NOTE
 Exporting properties can also be done in other languages such as C#.
-The syntax varies depending on the language. See [C# exported properties](../c_sharp/c_sharp_exports.md#doc-c-sharp-exports)
+The syntax varies depending on the language. See [C# exported properties](../c_sharp/c_sharp_exports.md)
 for information on C# exports.
 
 ## Basic use
@@ -51,12 +51,12 @@ Resources and nodes can be exported.
 
 Even if a script is not executed in the editor, exported properties
 can still be edited. However, getters and setters will only be used
-if the script is in [Tool mode](gdscript_basics.md#doc-gdscript-tool-mode).
+if the script is in [Tool mode](gdscript_basics.md).
 
 ## Grouping exports
 
 It is possible to group your exported properties inside the Inspector
-with the [@export_group](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-group)
+with the @export_group
 annotation. Every exported property after this annotation will be added to
 the group. Start a new group or use `@export_group("")` to break out.
 
@@ -68,7 +68,7 @@ the group. Start a new group or use `@export_group("")` to break out.
 The second argument of the annotation can be used to only group properties
 with the specified prefix.
 
-Groups cannot be nested, use [@export_subgroup](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-subgroup)
+Groups cannot be nested, use @export_subgroup
 to create subgroups within a group.
 
 ```gdscript
@@ -78,7 +78,7 @@ to create subgroups within a group.
 ```
 
 You can also change the name of your main category, or create additional
-categories in the property list with the [@export_category](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-category)
+categories in the property list with the @export_category
 annotation.
 
 ```gdscript
@@ -97,19 +97,19 @@ when creating projects for public use.
 
 ## Strings as paths
 
-String as a path to a file. See [@export_file](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-file).
+String as a path to a file. See @export_file.
 
 ```gdscript
 @export_file var f
 ```
 
-String as a path to a directory. See [@export_dir](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-dir).
+String as a path to a directory. See @export_dir.
 
 ```gdscript
 @export_dir var f
 ```
 
-String as a path to a file, custom filter provided as hint. See again [@export_file](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-file).
+String as a path to a file, custom filter provided as hint. See again @export_file.
 
 ```gdscript
 @export_file("*.txt") var f
@@ -118,20 +118,20 @@ String as a path to a file, custom filter provided as hint. See again [@export_f
 Using paths in the global filesystem is also possible,
 but only in scripts in tool mode.
 
-String as a path to a PNG file in the global filesystem. See [@export_global_file](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-global-file).
+String as a path to a PNG file in the global filesystem. See @export_global_file.
 
 ```gdscript
 @export_global_file("*.png") var tool_image
 ```
 
-String as a path to a directory in the global filesystem. See [@export_global_dir](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-global-dir).
+String as a path to a directory in the global filesystem. See @export_global_dir.
 
 ```gdscript
 @export_global_dir var tool_dir
 ```
 
 The multiline annotation tells the editor to show a large input
-field for editing over multiple lines. See [@export_multiline](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-multiline).
+field for editing over multiple lines. See @export_multiline.
 
 ```gdscript
 @export_multiline var text
@@ -169,7 +169,7 @@ that can manually be entered.
 
 ## Limiting editor input ranges
 
-See [@export_range](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-range) for all of the following.
+See @export_range for all of the following.
 
 Allow integer values from 0 to 20.
 
@@ -268,14 +268,16 @@ Results in:
 
 ![Linked Vector2i property with the "px" suffix](img/gdscript_exports_linked_vector.webp)
 
-[This hint](../../../classes/class_@globalscope.md#class-globalscope-constant-property-hint-link) is effective
+*Linked Vector2i property with the "px" suffix*
+
+This hint is effective
 on Vector2, Vector2i, Vector3, Vector3i, Vector4, and Vector4i. It can be used
 at the same time as a property suffix, as seen in the example above.
 
 ## Floats with easing hint
 
 Display a visual representation of the `ease()` function
-when editing. See [@export_exp_easing](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-exp-easing).
+when editing. See @export_exp_easing.
 
 ```gdscript
 @export_exp_easing var transition_speed
@@ -289,7 +291,7 @@ Regular color given as red-green-blue-alpha value.
 @export var col: Color
 ```
 
-Color given as red-green-blue value (alpha will always be 1). See [@export_color_no_alpha](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-color-no-alpha).
+Color given as red-green-blue value (alpha will always be 1). See @export_color_no_alpha.
 
 ```gdscript
 @export_color_no_alpha var col: Color
@@ -317,7 +319,7 @@ var node = get_node(node_path)
 ```
 
 If you want to limit the types of nodes for NodePaths, you can use the
-[@export_node_path](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-node-path)
+@export_node_path
 annotation:
 
 ```gdscript
@@ -345,18 +347,18 @@ The drop-down menu will be limited to AnimationNode and all
 its derived classes.
 
 #### NOTE
-Using `@export` variables for [Resource](../../../classes/class_resource.md#class-resource) objects
+Using `@export` variables for Resource objects
 makes them a dependency of the instance, meaning that all the resources
 referenced by `@export` variables are loaded when the scene
 containing the script is loaded. If you want to reference a
-[Resource](../../../classes/class_resource.md#class-resource) object but load it manually when you need
+Resource object but load it manually when you need
 it (which, for example, is often the case for
-[PackedScenes](../../../classes/class_packedscene.md#class-packedscene) containing a whole level), use
+PackedScenes containing a whole level), use
 `@export_file` or `@export_file_path` instead.
 
 ## Exporting bit flags
 
-See [@export_flags](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-flags).
+See @export_flags.
 
 Integers used as bit flags can store multiple `true`/`false` (boolean)
 values in one property. By using the `@export_flags` annotation, they
@@ -403,7 +405,7 @@ If in doubt, use boolean variables instead.
 
 ## Exporting enums
 
-See [@export_enum](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-enum).
+See @export_enum.
 
 Properties can be exported with a type hint referencing an enum to limit their values
 to the values of the enumeration. The editor will create a widget in the Inspector, enumerating
@@ -415,7 +417,7 @@ enum NamedEnum {THING_1, THING_2, ANOTHER_THING = -1}
 ```
 
 Integer and string properties can also be limited to a specific list of values using
-the [@export_enum](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-enum) annotation.
+the @export_enum annotation.
 The editor will create a widget in the Inspector, enumerating the following as Warrior,
 Magician, Thief. The value will be stored as an integer, corresponding to the index
 of the selected option (i.e. `0`, `1`,  or `2`).
@@ -498,20 +500,20 @@ Other export variants can also be used when exporting arrays:
 
 ## `@export_storage`
 
-See [@export_storage](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-storage).
+See @export_storage.
 
 By default, exporting a property has two effects:
 
-1. makes the property stored in the scene/resource file ([PROPERTY_USAGE_STORAGE](../../../classes/class_@globalscope.md#class-globalscope-constant-property-usage-storage));
-2. adds a field to the Inspector ([PROPERTY_USAGE_EDITOR](../../../classes/class_@globalscope.md#class-globalscope-constant-property-usage-editor)).
+1. makes the property stored in the scene/resource file (PROPERTY_USAGE_STORAGE);
+2. adds a field to the Inspector (PROPERTY_USAGE_EDITOR).
 
 However, sometimes you may want to make a property serializable, but not display it
 in the editor to prevent unintentional changes and cluttering the interface.
 
-To do this you can use [@export_storage](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-storage).
-This can be useful for [@tool](../../../classes/class_@gdscript.md#class-gdscript-annotation-tool) scripts.
-Also the property value is copied when [Resource.duplicate()](../../../classes/class_resource.md#class-resource-method-duplicate)
-or [Node.duplicate()](../../../classes/class_node.md#class-node-method-duplicate) is called, unlike non-exported variables.
+To do this you can use @export_storage.
+This can be useful for @tool scripts.
+Also the property value is copied when Resource.duplicate()
+or Node.duplicate() is called, unlike non-exported variables.
 
 ```gdscript
 var a # Not stored in the file, not displayed in the editor.
@@ -536,7 +538,7 @@ For example, this exposes the `altitude` property with no range limits but an
 The above is normally not feasible with the standard `@export_range` syntax,
 since it requires defining a range.
 
-See the [class reference](../../../classes/class_@gdscript.md#class-gdscript-annotation-export-custom)
+See the class reference
 for a list of parameters and their allowed values.
 
 #### WARNING
@@ -577,21 +579,21 @@ func hello():
 ## Setting exported variables from a tool script
 
 When changing an exported variable's value from a script in
-[Tool mode](gdscript_basics.md#doc-gdscript-tool-mode), the value in the inspector won't be updated
+[Tool mode](gdscript_basics.md), the value in the inspector won't be updated
 automatically. To update it, call
-[notify_property_list_changed()](../../../classes/class_object.md#class-object-method-notify-property-list-changed)
+notify_property_list_changed()
 after setting the exported variable's value.
 
 ## Reading an exported variable's value early on
 
-If you read an exported variable's value in [\_init()](../../../classes/class_object.md#class-object-private-method-init),
+If you read an exported variable's value in \_init(),
 it will return the default value specified in the export annotation instead of the value
 that was set in the inspector. This is because assigning values from the saved scene/resource
 file occurs *after* object initialization; until then, the default value is used.
 
 To get the value that was set in the inspector (and therefore saved in the scene/resource file),
 you need to read it *after* the object is constructed, such as in
-[Node._ready()](../../../classes/class_node.md#class-node-private-method-ready). You can also read the value
+Node._ready(). You can also read the value
 in a setter that's defined on the exported property, which is useful in
 custom resources where `_ready()` is not available:
 
@@ -621,14 +623,14 @@ common exporting features which can be implemented with a low-level API.
 
 Before reading further, you should get familiar with the way properties are
 handled and how they can be customized with
-[\_set()](../../../classes/class_object.md#class-object-private-method-set),
-[\_get()](../../../classes/class_object.md#class-object-private-method-get), and
-[\_get_property_list()](../../../classes/class_object.md#class-object-private-method-get-property-list) methods as
-described in [Accessing data or logic from an object](../../best_practices/godot_interfaces.md#doc-accessing-data-or-logic-from-object).
+\_set(),
+\_get(), and
+\_get_property_list() methods as
+described in [Accessing data or logic from an object](../../best_practices/godot_interfaces.md).
 
 #### SEE ALSO
 For binding properties using the above methods in C++, see
-[Binding properties using \_set/_get/_get_property_list](../../../engine_details/architecture/object_class.md#doc-binding-properties-using-set-get-property-list).
+[Binding properties using \_set/_get/_get_property_list](../../../engine_details/architecture/object_class.md).
 
 #### WARNING
 The script must operate in the `@tool` mode so the above methods

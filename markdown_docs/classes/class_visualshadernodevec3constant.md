@@ -1,25 +1,26 @@
 # VisualShaderNodeVec3Constant
 
-**Inherits:** [VisualShaderNodeConstant](class_visualshadernodeconstant.md#class-visualshadernodeconstant) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeConstant **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-A [Vector3](class_vector3.md#class-vector3) constant to be used within the visual shader graph.
+A Vector3 constant to be used within the visual shader graph.
 
 ## Description
 
-A constant [Vector3](class_vector3.md#class-vector3), which can be used as an input node.
+A constant Vector3, which can be used as an input node.
 
 ## Properties
 
-| [Vector3](class_vector3.md#class-vector3)   | constant   | `Vector3(0, 0, 0)`   |
-|---------------------------------------------|---------------------------------------------------------------------|----------------------|
+| | | |
+|---|---|---|
+| Vector3 | constant | `Vector3(0, 0, 0)` |
 
 ---
 
 ## Property Descriptions
 
-[Vector3](class_vector3.md#class-vector3) **constant** = `Vector3(0, 0, 0)`
+Vector3 **constant** = `Vector3(0, 0, 0)`
 
--  **set_constant**(value: [Vector3](class_vector3.md#class-vector3))
-- [Vector3](class_vector3.md#class-vector3) **get_constant**()
+- void **set_constant**(value: Vector3)
+- Vector3 **get_constant**()
 
-A [Vector3](class_vector3.md#class-vector3) constant which represents the state of this node.
+A Vector3 constant which represents the state of this node.

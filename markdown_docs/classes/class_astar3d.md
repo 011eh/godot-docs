@@ -1,6 +1,6 @@
 # AStar3D
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
 An implementation of A\* for finding the shortest path between two vertices on a connected graph in 3D space.
 
@@ -62,47 +62,49 @@ If the default \_estimate_cost() and \_compute_cost() methods are used, or if th
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)   | neighbor_filter_enabled   | `false`   |
-|------------------------------------|------------------------------------------------------------------------------|-----------|
+| | | |
+|---|---|---|
+| bool | neighbor_filter_enabled | `false` |
 
 ## Methods
 
-| [float](class_float.md#class-float)                                        | \_compute_cost(from_id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int))                                                          |
-|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [float](class_float.md#class-float)                                        | \_estimate_cost(from_id: [int](class_int.md#class-int), end_id: [int](class_int.md#class-int))                                                       |
-| [bool](class_bool.md#class-bool)                                           | \_filter_neighbor(from_id: [int](class_int.md#class-int), neighbor_id: [int](class_int.md#class-int))                                              |
-|                                                                            | add_point(id: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3), weight_scale: [float](class_float.md#class-float) = 1.0)       |
-| [bool](class_bool.md#class-bool)                                           | are_points_connected(id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), bidirectional: [bool](class_bool.md#class-bool) = true) |
-|                                                                            | clear()                                                                                                                                                              |
-|                                                                            | connect_points(id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), bidirectional: [bool](class_bool.md#class-bool) = true)             |
-|                                                                            | disconnect_points(id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), bidirectional: [bool](class_bool.md#class-bool) = true)       |
-| [int](class_int.md#class-int)                                              | get_available_point_id()                                                                                                                            |
-| [int](class_int.md#class-int)                                              | get_closest_point(to_position: [Vector3](class_vector3.md#class-vector3), include_disabled: [bool](class_bool.md#class-bool) = false)                    |
-| [Vector3](class_vector3.md#class-vector3)                                  | get_closest_position_in_segment(to_position: [Vector3](class_vector3.md#class-vector3))                                                    |
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array)       | get_id_path(from_id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), allow_partial_path: [bool](class_bool.md#class-bool) = false)        |
-| [int](class_int.md#class-int)                                              | get_point_capacity()                                                                                                                                    |
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array)       | get_point_connections(id: [int](class_int.md#class-int))                                                                                             |
-| [int](class_int.md#class-int)                                              | get_point_count()                                                                                                                                          |
-| [PackedInt64Array](class_packedint64array.md#class-packedint64array)       | get_point_ids()                                                                                                                                              |
-| [PackedVector3Array](class_packedvector3array.md#class-packedvector3array) | get_point_path(from_id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), allow_partial_path: [bool](class_bool.md#class-bool) = false)  |
-| [Vector3](class_vector3.md#class-vector3)                                  | get_point_position(id: [int](class_int.md#class-int))                                                                                                   |
-| [float](class_float.md#class-float)                                        | get_point_weight_scale(id: [int](class_int.md#class-int))                                                                                           |
-| [bool](class_bool.md#class-bool)                                           | has_point(id: [int](class_int.md#class-int))                                                                                                                     |
-| [bool](class_bool.md#class-bool)                                           | is_point_disabled(id: [int](class_int.md#class-int))                                                                                                     |
-|                                                                            | remove_point(id: [int](class_int.md#class-int))                                                                                                               |
-|                                                                            | reserve_space(num_nodes: [int](class_int.md#class-int))                                                                                                      |
-|                                                                            | set_point_disabled(id: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool) = true)                                                |
-|                                                                            | set_point_position(id: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))                                              |
-|                                                                            | set_point_weight_scale(id: [int](class_int.md#class-int), weight_scale: [float](class_float.md#class-float))                                        |
+| | |
+|---|---|
+| float | \_compute_cost(from_id: int, to_id: int) virtual const |
+| float | \_estimate_cost(from_id: int, end_id: int) virtual const |
+| bool | \_filter_neighbor(from_id: int, neighbor_id: int) virtual const |
+| void | add_point(id: int, position: Vector3, weight_scale: float = 1.0) |
+| bool | are_points_connected(id: int, to_id: int, bidirectional: bool = true) const |
+| void | clear() |
+| void | connect_points(id: int, to_id: int, bidirectional: bool = true) |
+| void | disconnect_points(id: int, to_id: int, bidirectional: bool = true) |
+| int | get_available_point_id() const |
+| int | get_closest_point(to_position: Vector3, include_disabled: bool = false) const |
+| Vector3 | get_closest_position_in_segment(to_position: Vector3) const |
+| PackedInt64Array | get_id_path(from_id: int, to_id: int, allow_partial_path: bool = false) |
+| int | get_point_capacity() const |
+| PackedInt64Array | get_point_connections(id: int) |
+| int | get_point_count() const |
+| PackedInt64Array | get_point_ids() |
+| PackedVector3Array | get_point_path(from_id: int, to_id: int, allow_partial_path: bool = false) |
+| Vector3 | get_point_position(id: int) const |
+| float | get_point_weight_scale(id: int) const |
+| bool | has_point(id: int) const |
+| bool | is_point_disabled(id: int) const |
+| void | remove_point(id: int) |
+| void | reserve_space(num_nodes: int) |
+| void | set_point_disabled(id: int, disabled: bool = true) |
+| void | set_point_position(id: int, position: Vector3) |
+| void | set_point_weight_scale(id: int, weight_scale: float) |
 
 ---
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **neighbor_filter_enabled** = `false`
+bool **neighbor_filter_enabled** = `false`
 
--  **set_neighbor_filter_enabled**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_neighbor_filter_enabled**()
+- void **set_neighbor_filter_enabled**(value: bool)
+- bool **is_neighbor_filter_enabled**()
 
 If `true` enables the filtering of neighbors via \_filter_neighbor().
 
@@ -110,7 +112,7 @@ If `true` enables the filtering of neighbors via \_filter_neighbor().
 
 ## Method Descriptions
 
-[float](class_float.md#class-float) **\_compute_cost**(from_id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int))
+float **\_compute_cost**(from_id: int, to_id: int) virtual const
 
 Called when computing the cost between two connected points.
 
@@ -118,7 +120,7 @@ Note that this function is hidden in the default **AStar3D** class.
 
 ---
 
-[float](class_float.md#class-float) **\_estimate_cost**(from_id: [int](class_int.md#class-int), end_id: [int](class_int.md#class-int))
+float **\_estimate_cost**(from_id: int, end_id: int) virtual const
 
 Called when estimating the cost between a point and the path's ending point.
 
@@ -126,7 +128,7 @@ Note that this function is hidden in the default **AStar3D** class.
 
 ---
 
-[bool](class_bool.md#class-bool) **\_filter_neighbor**(from_id: [int](class_int.md#class-int), neighbor_id: [int](class_int.md#class-int))
+bool **\_filter_neighbor**(from_id: int, neighbor_id: int) virtual const
 
 Called when neighboring point enters processing and if neighbor_filter_enabled is `true`. If `true` is returned the point will not be processed.
 
@@ -134,7 +136,7 @@ Note that this function is hidden in the default **AStar3D** class.
 
 ---
 
- **add_point**(id: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3), weight_scale: [float](class_float.md#class-float) = 1.0)
+void **add_point**(id: int, position: Vector3, weight_scale: float = 1.0)
 
 Adds a new point at the given position with the given identifier. The `id` must be 0 or larger, and the `weight_scale` must be 0.0 or greater.
 
@@ -158,19 +160,19 @@ If there already exists a point for the given `id`, its position and weight scal
 
 ---
 
-[bool](class_bool.md#class-bool) **are_points_connected**(id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), bidirectional: [bool](class_bool.md#class-bool) = true)
+bool **are_points_connected**(id: int, to_id: int, bidirectional: bool = true) const
 
 Returns whether the two given points are directly connected by a segment. If `bidirectional` is `false`, returns whether movement from `id` to `to_id` is possible through this segment.
 
 ---
 
- **clear**()
+void **clear**()
 
 Clears all the points and segments.
 
 ---
 
- **connect_points**(id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), bidirectional: [bool](class_bool.md#class-bool) = true)
+void **connect_points**(id: int, to_id: int, bidirectional: bool = true)
 
 Creates a segment between the given points. If `bidirectional` is `false`, only movement from `id` to `to_id` is allowed, not the reverse direction.
 
@@ -194,19 +196,19 @@ astar.ConnectPoints(1, 2, false);
 
 ---
 
- **disconnect_points**(id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), bidirectional: [bool](class_bool.md#class-bool) = true)
+void **disconnect_points**(id: int, to_id: int, bidirectional: bool = true)
 
 Deletes the segment between the given points. If `bidirectional` is `false`, only movement from `id` to `to_id` is prevented, and a unidirectional segment possibly remains.
 
 ---
 
-[int](class_int.md#class-int) **get_available_point_id**()
+int **get_available_point_id**() const
 
 Returns the next available point ID with no point associated to it.
 
 ---
 
-[int](class_int.md#class-int) **get_closest_point**(to_position: [Vector3](class_vector3.md#class-vector3), include_disabled: [bool](class_bool.md#class-bool) = false)
+int **get_closest_point**(to_position: Vector3, include_disabled: bool = false) const
 
 Returns the ID of the closest point to `to_position`, optionally taking disabled points into account. Returns `-1` if there are no points in the points pool.
 
@@ -214,7 +216,7 @@ Returns the ID of the closest point to `to_position`, optionally taking disabled
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_closest_position_in_segment**(to_position: [Vector3](class_vector3.md#class-vector3))
+Vector3 **get_closest_position_in_segment**(to_position: Vector3) const
 
 Returns the closest position to `to_position` that resides inside a segment between two connected points.
 
@@ -242,7 +244,7 @@ The result is in the segment that goes from `y = 0` to `y = 5`. It's the closest
 
 ---
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **get_id_path**(from_id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), allow_partial_path: [bool](class_bool.md#class-bool) = false)
+PackedInt64Array **get_id_path**(from_id: int, to_id: int, allow_partial_path: bool = false)
 
 Returns an array with the IDs of the points that form the path found by AStar3D between the given points. The array is ordered from the starting point to the ending point of the path.
 
@@ -288,13 +290,13 @@ If you change the 2nd point's weight to 3, then the result will be `[1, 4, 3]` i
 
 ---
 
-[int](class_int.md#class-int) **get_point_capacity**()
+int **get_point_capacity**() const
 
 Returns the capacity of the structure backing the points, useful in conjunction with reserve_space().
 
 ---
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **get_point_connections**(id: [int](class_int.md#class-int))
+PackedInt64Array **get_point_connections**(id: int)
 
 Returns an array with the IDs of the points that form the connection with the given point.
 
@@ -329,19 +331,19 @@ long[] neighbors = astar.GetPointConnections(1); // Returns [2, 3]
 
 ---
 
-[int](class_int.md#class-int) **get_point_count**()
+int **get_point_count**() const
 
 Returns the number of points currently in the points pool.
 
 ---
 
-[PackedInt64Array](class_packedint64array.md#class-packedint64array) **get_point_ids**()
+PackedInt64Array **get_point_ids**()
 
 Returns an array of all point IDs.
 
 ---
 
-[PackedVector3Array](class_packedvector3array.md#class-packedvector3array) **get_point_path**(from_id: [int](class_int.md#class-int), to_id: [int](class_int.md#class-int), allow_partial_path: [bool](class_bool.md#class-bool) = false)
+PackedVector3Array **get_point_path**(from_id: int, to_id: int, allow_partial_path: bool = false)
 
 Returns an array with the points that are in the path found by AStar3D between the given points. The array is ordered from the starting point to the ending point of the path.
 
@@ -349,60 +351,60 @@ If `from_id` point is disabled, returns an empty array (even if `from_id == to_i
 
 If `from_id` point is not disabled, there is no valid path to the target, and `allow_partial_path` is `true`, returns a path to the point closest to the target that can be reached.
 
-**Note:** This method is not thread-safe; it can only be used from a single [Thread](class_thread.md#class-thread) at a given time. Consider using [Mutex](class_mutex.md#class-mutex) to ensure exclusive access to one thread to avoid race conditions.
+**Note:** This method is not thread-safe; it can only be used from a single Thread at a given time. Consider using Mutex to ensure exclusive access to one thread to avoid race conditions.
 
 Additionally, when `allow_partial_path` is `true` and `to_id` is disabled the search may take an unusually long time to finish.
 
 ---
 
-[Vector3](class_vector3.md#class-vector3) **get_point_position**(id: [int](class_int.md#class-int))
+Vector3 **get_point_position**(id: int) const
 
 Returns the position of the point associated with the given `id`.
 
 ---
 
-[float](class_float.md#class-float) **get_point_weight_scale**(id: [int](class_int.md#class-int))
+float **get_point_weight_scale**(id: int) const
 
 Returns the weight scale of the point associated with the given `id`.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_point**(id: [int](class_int.md#class-int))
+bool **has_point**(id: int) const
 
 Returns whether a point associated with the given `id` exists.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_point_disabled**(id: [int](class_int.md#class-int))
+bool **is_point_disabled**(id: int) const
 
 Returns whether a point is disabled or not for pathfinding. By default, all points are enabled.
 
 ---
 
- **remove_point**(id: [int](class_int.md#class-int))
+void **remove_point**(id: int)
 
 Removes the point associated with the given `id` from the points pool.
 
 ---
 
- **reserve_space**(num_nodes: [int](class_int.md#class-int))
+void **reserve_space**(num_nodes: int)
 
 Reserves space internally for `num_nodes` points. Useful if you're adding a known large number of points at once, such as points on a grid.
 
 ---
 
- **set_point_disabled**(id: [int](class_int.md#class-int), disabled: [bool](class_bool.md#class-bool) = true)
+void **set_point_disabled**(id: int, disabled: bool = true)
 
 Disables or enables the specified point for pathfinding. Useful for making a temporary obstacle.
 
 ---
 
- **set_point_position**(id: [int](class_int.md#class-int), position: [Vector3](class_vector3.md#class-vector3))
+void **set_point_position**(id: int, position: Vector3)
 
 Sets the `position` for the point with the given `id`.
 
 ---
 
- **set_point_weight_scale**(id: [int](class_int.md#class-int), weight_scale: [float](class_float.md#class-float))
+void **set_point_weight_scale**(id: int, weight_scale: float)
 
 Sets the `weight_scale` for the point with the given `id`. The `weight_scale` is multiplied by the result of \_compute_cost() when determining the overall cost of traveling across a segment from a neighboring point to this point.

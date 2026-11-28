@@ -1,16 +1,16 @@
 # TileMap
 
-**Deprecated:** Use multiple [TileMapLayer](class_tilemaplayer.md#class-tilemaplayer) nodes instead. To convert a TileMap to a set of TileMapLayer nodes, open the TileMap bottom panel with the node selected, click the toolbox icon in the top-right corner and choose 'Extract TileMap layers as individual TileMapLayer nodes'.
+**Deprecated:** Use multiple TileMapLayer nodes instead. To convert a TileMap to a set of TileMapLayer nodes, open the TileMap bottom panel with the node selected, click the toolbox icon in the top-right corner and choose 'Extract TileMap layers as individual TileMapLayer nodes'.
 
-**Inherits:** [Node2D](class_node2d.md#class-node2d) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Node2D **<** CanvasItem **<** Node **<** Object
 
 Node for 2D tile-based maps.
 
 ## Description
 
-Node for 2D tile-based maps. Tilemaps use a [TileSet](class_tileset.md#class-tileset) which contain a list of tiles which are used to create grid-based maps. A TileMap may have several layers, layouting tiles on top of each other.
+Node for 2D tile-based maps. Tilemaps use a TileSet which contain a list of tiles which are used to create grid-based maps. A TileMap may have several layers, layouting tiles on top of each other.
 
-For performance reasons, all TileMap updates are batched at the end of a frame. Notably, this means that scene tiles from a [TileSetScenesCollectionSource](class_tilesetscenescollectionsource.md#class-tilesetscenescollectionsource) may be initialized after their parent. This is only queued when inside the scene tree.
+For performance reasons, all TileMap updates are batched at the end of a frame. Notably, this means that scene tiles from a TileSetScenesCollectionSource may be initialized after their parent. This is only queued when inside the scene tree.
 
 To force an update earlier on, call update_internals().
 
@@ -29,69 +29,71 @@ To force an update earlier on, call update_internals().
 
 ## Properties
 
-| [bool](class_bool.md#class-bool)               | collision_animatable             | `false`   |
-|------------------------------------------------|----------------------------------------------------------------------------------|-----------|
-| VisibilityMode | collision_visibility_mode   | `0`       |
-| VisibilityMode | navigation_visibility_mode | `0`       |
-| [int](class_int.md#class-int)                  | rendering_quadrant_size       | `16`      |
-| [TileSet](class_tileset.md#class-tileset)      | tile_set                                     |           |
+| | | |
+|---|---|---|
+| bool | collision_animatable | `false` |
+| VisibilityMode | collision_visibility_mode | `0` |
+| VisibilityMode | navigation_visibility_mode | `0` |
+| int | rendering_quadrant_size | `16` |
+| TileSet | tile_set | |
 
 ## Methods
 
-|                                                                                   | \_tile_data_runtime_update(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), tile_data: [TileData](class_tiledata.md#class-tiledata))                                                                                                                        |
-|-----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [bool](class_bool.md#class-bool)                                                  | \_use_tile_data_runtime_update(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                         |
-|                                                                                   | add_layer(to_position: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                         |
-|                                                                                   | clear()                                                                                                                                                                                                                                                                                                                           |
-|                                                                                   | clear_layer(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                           |
-|                                                                                   | erase_cell(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                       |
-|                                                                                   | fix_invalid_tiles()                                                                                                                                                                                                                                                                                                   |
-|                                                                                   | force_update(layer: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                     | get_cell_alternative_tile(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                  |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | get_cell_atlas_coords(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                          |
-| [int](class_int.md#class-int)                                                     | get_cell_source_id(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                                |
-| [TileData](class_tiledata.md#class-tiledata)                                      | get_cell_tile_data(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                                |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | get_coords_for_body_rid(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                    |
-| [int](class_int.md#class-int)                                                     | get_layer_for_body_rid(body: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                                                      |
-| [Color](class_color.md#class-color)                                               | get_layer_modulate(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                             |
-| [String](class_string.md#class-string)                                            | get_layer_name(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                                     | get_layer_navigation_map(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                 |
-| [int](class_int.md#class-int)                                                     | get_layer_y_sort_origin(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                   |
-| [int](class_int.md#class-int)                                                     | get_layer_z_index(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                               |
-| [int](class_int.md#class-int)                                                     | get_layers_count()                                                                                                                                                                                                                                                                                                     |
-| [RID](class_rid.md#class-rid)                                                     | get_navigation_map(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                             |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | get_neighbor_cell(coords: [Vector2i](class_vector2i.md#class-vector2i), neighbor: [CellNeighbor](class_tileset.md#enum-tileset-cellneighbor))                                                                                                                                                                         |
-| [TileMapPattern](class_tilemappattern.md#class-tilemappattern)                    | get_pattern(layer: [int](class_int.md#class-int), coords_array: [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)])                                                                                                                                                                          |
-| [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] | get_surrounding_cells(coords: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                       |
-| [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] | get_used_cells(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                     |
-| [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] | get_used_cells_by_id(layer: [int](class_int.md#class-int), source_id: [int](class_int.md#class-int) = -1, atlas_coords: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1), alternative_tile: [int](class_int.md#class-int) = -1)                                                                     |
-| [Rect2i](class_rect2i.md#class-rect2i)                                            | get_used_rect()                                                                                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                  | is_cell_flipped_h(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                                  | is_cell_flipped_v(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                                  |
-| [bool](class_bool.md#class-bool)                                                  | is_cell_transposed(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)                                                                                                                                                |
-| [bool](class_bool.md#class-bool)                                                  | is_layer_enabled(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                 |
-| [bool](class_bool.md#class-bool)                                                  | is_layer_navigation_enabled(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                           |
-| [bool](class_bool.md#class-bool)                                                  | is_layer_y_sort_enabled(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                   |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | local_to_map(local_position: [Vector2](class_vector2.md#class-vector2))                                                                                                                                                                                                                                                    |
-| [Vector2i](class_vector2i.md#class-vector2i)                                      | map_pattern(position_in_tilemap: [Vector2i](class_vector2i.md#class-vector2i), coords_in_pattern: [Vector2i](class_vector2i.md#class-vector2i), pattern: [TileMapPattern](class_tilemappattern.md#class-tilemappattern))                                                                                                    |
-| [Vector2](class_vector2.md#class-vector2)                                         | map_to_local(map_position: [Vector2i](class_vector2i.md#class-vector2i))                                                                                                                                                                                                                                                   |
-|                                                                                   | move_layer(layer: [int](class_int.md#class-int), to_position: [int](class_int.md#class-int))                                                                                                                                                                                                                                 |
-|                                                                                   | notify_runtime_tile_data_update(layer: [int](class_int.md#class-int) = -1)                                                                                                                                                                                                                              |
-|                                                                                   | remove_layer(layer: [int](class_int.md#class-int))                                                                                                                                                                                                                                                                         |
-|                                                                                   | set_cell(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), source_id: [int](class_int.md#class-int) = -1, atlas_coords: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1), alternative_tile: [int](class_int.md#class-int) = 0)                                        |
-|                                                                                   | set_cells_terrain_connect(layer: [int](class_int.md#class-int), cells: [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)], terrain_set: [int](class_int.md#class-int), terrain: [int](class_int.md#class-int), ignore_empty_terrains: [bool](class_bool.md#class-bool) = true) |
-|                                                                                   | set_cells_terrain_path(layer: [int](class_int.md#class-int), path: [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)], terrain_set: [int](class_int.md#class-int), terrain: [int](class_int.md#class-int), ignore_empty_terrains: [bool](class_bool.md#class-bool) = true)        |
-|                                                                                   | set_layer_enabled(layer: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                                                    |
-|                                                                                   | set_layer_modulate(layer: [int](class_int.md#class-int), modulate: [Color](class_color.md#class-color))                                                                                                                                                                                                              |
-|                                                                                   | set_layer_name(layer: [int](class_int.md#class-int), name: [String](class_string.md#class-string))                                                                                                                                                                                                                       |
-|                                                                                   | set_layer_navigation_enabled(layer: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                              |
-|                                                                                   | set_layer_navigation_map(layer: [int](class_int.md#class-int), map: [RID](class_rid.md#class-rid))                                                                                                                                                                                                             |
-|                                                                                   | set_layer_y_sort_enabled(layer: [int](class_int.md#class-int), y_sort_enabled: [bool](class_bool.md#class-bool))                                                                                                                                                                                               |
-|                                                                                   | set_layer_y_sort_origin(layer: [int](class_int.md#class-int), y_sort_origin: [int](class_int.md#class-int))                                                                                                                                                                                                     |
-|                                                                                   | set_layer_z_index(layer: [int](class_int.md#class-int), z_index: [int](class_int.md#class-int))                                                                                                                                                                                                                       |
-|                                                                                   | set_navigation_map(layer: [int](class_int.md#class-int), map: [RID](class_rid.md#class-rid))                                                                                                                                                                                                                         |
-|                                                                                   | set_pattern(layer: [int](class_int.md#class-int), position: [Vector2i](class_vector2i.md#class-vector2i), pattern: [TileMapPattern](class_tilemappattern.md#class-tilemappattern))                                                                                                                                          |
-|                                                                                   | update_internals()                                                                                                                                                                                                                                                                                                     |
+| | |
+|---|---|
+| void | \_tile_data_runtime_update(layer: int, coords: Vector2i, tile_data: TileData) virtual |
+| bool | \_use_tile_data_runtime_update(layer: int, coords: Vector2i) virtual |
+| void | add_layer(to_position: int) |
+| void | clear() |
+| void | clear_layer(layer: int) |
+| void | erase_cell(layer: int, coords: Vector2i) |
+| void | fix_invalid_tiles() |
+| void | force_update(layer: int = -1) |
+| int | get_cell_alternative_tile(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| Vector2i | get_cell_atlas_coords(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| int | get_cell_source_id(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| TileData | get_cell_tile_data(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| Vector2i | get_coords_for_body_rid(body: RID) |
+| int | get_layer_for_body_rid(body: RID) |
+| Color | get_layer_modulate(layer: int) const |
+| String | get_layer_name(layer: int) const |
+| RID | get_layer_navigation_map(layer: int) const |
+| int | get_layer_y_sort_origin(layer: int) const |
+| int | get_layer_z_index(layer: int) const |
+| int | get_layers_count() const |
+| RID | get_navigation_map(layer: int) const |
+| Vector2i | get_neighbor_cell(coords: Vector2i, neighbor: CellNeighbor) const |
+| TileMapPattern | get_pattern(layer: int, coords_array: Array[Vector2i]) |
+| Array[Vector2i] | get_surrounding_cells(coords: Vector2i) |
+| Array[Vector2i] | get_used_cells(layer: int) const |
+| Array[Vector2i] | get_used_cells_by_id(layer: int, source_id: int = -1, atlas_coords: Vector2i = Vector2i(-1, -1), alternative_tile: int = -1) const |
+| Rect2i | get_used_rect() const |
+| bool | is_cell_flipped_h(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| bool | is_cell_flipped_v(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| bool | is_cell_transposed(layer: int, coords: Vector2i, use_proxies: bool = false) const |
+| bool | is_layer_enabled(layer: int) const |
+| bool | is_layer_navigation_enabled(layer: int) const |
+| bool | is_layer_y_sort_enabled(layer: int) const |
+| Vector2i | local_to_map(local_position: Vector2) const |
+| Vector2i | map_pattern(position_in_tilemap: Vector2i, coords_in_pattern: Vector2i, pattern: TileMapPattern) |
+| Vector2 | map_to_local(map_position: Vector2i) const |
+| void | move_layer(layer: int, to_position: int) |
+| void | notify_runtime_tile_data_update(layer: int = -1) |
+| void | remove_layer(layer: int) |
+| void | set_cell(layer: int, coords: Vector2i, source_id: int = -1, atlas_coords: Vector2i = Vector2i(-1, -1), alternative_tile: int = 0) |
+| void | set_cells_terrain_connect(layer: int, cells: Array[Vector2i], terrain_set: int, terrain: int, ignore_empty_terrains: bool = true) |
+| void | set_cells_terrain_path(layer: int, path: Array[Vector2i], terrain_set: int, terrain: int, ignore_empty_terrains: bool = true) |
+| void | set_layer_enabled(layer: int, enabled: bool) |
+| void | set_layer_modulate(layer: int, modulate: Color) |
+| void | set_layer_name(layer: int, name: String) |
+| void | set_layer_navigation_enabled(layer: int, enabled: bool) |
+| void | set_layer_navigation_map(layer: int, map: RID) |
+| void | set_layer_y_sort_enabled(layer: int, y_sort_enabled: bool) |
+| void | set_layer_y_sort_origin(layer: int, y_sort_origin: int) |
+| void | set_layer_z_index(layer: int, z_index: int) |
+| void | set_navigation_map(layer: int, map: RID) |
+| void | set_pattern(layer: int, position: Vector2i, pattern: TileMapPattern) |
+| void | update_internals() |
 
 ---
 
@@ -99,7 +101,7 @@ To force an update earlier on, call update_internals().
 
 **changed**()
 
-Emitted when the [TileSet](class_tileset.md#class-tileset) of this TileMap changes.
+Emitted when the TileSet of this TileMap changes.
 
 ---
 
@@ -123,10 +125,10 @@ Always show.
 
 ## Property Descriptions
 
-[bool](class_bool.md#class-bool) **collision_animatable** = `false`
+bool **collision_animatable** = `false`
 
--  **set_collision_animatable**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_collision_animatable**()
+- void **set_collision_animatable**(value: bool)
+- bool **is_collision_animatable**()
 
 If enabled, the TileMap will see its collisions synced to the physics tick and change its collision type from static to kinematic. This is required to create TileMap-based moving platform.
 
@@ -136,7 +138,7 @@ If enabled, the TileMap will see its collisions synced to the physics tick and c
 
 VisibilityMode **collision_visibility_mode** = `0`
 
--  **set_collision_visibility_mode**(value: VisibilityMode)
+- void **set_collision_visibility_mode**(value: VisibilityMode)
 - VisibilityMode **get_collision_visibility_mode**()
 
 Show or hide the TileMap's collision shapes. If set to VISIBILITY_MODE_DEFAULT, this depends on the show collision debug settings.
@@ -145,17 +147,17 @@ Show or hide the TileMap's collision shapes. If set to VISIBILITY_MODE_DEFAULT, 
 
 VisibilityMode **navigation_visibility_mode** = `0`
 
--  **set_navigation_visibility_mode**(value: VisibilityMode)
+- void **set_navigation_visibility_mode**(value: VisibilityMode)
 - VisibilityMode **get_navigation_visibility_mode**()
 
 Show or hide the TileMap's navigation meshes. If set to VISIBILITY_MODE_DEFAULT, this depends on the show navigation debug settings.
 
 ---
 
-[int](class_int.md#class-int) **rendering_quadrant_size** = `16`
+int **rendering_quadrant_size** = `16`
 
--  **set_rendering_quadrant_size**(value: [int](class_int.md#class-int))
-- [int](class_int.md#class-int) **get_rendering_quadrant_size**()
+- void **set_rendering_quadrant_size**(value: int)
+- int **get_rendering_quadrant_size**()
 
 The TileMap's quadrant size. A quadrant is a group of tiles to be drawn together on a single canvas item, for optimization purposes. rendering_quadrant_size defines the length of a square's side, in the map's coordinate system, that forms the quadrant. Thus, the default quadrant size groups together `16 * 16 = 256` tiles.
 
@@ -165,18 +167,18 @@ The quadrant size does not apply on Y-sorted layers, as tiles are grouped by Y p
 
 ---
 
-[TileSet](class_tileset.md#class-tileset) **tile_set**
+TileSet **tile_set**
 
--  **set_tileset**(value: [TileSet](class_tileset.md#class-tileset))
-- [TileSet](class_tileset.md#class-tileset) **get_tileset**()
+- void **set_tileset**(value: TileSet)
+- TileSet **get_tileset**()
 
-The [TileSet](class_tileset.md#class-tileset) used by this **TileMap**. The textures, collisions, and additional behavior of all available tiles are stored here.
+The TileSet used by this **TileMap**. The textures, collisions, and additional behavior of all available tiles are stored here.
 
 ---
 
 ## Method Descriptions
 
- **\_tile_data_runtime_update**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), tile_data: [TileData](class_tiledata.md#class-tiledata))
+void **\_tile_data_runtime_update**(layer: int, coords: Vector2i, tile_data: TileData) virtual
 
 Called with a TileData object about to be used internally by the TileMap, allowing its modification at runtime.
 
@@ -188,7 +190,7 @@ This method is only called if \_use_tile_data_runtime_update() is implemented an
 
 ---
 
-[bool](class_bool.md#class-bool) **\_use_tile_data_runtime_update**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i))
+bool **\_use_tile_data_runtime_update**(layer: int, coords: Vector2i) virtual
 
 Should return `true` if the tile at coordinates `coords` on layer `layer` requires a runtime update.
 
@@ -198,19 +200,19 @@ Should return `true` if the tile at coordinates `coords` on layer `layer` requir
 
 ---
 
- **add_layer**(to_position: [int](class_int.md#class-int))
+void **add_layer**(to_position: int)
 
 Adds a layer at the given position `to_position` in the array. If `to_position` is negative, the position is counted from the end, with `-1` adding the layer at the end of the array.
 
 ---
 
- **clear**()
+void **clear**()
 
 Clears all cells.
 
 ---
 
- **clear_layer**(layer: [int](class_int.md#class-int))
+void **clear_layer**(layer: int)
 
 Clears all cells on the given layer.
 
@@ -218,7 +220,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **erase_cell**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i))
+void **erase_cell**(layer: int, coords: Vector2i)
 
 Erases the cell on layer `layer` at coordinates `coords`.
 
@@ -226,13 +228,13 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **fix_invalid_tiles**()
+void **fix_invalid_tiles**()
 
 Clears cells that do not exist in the tileset.
 
 ---
 
- **force_update**(layer: [int](class_int.md#class-int) = -1)
+void **force_update**(layer: int = -1)
 
 **Deprecated:** Use notify_runtime_tile_data_update() and/or update_internals() instead.
 
@@ -240,39 +242,39 @@ Forces the TileMap and the layer `layer` to update.
 
 ---
 
-[int](class_int.md#class-int) **get_cell_alternative_tile**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+int **get_cell_alternative_tile**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
 Returns the tile alternative ID of the cell on layer `layer` at `coords`.
 
-If `use_proxies` is `false`, ignores the [TileSet](class_tileset.md#class-tileset)'s tile proxies, returning the raw alternative identifier. See [TileSet.map_tile_proxy()](class_tileset.md#class-tileset-method-map-tile-proxy).
+If `use_proxies` is `false`, ignores the TileSet's tile proxies, returning the raw alternative identifier. See TileSet.map_tile_proxy().
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_cell_atlas_coords**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+Vector2i **get_cell_atlas_coords**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
 Returns the tile atlas coordinates ID of the cell on layer `layer` at coordinates `coords`. Returns `Vector2i(-1, -1)` if the cell does not exist.
 
-If `use_proxies` is `false`, ignores the [TileSet](class_tileset.md#class-tileset)'s tile proxies, returning the raw atlas coordinate identifier. See [TileSet.map_tile_proxy()](class_tileset.md#class-tileset-method-map-tile-proxy).
+If `use_proxies` is `false`, ignores the TileSet's tile proxies, returning the raw atlas coordinate identifier. See TileSet.map_tile_proxy().
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[int](class_int.md#class-int) **get_cell_source_id**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+int **get_cell_source_id**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
 Returns the tile source ID of the cell on layer `layer` at coordinates `coords`. Returns `-1` if the cell does not exist.
 
-If `use_proxies` is `false`, ignores the [TileSet](class_tileset.md#class-tileset)'s tile proxies, returning the raw source identifier. See [TileSet.map_tile_proxy()](class_tileset.md#class-tileset-method-map-tile-proxy).
+If `use_proxies` is `false`, ignores the TileSet's tile proxies, returning the raw source identifier. See TileSet.map_tile_proxy().
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[TileData](class_tiledata.md#class-tiledata) **get_cell_tile_data**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+TileData **get_cell_tile_data**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
-Returns the [TileData](class_tiledata.md#class-tiledata) object associated with the given cell, or `null` if the cell does not exist or is not a [TileSetAtlasSource](class_tilesetatlassource.md#class-tilesetatlassource).
+Returns the TileData object associated with the given cell, or `null` if the cell does not exist or is not a TileSetAtlasSource.
 
 If `layer` is negative, the layers are accessed from the last one.
 
@@ -286,23 +288,23 @@ func get_clicked_tile_power():
         return 0
 ```
 
-If `use_proxies` is `false`, ignores the [TileSet](class_tileset.md#class-tileset)'s tile proxies. See [TileSet.map_tile_proxy()](class_tileset.md#class-tileset-method-map-tile-proxy).
+If `use_proxies` is `false`, ignores the TileSet's tile proxies. See TileSet.map_tile_proxy().
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_coords_for_body_rid**(body: [RID](class_rid.md#class-rid))
+Vector2i **get_coords_for_body_rid**(body: RID)
 
-Returns the coordinates of the tile for given physics body RID. Such RID can be retrieved from [KinematicCollision2D.get_collider_rid()](class_kinematiccollision2d.md#class-kinematiccollision2d-method-get-collider-rid), when colliding with a tile.
-
----
-
-[int](class_int.md#class-int) **get_layer_for_body_rid**(body: [RID](class_rid.md#class-rid))
-
-Returns the tilemap layer of the tile for given physics body RID. Such RID can be retrieved from [KinematicCollision2D.get_collider_rid()](class_kinematiccollision2d.md#class-kinematiccollision2d-method-get-collider-rid), when colliding with a tile.
+Returns the coordinates of the tile for given physics body RID. Such RID can be retrieved from KinematicCollision2D.get_collider_rid(), when colliding with a tile.
 
 ---
 
-[Color](class_color.md#class-color) **get_layer_modulate**(layer: [int](class_int.md#class-int))
+int **get_layer_for_body_rid**(body: RID)
+
+Returns the tilemap layer of the tile for given physics body RID. Such RID can be retrieved from KinematicCollision2D.get_collider_rid(), when colliding with a tile.
+
+---
+
+Color **get_layer_modulate**(layer: int) const
 
 Returns a TileMap layer's modulate.
 
@@ -310,7 +312,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[String](class_string.md#class-string) **get_layer_name**(layer: [int](class_int.md#class-int))
+String **get_layer_name**(layer: int) const
 
 Returns a TileMap layer's name.
 
@@ -318,19 +320,19 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_layer_navigation_map**(layer: [int](class_int.md#class-int))
+RID **get_layer_navigation_map**(layer: int) const
 
-Returns the [RID](class_rid.md#class-rid) of the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) navigation map assigned to the specified TileMap layer `layer`.
+Returns the RID of the NavigationServer2D navigation map assigned to the specified TileMap layer `layer`.
 
-By default the TileMap uses the default [World2D](class_world2d.md#class-world2d) navigation map for the first TileMap layer. For each additional TileMap layer a new navigation map is created for the additional layer.
+By default the TileMap uses the default World2D navigation map for the first TileMap layer. For each additional TileMap layer a new navigation map is created for the additional layer.
 
-In order to make [NavigationAgent2D](class_navigationagent2d.md#class-navigationagent2d) switch between TileMap layer navigation maps use [NavigationAgent2D.set_navigation_map()](class_navigationagent2d.md#class-navigationagent2d-method-set-navigation-map) with the navigation map received from get_layer_navigation_map().
+In order to make NavigationAgent2D switch between TileMap layer navigation maps use NavigationAgent2D.set_navigation_map() with the navigation map received from get_layer_navigation_map().
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[int](class_int.md#class-int) **get_layer_y_sort_origin**(layer: [int](class_int.md#class-int))
+int **get_layer_y_sort_origin**(layer: int) const
 
 Returns a TileMap layer's Y sort origin.
 
@@ -338,7 +340,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[int](class_int.md#class-int) **get_layer_z_index**(layer: [int](class_int.md#class-int))
+int **get_layer_z_index**(layer: int) const
 
 Returns a TileMap layer's Z-index value.
 
@@ -346,51 +348,51 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[int](class_int.md#class-int) **get_layers_count**()
+int **get_layers_count**() const
 
 Returns the number of layers in the TileMap.
 
 ---
 
-[RID](class_rid.md#class-rid) **get_navigation_map**(layer: [int](class_int.md#class-int))
+RID **get_navigation_map**(layer: int) const
 
 **Deprecated:** Use get_layer_navigation_map() instead.
 
-Returns the [RID](class_rid.md#class-rid) of the [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) navigation map assigned to the specified TileMap layer `layer`.
+Returns the RID of the NavigationServer2D navigation map assigned to the specified TileMap layer `layer`.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **get_neighbor_cell**(coords: [Vector2i](class_vector2i.md#class-vector2i), neighbor: [CellNeighbor](class_tileset.md#enum-tileset-cellneighbor))
+Vector2i **get_neighbor_cell**(coords: Vector2i, neighbor: CellNeighbor) const
 
 Returns the neighboring cell to the one at coordinates `coords`, identified by the `neighbor` direction. This method takes into account the different layouts a TileMap can take.
 
 ---
 
-[TileMapPattern](class_tilemappattern.md#class-tilemappattern) **get_pattern**(layer: [int](class_int.md#class-int), coords_array: [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)])
+TileMapPattern **get_pattern**(layer: int, coords_array: Array[Vector2i])
 
-Creates a new [TileMapPattern](class_tilemappattern.md#class-tilemappattern) from the given layer and set of cells.
+Creates a new TileMapPattern from the given layer and set of cells.
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] **get_surrounding_cells**(coords: [Vector2i](class_vector2i.md#class-vector2i))
+Array[Vector2i] **get_surrounding_cells**(coords: Vector2i)
 
 Returns the list of all neighbourings cells to the one at `coords`.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] **get_used_cells**(layer: [int](class_int.md#class-int))
+Array[Vector2i] **get_used_cells**(layer: int) const
 
-Returns a [Vector2i](class_vector2i.md#class-vector2i) array with the positions of all cells containing a tile in the given layer. A cell is considered empty if its source identifier equals -1, its atlas coordinates identifiers is `Vector2(-1, -1)` and its alternative identifier is -1.
+Returns a Vector2i array with the positions of all cells containing a tile in the given layer. A cell is considered empty if its source identifier equals -1, its atlas coordinates identifiers is `Vector2(-1, -1)` and its alternative identifier is -1.
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)] **get_used_cells_by_id**(layer: [int](class_int.md#class-int), source_id: [int](class_int.md#class-int) = -1, atlas_coords: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1), alternative_tile: [int](class_int.md#class-int) = -1)
+Array[Vector2i] **get_used_cells_by_id**(layer: int, source_id: int = -1, atlas_coords: Vector2i = Vector2i(-1, -1), alternative_tile: int = -1) const
 
-Returns a [Vector2i](class_vector2i.md#class-vector2i) array with the positions of all cells containing a tile in the given layer. Tiles may be filtered according to their source (`source_id`), their atlas coordinates (`atlas_coords`) or alternative id (`alternative_tile`).
+Returns a Vector2i array with the positions of all cells containing a tile in the given layer. Tiles may be filtered according to their source (`source_id`), their atlas coordinates (`atlas_coords`) or alternative id (`alternative_tile`).
 
 If a parameter has its value set to the default one, this parameter is not used to filter a cell. Thus, if all parameters have their respective default value, this method returns the same result as get_used_cells().
 
@@ -400,31 +402,31 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[Rect2i](class_rect2i.md#class-rect2i) **get_used_rect**()
+Rect2i **get_used_rect**() const
 
 Returns a rectangle enclosing the used (non-empty) tiles of the map, including all layers.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_cell_flipped_h**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+bool **is_cell_flipped_h**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
 Returns `true` if the cell on layer `layer` at coordinates `coords` is flipped horizontally. The result is valid only for atlas sources.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_cell_flipped_v**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+bool **is_cell_flipped_v**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
 Returns `true` if the cell on layer `layer` at coordinates `coords` is flipped vertically. The result is valid only for atlas sources.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_cell_transposed**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), use_proxies: [bool](class_bool.md#class-bool) = false)
+bool **is_cell_transposed**(layer: int, coords: Vector2i, use_proxies: bool = false) const
 
 Returns `true` if the cell on layer `layer` at coordinates `coords` is transposed. The result is valid only for atlas sources.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_layer_enabled**(layer: [int](class_int.md#class-int))
+bool **is_layer_enabled**(layer: int) const
 
 Returns if a layer is enabled.
 
@@ -432,13 +434,13 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_layer_navigation_enabled**(layer: [int](class_int.md#class-int))
+bool **is_layer_navigation_enabled**(layer: int) const
 
 Returns if a layer's built-in navigation regions generation is enabled.
 
 ---
 
-[bool](class_bool.md#class-bool) **is_layer_y_sort_enabled**(layer: [int](class_int.md#class-int))
+bool **is_layer_y_sort_enabled**(layer: int) const
 
 Returns if a layer Y-sorts its tiles.
 
@@ -446,33 +448,33 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
-[Vector2i](class_vector2i.md#class-vector2i) **local_to_map**(local_position: [Vector2](class_vector2.md#class-vector2))
+Vector2i **local_to_map**(local_position: Vector2) const
 
-Returns the map coordinates of the cell containing the given `local_position`. If `local_position` is in global coordinates, consider using [Node2D.to_local()](class_node2d.md#class-node2d-method-to-local) before passing it to this method. See also map_to_local().
-
----
-
-[Vector2i](class_vector2i.md#class-vector2i) **map_pattern**(position_in_tilemap: [Vector2i](class_vector2i.md#class-vector2i), coords_in_pattern: [Vector2i](class_vector2i.md#class-vector2i), pattern: [TileMapPattern](class_tilemappattern.md#class-tilemappattern))
-
-Returns for the given coordinate `coords_in_pattern` in a [TileMapPattern](class_tilemappattern.md#class-tilemappattern) the corresponding cell coordinates if the pattern was pasted at the `position_in_tilemap` coordinates (see set_pattern()). This mapping is required as in half-offset tile shapes, the mapping might not work by calculating `position_in_tile_map + coords_in_pattern`.
+Returns the map coordinates of the cell containing the given `local_position`. If `local_position` is in global coordinates, consider using Node2D.to_local() before passing it to this method. See also map_to_local().
 
 ---
 
-[Vector2](class_vector2.md#class-vector2) **map_to_local**(map_position: [Vector2i](class_vector2i.md#class-vector2i))
+Vector2i **map_pattern**(position_in_tilemap: Vector2i, coords_in_pattern: Vector2i, pattern: TileMapPattern)
 
-Returns the centered position of a cell in the TileMap's local coordinate space. To convert the returned value into global coordinates, use [Node2D.to_global()](class_node2d.md#class-node2d-method-to-global). See also local_to_map().
-
-**Note:** This may not correspond to the visual position of the tile, i.e. it ignores the [TileData.texture_origin](class_tiledata.md#class-tiledata-property-texture-origin) property of individual tiles.
+Returns for the given coordinate `coords_in_pattern` in a TileMapPattern the corresponding cell coordinates if the pattern was pasted at the `position_in_tilemap` coordinates (see set_pattern()). This mapping is required as in half-offset tile shapes, the mapping might not work by calculating `position_in_tile_map + coords_in_pattern`.
 
 ---
 
- **move_layer**(layer: [int](class_int.md#class-int), to_position: [int](class_int.md#class-int))
+Vector2 **map_to_local**(map_position: Vector2i) const
+
+Returns the centered position of a cell in the TileMap's local coordinate space. To convert the returned value into global coordinates, use Node2D.to_global(). See also local_to_map().
+
+**Note:** This may not correspond to the visual position of the tile, i.e. it ignores the TileData.texture_origin property of individual tiles.
+
+---
+
+void **move_layer**(layer: int, to_position: int)
 
 Moves the layer at index `layer` to the given position `to_position` in the array.
 
 ---
 
- **notify_runtime_tile_data_update**(layer: [int](class_int.md#class-int) = -1)
+void **notify_runtime_tile_data_update**(layer: int = -1)
 
 Notifies the TileMap node that calls to \_use_tile_data_runtime_update() or \_tile_data_runtime_update() will lead to different results. This will thus trigger a TileMap update.
 
@@ -484,19 +486,19 @@ If `layer` is provided, only notifies changes for the given layer. Providing the
 
 ---
 
- **remove_layer**(layer: [int](class_int.md#class-int))
+void **remove_layer**(layer: int)
 
 Removes the layer at index `layer`.
 
 ---
 
- **set_cell**(layer: [int](class_int.md#class-int), coords: [Vector2i](class_vector2i.md#class-vector2i), source_id: [int](class_int.md#class-int) = -1, atlas_coords: [Vector2i](class_vector2i.md#class-vector2i) = Vector2i(-1, -1), alternative_tile: [int](class_int.md#class-int) = 0)
+void **set_cell**(layer: int, coords: Vector2i, source_id: int = -1, atlas_coords: Vector2i = Vector2i(-1, -1), alternative_tile: int = 0)
 
-Sets the tile identifiers for the cell on layer `layer` at coordinates `coords`. Each tile of the [TileSet](class_tileset.md#class-tileset) is identified using three parts:
+Sets the tile identifiers for the cell on layer `layer` at coordinates `coords`. Each tile of the TileSet is identified using three parts:
 
-- The source identifier `source_id` identifies a [TileSetSource](class_tilesetsource.md#class-tilesetsource) identifier. See [TileSet.set_source_id()](class_tileset.md#class-tileset-method-set-source-id),
-- The atlas coordinates identifier `atlas_coords` identifies a tile coordinates in the atlas (if the source is a [TileSetAtlasSource](class_tilesetatlassource.md#class-tilesetatlassource)). For [TileSetScenesCollectionSource](class_tilesetscenescollectionsource.md#class-tilesetscenescollectionsource) it should always be `Vector2i(0, 0)`),
-- The alternative tile identifier `alternative_tile` identifies a tile alternative in the atlas (if the source is a [TileSetAtlasSource](class_tilesetatlassource.md#class-tilesetatlassource)), and the scene for a [TileSetScenesCollectionSource](class_tilesetscenescollectionsource.md#class-tilesetscenescollectionsource).
+- The source identifier `source_id` identifies a TileSetSource identifier. See TileSet.set_source_id(),
+- The atlas coordinates identifier `atlas_coords` identifies a tile coordinates in the atlas (if the source is a TileSetAtlasSource). For TileSetScenesCollectionSource it should always be `Vector2i(0, 0)`),
+- The alternative tile identifier `alternative_tile` identifies a tile alternative in the atlas (if the source is a TileSetAtlasSource), and the scene for a TileSetScenesCollectionSource.
 
 If `source_id` is set to `-1`, `atlas_coords` to `Vector2i(-1, -1)` or `alternative_tile` to `-1`, the cell will be erased. An erased cell gets **all** its identifiers automatically set to their respective invalid values, namely `-1`, `Vector2i(-1, -1)` and `-1`.
 
@@ -504,7 +506,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_cells_terrain_connect**(layer: [int](class_int.md#class-int), cells: [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)], terrain_set: [int](class_int.md#class-int), terrain: [int](class_int.md#class-int), ignore_empty_terrains: [bool](class_bool.md#class-bool) = true)
+void **set_cells_terrain_connect**(layer: int, cells: Array[Vector2i], terrain_set: int, terrain: int, ignore_empty_terrains: bool = true)
 
 Update all the cells in the `cells` coordinates array so that they use the given `terrain` for the given `terrain_set`. If an updated cell has the same terrain as one of its neighboring cells, this function tries to join the two. This function might update neighboring tiles if needed to create correct terrain transitions.
 
@@ -516,7 +518,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_cells_terrain_path**(layer: [int](class_int.md#class-int), path: [Array](class_array.md#class-array)[[Vector2i](class_vector2i.md#class-vector2i)], terrain_set: [int](class_int.md#class-int), terrain: [int](class_int.md#class-int), ignore_empty_terrains: [bool](class_bool.md#class-bool) = true)
+void **set_cells_terrain_path**(layer: int, path: Array[Vector2i], terrain_set: int, terrain: int, ignore_empty_terrains: bool = true)
 
 Update all the cells in the `path` coordinates array so that they use the given `terrain` for the given `terrain_set`. The function will also connect two successive cell in the path with the same terrain. This function might update neighboring tiles if needed to create correct terrain transitions.
 
@@ -528,7 +530,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_enabled**(layer: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_layer_enabled**(layer: int, enabled: bool)
 
 Enables or disables the layer `layer`. A disabled layer is not processed at all (no rendering, no physics, etc.).
 
@@ -536,7 +538,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_modulate**(layer: [int](class_int.md#class-int), modulate: [Color](class_color.md#class-color))
+void **set_layer_modulate**(layer: int, modulate: Color)
 
 Sets a layer's color. It will be multiplied by tile's color and TileMap's modulate.
 
@@ -544,7 +546,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_name**(layer: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+void **set_layer_name**(layer: int, name: String)
 
 Sets a layer's name. This is mostly useful in the editor.
 
@@ -552,25 +554,25 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_navigation_enabled**(layer: [int](class_int.md#class-int), enabled: [bool](class_bool.md#class-bool))
+void **set_layer_navigation_enabled**(layer: int, enabled: bool)
 
-Enables or disables a layer's built-in navigation regions generation. Disable this if you need to bake navigation regions from a TileMap using a [NavigationRegion2D](class_navigationregion2d.md#class-navigationregion2d) node.
+Enables or disables a layer's built-in navigation regions generation. Disable this if you need to bake navigation regions from a TileMap using a NavigationRegion2D node.
 
 ---
 
- **set_layer_navigation_map**(layer: [int](class_int.md#class-int), map: [RID](class_rid.md#class-rid))
+void **set_layer_navigation_map**(layer: int, map: RID)
 
-Assigns `map` as a [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) navigation map for the specified TileMap layer `layer`.
+Assigns `map` as a NavigationServer2D navigation map for the specified TileMap layer `layer`.
 
-By default the TileMap uses the default [World2D](class_world2d.md#class-world2d) navigation map for the first TileMap layer. For each additional TileMap layer a new navigation map is created for the additional layer.
+By default the TileMap uses the default World2D navigation map for the first TileMap layer. For each additional TileMap layer a new navigation map is created for the additional layer.
 
-In order to make [NavigationAgent2D](class_navigationagent2d.md#class-navigationagent2d) switch between TileMap layer navigation maps use [NavigationAgent2D.set_navigation_map()](class_navigationagent2d.md#class-navigationagent2d-method-set-navigation-map) with the navigation map received from get_layer_navigation_map().
+In order to make NavigationAgent2D switch between TileMap layer navigation maps use NavigationAgent2D.set_navigation_map() with the navigation map received from get_layer_navigation_map().
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_y_sort_enabled**(layer: [int](class_int.md#class-int), y_sort_enabled: [bool](class_bool.md#class-bool))
+void **set_layer_y_sort_enabled**(layer: int, y_sort_enabled: bool)
 
 Enables or disables a layer's Y-sorting. If a layer is Y-sorted, the layer will behave as a CanvasItem node where each of its tile gets Y-sorted.
 
@@ -580,7 +582,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_y_sort_origin**(layer: [int](class_int.md#class-int), y_sort_origin: [int](class_int.md#class-int))
+void **set_layer_y_sort_origin**(layer: int, y_sort_origin: int)
 
 Sets a layer's Y-sort origin value. This Y-sort origin value is added to each tile's Y-sort origin value.
 
@@ -590,7 +592,7 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_layer_z_index**(layer: [int](class_int.md#class-int), z_index: [int](class_int.md#class-int))
+void **set_layer_z_index**(layer: int, z_index: int)
 
 Sets a layers Z-index value. This Z-index is added to each tile's Z-index value.
 
@@ -598,23 +600,23 @@ If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **set_navigation_map**(layer: [int](class_int.md#class-int), map: [RID](class_rid.md#class-rid))
+void **set_navigation_map**(layer: int, map: RID)
 
 **Deprecated:** Use set_layer_navigation_map() instead.
 
-Assigns `map` as a [NavigationServer2D](class_navigationserver2d.md#class-navigationserver2d) navigation map for the specified TileMap layer `layer`.
+Assigns `map` as a NavigationServer2D navigation map for the specified TileMap layer `layer`.
 
 ---
 
- **set_pattern**(layer: [int](class_int.md#class-int), position: [Vector2i](class_vector2i.md#class-vector2i), pattern: [TileMapPattern](class_tilemappattern.md#class-tilemappattern))
+void **set_pattern**(layer: int, position: Vector2i, pattern: TileMapPattern)
 
-Paste the given [TileMapPattern](class_tilemappattern.md#class-tilemappattern) at the given `position` and `layer` in the tile map.
+Paste the given TileMapPattern at the given `position` and `layer` in the tile map.
 
 If `layer` is negative, the layers are accessed from the last one.
 
 ---
 
- **update_internals**()
+void **update_internals**()
 
 Triggers a direct update of the TileMap. Usually, calling this function is not needed, as TileMap node updates automatically when one of its properties or cells is modified.
 

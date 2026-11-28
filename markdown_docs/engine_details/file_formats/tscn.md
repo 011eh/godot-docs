@@ -121,6 +121,13 @@ the path should be `"."`. Here is an example scene tree
 [node name="Finger" type="Node3D" parent="Arm/Hand" unique_id=1732647084]  ; Child of "Hand"
 ```
 
+#### TIP
+To make the file structure easier to grasp, you can save a file with any
+given node or resource and then inspect it yourself in an external editor. You
+can also make incremental changes in the Godot editor, and keep an external
+text editor open on the `.tscn` or `.tres` file with auto-reload enabled
+to see what changes.
+
 Here is an example of a scene containing a RigidBody3D-based ball with
 collision, visuals (mesh + light) and a camera parented to the RigidBody3D:
 
@@ -180,7 +187,7 @@ skeleton = NodePath("..")
 
 ### Skeleton3D
 
-The [Skeleton3D](../../classes/class_skeleton3d.md#class-skeleton3d) node inherits the Node3D node, but may also have a
+The Skeleton3D node inherits the Node3D node, but may also have a
 list of bones described in key-value pairs in the format
 `bones/<id>/<attribute> = value`. The bone attributes consist of:
 
@@ -204,12 +211,12 @@ bones/2/scale = Vector3(0.9276, 0.9276, 0.9276)
 
 ### BoneAttachment3D
 
-The [BoneAttachment3D](../../classes/class_boneattachment3d.md#class-boneattachment3d) node is an intermediate node to describe some
+The BoneAttachment3D node is an intermediate node to describe some
 node being parented to a single bone in a Skeleton node. The BoneAttachment has
 a `bone_name = "name of bone"` property, as well as a property for the matching
 bone index.
 
-An example of a [Marker3D](../../classes/class_marker3d.md#class-marker3d) node parented to a bone in Skeleton:
+An example of a Marker3D node parented to a bone in Skeleton:
 
 ```gdscript
 [node name="GunBone" type="BoneAttachment3D" parent="PlayerModel/Robot_Skeleton/Skeleton3D" index="5" unique_id=63481392]
@@ -223,9 +230,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 ### AnimationPlayer
 
-The [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) node works with one or more animation libraries
-stored in [AnimationLibrary](../../classes/class_animationlibrary.md#class-animationlibrary) resources. An animation library is a
-collection of individual [Animation](../../classes/class_animation.md#class-animation) resources, whose structure is
+The AnimationPlayer node works with one or more animation libraries
+stored in AnimationLibrary resources. An animation library is a
+collection of individual Animation resources, whose structure is
 documented here.
 
 This split between animations themselves and animation libraries was done in

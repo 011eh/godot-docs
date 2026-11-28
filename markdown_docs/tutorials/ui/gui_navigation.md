@@ -8,7 +8,7 @@ ready for consoles (or just for people who prefer to game with a controller on P
 
 Navigating between UI elements with keyboard or controller is done by
 changing which node is actively selected. This is also called changing UI focus.
-Every [Control](../../classes/class_control.md#class-control) node in Godot is capable of having focus.
+Every Control node in Godot is capable of having focus.
 By default, some control nodes have the ability to automatically grab focus
 reacting to built-in UI actions such as `ui_up`, `ui_down`, `ui_focus_next`, etc.
 These actions can be seen in the project settings in the input map and can be modified.
@@ -25,7 +25,7 @@ takes across the user interface of your project. The settings for individual
 nodes can be found in the Inspector dock, under the "Focus" category of the
 "Control" section.
 
-![image](img/focus_settings.png)
+![](img/focus_settings.png)
 
 Neighbor options are used to define nodes for 4-directional navigation, such
 as using arrow keys or a D-pad on a controller. For example, the bottom neighbor
@@ -41,8 +41,8 @@ be focused by clicking on it with the mouse, or selecting it with a keyboard
 or controller. **Click** means it can only be focused on by clicking on it.
 Finally, **None** means it can't be focused at all. Different control nodes have
 different default settings for this based on how they are typically used, for
-example, [Label](../../classes/class_label.md#class-label) nodes are set to "None" by default,
-while [buttons](../../classes/class_button.md#class-button) are set to "All".
+example, Label nodes are set to "None" by default,
+while buttons are set to "All".
 
 Make sure to properly configure your scenes for focus and navigation. If a node has
 no focus neighbor configured, the engine will try to guess the next control automatically.
@@ -55,7 +55,7 @@ For keyboard and controller navigation to work correctly, any node must be focus
 using code when the scene starts. Without doing this, pressing buttons or keys won't
 do anything.
 
-You can use the [Control.grab_focus()](../../classes/class_control.md#class-control-method-grab-focus) method
+You can use the Control.grab_focus() method
 to focus a control. Here is a basic example of setting initial focus with code:
 
 GDScript

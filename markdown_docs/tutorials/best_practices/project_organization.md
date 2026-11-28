@@ -62,7 +62,7 @@ the project. While this can be useful in large projects, it
 resulted in an organization hassle for most developers.
 
 Because of this, assets are now transparently imported from within the project
-folder. See [Import process](../assets_pipeline/import_process.md#doc-import-process) for more details on how importing works
+folder. See [Import process](../assets_pipeline/import_process.md) for more details on how importing works
 in Godot.
 
 ### Ignoring specific folders

@@ -1,12 +1,12 @@
 # AnimationNodeBlend3
 
-**Inherits:** [AnimationNodeSync](class_animationnodesync.md#class-animationnodesync) **<** [AnimationNode](class_animationnode.md#class-animationnode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** AnimationNodeSync **<** AnimationNode **<** Resource **<** RefCounted **<** Object
 
-Blends two of three animations linearly inside of an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree).
+Blends two of three animations linearly inside of an AnimationNodeBlendTree.
 
 ## Description
 
-A resource to add to an [AnimationNodeBlendTree](class_animationnodeblendtree.md#class-animationnodeblendtree). Blends two animations out of three linearly out of three based on the amount value.
+A resource to add to an AnimationNodeBlendTree. Blends two animations out of three linearly out of three based on the amount value.
 
 This animation node has three inputs:
 
@@ -14,7 +14,7 @@ This animation node has three inputs:
 - A "-blend" animation to blend with when the blend amount is negative value
 - A "+blend" animation to blend with when the blend amount is positive value
 
-In general, the blend value should be in the `[-1.0, 1.0]` range. Values outside of this range can blend amplified animations, however, [AnimationNodeAdd3](class_animationnodeadd3.md#class-animationnodeadd3) works better for this purpose.
+In general, the blend value should be in the `[-1.0, 1.0]` range. Values outside of this range can blend amplified animations, however, AnimationNodeAdd3 works better for this purpose.
 
 ## Tutorials
 

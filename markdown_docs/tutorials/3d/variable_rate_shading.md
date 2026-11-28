@@ -14,7 +14,7 @@ Variable rate shading (VRS) is a method of decreasing this shading cost by
 reducing the resolution of *per-pixel* shading (also called *fragment* shading),
 while keeping the original resolution for rendering geometry. This means geometry
 edges remain as sharp as they would without VRS. VRS can be combined with any
-[3D antialiasing](3d_antialiasing.md#doc-3d-antialiasing) technique (MSAA, FXAA, TAA, SSAA).
+[3D antialiasing](3d_antialiasing.md) technique (MSAA, FXAA, TAA, SSAA).
 
 VRS allows specifying the shading quality in a local manner, which makes it
 possible to have certain parts of the viewport receive more detailed shading
@@ -25,13 +25,25 @@ edges.
 Here's a scene rendered with rate shading disabled then enabled, using the
 density map linked at the bottom of this page:
 
-![Variable rate shading disabled in textured scene](img/variable_rate_shading_textured_disabled.webp)![Variable rate shading enabled in textured scene (lower quality, but higher performance)](img/variable_rate_shading_textured_enabled.webp)
+![Variable rate shading disabled in textured scene](img/variable_rate_shading_textured_disabled.webp)
+
+*Variable rate shading disabled in textured scene*
+
+![Variable rate shading enabled in textured scene (lower quality, but higher performance)](img/variable_rate_shading_textured_enabled.webp)
+
+*Variable rate shading enabled in textured scene (lower quality, but higher performance)*
 
 When used in scenes with low-frequency detail (such as scenes with a
 stylized/low-poly aesthetic), it's possible to achieve similar performance gains,
 but with less reduction in visual quality:
 
-![Variable rate shading disabled in untextured scene](img/variable_rate_shading_untextured_disabled.webp)![Variable rate shading enabled in untextured scene (lower quality, but higher performance)](img/variable_rate_shading_untextured_enabled.webp)
+![Variable rate shading disabled in untextured scene](img/variable_rate_shading_untextured_disabled.webp)
+
+*Variable rate shading disabled in untextured scene*
+
+![Variable rate shading enabled in untextured scene (lower quality, but higher performance)](img/variable_rate_shading_untextured_enabled.webp)
+
+*Variable rate shading enabled in untextured scene (lower quality, but higher performance)*
 
 ## Hardware support
 
@@ -59,7 +71,7 @@ Both Forward+ and Mobile renderers support variable rate
 shading. VRS can be used in both pancake (non-XR) and XR display modes.
 
 The Compatibility renderer does **not** support variable rate shading.
-For XR, you can use [foveation level](../xr/openxr_settings.md#doc-openxr-settings-foveation-level)
+For XR, you can use [foveation level](../xr/openxr_settings.md)
 as an alternative.
 
 In the advanced Project Settings, the **Rendering > VRS** section offers settings
@@ -73,13 +85,13 @@ to control variable rate shading on the root viewport:
   viewport. Only used if **Mode** is **Texture**.
 
 For custom viewports, the VRS mode and texture must be set manually to the
-[Viewport](../../classes/class_viewport.md#class-viewport) node.
+Viewport node.
 
 #### NOTE
 On unsupported hardware, there is no visual difference when variable rate
 shading is enabled. You can check whether hardware supports variable rate
 shading by running the editor or project with the `--verbose`
-[command line argument](../editor/command_line_tutorial.md#doc-command-line-tutorial).
+[command line argument](../editor/command_line_tutorial.md).
 
 ### Creating a VRS density map
 
@@ -100,23 +112,25 @@ The texture must follow these rules:
 - The following VRS densities are mapped to various colors, with brighter colors
   representing a lower level of shading precision:
 
-| Density              | Color                        | Comment                         |
-|----------------------|------------------------------|---------------------------------|
-| 1×1 (highest detail) | `rgb(0, 0, 0) - #000000`     |                                 |
-| 1×2                  | `rgb(0, 85, 0) - #005500`    |                                 |
-| 2×1                  | `rgb(85, 0, 0) - #550000`    |                                 |
-| 2×2                  | `rgb(85, 85, 0) - #555500`   |                                 |
-| 2×4                  | `rgb(85, 170, 0) - #55aa00`  |                                 |
-| 4×2                  | `rgb(170, 85, 0) - #aa5500`  |                                 |
-| 4×4                  | `rgb(170, 170, 0) - #aaaa00` |                                 |
-| 4×8                  | `rgb(170, 255, 0) - #aaff00` | Not supported on most hardware. |
-| 8×4                  | `rgb(255, 170, 0) - #ffaa00` | Not supported on most hardware. |
-| 8×8 (lowest detail)  | `rgb(255, 255, 0) - #ffff00` | Not supported on most hardware. |
+| Density | Color | Comment |
+|---|---|---|
+| 1×1 (highest detail) | `rgb(0, 0, 0) - #000000` | |
+| 1×2 | `rgb(0, 85, 0) - #005500` | |
+| 2×1 | `rgb(85, 0, 0) - #550000` | |
+| 2×2 | `rgb(85, 85, 0) - #555500` | |
+| 2×4 | `rgb(85, 170, 0) - #55aa00` | |
+| 4×2 | `rgb(170, 85, 0) - #aa5500` | |
+| 4×4 | `rgb(170, 170, 0) - #aaaa00` | |
+| 4×8 | `rgb(170, 255, 0) - #aaff00` | Not supported on most hardware. |
+| 8×4 | `rgb(255, 170, 0) - #ffaa00` | Not supported on most hardware. |
+| 8×8 (lowest detail) | `rgb(255, 255, 0) - #ffff00` | Not supported on most hardware. |
 
 For example, this VRS density texture provides the highest shading density in
 the center of the viewport, and the lowest shading density in the corners:
 
 ![Example VRS density map texture, simulating foveated rendering](img/variable_rate_shading_texture_example.webp)
+
+*Example VRS density map texture, simulating foveated rendering*
 
 There are no size or aspect ratio requirements for the VRS density texture.
 However, there is no benefit to using a VRS density map that is larger than the
@@ -131,6 +145,15 @@ Therefore, sticking to a relatively low resolution such as 256×256 (square) or
 be more suited compared to a texture that matches the most common viewport
 aspect ratio in your project (such as 16:9).
 
+#### TIP
+When using variable rate shading, you can use a negative
+[texture mipmap LOD bias](resolution_scaling.md)
+to reduce blurriness in areas with reduced shading rate.
+
+Note that the texture LOD bias is set globally, so this will also affect
+areas of the viewport with full shading rate. Don't use values that are too
+low, or textures will appear grainy.
+
 ### Performance comparison
 
 To give an idea of how much VRS can improve performance in theory, here's a
@@ -139,12 +162,12 @@ page. The VRS density map example present on this page is used.
 
 Results were captured on a GeForce RTX 4090 with the NVIDIA 525.60.11 driver.
 
-| Resolution          | VRS disabled   | VRS enabled   | Performance improvement   |
-|---------------------|----------------|---------------|---------------------------|
-| 1920×1080 (Full HD) | 2832 FPS       | 3136 FPS      | +10.7%                    |
-| 2560×1440 (QHD)     | 2008 FPS       | 2256 FPS      | +12.3%                    |
-| 3840×2160 (4K)      | 1236 FPS       | 1436 FPS      | +16.2%                    |
-| 7680×4320 (8K)      | 384 FPS        | 473 FPS       | +23.1%                    |
+| Resolution | VRS disabled | VRS enabled | Performance improvement |
+|---|---|---|---|
+| 1920×1080 (Full HD) | 2832 FPS | 3136 FPS | +10.7% |
+| 2560×1440 (QHD) | 2008 FPS | 2256 FPS | +12.3% |
+| 3840×2160 (4K) | 1236 FPS | 1436 FPS | +16.2% |
+| 7680×4320 (8K) | 384 FPS | 473 FPS | +23.1% |
 
 In terms of performance improvements, variable rate shading is more beneficial
 at higher target resolutions. The reduction in visual quality is also less

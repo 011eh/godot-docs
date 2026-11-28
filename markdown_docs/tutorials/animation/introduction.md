@@ -1,6 +1,6 @@
 # Introduction to the animation features
 
-The [AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) node allows you to create anything
+The AnimationPlayer node allows you to create anything
 from simple to complex animations.
 
 In this guide you learn to:
@@ -17,7 +17,7 @@ and even call functions.
 ## Create an AnimationPlayer node
 
 To use the animation tools we first have to create an
-[AnimationPlayer](../../classes/class_animationplayer.md#class-animationplayer) node.
+AnimationPlayer node.
 
 The AnimationPlayer node type is the data container for your animations.
 One AnimationPlayer node can hold multiple animations, which can
@@ -25,14 +25,21 @@ automatically transition to one another.
 
 ![The AnimationPlayer node](img/animation_create_animationplayer.webp)
 
+*The AnimationPlayer node*
+
 After you create an AnimationPlayer node, click on it to
 open the Animation Panel at the bottom of the viewport.
 
 ![The animation panel position](img/animation_animation_panel.webp)
 
+*The animation panel position*
+
 The animation panel consists of four parts:
 
 ![The animation panel](img/animation_animation_panel_overview.webp)
+
+*The animation panel*
+
 - Animation controls (i.e. add, load, save, and delete animations)
 - The tracks listing
 - The timeline with keyframes
@@ -48,16 +55,22 @@ keyframes indicates that the value doesn't change between them.
 
 ![Keyframes in Godot](img/animation_keyframes.webp)
 
+*Keyframes in Godot*
+
 You set values of a node's properties and create animation keyframes for them.
 When the animation runs, the engine will interpolate the values between the
 keyframes, resulting in them gradually changing over time.
 
 ![Two keyframes are all it takes to obtain a smooth motion](img/animation_illustration.webp)
 
+*Two keyframes are all it takes to obtain a smooth motion*
+
 The timeline defines how long the animation will take. You can insert keyframes
 at various points, and change their timing.
 
 ![The timeline in the animation panel](img/animation_timeline.webp)
+
+*The timeline in the animation panel*
 
 Each line in the Animation Panel is an animation track that references a
 Normal or Transform property of a node. Each track stores a path to
@@ -67,6 +80,14 @@ node.
 
 ![Example of Normal animation tracks](img/animation_normal_track.webp)
 
+*Example of Normal animation tracks*
+
+#### TIP
+If you animate the wrong property, you can edit a track's path at any time
+by double-clicking on it and typing the new path. Play the animation using the
+"Play from beginning" button ![Play from beginning](img/animation_play_from_beginning.png) (or pressing
+`Shift + D` on keyboard) to see the changes instantly.
+
 ## Tutorial: Creating a simple animation
 
 ### Scene setup
@@ -75,6 +96,8 @@ For this tutorial, we'll create a Sprite node with an AnimationPlayer as
 its child. We will animate the sprite to move between two points on the screen.
 
 ![Our scene setup](img/animation_animation_player_tree.webp)
+
+*Our scene setup*
 
 #### WARNING
 AnimationPlayer inherits from Node instead of Node2D or Node3D, which means
@@ -96,15 +119,21 @@ animation. Enter a name for the animation in the dialog box.
 
 ![Add a new animation](img/animation_create_new_animation.webp)
 
+*Add a new animation*
+
 ### Managing animation libraries
 
 For reusability, the animation is registered in a list in the animation library resource. If you add an animation to AnimationPlayer without specifying any particular settings, the animation will be registered in the [Global] animation library that AnimationPlayer has by default.
 
 ![Manage animations](img/animation_library.webp)
 
+*Manage animations*
+
 If there are multiple animation libraries and you try to add an animation, a dialog box will appear with options.
 
 ![Add a new animation with library option](img/animation_library_dialog.webp)
+
+*Add a new animation with library option*
 
 ### Adding a track
 
@@ -112,6 +141,8 @@ To add a new track for our sprite, select it and take a look at the
 toolbar:
 
 ![Convenience buttons](img/animation_convenience_buttons.webp)
+
+*Convenience buttons*
 
 These switches and buttons allow you to add keyframes for the selected
 node's location, rotation, and scale. Since we are only animating the sprite's
@@ -127,6 +158,8 @@ the timeline:
 
 ![The sprite track](img/animation_track.webp)
 
+*The sprite track*
+
 ### The second keyframe
 
 We need to set our sprite's end location and how long it will take for it to get there.
@@ -137,6 +170,8 @@ length to 2 in the controls on the right side of the animation panel's timeline
 header.
 
 ![Animation length](img/animation_set_length.webp)
+
+*Animation length*
 
 Now, move the sprite right, to its final position. You can use the *Move tool* in the
 toolbar or set the *Position*'s X value in the *Inspector*.
@@ -152,13 +187,15 @@ Yay! Our animation runs:
 
 ![The animation](img/animation_simple.gif)
 
+*The animation*
+
 ### Autoplay on load
 
 You can make it so an animation plays automatically when the AnimationPlayer nodes
 scene starts, or joins another scene. To do this click the "Autoplay on load"
 button in the animation editor, it's right next to the edit button.
 
-![image](img/autoplay_on_load.webp)
+![](img/autoplay_on_load.webp)
 
 The icon for it will also appear in front of the name of the animation, so you can
 easily identify which one is the autoplay animation.
@@ -175,6 +212,8 @@ our sprite back and forth.
 
 ![Animation loop](img/animation_loop.webp)
 
+*Animation loop*
+
 You can change this behavior by changing the track's loop mode. This is covered
 in the next chapter.
 
@@ -184,6 +223,8 @@ Each property track has a settings panel at the end, where you can set its updat
 mode, track interpolation, and loop mode.
 
 ![Track settings](img/animation_track_settings.webp)
+
+*Track settings*
 
 The update mode of a track tells Godot when to update the property
 values. This can be:
@@ -197,6 +238,8 @@ values. This can be:
   to a specific location.
 
 ![Track mode](img/animation_track_rate.webp)
+
+*Track mode*
 
 You will usually use "Continuous" mode. The other types are used to
 script complex animations.
@@ -214,6 +257,8 @@ keyframes. These interpolation modes are supported:
 
 ![Track interpolation](img/animation_track_interpolation.webp)
 
+*Track interpolation*
+
 With Cubic interpolation, animation is slower at keyframes and faster between
 them, which leads to more natural movement. Cubic interpolation is commonly
 used for character animation. Linear interpolation animates changes at a fixed
@@ -223,6 +268,9 @@ Godot supports two loop modes, which affect the animation when it's set to
 loop:
 
 ![Loop modes](img/animation_track_loop_modes.webp)
+
+*Loop modes*
+
 - Clamp loop interpolation: When this is selected, the animation stops
   after the last keyframe for this track. When the first keyframe is
   reached again, the animation will reset to its values.
@@ -242,12 +290,16 @@ the current animation.
 
 ![Keyframes for other properties](img/animation_properties_keyframe.webp)
 
+*Keyframes for other properties*
+
 ## Edit keyframes
 
 You can click on a keyframe in the animation timeline to display and
 edit its value in the *Inspector*.
 
 ![Keyframe editor editing a key](img/animation_keyframe_editor_key.webp)
+
+*Keyframe editor editing a key*
 
 You can also edit the easing value for a keyframe here by clicking and dragging
 its easing curve. This tells Godot how to interpolate the animated property when it
@@ -289,7 +341,7 @@ animation. To turn this feature on click on the onion icon in the top right
 of the animation editor. Now there will be transparent red copies of what
 is being animated in its previous positions in the animation.
 
-![image](img/onion_skin.webp)
+![](img/onion_skin.webp)
 
 The three dots button next to the onion skinning button opens a dropdown
 menu that lets you adjust how it works, including the ability to use
@@ -307,13 +359,13 @@ individually.
 To add a marker to an animation right click the space above the timeline and select
 **Insert Marker...**.
 
-![image](img/animation_marker_click_area.webp)
+![](img/animation_marker_click_area.webp)
 
 All markers require a unique name within the animation. You can also set the color
 of the markers for improved organization.
 
-To play the part of the animation between two markers use the [play_section_with_markers()](../../classes/class_animationplayer.md#class-animationplayer-method-play-section-with-markers)
-and [play_section_with_markers_backwards()](../../classes/class_animationplayer.md#class-animationplayer-method-play-section-with-markers-backwards)
+To play the part of the animation between two markers use the play_section_with_markers()
+and play_section_with_markers_backwards()
 methods. If no start marker is specified then the beginning of the animation is
 used, and if no end marker is specified, then the end of the animation is used.
 
@@ -324,7 +376,7 @@ To preview the animation between two markers use `Shift + Click` to
 select the markers. When two are selected the space between them should be
 highlighted in red.
 
-![image](img/animation_marker_selected.webp)
+![](img/animation_marker_selected.webp)
 
 Now all of the play animation buttons will act as if the selected
 area is the whole animation. **Play Animation from Start** will treat the first

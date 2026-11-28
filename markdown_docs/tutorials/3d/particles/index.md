@@ -36,8 +36,10 @@ an emitter would be the heat at the center of the fire that creates the embers a
 
 ![A list of nodes related to 3D particles](img/particle_nodes.webp)
 
-There are two types of 3D particle systems in Godot: [GPUParticles3D](../../../classes/class_gpuparticles3d.md#class-gpuparticles3d), which are processed on the GPU,
-and [CPUParticles3D](../../../classes/class_cpuparticles3d.md#class-cpuparticles3d), which are processed on the CPU.
+*All 3D particle nodes available in Godot*
+
+There are two types of 3D particle systems in Godot: GPUParticles3D, which are processed on the GPU,
+and CPUParticles3D, which are processed on the CPU.
 
 CPU particle systems are less flexible than their GPU counterpart, but they work on a wider range of hardware and
 provide better support for older devices and mobile phones. Because they are processed on the CPU,
@@ -48,17 +50,17 @@ GPU particle systems run on the GPU and can render hundreds of thousands of part
 hardware. You can write custom particle shaders for them, which makes them very flexible. You can
 also make them interact with the environment by using attractor and collision nodes.
 
-There are three particle attractor nodes: [GPUParticlesAttractorBox3D](../../../classes/class_gpuparticlesattractorbox3d.md#class-gpuparticlesattractorbox3d), [GPUParticlesAttractorSphere3D](../../../classes/class_gpuparticlesattractorsphere3d.md#class-gpuparticlesattractorsphere3d),
-and [GPUParticlesAttractorVectorField3D](../../../classes/class_gpuparticlesattractorvectorfield3d.md#class-gpuparticlesattractorvectorfield3d). An attractor node applies a force to all particles
+There are three particle attractor nodes: GPUParticlesAttractorBox3D, GPUParticlesAttractorSphere3D,
+and GPUParticlesAttractorVectorField3D. An attractor node applies a force to all particles
 in its reach and pulls them closer or pushes them away based on the direction of that force.
 
-There are several particle collision nodes. [GPUParticlesCollisionBox3D](../../../classes/class_gpuparticlescollisionbox3d.md#class-gpuparticlescollisionbox3d) and
-[GPUParticlesCollisionSphere3D](../../../classes/class_gpuparticlescollisionsphere3d.md#class-gpuparticlescollisionsphere3d) are the simple ones. You can use them to create basic
+There are several particle collision nodes. GPUParticlesCollisionBox3D and
+GPUParticlesCollisionSphere3D are the simple ones. You can use them to create basic
 shapes like boxes, a floor, or a wall that particles collide with. The other two nodes provide
-more complex collision behavior. The [GPUParticlesCollisionSDF3D](../../../classes/class_gpuparticlescollisionsdf3d.md#class-gpuparticlescollisionsdf3d) is useful when you want
+more complex collision behavior. The GPUParticlesCollisionSDF3D is useful when you want
 indoor scenes to collide with particles without having to create all the individual box and sphere
 colliders by hand. If you want particles to collide with large outdoor scenes, you would use the
-[GPUParticlesCollisionHeightField3D](../../../classes/class_gpuparticlescollisionheightfield3d.md#class-gpuparticlescollisionheightfield3d) node. It creates a heightmap of your world and the
+GPUParticlesCollisionHeightField3D node. It creates a heightmap of your world and the
 objects in it and uses that for large-scale particle collisions.
 
 ### Basic usage
@@ -66,13 +68,13 @@ objects in it and uses that for large-scale particle collisions.
 * [Creating a 3D particle system](creating_a_3d_particle_system.md)
 * [3D Particle system properties](properties.md)
 * [Process material properties](process_material_properties.md)
-* [Particle flags](process_material_properties.md#particle-flags)
-* [Spawn](process_material_properties.md#spawn)
-* [Accelerations](process_material_properties.md#accelerations)
-* [Display](process_material_properties.md#display)
-* [Collision](process_material_properties.md#collision)
-* [Sub-emitter](process_material_properties.md#sub-emitter)
-* [Customizing the process material](process_material_properties.md#customizing-the-process-material)
+* [Particle flags](process_material_properties.md)
+* [Spawn](process_material_properties.md)
+* [Accelerations](process_material_properties.md)
+* [Display](process_material_properties.md)
+* [Collision](process_material_properties.md)
+* [Sub-emitter](process_material_properties.md)
+* [Customizing the process material](process_material_properties.md)
 
 ### Advanced topics
 

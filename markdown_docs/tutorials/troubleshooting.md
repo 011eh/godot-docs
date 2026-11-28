@@ -3,7 +3,7 @@
 This page lists common issues encountered when using Godot and possible solutions.
 
 #### SEE ALSO
-See [Using the Web editor](editor/using_the_web_editor.md#doc-using-the-web-editor) for caveats specific to the Web version
+See [Using the Web editor](editor/using_the_web_editor.md) for caveats specific to the Web version
 of the Godot editor.
 
 ## The editor runs slowly and uses all my CPU and GPU resources, making my computer noisy
@@ -136,6 +136,8 @@ the corner of each window.
 
 ![Correct appearance (left), oversharpened appearance due to graphics driver sharpening (right)](img/troubleshooting_graphics_driver_sharpening.webp)
 
+*Correct appearance (left), oversharpened appearance due to graphics driver sharpening (right)*
+
 If the editor or project appears overly sharp, this is likely due to image
 sharpening being forced on all Vulkan or OpenGL applications by your graphics
 driver. You can disable this behavior in the graphics driver's control panel:
@@ -148,7 +150,7 @@ driver. You can disable this behavior in the graphics driver's control panel:
   disable **Radeon Image Sharpening**.
 
 If the editor or project appears overly blurry, this is likely due to
- being forced on all Vulkan or
+FXAA being forced on all Vulkan or
 OpenGL applications by your graphics driver.
 
 - **NVIDIA (Windows):** Open the start menu and choose **NVIDIA Control Panel**.
@@ -196,13 +198,13 @@ in the Export dialog. By default, Godot will only include actual *resources*
 into the PCK file. Some files commonly used, such as JSON files, are not
 considered resources. For example, if you load `test.json` in the exported
 project, you need to specify `*.json` in the non-resource export filter. See
-[Resource options](export/exporting_projects.md#doc-exporting-projects-export-mode) for more information.
+[Resource options](export/exporting_projects.md) for more information.
 
 Also, note that files and folders whose names begin with a period will never be
 included in the exported project. This is done to prevent version control
 folders like `.git` from being included in the exported PCK file.
 
-On Windows, this can also be due to [case sensitivity](best_practices/project_organization.md#doc-project-organization-case-sensitivity) issues. If you reference a resource
+On Windows, this can also be due to [case sensitivity](best_practices/project_organization.md) issues. If you reference a resource
 in your script with a different case than on the filesystem, loading will fail
 once you export the project. This is because the virtual PCK filesystem is
 case-sensitive, while Windows's filesystem is case-insensitive by default.
@@ -212,5 +214,5 @@ case-sensitive, while Windows's filesystem is case-insensitive by default.
 This could be caused by a number of things such as an editor plugin, GDExtension
 addon, or something else. In this scenario it's recommended that you open the
 project in recovery mode, and attempt to find and fix whatever is causing the
-crashes. See the [Project Manager page](editor/project_manager.md#doc-project-manager) for more
+crashes. See the [Project Manager page](editor/project_manager.md) for more
 information.

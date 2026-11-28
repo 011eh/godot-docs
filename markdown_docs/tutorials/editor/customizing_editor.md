@@ -11,10 +11,14 @@ vertically:
 
 ![Resizing a dock in the editor](img/editor_ui_resize_dock.webp)
 
+*Resizing a dock in the editor*
+
 Click the "3 vertical dots" icon at the top of any dock to change its location,
 or split it to a separate window by choosing **Make Floating** in the submenu that appears:
 
 ![Moving a dock in the editor](img/editor_ui_move_dock.webp)
+
+*Moving a dock in the editor*
 
 To move a floating dock back to the editor window, close the dock window using
 the **×** button in the top-right corner of the window (or in the top-left
@@ -37,10 +41,14 @@ the top-right corner of the script editor:
 
 ![Splitting the script editor to its own window](img/editor_ui_split_script_editor.webp)
 
+*Splitting the script editor to its own window*
+
 To split the shader editor to its own window, click the corresponding button in
 the top-right corner of the script editor:
 
 ![Splitting the shader editor to its own window](img/editor_ui_split_shader_editor.webp)
+
+*Splitting the shader editor to its own window*
 
 To go back to the previous state (with the script/shader editor embedded in the
 editor window), close the split window using the **×** button in the top-right
@@ -79,8 +87,18 @@ changes made to the docks' positions and sizes, and no floating docks.
 You can remove a layout using the **Delete** option in the **Editor Layouts**
 dropdown.
 
+#### TIP
+If you name the saved layout `Default` (case-sensitive), the default
+editor layout will be overwritten. Note that the `Default` does not appear
+in the list of layouts to overwrite until you overwrite it once, but you can
+still write its name manually.
+
+You can go back to the standard default layout by removing the `Default`
+layout after overriding it. (This option does not appear if you haven't
+overridden the default layout yet.)
+
 Editor layouts are saved to a file named `editor_layouts.cfg` in
-the configuration path of the [Editor data paths](../io/data_paths.md#doc-data-paths-editor-data-paths).
+the configuration path of the [Editor data paths](../io/data_paths.md).
 
 ## Customizing editor settings
 
@@ -90,6 +108,8 @@ settings used by the editor. These settings are shared across all projects and
 are not saved in the project files.
 
 ![The Editor Settings window](img/editor_settings.webp)
+
+*The Editor Settings window*
 
 Some commonly changed settings are:
 
@@ -122,6 +142,6 @@ Some commonly changed settings are:
   orbit modifiers in the 3D editor even when not holding down any mouse button.
   It's recommended to enable this option if you're using a trackpad.
 
-See the [EditorSettings](../../classes/class_editorsettings.md#class-editorsettings) class reference for a complete description
+See the EditorSettings class reference for a complete description
 of most editor settings. You can also hover an editor setting's name with the
 mouse in the Editor Settings to show its description.

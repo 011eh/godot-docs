@@ -10,12 +10,18 @@ Compatibility renderers.
 
 #### SEE ALSO
 Not sure if VoxelGI is suited to your needs?
-See [Which global illumination technique should I use?](introduction_to_global_illumination.md#doc-introduction-to-global-illumination-comparison)
+See [Which global illumination technique should I use?](introduction_to_global_illumination.md)
 for a comparison of GI techniques available in Godot 4.
 
 ## Visual comparison
 
-![VoxelGI disabled.](img/gi_none.webp)![VoxelGI enabled.](img/gi_voxel_gi.webp)
+![VoxelGI disabled.](img/gi_none.webp)
+
+*VoxelGI disabled.*
+
+![VoxelGI enabled.](img/gi_voxel_gi.webp)
+
+*VoxelGI enabled.*
 
 ## Setting up VoxelGI
 
@@ -105,12 +111,12 @@ There are 3 global illumination modes available for meshes:
 
 #### NOTE
 For meshes with the **Static** bake mode, the VoxelGI baking system is not able
-to make use of custom shaders ([ShaderMaterial](../../../classes/class_shadermaterial.md#class-shadermaterial)). These meshes will be
+to make use of custom shaders (ShaderMaterial). These meshes will be
 considered to be pure black, only acting as light blockers. You can make
 VoxelGI take custom shaders into account by using the **Dynamic** bake mode
 for these objects, but this has a performance cost.
 
-For [BaseMaterial3D](../../../classes/class_basematerial3d.md#class-basematerial3d), some properties are currently ignored during baking.
+For BaseMaterial3D, some properties are currently ignored during baking.
 This can impact visuals if the material's albedo or emission texture was designed
 around using certain UV mappings:
 
@@ -140,7 +146,7 @@ or less indirect energy without affecting the amount of direct light emitted
 by the light, adjust the **Indirect Energy** property in the Light3D inspector.
 
 #### SEE ALSO
-See [Which global illumination mode should I use on meshes and lights?](introduction_to_global_illumination.md#doc-introduction-to-global-illumination-gi-mode-recommendations)
+See [Which global illumination mode should I use on meshes and lights?](introduction_to_global_illumination.md)
 for general usage recommendations.
 
 ## Adjusting VoxelGI performance and quality

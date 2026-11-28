@@ -6,12 +6,12 @@ at runtime. You can use it to run native code without compiling it with the engi
 
 #### NOTE
 GDExtension is *not* a scripting language and has no relation to
-[GDScript](../../../tutorials/scripting/gdscript/index.md#doc-gdscript).
+[GDScript](../../../tutorials/scripting/gdscript/index.md).
 
 This section describes how GDExtension works, and is generally aimed at people wanting to make a GDExtension from
 scratch, for example to create language bindings. If you want to use existing language bindings, please refer to other
-articles instead, such as the articles about [C++ (godot-cpp)](../../../tutorials/scripting/cpp/index.md#doc-godot-cpp) or one of the
-[community-made ones](../../../tutorials/scripting/other_languages.md#doc-what-is-gdnative-third-party-bindings).
+articles instead, such as the articles about [C++ (godot-cpp)](../../../tutorials/scripting/cpp/index.md) or one of the
+[community-made ones](../../../tutorials/scripting/other_languages.md).
 
 * [What is GDExtension?](what_is_gdextension.md)
 * [The .gdextension file](gdextension_file.md)

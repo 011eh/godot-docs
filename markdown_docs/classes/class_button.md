@@ -1,14 +1,14 @@
 # Button
 
-**Inherits:** [BaseButton](class_basebutton.md#class-basebutton) **<** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** BaseButton **<** Control **<** CanvasItem **<** Node **<** Object
 
-**Inherited By:** [CheckBox](class_checkbox.md#class-checkbox), [CheckButton](class_checkbutton.md#class-checkbutton), [ColorPickerButton](class_colorpickerbutton.md#class-colorpickerbutton), [MenuButton](class_menubutton.md#class-menubutton), [OptionButton](class_optionbutton.md#class-optionbutton)
+**Inherited By:** CheckBox, CheckButton, ColorPickerButton, MenuButton, OptionButton
 
 A themed button that can contain text and an icon.
 
 ## Description
 
-**Button** is the standard themed button. It can contain text and an icon, and it will display them according to the current [Theme](class_theme.md#class-theme).
+**Button** is the standard themed button. It can contain text and an icon, and it will display them according to the current Theme.
 
 **Example:** Create a button and connect a method that will be called when the button is pressed:
 
@@ -42,7 +42,7 @@ private void ButtonPressed()
 }
 ```
 
-See also [BaseButton](class_basebutton.md#class-basebutton) which contains common properties and methods associated with this node.
+See also BaseButton which contains common properties and methods associated with this node.
 
 **Note:** Buttons support multitouch via touch input, allowing multiple buttons to be pressed at the same time. Otherwise, mouse input is used, limiting interaction to one button press at a time.
 
@@ -53,370 +53,372 @@ See also [BaseButton](class_basebutton.md#class-basebutton) which contains commo
 
 ## Properties
 
-| [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment)   | alignment                             | `1`     |
-|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------|---------|
-| [AutowrapMode](class_textserver.md#enum-textserver-autowrapmode)                    | autowrap_mode                     | `0`     |
-| [[LineBreakFlag](class_textserver.md#enum-textserver-linebreakflag)]                | autowrap_trim_flags         | `128`   |
-| [bool](class_bool.md#class-bool)                                                    | clip_text                             | `false` |
-| [bool](class_bool.md#class-bool)                                                    | expand_icon                         | `false` |
-| [bool](class_bool.md#class-bool)                                                    | flat                                       | `false` |
-| [Texture2D](class_texture2d.md#class-texture2d)                                     | icon                                       |         |
-| [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment)   | icon_alignment                   | `0`     |
-| [String](class_string.md#class-string)                                              | language                               | `""`    |
-| [String](class_string.md#class-string)                                              | text                                       | `""`    |
-| [TextDirection](class_control.md#enum-control-textdirection)                        | text_direction                   | `0`     |
-| [OverrunBehavior](class_textserver.md#enum-textserver-overrunbehavior)              | text_overrun_behavior     | `0`     |
-| [VerticalAlignment](class_@globalscope.md#enum-globalscope-verticalalignment)       | vertical_icon_alignment | `1`     |
+| | | |
+|---|---|---|
+| HorizontalAlignment | alignment | `1` |
+| AutowrapMode | autowrap_mode | `0` |
+| BitField[LineBreakFlag] | autowrap_trim_flags | `128` |
+| bool | clip_text | `false` |
+| bool | expand_icon | `false` |
+| bool | flat | `false` |
+| Texture2D | icon | |
+| HorizontalAlignment | icon_alignment | `0` |
+| String | language | `""` |
+| String | text | `""` |
+| TextDirection | text_direction | `0` |
+| OverrunBehavior | text_overrun_behavior | `0` |
+| VerticalAlignment | vertical_icon_alignment | `1` |
 
 ## Theme Properties
 
-| [Color](class_color.md#class-color)             | font_color                                  | `Color(0.875, 0.875, 0.875, 1)`   |
-|-------------------------------------------------|-------------------------------------------------------------------------------------|-----------------------------------|
-| [Color](class_color.md#class-color)             | font_disabled_color                | `Color(0.875, 0.875, 0.875, 0.5)` |
-| [Color](class_color.md#class-color)             | font_focus_color                      | `Color(0.95, 0.95, 0.95, 1)`      |
-| [Color](class_color.md#class-color)             | font_hover_color                      | `Color(0.95, 0.95, 0.95, 1)`      |
-| [Color](class_color.md#class-color)             | font_hover_pressed_color      | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | font_outline_color                  | `Color(0, 0, 0, 1)`               |
-| [Color](class_color.md#class-color)             | font_pressed_color                  | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | icon_disabled_color                | `Color(1, 1, 1, 0.4)`             |
-| [Color](class_color.md#class-color)             | icon_focus_color                      | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | icon_hover_color                      | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | icon_hover_pressed_color      | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | icon_normal_color                    | `Color(1, 1, 1, 1)`               |
-| [Color](class_color.md#class-color)             | icon_pressed_color                  | `Color(1, 1, 1, 1)`               |
-| [int](class_int.md#class-int)                   | align_to_largest_stylebox | `0`                               |
-| [int](class_int.md#class-int)                   | h_separation                           | `4`                               |
-| [int](class_int.md#class-int)                   | icon_max_width                       | `0`                               |
-| [int](class_int.md#class-int)                   | line_spacing                           | `0`                               |
-| [int](class_int.md#class-int)                   | outline_size                           | `0`                               |
-| [Font](class_font.md#class-font)                | font                                               |                                   |
-| [int](class_int.md#class-int)                   | font_size                                |                                   |
-| [Texture2D](class_texture2d.md#class-texture2d) | icon                                               |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | disabled                                      |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | disabled_mirrored                    |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | focus                                            |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | hover                                            |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | hover_mirrored                          |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | hover_pressed                            |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | hover_pressed_mirrored          |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | normal                                          |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | normal_mirrored                        |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | pressed                                        |                                   |
-| [StyleBox](class_stylebox.md#class-stylebox)    | pressed_mirrored                      |                                   |
+| | | |
+|---|---|---|
+| Color | font_color | `Color(0.875, 0.875, 0.875, 1)` |
+| Color | font_disabled_color | `Color(0.875, 0.875, 0.875, 0.5)` |
+| Color | font_focus_color | `Color(0.95, 0.95, 0.95, 1)` |
+| Color | font_hover_color | `Color(0.95, 0.95, 0.95, 1)` |
+| Color | font_hover_pressed_color | `Color(1, 1, 1, 1)` |
+| Color | font_outline_color | `Color(0, 0, 0, 1)` |
+| Color | font_pressed_color | `Color(1, 1, 1, 1)` |
+| Color | icon_disabled_color | `Color(1, 1, 1, 0.4)` |
+| Color | icon_focus_color | `Color(1, 1, 1, 1)` |
+| Color | icon_hover_color | `Color(1, 1, 1, 1)` |
+| Color | icon_hover_pressed_color | `Color(1, 1, 1, 1)` |
+| Color | icon_normal_color | `Color(1, 1, 1, 1)` |
+| Color | icon_pressed_color | `Color(1, 1, 1, 1)` |
+| int | align_to_largest_stylebox | `0` |
+| int | h_separation | `4` |
+| int | icon_max_width | `0` |
+| int | line_spacing | `0` |
+| int | outline_size | `0` |
+| Font | font | |
+| int | font_size | |
+| Texture2D | icon | |
+| StyleBox | disabled | |
+| StyleBox | disabled_mirrored | |
+| StyleBox | focus | |
+| StyleBox | hover | |
+| StyleBox | hover_mirrored | |
+| StyleBox | hover_pressed | |
+| StyleBox | hover_pressed_mirrored | |
+| StyleBox | normal | |
+| StyleBox | normal_mirrored | |
+| StyleBox | pressed | |
+| StyleBox | pressed_mirrored | |
 
 ---
 
 ## Property Descriptions
 
-[HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) **alignment** = `1`
+HorizontalAlignment **alignment** = `1`
 
--  **set_text_alignment**(value: [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment))
-- [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) **get_text_alignment**()
+- void **set_text_alignment**(value: HorizontalAlignment)
+- HorizontalAlignment **get_text_alignment**()
 
 Text alignment policy for the button's text.
 
 ---
 
-[AutowrapMode](class_textserver.md#enum-textserver-autowrapmode) **autowrap_mode** = `0`
+AutowrapMode **autowrap_mode** = `0`
 
--  **set_autowrap_mode**(value: [AutowrapMode](class_textserver.md#enum-textserver-autowrapmode))
-- [AutowrapMode](class_textserver.md#enum-textserver-autowrapmode) **get_autowrap_mode**()
+- void **set_autowrap_mode**(value: AutowrapMode)
+- AutowrapMode **get_autowrap_mode**()
 
-If set to something other than [TextServer.AUTOWRAP_OFF](class_textserver.md#class-textserver-constant-autowrap-off), the text gets wrapped inside the node's bounding rectangle.
-
----
-
-[[LineBreakFlag](class_textserver.md#enum-textserver-linebreakflag)] **autowrap_trim_flags** = `128`
-
--  **set_autowrap_trim_flags**(value: [[LineBreakFlag](class_textserver.md#enum-textserver-linebreakflag)])
-- [[LineBreakFlag](class_textserver.md#enum-textserver-linebreakflag)] **get_autowrap_trim_flags**()
-
-Autowrap space trimming flags. See [TextServer.BREAK_TRIM_START_EDGE_SPACES](class_textserver.md#class-textserver-constant-break-trim-start-edge-spaces) and [TextServer.BREAK_TRIM_END_EDGE_SPACES](class_textserver.md#class-textserver-constant-break-trim-end-edge-spaces) for more info.
+If set to something other than TextServer.AUTOWRAP_OFF, the text gets wrapped inside the node's bounding rectangle.
 
 ---
 
-[bool](class_bool.md#class-bool) **clip_text** = `false`
+BitField[LineBreakFlag] **autowrap_trim_flags** = `128`
 
--  **set_clip_text**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **get_clip_text**()
+- void **set_autowrap_trim_flags**(value: BitField[LineBreakFlag])
+- BitField[LineBreakFlag] **get_autowrap_trim_flags**()
+
+Autowrap space trimming flags. See TextServer.BREAK_TRIM_START_EDGE_SPACES and TextServer.BREAK_TRIM_END_EDGE_SPACES for more info.
+
+---
+
+bool **clip_text** = `false`
+
+- void **set_clip_text**(value: bool)
+- bool **get_clip_text**()
 
 If `true`, text that is too large to fit the button is clipped horizontally. If `false`, the button will always be wide enough to hold the text. The text is not vertically clipped, and the button's height is not affected by this property.
 
 ---
 
-[bool](class_bool.md#class-bool) **expand_icon** = `false`
+bool **expand_icon** = `false`
 
--  **set_expand_icon**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_expand_icon**()
+- void **set_expand_icon**(value: bool)
+- bool **is_expand_icon**()
 
 When enabled, the button's icon will expand/shrink to fit the button's size while keeping its aspect. See also icon_max_width.
 
 ---
 
-[bool](class_bool.md#class-bool) **flat** = `false`
+bool **flat** = `false`
 
--  **set_flat**(value: [bool](class_bool.md#class-bool))
-- [bool](class_bool.md#class-bool) **is_flat**()
+- void **set_flat**(value: bool)
+- bool **is_flat**()
 
 Flat buttons don't display decoration.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **icon**
+Texture2D **icon**
 
--  **set_button_icon**(value: [Texture2D](class_texture2d.md#class-texture2d))
-- [Texture2D](class_texture2d.md#class-texture2d) **get_button_icon**()
+- void **set_button_icon**(value: Texture2D)
+- Texture2D **get_button_icon**()
 
 Button's icon, if text is present the icon will be placed before the text.
 
-To edit margin and spacing of the icon, use h_separation theme property and `content_margin_*` properties of the used [StyleBox](class_stylebox.md#class-stylebox)es.
+To edit margin and spacing of the icon, use h_separation theme property and `content_margin_*` properties of the used StyleBoxes.
 
 ---
 
-[HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) **icon_alignment** = `0`
+HorizontalAlignment **icon_alignment** = `0`
 
--  **set_icon_alignment**(value: [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment))
-- [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) **get_icon_alignment**()
+- void **set_icon_alignment**(value: HorizontalAlignment)
+- HorizontalAlignment **get_icon_alignment**()
 
-Specifies if the icon should be aligned horizontally to the left, right, or center of a button. Uses the same [HorizontalAlignment](class_@globalscope.md#enum-globalscope-horizontalalignment) constants as the text alignment. If centered horizontally and vertically, text will draw on top of the icon.
+Specifies if the icon should be aligned horizontally to the left, right, or center of a button. Uses the same HorizontalAlignment constants as the text alignment. If centered horizontally and vertically, text will draw on top of the icon.
 
 ---
 
-[String](class_string.md#class-string) **language** = `""`
+String **language** = `""`
 
--  **set_language**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_language**()
+- void **set_language**(value: String)
+- String **get_language**()
 
 Language code used for line-breaking and text shaping algorithms. If left empty, the current locale is used instead.
 
 ---
 
-[String](class_string.md#class-string) **text** = `""`
+String **text** = `""`
 
--  **set_text**(value: [String](class_string.md#class-string))
-- [String](class_string.md#class-string) **get_text**()
+- void **set_text**(value: String)
+- String **get_text**()
 
 The button's text that will be displayed inside the button's area.
 
 ---
 
-[TextDirection](class_control.md#enum-control-textdirection) **text_direction** = `0`
+TextDirection **text_direction** = `0`
 
--  **set_text_direction**(value: [TextDirection](class_control.md#enum-control-textdirection))
-- [TextDirection](class_control.md#enum-control-textdirection) **get_text_direction**()
+- void **set_text_direction**(value: TextDirection)
+- TextDirection **get_text_direction**()
 
 Base text writing direction.
 
 ---
 
-[OverrunBehavior](class_textserver.md#enum-textserver-overrunbehavior) **text_overrun_behavior** = `0`
+OverrunBehavior **text_overrun_behavior** = `0`
 
--  **set_text_overrun_behavior**(value: [OverrunBehavior](class_textserver.md#enum-textserver-overrunbehavior))
-- [OverrunBehavior](class_textserver.md#enum-textserver-overrunbehavior) **get_text_overrun_behavior**()
+- void **set_text_overrun_behavior**(value: OverrunBehavior)
+- OverrunBehavior **get_text_overrun_behavior**()
 
 Sets the clipping behavior when the text exceeds the node's bounding rectangle.
 
 ---
 
-[VerticalAlignment](class_@globalscope.md#enum-globalscope-verticalalignment) **vertical_icon_alignment** = `1`
+VerticalAlignment **vertical_icon_alignment** = `1`
 
--  **set_vertical_icon_alignment**(value: [VerticalAlignment](class_@globalscope.md#enum-globalscope-verticalalignment))
-- [VerticalAlignment](class_@globalscope.md#enum-globalscope-verticalalignment) **get_vertical_icon_alignment**()
+- void **set_vertical_icon_alignment**(value: VerticalAlignment)
+- VerticalAlignment **get_vertical_icon_alignment**()
 
-Specifies if the icon should be aligned vertically to the top, bottom, or center of a button. Uses the same [VerticalAlignment](class_@globalscope.md#enum-globalscope-verticalalignment) constants as the text alignment. If centered horizontally and vertically, text will draw on top of the icon.
+Specifies if the icon should be aligned vertically to the top, bottom, or center of a button. Uses the same VerticalAlignment constants as the text alignment. If centered horizontally and vertically, text will draw on top of the icon.
 
 ---
 
 ## Theme Property Descriptions
 
-[Color](class_color.md#class-color) **font_color** = `Color(0.875, 0.875, 0.875, 1)`
+Color **font_color** = `Color(0.875, 0.875, 0.875, 1)`
 
-Default text [Color](class_color.md#class-color) of the **Button**.
-
----
-
-[Color](class_color.md#class-color) **font_disabled_color** = `Color(0.875, 0.875, 0.875, 0.5)`
-
-Text [Color](class_color.md#class-color) used when the **Button** is disabled.
+Default text Color of the **Button**.
 
 ---
 
-[Color](class_color.md#class-color) **font_focus_color** = `Color(0.95, 0.95, 0.95, 1)`
+Color **font_disabled_color** = `Color(0.875, 0.875, 0.875, 0.5)`
 
-Text [Color](class_color.md#class-color) used when the **Button** is focused. Only replaces the normal text color of the button. Disabled, hovered, and pressed states take precedence over this color.
-
----
-
-[Color](class_color.md#class-color) **font_hover_color** = `Color(0.95, 0.95, 0.95, 1)`
-
-Text [Color](class_color.md#class-color) used when the **Button** is being hovered.
+Text Color used when the **Button** is disabled.
 
 ---
 
-[Color](class_color.md#class-color) **font_hover_pressed_color** = `Color(1, 1, 1, 1)`
+Color **font_focus_color** = `Color(0.95, 0.95, 0.95, 1)`
 
-Text [Color](class_color.md#class-color) used when the **Button** is being hovered and pressed.
+Text Color used when the **Button** is focused. Only replaces the normal text color of the button. Disabled, hovered, and pressed states take precedence over this color.
 
 ---
 
-[Color](class_color.md#class-color) **font_outline_color** = `Color(0, 0, 0, 1)`
+Color **font_hover_color** = `Color(0.95, 0.95, 0.95, 1)`
+
+Text Color used when the **Button** is being hovered.
+
+---
+
+Color **font_hover_pressed_color** = `Color(1, 1, 1, 1)`
+
+Text Color used when the **Button** is being hovered and pressed.
+
+---
+
+Color **font_outline_color** = `Color(0, 0, 0, 1)`
 
 The tint of text outline of the **Button**.
 
 ---
 
-[Color](class_color.md#class-color) **font_pressed_color** = `Color(1, 1, 1, 1)`
+Color **font_pressed_color** = `Color(1, 1, 1, 1)`
 
-Text [Color](class_color.md#class-color) used when the **Button** is being pressed.
-
----
-
-[Color](class_color.md#class-color) **icon_disabled_color** = `Color(1, 1, 1, 0.4)`
-
-Icon modulate [Color](class_color.md#class-color) used when the **Button** is disabled.
+Text Color used when the **Button** is being pressed.
 
 ---
 
-[Color](class_color.md#class-color) **icon_focus_color** = `Color(1, 1, 1, 1)`
+Color **icon_disabled_color** = `Color(1, 1, 1, 0.4)`
 
-Icon modulate [Color](class_color.md#class-color) used when the **Button** is focused. Only replaces the normal modulate color of the button. Disabled, hovered, and pressed states take precedence over this color.
-
----
-
-[Color](class_color.md#class-color) **icon_hover_color** = `Color(1, 1, 1, 1)`
-
-Icon modulate [Color](class_color.md#class-color) used when the **Button** is being hovered.
+Icon modulate Color used when the **Button** is disabled.
 
 ---
 
-[Color](class_color.md#class-color) **icon_hover_pressed_color** = `Color(1, 1, 1, 1)`
+Color **icon_focus_color** = `Color(1, 1, 1, 1)`
 
-Icon modulate [Color](class_color.md#class-color) used when the **Button** is being hovered and pressed.
-
----
-
-[Color](class_color.md#class-color) **icon_normal_color** = `Color(1, 1, 1, 1)`
-
-Default icon modulate [Color](class_color.md#class-color) of the **Button**.
+Icon modulate Color used when the **Button** is focused. Only replaces the normal modulate color of the button. Disabled, hovered, and pressed states take precedence over this color.
 
 ---
 
-[Color](class_color.md#class-color) **icon_pressed_color** = `Color(1, 1, 1, 1)`
+Color **icon_hover_color** = `Color(1, 1, 1, 1)`
 
-Icon modulate [Color](class_color.md#class-color) used when the **Button** is being pressed.
+Icon modulate Color used when the **Button** is being hovered.
 
 ---
 
-[int](class_int.md#class-int) **align_to_largest_stylebox** = `0`
+Color **icon_hover_pressed_color** = `Color(1, 1, 1, 1)`
+
+Icon modulate Color used when the **Button** is being hovered and pressed.
+
+---
+
+Color **icon_normal_color** = `Color(1, 1, 1, 1)`
+
+Default icon modulate Color of the **Button**.
+
+---
+
+Color **icon_pressed_color** = `Color(1, 1, 1, 1)`
+
+Icon modulate Color used when the **Button** is being pressed.
+
+---
+
+int **align_to_largest_stylebox** = `0`
 
 This constant acts as a boolean. If `true`, the minimum size of the button and text/icon alignment is always based on the largest stylebox margins, otherwise it's based on the current button state stylebox margins.
 
 ---
 
-[int](class_int.md#class-int) **h_separation** = `4`
+int **h_separation** = `4`
 
 The horizontal space between **Button**'s icon and text. Negative values will be treated as `0` when used.
 
 ---
 
-[int](class_int.md#class-int) **icon_max_width** = `0`
+int **icon_max_width** = `0`
 
-The maximum allowed width of the **Button**'s icon. This limit is applied on top of the default size of the icon, or its expanded size if expand_icon is `true`. The height is adjusted according to the icon's ratio. If the button has additional icons (e.g. [CheckBox](class_checkbox.md#class-checkbox)), they will also be limited.
+The maximum allowed width of the **Button**'s icon. This limit is applied on top of the default size of the icon, or its expanded size if expand_icon is `true`. The height is adjusted according to the icon's ratio. If the button has additional icons (e.g. CheckBox), they will also be limited.
 
 ---
 
-[int](class_int.md#class-int) **line_spacing** = `0`
+int **line_spacing** = `0`
 
 Additional vertical spacing between lines (in pixels), spacing is added to line descent. This value can be negative.
 
 ---
 
-[int](class_int.md#class-int) **outline_size** = `0`
+int **outline_size** = `0`
 
 The size of the text outline.
 
-**Note:** If using a font with [FontFile.multichannel_signed_distance_field](class_fontfile.md#class-fontfile-property-multichannel-signed-distance-field) enabled, its [FontFile.msdf_pixel_range](class_fontfile.md#class-fontfile-property-msdf-pixel-range) must be set to at least *twice* the value of outline_size for outline rendering to look correct. Otherwise, the outline may appear to be cut off earlier than intended.
+**Note:** If using a font with FontFile.multichannel_signed_distance_field enabled, its FontFile.msdf_pixel_range must be set to at least *twice* the value of outline_size for outline rendering to look correct. Otherwise, the outline may appear to be cut off earlier than intended.
 
 ---
 
-[Font](class_font.md#class-font) **font**
+Font **font**
 
-[Font](class_font.md#class-font) of the **Button**'s text.
+Font of the **Button**'s text.
 
 ---
 
-[int](class_int.md#class-int) **font_size**
+int **font_size**
 
 Font size of the **Button**'s text.
 
 ---
 
-[Texture2D](class_texture2d.md#class-texture2d) **icon**
+Texture2D **icon**
 
 Default icon for the **Button**. Appears only if icon is not assigned.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **disabled**
+StyleBox **disabled**
 
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is disabled.
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **disabled_mirrored**
-
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is disabled (for right-to-left layouts).
+StyleBox used when the **Button** is disabled.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **focus**
+StyleBox **disabled_mirrored**
 
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is focused. The focus [StyleBox](class_stylebox.md#class-stylebox) is displayed *over* the base [StyleBox](class_stylebox.md#class-stylebox), so a partially transparent [StyleBox](class_stylebox.md#class-stylebox) should be used to ensure the base [StyleBox](class_stylebox.md#class-stylebox) remains visible. A [StyleBox](class_stylebox.md#class-stylebox) that represents an outline or an underline works well for this purpose. To disable the focus visual effect, assign a [StyleBoxEmpty](class_styleboxempty.md#class-styleboxempty) resource. Note that disabling the focus visual effect will harm keyboard/controller navigation usability, so this is not recommended for accessibility reasons.
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **hover**
-
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is being hovered.
+StyleBox used when the **Button** is disabled (for right-to-left layouts).
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **hover_mirrored**
+StyleBox **focus**
 
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is being hovered (for right-to-left layouts).
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **hover_pressed**
-
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is being pressed and hovered at the same time.
+StyleBox used when the **Button** is focused. The focus StyleBox is displayed *over* the base StyleBox, so a partially transparent StyleBox should be used to ensure the base StyleBox remains visible. A StyleBox that represents an outline or an underline works well for this purpose. To disable the focus visual effect, assign a StyleBoxEmpty resource. Note that disabling the focus visual effect will harm keyboard/controller navigation usability, so this is not recommended for accessibility reasons.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **hover_pressed_mirrored**
+StyleBox **hover**
 
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is being pressed and hovered at the same time (for right-to-left layouts).
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **normal**
-
-Default [StyleBox](class_stylebox.md#class-stylebox) for the **Button**.
+StyleBox used when the **Button** is being hovered.
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **normal_mirrored**
+StyleBox **hover_mirrored**
 
-Default [StyleBox](class_stylebox.md#class-stylebox) for the **Button** (for right-to-left layouts).
-
----
-
-[StyleBox](class_stylebox.md#class-stylebox) **pressed**
-
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is being pressed.
+StyleBox used when the **Button** is being hovered (for right-to-left layouts).
 
 ---
 
-[StyleBox](class_stylebox.md#class-stylebox) **pressed_mirrored**
+StyleBox **hover_pressed**
 
-[StyleBox](class_stylebox.md#class-stylebox) used when the **Button** is being pressed (for right-to-left layouts).
+StyleBox used when the **Button** is being pressed and hovered at the same time.
+
+---
+
+StyleBox **hover_pressed_mirrored**
+
+StyleBox used when the **Button** is being pressed and hovered at the same time (for right-to-left layouts).
+
+---
+
+StyleBox **normal**
+
+Default StyleBox for the **Button**.
+
+---
+
+StyleBox **normal_mirrored**
+
+Default StyleBox for the **Button** (for right-to-left layouts).
+
+---
+
+StyleBox **pressed**
+
+StyleBox used when the **Button** is being pressed.
+
+---
+
+StyleBox **pressed_mirrored**
+
+StyleBox used when the **Button** is being pressed (for right-to-left layouts).

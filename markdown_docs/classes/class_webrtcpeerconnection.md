@@ -1,8 +1,8 @@
 # WebRTCPeerConnection
 
-**Inherits:** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** RefCounted **<** Object
 
-**Inherited By:** [WebRTCPeerConnectionExtension](class_webrtcpeerconnectionextension.md#class-webrtcpeerconnectionextension)
+**Inherited By:** WebRTCPeerConnectionExtension
 
 Interface to a WebRTC peer connection.
 
@@ -25,39 +25,40 @@ After these steps, the connection should be established. Refer to the linked tut
 
 ## Methods
 
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | add_ice_candidate(media: [String](class_string.md#class-string), index: [int](class_int.md#class-int), name: [String](class_string.md#class-string))   |
-|-------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                                                         | close()                                                                                                                                                            |
-| [WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel) | create_data_channel(label: [String](class_string.md#class-string), options: [Dictionary](class_dictionary.md#class-dictionary) = {})                 |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | create_offer()                                                                                                                                              |
-| ConnectionState           | get_connection_state()                                                                                                                              |
-| GatheringState             | get_gathering_state()                                                                                                                                |
-| SignalingState             | get_signaling_state()                                                                                                                                |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | initialize(configuration: [Dictionary](class_dictionary.md#class-dictionary) = {})                                                                            |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | poll()                                                                                                                                                              |
-|                                                                         | set_default_extension(extension_class: [StringName](class_stringname.md#class-stringname))                                                         |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_local_description(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))                                   |
-| [Error](class_@globalscope.md#enum-globalscope-error)                   | set_remote_description(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))                                 |
+| | |
+|---|---|
+| Error | add_ice_candidate(media: String, index: int, name: String) |
+| void | close() |
+| WebRTCDataChannel | create_data_channel(label: String, options: Dictionary = {}) |
+| Error | create_offer() |
+| ConnectionState | get_connection_state() const |
+| GatheringState | get_gathering_state() const |
+| SignalingState | get_signaling_state() const |
+| Error | initialize(configuration: Dictionary = {}) |
+| Error | poll() |
+| void | set_default_extension(extension_class: StringName) static |
+| Error | set_local_description(type: String, sdp: String) |
+| Error | set_remote_description(type: String, sdp: String) |
 
 ---
 
 ## Signals
 
-**data_channel_received**(channel: [WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel))
+**data_channel_received**(channel: WebRTCDataChannel)
 
 Emitted when a new in-band channel is received, i.e. when the channel was created with `negotiated: false` (default).
 
-The object will be an instance of [WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel). You must keep a reference of it or it will be closed automatically. See create_data_channel().
+The object will be an instance of WebRTCDataChannel. You must keep a reference of it or it will be closed automatically. See create_data_channel().
 
 ---
 
-**ice_candidate_created**(media: [String](class_string.md#class-string), index: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+**ice_candidate_created**(media: String, index: int, name: String)
 
 Emitted when a new ICE candidate has been created. The three parameters are meant to be passed to the remote peer over the signaling server.
 
 ---
 
-**session_description_created**(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))
+**session_description_created**(type: String, sdp: String)
 
 Emitted after a successful call to create_offer() or set_remote_description() (when it generates an answer). The parameters are meant to be passed to set_local_description() on this object, and sent to the remote peer over the signaling server.
 
@@ -139,13 +140,13 @@ The **WebRTCPeerConnection** has been closed.
 
 ## Method Descriptions
 
-[Error](class_@globalscope.md#enum-globalscope-error) **add_ice_candidate**(media: [String](class_string.md#class-string), index: [int](class_int.md#class-int), name: [String](class_string.md#class-string))
+Error **add_ice_candidate**(media: String, index: int, name: String)
 
 Add an ice candidate generated by a remote peer (and received over the signaling server). See ice_candidate_created.
 
 ---
 
- **close**()
+void **close**()
 
 Close the peer connection and all data channels associated with it.
 
@@ -153,9 +154,9 @@ Close the peer connection and all data channels associated with it.
 
 ---
 
-[WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel) **create_data_channel**(label: [String](class_string.md#class-string), options: [Dictionary](class_dictionary.md#class-dictionary) = {})
+WebRTCDataChannel **create_data_channel**(label: String, options: Dictionary = {})
 
-Returns a new [WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel) (or `null` on failure) with given `label` and optionally configured via the `options` dictionary. This method can only be called when the connection is in state STATE_NEW.
+Returns a new WebRTCDataChannel (or `null` on failure) with given `label` and optionally configured via the `options` dictionary. This method can only be called when the connection is in state STATE_NEW.
 
 There are two ways to create a working data channel: either call create_data_channel() on only one of the peer and listen to data_channel_received on the other, or call create_data_channel() on both peers, with the same values, and the `"negotiated"` option set to `true`.
 
@@ -179,33 +180,33 @@ Valid `options` are:
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **create_offer**()
+Error **create_offer**()
 
-Creates a new SDP offer to start a WebRTC connection with a remote peer. At least one [WebRTCDataChannel](class_webrtcdatachannel.md#class-webrtcdatachannel) must have been created before calling this method.
+Creates a new SDP offer to start a WebRTC connection with a remote peer. At least one WebRTCDataChannel must have been created before calling this method.
 
-If this functions returns [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok), session_description_created will be called when the session is ready to be sent.
+If this functions returns @GlobalScope.OK, session_description_created will be called when the session is ready to be sent.
 
 ---
 
-ConnectionState **get_connection_state**()
+ConnectionState **get_connection_state**() const
 
 Returns the connection state.
 
 ---
 
-GatheringState **get_gathering_state**()
+GatheringState **get_gathering_state**() const
 
 Returns the ICE GatheringState of the connection. This lets you detect, for example, when collection of ICE candidates has finished.
 
 ---
 
-SignalingState **get_signaling_state**()
+SignalingState **get_signaling_state**() const
 
 Returns the signaling state on the local end of the connection while connecting or reconnecting to another peer.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **initialize**(configuration: [Dictionary](class_dictionary.md#class-dictionary) = {})
+Error **initialize**(configuration: Dictionary = {})
 
 Re-initialize this peer connection, closing any previously active connection, and going back to state STATE_NEW. A dictionary of `configuration` options can be passed to configure the peer connection.
 
@@ -228,27 +229,27 @@ Valid `configuration` options are:
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **poll**()
+Error **poll**()
 
-Call this method frequently (e.g. in [Node._process()](class_node.md#class-node-private-method-process) or [Node._physics_process()](class_node.md#class-node-private-method-physics-process)) to properly receive signals.
-
----
-
- **set_default_extension**(extension_class: [StringName](class_stringname.md#class-stringname))
-
-Sets the `extension_class` as the default [WebRTCPeerConnectionExtension](class_webrtcpeerconnectionextension.md#class-webrtcpeerconnectionextension) returned when creating a new **WebRTCPeerConnection**.
+Call this method frequently (e.g. in Node._process() or Node._physics_process()) to properly receive signals.
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_local_description**(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))
+void **set_default_extension**(extension_class: StringName) static
+
+Sets the `extension_class` as the default WebRTCPeerConnectionExtension returned when creating a new **WebRTCPeerConnection**.
+
+---
+
+Error **set_local_description**(type: String, sdp: String)
 
 Sets the SDP description of the local peer. This should be called in response to session_description_created.
 
-After calling this function the peer will start emitting ice_candidate_created (unless an [Error](class_@globalscope.md#enum-globalscope-error) different from [@GlobalScope.OK](class_@globalscope.md#class-globalscope-constant-ok) is returned).
+After calling this function the peer will start emitting ice_candidate_created (unless an Error different from @GlobalScope.OK is returned).
 
 ---
 
-[Error](class_@globalscope.md#enum-globalscope-error) **set_remote_description**(type: [String](class_string.md#class-string), sdp: [String](class_string.md#class-string))
+Error **set_remote_description**(type: String, sdp: String)
 
 Sets the SDP description of the remote peer. This should be called with the values generated by a remote peer and received over the signaling server.
 

@@ -12,7 +12,7 @@ follows its parent by default. Imagine you want the camera to shake when the pla
 takes damage. As this feature is not built into Godot, you would attach a script
 to the Camera2D node and code the shake.
 
-![image](img/scripting_camera_shake.gif)
+![](img/scripting_camera_shake.gif)
 
 ## Available scripting languages
 
@@ -35,7 +35,7 @@ language specifically for Godot and the needs of game developers. It has a
 lightweight and straightforward syntax and provides the tightest integration
 with Godot.
 
-![image](img/scripting_gdscript.webp)
+![](img/scripting_gdscript.webp)
 
 For C#, you will need an external code editor like
 [VSCode](https://code.visualstudio.com/) or Visual Studio. While C# support is
@@ -47,7 +47,7 @@ Let's look at each language's features, as well as its pros and cons.
 
 ### GDScript
 
-[GDScript](../../tutorials/scripting/gdscript/index.md#doc-gdscript) is an
+[GDScript](../../tutorials/scripting/gdscript/index.md) is an
 [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming) and
 [imperative](https://en.wikipedia.org/wiki/Imperative_programming)
 programming language built for Godot. It's made by and for game developers
@@ -91,7 +91,7 @@ amongst game developers, we officially support it. C# is a mature and flexible
 language with tons of libraries written for it. We were able to add support for it
 thanks to a generous donation from Microsoft.
 
-![image](img/scripting_csharp.png)
+![](img/scripting_csharp.png)
 
 C# offers a good tradeoff between performance and ease of use, although you
 should be aware of its garbage collector.
@@ -116,17 +116,17 @@ performance.
 Projects written in C# using Godot 4 currently cannot be exported to the web
 platform. To use C# on that platform, consider Godot 3 instead.
 Android and iOS platform support is available as of Godot 4.2, but is
-experimental and [some limitations apply](../../tutorials/scripting/c_sharp/index.md#doc-c-sharp-platforms).
+experimental and [some limitations apply](../../tutorials/scripting/c_sharp/index.md).
 
 #### SEE ALSO
-To learn more about C#, head to the [C#/.NET](../../tutorials/scripting/c_sharp/index.md#doc-c-sharp) section.
+To learn more about C#, head to the [C#/.NET](../../tutorials/scripting/c_sharp/index.md) section.
 
 ### C++ via GDExtension
 
 GDExtension allows you to write game code in C++ without needing to recompile
 Godot.
 
-![image](img/scripting_cpp.png)
+![](img/scripting_cpp.png)
 
 You can use any version of the language or mix compiler brands and versions for
 the generated shared libraries, thanks to our use of an internal C API Bridge.

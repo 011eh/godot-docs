@@ -4,12 +4,12 @@ For basic locomotion we're going to continue using our Godot XR Tools library. T
 
 ## Adding our player body
 
-The first step we need to do is to add a helper node to our [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node.
-Because XR supports roomscale tracking you can't simply add your XR setup to a [CharacterBody3D](../../classes/class_characterbody3d.md#class-characterbody3d) node and expect things to work.
+The first step we need to do is to add a helper node to our XROrigin3D node.
+Because XR supports roomscale tracking you can't simply add your XR setup to a CharacterBody3D node and expect things to work.
 You will run into trouble when the user moves around their physical space and is no longer standing in the center of their room.
 Godot XR Tools embeds the needed logic into a helper node called `PlayerBody`.
 
-Select your [XROrigin3D](../../classes/class_xrorigin3d.md#class-xrorigin3d) node and click on the Instantiate Child Scene button to add a child scene.
+Select your XROrigin3D node and click on the Instantiate Child Scene button to add a child scene.
 Select `addons/godot-xr-tools/player/player_body.tscn` and add this node.
 
 ## Adding a floor
@@ -17,11 +17,11 @@ Select `addons/godot-xr-tools/player/player_body.tscn` and add this node.
 This node governs the in game movement of your character and will immediately react to gravity.
 So to prevent our player from infinitely falling down we'll quickly add a floor to our scene.
 
-We start by adding a [StaticBody3D](../../classes/class_staticbody3d.md#class-staticbody3d) node to our root node and we rename this to `Floor`.
-We add a [MeshInstance3D](../../classes/class_meshinstance3d.md#class-meshinstance3d) node as a child node for our `Floor`.
-Then create a new [PlaneMesh](../../classes/class_planemesh.md#class-planemesh) as its mesh.
+We start by adding a StaticBody3D node to our root node and we rename this to `Floor`.
+We add a MeshInstance3D node as a child node for our `Floor`.
+Then create a new PlaneMesh as its mesh.
 For now we set the size of the mesh to 100 x 100 meters.
-Next we add a [CollisionShape3D](../../classes/class_collisionshape3d.md#class-collisionshape3d) node as a child node for our `Floor`.
+Next we add a CollisionShape3D node as a child node for our `Floor`.
 Then create a `BoxShape` as our shape.
 We set the size of this box shape to 100 x 1 x 100 meters.
 We also need to move our collision shape down by 0.5 meters so the top of our box is flush with the floor.
@@ -32,7 +32,7 @@ Once you've created the texture add it to your project. Then create a new materi
 for the MeshInstance3D node, add your texture as the albedo, and enable
 **Triplaner** under **UV1** in the material properties.
 
-![image](img/godot_xr_tools_floor.webp)
+![](img/godot_xr_tools_floor.webp)
 
 ## Direct movement
 
@@ -45,7 +45,7 @@ The default settings on our movement functions are fairly conservative.
 We advise you to stick to these defaults but offer features in game to enable less comfortable settings for more experienced users who are used to playing VR games.
 
 We want to enable this on the right hand controller.
-We do this by adding a subscene to the right hand [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node.
+We do this by adding a subscene to the right hand XRController3D node.
 Select `addons/godot-xr-tools/functions/movement_direct.tscn` as the scene to add.
 
 This function adds forward and backwards movement to the player by using the joystick on the right hand controller.
@@ -66,14 +66,14 @@ If you run your game at this point in time you will find that you can move throu
 An alternative to direct movement that some users find more pleasant is the ability to teleport to another location within your game world.
 Godot XR Tools supports this through the teleport function and we will be adding this to our left hand controller.
 
-Add a new child scene to your left hand [XRController3D](../../classes/class_xrcontroller3d.md#class-xrcontroller3d) node by selecting the `addons/godot-xr-tools/functions/function_teleport.tscn` scene.
+Add a new child scene to your left hand XRController3D node by selecting the `addons/godot-xr-tools/functions/function_teleport.tscn` scene.
 
 With this scene added the player will be able to teleport around the world by pressing the trigger on the left hand controller, pointing where they want to go, and then releasing the trigger.
 The player can also adjust the orientation by using the left hand controller's joystick.
 
 If you've followed all instructions correctly your scene should now look something like this:
 
-![image](img/godot_xr_tools_basic_movement.webp)
+![](img/godot_xr_tools_basic_movement.webp)
 
 ## More advanced movement features
 

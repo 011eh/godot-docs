@@ -1,47 +1,48 @@
 # RenderData
 
-**Inherits:** [Object](class_object.md#class-object)
+**Inherits:** Object
 
-**Inherited By:** [RenderDataExtension](class_renderdataextension.md#class-renderdataextension), [RenderDataRD](class_renderdatard.md#class-renderdatard)
+**Inherited By:** RenderDataExtension, RenderDataRD
 
 Abstract render data object, holds frame data related to rendering a single frame of a viewport.
 
 ## Description
 
-Abstract render data object, exists for the duration of rendering a single viewport. See also [RenderDataRD](class_renderdatard.md#class-renderdatard), [RenderSceneData](class_renderscenedata.md#class-renderscenedata), and [RenderSceneDataRD](class_renderscenedatard.md#class-renderscenedatard).
+Abstract render data object, exists for the duration of rendering a single viewport. See also RenderDataRD, RenderSceneData, and RenderSceneDataRD.
 
 **Note:** This is an internal rendering server object. Do not instantiate this class from a script.
 
 ## Methods
 
-| [RID](class_rid.md#class-rid)                                              | get_camera_attributes()       |
-|----------------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| [RID](class_rid.md#class-rid)                                              | get_environment()                   |
-| [RenderSceneBuffers](class_renderscenebuffers.md#class-renderscenebuffers) | get_render_scene_buffers() |
-| [RenderSceneData](class_renderscenedata.md#class-renderscenedata)          | get_render_scene_data()       |
+| | |
+|---|---|
+| RID | get_camera_attributes() const |
+| RID | get_environment() const |
+| RenderSceneBuffers | get_render_scene_buffers() const |
+| RenderSceneData | get_render_scene_data() const |
 
 ---
 
 ## Method Descriptions
 
-[RID](class_rid.md#class-rid) **get_camera_attributes**()
+RID **get_camera_attributes**() const
 
-Returns the [RID](class_rid.md#class-rid) of the camera attributes object in the [RenderingServer](class_renderingserver.md#class-renderingserver) being used to render this viewport.
-
----
-
-[RID](class_rid.md#class-rid) **get_environment**()
-
-Returns the [RID](class_rid.md#class-rid) of the environment object in the [RenderingServer](class_renderingserver.md#class-renderingserver) being used to render this viewport.
+Returns the RID of the camera attributes object in the RenderingServer being used to render this viewport.
 
 ---
 
-[RenderSceneBuffers](class_renderscenebuffers.md#class-renderscenebuffers) **get_render_scene_buffers**()
+RID **get_environment**() const
 
-Returns the [RenderSceneBuffers](class_renderscenebuffers.md#class-renderscenebuffers) object managing the scene buffers for rendering this viewport.
+Returns the RID of the environment object in the RenderingServer being used to render this viewport.
 
 ---
 
-[RenderSceneData](class_renderscenedata.md#class-renderscenedata) **get_render_scene_data**()
+RenderSceneBuffers **get_render_scene_buffers**() const
 
-Returns the [RenderSceneData](class_renderscenedata.md#class-renderscenedata) object managing this frames scene data.
+Returns the RenderSceneBuffers object managing the scene buffers for rendering this viewport.
+
+---
+
+RenderSceneData **get_render_scene_data**() const
+
+Returns the RenderSceneData object managing this frames scene data.

@@ -1,104 +1,106 @@
 # CodeHighlighter
 
-**Inherits:** [SyntaxHighlighter](class_syntaxhighlighter.md#class-syntaxhighlighter) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** SyntaxHighlighter **<** Resource **<** RefCounted **<** Object
 
 A syntax highlighter intended for code.
 
 ## Description
 
-By adjusting various properties of this resource, you can change the colors of strings, comments, numbers, and other text patterns inside a [TextEdit](class_textedit.md#class-textedit) control.
+By adjusting various properties of this resource, you can change the colors of strings, comments, numbers, and other text patterns inside a TextEdit control.
 
 ## Properties
 
-| [Dictionary](class_dictionary.md#class-dictionary)   | color_regions                 | `{}`                |
-|------------------------------------------------------|--------------------------------------------------------------------------------|---------------------|
-| [Color](class_color.md#class-color)                  | function_color               | `Color(0, 0, 0, 1)` |
-| [Dictionary](class_dictionary.md#class-dictionary)   | keyword_colors               | `{}`                |
-| [Dictionary](class_dictionary.md#class-dictionary)   | member_keyword_colors | `{}`                |
-| [Color](class_color.md#class-color)                  | member_variable_color | `Color(0, 0, 0, 1)` |
-| [Color](class_color.md#class-color)                  | number_color                   | `Color(0, 0, 0, 1)` |
-| [Color](class_color.md#class-color)                  | symbol_color                   | `Color(0, 0, 0, 1)` |
+| | | |
+|---|---|---|
+| Dictionary | color_regions | `{}` |
+| Color | function_color | `Color(0, 0, 0, 1)` |
+| Dictionary | keyword_colors | `{}` |
+| Dictionary | member_keyword_colors | `{}` |
+| Color | member_variable_color | `Color(0, 0, 0, 1)` |
+| Color | number_color | `Color(0, 0, 0, 1)` |
+| Color | symbol_color | `Color(0, 0, 0, 1)` |
 
 ## Methods
 
-|                                     | add_color_region(start_key: [String](class_string.md#class-string), end_key: [String](class_string.md#class-string), color: [Color](class_color.md#class-color), line_only: [bool](class_bool.md#class-bool) = false)   |
-|-------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|                                     | add_keyword_color(keyword: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))                                                                                                         |
-|                                     | add_member_keyword_color(member_keyword: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))                                                                                    |
-|                                     | clear_color_regions()                                                                                                                                                                                                |
-|                                     | clear_keyword_colors()                                                                                                                                                                                              |
-|                                     | clear_member_keyword_colors()                                                                                                                                                                                |
-| [Color](class_color.md#class-color) | get_keyword_color(keyword: [String](class_string.md#class-string))                                                                                                                                                     |
-| [Color](class_color.md#class-color) | get_member_keyword_color(member_keyword: [String](class_string.md#class-string))                                                                                                                                |
-| [bool](class_bool.md#class-bool)    | has_color_region(start_key: [String](class_string.md#class-string))                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)    | has_keyword_color(keyword: [String](class_string.md#class-string))                                                                                                                                                     |
-| [bool](class_bool.md#class-bool)    | has_member_keyword_color(member_keyword: [String](class_string.md#class-string))                                                                                                                                |
-|                                     | remove_color_region(start_key: [String](class_string.md#class-string))                                                                                                                                               |
-|                                     | remove_keyword_color(keyword: [String](class_string.md#class-string))                                                                                                                                               |
-|                                     | remove_member_keyword_color(member_keyword: [String](class_string.md#class-string))                                                                                                                          |
+| | |
+|---|---|
+| void | add_color_region(start_key: String, end_key: String, color: Color, line_only: bool = false) |
+| void | add_keyword_color(keyword: String, color: Color) |
+| void | add_member_keyword_color(member_keyword: String, color: Color) |
+| void | clear_color_regions() |
+| void | clear_keyword_colors() |
+| void | clear_member_keyword_colors() |
+| Color | get_keyword_color(keyword: String) const |
+| Color | get_member_keyword_color(member_keyword: String) const |
+| bool | has_color_region(start_key: String) const |
+| bool | has_keyword_color(keyword: String) const |
+| bool | has_member_keyword_color(member_keyword: String) const |
+| void | remove_color_region(start_key: String) |
+| void | remove_keyword_color(keyword: String) |
+| void | remove_member_keyword_color(member_keyword: String) |
 
 ---
 
 ## Property Descriptions
 
-[Dictionary](class_dictionary.md#class-dictionary) **color_regions** = `{}`
+Dictionary **color_regions** = `{}`
 
--  **set_color_regions**(value: [Dictionary](class_dictionary.md#class-dictionary))
-- [Dictionary](class_dictionary.md#class-dictionary) **get_color_regions**()
+- void **set_color_regions**(value: Dictionary)
+- Dictionary **get_color_regions**()
 
-Sets the color regions. All existing regions will be removed. The [Dictionary](class_dictionary.md#class-dictionary) key is the region start and end key, separated by a space. The value is the region color.
+Sets the color regions. All existing regions will be removed. The Dictionary key is the region start and end key, separated by a space. The value is the region color.
 
 ---
 
-[Color](class_color.md#class-color) **function_color** = `Color(0, 0, 0, 1)`
+Color **function_color** = `Color(0, 0, 0, 1)`
 
--  **set_function_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_function_color**()
+- void **set_function_color**(value: Color)
+- Color **get_function_color**()
 
 Sets color for functions. A function is a non-keyword string followed by a '('.
 
 ---
 
-[Dictionary](class_dictionary.md#class-dictionary) **keyword_colors** = `{}`
+Dictionary **keyword_colors** = `{}`
 
--  **set_keyword_colors**(value: [Dictionary](class_dictionary.md#class-dictionary))
-- [Dictionary](class_dictionary.md#class-dictionary) **get_keyword_colors**()
+- void **set_keyword_colors**(value: Dictionary)
+- Dictionary **get_keyword_colors**()
 
-Sets the keyword colors. All existing keywords will be removed. The [Dictionary](class_dictionary.md#class-dictionary) key is the keyword. The value is the keyword color.
-
----
-
-[Dictionary](class_dictionary.md#class-dictionary) **member_keyword_colors** = `{}`
-
--  **set_member_keyword_colors**(value: [Dictionary](class_dictionary.md#class-dictionary))
-- [Dictionary](class_dictionary.md#class-dictionary) **get_member_keyword_colors**()
-
-Sets the member keyword colors. All existing member keyword will be removed. The [Dictionary](class_dictionary.md#class-dictionary) key is the member keyword. The value is the member keyword color.
+Sets the keyword colors. All existing keywords will be removed. The Dictionary key is the keyword. The value is the keyword color.
 
 ---
 
-[Color](class_color.md#class-color) **member_variable_color** = `Color(0, 0, 0, 1)`
+Dictionary **member_keyword_colors** = `{}`
 
--  **set_member_variable_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_member_variable_color**()
+- void **set_member_keyword_colors**(value: Dictionary)
+- Dictionary **get_member_keyword_colors**()
+
+Sets the member keyword colors. All existing member keyword will be removed. The Dictionary key is the member keyword. The value is the member keyword color.
+
+---
+
+Color **member_variable_color** = `Color(0, 0, 0, 1)`
+
+- void **set_member_variable_color**(value: Color)
+- Color **get_member_variable_color**()
 
 Sets color for member variables. A member variable is non-keyword, non-function string proceeded with a '.'.
 
 ---
 
-[Color](class_color.md#class-color) **number_color** = `Color(0, 0, 0, 1)`
+Color **number_color** = `Color(0, 0, 0, 1)`
 
--  **set_number_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_number_color**()
+- void **set_number_color**(value: Color)
+- Color **get_number_color**()
 
 Sets the color for numbers.
 
 ---
 
-[Color](class_color.md#class-color) **symbol_color** = `Color(0, 0, 0, 1)`
+Color **symbol_color** = `Color(0, 0, 0, 1)`
 
--  **set_symbol_color**(value: [Color](class_color.md#class-color))
-- [Color](class_color.md#class-color) **get_symbol_color**()
+- void **set_symbol_color**(value: Color)
+- Color **get_symbol_color**()
 
 Sets the color for symbols.
 
@@ -106,15 +108,15 @@ Sets the color for symbols.
 
 ## Method Descriptions
 
- **add_color_region**(start_key: [String](class_string.md#class-string), end_key: [String](class_string.md#class-string), color: [Color](class_color.md#class-color), line_only: [bool](class_bool.md#class-bool) = false)
+void **add_color_region**(start_key: String, end_key: String, color: Color, line_only: bool = false)
 
 Adds a color region (such as for comments or strings) from `start_key` to `end_key`. Both keys should be symbols, and `start_key` must not be shared with other delimiters.
 
-If `line_only` is `true` or `end_key` is an empty [String](class_string.md#class-string), the region does not carry over to the next line.
+If `line_only` is `true` or `end_key` is an empty String, the region does not carry over to the next line.
 
 ---
 
- **add_keyword_color**(keyword: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))
+void **add_keyword_color**(keyword: String, color: Color)
 
 Sets the color for a keyword.
 
@@ -122,7 +124,7 @@ The keyword cannot contain any symbols except '_'.
 
 ---
 
- **add_member_keyword_color**(member_keyword: [String](class_string.md#class-string), color: [Color](class_color.md#class-color))
+void **add_member_keyword_color**(member_keyword: String, color: Color)
 
 Sets the color for a member keyword.
 
@@ -132,66 +134,66 @@ It will not be highlighted if preceded by a '.'.
 
 ---
 
- **clear_color_regions**()
+void **clear_color_regions**()
 
 Removes all color regions.
 
 ---
 
- **clear_keyword_colors**()
+void **clear_keyword_colors**()
 
 Removes all keywords.
 
 ---
 
- **clear_member_keyword_colors**()
+void **clear_member_keyword_colors**()
 
 Removes all member keywords.
 
 ---
 
-[Color](class_color.md#class-color) **get_keyword_color**(keyword: [String](class_string.md#class-string))
+Color **get_keyword_color**(keyword: String) const
 
 Returns the color for a keyword.
 
 ---
 
-[Color](class_color.md#class-color) **get_member_keyword_color**(member_keyword: [String](class_string.md#class-string))
+Color **get_member_keyword_color**(member_keyword: String) const
 
 Returns the color for a member keyword.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_color_region**(start_key: [String](class_string.md#class-string))
+bool **has_color_region**(start_key: String) const
 
 Returns `true` if the start key exists, else `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_keyword_color**(keyword: [String](class_string.md#class-string))
+bool **has_keyword_color**(keyword: String) const
 
 Returns `true` if the keyword exists, else `false`.
 
 ---
 
-[bool](class_bool.md#class-bool) **has_member_keyword_color**(member_keyword: [String](class_string.md#class-string))
+bool **has_member_keyword_color**(member_keyword: String) const
 
 Returns `true` if the member keyword exists, else `false`.
 
 ---
 
- **remove_color_region**(start_key: [String](class_string.md#class-string))
+void **remove_color_region**(start_key: String)
 
 Removes the color region that uses that start key.
 
 ---
 
- **remove_keyword_color**(keyword: [String](class_string.md#class-string))
+void **remove_keyword_color**(keyword: String)
 
 Removes the keyword.
 
 ---
 
- **remove_member_keyword_color**(member_keyword: [String](class_string.md#class-string))
+void **remove_member_keyword_color**(member_keyword: String)
 
 Removes the member keyword.

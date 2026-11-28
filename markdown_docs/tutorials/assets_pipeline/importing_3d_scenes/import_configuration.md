@@ -10,8 +10,8 @@ process to perform arbitrary customization.
 Note that, when applicable, modifying the original data should be preferred
 to configuring the scene after import. This helps minimize the differences
 between the 3D modeling application and the imported scene. See the
-[Model export considerations](model_export_considerations.md#doc-importing-3d-scenes-model-export-considerations) and
-[Node type customization using name suffixes](node_type_customization.md#doc-importing-3d-scenes-node-type-customization) articles
+[Model export considerations](model_export_considerations.md) and
+[Node type customization using name suffixes](node_type_customization.md) articles
 for more information.
 
 ## Import workflows
@@ -26,6 +26,8 @@ for different workflows regarding how data is imported.
 
 ![Import dock after selecting a 3D scene in the FileSystem dock](img/importing_3d_scenes_import_dock.webp)
 
+*Import dock after selecting a 3D scene in the FileSystem dock*
+
 This import process is customizable using 3 separate interfaces, depending on your needs:
 
 - The **Import** dock, after selecting the 3D scene by clicking it once in the
@@ -33,9 +35,9 @@ This import process is customizable using 3 separate interfaces, depending on yo
 - The **Advanced Import Settings** dialog, which can be accessed by double-clicking
   the 3D scene in the FileSystem dock or by clicking the **Advanced…** button in
   the Import dock. This allows you to customize per-object options in Godot, and
-  preview models and animations. please see the [Advanced Import Settings](advanced_import_settings.md#doc-advanced-import-settings)
+  preview models and animations. please see the [Advanced Import Settings](advanced_import_settings.md)
   page for more information.
-- [Import hints](node_type_customization.md#doc-importing-3d-scenes-node-type-customization), which are special
+- [Import hints](node_type_customization.md), which are special
   suffixes added to object names in the 3D modeling software. This allows you to
   customize per-object options in the 3D modeling software.
 
@@ -75,7 +77,7 @@ scene in the FileSystem dock:
   mesh which will be displayed in the distance to improve rendering performance.
   Not all meshes benefit from LOD, especially if they are never rendered from
   far away. Disabling this can reduce output file size and speed up importing.
-  See [Mesh level of detail (LOD)](../../3d/mesh_lod.md#doc-mesh-lod) for more information.
+  See [Mesh level of detail (LOD)](../../3d/mesh_lod.md) for more information.
 - **Create Shadow Meshes:** If checked, enables the generation of
   shadow meshes on import. This optimizes shadow rendering without reducing
   quality by welding vertices together when possible. This in turn reduces the
@@ -83,9 +85,9 @@ scene in the FileSystem dock:
   doesn't support using a lower detail level than the source mesh (but shadow
   rendering will make use of LODs when relevant).
 - **Light Baking:** Configures the meshes'
-  [global illumination mode](../../../classes/class_geometryinstance3d.md#class-geometryinstance3d-property-gi-mode)
+  global illumination mode
   in the 3D scene. If set to **Static Lightmaps**, sets the meshes' GI mode to
-  **Static** and generates UV2 on import for [lightmap baking](../../3d/global_illumination/using_lightmap_gi.md#doc-using-lightmap-gi).
+  **Static** and generates UV2 on import for [lightmap baking](../../3d/global_illumination/using_lightmap_gi.md).
 - **Lightmap Texel Size:** Only visible if **Light Baking** is set to **Static
   Lightmaps**. Controls the size of each texel on the baked lightmap. A smaller
   value results in more precise lightmaps, at the cost of larger lightmap sizes
@@ -93,10 +95,10 @@ scene in the FileSystem dock:
 
 **Skins**
 
-- **Use Named Skins:** If checked, use named [Skins](../../../classes/class_skin.md#class-skin) for animation.
-  The [MeshInstance3D](../../../classes/class_meshinstance3d.md#class-meshinstance3d) node contains 3 properties of relevance here: a skeleton
+- **Use Named Skins:** If checked, use named Skins for animation.
+  The MeshInstance3D node contains 3 properties of relevance here: a skeleton
   NodePath pointing to the Skeleton3D node (usually `..`), a mesh, and a skin:
-  - The [Skeleton3D](../../../classes/class_skeleton3d.md#class-skeleton3d) node contains a list of bones with names, their pose and rest,
+  - The Skeleton3D node contains a list of bones with names, their pose and rest,
     a name and a parent bone.
   - The mesh is all of the raw vertex data needed to display a mesh. In terms of the mesh,
     it knows how vertices are weight-painted and uses some internal numbering
@@ -180,7 +182,7 @@ Only visible for `.blend` files.
 - **Cameras:** If checked, imports cameras from Blender.
 - **Custom Properties:** If checked, imports custom properties from Blender as glTF extras.
   This data can then be used from an editor plugin that uses
-  [GLTFDocument.register_gltf_document_extension()](../../../classes/class_gltfdocument.md#class-gltfdocument-method-register-gltf-document-extension),
+  GLTFDocument.register_gltf_document_extension(),
   which can set node metadata on import (among other use cases).
 - **Modifiers:** If set to **No Modifiers**, object modifiers are ignored on import.
   If set to **All Modifiers**, applies modifiers to objects on import.
@@ -284,10 +286,12 @@ mode to Animation Library in the Import dock:
 
 ![Changing the import type to Animation Library in the Import dock](img/importing_3d_scenes_changing_import_type.webp)
 
+*Changing the import type to Animation Library in the Import dock*
+
 Click **Reimport** and restart the editor when prompted. After restarting, the
-glTF file will be imported as an [AnimationLibrary](../../../classes/class_animationlibrary.md#class-animationlibrary) instead of a
-[PackedScene](../../../classes/class_packedscene.md#class-packedscene). This animation library can then be referenced in an
-[AnimationPlayer](../../../classes/class_animationplayer.md#class-animationplayer) node.
+glTF file will be imported as an AnimationLibrary instead of a
+PackedScene. This animation library can then be referenced in an
+AnimationPlayer node.
 
 The import options that are visible after changing the import mode to Animation
 Library act the same as when using the Scene import mode. See
@@ -303,7 +307,7 @@ consists of two types of statements, the first for choosing which animations to
 filter, and the second for filtering individual tracks within the matched
 animation. All name patterns are performed using a case-insensitive expression
 match, with support for `?` and `*` wildcards (using
-[String.matchn()](../../../classes/class_string.md#class-string-method-matchn) under the hood).
+String.matchn() under the hood).
 
 The script must start with an animation filter statement (as denoted by the line
 beginning with an `@`). For example, if we would like to apply filters to all
@@ -361,6 +365,8 @@ inheritance*. If you try to open the imported scene using **Scene > Open
 Scene…** or **Scene > Quick Open Scene…**, the following dialog will appear:
 
 ![Dialog when opening an imported 3D scene in the editor](img/importing_3d_scenes_create_inherited_scene_dialog.webp)
+
+*Dialog when opening an imported 3D scene in the editor*
 
 In inherited scenes, the only limitations for modification are:
 

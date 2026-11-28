@@ -1,12 +1,12 @@
 # Panel
 
-**Inherits:** [Control](class_control.md#class-control) **<** [CanvasItem](class_canvasitem.md#class-canvasitem) **<** [Node](class_node.md#class-node) **<** [Object](class_object.md#class-object)
+**Inherits:** Control **<** CanvasItem **<** Node **<** Object
 
-A GUI control that displays a [StyleBox](class_stylebox.md#class-stylebox).
+A GUI control that displays a StyleBox.
 
 ## Description
 
-**Panel** is a GUI control that displays a [StyleBox](class_stylebox.md#class-stylebox). See also [PanelContainer](class_panelcontainer.md#class-panelcontainer).
+**Panel** is a GUI control that displays a StyleBox. See also PanelContainer.
 
 ## Tutorials
 
@@ -15,13 +15,14 @@ A GUI control that displays a [StyleBox](class_stylebox.md#class-stylebox).
 
 ## Theme Properties
 
-| [StyleBox](class_stylebox.md#class-stylebox)   | panel   |
-|------------------------------------------------|-------------------------------------------|
+| | |
+|---|---|
+| StyleBox | panel |
 
 ---
 
 ## Theme Property Descriptions
 
-[StyleBox](class_stylebox.md#class-stylebox) **panel**
+StyleBox **panel**
 
-The [StyleBox](class_stylebox.md#class-stylebox) of this control.
+The StyleBox of this control.

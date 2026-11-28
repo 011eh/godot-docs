@@ -1,8 +1,8 @@
 # VisualShaderNodeTextureParameter
 
-**Inherits:** [VisualShaderNodeParameter](class_visualshadernodeparameter.md#class-visualshadernodeparameter) **<** [VisualShaderNode](class_visualshadernode.md#class-visualshadernode) **<** [Resource](class_resource.md#class-resource) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** VisualShaderNodeParameter **<** VisualShaderNode **<** Resource **<** RefCounted **<** Object
 
-**Inherited By:** [VisualShaderNodeCubemapParameter](class_visualshadernodecubemapparameter.md#class-visualshadernodecubemapparameter), [VisualShaderNodeTexture2DArrayParameter](class_visualshadernodetexture2darrayparameter.md#class-visualshadernodetexture2darrayparameter), [VisualShaderNodeTexture2DParameter](class_visualshadernodetexture2dparameter.md#class-visualshadernodetexture2dparameter), [VisualShaderNodeTexture3DParameter](class_visualshadernodetexture3dparameter.md#class-visualshadernodetexture3dparameter), [VisualShaderNodeTextureParameterTriplanar](class_visualshadernodetextureparametertriplanar.md#class-visualshadernodetextureparametertriplanar)
+**Inherited By:** VisualShaderNodeCubemapParameter, VisualShaderNodeTexture2DArrayParameter, VisualShaderNodeTexture2DParameter, VisualShaderNodeTexture3DParameter, VisualShaderNodeTextureParameterTriplanar
 
 Performs a uniform texture lookup within the visual shader graph.
 
@@ -12,12 +12,13 @@ Performs a lookup operation on the texture provided as a uniform for the shader.
 
 ## Properties
 
-| ColorDefault   | color_default   | `0`   |
-|-----------------------------------------------------------------------|-----------------------------------------------------------------------------------|-------|
-| TextureFilter | texture_filter | `0`   |
-| TextureRepeat | texture_repeat | `0`   |
-| TextureSource | texture_source | `0`   |
-| TextureType     | texture_type     | `0`   |
+| | | |
+|---|---|---|
+| ColorDefault | color_default | `0` |
+| TextureFilter | texture_filter | `0` |
+| TextureRepeat | texture_repeat | `0` |
+| TextureSource | texture_source | `0` |
+| TextureType | texture_type | `0` |
 
 ---
 
@@ -83,25 +84,25 @@ The texture filter blends between the nearest 4 pixels. This makes the texture l
 
 TextureFilter **FILTER_NEAREST_MIPMAP** = `3`
 
-The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
+The texture filter reads from the nearest pixel and blends between the nearest 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`). This makes the texture look pixelated from up close, and smooth from a distance.
 
-Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to [Camera2D](class_camera2d.md#class-camera2d) zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
+Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to Camera2D zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
 
 TextureFilter **FILTER_LINEAR_MIPMAP** = `4`
 
-The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`). This makes the texture look smooth from up close, and smooth from a distance.
+The texture filter blends between the nearest 4 pixels and between the nearest 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`). This makes the texture look smooth from up close, and smooth from a distance.
 
-Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to [Camera2D](class_camera2d.md#class-camera2d) zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
+Use this for non-pixel art textures that may be viewed at a low scale (e.g. due to Camera2D zoom or sprite scaling), as mipmaps are important to smooth out pixels that are smaller than on-screen pixels.
 
 TextureFilter **FILTER_NEAREST_MIPMAP_ANISOTROPIC** = `5`
 
-The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting [ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-anisotropic-filtering-level).
+The texture filter reads from the nearest pixel and blends between 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`) based on the angle between the surface and the camera view. This makes the texture look pixelated from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level.
 
 **Note:** This texture filter is rarely useful in 2D projects. FILTER_NEAREST_MIPMAP is usually more appropriate in this case.
 
 TextureFilter **FILTER_LINEAR_MIPMAP_ANISOTROPIC** = `6`
 
-The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if [ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-use-nearest-mipmap-filter) is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting [ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level](class_projectsettings.md#class-projectsettings-property-rendering-textures-default-filters-anisotropic-filtering-level).
+The texture filter blends between the nearest 4 pixels and blends between 2 mipmaps (or uses the nearest mipmap if ProjectSettings.rendering/textures/default_filters/use_nearest_mipmap_filter is `true`) based on the angle between the surface and the camera view. This makes the texture look smooth from up close, and smooth from a distance. Anisotropic filtering improves texture quality on surfaces that are almost in line with the camera, but is slightly slower. The anisotropic filtering level can be changed by adjusting ProjectSettings.rendering/textures/default_filters/anisotropic_filtering_level.
 
 **Note:** This texture filter is rarely useful in 2D projects. FILTER_LINEAR_MIPMAP is usually more appropriate in this case.
 
@@ -159,7 +160,7 @@ Represents the size of the TextureSource enum.
 
 ColorDefault **color_default** = `0`
 
--  **set_color_default**(value: ColorDefault)
+- void **set_color_default**(value: ColorDefault)
 - ColorDefault **get_color_default**()
 
 Sets the default color if no texture is assigned to the uniform.
@@ -168,7 +169,7 @@ Sets the default color if no texture is assigned to the uniform.
 
 TextureFilter **texture_filter** = `0`
 
--  **set_texture_filter**(value: TextureFilter)
+- void **set_texture_filter**(value: TextureFilter)
 - TextureFilter **get_texture_filter**()
 
 Sets the texture filtering mode.
@@ -177,7 +178,7 @@ Sets the texture filtering mode.
 
 TextureRepeat **texture_repeat** = `0`
 
--  **set_texture_repeat**(value: TextureRepeat)
+- void **set_texture_repeat**(value: TextureRepeat)
 - TextureRepeat **get_texture_repeat**()
 
 Sets the texture repeating mode.
@@ -186,7 +187,7 @@ Sets the texture repeating mode.
 
 TextureSource **texture_source** = `0`
 
--  **set_texture_source**(value: TextureSource)
+- void **set_texture_source**(value: TextureSource)
 - TextureSource **get_texture_source**()
 
 Sets the texture source mode. Used for reading from the screen, depth, or normal_roughness texture.
@@ -195,7 +196,7 @@ Sets the texture source mode. Used for reading from the screen, depth, or normal
 
 TextureType **texture_type** = `0`
 
--  **set_texture_type**(value: TextureType)
+- void **set_texture_type**(value: TextureType)
 - TextureType **get_texture_type**()
 
 Defines the type of data provided by the source texture.

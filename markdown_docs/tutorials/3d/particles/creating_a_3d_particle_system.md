@@ -1,6 +1,8 @@
 # Creating a 3D particle system
 
-![image](img/particle_node_new.webp)
+![](img/particle_node_new.webp)
+
+*Required particle node properties*
 
 To get started with particles, the first thing we need to do is add a `GPUParticles3D`
 node to the scene. Before we can actually see any particles, we have to set up two parameters on the node:
@@ -11,16 +13,20 @@ the `Process Material` and at least one `Draw Pass`.
 To add a process material to your particles node, go to `Process Material` in the inspector panel.
 Click on the box next to `Process Material` and from the dropdown menu select `New ParticleProcessMaterial`.
 
-![image](img/particle_new_process_material.webp)
+![](img/particle_new_process_material.webp)
 
-[ParticleProcessMaterial](../../../classes/class_particleprocessmaterial.md#class-particleprocessmaterial) is a special kind of material. We don't use it to draw any objects.
+*Creating a process material*
+
+ParticleProcessMaterial is a special kind of material. We don't use it to draw any objects.
 We use it to update particle data and behavior on the GPU instead of the CPU, which comes with a massive performance
 boost. A click on the newly added material displays a long list of properties that you can set to
 control each particle's behavior.
 
 ## Draw passes
 
-![image](img/particle_first_draw_pass.webp)
+![](img/particle_first_draw_pass.webp)
+
+*At least one draw pass is required*
 
 In order to render any particles, at least one draw pass needs to be defined. To do that, go to
 `Draw Passes` in the inspector panel. Click on the box next to `Pass 1` and select `New QuadMesh`
@@ -33,19 +39,23 @@ mesh with its own unique material. All draw passes use the data that is computed
 which is an efficient method for composing complex effects: Compute particle
 behavior once and feed it to multiple render passes.
 
-![image](img/particle_two_draw_passes.webp)
+![](img/particle_two_draw_passes.webp)
+
+*Using multiple draw passes: yellow rectangles (pass1) and blue spheres (pass 2)*
 
 If you followed the steps above, your particle system should now be emitting particles in a waterfall-like fashion,
 making them move downwards and disappear after a few seconds. This is the foundation for all
-particle effects. Take a look at the documentation for [particle](properties.md#doc-3d-particles-properties) and
-[particle material](process_material_properties.md#doc-process-material-properties) properties to
+particle effects. Take a look at the documentation for [particle](properties.md) and
+[particle material](process_material_properties.md) properties to
 learn how to make particle effects more interesting.
 
-![image](img/particle_basic_system.webp)
+![](img/particle_basic_system.webp)
 
 ## Particle conversion
 
-![image](img/particle_convert_cpu.webp)
+![](img/particle_convert_cpu.webp)
+
+*Turning GPU into CPU particles*
 
 You can convert GPU particles to CPU particles at any time using the entry in the viewport
 menu. When you do so, keep in mind that not every feature of GPU particles is available for

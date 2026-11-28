@@ -2,7 +2,7 @@
 
 #### SEE ALSO
 Godot also supports antialiasing in 2D rendering. This is covered on the
-[2D antialiasing](../2d/2d_antialiasing.md#doc-2d-antialiasing) page.
+[2D antialiasing](../2d/2d_antialiasing.md) page.
 
 ## Introduction
 
@@ -16,6 +16,8 @@ edges have a blocky appearance. The vegetation is also flickering in and out,
 and thin lines on top of the box have almost disappeared:
 
 ![Image is scaled by 2× with nearest-neighbor filtering to make aliasing more noticeable.](img/antialiasing_none_scaled.webp)
+
+*Image is scaled by 2× with nearest-neighbor filtering to make aliasing more noticeable.*
 
 To combat this, various antialiasing techniques can be used in Godot. These are
 detailed below.
@@ -45,7 +47,7 @@ transparency aliasing for materials using the **Alpha Scissor** transparency
 mode (1-bit transparency). MSAA is also ineffective on specular aliasing.
 
 To mitigate aliasing on alpha scissor materials,
-[alpha antialiasing](standard_material_3d.md#doc-standard-material-3d-alpha-antialiasing)
+[alpha antialiasing](standard_material_3d.md)
 (also called *alpha to coverage*) can be enabled on specific materials in the
 StandardMaterial3D or ORMMaterial3D properties. Alpha to coverage has a
 moderate performance cost, but it's effective at reducing aliasing on
@@ -55,14 +57,14 @@ To make specular aliasing less noticeable, use the [Screen-space roughness limit
 which is enabled by default.
 
 MSAA can be enabled in the Project Settings by changing the value of the
-[Rendering > Anti Aliasing > Quality > MSAA 3D](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-anti-aliasing-quality-msaa-3d)
+Rendering > Anti Aliasing > Quality > MSAA 3D
 setting. It's important to change the value of the **MSAA 3D** setting and not **MSAA 2D**, as these are entirely
 separate settings.
 
 Comparison between no antialiasing (left) and various MSAA levels (right).
 Note that alpha antialiasing is not used here:
 
-![image](img/antialiasing_msaa_2x.webp)![image](img/antialiasing_msaa_4x.webp)![image](img/antialiasing_msaa_8x.webp)
+![](img/antialiasing_msaa_2x.webp)![](img/antialiasing_msaa_4x.webp)![](img/antialiasing_msaa_8x.webp)
 
 ## Temporal antialiasing (TAA)
 
@@ -87,12 +89,12 @@ objects. Rendering at a higher framerate will allow TAA to converge faster,
 therefore making those ghosting artifacts less visible.
 
 Temporal antialiasing can be enabled in the Project Settings by changing the value of the
-[Rendering > Anti Aliasing > Quality > TAA](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-anti-aliasing-quality-use-taa)
+Rendering > Anti Aliasing > Quality > TAA
 setting.
 
 Comparison between no antialiasing (left) and TAA (right):
 
-![image](img/antialiasing_taa.webp)
+![](img/antialiasing_taa.webp)
 
 ## AMD FidelityFX Super Resolution 2.2 (FSR2)
 
@@ -101,7 +103,7 @@ renderers.*
 
 Since Godot 4.2, there is built-in support for
 [AMD FidelityFX Super Resolution](https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html)
-2.2. This is an [upscaling method](resolution_scaling.md#doc-resolution-scaling)
+2.2. This is an [upscaling method](resolution_scaling.md)
 compatible with all recent GPUs from any vendor. FSR2 is normally designed to
 improve performance by lowering the internal 3D rendering resolution,
 then upscaling to the output resolution.
@@ -119,7 +121,7 @@ blurriness compared to TAA, especially in motion.
 
 Comparison between no antialiasing (left) and FSR2 at native resolution (right):
 
-![image](img/antialiasing_fsr2_native.webp)
+![](img/antialiasing_fsr2_native.webp)
 
 #### NOTE
 By default, the **FSR Sharpness** project setting is set to `0.2` (higher
@@ -145,12 +147,12 @@ FXAA introduces a moderate amount of blur when enabled (more than TAA when
 still, but less than TAA when the camera is moving).
 
 FXAA can be enabled in the Project Settings by changing the value of the
-[Rendering > Anti Aliasing > Quality > Screen Space AA](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-anti-aliasing-quality-screen-space-aa)
+Rendering > Anti Aliasing > Quality > Screen Space AA
 setting to `FXAA`.
 
 Comparison between no antialiasing (left) and FXAA (right):
 
-![image](img/antialiasing_fxaa.webp)
+![](img/antialiasing_fxaa.webp)
 
 ## Sub-pixel Morphological Antialiasing (SMAA 1x)
 
@@ -169,12 +171,12 @@ and some added blurriness. This is most beneficial in fast-moving scenes or just
 after a camera cut, especially at lower FPS.
 
 SMAA 1x can be enabled in the Project Settings by changing the value of the
-[Rendering > Anti Aliasing > Quality > Screen Space AA](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-anti-aliasing-quality-screen-space-aa)
+Rendering > Anti Aliasing > Quality > Screen Space AA
 setting to `SMAA`.
 
 Comparison between no antialiasing (left) and SMAA 1x (right):
 
-![image](img/antialiasing_smaa.webp)
+![](img/antialiasing_smaa.webp)
 
 ## Supersample antialiasing (SSAA)
 
@@ -187,12 +189,12 @@ at the same time, without introducing potential ghosting artifacts.
 
 The downside of SSAA is its *extremely* high cost. This cost generally makes
 SSAA difficult to use for game purposes, but you may still find supersampling
-useful for [offline rendering](../animation/creating_movies.md#doc-creating-movies).
+useful for [offline rendering](../animation/creating_movies.md).
 
 Supersample antialiasing is performed by increasing the
-[Rendering > Scaling 3D > Scale](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-scaling-3d-scale)
+Rendering > Scaling 3D > Scale
 advanced project setting above `1.0` while ensuring
-[Rendering > Scaling 3D > Mode](../../classes/class_projectsettings.md#class-projectsettings-property-rendering-scaling-3d-mode)
+Rendering > Scaling 3D > Mode
 is set to `Bilinear` (the default).
 Since the scale factor is defined per-axis, a scale factor of `1.5` will result
 in 2.25× SSAA while a scale factor of `2.0` will result in 4× SSAA. Since Godot
@@ -201,7 +203,7 @@ will look crisper at integer scale factors (namely, `2.0`).
 
 Comparison between no antialiasing (left) and various SSAA levels (right):
 
-![image](img/antialiasing_ssaa_2.25x.webp)![image](img/antialiasing_ssaa_4x.webp)
+![](img/antialiasing_ssaa_2.25x.webp)![](img/antialiasing_ssaa_4x.webp)
 
 #### WARNING
 Supersampling also has high video RAM requirements, since it needs to render
@@ -272,23 +274,23 @@ but higher MSAA levels are unlikely to run smoothly on mobile GPUs.
 
 Godot allows using multiple antialiasing techniques at the same time. This is
 usually unnecessary, but it can provide better visuals on high-end GPUs or for
-[non-real-time rendering](../animation/creating_movies.md#doc-creating-movies). For example, to make
+[non-real-time rendering](../animation/creating_movies.md). For example, to make
 moving edges look better when TAA is enabled, you can also enable MSAA at the
 same time.
 
 ### Antialiasing comparison
 
-| Feature                   | MSAA                        | TAA                        | FSR2                       | FXAA       | SMAA 1x   | SSAA                        | SSRL   |
-|---------------------------|-----------------------------|----------------------------|----------------------------|------------|-----------|-----------------------------|--------|
-| Edge antialiasing         | 🟢 Yes                       | 🟢 Yes                      | 🟢 Yes                      | 🟢 Yes      | 🟢 Yes     | 🟢 Yes                       | 🔴 No   |
-| Specular antialiasing     | 🟡 Some                      | 🟢 Yes                      | 🟢 Yes                      | 🟡 Some     | 🟡 Some    | 🟢 Yes                       | 🟢 Yes  |
-| Transparency antialiasing | 🟡 Some <sup>1</sup> | 🟢 Yes <sup>2</sup> | 🟢 Yes <sup>2</sup> | 🟢 Yes      | 🟢 Yes     | 🟢 Yes                       | 🔴 No   |
-| Added blur                | 🟢 None                      | 🟡 Some                     | 🟡 Some                     | 🟡 Some     | 🟢 Low     | 🟡 Some <sup>3</sup> | 🟢 None |
-| Ghosting artifacts        | 🟢 None                      | 🔴 Yes                      | 🔴 Yes                      | 🟢 None     | 🟢 None    | 🟢 None                      | 🟢 None |
-| Performance cost          | 🟡 Medium                    | 🟡 Medium                   | 🔴 High                     | 🟢 Very Low | 🟢 Low     | 🔴 Very High                 | 🟢 Low  |
-| Forward+                  | ✔️ Yes                      | ✔️ Yes                     | ✔️ Yes                     | ✔️ Yes     | ✔️ Yes    | ✔️ Yes                      | ✔️ Yes |
-| Mobile                    | ✔️ Yes                      | ❌ No                       | ❌ No                       | ✔️ Yes     | ✔️ Yes    | ✔️ Yes                      | ✔️ Yes |
-| Compatibility             | ✔️ Yes                      | ❌ No                       | ❌ No                       | ❌ No       | ❌ No      | ✔️ Yes                      | ❌ No   |
+| Feature | MSAA | TAA | FSR2 | FXAA | SMAA 1x | SSAA | SSRL |
+|---|---|---|---|---|---|---|---|
+| Edge antialiasing | 🟢 Yes | 🟢 Yes | 🟢 Yes | 🟢 Yes | 🟢 Yes | 🟢 Yes | 🔴 No |
+| Specular antialiasing | 🟡 Some | 🟢 Yes | 🟢 Yes | 🟡 Some | 🟡 Some | 🟢 Yes | 🟢 Yes |
+| Transparency antialiasing | 🟡 Some <sup>1</sup> | 🟢 Yes <sup>2</sup> | 🟢 Yes <sup>2</sup> | 🟢 Yes | 🟢 Yes | 🟢 Yes | 🔴 No |
+| Added blur | 🟢 None | 🟡 Some | 🟡 Some | 🟡 Some | 🟢 Low | 🟡 Some <sup>3</sup> | 🟢 None |
+| Ghosting artifacts | 🟢 None | 🔴 Yes | 🔴 Yes | 🟢 None | 🟢 None | 🟢 None | 🟢 None |
+| Performance cost | 🟡 Medium | 🟡 Medium | 🔴 High | 🟢 Very Low | 🟢 Low | 🔴 Very High | 🟢 Low |
+| Forward+ | ✔️ Yes | ✔️ Yes | ✔️ Yes | ✔️ Yes | ✔️ Yes | ✔️ Yes | ✔️ Yes |
+| Mobile | ✔️ Yes | ❌ No | ❌ No | ✔️ Yes | ✔️ Yes | ✔️ Yes | ✔️ Yes |
+| Compatibility | ✔️ Yes | ❌ No | ❌ No | ❌ No | ❌ No | ✔️ Yes | ❌ No |
 * <a id='id5'>**[1]**</a> MSAA does not work well with materials with Alpha Scissor (1-bit transparency). This can be mitigated by enabling `alpha antialiasing` on the material.
 * <a id='id6'>**[2]**</a> TAA/FSR2 transparency antialiasing is most effective when using Alpha Scissor.
 * <a id='id7'>**[3]**</a> SSAA has some blur from bilinear downscaling. This can be mitigated by using an integer scaling factor of `2.0`.

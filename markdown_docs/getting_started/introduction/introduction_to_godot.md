@@ -31,7 +31,21 @@ Usagi Shima. As for applications, the open source pixel art drawing program
 Pixelorama is powered by Godot, and so is the voxel RPG creator RPG in a Box.
 You can find many more examples in the [Official Showcase](https://godotengine.org/showcase/).
 
-![image](img/introduction_usagi_shima.webp)![image](img/introduction_cassette_beasts.webp)![image](img/introduction_pvkk.webp)![image](img/introduction_rpg_in_a_box.webp)
+![](img/introduction_usagi_shima.webp)
+
+*Usagi Shima*
+
+![](img/introduction_cassette_beasts.webp)
+
+*Cassette Beasts*
+
+![](img/introduction_pvkk.webp)
+
+*PVKK: Planetenverteidigungskanonenkommandant*
+
+![](img/introduction_rpg_in_a_box.webp)
+
+*RPG in a Box*
 
 ## How does it work and look?
 
@@ -39,7 +53,7 @@ Godot comes with a fully-fledged game editor with integrated tools to answer the
 most common needs. It includes a code editor, an animation editor, a tilemap
 editor, a shader editor, a debugger, a profiler, and more.
 
-![image](img/introduction_editor.webp)
+![](img/introduction_editor.webp)
 
 The team strives to offer a feature-rich game editor with a consistent user
 experience. While there is always room for improvement, the user interface keeps
@@ -50,20 +64,20 @@ support importing 3D scenes designed in [Blender](https://www.blender.org/) and 
 [VSCode](https://github.com/godotengine/godot-vscode-plugin) and [Emacs](https://github.com/godotengine/emacs-gdscript-mode) for GDScript and C#. We also support Visual Studio for C# on
 Windows.
 
-![image](img/introduction_vscode.png)
+![](img/introduction_vscode.png)
 
 ## Programming languages
 
 Let's talk about the available programming languages.
 
-You can code your games using [GDScript](../../tutorials/scripting/gdscript/index.md#doc-gdscript), a
+You can code your games using [GDScript](../../tutorials/scripting/gdscript/index.md), a
 Godot-specific and tightly integrated language with a lightweight syntax, or
-[C#](../../tutorials/scripting/c_sharp/index.md#doc-c-sharp), which is popular in the games industry.
+[C#](../../tutorials/scripting/c_sharp/index.md), which is popular in the games industry.
 These are the two main scripting languages we support.
 
-With the [GDExtension](../../engine_details/engine_api/gdextension/what_is_gdextension.md#doc-what-is-gdextension) technology, you can also
-write gameplay or high-performance algorithms in [C++](../../tutorials/scripting/cpp/index.md#doc-godot-cpp) or
-[other languages](../../tutorials/scripting/other_languages.md#doc-scripting-languages) without recompiling the engine.
+With the [GDExtension](../../engine_details/engine_api/gdextension/what_is_gdextension.md) technology, you can also
+write gameplay or high-performance algorithms in [C++](../../tutorials/scripting/cpp/index.md) or
+[other languages](../../tutorials/scripting/other_languages.md) without recompiling the engine.
 You can use this technology to integrate third-party libraries and other
 Software Development Kits (SDK) in the engine.
 
@@ -87,6 +101,6 @@ learn to program with Godot's GDScript language. It is available as a
 or [in the browser](https://gdquest.github.io/learn-gdscript).
 
 We will provide you with more Godot-specific learning resources in
-[Learning new features](learning_new_features.md#doc-learning-new-features).
+[Learning new features](learning_new_features.md).
 
 In the next part, you will get an overview of the engine's essential concepts.

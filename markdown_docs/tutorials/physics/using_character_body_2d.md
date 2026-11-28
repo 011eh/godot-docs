@@ -6,7 +6,7 @@ Godot offers several collision objects to provide both collision detection
 and response. Trying to decide which one to use for your project can be confusing.
 You can avoid problems and simplify development if you understand how each of them
 works and what their pros and cons are. In this tutorial, we'll look at the
-[CharacterBody2D](../../classes/class_characterbody2d.md#class-characterbody2d) node and show some examples
+CharacterBody2D node and show some examples
 of how to use it.
 
 #### NOTE
@@ -27,8 +27,13 @@ platforms or complex projectiles.
 
 #### NOTE
 This document assumes you're familiar with Godot's various physics
-bodies. Please read [Physics introduction](physics_introduction.md#doc-physics-introduction) first, for an overview
+bodies. Please read [Physics introduction](physics_introduction.md) first, for an overview
 of the physics options.
+
+#### TIP
+A CharacterBody2D can be affected by gravity and other forces,
+but you must calculate the movement in code. The physics engine will
+not move a CharacterBody2D.
 
 ## Movement and collision
 
@@ -44,11 +49,11 @@ see examples of how they work.
 
 ### move_and_collide
 
-This method takes one required parameter: a [Vector2](../../classes/class_vector2.md#class-vector2) indicating
+This method takes one required parameter: a Vector2 indicating
 the body's relative movement. Typically, this is your velocity vector multiplied by the
 frame timestep (`delta`). If the engine detects a collision anywhere along
 this vector, the body will immediately stop moving. If this happens, the
-method will return a [KinematicCollision2D](../../classes/class_kinematiccollision2d.md#class-kinematiccollision2d) object.
+method will return a KinematicCollision2D object.
 
 `KinematicCollision2D` is an object containing data about the collision
 and the colliding object. Using this data, you can calculate your collision
@@ -93,7 +98,7 @@ or set in code.
   > This parameter is the maximum angle before a surface is no longer considered a "floor."
 
 There are many other properties that can be used to modify the body's behavior under
-specific circumstances. See the [CharacterBody2D](../../classes/class_characterbody2d.md#class-characterbody2d) docs
+specific circumstances. See the CharacterBody2D docs
 for full details.
 
 ## Detecting collisions
@@ -142,7 +147,7 @@ for (int i = 0; i < GetSlideCollisionCount(); i++)
 #### NOTE
 get_slide_collision_count() only counts times the body has collided and changed direction.
 
-See [KinematicCollision2D](../../classes/class_kinematiccollision2d.md#class-kinematiccollision2d) for details on what
+See KinematicCollision2D for details on what
 collision data is returned.
 
 ## Which movement method to use?
@@ -154,7 +159,7 @@ is that `move_and_slide()` is a special case, and `move_and_collide()`
 is more general. For example, the following two code snippets result in
 the same collision response:
 
-![image](img/k2d_compare.gif)
+![](img/k2d_compare.gif)
 
 GDScript
 
@@ -216,7 +221,7 @@ from the Filesystem dock to the *Texture* property of the `Sprite2D`). In the
 size the rectangle to fit over the sprite image.
 
 #### NOTE
-See [2D movement overview](../2d/2d_movement.md#doc-2d-movement) for examples of implementing 2D movement schemes.
+See [2D movement overview](../2d/2d_movement.md) for examples of implementing 2D movement schemes.
 
 Attach a script to the CharacterBody2D and add the following code:
 
@@ -261,7 +266,7 @@ public partial class MyCharacterBody2D : CharacterBody2D
 
 Run this scene and you'll see that `move_and_collide()` works as expected, moving
 the body along the velocity vector. Now let's see what happens when you add
-some obstacles. Add a [StaticBody2D](../../classes/class_staticbody2d.md#class-staticbody2d) with a
+some obstacles. Add a StaticBody2D with a
 rectangular collision shape. For visibility, you can use a Sprite2D, a
 Polygon2D, or turn on "Visible Collision Shapes" from the "Debug" menu.
 
@@ -438,7 +443,7 @@ If the colliding object (`collider`) has a `hit` method,
 we also call it. In the example project, we've added a flashing color effect to
 the Wall to demonstrate this.
 
-![image](img/k2d_bullet_bounce.gif)
+![](img/k2d_bullet_bounce.gif)
 
 ### Platformer movement
 
@@ -448,7 +453,7 @@ If you've downloaded the sample project, you can find this in "platformer.tscn".
 
 For this example, we'll assume you have a level made of one or more `StaticBody2D`
 objects. They can be any shape and size. In the sample project, we're using
-[Polygon2D](../../classes/class_polygon2d.md#class-polygon2d) to create the platform shapes.
+Polygon2D to create the platform shapes.
 
 Here's the code for the player body:
 
@@ -510,7 +515,7 @@ public partial class MyCharacterBody2D : CharacterBody2D
 }
 ```
 
-![image](img/k2d_platform.gif)
+![](img/k2d_platform.gif)
 
 In this code we're using `move_and_slide()` as described above - to move the body
 along its velocity vector, sliding along any collision surfaces such as the ground

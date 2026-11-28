@@ -9,12 +9,12 @@ they enter the *scene tree*.
 ## MainLoop
 
 The way Godot works internally is as follows. There is the
-[OS](../../classes/class_os.md#class-os) class,
+OS class,
 which is the only instance that runs at the beginning. Afterwards, all
 drivers, servers, scripting languages, scene system, etc are loaded.
 
-When initialization is complete, [OS](../../classes/class_os.md#class-os) needs to be
-supplied a [MainLoop](../../classes/class_mainloop.md#class-mainloop)
+When initialization is complete, OS needs to be
+supplied a MainLoop
 to run. Up to this point, all this is internals working (you can check
 main/main.cpp file in the source code if you are ever interested to
 see how this works internally).
@@ -29,18 +29,18 @@ level and when making games in Godot, writing your own MainLoop seldom makes sen
 One of the ways to explain how Godot works is that it's a high-level
 game engine over a low-level middleware.
 
-The scene system is the game engine, while the [OS](../../classes/class_os.md#class-os)
+The scene system is the game engine, while the OS
 and servers are the low-level API.
 
 The scene system provides its own main loop to OS,
-[SceneTree](../../classes/class_scenetree.md#class-scenetree).
+SceneTree.
 This is automatically instanced and set when running a scene, no need
 to do any extra work.
 
 It's important to know that this class exists because it has a few
 important uses:
 
-- It contains the root [Viewport](../../classes/class_viewport.md#class-viewport), to which a
+- It contains the root Viewport, to which a
   scene is added as a child when it's first opened to become
   part of the *Scene Tree* (more on that next).
 - It contains information about the groups and has the means to call all
@@ -49,13 +49,13 @@ important uses:
   mode or quitting the process.
 
 When a node is part of the Scene Tree, the
-[SceneTree](../../classes/class_scenetree.md#class-scenetree)
+SceneTree
 singleton can be obtained by calling
-[Node.get_tree()](../../classes/class_node.md#class-node-method-get-tree).
+Node.get_tree().
 
 ## Root viewport
 
-The root [Viewport](../../classes/class_viewport.md#class-viewport)
+The root Viewport
 is always at the top of the scene. From a node, it can be obtained in
 two different ways:
 
@@ -74,7 +74,7 @@ GetNode("/root"); // Access via absolute path.
 ```
 
 This node contains the main viewport. Anything that is a child of a
-[Viewport](../../classes/class_viewport.md#class-viewport)
+Viewport
 is drawn inside of it by default, so it makes sense that the top of all
 nodes is always a node of this type otherwise nothing would be seen.
 
@@ -90,7 +90,7 @@ viewport, it becomes part of the *scene tree*.
 This means that as explained in previous tutorials, it will get the
 `_enter_tree()` and `_ready()` callbacks (as well as `_exit_tree()`).
 
-![image](img/activescene.webp)
+![](img/activescene.webp)
 
 When nodes enter the *Scene Tree*, they become active. They get access
 to everything they need to process, get input, display 2D and 3D visuals,
@@ -103,7 +103,7 @@ Most node operations in Godot, such as drawing 2D, processing, or getting
 notifications are done in *tree order*, or top to bottom as seen in the
 editor (also known as pre-order traversal):
 
-![image](img/toptobottom.webp)
+![](img/toptobottom.webp)
 
 For example, the top node in a scene has its `_process()` function
 called first, then the node below it has its `_process()` function called,
@@ -141,7 +141,7 @@ with the priorities "0, 1, 2, 3" would be called in that order from left to righ
 
 After a scene is loaded, you may want to change this scene for
 another one. One way to do this is to use the
-[SceneTree.change_scene_to_file()](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-file)
+SceneTree.change_scene_to_file()
 function:
 
 GDScript
@@ -161,9 +161,9 @@ public void _MyLevelWasCompleted()
 ```
 
 Rather than using file paths, one can also use ready-made
-[PackedScene](../../classes/class_packedscene.md#class-packedscene) resources using the equivalent
+PackedScene resources using the equivalent
 function
-[SceneTree.change_scene_to_packed(PackedScene scene)](../../classes/class_scenetree.md#class-scenetree-method-change-scene-to-packed):
+SceneTree.change_scene_to_packed(PackedScene scene):
 
 GDScript
 
@@ -188,5 +188,5 @@ These are quick and useful ways to switch scenes but have the drawback
 that the game will stall until the new scene is loaded and running. At
 some point in the development of your game, it may be preferable to create proper loading
 screens with progress bar, animated indicators or threaded (background)
-loading. This must be done manually using [Singletons (Autoload)](singletons_autoload.md#doc-singletons-autoload)
-and [Background loading](../io/background_loading.md#doc-background-loading).
+loading. This must be done manually using [Singletons (Autoload)](singletons_autoload.md)
+and [Background loading](../io/background_loading.md).

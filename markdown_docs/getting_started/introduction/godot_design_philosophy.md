@@ -136,7 +136,11 @@ and scenes for your games, or **build plugins and extend the editor.**
 This leads to a reliable and flexible UI system, as it powers the editor
 itself. With the `@tool` annotation, you can run any game code in the editor.
 
-![image](img/introduction_rpg_in_a_box.webp)
+![](img/introduction_rpg_in_a_box.webp)
+
+*RPG in a Box is a voxel RPG editor made with Godot. It uses Godot's
+UI tools for its node-based programming system and for the rest of the
+interface.*
 
 Put the `@tool` annotation at the top of any GDScript file and it will run
 in the editor. This lets you import and export plugins, create plugins

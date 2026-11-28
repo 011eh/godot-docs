@@ -4,24 +4,28 @@
 
 Since GPU particles are processed entirely on the GPU, they don't have access to the game's physical
 world. If you need particles to collide with the environment, you have to set up particle collision nodes.
-There are four of them: [GPUParticlesCollisionBox3D](../../../classes/class_gpuparticlescollisionbox3d.md#class-gpuparticlescollisionbox3d), [GPUParticlesCollisionSphere3D](../../../classes/class_gpuparticlescollisionsphere3d.md#class-gpuparticlescollisionsphere3d),
-[GPUParticlesCollisionSDF3D](../../../classes/class_gpuparticlescollisionsdf3d.md#class-gpuparticlescollisionsdf3d), and [GPUParticlesCollisionHeightField3D](../../../classes/class_gpuparticlescollisionheightfield3d.md#class-gpuparticlescollisionheightfield3d).
+There are four of them: GPUParticlesCollisionBox3D, GPUParticlesCollisionSphere3D,
+GPUParticlesCollisionSDF3D, and GPUParticlesCollisionHeightField3D.
 
 ## Common properties
 
 ![Common particle collision properties](img/particle_collision_common.webp)
 
+*Common collision properties*
+
 There are some properties that you can find on all collision nodes. They're located in the
 `GPUParticlesCollision3D` section in the inspector.
 
 The `Cull Mask` property controls which particle systems are affected by a collision node based
-on each system's [visibility layers](../../../classes/class_visualinstance3d.md#class-visualinstance3d). A particle system collides with a
+on each system's visibility layers. A particle system collides with a
 collision node only if at least one of the system's visibility layers is enabled in the
 collider's cull mask.
 
 ## Box collision
 
 ![Particle collision box](img/particle_collision_box_entry.webp)
+
+*Box collision in the node list*
 
 Box collision nodes are shaped like a solid, rectangular box. You control their size with the `Extents`
 property. Box extents always measure half of the sides of its bounds, so a value of `(X=1.0,Y=1.0,Z=1.0)`
@@ -34,9 +38,13 @@ moving node for more dynamic effects.
 
 ![Box collision with particle systems](img/particle_collision_box.webp)
 
+*Two particle systems collide with a box collision node*
+
 ## Sphere collision
 
 ![Particle collision sphere](img/particle_collision_sphere_entry.webp)
+
+*Sphere collision in the node list*
 
 Sphere collision nodes are shaped like a solid sphere. The `Radius` property controls the size of the sphere.
 While box collision nodes don't have to be perfect cubes, sphere collision nodes will always be
@@ -49,9 +57,13 @@ moving node for more dynamic effects.
 
 ![Sphere collision with particle systems](img/particle_collision_sphere.webp)
 
+*Two particle systems collide with a sphere collision node*
+
 ## Height field collision
 
 ![Particle collision height field](img/particle_collision_height.webp)
+
+*Height field collision in the node list*
 
 Height field particle collision is very useful for large outdoor areas that need to collide with particles.
 At runtime, the node creates a height field from all the meshes within its bounds that match its cull mask.
@@ -71,6 +83,8 @@ at the cost of accuracy. If the height field resolution is too low, it may look 
 or get stuck in the air during collision events. They might also ignore some smaller meshes completely.
 
 ![Height field resolutions](img/particle_heightfield_res.webp)
+
+*At low resolutions, height field collision misses some finer details (left)*
 
 The `Update Mode` property controls when the height field is recreated from the meshes within its
 bounds. Set it to `When Moved` to make it refresh only when it moves. This performs well and is
@@ -94,6 +108,8 @@ not Compatibility.
 
 ![Particle collision SDF](img/particle_collision_sdf_entry.webp)
 
+*SDF collision in the node list*
+
 SDF collision nodes create a [signed distance field](https://www.reddit.com/r/explainlikeimfive/comments/k2zbos/eli5_what_are_distance_fields_in_graphics)
 that particles can collide with. SDF collision is similar to height field collision in that it turns multiple
 meshes within its bounds into a single collision volume for particles. A major difference is that signed distance
@@ -108,6 +124,8 @@ to be baked in the editor, it's static and cannot change at runtime.
 
 ![SDF particle collision](img/particle_collision_sdf.webp)
 
+*SDF particle collision allows for very detailed 3-dimensional collision shapes*
+
 An SDF collision node is shaped like a box. The `Extents` property controls its size. Extents
 always measure half of the sides of its bounds, so a value of `(X=1.0,Y=1.0,Z=1.0)` creates a box that
 is 2 meters wide on each side. Anything outside of the node's extents is ignored for collision.
@@ -118,6 +136,8 @@ or get stuck in the air during collision events. They might also ignore some sma
 
 ![Resolution comparison](img/particle_collision_sdf_res.webp)
 
+*The same area covered by a signed distance field at different resolutions: 16 (left) and 256 (right)*
+
 The `Thickness` property gives the distance field, which is usually hollow on the inside, a thickness to
 prevent particles from penetrating at high speeds. If you find that some particles don't collide with the
 level geometry and instead shoot right through it, try setting this property to a higher value.
@@ -127,7 +147,7 @@ render on the active layers in the bake mask contribute to particle collision.
 
 ## Troubleshooting
 
-For particle collision to work, the particle's [visibility AABB](properties.md#doc-3d-particles-properties-draw)
+For particle collision to work, the particle's [visibility AABB](properties.md)
 must overlap with the collider's AABB. If collisions appear to be not working
 despite colliders being set up, generate an updated visibility AABB by selecting
 the GPUParticles3D node and choosing **GPUParticles3D > Generate Visibility AABB…**

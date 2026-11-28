@@ -10,12 +10,18 @@ special treatment, and these will be described.
 ## Turn on the physics interpolation setting
 
 The first step is to turn on physics interpolation in
-[Project Settings > Physics > Common > Physics Interpolation](../../../classes/class_projectsettings.md#class-projectsettings-property-physics-common-physics-interpolation)
+Project Settings > Physics > Common > Physics Interpolation
 You can now run your game.
 
 It is likely that nothing looks hugely different, particularly if you are running
 physics at 60 TPS or a multiple of it. However, quite a bit more is happening
 behind the scenes.
+
+#### TIP
+To convert an existing game to use interpolation, it is highly recommended that
+you temporarily set
+Project Settings > Physics > Common > Physics Tick per Second
+to a low value such as `10`, which will make interpolation problems more obvious.
 
 ## Move (almost) all game logic from \_process to \_physics_process
 
@@ -41,6 +47,12 @@ setting the transform of interpolated objects should be avoided outside
 of the physics tick. Godot will attempt to produce warnings in the editor
 if this case is detected.
 
+#### TIP
+This is only a *soft rule*. There are some occasions where you might want
+to teleport objects outside of the physics tick (for instance when
+starting a level, or respawning objects). Still, in general, you should be
+applying transforms from the physics tick.
+
 ## Ensure that all indirect movement happens during physics ticks
 
 Consider that in Godot, nodes can be moved not just directly in your own scripts,
@@ -51,7 +63,7 @@ methods can also be used to control properties that are not interpolated*).
 
 #### NOTE
 Also consider that nodes can be moved not just by moving themselves, but
-also by moving parent nodes in the [SceneTree](../../../classes/class_scenetree.md#class-scenetree). The
+also by moving parent nodes in the SceneTree. The
 movement of parents should therefore also only occur during physics ticks.
 
 ## Choose a physics tick rate
@@ -63,11 +75,11 @@ gameplay if the target FPS is reached).
 
 As a rough guide:
 
-| Low tick rates (10-30)   | Medium tick rates (30-60)               | High tick rates (60+)   |
-|--------------------------|-----------------------------------------|-------------------------|
-| Better CPU performance   | Good physics behavior in complex scenes | Good with fast physics  |
-| Add some delay to input  | Good for first person games             | Good for racing games   |
-| Simple physics behaviour |                                         |                         |
+| Low tick rates (10-30) | Medium tick rates (30-60) | High tick rates (60+) |
+|---|---|---|
+| Better CPU performance | Good physics behavior in complex scenes | Good with fast physics |
+| Add some delay to input | Good for first person games | Good for racing games |
+| Simple physics behaviour | | |
 
 #### NOTE
 You can always change the tick rate as you develop, it is as simple as
@@ -81,7 +93,7 @@ when you are initially placing objects, or moving them to a new location. Here, 
 don't want a smooth motion between where the object was (e.g. the origin) and the
 initial position - you want an instantaneous move.
 
-The solution to this is to call the [Node.reset_physics_interpolation](../../../classes/class_node.md#class-node-method-reset-physics-interpolation)
+The solution to this is to call the Node.reset_physics_interpolation
 function. What this function does under the hood is set the internally stored
 *previous transform* of the object to be equal to the *current transform*. This
 ensures that when interpolating between these two equal transforms, there will be
@@ -125,9 +137,9 @@ interpolation and get the smoothest gameplay, it is highly recommended to
 temporarily set the physics tick rate to a low value such as 10 TPS.
 
 The gameplay may not work perfectly, but it should enable you to more easily see
-cases where you should be calling [Node.reset_physics_interpolation](../../../classes/class_node.md#class-node-method-reset-physics-interpolation),
+cases where you should be calling Node.reset_physics_interpolation,
 or where you should be using your own custom interpolation on e.g. a
-[Camera3D](../../../classes/class_camera3d.md#class-camera3d). Once you have these cases fixed, you can set the
+Camera3D. Once you have these cases fixed, you can set the
 physics tick rate back to the desired setting.
 
 The other great advantage to testing at a low tick rate is you can often notice

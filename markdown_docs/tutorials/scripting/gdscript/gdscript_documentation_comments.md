@@ -23,12 +23,13 @@ and must have the format `@`, followed by the keyword.
 
 ### Tags
 
-| Brief description   | No tag. Lives at the very beginning of<br/>the documentation section.                                     |
-|---------------------|-----------------------------------------------------------------------------------------------------------|
-| Description         | No tag. Use one blank line to separate the description<br/>from the brief.                                |
-| Tutorial            | `@tutorial: https://example.com`<br/><br/><br/>`@tutorial(The Title Here): https://example.com`<br/><br/> |
-| Deprecated          | `@deprecated`<br/><br/><br/>`@deprecated: Use [AnotherClass] instead.`<br/><br/>                          |
-| Experimental        | `@experimental`<br/><br/><br/>`@experimental: This class is unstable.`<br/><br/>                          |
+| | |
+|---|---|
+| Brief description | No tag. Lives at the very beginning of<br/>the documentation section. |
+| Description | No tag. Use one blank line to separate the description<br/>from the brief. |
+| Tutorial | `@tutorial: https://example.com`<br/><br/><br/>`@tutorial(The Title Here): https://example.com`<br/><br/> |
+| Deprecated | `@deprecated`<br/><br/><br/>`@deprecated: Use [AnotherClass] instead.`<br/><br/> |
+| Experimental | `@experimental`<br/><br/><br/>`@experimental: This class is unstable.`<br/><br/> |
 
 For example:
 
@@ -71,10 +72,11 @@ the double hash symbol `##` to be considered as part of the documentation.
 
 ### Tags
 
-| Description   | No tag.                                                                             |
-|---------------|-------------------------------------------------------------------------------------|
-| Deprecated    | `@deprecated`<br/><br/><br/>`@deprecated: Use [member another] instead.`<br/><br/>  |
-| Experimental  | `@experimental`<br/><br/><br/>`@experimental: This method is incomplete.`<br/><br/> |
+| | |
+|---|---|
+| Description | No tag. |
+| Deprecated | `@deprecated`<br/><br/><br/>`@deprecated: Use [member another] instead.`<br/><br/> |
+| Experimental | `@experimental`<br/><br/><br/>`@experimental: This method is incomplete.`<br/><br/> |
 
 For example:
 
@@ -191,7 +193,7 @@ This will add the corresponding indicator in the built-in documentation viewer.
 Optionally, you can provide a short message explaining why the API is not recommended.
 This can be especially useful for plugin and library creators.
 
-![image](img/deprecated_and_experimental_tags.webp)
+![](img/deprecated_and_experimental_tags.webp)
 - **Deprecated** marks a non-recommended API that is subject to removal or incompatible change
   in a future major release. Usually the API is kept for backwards compatibility.
 - **Experimental** marks a new unstable API that may be changed or removed in the current
@@ -204,44 +206,44 @@ class/member, this is not recommended as it is against common conventions.
 ## BBCode and class reference
 
 Godot's class reference supports BBCode-like tags. They add nice formatting to the text which could also
-be used in the documentation. See also [class reference bbcode](../../../engine_details/class_reference/index.md#doc-class-reference-bbcode).
-Note that this is slightly different from the `RichTextLabel` [BBCode](../../ui/bbcode_in_richtextlabel.md#doc-bbcode-in-richtextlabel).
+be used in the documentation. See also [class reference bbcode](../../../engine_details/class_reference/index.md).
+Note that this is slightly different from the `RichTextLabel` [BBCode](../../ui/bbcode_in_richtextlabel.md).
 
 Whenever you link to a member of another class, you need to specify the class name.
 For links to the same class, the class name is optional and can be omitted.
 
 Here's the list of available tags:
 
-| Tag and Description                                                                     | Example                                                                                           | Result                                                                                            |
-|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| `[Class]`<br/><br/><br/>Link to class<br/><br/>                                         | `Move the [Sprite2D].`                                                                            | Move the [Sprite2D](../../../classes/class_sprite2d.md#class-sprite2d).                           |
-| `[annotation Class.name]`<br/><br/><br/>Link to annotation<br/><br/>                    | `See [annotation @GDScript.@rpc].`                                                                | See [@GDScript.@rpc](../../../classes/class_@gdscript.md#class-gdscript-annotation-rpc).          |
-| `[constant Class.name]`<br/><br/><br/>Link to constant<br/><br/>                        | `See [constant Color.RED].`                                                                       | See [Color.RED](../../../classes/class_color.md#class-color-constant-red).                        |
-| `[enum Class.name]`<br/><br/><br/>Link to enum<br/><br/>                                | `See [enum Mesh.ArrayType].`                                                                      | See [Mesh.ArrayType](../../../classes/class_mesh.md#enum-mesh-arraytype).                         |
-| `[member Class.name]`<br/><br/><br/>Link to member (property)<br/><br/>                 | `Get [member Node2D.scale].`                                                                      | Get [Node2D.scale](../../../classes/class_node2d.md#class-node2d-property-scale).                 |
-| `[method Class.name]`<br/><br/><br/>Link to method<br/><br/>                            | `Call [method Node3D.hide].`                                                                      | Call [Node3D.hide()](../../../classes/class_node3d.md#class-node3d-method-hide).                  |
-| `[constructor Class.name]`<br/><br/><br/>Link to built-in constructor<br/><br/>         | `Use [constructor Color.Color].`                                                                  | Use  [Color.Color](../../../classes/class_color.md#class-color-constructor-color).                |
-| `[operator Class.name]`<br/><br/><br/>Link to built-in operator<br/><br/>               | `Use [operator Color.operator *].`                                                                | Use  [Color.operator \*](../../../classes/class_color.md#class-color-operator-mul-int).           |
-| `[signal Class.name]`<br/><br/><br/>Link to signal<br/><br/>                            | `Emit [signal Node.renamed].`                                                                     | Emit [Node.renamed](../../../classes/class_node.md#class-node-signal-renamed).                    |
-| `[theme_item Class.name]`<br/><br/><br/>Link to theme item<br/><br/>                    | `See [theme_item Label.font].`                                                                    | See [Label.font](../../../classes/class_label.md#class-label-theme-font-font).                    |
-| `[param name]`<br/><br/><br/>Parameter name (as code)<br/><br/>                         | `Takes [param size] for the size.`                                                                | Takes `size` for the size.                                                                        |
-| `[br]`<br/><br/><br/>Line break<br/><br/>                                               | `Line 1.[br]`<br/><br/><br/>`Line 2.`<br/><br/>                                                   | Line 1.<br/><br/><br/>Line 2.<br/><br/>                                                           |
-| `[lb]` `[rb]`<br/><br/><br/>`[` and `]` respectively<br/><br/>                          | `[lb]b[rb]text[lb]/b[rb]`                                                                         | [b]text[/b]                                                                                       |
-| `[b]` `[/b]`<br/><br/><br/>Bold<br/><br/>                                               | `Do [b]not[/b] call this method.`                                                                 | Do **not** call this method.                                                                      |
-| `[i]` `[/i]`<br/><br/><br/>Italic<br/><br/>                                             | `Returns the [i]global[/i] position.`                                                             | Returns the *global* position.                                                                    |
-| `[u]` `[/u]`<br/><br/><br/>Underline<br/><br/>                                          | `[u]Always[/u] use this method.`                                                                  | <u>Always</u> use this method.                                                                    |
-| `[s]` `[/s]`<br/><br/><br/>Strikethrough<br/><br/>                                      | `[s]Outdated information.[/s]`                                                                    | <s>Outdated information.</s>                                                                      |
-| `[color]` `[/color]`<br/><br/><br/>Color<br/><br/>                                      | `[color=red]Error![/color]`                                                                       | <span style="color:red;">Error!</span>                                                            |
-| `[font]` `[/font]`<br/><br/><br/>Font<br/><br/>                                         | `[font=res://mono.ttf]LICENSE[/font]`                                                             | <span style="font-family:monospace;">LICENSE</span>                                               |
-| `[img]` `[/img]`<br/><br/><br/>Image<br/><br/>                                          | `[img width=32]res://icon.svg[/img]`                                                              | ![image](img/icon.svg)                                               |
-| `[url]` `[/url]`<br/><br/><br/>Hyperlink<br/><br/>                                      | `[url]https://example.com[/url]`<br/><br/><br/>`[url=https://example.com]Website[/url]`<br/><br/> | [https://example.com](https://example.com)<br/><br/><br/>[Website](https://example.com)<br/><br/> |
-| `[center]` `[/center]`<br/><br/><br/>Horizontal centering<br/><br/>                     | `[center]2 + 2 = 4[/center]`                                                                      | <center>2 + 2 = 4</center>                                                                        |
-| `[kbd]` `[/kbd]`<br/><br/><br/>Keyboard/mouse shortcut<br/><br/>                        | `Press [kbd]Ctrl + C[/kbd].`                                                                      | Press `Ctrl + C`.                                                                                 |
-| `[code]` `[/code]`<br/><br/><br/>Inline code fragment<br/><br/>                         | `Returns [code]true[/code].`                                                                      | Returns `true`.                                                                                   |
-| `[codeblock]`<br/><br/><br/>`[/codeblock]`<br/><br/><br/>Multiline code block<br/><br/> | *See below.*                                                                                      | *See below.*                                                                                      |
+| Tag and Description | Example | Result |
+|---|---|---|
+| `[Class]`<br/><br/><br/>Link to class<br/><br/> | `Move the [Sprite2D].` | Move the Sprite2D. |
+| `[annotation Class.name]`<br/><br/><br/>Link to annotation<br/><br/> | `See [annotation @GDScript.@rpc].` | See @GDScript.@rpc. |
+| `[constant Class.name]`<br/><br/><br/>Link to constant<br/><br/> | `See [constant Color.RED].` | See Color.RED. |
+| `[enum Class.name]`<br/><br/><br/>Link to enum<br/><br/> | `See [enum Mesh.ArrayType].` | See Mesh.ArrayType. |
+| `[member Class.name]`<br/><br/><br/>Link to member (property)<br/><br/> | `Get [member Node2D.scale].` | Get Node2D.scale. |
+| `[method Class.name]`<br/><br/><br/>Link to method<br/><br/> | `Call [method Node3D.hide].` | Call Node3D.hide(). |
+| `[constructor Class.name]`<br/><br/><br/>Link to built-in constructor<br/><br/> | `Use [constructor Color.Color].` | Use  Color.Color. |
+| `[operator Class.name]`<br/><br/><br/>Link to built-in operator<br/><br/> | `Use [operator Color.operator *].` | Use  Color.operator \*. |
+| `[signal Class.name]`<br/><br/><br/>Link to signal<br/><br/> | `Emit [signal Node.renamed].` | Emit Node.renamed. |
+| `[theme_item Class.name]`<br/><br/><br/>Link to theme item<br/><br/> | `See [theme_item Label.font].` | See Label.font. |
+| `[param name]`<br/><br/><br/>Parameter name (as code)<br/><br/> | `Takes [param size] for the size.` | Takes `size` for the size. |
+| `[br]`<br/><br/><br/>Line break<br/><br/> | `Line 1.[br]`<br/><br/><br/>`Line 2.`<br/><br/> | Line 1.<br/><br/><br/>Line 2.<br/><br/> |
+| `[lb]` `[rb]`<br/><br/><br/>`[` and `]` respectively<br/><br/> | `[lb]b[rb]text[lb]/b[rb]` | [b]text[/b] |
+| `[b]` `[/b]`<br/><br/><br/>Bold<br/><br/> | `Do [b]not[/b] call this method.` | Do **not** call this method. |
+| `[i]` `[/i]`<br/><br/><br/>Italic<br/><br/> | `Returns the [i]global[/i] position.` | Returns the *global* position. |
+| `[u]` `[/u]`<br/><br/><br/>Underline<br/><br/> | `[u]Always[/u] use this method.` | <u>Always</u> use this method. |
+| `[s]` `[/s]`<br/><br/><br/>Strikethrough<br/><br/> | `[s]Outdated information.[/s]` | <s>Outdated information.</s> |
+| `[color]` `[/color]`<br/><br/><br/>Color<br/><br/> | `[color=red]Error![/color]` | <span style="color:red;">Error!</span> |
+| `[font]` `[/font]`<br/><br/><br/>Font<br/><br/> | `[font=res://mono.ttf]LICENSE[/font]` | <span style="font-family:monospace;">LICENSE</span> |
+| `[img]` `[/img]`<br/><br/><br/>Image<br/><br/> | `[img width=32]res://icon.svg[/img]` | ![](img/icon.svg) |
+| `[url]` `[/url]`<br/><br/><br/>Hyperlink<br/><br/> | `[url]https://example.com[/url]`<br/><br/><br/>`[url=https://example.com]Website[/url]`<br/><br/> | [https://example.com](https://example.com)<br/><br/><br/>[Website](https://example.com)<br/><br/> |
+| `[center]` `[/center]`<br/><br/><br/>Horizontal centering<br/><br/> | `[center]2 + 2 = 4[/center]` | <center>2 + 2 = 4</center> |
+| `[kbd]` `[/kbd]`<br/><br/><br/>Keyboard/mouse shortcut<br/><br/> | `Press [kbd]Ctrl + C[/kbd].` | Press `Ctrl + C`. |
+| `[code]` `[/code]`<br/><br/><br/>Inline code fragment<br/><br/> | `Returns [code]true[/code].` | Returns `true`. |
+| `[codeblock]`<br/><br/><br/>`[/codeblock]`<br/><br/><br/>Multiline code block<br/><br/> | *See below.* | *See below.* |
 
 #### NOTE
-1. Currently only [@GDScript](../../../classes/class_@gdscript.md#class-gdscript) has annotations.
+1. Currently only @GDScript has annotations.
 2. `[kbd]` disables BBCode until the parser encounters `[/kbd]`.
 3. `[code]` disables BBCode until the parser encounters `[/code]`.
 4. `[codeblock]` disables BBCode until the parser encounters `[/codeblock]`.

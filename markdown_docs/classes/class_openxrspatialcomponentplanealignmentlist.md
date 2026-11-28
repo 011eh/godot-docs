@@ -2,18 +2,19 @@
 
 **Experimental:** This class may be changed or removed in future versions.
 
-**Inherits:** [OpenXRSpatialComponentData](class_openxrspatialcomponentdata.md#class-openxrspatialcomponentdata) **<** [RefCounted](class_refcounted.md#class-refcounted) **<** [Object](class_object.md#class-object)
+**Inherits:** OpenXRSpatialComponentData **<** RefCounted **<** Object
 
 Object for storing the queries plane alignment result data.
 
 ## Description
 
-Object for storing the queries plane alignment result data when calling [OpenXRSpatialEntityExtension.query_snapshot()](class_openxrspatialentityextension.md#class-openxrspatialentityextension-method-query-snapshot).
+Object for storing the queries plane alignment result data when calling OpenXRSpatialEntityExtension.query_snapshot().
 
 ## Methods
 
-| PlaneAlignment   | get_plane_alignment(index: [int](class_int.md#class-int))    |
-|-----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| | |
+|---|---|
+| PlaneAlignment | get_plane_alignment(index: int) const |
 
 ---
 
@@ -41,6 +42,6 @@ Plane has an arbitrary alignment.
 
 ## Method Descriptions
 
-PlaneAlignment **get_plane_alignment**(index: [int](class_int.md#class-int))
+PlaneAlignment **get_plane_alignment**(index: int) const
 
 Returns the plane alignment for the parent entity at this `index`.
